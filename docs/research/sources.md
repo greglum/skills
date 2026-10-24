@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: Ten cinematic repositories
+
+[Assessment](2026-10-24-cinematic-repositories.md). Full post and all ten linked repositories
+accounted for, with pinned README/license checks and official operational docs. No new skill
+rules: existing film owners cover the supported lessons. Custom rights, hardware conditions
+and successor routes qualify the list. No installation, model run or quality comparison.
+
 ## 2026-10-24: Roundtable five agent skills
 
 [Assessment](2026-10-24-roundtable-five-skills.md). Complete post and all five repository

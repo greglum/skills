@@ -3,6 +3,12 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Cinematic repository sources, October 24, 2026
+
+The [cinematic author registry](cinematic-developers.md) records the eleven reviewed
+authors/maintainers and dispositions. Exact revisions and limits remain in the
+[assessment](2026-10-24-cinematic-repositories.md).
+
 ## Roundtable five-skill sources, October 24, 2026
 
 [Assessment](2026-10-24-roundtable-five-skills.md) records living-source coverage, license
