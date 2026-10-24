@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: Buzzoni's skills ecosystem list
+
+[Assessment](2026-10-24-buzzoni-skills-ecosystem.md). Full 32-entry article recovered;
+all named substantive destinations accounted for through bounded document inspection or
+explicit access/depth limits. Independent skill-effectiveness and security papers checked.
+No skill edits; three discovery leads. Corrected the trending-project versus trending-skill
+distinction. No installation, runtime trial or local productivity claim.
+
 ## 2026-10-24: AI design bookmarks
 
 [Assessment](2026-10-24-ai-design-bookmarks.md). Full seed text recovered; all 17 destinations
