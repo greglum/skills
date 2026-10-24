@@ -31,6 +31,11 @@ repeated phrases, pickups, rests and phrase endings. Use the shared cue timeline
 [narration and sound](narration.md) for word highlights, beat accents, camera changes and
 caption derivation. That workflow also owns mastering and listening.
 
+For music-led cuts, distinguish detected beats from bar starts. Confirm the meter and first
+downbeat against the recording before deriving bar accents. Taking every fourth detected
+beat as a bar start assumes 4/4 meter and a grid beginning on a downbeat. Check pickups and
+tempo or meter changes before reusing that grid across the track.
+
 Use word or syllable timing only where it serves comprehension. Confirm the final glyph is
 fully visible long enough to read before clearing a line. Reserve the entire shaped line's
 space while revealing it; inspect the revealed glyphs, not just reported string bounds.

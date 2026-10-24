@@ -179,3 +179,15 @@ only; no code, art or presets copied, nothing run:
 
 Recheck when a pinned source changes its timing, caption or sound numbers, or when an owner's
 measured take or tokens disagree with these defaults.
+
+## October 24, 2026 beat-grid review
+
+The music-led direction check distinguishes beats from downbeats. Sources:
+[librosa 0.11.0 beat_track](https://librosa.org/doc/0.11.0/generated/librosa.beat.beat_track.html),
+return values and algorithm description, and
+[MIREX Audio Downbeat Estimation](https://music-ir.org/mirex/wiki/2026:Audio_Downbeat_Estimation),
+Description, observed October 24, 2026. These document estimated beat events and the separate
+first-beat-of-bar task. The procedure is original wording; no code or prompts copied.
+Living-page redistribution rights were not established. Recheck when cue extraction changes
+or a new recording changes meter, pickup or tempo. No prescribed tracker or dependency.
+Paired behavioral evaluation and a music-led render trial were not run.

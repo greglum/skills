@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: Movez motion-studio course
+
+[Assessment](2026-10-24-movez-motion-studio.md). Full article text, eight resource links
+sampled, and independent rendering/music checks. One beat/downbeat alignment addition to
+`motion-film`; most workflow advice already covered. Embedded videos and creator outcome
+claims remain unverified. No installation, render trial or paired behavioral evaluation.
+
 ## 2026-10-24: UX sources and URL workflow trial
 
 [Assessment and trial](2026-10-24-ux-source-harvest.md). Five-resource UX post, independent
