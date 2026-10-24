@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: Roundtable five agent skills
+
+[Assessment](2026-10-24-roundtable-five-skills.md). Complete post and all five repository
+links inspected, with benchmark methods and independent evaluation/compression/accessibility
+checks. Five existing owners retained; no skill edits, installation or local performance claim.
+
 ## 2026-10-24: Buzzoni's skills ecosystem list
 
 [Assessment](2026-10-24-buzzoni-skills-ecosystem.md). Full 32-entry article recovered;

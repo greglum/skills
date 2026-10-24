@@ -74,6 +74,8 @@ contrary evidence; it may conclude that nothing should be adopted.
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-24: Roundtable five-skill assessment](docs/research/2026-10-24-roundtable-five-skills.md)
+
 - [2026-10-24: Buzzoni's skills ecosystem list](docs/research/2026-10-24-buzzoni-skills-ecosystem.md)
 - [2026-10-24: AI design bookmarks and claim checks](docs/research/2026-10-24-ai-design-bookmarks.md)
 - [2026-10-24: Movez motion-studio course](docs/research/2026-10-24-movez-motion-studio.md)
