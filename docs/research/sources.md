@@ -9,6 +9,14 @@ transcript, core and plugin source boundaries, open-source customization, and ca
 structure. Interactive whiteboard unavailable; PNG overview reached with detailed labels
 unverified. No installation or runtime trial.
 
+## 2026-10-23: Grok workflow patterns
+
+[Assessment](2026-10-23-grok-workflow-review.md),
+[20-project source inventory](2026-10-23-grok-project-inventory.md), and
+[manual pilot proposal](2026-10-23-agent-team-pilot.md). Source observations remain dated
+October 23; the October 24 editorial review does not repeat those inspections or establish
+runtime acceptance, cross-harness execution, or measured savings.
+
 ## 2026-10-23: motion studios
 
 [Report](2026-10-23-motion-studios.md). Claude Code and Opus 5.5 motion workflows, current

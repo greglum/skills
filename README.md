@@ -70,6 +70,7 @@ Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
 - [2026-10-24: HumanLayer open source and catalog structure](docs/research/2026-10-24-humanlayer-open-source.md)
+- [2026-10-23: Grok workflow research and manual pilot](docs/research/2026-10-23-grok-workflow-review.md)
 - [2026-10-23: motion studios](docs/research/2026-10-23-motion-studios.md)
 - [2026-10-23: content-factory repos](docs/research/2026-10-23-content-factory.md)
 

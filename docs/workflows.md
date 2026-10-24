@@ -62,6 +62,10 @@ Repository instructions and the user's decisions govern the work. A newer plan c
 override either. Continue already authorized steps; ask only for a missing material decision,
 access, or action authority.
 
+For a bounded cross-harness trial, the [manual pilot proposal](research/2026-10-23-agent-team-pilot.md)
+provides a task record, handoff, and evaluation plan. It is optional documentation, with no
+installed automation or delegation authority.
+
 ## Where knowledge belongs
 
 - [Authoring](authoring.md): how to write a reusable skill.

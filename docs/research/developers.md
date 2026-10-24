@@ -15,6 +15,15 @@ source licenses, and limits. These entries approve no installation or data conne
 | David Crawshaw and Philip Zeyliger | [Essay](https://blog.exe.dev/devtools-must-be-open-source), [Shelley](https://blog.exe.dev/customizing-shelley) | Adopt maintained patch identity and preview/update/rollback distinction | Actual customization or update target changes |
 | Bold Software | [Shelley](https://github.com/boldsoftware/shelley), [meat](https://github.com/boldsoftware/meat) | Document customization ownership; retain complete-diff review | Source-aware update or review-coverage contract changes |
 
+## Grok workflow sources, October 23, 2026
+
+The [source inventory](2026-10-23-grok-project-inventory.md) holds the 20 reviewed repositories,
+exact revisions, sampled files, and dispositions. Keep that source registry in one place.
+The [assessment](2026-10-23-grok-workflow-review.md) also cites the originating article,
+supporting tools, and official platform documentation. Recheck each relevant snapshot and
+license before adopting code, prompts, a service, or a provider integration. Editorial review
+on October 24 did not refresh the repository inspections.
+
 ## Earlier source rounds
 
 | Author / repo | License | Last reviewed | Drawn on |
