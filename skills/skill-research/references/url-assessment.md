@@ -1,8 +1,9 @@
 # Assess linked sources and harvest lessons
 
 Use this path when the invocation supplies URLs. Finish with a dated assessment, justified
-local changes within scope, and check results. Zero adoptions is a valid outcome. The
-user's example or an author's reputation supplies a research question, not an endorsement.
+local changes within scope, and check results. Include minor corrections and cleanup, not
+only new procedures. The user's example or an author's reputation supplies a research
+question, not an endorsement.
 
 ## 1. Bind scope and read the sources
 
@@ -59,9 +60,11 @@ and the report separates what the source claims from what we verified or inferre
 
 Map each lesson to the actual catalog and a concrete failure or workflow need. Choose
 **adopt**, **retain**, **gap**, or **reject**, using the [main skill's adoption bar](../SKILL.md#4-decide-each-candidate).
-A useful idea can still be already covered, too costly, or irrelevant here. Hold
-plausible but unproven benefits as gaps with a bounded evaluation, rather than permanent
-instructions or claims of measured improvement.
+Run the main skill's refinement pass before calling a lesson already covered or concluding
+no changes. Retain only after checking whether the owning text needs a supported correction,
+clarification, cleanup or reference update. A useful idea can still be too costly or irrelevant.
+Hold plausible but unproven benefits as gaps with a bounded evaluation, rather than
+permanent instructions or claims of measured improvement.
 
 For an adoption, name the owner, behavioral difference, evidence, expected benefit, maintenance
 cost, and smallest sufficient check. Extend the canonical owner before creating a skill.

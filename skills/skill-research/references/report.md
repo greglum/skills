@@ -9,7 +9,8 @@ Write one dated file, `YYYY-MM-DD-<topic>.md`, beside the other round reports. S
    was not run.
 3. **Sources.** One row each: URL, pinned SHA, date, license, idea in our words, disposition.
 4. **Applied changes.** Owner file, the change, the failure it prevents, the source, and the
-   proof (checker, blind run with control, or untested).
+   proof (checker, blind run with control, or untested). Include minor refinements and cleanup;
+   for zero adoptions, name the owners checked and why no supported fix remained.
 5. **Gaps, retained, and rejected.** Each with a reason or the owner that already covers it. This
    may live in the Sources disposition column instead of its own section.
 6. **Validation.** Commands run and results. Single runs are labeled as single runs, never as

@@ -15,10 +15,11 @@ Invocation guard: run this workflow when the user explicitly invokes `/skill-res
 `$skill-research`, or directly asks to use this skill. If selected implicitly, tell the user
 how to invoke it. Preserve action authority already supplied in the session.
 
-A round turns outside sources into a few verified edits and one dated record. The record is the
-primary artifact; skill edits are secondary and each one must clear the adoption bar. Work the
-steps in order. Report a blocker or an urgent finding (a security issue, a broken skill) as soon
-as you find it, not at the end.
+A round turns outside sources into supported catalog improvements and one dated record.
+Apply every justified improvement within scope, including small refinements, corrections,
+cleanup and navigation fixes. The record preserves the evidence; it does not replace edits.
+Work the steps in order. Report a blocker or an urgent finding (a security issue, a broken
+skill) as soon as you find it, not at the end.
 
 ## Inputs
 
@@ -74,6 +75,12 @@ Done when every candidate you might adopt has a primary-source check recorded in
 
 ## 4. Decide each candidate
 
+Before marking a lesson retained or concluding no changes, inspect its owning text for
+partial coverage, unclear wording, stale facts or links, duplication, and missing reference
+routing. Broad coverage does not establish that the owner needs no refinement. Apply supported
+small fixes; do not require a new capability, a broken workflow, or a large benefit. For each
+fix, name the concrete improvement and evidence. Do not add rules or links merely to make a diff.
+
 Give every candidate exactly one disposition: **adopt** (edit an owner now), **gap** (a missing
 skill, held for a later build), **retain** (already covered; name where), or **reject** (say
 why). Adopt only when all hold:
@@ -82,11 +89,11 @@ why). Adopt only when all hold:
 - it records source identity and reuse rights, and the idea is restated, never copied;
   pin code to a revision and license; identify living pages by URL, author, observation date,
   and section, with unknown reuse rights stated;
-- a capable model without the skill would plausibly miss it, or a miss is a mandatory failure
-  (scope, preservation, destructive action, authority, security);
-- it would exist without the single case that prompted it, and no other owner already holds it;
-- the real finding is not that the skill should never have run there (a description fix) or
-  that nothing was broken;
+- for a new procedural rule, a capable model without the skill would plausibly miss it, or a
+  miss is a mandatory failure (scope, preservation, destructive action, authority, security);
+- it would exist without the single case that prompted it, and it repairs or extends the
+  existing owner rather than duplicating another owner's guidance;
+- a trigger or description defect is fixed there rather than patched with unrelated body rules;
 - it generalizes an existing rule where it can, instead of adding one more special case, and
   it would not fire on tasks where it changes nothing;
 - it widens no authority and picks no model or provider for the user.
@@ -119,7 +126,8 @@ wasted effort, what a lane got wrong, what you had to recheck.
 
 Then improve this skill from the round. When a process lesson appears in two rounds' reports,
 promote it into this skill or the lane briefs and cite both reports; a one-round lesson stays in
-the report. Never paste a war story into the execution path.
+the report. A direct user correction can justify an immediate general fix without waiting
+for a second round. Never paste a war story into the execution path.
 
 Done when the report exists, every reviewed author has a registry row, and the source index
 links the report.
@@ -136,4 +144,5 @@ Without it, stop with the branch ready and say what remains.
 Report, needs-the-user items first: owner decisions, unverified claims, and untested edits. Then
 the report path, lanes and sources checked, each adopted edit with its source, gaps and rejects
 by count, validators run with results, and the publication state. A round with no adoptions is a
-valid result when the report says so.
+valid result only after the refinement pass finds no justified edits; name the owners checked
+and explain why the remaining candidates would not improve them.

@@ -2,6 +2,16 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: AI design bookmarks
+
+[Assessment](2026-10-24-ai-design-bookmarks.md). Full seed text recovered; all 17 destinations
+accounted for through public pages, selected docs or explicit access limits. Follow-up adds
+three bounded reference routes and makes minor supported refinements explicit in skill-research.
+Existing design/motion procedures remain. Builder superiority,
+one-prompt delivery and broad free-use claims remain unsupported. No install or runtime trial.
+
+
+
 ## 2026-10-24: Movez motion-studio course
 
 [Assessment](2026-10-24-movez-motion-studio.md). Full article text, eight resource links

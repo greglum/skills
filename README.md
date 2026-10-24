@@ -74,6 +74,7 @@ contrary evidence; it may conclude that nothing should be adopted.
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-24: AI design bookmarks and claim checks](docs/research/2026-10-24-ai-design-bookmarks.md)
 - [2026-10-24: Movez motion-studio course](docs/research/2026-10-24-movez-motion-studio.md)
 - [2026-10-24: HumanLayer open source and catalog structure](docs/research/2026-10-24-humanlayer-open-source.md)
 - [2026-10-24: UX sources and URL workflow trial](docs/research/2026-10-24-ux-source-harvest.md)

@@ -19,7 +19,7 @@ directory is a set of options, not a required toolchain. Start the implementatio
 | A visual direction is underspecified | [DESIGNmd](sites/02-designmd.md), [Refero Styles](sites/06-refero-styles.md), [Kage](sites/05-kage.md) | Concrete principles mapped to existing tokens; observed versus inferred values |
 | A public page lacks character | [Minimal Gallery](sites/04-minimal-gallery.md), [Land-book](sites/11-land-book.md), [Awwwards](sites/09-awwwards.md) | Composition, typography, imagery and content rhythm |
 | A compatible component needs an implementation reference | [shadcn/ui](sites/20-shadcn-ui.md), [21st.dev](sites/19-21st-dev.md), [Shadcnblocks](sites/26-shadcnblocks.md) | Specific source, license, dependency/version fit and state contract |
-| Interaction feedback feels rough | [MicroKit](sites/28-microkit.md), [Kinetics](sites/27-kinetics.md), [Motion Primitives](sites/23-motion-primitives.md), [SmoothUI](sites/25-smoothui.md) | Trigger, continuity, interruption, final state and reduced-motion alternative |
+| Interaction feedback feels rough | [60fps](#supplemental-reference-choices), [MicroKit](sites/28-microkit.md), [Kinetics](sites/27-kinetics.md), [Motion Primitives](sites/23-motion-primitives.md), [SmoothUI](sites/25-smoothui.md) | Trigger, continuity, interruption, final state and reduced-motion alternative |
 | A requested expressive effect needs research | [Landing Love](sites/10-landing-love.md), [Anime.js](sites/30-animejs.md), [Three.js](sites/31-threejs.md) | Purpose, rendering host, fallback, lifecycle and measured app cost |
 | Illustration would explain an empty state or feature | [Kitbitz](sites/35-kitbitz.md), [3dicons](sites/36-3dicons.md) | A coherent kit, exact item rights, useful meaning and delivery cost |
 | A tool can help edit a visible problem | [Cursor](sites/38-cursor.md), [v0](sites/39-v0.md), [Lovable](sites/40-lovable.md), [Claude Code](sites/37-claude-code.md) | An optional execution workflow within the user's current approved environment |
@@ -93,6 +93,19 @@ directory is a set of options, not a required toolchain. Start the implementatio
 | 38 | [Cursor](sites/38-cursor.md) | Visual element selection and source editing; privacy and instruction loading depend on the actual setup |
 | 39 | [v0, now v0.app](sites/39-v0.md) | Bounded generation and design-system integration; current Design Systems 2.0 supersedes legacy guidance |
 | 40 | [Lovable](sites/40-lovable.md) | An already approved builder or new prototype; existing repository import is not supported in reviewed docs |
+
+## Supplemental reference choices
+
+Observed **2026-10-24**. These extend discovery beyond the original 40-site set without
+refreshing those older site assessments. Public page text was inspected; no paid content,
+recording playback, generated output or runtime behavior was tested. Rights to redistribute
+prompts and media were not established. Recheck the selected item before use.
+
+| Reference | Use when | Material limit |
+| --- | --- | --- |
+| [60fps](https://60fps.design/) | A gesture, transition or multi-step interaction needs a sequence reference; its index includes app examples, motion and storyboards | A recording is a behavior reference, not reusable implementation or measured timing; inspect the actual sequence and its rights |
+| [Motionin](https://www.motionin.design/) | A requested expressive section needs a prompt/spec reference | Its FAQ describes section prompts/specs and a separate studio service; do not assume a complete website or accepted runtime output from one prompt |
+| [Collect UI](https://collectui.com/) | Broader website/interface inspiration is useful | Current homepage describes curated designs; it does not establish captured production flows. For shipped-screen and flow research, start with [Mobbin](sites/12-mobbin.md) |
 
 ## How to read the evidence
 
