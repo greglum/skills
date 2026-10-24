@@ -20,6 +20,7 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Make a film | [motion-film](../skills/motion-film/SKILL.md) | Its production and export references | Joined render, listening, export, and requested editable handoff |
 | Explain a system visually | [diagram-design](../skills/diagram-design/SKILL.md) or [system-anatomy](../skills/system-anatomy/SKILL.md) | Source and rendered-output checks | Accurate relationships and useful controls or exports |
 | Prepare source-backed writing | [extract-documents](../skills/extract-documents/SKILL.md), then [deslop](../skills/deslop/SKILL.md) when needed | Explicit distribution workflow for social drafts | Traceable claims and verified source locators |
+| Promote owned work and review traffic | [content-marketing](../skills/content-marketing/SKILL.md) | Film production or explicit distribution drafting when requested | Source-backed channel briefs, verified routes, declared decisions and comparable measured windows |
 | Retrieve exact technical documentation | [find-docs](../skills/find-docs/SKILL.md) | Current repository implementation | Version-matched primary references |
 | Assess and refresh worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repository setup and checks | Preserved local work and verified base/revision identity |
 

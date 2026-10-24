@@ -27,6 +27,7 @@ no Claude Code link.
 | [`animate`](skills/animate/SKILL.md) | Build web UI motion that earns its place: gate purpose and frequency, pick the cheapest tool, then set properties, timing, interruption, exit, and reduced motion from project tokens. | Automatic |
 | [`app-verifier`](skills/app-verifier/SKILL.md) | Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. | Automatic |
 | [`codebase-metrics`](skills/codebase-metrics/SKILL.md) | Assess codebase quality with source-grounded measures and a frozen local rubric. | Automatic |
+| [`content-marketing`](skills/content-marketing/SKILL.md) | Build source-backed website, YouTube and LinkedIn campaign briefs, referral links and matched-window performance reports from local exports. | Automatic |
 | [`create-pr`](skills/create-pr/SKILL.md) | Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. | By name, Codex only |
 | [`deslop`](skills/deslop/SKILL.md) | Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). | Automatic |
 | [`deslop-ui`](skills/deslop-ui/SKILL.md) | Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. | Automatic |
@@ -74,6 +75,8 @@ contrary evidence; it may conclude that nothing should be adopted.
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Owned content marketing workflow and pilot](docs/research/2026-10-25-content-marketing.md)
+- [2026-10-25: Portlock outlier scoring, exports and capability gaps](docs/research/2026-10-25-portlock-youtube-ideas.md)
 - [2026-10-25: KyzoroX dev-team stack and scanner boundaries](docs/research/2026-10-25-kyzorox-dev-team.md)
 - [2026-10-25: Archify diagram fidelity and export checks](docs/research/2026-10-25-archify.md)
 - [2026-10-25: Claude production studio and data-to-film checks](docs/research/2026-10-25-claude-production-studio.md)

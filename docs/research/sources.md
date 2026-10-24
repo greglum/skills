@@ -2,6 +2,20 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Owned content marketing
+
+[Implementation and pilot](2026-10-25-content-marketing.md). Built a portable offline skill
+for website, YouTube and LinkedIn campaign briefs, source claims, referral links and matched
+measurement windows. Targets owned-project marketing rather than importing a paid scraper.
+Synthetic and supplied-source checks do not establish traffic growth.
+
+## 2026-10-25: Portlock YouTube ideas
+
+[Assessment](2026-10-25-portlock-youtube-ideas.md). Inspected the supplied MIT repository at
+a pinned revision and exercised scoring/exports with synthetic data. It supplies competitor
+research machinery absent locally, with cap-total and note-validation limits. The later
+owned-content implementation serves a narrower marketing need; no paid calls or installation.
+
 ## 2026-10-25: Archify
 
 [Assessment](2026-10-25-archify.md). Checked the supplied post, pinned renderer documents,

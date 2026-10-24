@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Owned marketing and Portlock sources, October 25, 2026
+
+The [marketing source registry](marketing-developers.md) records reviewed maintainers,
+rights, adopted ideas and recheck triggers.
+
 ## Archify sources, October 25, 2026
 
 The [Archify author registry](archify-developers.md) records the source maintainers,
