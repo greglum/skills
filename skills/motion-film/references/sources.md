@@ -195,6 +195,24 @@ only; no code, art or presets copied, nothing run:
 Recheck when a pinned source changes its timing, caption or sound numbers, or when an owner's
 measured take or tokens disagree with these defaults.
 
+## October 24, 2026 recorded-footage review
+
+[Recorded-footage edits](genres.md#recorded-footage-edits) is an original extension of the
+existing timeline and narration contracts. Source: Browser Use's
+[video-use](https://github.com/browser-use/video-use/tree/43cfc566833548093455c9d4a46bd69913b7e552),
+MIT, observed October 24, 2026; `SKILL.md`, `helpers/pack_transcripts.py` and
+`helpers/render.py` inform the transcript/edit-list split and source-to-output cue mapping.
+Independent checks: [OpenTimelineIO time ranges](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/main/docs/tutorials/time-ranges.md),
+ASWF, living documentation observed the same date, distinguishes clip and parent time;
+[FFmpeg 8.0 trim/atrim](https://raw.githubusercontent.com/FFmpeg/FFmpeg/n8.0/doc/filters.texi)
+confirms that trimming alone does not reset timestamps. No OTIO dependency is required.
+[W3C WAI caption guidance](https://www.w3.org/WAI/media/av/captions/), edited by Shawn Lawton
+Henry, updated September 17, 2024, supports checking automatic captions against the recording.
+No upstream text, code, presets or media were copied. No provider, fixed fade/padding,
+mandatory parallelism or claimed token savings were adopted. Recheck on changes to source
+media, selected track, edit timing, transcription settings or renderer. Packaging validation
+is separate from an unrun paired behavioral evaluation and an unrun footage-editing trial.
+
 ## October 24, 2026 beat-grid review
 
 The music-led direction check distinguishes beats from downbeats. Sources:

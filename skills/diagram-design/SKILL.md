@@ -44,9 +44,9 @@ clearly linked detail figure.
 
 Split a crowded figure into overview and detail before shrinking labels. Use consistent
 node identities across views. Read [fidelity and provenance](references/fidelity.md)
-when redrawing a supplied diagram, comparing versions, or extending this skill from its
-upstream reference. Preserve guards, cardinality, ordering, and group membership through
-any simplification; disclose intentional omissions in the companion text.
+when redrawing a supplied diagram, comparing versions, checking a viewer's graph exploration,
+or extending this skill from its upstream reference. Preserve guards, cardinality, ordering,
+and group membership through any simplification; disclose intentional omissions in the companion text.
 
 **Ready:** the view answers its reader question and accounts for every scoped relationship.
 
@@ -124,8 +124,9 @@ nodes, crowded copy or ambiguous routing before declaring the artifact ready. Wh
 an existing figure, compare both renders and name the improvement and any lost meaning.
 
 Open each requested export separately. Verify legible fonts, complete edges, retained styles,
-correct bounds, and agreement with the editable source. Test the promised offline artifact
-with network unavailable and inspect network requests; remote loads fail offline acceptance.
+correct bounds, requested pixel dimensions, and agreement with the editable source. Test the
+promised offline artifact with network unavailable and inspect network requests; remote loads
+fail offline acceptance.
 Run the repository's required documentation gates. Fix failures within scope, then recheck
 only affected evidence.
 

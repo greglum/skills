@@ -1,6 +1,7 @@
 # Redraws and topology changes
 
-Read for imported diagrams, before/after views, or changes to this skill's upstream basis.
+Read for imported diagrams, before/after views, graph exploration checks, or changes to
+this skill's upstream basis.
 
 ## Redraw a supplied figure
 
@@ -24,6 +25,23 @@ provide an explicit before-to-after mapping where identity could be ambiguous.
 Check each changed edge against both source versions. The ledger must account for every
 scoped topology change and every intentional omission. A delta diagram explains design;
 it does not establish safe migration order, rollback correctness, or data preservation.
+
+## Check graph exploration
+
+When an existing viewer promises search or tracing, check results against stable node and
+edge identities in the source ledger. Exercise search, both traversal directions, a disconnected
+target and reset. Distinguish all reachable components from one selected route. A highlighted
+path establishes connectivity in the authored graph; execution order, conditional feasibility
+and live impact need separate evidence. Verify which selected state survives the requested
+export, including its legend and scope, rather than assuming the image matches the viewer.
+
+This original refinement draws on Archify's
+[Focus implementation](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/viewer/focus.js#L57-L119)
+and [viewer contract](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/viewer/README.md#export-contract),
+observed October 25, 2026, under its
+[MIT license](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/LICENSE).
+No renderer or runtime is bundled. Recheck those contracts before using a different viewer
+or changing export behavior.
 
 ## Provenance
 

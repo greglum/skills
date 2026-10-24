@@ -1,8 +1,8 @@
 # Genre-specific film direction
 
 Read the relevant section when the brief calls for motion graphics, music-led typography,
-character animation, or mixed media. These are branches of the same production workflow,
-not universal style rules or new renderers.
+character animation, recorded footage, or mixed media. These are branches of the same
+production workflow, not universal style rules or new renderers.
 
 ## Use references as a visual grammar
 
@@ -80,6 +80,22 @@ a pose interpolation cannot preserve the silhouette.
 
 Done when the character's intent reads in motion, identity stays stable, and the shot's
 contacts and speech have been checked. Keep unverified lip sync or anatomy explicit.
+
+## Recorded-footage edits
+
+Keep originals intact. Record cut decisions in the existing timeline or edit list: source
+identity, selected audio track, source in/out, output placement, and any speed change.
+For speech-led edits, use a compact time-labelled transcript to compare takes, retaining raw
+word timings, speakers and meaningful sound events for cut decisions. A phrase summary loses
+interior word boundaries. Check uncertain edges against the recording and waveform; preserve
+breaths, reactions and complete words rather than trusting a fixed padding value.
+
+Keep source time and output time distinct. For a unit-speed cut, a retained source cue lands
+at `output_start + cue_source_time - source_in`; speed changes and overlaps need the timeline's
+actual mapping. Derive captions and overlay cues from that mapping once, then check the
+encoded joins against the intended placement. Reuse [narration checks](narration.md#produce-and-time-the-audio)
+for caption accuracy and listening. Finish when every retained range resolves to its source
+and track, and each changed join and its cues agrees with the encoded output.
 
 ## Mixed footage and generated plates
 

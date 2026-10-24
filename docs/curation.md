@@ -70,6 +70,12 @@ does not establish that prompts, task files, or working-tree diffs stay local. D
 logged-out state, and server-side revocation may have different effects. Record what source
 supports and what still needs runtime verification.
 
+Before running a scanner, review its own data transfers and execution boundary. A static
+or no-model mode can still send dependency metadata to advisory services. Record the scanner
+revision, enabled checks, exclusions and incomplete coverage; a clean result does not establish
+runtime safety. The [dev-team assessment](research/2026-10-25-kyzorox-dev-team.md) records the
+source and limits behind this refinement.
+
 Any later pilot should start with synthetic fixtures and an isolated target. Define success,
 cost, stop conditions, cleanup, and rollback before connecting a real repository. Compare
 accepted outcomes and review burden with the existing workflow; task counts and source

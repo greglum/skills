@@ -82,6 +82,24 @@ the required authorization.
 
 ## Measure before promotion
 
+For a cost-focused trial, use the [cost-control assessment](2026-10-24-agent-cost-controls.md)
+to check the proposed mechanism before adding a tool:
+
+- Put waiting and change detection in existing deterministic tools where possible. Record
+  what event warrants a model call, the maximum acceptable delay, and how a failed check
+  differs from an unchanged source. A scheduled model turn is still a paid check.
+- Name what is reused: fetched content, a completed task result, a generated answer, or a
+  provider's prompt prefix. These have different validity rules. Bind reuse to the relevant
+  inputs, source revision, task/prompt version, access scope, and expiry or revalidation.
+  Similar wording alone does not establish that an answer is reusable. Reusing a result
+  does not authorize repeating its external effects.
+- Count attempts across the agent, SDK, gateway, and queue together. Give one layer ownership
+  of recovery and keep a total attempt/deadline limit. Backoff or a circuit breaker alone
+  does not bound retries across layers. Preserve the uncertain-write check above.
+- Verify which calls actually pass through a proposed budget, router, or cache. Count calls
+  that bypass it separately. Test filtering or routing against the same acceptance criteria
+  before claiming lower cost; keep the user's chosen model/provider unless authorized.
+
 Proposed sample: five comparable, manually supervised software tasks, with baseline records
 when available. This small sample can reveal waste; it cannot establish a broad multiplier.
 Retain failed and abandoned tasks. Include review, coordination, setup, specialist calls,

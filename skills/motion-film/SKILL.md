@@ -52,7 +52,7 @@ that scope.
 3. **Write the scene contract.** Record each scene's purpose, visible action, payoff, text or
    spoken cue, readable hold, and handoff. For a new creative film, a supplied reference, or a
    choreography change, read [direction and choreography](references/direction.md).
-   For style references, music-led typography, character performance, or mixed footage,
+   For style references, music-led typography, character performance, or footage editing,
    read the relevant branch of [genre direction](references/genres.md).
    Keep exact speech in captions and the transcript; use complementary takeaways when the
    design calls for them. Use the owner's terminology and brand, with one name per thing. Keep

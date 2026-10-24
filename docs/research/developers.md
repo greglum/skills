@@ -3,6 +3,16 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Archify sources, October 25, 2026
+
+The [Archify author registry](archify-developers.md) records the source maintainers,
+dispositions, evidence limits and recheck triggers.
+
+## Dev-team stack sources, October 25, 2026
+
+The [Dev-team stack author registry](dev-team-developers.md) records the source maintainers,
+dispositions, evidence limits and recheck triggers.
+
 ## Production-studio sources, October 25, 2026
 
 The [production-studio author registry](production-studio-developers.md) records the
@@ -94,6 +104,16 @@ The [Movez author registry](movez-developers.md) records the reviewed maintainer
 dispositions and recheck triggers. The [assessment](2026-10-24-movez-motion-studio.md)
 holds source coverage and evidence limits.
 
+## Agent cost-control sources, October 24, 2026
+
+The [Cost-control author registry](cost-control-developers.md) records the source maintainers,
+dispositions, evidence limits and recheck triggers.
+
+## Recorded-footage sources, October 24, 2026
+
+The [Recorded-footage author registry](recorded-footage-developers.md) records the source maintainers,
+dispositions, evidence limits and recheck triggers.
+
 ## UX reference sources, October 24, 2026
 
 [Assessment and trial](2026-10-24-ux-source-harvest.md) records coverage and limits.
@@ -106,7 +126,7 @@ holds source coverage and evidence limits.
 | Government Digital Service | [Design System](https://design-system.service.gov.uk/) | Conditional service-pattern reference, not an accessibility guarantee | Selected pattern or platform contract changes |
 | Heydon Pickering | [Inclusive Components](https://inclusive-components.design/) | Conditional interaction reasoning; recheck older examples | Current widget guidance or implementation changes |
 | Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) | Platform-specific reference; landing page inspected | An Apple-platform task requires detailed guidance |
-| W3C WAI | [Tool limits](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | Retain measured/manual evidence and current pattern checks | Evaluation or widget guidance changes |
+| W3C WAI | [Tool limits](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), [captions](https://www.w3.org/WAI/media/av/captions/) | Retain measured/manual evidence, current pattern checks and caption accuracy | Evaluation or widget guidance changes |
 | Duan et al.; Guerino et al. | [CHI 2024](https://people.eecs.berkeley.edu/~bjoern/papers/duan-heuristic-chi2024.pdf), [2025 v1](https://arxiv.org/html/2506.16345v1) | Qualify agent-review benefits; no extrapolation to current models | A relevant current-model/task evaluation becomes available |
 
 ## HumanLayer and source customization, October 24, 2026

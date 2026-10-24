@@ -32,6 +32,8 @@ for components that do not have those roles.
   spacing intervals, but do not make unlike roles look equivalent just to complete a grid.
 - Start with a sparse main path. Move implementation explanations to the companion text
   or a detail view instead of shrinking all labels to fit more copy.
+  Keep a condition that changes whether an edge can be followed on that edge or its gate;
+  a supporting card cannot qualify an otherwise unconditional path.
 - Use negative space for grouping and connector routing. Empty space should reveal structure;
   a large unused middle with cramped perimeter labels usually indicates a weak layout.
 

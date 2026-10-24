@@ -2,6 +2,20 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Archify
+
+[Assessment](2026-10-25-archify.md). Checked the supplied post, pinned renderer documents,
+selected traversal code, license, independent user reports and Mermaid accessibility guidance.
+Refined diagram-design's visible conditions, graph exploration and export checks. No install
+or renderer trial; behavioral comparison and exact-size export remain unrun.
+
+## 2026-10-25: KyzoroX dev-team stack
+
+[Assessment](2026-10-25-kyzorox-dev-team.md). Full article recovered; eleven repository
+entrypoints and two linked methodology documents inspected at bounded depth. Independent
+security, skill-effectiveness and compression research qualify the claims. Clarified scanner
+data transfers and coverage limits in curation. No new skill, installation or runtime trial.
+
 ## 2026-10-25: Claude production studio
 
 [Assessment](2026-10-25-claude-production-studio.md). Complete article text and all eleven repository entrypoints
@@ -46,6 +60,19 @@ one-prompt delivery and broad free-use claims remain unsupported. No install or 
 sampled, and independent rendering/music checks. One beat/downbeat alignment addition to
 `motion-film`; most workflow advice already covered. Embedded videos and creator outcome
 claims remain unverified. No installation, render trial or paired behavioral evaluation.
+
+## 2026-10-24: agent cost controls
+
+[Assessment](2026-10-24-agent-cost-controls.md). All 20 named projects sampled against their
+primary README/docs, with independent compression evidence and a small addition to the
+existing manual pilot. Student identity, claimed bills and actual tool use remain unverified.
+No new skill, installation, runtime trial or measured savings.
+
+## 2026-10-24: video-use
+
+[Assessment](2026-10-24-video-use.md). Pinned editing skill and helper inspection, independent
+timeline/caption checks, and a small recorded-footage extension to `motion-film`. No install,
+provider call, editing trial, measured savings, or paired behavioral evaluation.
 
 ## 2026-10-24: UX sources and URL workflow trial
 
