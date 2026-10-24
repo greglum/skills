@@ -1,0 +1,125 @@
+---
+name: skill-research
+description: >-
+  Run one research-and-improve round over a skill catalog: recheck known skill authors and
+  platform docs, find newly published skills, verify each claim at a pinned revision, decide
+  adopt, gap, or reject, edit the owning skills, and record the round. Invoke explicitly with
+  /skill-research or $skill-research, optionally naming a focus, skills, or a date window.
+  To audit and evidence-test one skill, use harden-skill instead.
+disable-model-invocation: true
+compatibility: Works best with worker agents and the GitHub CLI. Without workers, run the lanes in sequence; without gh, read sources from blobless Git clones. Web search is optional; without it, the new-author lane covers only code-host search and the report says so.
+---
+
+# Skill research round
+
+Invocation guard: run this workflow only when the user names `/skill-research` or
+`$skill-research`. If selected implicitly, stop and tell the user to invoke it by name.
+
+A round turns outside sources into a few verified edits and one dated record. The record is the
+primary artifact; skill edits are secondary and each one must clear the adoption bar. Work the
+steps in order. Report a blocker or an urgent finding (a security issue, a broken skill) as soon
+as you find it, not at the end.
+
+## Inputs
+
+- **Focus** (optional): `authors`, `new`, `platform`, `history`, or named skills. Default: all
+  four lanes over the whole catalog.
+- **Window** (optional): default is from the newest dated section of the source index to today.
+
+## 1. Bind the round
+
+Read the catalog's authoring guide, author registry, source index, newest round report, README,
+and checker. In this catalog they are `docs/authoring.md`, `docs/research/developers.md`,
+`README.md`, and `scripts/check.py`; a round creates the registry, source index, and report in
+`docs/research/` when none exist yet. Record base branch and SHA, dirty paths you do not own, the window, and the
+previous report's "not done" and "recheck" items, which form the first queue.
+
+Keep a state file outside the repository (the session scratchpad or a temp directory) with the
+scope, lanes, their status, and every candidate's disposition. On resume, read it first and skip
+finished work.
+
+Done when the state file names the base SHA, window, lanes, and the inherited queue.
+
+## 2. Run read-only lanes
+
+Split the work into lanes and run them in parallel when worker agents are available, otherwise
+in sequence. Use the lane briefs and the source rules in
+[`references/lanes.md`](references/lanes.md). Each worker gets one self-contained question, the
+files it needs, and the return format. Never hand a worker another lane's answer. Workers never
+edit the repository.
+
+Done when every lane has returned or is recorded as failed with the reason.
+
+## 3. Recheck before you count
+
+A lane's claim is a lead. Before a candidate can be adopted, read the primary source yourself at
+the pinned revision: the changed file, its date, and its license. Lanes get the gist right and
+overstate details such as version tags and exact data shapes, so check the detail you would
+adopt, not only the idea. Mark a claim you could not reach as unverified, not refuted.
+Spot-check citations a lane gives for our own files.
+
+Done when every candidate you might adopt has a primary-source check recorded in the state file.
+
+## 4. Decide each candidate
+
+Give every candidate exactly one disposition: **adopt** (edit an owner now), **gap** (a missing
+skill, held for a later build), **retain** (already covered; name where), or **reject** (say
+why). Adopt only when all hold:
+
+- it names the target skill and the line or section that changes;
+- it cites the source revision and license, and the idea is restated, never copied;
+- a capable model without the skill would plausibly miss it, or a miss is a mandatory failure
+  (scope, preservation, destructive action, authority, security);
+- it would exist without the single case that prompted it, and no other owner already holds it;
+- the real finding is not that the skill should never have run there (a description fix) or
+  that nothing was broken;
+- it generalizes an existing rule where it can, instead of adding one more special case, and
+  it would not fire on tasks where it changes nothing;
+- it widens no authority and picks no model or provider for the user.
+
+A candidate that changes how skills are audited or evaluated belongs to `harden-skill` or the
+authoring guide, not to this skill's body. A lesson for a vendored or package-managed skill is
+not an edit here: the next update overwrites it. Record it in the vendor notes or send it
+upstream.
+
+Done when every candidate in the state file has one disposition and a reason.
+
+## 5. Edit the owners
+
+Make each adopted change in its owning file. Prefer cutting or replacing text over adding it.
+A condensing edit keeps every guard, scope word, and quantifier it touches. When an edit
+replaces or reverses a rule, search every skill and the authoring guide for the old rule and
+fix each contradiction in the same change. Run the catalog checker and the bundled tests.
+
+A change to a skill's behavior is proven only by a blind run with a no-skill control. Run one
+when the round can afford it; otherwise record the change as untested and tell the user to run
+`/harden-skill <path>` (explicit-only, so never invoke it yourself).
+
+Done when the checker and tests pass and every adopted edit is applied or moved back to gap.
+
+## 6. Record the round
+
+Write the dated report and update the registry, source index, and README in the same change,
+using [`references/report.md`](references/report.md). Include a "process lessons" section: what
+wasted effort, what a lane got wrong, what you had to recheck.
+
+Then improve this skill from the round. When a process lesson appears in two rounds' reports,
+promote it into this skill or the lane briefs and cite both reports; a one-round lesson stays in
+the report. Never paste a war story into the execution path.
+
+Done when the report exists, every reviewed author has a registry row, and the source index
+links the report.
+
+## 7. Publish
+
+Committing, pushing, opening a pull request, and merging each need the user's authority for this
+round. With it: work on a branch, one commit per coherent change, every commit passing the
+checker, tests, and secret scan through the repository's hooks; never skip hooks or force-push.
+Without it, stop with the branch ready and say what remains.
+
+## Completion
+
+Report, needs-the-user items first: owner decisions, unverified claims, and untested edits. Then
+the report path, lanes and sources checked, each adopted edit with its source, gaps and rejects
+by count, validators run with results, and the publication state. A round with no adoptions is a
+valid result when the report says so.

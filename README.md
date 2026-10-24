@@ -1,0 +1,152 @@
+# Skills
+
+Agent skills for [Claude Code](https://code.claude.com/docs/en/skills) and
+[OpenAI Codex](https://github.com/openai/codex). Each skill is a folder under `skills/<name>/`
+with a `SKILL.md` file and any references or helper scripts it needs. They cover UI design
+and fit, interface motion, films, code and security review, writing cleanup, specs, tests,
+diagrams, and debugging methods.
+
+A skill is a set of instructions, not a program with its own permissions. Skills ask the agent
+to run commands in your shell, so read a skill before you install it, and read the installer's
+dry run before it changes anything.
+
+## Skills
+
+"Automatic" skills can be picked by the agent from their description. "By name" skills run
+only when you call them: `/name` in Claude Code, `$name` in Codex. Codex-only skills have
+generic names that could shadow a project's own Claude Code skills, so the installer gives them
+no Claude Code link.
+
+| Skill | What it does | Runs |
+|---|---|---|
+| [`acp`](skills/acp/SKILL.md) | Review task-owned changes, stage and commit them in cohesive groups, then push to the authorized Git destination. | By name, Codex only |
+| [`animate`](skills/animate/SKILL.md) | Build web UI motion that earns its place: gate purpose and frequency, pick the cheapest tool, then set properties, timing, interruption, exit, and reduced motion from project tokens. | Automatic |
+| [`app-verifier`](skills/app-verifier/SKILL.md) | Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. | Automatic |
+| [`codebase-metrics`](skills/codebase-metrics/SKILL.md) | Assess codebase quality with source-grounded measures and a frozen local rubric. | Automatic |
+| [`create-pr`](skills/create-pr/SKILL.md) | Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. | By name, Codex only |
+| [`deslop`](skills/deslop/SKILL.md) | Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). | Automatic |
+| [`deslop-ui`](skills/deslop-ui/SKILL.md) | Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. | Automatic |
+| [`diagram-design`](skills/diagram-design/SKILL.md) | Create source-grounded architecture, data-flow, and before/after diagrams for repository documentation or presentations, with checked fidelity and durable exports. | Automatic |
+| [`distribution-draft`](skills/distribution-draft/SKILL.md) | Turn content you own into LinkedIn and X drafts, traced to the source and checked against a used-source ledger, held for your accept, edit, revise, or drop. Never posts. | By name |
+| [`docs-sync`](skills/docs-sync/SKILL.md) | Audit or update project documentation against current code and commands. | By name |
+| [`encode-correction`](skills/encode-correction/SKILL.md) | Prevent repeated agent mistakes by finding their source in history or user corrections, then changing the owning architecture, types, or checks. | Automatic |
+| [`extract-documents`](skills/extract-documents/SKILL.md) | Extract a mixed document corpus into text or Markdown with a per-source manifest of provenance, verified locators, and content loss. | Automatic |
+| [`find-animation-opportunities`](skills/find-animation-opportunities/SKILL.md) | Find where a web interface should gain motion and where it should not. | Automatic |
+| [`find-bug-variants`](skills/find-bug-variants/SKILL.md) | Find other instances of an already confirmed defect within a bounded codebase. | Automatic |
+| [`find-docs`](skills/find-docs/SKILL.md) | Retrieve current authoritative documentation when an answer depends on uncertain, version-specific, or exact API, configuration, migration, CLI, or library behavior. | Automatic |
+| [`fit-surface`](skills/fit-surface/SKILL.md) | Make one existing web surface fit every supported viewport width, chrome state, theme, and data state, measured in the running app. | Automatic |
+| [`global-code-review`](skills/global-code-review/SKILL.md) | Review a diff against a coding standards file the user names plus any standards the repo documents. | Automatic |
+| [`guided-review`](skills/guided-review/SKILL.md) | Create a human reading guide for a pull request or significant diff. | Automatic |
+| [`harden-skill`](skills/harden-skill/SKILL.md) | Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio across Codex, Claude Code, GitHub Copilot, and compatible clients. | By name |
+| [`motion-film`](skills/motion-film/SKILL.md) | Create, edit, audit, or render films: product demos, explainers, data graphics, motion graphics, music-led typography, and character animation. | Automatic |
+| [`polish-animations`](skills/polish-animations/SKILL.md) | Run the whole animation loop on a web app with parallel subagents: find opportunities, build each with animate, then review and fix in bounded rounds until no Block findings remain, and verify in the running app. | By name |
+| [`postgres-investigate`](skills/postgres-investigate/SKILL.md) | Diagnose PostgreSQL query slowness, estimate errors, lock or connection bottlenecks, and row-security surprises. | Automatic |
+| [`prune-comments`](skills/prune-comments/SKILL.md) | Audit or prune redundant and stale code comments, and investigate the workarounds they describe. | By name |
+| [`reconcile-metric`](skills/reconcile-metric/SKILL.md) | Trace a disputed dashboard number or aggregate to its definition and source records, then reconcile it independently. | Automatic |
+| [`refresh-worktrees`](skills/refresh-worktrees/SKILL.md) | Assess Git worktrees against an identified base and refresh authorized clean worktrees without losing local work. | Automatic |
+| [`review-animations`](skills/review-animations/SKILL.md) | Review web animation and motion code, in a diff or a named surface, against a strict craft bar: purpose, frequency, timing, origin, interruption, cost, and reduced motion. | Automatic |
+| [`review-integration`](skills/review-integration/SKILL.md) | Review client-API integration for wire-contract mismatches, transformation costs, validation, and error handling. | By name |
+| [`review-java`](skills/review-java/SKILL.md) | Review Java source for correctness, resource ownership, concurrency, API contracts, and maintenance problems. | By name |
+| [`review-pending-changes`](skills/review-pending-changes/SKILL.md) | Assess all requested uncommitted changes, including staged, unstaged, untracked, deleted, and renamed paths, for defects and over-engineering before committing. | By name, Codex only |
+| [`review-pr`](skills/review-pr/SKILL.md) | Review a pull request for code quality, bugs, over-engineering, and guideline compliance. | By name, Codex only |
+| [`review-react`](skills/review-react/SKILL.md) | Review React source for correctness, state ownership, accessibility, performance, and maintenance problems with concrete impact. | By name |
+| [`review-recent-commits`](skills/review-recent-commits/SKILL.md) | Review recent or named Git commits against repository rules and current file state. | By name, Codex only |
+| [`security-audit`](skills/security-audit/SKILL.md) | Audit a repository's security boundaries and verify suspected vulnerabilities; remediate confirmed findings when requested. | Automatic |
+| [`simplify-code`](skills/simplify-code/SKILL.md) | Simplify code in the files or directory the user names, including unchanged code, while preserving behavior and project conventions. | Automatic |
+| [`skill-research`](skills/skill-research/SKILL.md) | Run one research-and-improve round over a skill catalog: recheck known skill authors and platform docs, find newly published skills, verify each claim at a pinned revision, decide adopt, gap, or reject, edit the owning skills, and record the round. | By name |
+| [`system-anatomy`](skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
+| [`to-spec`](skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
+| [`tune-tests`](skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
+| [`ui-motion`](skills/ui-motion/SKILL.md) | Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. | Automatic |
+| [`web-app-design`](skills/web-app-design/SKILL.md) | Build or redesign a web app interface from researched design references: pick a visual direction, then turn it into a coherent product surface. | Automatic |
+
+## Research
+
+Research rounds live in [docs/research](docs/research/sources.md), with an
+[author registry](docs/research/developers.md).
+
+- [2026-10-23: motion studios](docs/research/2026-10-23-motion-studios.md)
+- [2026-10-23: content-factory repos](docs/research/2026-10-23-content-factory.md)
+
+## Motion workflows
+
+For motion work, use `find-animation-opportunities` to choose where motion helps, `animate`
+to build it, `ui-motion` to fix existing behavior, and `review-animations` to review it, and
+`motion-film` for rendered films. Use `ui-motion` for application editor workflows and
+`motion-film` for video editor workflows. Check the preview, saved files and final output
+separately.
+
+## Requirements
+
+- Python 3.10 or later, for the installer and the validator.
+- macOS or Linux. The installer creates symbolic links; on Windows that needs Developer Mode
+  and is untested.
+- Claude Code, Codex, or both.
+- Some skills need extra tools. Each `SKILL.md` lists them in its `compatibility` field and
+  says what to do when a tool is missing.
+
+## Install
+
+```bash
+git clone https://github.com/greglum/skills.git
+cd skills
+python3 scripts/check.py
+python3 scripts/install.py --dry-run --only ui-motion,motion-film
+python3 scripts/install.py --only ui-motion,motion-film
+```
+
+Leave out `--only` to install every skill. Pick a harness with `--harness claude` or
+`--harness codex` (default: both). Always read the dry run first.
+
+What the installer does:
+
+- It links `~/.agents/skills/<name>` to `skills/<name>` in your clone, and
+  `~/.claude/skills/<name>` to `../../.agents/skills/<name>`. With `--harness claude`, the
+  Claude Code link points straight at the clone and no `~/.agents` links are made.
+- If a folder with the same name is already installed and its files match, it is moved to
+  `~/.agents/skills-archive/pre-catalog-<stamp>/` before linking. If its files differ, or a
+  link points somewhere else, it is reported as a conflict and left alone, and the installer
+  exits nonzero. Nothing is deleted.
+- Links into your clone for skills that no longer exist are reported as stale. Only
+  `--prune-stale` removes them.
+- It does not change harness settings, permissions, providers, or Git hooks.
+
+The links point at your clone, so keep it in one place. If you move it, remove the old links
+by hand and run the installer again. After installing, check that the skills appear in each
+harness's skill list; if one is missing, restart the session.
+
+A personal skill can shadow a project skill with the same name in Claude Code, and Codex can
+list both. A repository's own skills and rules take precedence.
+
+## Validate
+
+```bash
+python3 scripts/check.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
+for d in skills/*/scripts; do
+  ls "$d"/test_*.py >/dev/null 2>&1 && python3 -m unittest discover -s "$d" -p 'test_*.py'
+done
+```
+
+`check.py` checks each skill's frontmatter, name, description length, invocation settings,
+links that stay inside the skill folder, em dashes in prose, and machine-specific paths and
+email addresses. If `~/.config/skills/private-names.txt` exists, it also flags any name listed
+there, one per line. Keep that file outside the repository.
+
+To run these checks and a [gitleaks](https://github.com/gitleaks/gitleaks) scan on each
+commit, run `git config core.hooksPath .githooks`. The Check workflow in `.github/workflows`
+runs the validator and tests on every push and pull request.
+
+To write or change a skill, follow [docs/authoring.md](docs/authoring.md).
+
+## License
+
+[MIT](LICENSE), except where a skill folder or [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+names a different copyright holder. The skills are provided as is, without warranty.
+
+## Acknowledgements
+
+Many skills draw on other people's published work. Where a skill does, its
+`references/sources.md`, `references/provenance.md`, or `SOURCE.md` file names the sources
+and what was taken from each. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) carries the
+license notices for adapted text and values.
