@@ -34,7 +34,12 @@ that scope.
    [saved-source round trip](references/production.md#verify-an-editable-studio-handoff).
 2. **Ground the story.** For a product film, trace each shown journey to current routes,
    labels, behavior, and source revision. For a data graphic, retain supplied values, units,
-   dates, and the distinction between results, targets, and examples. When animating data, held
+   dates, and the distinction between results, targets, and examples. For queried data, record
+   the metric definition, filters, time window, query or source locator, and extraction time;
+   a visible query alone does not verify the value. For a disputed value, use `reconcile-metric`
+   to calculate independently before treating it as fact. Render charts and labels from one
+   checked data snapshot. A data correction requires a new checked export; an MP4 does not
+   refresh with its dashboard. When animating data, held
    frames show sourced values, easing never overshoots a real value, and interpolation implies
    no rank change the data lacks. Label fictional examples on screen. Use permitted assets and
    record their origin. Cut unsupported claims or surface the material uncertainty. State

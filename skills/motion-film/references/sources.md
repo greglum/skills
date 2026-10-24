@@ -1,5 +1,20 @@
 # Sources and adaptation
 
+## October 25 data-to-film review
+
+The data check in step 2 is original guidance informed by Francesco's
+[production-studio article](https://x.com/francescoinweb3/status/2108882188624121896),
+published October 10, 2026, and independently checked against Anthropic's
+[Dashboards and Motion announcement](https://claude.com/resources/articles/dashboards-and-motion),
+published October 8, and [Motion export guide](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion).
+Observed October 25, 2026; living pages, no redistribution license established.
+Query visibility supports traceability, not correctness; dashboard refresh and MP4 export
+are separate contracts. The independent [Spider 2.0 paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html)
+(ICLR 2025, Fangyu Lei and colleagues) establishes that generated enterprise SQL can fail,
+not a failure rate for current Claude. No source prose, code or prompts copied.
+Recheck when data lineage, export behavior or the project's metric contract changes.
+No renderer or subscription is prescribed.
+
 ## October 23 studio workflow review
 
 Original verification and delegation refinements in [production](production.md) draw on:

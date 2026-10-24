@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Claude production studio
+
+[Assessment](2026-10-25-claude-production-studio.md). Complete article text and all eleven repository entrypoints
+inspected at bounded README level. Official product/export and rendering docs plus independent
+SQL research qualify the claims. Added queried-data provenance, independent dispute checks,
+and a shared checked snapshot to `motion-film`. No install, render trial or behavioral comparison.
+
 ## 2026-10-24: Ten cinematic repositories
 
 [Assessment](2026-10-24-cinematic-repositories.md). Full post and all ten linked repositories

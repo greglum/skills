@@ -74,6 +74,7 @@ contrary evidence; it may conclude that nothing should be adopted.
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Claude production studio and data-to-film checks](docs/research/2026-10-25-claude-production-studio.md)
 - [2026-10-24: Ten cinematic repositories and their limits](docs/research/2026-10-24-cinematic-repositories.md)
 - [2026-10-24: Roundtable five-skill assessment](docs/research/2026-10-24-roundtable-five-skills.md)
 

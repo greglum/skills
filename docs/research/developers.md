@@ -3,6 +3,12 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Production-studio sources, October 25, 2026
+
+The [production-studio author registry](production-studio-developers.md) records the
+reviewed authors, dispositions and recheck triggers. Coverage and evidence limits are in the
+[assessment](2026-10-25-claude-production-studio.md).
+
 ## Cinematic repository sources, October 24, 2026
 
 The [cinematic author registry](cinematic-developers.md) records the eleven reviewed
