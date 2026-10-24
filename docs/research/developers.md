@@ -3,6 +3,21 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## UX reference sources, October 24, 2026
+
+[Assessment and trial](2026-10-24-ux-source-harvest.md) records coverage and limits.
+
+| Author or maintainer | Source | Disposition | Recheck trigger |
+| --- | --- | --- | --- |
+| George, @nurijanian | [UX post](https://x.com/nurijanian/status/2113600826874950119) | Retain useful shortlist; hold heuristic extension as gap; reject violation quota | A useful independent outcome evaluation |
+| Jon Yablonski | [Laws of UX](https://lawsofux.com/) | Conditional explanatory reference, with principle-specific limits | Selected principle or its evidence changes |
+| Nielsen Norman Group | [Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [method](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/) | Retain task/element reasoning; hold added procedure pending value evidence | Evaluation method or relevant app task changes |
+| Government Digital Service | [Design System](https://design-system.service.gov.uk/) | Conditional service-pattern reference, not an accessibility guarantee | Selected pattern or platform contract changes |
+| Heydon Pickering | [Inclusive Components](https://inclusive-components.design/) | Conditional interaction reasoning; recheck older examples | Current widget guidance or implementation changes |
+| Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) | Platform-specific reference; landing page inspected | An Apple-platform task requires detailed guidance |
+| W3C WAI | [Tool limits](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | Retain measured/manual evidence and current pattern checks | Evaluation or widget guidance changes |
+| Duan et al.; Guerino et al. | [CHI 2024](https://people.eecs.berkeley.edu/~bjoern/papers/duan-heuristic-chi2024.pdf), [2025 v1](https://arxiv.org/html/2506.16345v1) | Qualify agent-review benefits; no extrapolation to current models | A relevant current-model/task evaluation becomes available |
+
 ## HumanLayer and source customization, October 24, 2026
 
 The [assessment](2026-10-24-humanlayer-open-source.md) records exact revisions, coverage,

@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-24: UX sources and URL workflow trial
+
+[Assessment and trial](2026-10-24-ux-source-harvest.md). Five-resource UX post, independent
+method/evaluation evidence, a deferred heuristic extension, and a supplied-skill/no-skill
+assessment pair. No measured usability or agent-quality gain claimed.
+
 ## 2026-10-24: HumanLayer open source
 
 [Report](2026-10-24-humanlayer-open-source.md). Complete announcement, linked episode

@@ -57,7 +57,7 @@ no Claude Code link.
 | [`review-recent-commits`](skills/review-recent-commits/SKILL.md) | Review recent or named Git commits against repository rules and current file state. | By name, Codex only |
 | [`security-audit`](skills/security-audit/SKILL.md) | Audit a repository's security boundaries and verify suspected vulnerabilities; remediate confirmed findings when requested. | Automatic |
 | [`simplify-code`](skills/simplify-code/SKILL.md) | Simplify code in the files or directory the user names, including unchanged code, while preserving behavior and project conventions. | Automatic |
-| [`skill-research`](skills/skill-research/SKILL.md) | Run one research-and-improve round over a skill catalog: recheck known skill authors and platform docs, find newly published skills, verify each claim at a pinned revision, decide adopt, gap, or reject, edit the owning skills, and record the round. | By name |
+| [`skill-research`](skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
 | [`system-anatomy`](skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
 | [`to-spec`](skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
 | [`tune-tests`](skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
@@ -66,10 +66,16 @@ no Claude Code link.
 
 ## Research
 
+Run `$skill-research <URL> [more URLs]` in Codex or `/skill-research <URL> [more URLs]`
+in Claude Code to assess linked sources and apply justified local improvements. Add
+`assessment-only` for a report with proposed edits. The workflow checks supporting and
+contrary evidence; it may conclude that nothing should be adopted.
+
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
 - [2026-10-24: HumanLayer open source and catalog structure](docs/research/2026-10-24-humanlayer-open-source.md)
+- [2026-10-24: UX sources and URL workflow trial](docs/research/2026-10-24-ux-source-harvest.md)
 - [2026-10-23: Grok workflow research and manual pilot](docs/research/2026-10-23-grok-workflow-review.md)
 - [2026-10-23: motion studios](docs/research/2026-10-23-motion-studios.md)
 - [2026-10-23: content-factory repos](docs/research/2026-10-23-content-factory.md)

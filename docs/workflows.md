@@ -28,7 +28,7 @@ Codex; respect the catalog's harness restrictions.
 
 | Explicit request | Skill |
 | --- | --- |
-| Research and improve the catalog | [skill-research](../skills/skill-research/SKILL.md) |
+| Vet linked sources and harvest lessons, or research the whole catalog | [skill-research](../skills/skill-research/SKILL.md), with URLs for a focused assessment |
 | Audit and behavior-test an existing skill | [harden-skill](../skills/harden-skill/SKILL.md) |
 | Audit or update project docs | [docs-sync](../skills/docs-sync/SKILL.md) |
 | Review Java, React, or client/API integration | [review-java](../skills/review-java/SKILL.md), [review-react](../skills/review-react/SKILL.md), [review-integration](../skills/review-integration/SKILL.md) |

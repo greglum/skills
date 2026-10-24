@@ -47,9 +47,11 @@ Update the owning procedure, dated report, and indices together. Run the reposit
 checks and report static validity, behavioral evidence, automatic selection, installed state,
 and runtime results separately.
 
-The explicit `skill-research` workflow owns full catalog rounds. A focused article assessment
-can use this intake method without silently invoking that explicit-only skill or expanding
-into every registry author and platform.
+The explicit `skill-research` workflow accepts URLs for a focused assessment with independent
+web research, or runs a full catalog round without URLs. Use `$skill-research <URLs>` in
+Codex or `/skill-research <URLs>` in Claude Code. Add `assessment-only` to keep proposed
+skill edits in the report. A focused assessment does not expand into every registry author
+and platform. Other tasks can use the intake reference without invoking the explicit skill.
 
 ## Evaluate a tool separately from its ideas
 
