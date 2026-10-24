@@ -1,0 +1,88 @@
+# Curate the catalog
+
+Keep one canonical skill per distinct job, with dated research explaining why it changed.
+Use [the workflow map](workflows.md) to find an owner and [authoring](authoring.md) to edit it.
+The catalog distributes procedures for Claude Code and Codex; it does not manage their
+providers, permissions, accounts, or machines.
+
+## Keep packaging stable and navigation flexible
+
+The current flat `skills/<name>/` layout is an installation contract. The installer discovers
+those folders, the checker validates their names and local resources, and installed symlinks
+point into them. Each folder must work when installed alone. Group outcomes in documentation
+without moving those folders or introducing cross-skill resource dependencies.
+
+| Location | Owns | Keep out |
+| --- | --- | --- |
+| `README.md` | Entry points, complete skill list, install and validation instructions | Long assessments and duplicate procedures |
+| `docs/workflows.md` | Human navigation by outcome and stage | New execution policy or automatic invocation of explicit skills |
+| `docs/authoring.md` | Shared writing, packaging, and evaluation rules | Project recipes and dated source claims |
+| `docs/research/sources.md` | Index of dated assessments | A second copy of each assessment |
+| `docs/research/developers.md` | Source maintainers, dispositions, and refresh triggers | Popularity rankings or implied endorsement |
+| `docs/research/YYYY-MM-DD-topic.md` | Claims, source coverage, decisions, limits, and checks | Undated claims presented as current |
+| `skills/<name>/SKILL.md` | Trigger, working procedure, completion condition | Research history and machine configuration |
+| A skill's `references/`, `scripts/`, `assets/` | Conditional detail, repeatable operations, necessary output assets | Another skill's canonical implementation |
+
+A fresh catalog would still use self-contained bundles, with navigation by outcome and
+separate research history. The proportionate change is to add that navigation now. Physical
+category folders would break discovery and links while doing little for selection.
+
+Reconsider a generated index when maintaining the same metadata in several places causes
+observed drift. Reconsider install profiles when users have repeated, distinct install sets.
+Change the distribution layout only with a concrete consumer and an explicit migration plan.
+
+## Turn a source into a bounded decision
+
+Use the [source-intake procedure](../skills/skill-research/references/source-intake.md) for
+link coverage, primary-source checks, and evidence limits. Record the question, observation
+date, catalog revision, and unrelated local work before editing.
+
+For each candidate, choose **adopt**, **retain**, **gap**, or **reject**. An adoption names
+the owning file and the behavioral difference. A gap names a concrete need that no current
+owner covers. Retain and reject are useful outcomes.
+
+Check licenses at the pinned revision before adapting text or code, and retain required
+notices. A repository license does not license linked essays, videos, model weights, or media.
+Update the owning procedure, dated report, and indices together. Run the repository's required
+checks and report static validity, behavioral evidence, automatic selection, installed state,
+and runtime results separately.
+
+The explicit `skill-research` workflow owns full catalog rounds. A focused article assessment
+can use this intake method without silently invoking that explicit-only skill or expanding
+into every registry author and platform.
+
+## Evaluate a tool separately from its ideas
+
+Map the proposed tool's compute, development environment, harness, and coordination roles.
+Identify what current component it would replace and the specific missing capability. Prefer
+an existing extension point or a small owned change when that meets the need.
+
+For a proposed local fork, keep its motivation, upstream commit, patch owner, checks, installed
+artifact identity, update method, and rollback target together. An update candidate can be
+built and checked separately; replacing the running tool is a distinct action. Do not schedule
+upstream rebases or automatic replacements unless requested.
+
+For synchronization or remote control, trace content leaving the machine, destinations,
+credentials, retention/deletion, queued replay, and incoming commands. Analytics being off
+does not establish that prompts, task files, or working-tree diffs stay local. Disabled capture,
+logged-out state, and server-side revocation may have different effects. Record what source
+supports and what still needs runtime verification.
+
+Any later pilot should start with synthetic fixtures and an isolated target. Define success,
+cost, stop conditions, cleanup, and rollback before connecting a real repository. Compare
+accepted outcomes and review burden with the existing workflow; task counts and source
+availability alone do not establish value.
+
+## Maintain and retire deliberately
+
+Refresh when a relevant source, installed version, contract, or observed failure changes.
+Recheck affected conclusions rather than stamping a new date on an old report. Keep history
+dated and update the current owning procedure.
+
+Before renaming or removing a skill, inventory README and workflow links, harness metadata,
+references by name, installer behavior, installed symlinks, and any known required-skill
+consumers. Explain the replacement and migration. Preserve unrelated installed copies and
+local modifications. Never prune them merely to make the catalog look clean.
+
+The [HumanLayer assessment](research/2026-10-24-humanlayer-open-source.md) records the
+source-backed reasoning behind this structure and the practices deliberately not adopted.

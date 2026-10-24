@@ -1,7 +1,21 @@
 # Author registry
 
-One row per author reviewed in a research round, adopted or not. Update the row in the same
-change as a new review.
+Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
+when new evidence changes its disposition.
+
+## HumanLayer and source customization, October 24, 2026
+
+The [assessment](2026-10-24-humanlayer-open-source.md) records exact revisions, coverage,
+source licenses, and limits. These entries approve no installation or data connection.
+
+| Maintainer | Source | Disposition | Recheck trigger |
+| --- | --- | --- | --- |
+| Dex Horthy and HumanLayer | [Core](https://github.com/humanlayer/humanlayer), [Pi](https://github.com/humanlayer/humanlayer-pi), [OpenCode](https://github.com/humanlayer/humanlayer-opencode) | Adopt research/design/slice discipline; retain tool evaluation as a gap | Workflow, self-host, capture/replay, credentials, or approval contract changes |
+| AI That Works, Dex Horthy and Vaibhav Gupta | [Episode](https://www.youtube.com/watch?v=tGbjIvvYuHE) | Use four-layer vocabulary; retain bounded loops and measured evidence | Runnable implementation or measured outcomes replace proposals |
+| David Crawshaw and Philip Zeyliger | [Essay](https://blog.exe.dev/devtools-must-be-open-source), [Shelley](https://blog.exe.dev/customizing-shelley) | Adopt maintained patch identity and preview/update/rollback distinction | Actual customization or update target changes |
+| Bold Software | [Shelley](https://github.com/boldsoftware/shelley), [meat](https://github.com/boldsoftware/meat) | Document customization ownership; retain complete-diff review | Source-aware update or review-coverage contract changes |
+
+## Earlier source rounds
 
 | Author / repo | License | Last reviewed | Drawn on |
 |---|---|---|---|

@@ -21,6 +21,16 @@ finishes with the draft. Do not require a particular setup skill or invent track
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
+   When drawing on research, keep observed behavior separate from the proposed change. Carry
+   exact source pointers, revisions, and unresolved questions into the spec. Recheck facts
+   affected by changed source or requirements. For substantial changes, explain system
+   boundaries and contracts before code ownership; show only the views needed to settle a
+   decision. Divide implementation into independently verifiable outcomes when useful. A
+   phase must not depend on the next phase to establish its result. Update resolved sections
+   coherently instead of appending conflicting decisions. Existing user authority governs
+   continuation; an artifact's age or position never gives it authority over the user or
+   repository instructions. [Source and local departures](SOURCE.md).
+
 2. Plan tests. The default is no new tests: existing gates, types, and suites usually cover the change. Name a new or extended test only when it catches a likely, harmful failure that nothing else catches, deterministically and cheaply, and follow the repository's own test policy when it has one. Prefer extending the closest existing suite, table, or fixture. "No new tests" with the reason is a complete decision. For pruning or speeding up existing suites, use `tune-tests`.
 
 3. Write the spec using the template below. Publish only with user authority for the identified

@@ -38,6 +38,9 @@ Keep a state file outside the repository (the session scratchpad or a temp direc
 scope, lanes, their status, and every candidate's disposition. On resume, read it first and skip
 finished work.
 
+For an article, thread, video, or repository with supporting links, use
+[`references/source-intake.md`](references/source-intake.md) to bound and record coverage.
+
 Done when the state file names the base SHA, window, lanes, and the inherited queue.
 
 ## 2. Run read-only lanes

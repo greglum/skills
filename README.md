@@ -12,6 +12,10 @@ dry run before it changes anything.
 
 ## Skills
 
+Use the [workflow map](docs/workflows.md) to choose skills by outcome. The table below is the
+complete alphabetical catalog. See [curation](docs/curation.md) for source intake, ownership,
+maintenance, and the repository's structure.
+
 "Automatic" skills can be picked by the agent from their description. "By name" skills run
 only when you call them: `/name` in Claude Code, `$name` in Codex. Codex-only skills have
 generic names that could shadow a project's own Claude Code skills, so the installer gives them
@@ -65,6 +69,7 @@ no Claude Code link.
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-24: HumanLayer open source and catalog structure](docs/research/2026-10-24-humanlayer-open-source.md)
 - [2026-10-23: motion studios](docs/research/2026-10-23-motion-studios.md)
 - [2026-10-23: content-factory repos](docs/research/2026-10-23-content-factory.md)
 

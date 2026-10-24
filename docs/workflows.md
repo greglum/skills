@@ -1,0 +1,71 @@
+# Choose a workflow
+
+Start with the outcome below. The [alphabetical catalog](../README.md#skills) lists every
+skill and its invocation mode. This map suggests a path; it does not invoke skills or grant
+permission. Use the shortest path that resolves the task's uncertainty.
+
+| Outcome | Start here | Continue when needed | Completion evidence |
+| --- | --- | --- | --- |
+| Turn a conversation into buildable work | [to-spec](../skills/to-spec/SKILL.md) | Repository-owned implementation and checks | Scope, decisions, allowed choices, and observable acceptance |
+| Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement the selected improvement in its owner | Fixed rubric, source evidence, comparable measurements |
+| Understand and review a change | [guided-review](../skills/guided-review/SKILL.md) | [global-code-review](../skills/global-code-review/SKILL.md), or an explicit specialized review | Revision-bound reading path and independently checked findings |
+| Investigate a security boundary | [security-audit](../skills/security-audit/SKILL.md) | Repository remediation workflow when requested | Reproduction or concrete source proof, with unresolved limits |
+| Diagnose database behavior | [postgres-investigate](../skills/postgres-investigate/SKILL.md) | [reconcile-metric](../skills/reconcile-metric/SKILL.md) for disputed aggregates | Plans, locks, or source rows that explain the symptom |
+| Find related confirmed bugs | [find-bug-variants](../skills/find-bug-variants/SKILL.md) | Fix each confirmed owner | Bounded search, distinct defects, preserved contracts |
+| Simplify or prevent repeated mistakes | [simplify-code](../skills/simplify-code/SKILL.md) or [encode-correction](../skills/encode-correction/SKILL.md) | Existing behavior checks | Preserved behavior or a verified correction at its cause |
+| Build or improve a web surface | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md) | Running-app layout, focus, accessibility, and meaningful user actions |
+| Establish app verification | [app-verifier](../skills/app-verifier/SKILL.md) | The relevant design or behavior skill | Repeated launch and feature checks from the saved record |
+| Choose and build interface motion | [find-animation-opportunities](../skills/find-animation-opportunities/SKILL.md), then [animate](../skills/animate/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Real triggers, interruption, reduced motion, and measured cost |
+| Fix existing interface motion | [ui-motion](../skills/ui-motion/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | State continuity in the running application |
+| Make a film | [motion-film](../skills/motion-film/SKILL.md) | Its production and export references | Joined render, listening, export, and requested editable handoff |
+| Explain a system visually | [diagram-design](../skills/diagram-design/SKILL.md) or [system-anatomy](../skills/system-anatomy/SKILL.md) | Source and rendered-output checks | Accurate relationships and useful controls or exports |
+| Prepare source-backed writing | [extract-documents](../skills/extract-documents/SKILL.md), then [deslop](../skills/deslop/SKILL.md) when needed | Explicit distribution workflow for social drafts | Traceable claims and verified source locators |
+| Retrieve exact technical documentation | [find-docs](../skills/find-docs/SKILL.md) | Current repository implementation | Version-matched primary references |
+| Assess and refresh worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repository setup and checks | Preserved local work and verified base/revision identity |
+
+Explicit workflows require a named invocation. Use `/name` in Claude Code or `$name` in
+Codex; respect the catalog's harness restrictions.
+
+| Explicit request | Skill |
+| --- | --- |
+| Research and improve the catalog | [skill-research](../skills/skill-research/SKILL.md) |
+| Audit and behavior-test an existing skill | [harden-skill](../skills/harden-skill/SKILL.md) |
+| Audit or update project docs | [docs-sync](../skills/docs-sync/SKILL.md) |
+| Review Java, React, or client/API integration | [review-java](../skills/review-java/SKILL.md), [review-react](../skills/review-react/SKILL.md), [review-integration](../skills/review-integration/SKILL.md) |
+| Audit tests or comments | [tune-tests](../skills/tune-tests/SKILL.md), [prune-comments](../skills/prune-comments/SKILL.md) |
+| Run the full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
+| Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
+| Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
+| Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md), with authority for the identified destination |
+
+## Carry evidence between stages
+
+For substantial work, keep observed behavior, proposed changes, and completed checks distinct
+in the existing task record. A small fix can keep these in one short record. A large change
+may need research and design artifacts. Neither requires a new workflow service.
+
+```mermaid
+flowchart LR
+    A[Question and named sources] --> B[Observed behavior and uncertainty]
+    B --> C[Design and acceptance]
+    C --> D[Small verifiable slice]
+    D --> E[Checks tied to revision]
+    E --> F[Review and authorized delivery]
+    E -->|Mismatch| B
+```
+
+Pass the original objective, source revision, artifact paths, resolved decisions, open
+questions, authority, and next action. Recheck affected facts when source or requirements
+change. A checked box or model summary alone does not establish completion.
+
+Repository instructions and the user's decisions govern the work. A newer plan cannot
+override either. Continue already authorized steps; ask only for a missing material decision,
+access, or action authority.
+
+## Where knowledge belongs
+
+- [Authoring](authoring.md): how to write a reusable skill.
+- [Curation](curation.md): source intake, ownership, maintenance, and repository structure.
+- [Research index](research/sources.md): dated assessments and their limitations.
+- Project setup, commands, fixtures, and release gates: the owning project's documentation.
+- Personal machine settings and credentials: outside this portable catalog.

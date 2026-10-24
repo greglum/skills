@@ -6,6 +6,9 @@ output. Cut every line that would not change what the agent does. For a full aud
 
 ## Rules
 
+Use [the workflow map](workflows.md) to find an existing owner before adding a skill.
+[Curation](curation.md) defines source intake, knowledge ownership, and layout changes.
+
 1. **The description triggers.** A harness uses the skill's name and description for initial
    selection. Front-load the job and its distinct use cases. Codex can shorten descriptions
    or omit entries within its metadata budget; a length pass does not prove full disclosure.
