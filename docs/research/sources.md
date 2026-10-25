@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Content skills build
+
+[Build record](2026-10-25-content-skills.md). Built `social-research` and
+`repurpose-long-video` from the content-factory gaps, with two independent reviews and one
+run per skill beside a no-skill control. No live collection, render, or reframe trial.
+
 ## 2026-10-25: Eight code-film repositories
 
 [Refresh and comparison](2026-10-25-eight-video-repositories.md). All eight entrypoints and

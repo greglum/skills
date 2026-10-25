@@ -42,6 +42,9 @@ not spawn workers and ran skill and control itself, control first.
 
 ## Gaps and rejected
 
+Both gaps below were built on 2026-10-25; see the
+[content skills record](2026-10-25-content-skills.md).
+
 - **Gap `social-research`** (automatic, vendor-neutral): lift against each account's median,
   raw metrics kept, confidence by sample size, URL and exact quote per claim, scraped text as
   untrusted data, official APIs or exports first, paid calls need a cost line and approval, no

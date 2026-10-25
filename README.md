@@ -49,6 +49,7 @@ no Claude Code link.
 | [`prune-comments`](skills/prune-comments/SKILL.md) | Audit or prune redundant and stale code comments, and investigate the workarounds they describe. | By name |
 | [`reconcile-metric`](skills/reconcile-metric/SKILL.md) | Trace a disputed dashboard number or aggregate to its definition and source records, then reconcile it independently. | Automatic |
 | [`refresh-worktrees`](skills/refresh-worktrees/SKILL.md) | Assess Git worktrees against an identified base and refresh authorized clean worktrees without losing local work. | Automatic |
+| [`repurpose-long-video`](skills/repurpose-long-video/SKILL.md) | Cut short vertical clips from a long video you own or have licensed: sentence-snapped candidates, overlap suppression, context checks, reframing, and a per-clip edit list. | Automatic |
 | [`review-animations`](skills/review-animations/SKILL.md) | Review web animation and motion code, in a diff or a named surface, against a strict craft bar: purpose, frequency, timing, origin, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](skills/review-integration/SKILL.md) | Review client-API integration for wire-contract mismatches, transformation costs, validation, and error handling. | By name |
 | [`review-java`](skills/review-java/SKILL.md) | Review Java source for correctness, resource ownership, concurrency, API contracts, and maintenance problems. | By name |
@@ -59,6 +60,7 @@ no Claude Code link.
 | [`security-audit`](skills/security-audit/SKILL.md) | Audit a repository's security boundaries and verify suspected vulnerabilities; remediate confirmed findings when requested. | Automatic |
 | [`simplify-code`](skills/simplify-code/SKILL.md) | Simplify code in the files or directory the user names, including unchanged code, while preserving behavior and project conventions. | Automatic |
 | [`skill-research`](skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
+| [`social-research`](skills/social-research/SKILL.md) | Research other accounts' public posts and comment threads: per-account outlier lift, sourced audience questions, and a dated evidence record. | Automatic |
 | [`system-anatomy`](skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
 | [`to-spec`](skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
 | [`tune-tests`](skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
@@ -76,6 +78,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Content skills: social research and long-video clips](docs/research/2026-10-25-content-skills.md)
 - [2026-10-25: Eight code-film repos, refinements and tooling gaps](docs/research/2026-10-25-eight-video-repositories.md)
 - [2026-10-25: Native diagram tooling and functional-gap research](docs/research/2026-10-25-diagram-machinery.md)
 - [2026-10-25: Owned content marketing workflow and pilot](docs/research/2026-10-25-content-marketing.md)

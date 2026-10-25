@@ -3,6 +3,13 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Content skills sources, October 25, 2026
+
+[Build record](2026-10-25-content-skills.md). ScrapeCreators (64ba7b4, MIT) and Brandon Chin's
+youtube-outliers (e353727, MIT) informed `social-research`; Anil Matcha's AI YouTube Shorts
+Generator (70c5fa9, MIT) informed `repurpose-long-video`. Ideas restated, no code copied.
+Recheck when an upstream changes its scoring or selection method.
+
 ## Eight code-film sources, October 25, 2026
 
 The [eight-repository author registry](eight-video-developers.md) links each maintainer,
