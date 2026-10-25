@@ -11,6 +11,12 @@ color roles, camera behavior, object continuity, texture and sound. Separate the
 from the film's actual story, data and assets. Compare a few contrasting treatments for an open
 brief; keep the existing treatment for a scoped update.
 
+For a reusable style handoff, keep its visual rules separate from the example film's story,
+shots and cue times. Record the base revision and intentional changes with a rendered example
+and rebuildable source. Keep user variants outside an upstream library's update path; review
+base changes before incorporating them. Prove reuse with different content through a short
+moving section that exercises the style's defining treatment.
+
 For a gallery case, inspect the original creator's sequence and available source alongside the
 prompt. Record whether it is an original, remake, partial prompt, sampled stills or full moving
 clip, and whether it mixes code with generated footage or audio. Nine sampled frames cannot
@@ -61,8 +67,10 @@ actor can be re-staged without deforming its face or losing a prop.
 Write acting beats around intent, anticipation, action and response. A list of expressions
 does not establish acting, anatomy, lip synchronization or continuity. Fix the random seed
 and noise behavior for hand-drawn motion; deliberate line variation should not make eyes,
-limbs or held objects detach. Review blinks, gaze, silhouette, occlusion and expression
-transitions between poses, not just the pose sheet.
+limbs or held objects detach. Key each actor's procedural variation by stable actor and part
+identity, rather than draw order. Check that a second actor entering or leaving does not
+change a held character's texture or expression unintentionally. Review blinks, gaze, silhouette,
+occlusion and expression transitions between poses, not just the pose sheet.
 
 Flow a pose through its keys on a monotone curve that never overshoots a key; easing in and
 out of every key stops the character at each one. While a character is on screen, give it a

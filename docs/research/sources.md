@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Eight code-film repositories
+
+[Refresh and comparison](2026-10-25-eight-video-repositories.md). All eight entrypoints and
+pinned README/license paths checked, with selected renderer and rig implementation reads.
+Refined reusable-style handoffs and stable actor seeds in motion-film. Style/render/audio,
+rig and lyric-analysis machinery remain explicit gaps. No installation or rendered trial.
+
 ## 2026-10-25: Native diagram machinery and capability gaps
 
 [Implementation and correction](2026-10-25-diagram-machinery.md). Direct user feedback corrected

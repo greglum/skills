@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Eight code-film sources, October 25, 2026
+
+The [eight-repository author registry](eight-video-developers.md) links each maintainer,
+disposition and recheck trigger to the [assessment](2026-10-25-eight-video-repositories.md).
+
 ## Owned marketing and Portlock sources, October 25, 2026
 
 The [marketing source registry](marketing-developers.md) records reviewed maintainers,

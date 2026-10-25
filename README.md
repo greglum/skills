@@ -76,6 +76,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Eight code-film repos, refinements and tooling gaps](docs/research/2026-10-25-eight-video-repositories.md)
 - [2026-10-25: Native diagram tooling and functional-gap research](docs/research/2026-10-25-diagram-machinery.md)
 - [2026-10-25: Owned content marketing workflow and pilot](docs/research/2026-10-25-content-marketing.md)
 - [2026-10-25: Portlock outlier scoring, exports and capability gaps](docs/research/2026-10-25-portlock-youtube-ideas.md)

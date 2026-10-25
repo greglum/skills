@@ -1,5 +1,21 @@
 # Sources and adaptation
 
+## October 25 eight-repository refresh
+
+The reusable-style and actor-seed refinements in [genre direction](genres.md) are original
+wording informed by LemoLab's
+[MY-STYLES.md](https://github.com/lemomo-ai/lemo-opuscar/blob/413a6bd6d78ebd3bdd5abaec9538a26867f890df/MY-STYLES.md)
+(MIT code/docs; media and third-party exceptions differ), and John Heibel's
+[clawd.js](https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/src/clawd.js)
+(MIT). The latter's `boilKey` defaults to call order and its comments identify the changing-cast
+case. Independent [Remotion flickering guidance](https://www.remotion.dev/docs/flickering),
+sections Multi-threading issue and Why Remotion works this way, corroborates frame-order
+independence; observed October 25, 2026, living page, reuse rights not established.
+No upstream code, prompts, characters or media copied. These procedural refinements do not
+bundle a style library, rig or renderer. Recheck when the base style, actor identity scheme,
+render sampling or handoff contract changes. Paired behavioral evaluation and film rendering
+were not run.
+
 ## October 25 data-to-film review
 
 The data check in step 2 is original guidance informed by Francesco's
