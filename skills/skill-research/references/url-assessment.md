@@ -15,6 +15,8 @@ catalog first and ask only when the remaining choice affects where edits belong.
 Read every seed in full where accessible. Use [source intake](source-intake.md) to inventory
 substantive outbound links, follow evidence dependencies, and record access limits. For
 multiple seeds, deduplicate shared evidence while keeping each seed's coverage visible.
+For X posts or Articles, follow the [X recovery sequence](source-intake.md#x-post-and-article-recovery)
+before declaring the source unavailable after a reader failure.
 If a seed cannot be recovered through an available browser or official copy, mark it
 UNAVAILABLE; snippets and summaries cannot establish a full review.
 

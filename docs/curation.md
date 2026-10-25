@@ -36,6 +36,8 @@ Change the distribution layout only with a concrete consumer and an explicit mig
 Use the [source-intake procedure](../skills/skill-research/references/source-intake.md) for
 link coverage, primary-source checks, and evidence limits. Record the question, observation
 date, catalog revision, and unrelated local work before editing.
+For blocked X posts or Articles, that reference owns the
+[browser recovery sequence](../skills/skill-research/references/source-intake.md#x-post-and-article-recovery).
 
 For each candidate, choose **adopt**, **retain**, **gap**, or **reject**. An adoption names
 the owning file and the behavioral difference. A gap names a missing or partial capability,

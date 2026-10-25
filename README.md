@@ -78,6 +78,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Thorsten Ball agent workflow and X article recovery](docs/research/2026-10-25-thorsten-agent-workflow.md)
 - [2026-10-25: Content skills: social research and long-video clips](docs/research/2026-10-25-content-skills.md)
 - [2026-10-25: Eight code-film repos, refinements and tooling gaps](docs/research/2026-10-25-eight-video-repositories.md)
 - [2026-10-25: Native diagram tooling and functional-gap research](docs/research/2026-10-25-diagram-machinery.md)

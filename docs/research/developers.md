@@ -3,6 +3,12 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+
+## Agent workflow and source recovery, October 25, 2026
+
+The [workflow source registry](thorsten-agent-developers.md) records the reviewed authors,
+dispositions and recheck triggers for the [assessment](2026-10-25-thorsten-agent-workflow.md).
+
 ## Content skills sources, October 25, 2026
 
 [Build record](2026-10-25-content-skills.md). ScrapeCreators (64ba7b4, MIT) and Brandon Chin's

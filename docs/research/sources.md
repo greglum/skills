@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+
+## 2026-10-25: Thorsten Ball and X article recovery
+
+[Assessment](2026-10-25-thorsten-agent-workflow.md). Read the full primary Article in the
+browser after a web-reader 403 and checked eight corroborating primary pages. Retained
+qualified outcome/evaluation guidance; rejected blanket model, review and context rules.
+Documented the established X recovery path and its evidence limits at the shared intake
+owner. Two tooling gaps remain; no installation or paired evaluation.
 ## 2026-10-25: Content skills build
 
 [Build record](2026-10-25-content-skills.md). Built `social-research` and
