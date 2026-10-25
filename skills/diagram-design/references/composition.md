@@ -89,6 +89,6 @@ verification. No single style is professional for every audience.
 This original local guidance extends the source-grounded procedure using the
 [Diagram Design reference](fidelity.md#provenance), the source systems linked in the
 [visual profile](visual-profile.md), and a user review of the first clinical
-application diagrams. The missing behavior was visual composition and critique, not another
-renderer. No upstream templates or assets were copied. Recheck the guidance when a different
+application diagrams. This reference owns visual composition and critique; interactive graph
+machinery lives in its own reference. No upstream templates or assets were copied. Recheck when a different
 diagram type or audience exposes a concrete readability or semantic failure.

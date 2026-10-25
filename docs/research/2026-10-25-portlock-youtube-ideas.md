@@ -179,6 +179,10 @@ its service dependency and heuristic model; it is not installed or endorsed here
 The later user-authorized build addresses owned-project marketing, not competitor collection.
 Its [implementation record](2026-10-25-content-marketing.md) carries the revised local coverage,
 acceptance checks and delivery authority. Competitor collection remains a separate gap.
+Acceptance for that gap: malformed or partial input cannot masquerade as a clean empty
+scan; totals are computed before display caps; timestamps and exclusions survive exports;
+notes cover every candidate exactly once; heuristic estimates remain labeled; and render
+retries spend no credits.
 
 ## Validation and remaining work
 

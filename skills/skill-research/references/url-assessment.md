@@ -58,13 +58,19 @@ and the report separates what the source claims from what we verified or inferre
 
 ## 3. Decide value and apply within scope
 
+For a source that supplies tooling, first run the
+[capability comparison](capability-comparison.md). Inspect local implementation alongside the
+source's working parts. Name material functional advantages and missing machinery explicitly;
+procedural overlap or absent comparative benchmarks cannot establish feature parity.
+
 Map each lesson to the actual catalog and a concrete failure or workflow need. Choose
 **adopt**, **retain**, **gap**, or **reject**, using the [main skill's adoption bar](../SKILL.md#4-decide-each-candidate).
 Run the main skill's refinement pass before calling a lesson already covered or concluding
 no changes. Retain only after checking whether the owning text needs a supported correction,
 clarification, cleanup or reference update. A useful idea can still be too costly or irrelevant.
-Hold plausible but unproven benefits as gaps with a bounded evaluation, rather than
-permanent instructions or claims of measured improvement.
+Separate documented feature existence from unproven quality or performance benefits. Keep useful
+missing functions as actionable gaps; build justified bounded improvements within authorized
+local harvest, and name the dependency or decision that blocks larger work.
 
 For an adoption, name the owner, behavioral difference, evidence, expected benefit, maintenance
 cost, and smallest sufficient check. Extend the canonical owner before creating a skill.

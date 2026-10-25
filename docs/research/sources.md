@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Native diagram machinery and capability gaps
+
+[Implementation and correction](2026-10-25-diagram-machinery.md). Direct user feedback corrected
+the Archify assessment's understated functional gap. Added our own validated graph renderer,
+standalone viewer, search, reach/route tracing, comparison and PNG/SVG export. Research now
+compares implementation evidence separately from procedural coverage. No upstream runtime imported.
+
 ## 2026-10-25: Owned content marketing
 
 [Implementation and pilot](2026-10-25-content-marketing.md). Built a portable offline skill

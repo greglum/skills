@@ -1,8 +1,9 @@
 ---
 name: skill-research
 description: >-
-  Vet linked articles, threads, videos, or repositories with independent web research and
-  harvest supported lessons into a skill catalog, or run a catalog-wide research round.
+  Vet linked articles, threads, videos, or repositories with independent web research,
+  identify functional gaps, and build supported improvements into custom skills and tooling,
+  or run a catalog-wide research round.
   Invoke /skill-research or $skill-research with URLs, a focus, skills, or a date window.
   To audit and evidence-test one skill, use harden-skill instead.
 disable-model-invocation: true
@@ -16,8 +17,8 @@ Invocation guard: run this workflow when the user explicitly invokes `/skill-res
 how to invoke it. Preserve action authority already supplied in the session.
 
 A round turns outside sources into supported catalog improvements and one dated record.
-Apply every justified improvement within scope, including small refinements, corrections,
-cleanup and navigation fixes. The record preserves the evidence; it does not replace edits.
+Apply justified improvements within scope, including missing functional machinery as well as
+refinements, corrections and navigation fixes. The record preserves the evidence; it does not replace edits.
 Work the steps in order. Report a blocker or an urgent finding (a security issue, a broken
 skill) as soon as you find it, not at the end.
 
@@ -27,7 +28,7 @@ skill) as soon as you find it, not at the end.
   [`references/url-assessment.md`](references/url-assessment.md) instead of steps 1-7 below.
   This does not start the four catalog lanes unless the user also requests a full sweep.
 - **Scope** (optional): assessment-only or local harvest. Default: assess and apply justified
-  local skill/documentation edits. Preserve a user's narrower scope.
+  local skill, documentation and bounded tooling changes. Preserve a user's narrower scope.
 - **Focus** (optional): `authors`, `new`, `platform`, `history`, or named skills. Default: all
   four lanes over the whole catalog when no URLs are supplied.
 - **Window** (optional): default is from the newest dated section of the source index to today.
@@ -75,17 +76,23 @@ Done when every candidate you might adopt has a primary-source check recorded in
 
 ## 4. Decide each candidate
 
+For sources that deliver tools or artifacts, use
+[capability comparison](references/capability-comparison.md) before judging coverage. Trace
+what each side actually ships and can do; instructions to perform or verify a feature do not
+implement it. Lead with useful functional gaps, even when procedural guidance already overlaps.
+
 Before marking a lesson retained or concluding no changes, inspect its owning text for
 partial coverage, unclear wording, stale facts or links, duplication, and missing reference
 routing. Broad coverage does not establish that the owner needs no refinement. Apply supported
 small fixes; do not require a new capability, a broken workflow, or a large benefit. For each
 fix, name the concrete improvement and evidence. Do not add rules or links merely to make a diff.
 
-Give every candidate exactly one disposition: **adopt** (edit an owner now), **gap** (a missing
-skill, held for a later build), **retain** (already covered; name where), or **reject** (say
+Give every candidate exactly one disposition: **adopt** (extend an owner now), **gap** (missing
+or partial capability with an owner, acceptance checks and next action), **retain** (already
+covered at the stated scope; name implementation or procedural evidence), or **reject** (say
 why). Adopt only when all hold:
 
-- it names the target skill and the line or section that changes;
+- it names the target skill or bundled tool and the behavior that changes;
 - it records source identity and reuse rights, and the idea is restated, never copied;
   pin code to a revision and license; identify living pages by URL, author, observation date,
   and section, with unknown reuse rights stated;
@@ -107,7 +114,9 @@ Done when every candidate in the state file has one disposition and a reason.
 
 ## 5. Edit the owners
 
-Make each adopted change in its owning file. Prefer cutting or replacing text over adding it.
+Implement each adoption in its owner, including bundled code and assets when repeatable
+behavior needs them. Small prose edits do not close a functional gap. Exercise the complete
+changed path; record any remaining gap explicitly. Prefer cutting or replacing text over adding it.
 A condensing edit keeps every guard, scope word, and quantifier it touches. When an edit
 replaces or reverses a rule, search every skill and the authoring guide for the old rule and
 fix each contradiction in the same change. Run the catalog checker and the bundled tests.

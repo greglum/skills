@@ -40,8 +40,8 @@ This original refinement draws on Archify's
 and [viewer contract](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/viewer/README.md#export-contract),
 observed October 25, 2026, under its
 [MIT license](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/LICENSE).
-No renderer or runtime is bundled. Recheck those contracts before using a different viewer
-or changing export behavior.
+The local implementation is documented in [interactive graphs](interactive-graphs.md).
+Recheck a viewer's actual contracts before relying on different selection or export behavior.
 
 ## Provenance
 
@@ -54,7 +54,7 @@ names copyright 2025 Cathryn Lavery.
 
 Adopted ideas: semantic fidelity, overview/detail splits, transformation ledgers, stable
 identities, and verification of the delivered export. Local departures: compact procedures,
-project-owned design choices, offline static defaults, and no shared profiles or bundled
-rendering stack. Recheck the source and full dependency licenses before copying upstream
+project-owned design choices, offline defaults, no shared profiles and an original local graph
+renderer rather than imported upstream runtime. Recheck source and dependency licenses before copying upstream
 material or adding imports, motion, remote assets, or executable helpers. Popularity and the
 upstream pin are provenance, not evidence that a generated artifact passed validation.

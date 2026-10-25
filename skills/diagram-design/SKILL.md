@@ -1,7 +1,7 @@
 ---
 name: diagram-design
-description: Create source-grounded architecture, data-flow, and before/after diagrams for repository documentation or presentations, with checked fidelity and durable exports. Use Mermaid for small Markdown graphs, existing FigJam tools for editable boards, and plotting tools for statistical charts.
-compatibility: Requires access to the source being explained and file-writing tools. Browser or renderer access is needed for layout, contrast, and export verification; use installed project tools and report unavailable checks. No dependency installation, remote fonts, or shared profile writes are required.
+description: Create source-grounded system diagrams and standalone interactive node maps with search, upstream/downstream tracing, route inspection, before/after comparison, and PNG/SVG export. Use Mermaid for small Markdown diagrams, existing FigJam tools for editable boards, and plotting tools for statistical charts.
+compatibility: Bundled interactive graph generation requires Node.js 18 or later; no runtime packages or network access. PNG/SVG downloads need a browser. Source access and rendering tools are needed for fidelity, layout and export proof. Static Mermaid/SVG remains available when the bundled renderer is unsuitable.
 ---
 
 # Diagram design
@@ -9,8 +9,9 @@ compatibility: Requires access to the source being explained and file-writing to
 Deliver diagrams that answer a reader's question and survive outside the conversation.
 Use the simplest existing repository format that serves that question. Prefer a small
 Mermaid graph when Markdown is sufficient; use static SVG or HTML with inline SVG when
-publication layout needs more control. Keep charts, editable FigJam boards, interactive
-exploration, and motion with their existing tools or skills.
+publication layout needs more control. For searchable node maps, tracing or version comparison,
+use the [bundled interactive graph tooling](references/interactive-graphs.md). Keep charts,
+editable FigJam boards, spatial anatomy and timeline films with their existing tools or skills.
 
 ## 1. Ground the story
 
@@ -79,6 +80,10 @@ Reuse the project's design tokens, terminology, and diagram conventions. If none
 use a restrained palette and system fonts. Work in the requested repository documentation
 location, preserve unrelated files, and add relative links from the relevant docs index.
 Keep the editable source with its requested exports; do not overwrite source with an export.
+
+For interactive node maps, follow [interactive graph authoring](references/interactive-graphs.md).
+The bundled renderer owns its trusted local controls. Treat authored labels, details and source
+locators as inert data; this branch does not allow arbitrary scripts or remote resources.
 
 For static HTML/SVG, use local assets and system or approved local fonts. Keep the artifact
 inert, with no executable scripts, external resource loads, or imported action links.

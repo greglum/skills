@@ -15,7 +15,10 @@
   evidence, and mark the claim unverified until a primary source confirms it.
 - **Privacy.** Search queries and fetches carry only public, generic terms: no repository
   content, private names, paths, or URLs.
-- **Base-model check.** For each idea, say whether a capable model would do it unprompted. If
+- **Capability check.** For tools and artifacts, return source/local implementation evidence
+  using [capability comparison](capability-comparison.md). A model's ability to build a feature
+  on demand does not establish that our skill already supplies reusable machinery.
+- **Base-model check.** For each procedural idea, say whether a capable model would do it unprompted. If
   yes, mark it "likely no-op". Still report it when a miss would be a mandatory failure (scope,
   preservation, destructive action, authority, security); the parent decides.
 

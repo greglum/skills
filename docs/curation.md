@@ -38,8 +38,8 @@ link coverage, primary-source checks, and evidence limits. Record the question, 
 date, catalog revision, and unrelated local work before editing.
 
 For each candidate, choose **adopt**, **retain**, **gap**, or **reject**. An adoption names
-the owning file and the behavioral difference. A gap names a concrete need that no current
-owner covers. Retain and reject are useful outcomes.
+the owning file and the behavioral difference. A gap names a missing or partial capability,
+its responsible owner, acceptance checks and next action. Retain and reject are useful outcomes.
 
 Check licenses at the pinned revision before adapting text or code, and retain required
 notices. A repository license does not license linked essays, videos, model weights, or media.
@@ -58,6 +58,10 @@ and platform. Other tasks can use the intake reference without invoking the expl
 Map the proposed tool's compute, development environment, harness, and coordination roles.
 Identify what current component it would replace and the specific missing capability. Prefer
 an existing extension point or a small owned change when that meets the need.
+Use the research workflow's [capability comparison](../skills/skill-research/references/capability-comparison.md)
+to distinguish runnable local machinery from guidance. Extend custom skills and bundled tools
+when that is the user's goal. Functional advantages remain findings even without comparative
+quality or speed measurements.
 
 For a proposed local fork, keep its motivation, upstream commit, patch owner, checks, installed
 artifact identity, update method, and rollback target together. An update candidate can be

@@ -31,7 +31,7 @@ no Claude Code link.
 | [`create-pr`](skills/create-pr/SKILL.md) | Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. | By name, Codex only |
 | [`deslop`](skills/deslop/SKILL.md) | Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). | Automatic |
 | [`deslop-ui`](skills/deslop-ui/SKILL.md) | Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. | Automatic |
-| [`diagram-design`](skills/diagram-design/SKILL.md) | Create source-grounded architecture, data-flow, and before/after diagrams for repository documentation or presentations, with checked fidelity and durable exports. | Automatic |
+| [`diagram-design`](skills/diagram-design/SKILL.md) | Create static diagrams or standalone node maps with search, directional tracing, before/after comparison and PNG/SVG export. | Automatic |
 | [`distribution-draft`](skills/distribution-draft/SKILL.md) | Turn content you own into LinkedIn and X drafts, traced to the source and checked against a used-source ledger, held for your accept, edit, revise, or drop. Never posts. | By name |
 | [`docs-sync`](skills/docs-sync/SKILL.md) | Audit or update project documentation against current code and commands. | By name |
 | [`encode-correction`](skills/encode-correction/SKILL.md) | Prevent repeated agent mistakes by finding their source in history or user corrections, then changing the owning architecture, types, or checks. | Automatic |
@@ -70,11 +70,13 @@ no Claude Code link.
 Run `$skill-research <URL> [more URLs]` in Codex or `/skill-research <URL> [more URLs]`
 in Claude Code to assess linked sources and apply justified local improvements. Add
 `assessment-only` for a report with proposed edits. The workflow checks supporting and
-contrary evidence; it may conclude that nothing should be adopted.
+contrary evidence and compares actual source/local capabilities. Useful gaps can lead to
+custom skill code and assets, not only prose changes. It may conclude that nothing should be adopted.
 
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Native diagram tooling and functional-gap research](docs/research/2026-10-25-diagram-machinery.md)
 - [2026-10-25: Owned content marketing workflow and pilot](docs/research/2026-10-25-content-marketing.md)
 - [2026-10-25: Portlock outlier scoring, exports and capability gaps](docs/research/2026-10-25-portlock-youtube-ideas.md)
 - [2026-10-25: KyzoroX dev-team stack and scanner boundaries](docs/research/2026-10-25-kyzorox-dev-team.md)
@@ -153,6 +155,9 @@ for d in skills/*/scripts; do
   ls "$d"/test_*.py >/dev/null 2>&1 && python3 -m unittest discover -s "$d" -p 'test_*.py'
 done
 ```
+
+The diagram contract suite also requires Node.js 18+. Its optional real-browser checker uses
+an existing Playwright/Chrome installation; see [interactive graph checks](skills/diagram-design/references/interactive-graphs.md#export-and-prove).
 
 `check.py` checks each skill's frontmatter, name, description length, invocation settings,
 links that stay inside the skill folder, em dashes in prose, and machine-specific paths and

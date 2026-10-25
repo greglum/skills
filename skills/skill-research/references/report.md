@@ -8,6 +8,9 @@ Write one dated file, `YYYY-MM-DD-<topic>.md`, beside the other round reports. S
 2. **Method and limits.** How sources were read, blocked hosts, what counts as recency, and what
    was not run.
 3. **Sources.** One row each: URL, pinned SHA, date, license, idea in our words, disposition.
+   For tools/artifacts, include the source/local capability matrix, implementation versus
+   instruction-only coverage, functional advantages and actionable gaps. State which missing
+   functions were built and which still need work; procedural edits do not imply feature parity.
 4. **Applied changes.** Owner file, the change, the failure it prevents, the source, and the
    proof (checker, blind run with control, or untested). Include minor refinements and cleanup;
    for zero adoptions, name the owners checked and why no supported fix remained.
