@@ -6,7 +6,7 @@ function svgSnapshot() {
   svg.querySelectorAll('[tabindex], [role="button"]').forEach(node => {
     node.removeAttribute('tabindex'); node.removeAttribute('role'); node.removeAttribute('aria-pressed');
   });
-  svg.querySelector('[data-view-state]').textContent = `${state.snapshot === 'before' ? 'Before' : 'After'} · ${describeSelection()}`;
+  setViewState(svg, `${state.snapshot === 'before' ? 'Before' : 'After'} · ${describeSelection()}`);
   return new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
 }
 

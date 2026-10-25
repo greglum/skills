@@ -113,6 +113,14 @@ try {
     const targets = await page.locator('#tools button, #tools input, #tools select').evaluateAll(items =>
       items.filter(item => item.getBoundingClientRect().height < 44).map(item => item.id));
     assert.deepEqual(targets, []);
+    if (width === 390) {
+      await page.locator('#components button[data-select-node="exports"]').click();
+      assert.equal(await page.evaluate(() => {
+        const selected = document.activeElement;
+        const bounds = selected.getBoundingClientRect();
+        return selected.dataset.selectNode === 'exports' && bounds.top >= 0 && bounds.bottom <= innerHeight;
+      }), true);
+    }
   }
   await page.screenshot({ path: join(output, 'mobile.png'), fullPage: true });
   checks.geometry = 'PASS actual SVG text bounds, text/essential-stroke contrast, 1440/390 page overflow and 44px controls';
@@ -157,6 +165,29 @@ try {
   assert.match(await page.locator('#inspection').innerText(), /<img src=/);
   assert.equal(await page.locator('#inspection img, #inspection a, body > img').count(), 0);
   assert.equal(await page.evaluate(() => Boolean(window.compromised)), false);
+  const longLabels = structuredClone(input);
+  longLabels.nodes[0].label = 'Authorization service authorization service authorization service';
+  longLabels.nodes[1].label = 'Authentication router authentication router authentication router';
+  const longPath = join(output, 'long-labels.html');
+  await writeFile(longPath, await buildHtml(validateGraph(longLabels)));
+  await page.goto(pathToFileURL(longPath).href);
+  await page.locator('#components button[data-select-node="source"]').click();
+  await page.locator('#target').selectOption('model');
+  await page.locator('#route').click();
+  assert.equal(await page.locator('[data-view-state]').evaluate(text => {
+    const bounds = text.getBBox(), view = text.ownerSVGElement.viewBox.baseVal;
+    return bounds.x >= 0 && bounds.x + bounds.width <= view.width && bounds.y + bounds.height < 160;
+  }), true);
+  const longDownload = page.waitForEvent('download');
+  await page.locator('#svg-export').click();
+  const exportedCaption = await longDownload;
+  await exportedCaption.saveAs(join(output, 'long-labels.svg'));
+  await page.goto(pathToFileURL(join(output, 'long-labels.svg')).href);
+  assert.equal(await page.locator('[data-view-state]').evaluate(text => {
+    const bounds = text.getBBox(), view = text.ownerSVGElement.viewBox.baseVal;
+    return bounds.x >= 0 && bounds.x + bounds.width <= view.width && bounds.y + bounds.height < 160;
+  }), true);
+  checks.reviewRegressions = 'PASS visible mobile keyboard focus and complete wrapped route captions in viewer/export';
   assert.deepEqual(requests, []); assert.deepEqual(errors, []);
   checks.safety = 'PASS offline requests, no-script fallback and inert hostile text in a real browser';
   const evidence = { checks, source: after.revision, errors, requests };

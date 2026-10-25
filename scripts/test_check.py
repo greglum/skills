@@ -118,6 +118,7 @@ class BundleChecks(unittest.TestCase):
         self.assertIn("skipped", notice)
         names.write_text("# comment\nAcme Health\n")
         self.write_skill(body="Built for ACME HEALTH.\nAcmeHealthy is a different word.\n")
+        (self.skill / ".git").write_text("gitdir: /local/ACME HEALTH/metadata\n")
         errors, notice = check_private_names(names, self.skill)
         self.assertIsNone(notice)
         self.assertEqual(len(errors), 1)

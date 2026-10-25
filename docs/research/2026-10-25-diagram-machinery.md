@@ -178,3 +178,45 @@ completed the checks. No browser security setting or repository gate was changed
 Blind/control skill-effectiveness and the cross-browser limits above remain unrun. These
 are limits on claims, not failing local delivery checks. The pull request and Git history
 record CI and merge results; this report does not infer them from local validation.
+
+## Review and delivery closeout, October 25, 2026
+
+The user authorized review, revision and merge for this work. Review used the global coding
+standards plus catalog authoring rules and the conversation's functional requirements. The
+release candidate was isolated on current `origin/main`,
+`69e70a096beafa6bc3c33f5c72cddd31edb0c48d`. Concurrent content-marketing changes were retained;
+local Portlock and motion-film edits were excluded from this change.
+
+Review fixed two observable defects: component-list selection could scroll focused controls
+out of view on mobile, and long route captions could overflow the SVG/export heading. Selection
+now scrolls the graph container locally; shared caption rendering wraps measured text in both
+the live view and exported SVG. Browser regressions check visible mobile focus and complete
+long captions. Both fixes preserve model meaning and the requested export dimensions.
+
+A required catalog check also exposed a Git-worktree metadata false positive. Its existing
+Git-data exclusion covered directories but not the `.git` pointer file. The scanner now skips
+that metadata file while retaining checks over skill content. The closest private-name test
+was extended; a negative control against the previous scanner fails exactly that regression,
+while the corrected scanner passes. No source allowlist or private-name suppression was added.
+
+Local proof before reconciling the concurrent core merge: all seven Python suites passed, 84 tests including the
+wrapper for five Node graph contracts at that stage; the catalog checker passed for 41 skills. Real offline
+Chrome proof passed search, keyboard focus, both traversal directions, route/no-route, state
+restoration, comparison, independent SVG/PNG opening, exact dimensions, geometry, contrast,
+axe checks, hostile-text handling and both review regressions. Scoped secret and whitespace
+checks also passed. The source was reviewed again after revisions; no material finding remains.
+
+Earlier unrun dimensions remain explicitly unrun: paired model/skill evaluation, automatic
+selection in a fresh harness, other browsers and full Archify parity. They are not prerequisites
+for the bounded tooling delivery. The concurrent core delivery subsequently landed in PR #12 at `93b0f3b`. This follow-up
+preserves its negative-boundary export and portable-path fixes, including all six Node
+contracts. Final hooks, local tests, branch requirements and CI availability are rechecked
+on the combined candidate; the PR records the remote result.
+
+The reconciled follow-up passed all 84 Python tests and all six Node contracts, plus the full
+offline browser checker with both added review regressions. Upstream boundary-route and
+spaced/Unicode filesystem-path fixes remain intact. The initial follow-up Check run was marked
+failed because the job never started: GitHub's annotation states that an Actions budget prevents
+further use. Branch-protection inspection returned unprotected, and repository rulesets were
+empty. CI is unavailable evidence, not a passing run or a code-test failure. The authorized
+normal merge uses the passing local gates without changing settings or using an admin bypass.

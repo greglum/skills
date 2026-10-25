@@ -72,7 +72,7 @@ def text_files(root: Path):
     for path in paths:
         parts = path.relative_to(REPO).parts if path.is_relative_to(REPO) else path.parts
         hidden = any(p.startswith(".") and p not in (".github", ".githooks") for p in parts[:-1])
-        if hidden or "__pycache__" in parts or not path.is_file() or path.is_symlink():
+        if hidden or ".git" in parts or "__pycache__" in parts or not path.is_file() or path.is_symlink():
             continue
         if path.suffix in TEXT_SUFFIXES:
             yield path

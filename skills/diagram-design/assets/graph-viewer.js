@@ -5,6 +5,33 @@ const status = byId('status');
 const graph = () => data[state.snapshot];
 const picture = () => document.querySelector(`[data-graph="${state.snapshot}"]`);
 
+function setViewState(svg, message) {
+  const text = svg.querySelector('[data-view-state]');
+  const measure = document.createElement('canvas').getContext('2d');
+  if (measure) measure.font = '14px Arial';
+  const available = svg.viewBox.baseVal.x + svg.viewBox.baseVal.width - 80;
+  const rows = [];
+  let line = '';
+  for (const character of message) {
+    const candidate = line + character;
+    const length = measure ? measure.measureText(candidate).width : [...candidate].length * 14;
+    if (line && length > available) {
+      const split = line.lastIndexOf(' ');
+      rows.push(split > 0 ? line.slice(0, split) : line);
+      line = split > 0 ? line.slice(split + 1) + character : character;
+    } else line = candidate;
+  }
+  if (line) rows.push(line);
+  text.replaceChildren();
+  text.setAttribute('y', rows.length > 1 ? '110' : '126');
+  rows.forEach((row, index) => {
+    const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+    span.setAttribute('x', '40'); span.setAttribute('dy', index ? '18' : '0');
+    span.textContent = row;
+    text.append(span);
+  });
+}
+
 function element(tag, content, parent) {
   const node = document.createElement(tag);
   node.textContent = content;
@@ -74,8 +101,7 @@ function update(writeHash = true) {
       node.setAttribute('aria-pressed', String(selected));
     });
     svg.querySelectorAll('[data-edge-id]').forEach(edge => edge.classList.toggle('active', isCurrent && activeEdges.has(edge.dataset.edgeId)));
-    svg.querySelector('[data-view-state]').textContent = isCurrent
-      ? `${current.type} · ${describeSelection()}` : `${data[svg.dataset.graph].type} · Overview`;
+    setViewState(svg, isCurrent ? `${current.type} · ${describeSelection()}` : `${data[svg.dataset.graph].type} · Overview`);
   });
   const list = byId('components');
   list.replaceChildren();
@@ -119,7 +145,11 @@ byId('components').addEventListener('click', event => {
     chooseNode(button.dataset.selectNode);
     // The list is rebuilt after selection; give its replacement a stable keyboard focus.
     byId('components').querySelector(`[data-select-node="${state.selected}"]`)?.focus();
-    picture().querySelector(`[data-node-id="${state.selected}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const container = picture().closest('.snapshot');
+    const node = picture().querySelector(`[data-node-id="${state.selected}"]`);
+    const bounds = node.getBoundingClientRect();
+    const offset = bounds.left - container.getBoundingClientRect().left;
+    if (offset < 0 || offset + bounds.width > container.clientWidth) container.scrollLeft += offset - 16;
   }
 });
 document.querySelectorAll('[data-graph]').forEach(svg => {
