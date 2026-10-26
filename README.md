@@ -78,6 +78,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Shorts Animator, painted materials and source limits](docs/research/2026-10-25-shorts-animator.md)
 - [2026-10-25: Thorsten Ball agent workflow and X article recovery](docs/research/2026-10-25-thorsten-agent-workflow.md)
 - [2026-10-25: Content skills: social research and long-video clips](docs/research/2026-10-25-content-skills.md)
 - [2026-10-25: Twenty motion repos, simulation seeking and audio export](docs/research/2026-10-25-twenty-motion-repositories.md)

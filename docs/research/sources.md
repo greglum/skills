@@ -3,6 +3,13 @@
 Dated sections, newest first. Each links its round report.
 
 
+## 2026-10-25: Shorts Animator
+
+[Assessment](2026-10-25-shorts-animator.md). Recovered the full X Article and public product
+page, then checked independent texture/exposure and frame-order sources. Refined painted
+material attachment and redraw cadence in motion-film. Bundle/implementation/license review
+remains unavailable; two machinery gaps stay explicit. No installation or local render.
+
 ## 2026-10-25: Thorsten Ball and X article recovery
 
 [Assessment](2026-10-25-thorsten-agent-workflow.md). Read the full primary Article in the

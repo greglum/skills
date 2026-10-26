@@ -4,6 +4,11 @@ Record reviewed maintainers, adopted ideas, and recheck triggers. Update the rel
 when new evidence changes its disposition.
 
 
+## Shorts Animator sources, October 25, 2026
+
+The [source registry](shorts-animator-developers.md) records reviewed authors and recheck
+triggers from the [assessment](2026-10-25-shorts-animator.md).
+
 ## Agent workflow and source recovery, October 25, 2026
 
 The [workflow source registry](thorsten-agent-developers.md) records the reviewed authors,

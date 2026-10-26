@@ -1,5 +1,10 @@
 # Sources and adaptation
 
+## October 25 painted-short review
+
+[Painted-material sources](sources-painted.md) records the public Shorts Animator assessment,
+texture/exposure evidence, original refinement and source-bundle limits.
+
 ## October 25 twenty-repository review
 
 [Simulation and synthesized-audio sources](sources-simulations.md) records the pinned

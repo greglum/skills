@@ -28,6 +28,15 @@ An asset must have a job in a shot, not merely appear in a mood board. Forced ca
 no-text rules, perpetual motion, exaggerated textures and a sound on every beat are genre
 choices. Use them only when they make this film clearer.
 
+For a painted or hand-drawn treatment, record which coordinate space owns each texture:
+background paper, a moving subject's paint, or a screen overlay. Preserve that attachment
+through subject and camera motion unless slipping texture is an intentional effect. Set a
+texture-redraw cadence separately from the output fps. When the look uses held drawings,
+derive each redraw from an explicit timeline exposure index and keep its variation fixed
+through that exposure; keep the film and audio at the agreed delivery rate. Inspect a held
+pose, a slow pan and an occlusion in encoded motion for unwanted texture swimming, flicker,
+or lost silhouette. Keep captions and factual labels legible through the treatment.
+
 ## Music and kinetic typography
 
 Treat lyrics, transcription, alignment and musical structure as different inputs. Preserve
