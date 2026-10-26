@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## ub-mode and metric interpretation, October 26, 2026
+
+The [source registry](ub-mode-developers.md) records authors, rights, dispositions and
+recheck triggers from the [assessment](2026-10-26-ub-mode.md).
+
 ## AI video stack sources, October 26, 2026
 
 The [source registry](ai-video-stack-developers.md) updates all ten repository maintainers

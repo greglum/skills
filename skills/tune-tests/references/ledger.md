@@ -30,6 +30,26 @@ Keep regardless of rarity when the test is the only check of authorization, secu
 destructive operations, data integrity, a public contract, accessibility, concurrency, or a
 prior defect. If its threat or unique detection is unresolved, mark it NEEDS INPUT.
 
+## When mutation evidence informs a decision
+
+Record the source, test/configuration revision, selected sites, runner status and tool's
+outcome counts and denominator, including uncovered and invalid sites. Confirm that the
+runner exercised the changed source. A cached result from unchanged production code can
+still be stale after tests or runner configuration change.
+
+For a survivor, identify a reachable behavior difference and the assertion that misses it
+before proposing a test. Record a suspected equivalent mutant with its location, reasoning,
+and unresolved assumptions in Evidence; keep the raw survivor count visible. Separate runner
+or compile failures from demonstrated behavioral detection according to the tool's actual
+classification. A score alone proves neither dead code nor removal safety. Apply the test
+value policy to resulting repairs or additions; removal and consolidation retain their
+existing approval boundary.
+
+[Stryker's equivalent-mutant guidance](https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/)
+and [outcome definitions](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
+support this interpretation. Observed October 26, 2026; living-page reuse rights unassessed,
+no text copied. Recheck for the selected tool/version and runner before relying on a score.
+
 ## Dispositions
 
 - **KEEP:** clears the bar and protects behavior nothing else checks.

@@ -27,10 +27,20 @@ are not universal limits. Retain small-change exemptions and analyzer coverage g
 Do not substitute a keyword counter for cognitive complexity or substring matches for
 an analyzer's duplication algorithm. Report unavailable tools honestly.
 
+Record analyzer completion, test/coverage runner status, and reported findings separately.
+A zero exit may mean a report was written, not that it contains no violations. Preserve
+the raw output, but treat missing or failed coverage as unavailable evidence even when
+the analyzer substitutes zero. For combined complexity/coverage scores, retain the raw
+complexity, coverage kind and measured scope. Review hotspots and duplicate candidates
+for responsibility and behavior before splitting or extracting; a lower score alone
+does not establish a better design. Preserve required project thresholds.
+
 For mutation tools, record killed, timeout, survived, no-coverage, invalid, and ignored
 counts plus selected source and exclusions. Stryker's full score is detected/valid,
 where detected includes killed and timeout; covered-only scores have a different
-denominator. Label a manual fault probe as a probe, not a tool-produced mutation score.
+denominator. Record how the selected tool classifies compile failures and timeouts; tools
+can count them differently. Compare scores only with matching classifications and denominators.
+Label a manual fault probe as a probe, not a tool-produced mutation score.
 
 For performance, preserve each run and median/range. Google's good field Core Web
 Vitals thresholds are LCP <=2.5 s, INP <=200 ms, CLS <=0.1 at the 75th percentile,
@@ -56,3 +66,9 @@ The observations above are dated research, not a current application assessment.
 Mutable documentation links have no verified immutable revision here. Refresh the
 narrow source needed when applying version-specific controls. No source endorsement,
 conformance, security certification, or production acceptance follows from this skill.
+
+Analyzer completion and metric interpretation were rechecked October 26, 2026, against
+[crapper CLI](https://github.com/unclebob/crapper/blob/6fd92c4c9bcc56efb64a2f8743d5a2993bcfd42d/src/crapper/cli.py),
+[dryer CLI](https://github.com/unclebob/dryer/blob/66ff6d21a42c04afcad89c78a80066176d1294b0/src/dryer/cli.py),
+and the Stryker references above. These examples establish reporting differences, not
+a recommendation to install those tools or import their thresholds.

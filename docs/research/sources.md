@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-26: ub-mode and companion tools
+
+[Assessment](2026-10-26-ub-mode.md). Read both seed files and all four companion READMEs,
+with pinned implementation checks and independent primary research. Refined analyzer
+completion/coverage interpretation and mutation-based test decisions. Three tooling gaps
+remain; no installation. The follow-up authorizes review and merge; behavioral evaluation
+remains unrun.
+
 ## 2026-10-26: Ten AI video repositories
 
 [Assessment](2026-10-26-ai-video-stack.md), [sources 1-5](2026-10-26-ai-video-sources-1.md)
