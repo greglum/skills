@@ -26,6 +26,11 @@ Recheck when an upstream changes its scoring or selection method.
 The [maintainer registry](twenty-motion-developers.md) records all twenty source maintainers,
 dispositions and recheck triggers from the [assessment](2026-10-25-twenty-motion-repositories.md).
 
+## Motion Video Kit, October 25, 2026
+
+The [source registry](motion-video-kit-developers.md) records reviewed maintainers,
+dispositions and recheck triggers from the [assessment](2026-10-25-motion-video-kit.md).
+
 ## Eight code-film sources, October 25, 2026
 
 The [eight-repository author registry](eight-video-developers.md) links each maintainer,

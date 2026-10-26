@@ -82,6 +82,7 @@ Research rounds live in [docs/research](docs/research/sources.md), with an
 - [2026-10-25: Thorsten Ball agent workflow and X article recovery](docs/research/2026-10-25-thorsten-agent-workflow.md)
 - [2026-10-25: Content skills: social research and long-video clips](docs/research/2026-10-25-content-skills.md)
 - [2026-10-25: Twenty motion repos, simulation seeking and audio export](docs/research/2026-10-25-twenty-motion-repositories.md)
+- [2026-10-25: Motion Video Kit and paginated film review sheets](docs/research/2026-10-25-motion-video-kit.md)
 - [2026-10-25: Eight code-film repos, refinements and tooling gaps](docs/research/2026-10-25-eight-video-repositories.md)
 - [2026-10-25: Native diagram tooling and functional-gap research](docs/research/2026-10-25-diagram-machinery.md)
 - [2026-10-25: Owned content marketing workflow and pilot](docs/research/2026-10-25-content-marketing.md)

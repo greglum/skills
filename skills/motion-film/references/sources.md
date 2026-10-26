@@ -250,3 +250,5 @@ first-beat-of-bar task. The procedure is original wording; no code or prompts co
 Living-page redistribution rights were not established. Recheck when cue extraction changes
 or a new recording changes meter, pickup or tempo. No prescribed tracker or dependency.
 Paired behavioral evaluation and a music-led render trial were not run.
+
+[Review-sheet sources](sources-review-sheets.md) covers extraction and stillness metrics.

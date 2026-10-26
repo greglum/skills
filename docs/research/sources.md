@@ -30,6 +30,13 @@ accounted for at bounded README scope, with pinned Matter.js/Tone.js source and 
 Refined seekable simulations and synthesized-audio export in motion-film. Four machinery
 gaps remain; no installs or rendered trials. Delivery review is recorded in the assessment.
 
+## 2026-10-25: Motion Video Kit
+
+[Assessment and local tool](2026-10-25-motion-video-kit.md). Reviewed the complete pinned
+kit, official FFmpeg filters and a separate user's production account. Added a paginated
+contact-sheet extractor to motion-film and clarified stillness-metric limits. Audio and
+3D machinery remain explicit gaps. No upstream runtime, installation or publication.
+
 ## 2026-10-25: Eight code-film repositories
 
 [Refresh and comparison](2026-10-25-eight-video-repositories.md). All eight entrypoints and

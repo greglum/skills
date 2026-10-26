@@ -9,7 +9,8 @@ browser/renderer, dimensions, fonts, palette, motion mode, fixed data, assets, s
    requested frame applied. A fixed delay alone does not establish readiness. Confirm required
    assets loaded successfully and stop dependent capture on an error or timeout.
 2. Capture the opening, meaningful action, and payoff of each changed scene. A contact sheet is
-   an efficient first pass but hides broken motion. Also inspect the early frames and a run
+   an efficient first pass but hides broken motion. Without a project tool, use the bundled
+   [sheet extractor](contact-sheets.md). Also inspect the early frames and a run
    of consecutive frames across each cut and changed handoff, from the last frame before to
    the first frame after, including any overlap. For loops, inspect consecutive frames across
    the end/start boundary for position, velocity, visibility, and any audible seam; identical
@@ -47,6 +48,9 @@ browser/renderer, dimensions, fonts, palette, motion mode, fixed data, assets, s
    flash rule in the skill entrypoint. If compliance cannot be established, remove the effect
    or leave acceptance unverified. Frozen frames and seek comparisons cannot prove playback
    behavior. Flag dead air with the stillness rule in [timing defaults](timing.md#holds-and-reading-windows).
+   A stillness metric is a lead: changing grain or a background can hide a stationary subject,
+   and adding motion to lower a score can make the film harder to follow. Inspect the flagged
+   content against its intended reading hold before changing it.
    Check muted playback with the normal text settings: the workflow and payoff should remain clear. For
    narrated films, also listen without picture: the spoken line should carry the argument
    without depending on unnamed visuals. Keep the complete explanation available through
