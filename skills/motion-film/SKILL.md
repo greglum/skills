@@ -65,7 +65,9 @@ that scope.
    when audio is in scope, and pass its [script checks](references/narration.md#write-the-script)
    before generating a take. For each changed scene, record the expected behavior, its visible
    failure signal, and the times to inspect.
-4. **Build seekable motion.** Use the renderer's explicit frame or timeline time, with known
+4. **Build seekable motion.** For tactile materials, deforming objects, cutaways, or 3D
+   close-ups, read [material and mechanism shots](references/material-3d.md) before building
+   the shot. Use the renderer's explicit frame or timeline time, with known
    units, fps, scene offsets, and interval boundaries. Declare each cut once and derive every
    visibility window from it. The same source, inputs, and requested time must produce the same
    visible state regardless of previous seeks. Derive visual state from time; seed

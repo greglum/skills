@@ -123,9 +123,41 @@ behavior. A familiar grid, sidebar, hero, gradient, or serif can be right when t
 for it. Taste is the fit between those choices; a universal visual ban simply creates another
 default.
 
+## Deriving a design record
+
+Use when asked to create or update `DESIGN.md` from an existing product. Documenting the
+system alone authorizes no product restyling. Preserve its existing format and accepted
+decisions; do not introduce a token schema or exporter merely to write the record.
+
+Select the product first, especially in a monorepo. Trace its active design guidance,
+imported tokens and themes, shared primitives, then representative rendered consumers.
+Exclude unused packages, proposals, examples and legacy styles. For each proposed rule or
+value, keep a source locator, product/theme scope, and whether it is explicit intent, a
+shared implementation, or a rendered observation in the task's evidence record.
+
+Repeated literals alone do not establish a token scale, brand intent, or prohibition.
+Preserve existing semantic names and aliases. Keep local exceptions scoped; report conflicts
+with governing guidance instead of silently turning the implementation into the rule.
+
+With only a public URL, label the document a reconstructed draft. Exact values need computed
+styles or loaded CSS connected to rendered elements; screenshots establish appearance.
+Scope observations to inspected pages, viewports and states. Do not infer private token
+names, component ownership or rationale. If rendering is unavailable, report that limit and
+leave unsupported values out.
+
+Finish with a document diff that preserves accepted decisions, source-linked evidence for
+new rules, and the project's existing documentation checks. Run an installed schema/export
+validator only when that format is already the project's contract. A valid export proves
+format compatibility, not visual fidelity or the truth of inferred design intent.
+
+Provenance: original synthesis after reviewing ibelick's
+[create-design-md](https://github.com/ibelick/ui-skills/blob/59193a75432e5f41c6980f53b9e6a7bd56919947/skills/create-design-md/SKILL.md),
+MIT, observed October 25, 2026. No upstream text, schema or implementation is bundled.
+Recheck when the project's documentation contract or selected source changes.
+
 ## Applying a design contract
 
-Use this when the task applies, adopts, or derives a `DESIGN.md` or brand spec.
+Use this when implementing a `DESIGN.md` or brand spec in the product.
 
 1. **Rules before values.** Skim the headings, then read the frontmatter and every rule
    section (do and don't lists, known gaps, iteration notes) in full; a stated rule beats your

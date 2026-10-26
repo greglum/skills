@@ -49,10 +49,15 @@ Keep a state file outside the repository (the session scratchpad or a temp direc
 scope, lanes, their status, and every candidate's disposition. On resume, read it first and skip
 finished work.
 
+Before editing alongside another round or session, follow
+[`references/integration-ownership.md`](references/integration-ownership.md). Record the single
+integration owner and each writer's isolated worktree in the state file.
+
 For an article, thread, video, or repository with supporting links, use
 [`references/source-intake.md`](references/source-intake.md) to bound and record coverage.
 
-Done when the state file names the base SHA, window, lanes, and the inherited queue.
+Done when the state file names the base SHA, window, lanes, inherited queue, and any concurrent
+integration ownership.
 
 ## 2. Run read-only lanes
 

@@ -18,13 +18,19 @@ existing fit matrix only with applicable mobile conditions; preserve audit mode 
    separate browser-dependent behavior; changing `vh` to `dvh` is not proof of keyboard fit.
    For edge-to-edge layouts, inspect the viewport metadata and computed safe-area padding
    in each supported orientation. Preserve content spacing as well as the inset.
-4. **Check reachability.** Scroll focused content and bottom actions into view, dismiss the
+4. **Check input behavior.** Tap controls, then scroll and tap elsewhere to expose sticky
+   hover styling. Confirm essential actions work without hover and press feedback remains
+   visible. On mixed-input devices, check keyboard and pointer use too; a hover media query
+   describes an input capability, not a device identity. Focus fixture inputs and record any
+   unexpected viewport scale change and whether the view recovers on blur. Correct the
+   responsible control styling rather than disabling user zoom.
+5. **Check reachability.** Scroll focused content and bottom actions into view, dismiss the
    keyboard, and rotate where supported. Verify scroll position and usable space recover.
    Preserve zoom, text selection for content, and native scrolling. Scope touch and
    overscroll changes to the responsible gesture or scroll owner; test browser panning,
    pinch zoom, and cancellation when that policy changes. Visual press feedback must not
    move a semantic or destructive action from normal activation onto pointer-down.
-5. **Report the actual proof.** Include viewport mode and keyboard/chrome state with each
+6. **Report the actual proof.** Include viewport mode and keyboard/chrome state with each
    measurement. Restore the initial view state. Desktop resizing can establish responsive
    geometry; it cannot establish physical keyboard, safe-area, or touch behavior. If hardware
    is unavailable, finish source and emulated checks and leave those conditions unverified.

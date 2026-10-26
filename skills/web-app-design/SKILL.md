@@ -1,10 +1,9 @@
 ---
 name: web-app-design
 description: >-
-  Build or redesign a web app interface from researched design references: pick a visual
-  direction, then turn it into a coherent product surface. To audit generic or AI-looking
-  UI use deslop-ui; for interaction motion use ui-motion; to make an existing surface fit
-  widths and states use fit-surface.
+  Build or redesign a web app from researched references, or document its existing design
+  language in DESIGN.md. To audit generic or AI-looking UI use deslop-ui; for interaction
+  motion use ui-motion; to make an existing surface fit widths and states use fit-surface.
 ---
 
 # Web app design
@@ -35,6 +34,10 @@ and briefly name what the fresh design would do differently. Preserve behavior c
 data meanings, permissions, accessibility, and user-owned work in either case.
 
 Done when the changed journey, constraints, and responsible components are understood.
+
+For a documentation-only request, follow [deriving a design
+record](references/design-synthesis.md#deriving-a-design-record), deliver that record and
+its evidence, then stop before direction selection or product edits.
 
 ## 2. Choose references that solve the actual problem
 
@@ -76,8 +79,9 @@ primitives. A second style framework, token system, or design-system generator n
 authorization; discuss a material replacement before doing it.
 
 Keep the brief in the task's existing plan or design record. Change an authoritative
-`DESIGN.md` only when the requested scope includes adopting that direction. To apply or
-derive a `DESIGN.md`, follow [applying a design
+`DESIGN.md` only when the requested scope includes adopting that direction. To document
+an existing system, follow [deriving a design record](references/design-synthesis.md#deriving-a-design-record);
+to implement its rules, follow [applying a design
 contract](references/design-synthesis.md#applying-a-design-contract). Make reasonable
 visual choices within the authorized scope and proceed.
 
@@ -85,6 +89,9 @@ Done when the brief explains hierarchy, content, interaction, responsive behavio
 reference choices the implementation will carry forward.
 
 ## 4. Build a working slice, then carry the language through
+
+For deformable objects, tearing, foil, embossing, or other tactile 3D interactions, read
+[tactile 3D surfaces](references/tactile-3d.md) before choosing topology or shader mechanics.
 
 Start with the primary journey and representative real content. Set layout and typography
 before decorative detail. Use the app's existing components and state owners; share repeated

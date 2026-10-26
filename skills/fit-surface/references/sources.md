@@ -34,6 +34,13 @@ Departures: no mandatory fixture toggle, global mobile CSS reset, zoom suppressi
 claim that dynamic viewport units alone solve keyboard occlusion. An unknown field limit
 is an evidence gap; a supported value causing a rendered failure establishes the UI defect.
 
+October 25, 2026 refinement: re-read the same pinned mobile-native source's hover and input
+focus sections. Added explicit tap/hover and viewport-scale probes to mobile fit. Cross-checked
+[MDN hover](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover)
+and [WAI Resize Text](https://www.w3.org/WAI/WCAG21/Understanding/resize-text).
+These mutable references support capability-based checks and preserving zoom, not a universal
+input font size, global reset, or proof of mobile behavior from desktop emulation.
+
 Recheck when a source revision changes these rules, when a target repository reports a
 false finding the traps should have caught, or when browser scrollbar behavior changes.
 

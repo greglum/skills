@@ -103,8 +103,13 @@ contacts and speech have been checked. Keep unverified lip sync or anatomy expli
 Keep originals intact. Record cut decisions in the existing timeline or edit list: source
 identity, selected audio track, source in/out, output placement, and any speed change.
 For speech-led edits, use a compact time-labelled transcript to compare takes, retaining raw
-word timings, speakers and meaningful sound events for cut decisions. A phrase summary loses
-interior word boundaries. Check uncertain edges against the recording and waveform; preserve
+word timings, speakers and meaningful sound events for cut decisions. See the
+[speech-editing sources](sources-editing.md) for this refinement. A phrase summary loses
+interior word boundaries. First assemble the main speech cut, selecting the better complete
+take and removing only repetitions, fillers and pauses that add no meaning. Check the retained
+sentences in context before building an intro from them; moving a line must preserve its
+meaning. Add B-roll, reframing and other polish after those cut decisions settle. Check
+uncertain edges against the recording and waveform; preserve
 breaths, reactions and complete words rather than trusting a fixed padding value.
 
 Keep source time and output time distinct. For a unit-speed cut, a retained source cue lands
