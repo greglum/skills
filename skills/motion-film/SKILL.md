@@ -68,7 +68,9 @@ that scope.
    units, fps, scene offsets, and interval boundaries. Declare each cut once and derive every
    visibility window from it. The same source, inputs, and requested time must produce the same
    visible state regardless of previous seeks. Derive visual state from time; seed
-   random-looking choices and fix input data. Keep wall clocks, event history, and incomplete
+   random-looking choices and fix input data. For physics, particles, accumulated trails or
+   other stateful effects, read [seekable simulations](references/simulations.md).
+   Keep wall clocks, event history, and incomplete
    asset loads out of frame state. Await fonts, media, and timeline readiness before measuring
    or capturing. Measure geometry before transforms distort it. For an existing Remotion
    project, read [Remotion guidance](references/remotion.md). For cached frames or a resumed

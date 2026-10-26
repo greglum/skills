@@ -1,5 +1,10 @@
 # Sources and adaptation
 
+## October 25 twenty-repository review
+
+[Simulation and synthesized-audio sources](sources-simulations.md) records the pinned
+implementations, licenses, independent checks and limits behind the refinements.
+
 ## October 25 eight-repository refresh
 
 The reusable-style and actor-seed refinements in [genre direction](genres.md) are original

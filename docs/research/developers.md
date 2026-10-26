@@ -16,6 +16,11 @@ youtube-outliers (e353727, MIT) informed `social-research`; Anil Matcha's AI You
 Generator (70c5fa9, MIT) informed `repurpose-long-video`. Ideas restated, no code copied.
 Recheck when an upstream changes its scoring or selection method.
 
+## Twenty motion sources, October 25, 2026
+
+The [maintainer registry](twenty-motion-developers.md) records all twenty source maintainers,
+dispositions and recheck triggers from the [assessment](2026-10-25-twenty-motion-repositories.md).
+
 ## Eight code-film sources, October 25, 2026
 
 The [eight-repository author registry](eight-video-developers.md) links each maintainer,

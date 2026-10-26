@@ -94,6 +94,12 @@ the script is locked after the claim check.
    authored score. Store named visual and audio cues in the same timeline with explicit units
    and offsets. Preserve readable holds and deliberate silence. A musical grid does not
    require an effect on every beat, nor should narration be forced into that grid.
+   For browser-synthesized sound, prepare an offline audio buffer or stem through the
+   project's existing audio path, with explicit duration, sample rate and cue origin. Await
+   required samples and rendering, then include that result in the encode. Live sound from
+   a browser transport does not establish that frame captures contain audio. Compare a
+   known cue near the start and end of the encoded section for missing sound or drift;
+   preserve effect tails within the agreed duration.
 4. Listen to regenerated takes and the changed film sequence. Check pronunciation, level,
    sentence-to-sentence pace, pauses and their noise floor, cut-off endings, audio/action
    synchronization, and caption agreement. Where speech-to-text is available, transcribe the

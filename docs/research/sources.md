@@ -16,6 +16,13 @@ owner. Two tooling gaps remain; no installation or paired evaluation.
 `repurpose-long-video` from the content-factory gaps, with two independent reviews and one
 run per skill beside a no-skill control. No live collection, render, or reframe trial.
 
+## 2026-10-25: Twenty motion repositories
+
+[Assessment](2026-10-25-twenty-motion-repositories.md). All twenty named entrypoints
+accounted for at bounded README scope, with pinned Matter.js/Tone.js source and MIT checks.
+Refined seekable simulations and synthesized-audio export in motion-film. Four machinery
+gaps remain; no installs or rendered trials. Delivery review is recorded in the assessment.
+
 ## 2026-10-25: Eight code-film repositories
 
 [Refresh and comparison](2026-10-25-eight-video-repositories.md). All eight entrypoints and
