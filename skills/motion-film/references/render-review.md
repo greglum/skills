@@ -87,6 +87,12 @@ establish cue timing when they omit presentation silence.
 Decode representative output frames and play the output to catch encoding, color, timing,
 missing audio, or clipping defects. Inspect a loop's encoded boundary.
 
+Inspect each delivered thumbnail or poster as its own file. It must be a settled frame of the
+intended scene, never a transition, and should state the film's subject rather than only its end
+card. A default chosen relative to the last spoken word can land inside the closing dissolve and
+double-expose two scenes. Placeholders must never reach a delivered export: a production note
+rendered as a subtitle ("captures pending") reads to a viewer as unfinished work.
+
 When transparency is requested, decode representative output frames with a supported
 alpha-aware decoder and inspect the actual alpha, including transition edges. Composite
 them over relevant light and dark footage to check legibility and unwanted fringes or

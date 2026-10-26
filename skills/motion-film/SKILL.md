@@ -29,7 +29,8 @@ that scope.
    a concept or mechanism, read [explainer films](references/explainers.md). Finish with the
    deliverable and its validation path identified. For a new or commissioned film, recurring
    series, multiple locales/formats, or editable handoff, read [production](references/production.md)
-   for the brief and gates.
+   for the brief and gates. When several films share one release, shared tooling or a serialized
+   repository gate, also read [coordinating several films](references/production.md#coordinate-several-films-toward-one-release).
    For a visual-editor workflow or editable handoff, also verify the
    [saved-source round trip](references/production.md#verify-an-editable-studio-handoff).
 2. **Ground the story.** For a product film, trace each shown journey to current routes,
