@@ -37,8 +37,10 @@ Codex; respect the catalog's harness restrictions.
 | Vet linked sources and harvest lessons, or research the whole catalog | [skill-research](../skills/skill-research/SKILL.md), with URLs for a focused assessment |
 | Audit and behavior-test an existing skill | [harden-skill](../skills/harden-skill/SKILL.md) |
 | Audit or update project docs | [docs-sync](../skills/docs-sync/SKILL.md) |
-| Review Java, React, or client/API integration | [review-java](../skills/review-java/SKILL.md), [review-react](../skills/review-react/SKILL.md), [review-integration](../skills/review-integration/SKILL.md) |
-| Audit tests or comments | [tune-tests](../skills/tune-tests/SKILL.md), [prune-comments](../skills/prune-comments/SKILL.md) |
+| Review current source, including Java or React | [review-source](../skills/review-source/SKILL.md); read-only, including unchanged code |
+| Review client/API integration | [review-integration](../skills/review-integration/SKILL.md) |
+| Audit tests | [tune-tests](../skills/tune-tests/SKILL.md) |
+| Audit or clean only comments | Request that scope explicitly with [simplify-code](../skills/simplify-code/SKILL.md); an unclear comment request is an audit |
 | Run the full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |

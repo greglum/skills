@@ -16,6 +16,10 @@ Use the [workflow map](docs/workflows.md) to choose skills by outcome. The table
 complete alphabetical catalog. See [curation](docs/curation.md) for source intake, ownership,
 maintenance, and the repository's structure.
 
+Updating an existing install? The [October 26 name migration](docs/research/2026-10-26-catalog-final-review.md#name-migration)
+replaces `review-java` and `review-react` with `review-source`, and comment cleanup moves to
+an explicitly requested comment-only scope in `simplify-code`.
+
 For a worked workflow, see [improving a portfolio with skills and small swarms](docs/examples/portfolio-improvement.md).
 
 "Automatic" skills can be picked by the agent from their description. "By name" skills run
@@ -51,19 +55,17 @@ no Claude Code link.
 | [`motion-film`](skills/motion-film/SKILL.md) | Create, edit, audit, or render films: product demos, explainers, data graphics, motion graphics, music-led typography, and character animation. | Automatic |
 | [`polish-animations`](skills/polish-animations/SKILL.md) | Run the whole animation loop on a web app with parallel subagents: find opportunities, build each with animate, then review and fix in bounded rounds until no Block findings remain, and verify in the running app. | By name |
 | [`postgres-investigate`](skills/postgres-investigate/SKILL.md) | Diagnose PostgreSQL query slowness, estimate errors, lock or connection bottlenecks, and row-security surprises. | Automatic |
-| [`prune-comments`](skills/prune-comments/SKILL.md) | Audit or prune redundant and stale code comments, and investigate the workarounds they describe. | By name |
 | [`reconcile-metric`](skills/reconcile-metric/SKILL.md) | Trace a disputed dashboard number or aggregate to its definition and source records, then reconcile it independently. | Automatic |
 | [`refresh-worktrees`](skills/refresh-worktrees/SKILL.md) | Assess Git worktrees against an identified base and refresh authorized clean worktrees without losing local work. | Automatic |
 | [`repurpose-long-video`](skills/repurpose-long-video/SKILL.md) | Cut short vertical clips from a long video you own or have licensed: sentence-snapped candidates, overlap suppression, context checks, reframing, and a per-clip edit list. | Automatic |
 | [`review-animations`](skills/review-animations/SKILL.md) | Review web animation and motion code, in a diff or a named surface, against a strict craft bar: purpose, frequency, timing, origin, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](skills/review-integration/SKILL.md) | Review client-API integration for wire-contract mismatches, transformation costs, validation, and error handling. | By name |
-| [`review-java`](skills/review-java/SKILL.md) | Review Java source for correctness, resource ownership, concurrency, API contracts, and maintenance problems. | By name |
 | [`review-pending-changes`](skills/review-pending-changes/SKILL.md) | Assess all requested uncommitted changes, including staged, unstaged, untracked, deleted, and renamed paths, for defects and over-engineering before committing. | By name, Codex only |
 | [`review-pr`](skills/review-pr/SKILL.md) | Review a pull request for code quality, bugs, over-engineering, and guideline compliance. | By name, Codex only |
-| [`review-react`](skills/review-react/SKILL.md) | Review React source for correctness, state ownership, accessibility, performance, and maintenance problems with concrete impact. | By name |
 | [`review-recent-commits`](skills/review-recent-commits/SKILL.md) | Review recent or named Git commits against repository rules and current file state. | By name, Codex only |
+| [`review-source`](skills/review-source/SKILL.md) | Audit named current source, including unchanged code, with conditional runtime checks and evidence-based findings. Replaces review-java and review-react. | By name |
 | [`security-audit`](skills/security-audit/SKILL.md) | Audit a repository's security boundaries and verify suspected vulnerabilities; remediate confirmed findings when requested. | Automatic |
-| [`simplify-code`](skills/simplify-code/SKILL.md) | Simplify code in the files or directory the user names, including unchanged code, while preserving behavior and project conventions. | Automatic |
+| [`simplify-code`](skills/simplify-code/SKILL.md) | Simplify named code while preserving behavior; explicitly requested comment-only audits and cleanup preserve directives, rationale, and executable semantics. | Automatic |
 | [`skill-research`](skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
 | [`social-research`](skills/social-research/SKILL.md) | Research other accounts' public posts and comment threads: per-account outlier lift, sourced audience questions, and a dated evidence record. | Automatic |
 | [`system-anatomy`](skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |

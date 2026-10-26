@@ -16,9 +16,10 @@ confirm these hold, and report each one that does not:
 - **No vacuous pass.** A gate that matched nothing, found no engine, or checked
   zero files fails or says so. It does not pass.
 - **Hooks.** A hook rewrites only bytes it can prove it wrote.
-- **Dependency intake.** An exact pin, a release older than the cooldown,
-  install scripts and config-executing plugins reviewed, the license checked, and
-  lockfile integrity hashes intact and matching the manifest.
+- **Dependency intake.** Apply the project's pinning and release-cooldown policy when
+  one exists; do not invent a cooldown. With no policy, report the release age and
+  any unresolved intake decision. Check install scripts and config-executing plugins,
+  the license, and lockfile integrity hashes against the manifest.
 
 To test a gate, find a change that should trip it and confirm it does. Reading
 the config does not prove it.

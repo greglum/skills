@@ -10,6 +10,20 @@ configuration and rights for all ten supplied projects. Refined motion-film's ge
 qualification; graph execution, model inference, training and comparative shot evidence remain
 explicit gaps. No models installed, GPU trials run or quality ranking established.
 
+## 2026-10-26: Final catalog review and focused consolidation
+
+[Final decisions and trial evidence](2026-10-26-catalog-final-review.md).
+Independent adversarial review narrowed the original retirement proposal. Consolidated Java
+and React source audits in review-source and comment cleanup in simplify-code; retained
+snapshot-specific reviewers and repaired motion planning/resume contracts. Includes a real
+React-site trial, isolated comparisons, breaking-name migration, and explicit evidence limits.
+
+## 2026-10-26: Initial public catalog audit
+
+[Initial audit](2026-10-26-public-catalog-audit.md) and
+[45-skill disposition ledger](2026-10-26-public-catalog-dispositions.md).
+The final review above supersedes the initial retirement priorities.
+
 ## 2026-10-25: Oliver's UI repositories
 
 [Assessment](2026-10-25-oliver-ui-repositories.md). Recovered the full X post and inspected

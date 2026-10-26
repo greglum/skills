@@ -1,6 +1,0 @@
-interface:
-  display_name: "Prune comments"
-  short_description: "Review comments while preserving useful constraints"
-  default_prompt: "Use $prune-comments to audit comments in the named files and propose evidence-backed cleanup."
-policy:
-  allow_implicit_invocation: false

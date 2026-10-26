@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: Simplify code in the files or directory the user names, including unchanged code, while preserving behavior and project conventions. Use for a file- or directory-level code simplification request, with recursive, filtered, shallow, or dry-run scope. For prose use deslop.
+description: Simplify code in named files or directories, including unchanged code, while preserving behavior and project conventions. Use for recursive, filtered, shallow, or dry-run simplification. For an explicit comment-only request, audit or clean comments without changing code behavior. For prose use deslop.
 ---
 
 # Simplify code
@@ -8,6 +8,12 @@ description: Simplify code in the files or directory the user names, including u
 Cover the requested scope completely. A clean file can finish with no changes. For a directory,
 track each file as changed, already clear, excluded, or blocked, in bounded batches, so a large
 scope does not silently turn into a sample.
+
+For an explicit request to review or clean only comments, follow
+[comment review and cleanup](references/comments.md) and finish with its report. An unclear
+comment request is an audit. Automatic selection for ordinary code simplification does not
+start a comment audit or pruning pass. Keep comment changes needed by an authorized code
+edit with that edit; otherwise preserve them.
 
 1. **Bind the scope.** Resolve tagged, relative, or absolute paths. Read applicable repository
    instructions and record existing changes. A directory recurses by default; honor `--only`,

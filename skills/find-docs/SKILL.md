@@ -1,7 +1,7 @@
 ---
 name: find-docs
 description: Retrieve current authoritative documentation when an answer depends on uncertain, version-specific, or exact API, configuration, migration, CLI, or library behavior. Do not use for general concepts or facts already established by the current repository and task.
-compatibility: Uses a local docs MCP (neuledge_context), Context7 through MCP or an installed ctx7 CLI, and web access, all optional. Without them, read official versioned documentation, release notes, or source through any available web capability; with none, report the gap. Nothing is installed.
+compatibility: Uses available local versioned sources, Context7 through MCP or an installed ctx7 CLI, and web access. Without a docs integration, read official versioned documentation, release notes, or source through an available web capability; with none, report the gap. Nothing is installed.
 ---
 
 # Documentation Lookup
@@ -11,8 +11,8 @@ Retrieve current documentation and code examples when exact external behavior is
 ## Workflow
 
 1. State the precise fact or API behavior that is uncertain and identify the relevant library and version when known.
-2. When `neuledge_context.get_docs` exposes an exact matching `library@version`, select that enum first.
-3. If exact local documentation is absent or insufficient and the uncertainty remains material, query Context7 through its MCP integration.
+2. Read matching local documentation or dependency source when it establishes the exact installed version's behavior. Discover available documentation tools instead of assuming a particular local service exists.
+3. If local evidence is absent or insufficient and the uncertainty remains material, resolve the exact library and version in Context7, then query that ID through its MCP integration or an installed CLI.
 4. If those integrations are unavailable or insufficient, use an available web/search
    capability to read the official versioned documentation, release notes, or source.
    Search snippets are leads; read the cited page before relying on them. When the answer
