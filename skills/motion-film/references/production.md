@@ -109,6 +109,7 @@ cannot replace that proof.
 ## Run the critique loop
 
 Use it at the stills, animatic and full-pass gates, and on any new film or rebuild.
+The [frame-feedback sources](sources-editing.md) record the render/region refinement.
 
 1. Give an independent reviewer, a fresh session or subagent with no build context, only the
    rendered frames as a viewer would see them: review sheets, consecutive-frame strips around
@@ -118,8 +119,11 @@ Use it at the stills, animatic and full-pass gates, and on any new film or rebui
    describes each key frame as a stranger would. Compare that sentence with the brief's
    **Film** line. A mismatch, or a frame object the reviewer cannot identify, becomes the
    first correction.
-3. The reviewer returns at most five corrections, each with four fields: **location** (scene
-   and time or frame), **problem** as observed, **change** to make, and **what stays fixed**.
+3. The reviewer returns at most five corrections, each with four fields: **location** (render
+   identity, scene and output time or frame), **problem** as observed, **change** to make, and **what stays fixed**.
+   For a spatial correction, attach the reviewed frame with the target marked, or identify
+   its region unambiguously. Collect notes against that render before editing. If a later
+   edit moves the target, relocate the note against the new render before applying it.
    Order them: missing information and unreadable text first, then timing, then detail.
 4. Apply each correction as one named change that keeps its fixed parts. Recapture under the
    same conditions and keep the better render.

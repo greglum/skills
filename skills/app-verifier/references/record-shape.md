@@ -36,6 +36,7 @@ name only user paths, stable handles, required state, commands, and observable r
 
 - Entry: <URL or harness entry, with scenario or seed>
 - Views: <in-page tabs, dialogs, drawers, expanded rows this feature owns>
+- Ready: <observable fixture content or enabled control that makes these actions safe to start>
 - Actions:
   1. <user-level action with its stable handle, such as: choose the "Save" button>
   2. <next action>
@@ -55,3 +56,17 @@ entry points and observations.
 An end state is something a user could check: "the row reads Saved and still does after a
 reload", not "the page loaded" or "no console errors". A status message alone is weak proof
 when a second view of the changed value exists.
+
+Readiness is distinct from the server listening and from the final feature result. Record
+the actual visible content or actionable control and how the browser waits for it. Prefer
+the test runner's retrying assertions over fixed delays or global network silence; polling
+and streaming can continue after a view is usable. Capture application console errors and
+failed requests during the journey, with their origin and effect; an empty console alone
+does not prove success.
+
+This refinement was checked against Anthropic's
+[webapp-testing](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/webapp-testing/SKILL.md)
+(Apache-2.0) and Playwright's
+[v1.63.0 readiness guidance](https://github.com/microsoft/playwright/blob/v1.63.0/docs/src/api/params.md),
+observed October 25, 2026. We retain observable readiness rather than the upstream skill's
+mandatory `networkidle` wait. Recheck against the destination's installed runner version.

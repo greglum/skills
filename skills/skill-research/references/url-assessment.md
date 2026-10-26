@@ -12,6 +12,10 @@ and relevant existing skills. Record the base revision and unrelated dirty files
 current owners before proposing new ones. If the target is ambiguous, investigate the current
 catalog first and ask only when the remaining choice affects where edits belong.
 
+Before editing alongside another round or session, bind the single integration owner and
+isolated writer worktrees using [integration ownership](integration-ownership.md). Keep that
+ownership with the resumable record; overlapping research does not authorize shared writes.
+
 Read every seed in full where accessible. Use [source intake](source-intake.md) to inventory
 substantive outbound links, follow evidence dependencies, and record access limits. For
 multiple seeds, deduplicate shared evidence while keeping each seed's coverage visible.

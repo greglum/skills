@@ -3,6 +3,27 @@
 Dated sections, newest first. Each links its round report.
 
 
+## 2026-10-25: Local-work closeout
+
+[Disposition and delivery record](2026-10-25-local-closeout.md). Reviewed pending research,
+examples, stashes and delivery copies; integrated useful refinements and preserved recovery
+archives before local cleanup. No new runtime or performance claim.
+
+## 2026-10-25: Ten design skills, owner refinements and functional gaps
+
+[Assessment](2026-10-25-ten-design-skills.md). Unfinished local research reviewed and integrated during the
+[local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
+
+## 2026-10-25: Jake Moran, speech editing and frame feedback
+
+[Assessment](2026-10-25-moran-hyperframes.md). Unfinished local research reviewed and integrated during the
+[local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
+
+## 2026-10-25: Ticket-prompt lessons for tactile graphics and films
+
+[Assessment](2026-10-25-ticket-tear-graphics.md). Unfinished local research reviewed and integrated during the
+[local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
+
 ## 2026-10-25: Shorts Animator
 
 [Assessment](2026-10-25-shorts-animator.md). Recovered the full X Article and public product

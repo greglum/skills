@@ -16,6 +16,8 @@ Use the [workflow map](docs/workflows.md) to choose skills by outcome. The table
 complete alphabetical catalog. See [curation](docs/curation.md) for source intake, ownership,
 maintenance, and the repository's structure.
 
+For a worked workflow, see [improving a portfolio with skills and small swarms](docs/examples/portfolio-improvement.md).
+
 "Automatic" skills can be picked by the agent from their description. "By name" skills run
 only when you call them: `/name` in Claude Code, `$name` in Codex. Codex-only skills have
 generic names that could shadow a project's own Claude Code skills, so the installer gives them
@@ -65,7 +67,7 @@ no Claude Code link.
 | [`to-spec`](skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
 | [`tune-tests`](skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
 | [`ui-motion`](skills/ui-motion/SKILL.md) | Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. | Automatic |
-| [`web-app-design`](skills/web-app-design/SKILL.md) | Build or redesign a web app interface from researched design references: pick a visual direction, then turn it into a coherent product surface. | Automatic |
+| [`web-app-design`](skills/web-app-design/SKILL.md) | Build or redesign a web app from researched references, or document its existing design language in DESIGN.md. | Automatic |
 
 ## Research
 
@@ -78,6 +80,10 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Review and closeout of pending local work](docs/research/2026-10-25-local-closeout.md)
+- [2026-10-25: Ten design skills, owner refinements and functional gaps](docs/research/2026-10-25-ten-design-skills.md)
+- [2026-10-25: Jake Moran, speech editing and frame feedback](docs/research/2026-10-25-moran-hyperframes.md)
+- [2026-10-25: Ticket-prompt lessons for tactile graphics and films](docs/research/2026-10-25-ticket-tear-graphics.md)
 - [2026-10-25: Shorts Animator, painted materials and source limits](docs/research/2026-10-25-shorts-animator.md)
 - [2026-10-25: Thorsten Ball agent workflow and X article recovery](docs/research/2026-10-25-thorsten-agent-workflow.md)
 - [2026-10-25: Content skills: social research and long-video clips](docs/research/2026-10-25-content-skills.md)

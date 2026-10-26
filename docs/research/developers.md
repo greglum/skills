@@ -4,6 +4,21 @@ Record reviewed maintainers, adopted ideas, and recheck triggers. Update the rel
 when new evidence changes its disposition.
 
 
+## Ten design skills, owner refinements and functional gaps, October 25, 2026
+
+The [source registry](ten-design-developers.md) records reviewed authors and dispositions from the
+[assessment](2026-10-25-ten-design-skills.md).
+
+## Jake Moran, speech editing and frame feedback, October 25, 2026
+
+The [source registry](moran-developers.md) records reviewed authors and dispositions from the
+[assessment](2026-10-25-moran-hyperframes.md).
+
+## Ticket-prompt lessons for tactile graphics and films, October 25, 2026
+
+The [source registry](ticket-tear-developers.md) records reviewed authors and dispositions from the
+[assessment](2026-10-25-ticket-tear-graphics.md).
+
 ## Shorts Animator sources, October 25, 2026
 
 The [source registry](shorts-animator-developers.md) records reviewed authors and recheck
