@@ -4,7 +4,8 @@ Observed October 25, 2026, Pacific/Honolulu. Focused URL assessment and local ha
 Base `main` at `62ea521f018640c7f06ad9507dbb20a79bb73f62`; initially clean.
 Parent source intake, corroboration, capability comparison and owner refinement ran
 sequentially. No catalog-wide lanes or worker agents. The user selected the source;
-the parent chose two procedural refinements. No commit or publication authority supplied.
+the parent chose two procedural refinements. The initial harvest had no publication authority;
+the later review request authorizes review, revision and merge.
 
 Useful for speech-editing order and precise visual feedback. HyperFrames also ships a
 renderer, transcription and editing surfaces that this catalog's film guidance does not
@@ -71,11 +72,11 @@ savings claims, and no conclusion depends on them.
 | Hook, context, payoff and brand, 18:44-20:40 | A useful feature-announcement shape; no comparative retention data supplied | Opinion. **Retain T1:** existing scene purpose/action/payoff and audience-based pacing already cover it; no fixed four-section rule |
 | Automatic effects, 8:39-13:37; guide recipes | Guide prescribes blanket pause lengths, alternating punch-ins, easing and beat cuts. Local timing/genre/narration owners already choose by meaning and inspect output | **Reject R2:** universal effect recipe. Specific editorial choices remain available without imposing them on every film |
 | Synthetic avatar chosen without request, 20:41-22:28 | Transcript distinguishes generated assets and external connectors. No source/runtime audit of the desktop connector | **Reject R3:** unsolicited likeness/provider use. **Retain T3:** production asset rights and narration consent/authority already govern |
-| Brand/style references, 22:30-23:27 and 29:14-36:17 | Transcript describes brand kits, clip reference and moments. Code pin documents catalogs, but not desktop quality parity | **Retain T4:** genre visual grammar, style variants and real product evidence already covered. Functional portions remain G2/G3 |
+| Brand/style references, 22:30-23:27 and 29:14-36:17 | Transcript describes brand kits, clip reference and moments. Code pin documents catalogs, but not desktop quality parity | **Retain T4:** genre visual grammar, style variants and real product evidence already covered. Functional portions remain G3 |
 | Privacy blur and segment editing, 38:29-39:45 | Blur implementation not supplied; existing cache/assembly contract already binds inputs and contiguous coverage | **Reject R4:** complete privacy or token-savings claims without evidence. **Retain T2:** existing privacy/source and revision/cache checks. Redaction machinery remains G4 |
 
 Counts: two adoptions, four retained candidate groups, four rejected candidate groups,
-and four functional gaps below. A retained group covers only its named procedural scope.
+and five functional gaps below. A retained group covers only its named procedural scope.
 
 ## Delivered capabilities and gaps
 
@@ -88,7 +89,7 @@ The film skill supplies production/review procedures, not an editing engine.
 | HTML/media to encoded MP4 | Pinned engine/producer docs and capture service excerpt; Node 22+, Chromium and FFmpeg | motion-film reuses a project's renderer; `scripts/probe_export.py` checks metadata only | **G1, gap:** no bundled renderer; no parity claim |
 | Word-timed transcription and caption sidecars | Pinned CLI command and API excerpt implement engine selection, imports/exports, result/error contracts; runners not fully inspected | genres/narration guide timing; no bundled ASR or transcript-edit engine | **G2, gap:** guidance only; A1 does not implement ASR |
 | Browse style moments, derive brand context, reuse clips | Desktop behavior described in transcript; pinned repository README documents catalog source and Studio, without proving those exact desktop features | genre and production handoff procedures; no scene gallery or brand importer | **G3, gap:** exact desktop implementation unverified; local machinery absent |
-| Draw timed notes and queue edits | Desktop behavior described in transcript; Adobe independently establishes the review pattern | production critique loop, now render/time/region bound; no annotation UI or queue runtime | **G3, gap:** record is usable manually; visual editing machinery absent |
+| Draw timed notes and queue edits | Desktop behavior described in transcript; Adobe independently establishes the review pattern | production critique loop, now render/time/region bound; no annotation UI or queue runtime | **G5, gap:** record is usable manually; visual editing machinery absent |
 | Automated sensitive-region masking | Host describes an unavailable custom skill | production permits only cleared media; no masking/tracking runner | **G4, gap:** neither tool quality nor redaction completeness established |
 | Reproducible rerender, joins and output inspection | Source capture mechanism/documents; upstream runtime untested | production revision/cache checks, genre cue mapping, metadata probe | **Retain T2** at procedural/metadata scope. No local render-cache engine |
 
@@ -102,13 +103,17 @@ Next actions and acceptance, all owned by motion-film:
   an ASR stack. Medium/high dependency and model maintenance. Acceptance: repeated phrase,
   complete word edges, source-to-output caption mapping and declared engine/fallback on a
   synthetic recording. Select runtime/weights for the actual target before installation.
-- **G3:** start with the project's existing player and local render-bound notes, not a second
-  general editor. Medium/high UI ownership. Acceptance: save/reopen time/region notes, reject
-  stale render identity, relocate after cuts and verify saved edit/export. Gallery/brand-kit
-  work needs its own named content contract; do not infer it from a source description.
+- **G3:** extend a named project's existing scene library or brand importer. Medium/high
+  asset and UI ownership. Acceptance: preserve source/rights, browse and reuse a scene with
+  different content, and verify the saved result against the selected brand. The exact
+  desktop features remain unverified; procedural style guidance does not implement them.
 - **G4:** obtain the actual tool or define a concrete redaction target before building a
   tracker. High miss risk and maintenance. Acceptance: synthetic moving/occluded identifiers,
   decoded output coverage, captions/audio scope and no sensitive originals in delivery.
+- **G5:** start with the project's existing player and local render-bound notes. Medium/high
+  UI ownership. Acceptance: save/reopen time/region notes, reject stale render identity,
+  relocate after cuts and verify saved edit/export. A manual note record is the current
+  procedural fallback; it does not implement an annotation UI or an edit queue.
 
 These gaps need a concrete film/project and artifact contract to choose fitting machinery.
 They are outside this bounded catalog refinement, not closed by prose or static checks.
@@ -141,8 +146,8 @@ renderer selection, global catalog layout or the research skill itself.
 - **PASS:** `git diff --check`; scoped diff review preserves existing guards and routing.
 - **PASS:** `gitleaks dir` on a temporary copy of this round's seven files, no leaks.
 - **FAIL, existing validator incompatibility:** bundled creator `quick_validate.py`
-  rejects the unchanged `compatibility` frontmatter key. The catalog checker accepts and
-  requires supported compatibility metadata; preserve it rather than weaken the skill.
+  rejects the unchanged `compatibility` frontmatter key. Catalog authoring requires material
+  prerequisites in this supported field; preserve it rather than weaken the skill.
 - **UNAVAILABLE:** original video playback/listening, embedded guide clips and paid recap
   takeaways. Transcript text and public page content were recovered separately.
 - **NOT RUN:** paired behavioral evaluation, automatic selection, upstream installation,
@@ -153,10 +158,20 @@ that evaluation and a film render trial are NOT RUN. To request that separate wo
 use `/harden-skill skills/motion-film` in Claude Code or `$harden-skill skills/motion-film`
 in Codex. Static validation cannot establish editing quality or user speed.
 
-Changes remain local and uncommitted on the original branch. During this round, unrelated
-edits appeared in app-verifier, fit-surface and web-app-design. They were not edited or
-adopted here; the required repository tests ran on the shared current checkout. No push, PR, merge, installation,
-provider connection, generated media, account change or external message.
+The initial harvest ended local and uncommitted. It preserved concurrent app-verifier,
+fit-surface and web-app-design work. The later authorized closeout included these findings
+in [PR #22](https://github.com/greglum/skills/pull/22), merged at
+`33cbe10ac2af12b439bd2a57dafc84f5c9537373` on October 25, 2026, Pacific/Honolulu
+(October 26 UTC). That merge also moved film provenance into `sources-editing.md`.
+No installation, provider connection, generated media or account change was performed.
+
+The subsequent review began from `a0c71527b340e548661c7c7200f8f1754d346f32`, verified
+against `origin/main`. It retained both film procedure edits, corrected this publication
+record and validator explanation, and separated scene/brand tooling (G3) from frame-note
+editing (G5), each with its own acceptance checks. These are report corrections; they add
+no film behavior or runtime capability. The follow-up PR and its CI record provide delivery
+and final-check evidence. The initial run's 84-test result above remains historical;
+behavioral and playback limits remain open.
 
 ## Process lessons and rechecks
 

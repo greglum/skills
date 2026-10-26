@@ -30,8 +30,10 @@ archives before local cleanup. No new runtime or performance claim.
 
 ## 2026-10-25: Jake Moran, speech editing and frame feedback
 
-[Assessment](2026-10-25-moran-hyperframes.md). Unfinished local research reviewed and integrated during the
-[local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
+[Assessment](2026-10-25-moran-hyperframes.md). Speech-cut order and frame-feedback refinements
+merged in [PR #22](https://github.com/greglum/skills/pull/22). Follow-up review corrected the
+publication record and separated five tooling gaps with distinct acceptance checks.
+Playback and paired behavioral evaluation remain unverified.
 
 ## 2026-10-25: Ticket-prompt lessons for tactile graphics and films
 
