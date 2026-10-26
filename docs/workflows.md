@@ -7,6 +7,7 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Outcome | Start here | Continue when needed | Completion evidence |
 | --- | --- | --- | --- |
 | Turn a conversation into buildable work | [to-spec](../skills/to-spec/SKILL.md) | Repository-owned implementation and checks | Scope, decisions, allowed choices, and observable acceptance |
+| Prepare a repository for agent work | [agent-readiness](../skills/agent-readiness/SKILL.md) | Existing project owners and native gates | Evidence-backed plan, implemented local changes, preserved work and independent verification |
 | Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement the selected improvement in its owner | Fixed rubric, source evidence, comparable measurements |
 | Understand and review a change | [guided-review](../skills/guided-review/SKILL.md) | [global-code-review](../skills/global-code-review/SKILL.md), or an explicit specialized review | Revision-bound reading path and independently checked findings |
 | Investigate a security boundary | [security-audit](../skills/security-audit/SKILL.md) | Repository remediation workflow when requested | Reproduction or concrete source proof, with unresolved limits |

@@ -26,6 +26,14 @@ engineering sources through October 2026, and extended to-spec with conditional 
 Website-specific planning remains private and separate. No runtime, model choice or deployment
 changed; paired behavioral evaluation remains unrun.
 
+## 2026-10-26: Agent readiness and Minsky reliability
+
+[Source analysis, repository trial and evaluation](2026-10-26-agent-readiness.md).
+Reviewed the exact post and complete linked talk transcript. Built a portable
+analyze-plan-implement workflow with bounded workers; retained existing verification
+and correction owners. Local outcome evidence is distinct from general productivity
+or automatic-selection claims.
+
 ## 2026-10-25: Osmani code review
 
 [Assessment](2026-10-25-osmani-code-review.md). Recovered the full X Article body,

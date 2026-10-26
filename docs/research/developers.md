@@ -29,6 +29,15 @@ Last reviewed in the [assessment](2026-10-25-ai-system-design.md); original idea
 | Nikolay Advolodkin and Temporal maintainers | Receiver idempotency qualifies durability claims; tutorial rights not checked, SDK license not checked; no code reused | Receiver or SDK execution semantics change |
 | Sydney Runkle and LangChain team | Loop engineering and October operating-model discourse; terminology retained, no automation adopted; living-page rights unknown | Implementation or comparative evidence changes |
 
+## Agent readiness, October 26, 2026
+
+Ron Minsky (Jane Street), Antithesis and Lauren Tan informed the
+[readiness assessment](2026-10-26-agent-readiness.md). Adopted proportional feedback,
+concrete invariant ownership, readable behavior evidence and review preparation.
+No source text, code or media copied; redistribution rights were not established.
+Formal-method tooling and blanket test frameworks were not adopted. Recheck when
+the source or destination repository contracts change.
+
 ## Review convergence sources, October 25, 2026
 
 The [source registry](osmani-review-developers.md) records authors, source depth, rights,

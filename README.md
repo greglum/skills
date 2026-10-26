@@ -26,6 +26,7 @@ no Claude Code link.
 | Skill | What it does | Runs |
 |---|---|---|
 | [`acp`](skills/acp/SKILL.md) | Review task-owned changes, stage and commit them in cohesive groups, then push to the authorized Git destination. | By name, Codex only |
+| [`agent-readiness`](skills/agent-readiness/SKILL.md) | Analyze a repository, plan concrete improvements for agent work, and implement them with bounded parallel workers and verified gates. | Automatic |
 | [`animate`](skills/animate/SKILL.md) | Build web UI motion that earns its place: gate purpose and frequency, pick the cheapest tool, then set properties, timing, interruption, exit, and reduced motion from project tokens. | Automatic |
 | [`app-verifier`](skills/app-verifier/SKILL.md) | Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. | Automatic |
 | [`codebase-metrics`](skills/codebase-metrics/SKILL.md) | Assess codebase quality with source-grounded measures and a frozen local rubric. | Automatic |
@@ -82,6 +83,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-26: Minsky reliability, agent readiness and repository trial](docs/research/2026-10-26-agent-readiness.md)
 - [2026-10-25: Oliver's UI repositories, browser fallbacks and design exports](docs/research/2026-10-25-oliver-ui-repositories.md)
 - [2026-10-25: All nine tstack skills and PR lifecycle improvements](docs/research/2026-10-25-tstack.md)
 - [2026-10-25: AI system design, context, harnesses and evaluation](docs/research/2026-10-25-ai-system-design.md)
