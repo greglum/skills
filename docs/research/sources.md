@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: All nine tstack skills
+
+[Assessment](2026-10-25-tstack.md). Read all nine skills, metadata and the bundled watcher at
+a pinned MIT revision. Added continuation/reassessment and bounded PR event monitoring,
+refined PR creation, and organized the lifecycle without changing bundle paths. Intake API
+access was unavailable; the delivery review records a later live snapshot. Paired scenario,
+offline CLI and live evidence have distinct limits.
+
 
 ## 2026-10-25: AI system design and agent engineering
 

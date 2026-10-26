@@ -10,7 +10,8 @@ providers, permissions, accounts, or machines.
 The current flat `skills/<name>/` layout is an installation contract. The installer discovers
 those folders, the checker validates their names and local resources, and installed symlinks
 point into them. Each folder must work when installed alone. Group outcomes in documentation
-without moving those folders or introducing cross-skill resource dependencies.
+without moving those folders or introducing cross-skill resource dependencies. For an
+example that adds owners while preserving packaging, see the [PR lifecycle](pr-lifecycle.md).
 
 | Location | Owns | Keep out |
 | --- | --- | --- |

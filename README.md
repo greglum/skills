@@ -30,6 +30,7 @@ no Claude Code link.
 | [`app-verifier`](skills/app-verifier/SKILL.md) | Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. | Automatic |
 | [`codebase-metrics`](skills/codebase-metrics/SKILL.md) | Assess codebase quality with source-grounded measures and a frozen local rubric. | Automatic |
 | [`content-marketing`](skills/content-marketing/SKILL.md) | Build source-backed website, YouTube and LinkedIn campaign briefs, referral links and matched-window performance reports from local exports. | Automatic |
+| [`continue-pr`](skills/continue-pr/SKILL.md) | Resume inherited work or reassess an old PR against current architecture, preserving intent and contributors. | Automatic |
 | [`create-pr`](skills/create-pr/SKILL.md) | Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. | By name, Codex only |
 | [`deslop`](skills/deslop/SKILL.md) | Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). | Automatic |
 | [`deslop-ui`](skills/deslop-ui/SKILL.md) | Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. | Automatic |
@@ -45,6 +46,7 @@ no Claude Code link.
 | [`global-code-review`](skills/global-code-review/SKILL.md) | Review a diff against a coding standards file the user names plus any standards the repo documents. | Automatic |
 | [`guided-review`](skills/guided-review/SKILL.md) | Create a human reading guide for a pull request or significant diff. | Automatic |
 | [`harden-skill`](skills/harden-skill/SKILL.md) | Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio across Codex, Claude Code, GitHub Copilot, and compatible clients. | By name |
+| [`monitor-pr`](skills/monitor-pr/SKILL.md) | Watch a PR with resumable event notifications and verify CI/review readiness separately. | Automatic |
 | [`motion-film`](skills/motion-film/SKILL.md) | Create, edit, audit, or render films: product demos, explainers, data graphics, motion graphics, music-led typography, and character animation. | Automatic |
 | [`polish-animations`](skills/polish-animations/SKILL.md) | Run the whole animation loop on a web app with parallel subagents: find opportunities, build each with animate, then review and fix in bounded rounds until no Block findings remain, and verify in the running app. | By name |
 | [`postgres-investigate`](skills/postgres-investigate/SKILL.md) | Diagnose PostgreSQL query slowness, estimate errors, lock or connection bottlenecks, and row-security surprises. | Automatic |
@@ -80,6 +82,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: All nine tstack skills and PR lifecycle improvements](docs/research/2026-10-25-tstack.md)
 - [2026-10-25: AI system design, context, harnesses and evaluation](docs/research/2026-10-25-ai-system-design.md)
 - [2026-10-25: Osmani, review convergence and reviewer evaluation](docs/research/2026-10-25-osmani-code-review.md)
 - [2026-10-25: Review and closeout of pending local work](docs/research/2026-10-25-local-closeout.md)

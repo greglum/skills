@@ -3,6 +3,13 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## tstack and PR lifecycle sources, October 25, 2026
+
+| Author or maintainer | Source and rights | Disposition and last review | Recheck trigger |
+| --- | --- | --- | --- |
+| Theo Browne (t3dotgg) | tstack at `7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd`, MIT; all nine skills, metadata and watcher | [Assessment](2026-10-25-tstack.md): adopt bounded continuation, monitoring and PR-writing ideas; reject provider/authority defaults; no copied code/text | Relevant upstream skill or watcher revision |
+| GitHub CLI and documentation maintainers | CLI 2.96.0 tagged source/local help, current API/check/protection manuals; no source copied | [Assessment](2026-10-25-tstack.md#claims-checked-independently): corroborate interfaces and readiness limits, not quality | CLI/API or repository protection/queue contract changes |
+| Git project documentation maintainers | Current push/range-diff manuals; linked prose rights not assessed | [Assessment](2026-10-25-tstack.md#claims-checked-independently): explicit expected-head leases and patch-series comparison limits | Git/history policy changes |
 
 ## AI system design sources, October 25, 2026
 

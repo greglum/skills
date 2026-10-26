@@ -50,7 +50,9 @@ report that and finish without creating a PR; commits alone do not prove a usefu
 Run required repository gates within the authorized scope or record why they are unavailable.
 Honor gates that must pass before publication. Build the title and body from the entire final
 change, its concrete purpose, and observed validation. Follow the repository's template;
-otherwise use a short summary and validation section, adding detail only where useful. Separate
+otherwise lead with the concrete user problem and resulting behavior, followed by relevant
+validation. Keep titles grounded in the change; quantify benefits only when measured. Explain
+the final implementation, with details that help readers understand the resulting behavior. Separate
 passed, failed, unrun, and planned checks. Do not mark a planned test as passed or infer CI
 success from local output. A check that selected zero tests, was skipped or cached, or masked
 its exit code did not run; a forced failure counts only after confirming the forcing edit
@@ -109,5 +111,9 @@ PR artifacts. Remove only the temporary body file owned by this run.
 
 Return the PR URL, created/existing outcome, base and head identities, verified head SHA,
 change scope, local/push/PR evidence, excluded dirty work, and any failed or unrun checks.
-Do not imply review approval, CI success, or merge readiness from PR creation. No PR is
+If the user's requested finish includes monitoring, continue through the repository's PR
+monitoring workflow; `monitor-pr` can supply event handling when available. PR creation alone
+does not imply review approval, CI success, or merge readiness. No PR is
 complete without a supported creation or existing-PR outcome for the requested tuple.
+
+Source context for these refinements: [PR writing sources](references/sources.md).

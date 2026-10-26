@@ -24,6 +24,8 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Learn what works for peers and audiences | [social-research](../skills/social-research/SKILL.md) | [content-marketing](../skills/content-marketing/SKILL.md) to plan the next experiment | Per-account lift with raw values, quoted and located audience claims, or insufficient evidence |
 | Cut short clips from a long video | [repurpose-long-video](../skills/repurpose-long-video/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md) caption and export checks; explicit distribution drafting for posts | Rights confirmed, context-checked clips, frame review, probed outputs and a per-clip edit list |
 | Retrieve exact technical documentation | [find-docs](../skills/find-docs/SKILL.md) | Current repository implementation | Version-matched primary references |
+| Resume or reassess existing PR work | [continue-pr](../skills/continue-pr/SKILL.md) | Repository implementation and publication workflow | Recovered intent, current architecture, preserved contributors and checked continuation |
+| Watch CI and review on a PR | [monitor-pr](../skills/monitor-pr/SKILL.md) | Authorized fixes and repository delivery gates | Resumable events, independently verified readiness and a stopped watcher |
 | Assess and refresh worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repository setup and checks | Preserved local work and verified base/revision identity |
 
 Explicit workflows require a named invocation. Use `/name` in Claude Code or `$name` in
@@ -76,3 +78,9 @@ installed automation or delegation authority.
 - [Research index](research/sources.md): dated assessments and their limitations.
 - Project setup, commands, fixtures, and release gates: the owning project's documentation.
 - Personal machine settings and credentials: outside this portable catalog.
+
+## PR lifecycle
+
+Use [the PR lifecycle guide](pr-lifecycle.md) for continuation, publication, monitoring and
+merge handoffs. It connects existing owners and explains their distinct finish lines.
+It grants no action authority and does not invoke explicit-only workflows.
