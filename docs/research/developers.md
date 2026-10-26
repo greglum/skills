@@ -4,6 +4,19 @@ Record reviewed maintainers, adopted ideas, and recheck triggers. Update the rel
 when new evidence changes its disposition.
 
 
+## AI system design sources, October 25, 2026
+
+Last reviewed in the [assessment](2026-10-25-ai-system-design.md); original ideas restated, nothing copied.
+
+| Author or organization | Drawn on and rights | Recheck trigger |
+| --- | --- | --- |
+| Om Bharatiya | Guide at ed955b27, MIT; loop/recovery contracts, qualified by primary evidence | Relevant chapter or source revision changes |
+| Anthropic engineering; Prithvi Rajasekaran | Context, evals, infrastructure variance, harness simplification; living-page reuse rights unknown | Model, harness, grading or environment changes |
+| Ryan Lopopolo, OpenAI | Repository knowledge and enforceable architecture, retained; living-page rights unknown | Workflow or architecture evidence changes |
+| Taylor Mullen and Christian Gunderman, Google | Behavioral checks complement end-to-end outcomes; living-page rights unknown | Target behavior or evaluator changes |
+| Nikolay Advolodkin and Temporal maintainers | Receiver idempotency qualifies durability claims; tutorial rights not checked, SDK license not checked; no code reused | Receiver or SDK execution semantics change |
+| Sydney Runkle and LangChain team | Loop engineering and October operating-model discourse; terminology retained, no automation adopted; living-page rights unknown | Implementation or comparative evidence changes |
+
 ## Review convergence sources, October 25, 2026
 
 The [source registry](osmani-review-developers.md) records authors, source depth, rights,

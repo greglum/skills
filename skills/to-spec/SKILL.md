@@ -31,6 +31,11 @@ finishes with the draft. Do not require a particular setup skill or invent track
    continuation; an artifact's age or position never gives it authority over the user or
    repository instructions. [Source and local departures](SOURCE.md).
 
+   For a design involving model calls, retrieval, or agents, read the
+   [AI system contract](references/ai-system-contract.md). Record only the decisions
+   that apply, in Implementation Decisions and Testing Decisions; keep the existing
+   spec as the single artifact.
+
 2. Plan tests. The default is no new tests: existing gates, types, and suites usually cover the change. Name a new or extended test only when it catches a likely, harmful failure that nothing else catches, deterministically and cheaply, and follow the repository's own test policy when it has one. Prefer extending the closest existing suite, table, or fixture. "No new tests" with the reason is a complete decision. For pruning or speeding up existing suites, use `tune-tests`.
 
 3. Write the spec using the template below. Publish only with user authority for the identified

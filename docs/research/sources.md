@@ -3,6 +3,13 @@
 Dated sections, newest first. Each links its round report.
 
 
+## 2026-10-25: AI system design and agent engineering
+
+[Assessment](2026-10-25-ai-system-design.md). Pinned the supplied guide, checked relevant chapters against primary
+engineering sources through October 2026, and extended to-spec with conditional AI contracts.
+Website-specific planning remains private and separate. No runtime, model choice or deployment
+changed; paired behavioral evaluation remains unrun.
+
 ## 2026-10-25: Osmani code review
 
 [Assessment](2026-10-25-osmani-code-review.md). Recovered the full X Article body,
