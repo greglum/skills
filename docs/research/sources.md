@@ -3,6 +3,13 @@
 Dated sections, newest first. Each links its round report.
 
 
+## 2026-10-25: Content trend evidence
+
+[Assessment](2026-10-25-content-trend-evidence.md). Read the complete article,
+including Markdown prompt entities, and checked primary trend measurement and
+YouTube guidance. Refined optional external-reference intake in content-marketing.
+No collector, vendor connection, recurring task or performance forecast added.
+
 ## 2026-10-25: Local-work closeout
 
 [Disposition and delivery record](2026-10-25-local-closeout.md). Reviewed pending research,
@@ -23,6 +30,7 @@ archives before local cleanup. No new runtime or performance claim.
 
 [Assessment](2026-10-25-ticket-tear-graphics.md). Unfinished local research reviewed and integrated during the
 [local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
+
 
 ## 2026-10-25: Shorts Animator
 
