@@ -4,6 +4,11 @@ Record reviewed maintainers, adopted ideas, and recheck triggers. Update the rel
 when new evidence changes its disposition.
 
 
+## Review convergence sources, October 25, 2026
+
+The [source registry](osmani-review-developers.md) records authors, source depth, rights,
+dispositions and recheck triggers from the [assessment](2026-10-25-osmani-code-review.md).
+
 ## Ten design skills, owner refinements and functional gaps, October 25, 2026
 
 The [source registry](ten-design-developers.md) records reviewed authors and dispositions from the

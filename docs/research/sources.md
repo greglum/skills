@@ -3,6 +3,13 @@
 Dated sections, newest first. Each links its round report.
 
 
+## 2026-10-25: Osmani code review
+
+[Assessment](2026-10-25-osmani-code-review.md). Recovered the full X Article body,
+checked its origin and independent review-noise evidence. Refined revision-bound repeated
+PR review and correct-code/incident evaluation. Hosted-review machinery remains a gap;
+blind/control evaluation and hosted execution remain unrun.
+
 ## 2026-10-25: Content trend evidence
 
 [Assessment](2026-10-25-content-trend-evidence.md). Read the complete article,

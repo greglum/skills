@@ -34,3 +34,6 @@ Load from Step 6 when writing the review output.
 
 Include complete covered paths, artifact handling, unavailable or partially inspected
 content, freshness, applicable instructions, unrun gates, and preservation of files/index/refs.
+
+For repeat reviews, include the prior comparison, each prior finding's disposition and identity,
+and the coverage evidence reused or invalidated. Keep unresolved findings in the verdict.

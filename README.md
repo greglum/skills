@@ -80,6 +80,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Osmani, review convergence and reviewer evaluation](docs/research/2026-10-25-osmani-code-review.md)
 - [2026-10-25: Review and closeout of pending local work](docs/research/2026-10-25-local-closeout.md)
 - [2026-10-25: Ten design skills, owner refinements and functional gaps](docs/research/2026-10-25-ten-design-skills.md)
 - [2026-10-25: Jake Moran, speech editing and frame feedback](docs/research/2026-10-25-moran-hyperframes.md)

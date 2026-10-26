@@ -73,11 +73,15 @@ Before evaluating quality:
 
 1. Record the resolved base, head, comparison method, PR base and merge base when available, and whether each endpoint came from local or remote metadata.
 2. Read the complete committed diff and commit history.
-3. For every added or modified text file, read the complete selected-head blob with `git show <head-sha>:<path>`. For a deleted file, read its base blob; do not request an impossible head blob. Read the base blob when needed to decide whether a concern is newly introduced.
+3. For every added or modified text file, read the complete selected-head blob with `git show <head-sha>:<path>`. For a deleted file, read its base blob; do not request an impossible head blob. Read the base blob when needed to decide whether a concern is newly introduced. A repeat review may reuse inspection only under the evidence conditions below.
 4. Identify and document the problem the change solves.
 5. When the PR has earlier review threads, read them. Keep the wording of a finding that still
-   applies, and do not raise again a point a human resolved or dismissed unless this change
-   makes it worse.
+   applies. Reopen a human-resolved or dismissed point only with new evidence or a change
+   that makes it worse.
+
+For a repeat review after fixes, with or without earlier threads, follow
+[re-review evidence](references/re-review.md) to reconcile prior findings and scope the new
+inspection without losing full PR coverage.
 
 Keep a coverage ledger for every changed path and its status. Include renamed/deleted
 originals, type and executable-mode changes, symlinks, submodules, generated sources,

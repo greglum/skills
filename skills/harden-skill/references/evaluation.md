@@ -66,6 +66,13 @@ a parts list of the expected answer; a parts list only checks that the output ma
 whether the skill chose well.
 Use exact assertions only when the skill exists to hit an exact target.
 
+For code-review skills, include a verified incident's pre-fix revision and its fix or revert
+when available, plus independently checked correct code. Keep the answer key out of the run's
+inputs. Grade missed defects and false alarms separately, including whether a proposed fix
+would break correct behavior. If evaluating repeated review, also record duplicate findings
+and rounds to a stable verdict; a higher finding count alone is not an improvement. Preserve
+independent adjudication of unexpected findings as described under Grading.
+
 Case inputs never reuse the products, names, or data of the skill's own examples; a model that
 copies an example's wording looks like a pass. When a worker writes cases, give it the skill's
 job and domain, not its body.
