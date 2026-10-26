@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Oliver UI sources, October 25, 2026
+
+The [source registry](oliver-ui-developers.md) records the reviewed authors, dispositions
+and recheck triggers from the [assessment](2026-10-25-oliver-ui-repositories.md).
+
 ## tstack and PR lifecycle sources, October 25, 2026
 
 | Author or maintainer | Source and rights | Disposition and last review | Recheck trigger |

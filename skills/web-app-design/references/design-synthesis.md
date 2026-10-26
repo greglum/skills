@@ -62,6 +62,12 @@ effect runtime. Inspect the exact candidate and its dependencies, not just the s
 - **Cost:** inspect listeners, frame loops, cleanup, reduced motion, and fallback behavior.
   Keep important content and actions available if an optional effect cannot render.
 
+For an effect that depends on an experimental browser feature or GPU context, test the
+supported path and the path with that capability unavailable. A flag-enabled demo does not
+prove ordinary browser support. Check that visible controls still receive pointer and
+keyboard input after scrolling and zooming; drawn pixels can diverge from DOM hit regions.
+Verify readable content and usable actions in the fallback, not just the absence of errors.
+
 Finish with an explicit disposition: reuse the compatible component, adapt only the idea,
 or reject it with a reason. An installer, screenshot, or accessibility claim is not proof
 of those contracts. Keep source pins and detailed attribution in the research record.
@@ -147,8 +153,11 @@ leave unsupported values out.
 
 Finish with a document diff that preserves accepted decisions, source-linked evidence for
 new rules, and the project's existing documentation checks. Run an installed schema/export
-validator only when that format is already the project's contract. A valid export proves
-format compatibility, not visual fidelity or the truth of inferred design intent.
+validator only when that format is already the project's contract. Check lint findings
+separately from export success: an exporter can emit output despite source errors, and a
+successful lint exit can leave warnings. Review the actual token changes and unresolved
+findings; unchanged finding counts do not prove that accepted values were preserved.
+Export success does not establish source validity, visual fidelity or design intent.
 
 Provenance: original synthesis after reviewing ibelick's
 [create-design-md](https://github.com/ibelick/ui-skills/blob/59193a75432e5f41c6980f53b9e6a7bd56919947/skills/create-design-md/SKILL.md),

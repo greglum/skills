@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-25: Oliver's UI repositories
+
+[Assessment](2026-10-25-oliver-ui-repositories.md). Recovered the full X post and inspected
+its eleven distinct repository destinations. Refined capability-unavailable browser/input
+checks and separated design lint findings from export success in web-app-design. Larger
+corpus, detector, workspace, conversion and playback/effect gaps remain; runtime and paired
+behavioral evaluation are unrun.
+
 ## 2026-10-25: All nine tstack skills
 
 [Assessment](2026-10-25-tstack.md). Read all nine skills, metadata and the bundled watcher at

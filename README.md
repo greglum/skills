@@ -82,6 +82,7 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-25: Oliver's UI repositories, browser fallbacks and design exports](docs/research/2026-10-25-oliver-ui-repositories.md)
 - [2026-10-25: All nine tstack skills and PR lifecycle improvements](docs/research/2026-10-25-tstack.md)
 - [2026-10-25: AI system design, context, harnesses and evaluation](docs/research/2026-10-25-ai-system-design.md)
 - [2026-10-25: Osmani, review convergence and reviewer evaluation](docs/research/2026-10-25-osmani-code-review.md)
