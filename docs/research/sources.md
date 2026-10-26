@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-26: Ten AI video repositories
+
+[Assessment](2026-10-26-ai-video-stack.md), [sources 1-5](2026-10-26-ai-video-sources-1.md)
+and [sources 6-10](2026-10-26-ai-video-sources-2.md). Inspected pinned execution paths,
+configuration and rights for all ten supplied projects. Refined motion-film's generated-plate
+qualification; graph execution, model inference, training and comparative shot evidence remain
+explicit gaps. No models installed, GPU trials run or quality ranking established.
+
 ## 2026-10-25: Oliver's UI repositories
 
 [Assessment](2026-10-25-oliver-ui-repositories.md). Recovered the full X post and inspected

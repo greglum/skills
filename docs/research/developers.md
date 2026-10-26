@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## AI video stack sources, October 26, 2026
+
+The [source registry](ai-video-stack-developers.md) updates all ten repository maintainers
+and corroborating sources from the [assessment](2026-10-26-ai-video-stack.md).
+
 ## Oliver UI sources, October 25, 2026
 
 The [source registry](oliver-ui-developers.md) records the reviewed authors, dispositions

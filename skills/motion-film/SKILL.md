@@ -24,7 +24,8 @@ that scope.
    embedded or standalone delivery, format, dimensions, fps, duration budget, and audio scope.
    Reuse known decisions and prior approved briefs. For an existing film, preserve its player,
    opening/replay policy, content revision, and engine seams. Choose the existing renderer
-   before introducing one. For application films, read [application film setup](references/app-films.md)
+   before introducing one. For generated video, including a replacement take, read
+   [generated plates](references/generated-plates.md). For application films, read [application film setup](references/app-films.md)
    for a new film, a source refresh, or scenes using environment data. For a film that teaches
    a concept or mechanism, read [explainer films](references/explainers.md). Finish with the
    deliverable and its validation path identified. For a new or commissioned film, recurring
