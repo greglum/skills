@@ -12,8 +12,8 @@ Original wording and code, October 25, 2026. No upstream code, prompts, or prose
   score each candidate with a one-line reason; drop a candidate that overlaps a
   higher-scored one past a threshold; take the top N; reframe with a crop window that
   follows the largest detected subject with smoothing and starts from the frame centre.
-- Assessed in the catalog's October 23, 2026 content-factory research round
-  (`docs/research/2026-10-23-content-factory.md`) as the gap this skill fills.
+- The catalog's October 23, 2026 source review identified long-video clipping as a
+  distinct workflow. The upstream link above preserves the source for this bundle.
 
 ## Local departures
 
