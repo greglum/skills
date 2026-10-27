@@ -31,10 +31,11 @@ Requires Python 3.10+ and macOS or Linux. Windows symlinks need Developer Mode
 and have not been tested. Some bundled checks also require Node.js 18+.
 
 ```bash
-git clone https://github.com/greglum/skills.git
-python3 skills/scripts/check.py
-python3 skills/scripts/install.py --dry-run --only fit-surface,guided-review
-python3 skills/scripts/install.py --only fit-surface,guided-review
+git clone https://github.com/greglum/agent-toolkit.git
+cd agent-toolkit
+python3 scripts/check.py
+python3 scripts/install.py --dry-run --only fit-surface,guided-review
+python3 scripts/install.py --only fit-surface,guided-review
 ```
 
 Read the selected skills before running the installer, then inspect the dry-run output

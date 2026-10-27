@@ -65,9 +65,14 @@ Observed October 27, 2026 through the primary repository pages:
   a Cursor plugin with skills, agents and automation. This toolkit has a different contract:
   portable independent bundles, supporting CLI tools and guides, without a shared runtime.
 
-Greg rejected abstract surname compounds and prefers a short kit/stack name. Current
-shortlist: **GKit**, **GLStack**, **GStackKit**. No final brand or public slug is selected.
-The neutral working title remains **Agent toolkit** and the clone URL is unchanged.
+Greg rejected abstract surname compounds. On October 26, 2026 (HST) he chose
+**`greglum/agent-toolkit`**, keeping the **Agent toolkit** title. A web check the same day
+found that "agent toolkit" commonly names collections of skills, rules and plugins for coding
+agents (AWS, eai-org, softaworks, Monte Carlo), which matches this repository; the older
+framework sense (LangChain, NVIDIA NeMo, Composio) means callable tool libraries, which this
+is not, so the README's first line keeps saying what the toolkit contains. The toolkit is a
+separate brand from hikino.ai for now; a later transfer to the `hikino-ai` organization would
+keep GitHub's redirects. The shortlist below is closed.
 
 Bounded naming checks on October 27, 2026:
 
@@ -81,7 +86,6 @@ GitHub repository-name searches returned 213 matches for `gkit in:name`, three f
 `glstack in:name` and zero for `gstackkit in:name`. These are search observations, not
 proof of global originality or a reserved namespace. Exact search results can change.
 Coexistence under `greglum/<name>` is a separate choice from claiming the name is unused.
-Keep naming open rather than replacing the public title by inference.
 
 When chosen, update the README clone command, extracted folder path, repository description,
 website title and launch links together. Do not rename `skills/`, installed skill names or
@@ -128,14 +132,12 @@ Public copy: `docs/overview.md`; short card description: “Independent skills a
 for code review, debugging, web design, diagrams and films in Claude Code and Codex.”
 This copy makes no claim about adoption, speed, model superiority or production readiness.
 
-Inspected current local website instructions, content strategy, `projects.ts`, `router.tsx`,
-`setup.ts` and the colophon owner. The current router has no `/how-i-build` route; do not
-plan against an older remembered route. The current `AGENTS.md` prohibits GitHub links and
-requires privacy-safe public copy. Prepare the project page without an external repository
-CTA until Greg approves an exception for this public project.
-
-A future stable route and display title should follow the selected name. No skills route
-is claimed live. The README links only to the verified website homepage.
+Corrected October 26, 2026: greglum.com already has How I Build (`/how-i-build`) and Learn,
+including `/learn/skills`, which lists every skill and links each one to this repository.
+The site's `AGENTS.md` permits linking the public skills repository (Greg, 2026-10-23). The
+website change is a catalog resync and a repository-field swap to `greglum/agent-toolkit`
+(`apps/portfolio/src/content/skills.json`, `scripts/learn/sync-skills.mjs`), not a new
+project page. The README links only to the website homepage.
 Use the existing project-list owner, lazy route pattern, page header, design tokens and
 architecture-flow component. The page should provide a useful worked explanation on its own:
 question, source evidence, authored model, renderer, inspection and export. Use the synthetic
@@ -155,14 +157,14 @@ paid generator, account connection or analytics project is needed for this relea
 
 ## Remaining release gates
 
-- Decide public name and destination. Check target availability; update final URLs and copy.
+- Done: public name `greglum/agent-toolkit`; README clone URL and folder updated.
 - The formerly pending thumbnail and modularity changes are now merged at `c1a8ee1`
   and integrated here. Recheck for later main changes before selecting the final snapshot.
 - Recheck live repository visibility and current remote revision at launch. GitHub CLI access succeeded after a read-only network escalation: the repository is
   private at the earlier observation. Local main has since advanced to `c1a8ee1`; recheck
   remote state at launch.
 - Inspect the exact extracted final snapshot; rerun invalidated proof after integration.
-- Approve public repository creation and the website's GitHub-link exception, if desired.
+- Done: Greg approved creating the public repository (2026-10-26); the website already permits the link.
 - Run hosted CI, website implementation/UX gates, then publication and live checks.
 
 A local passing candidate is reviewable preparation, not a launched public project.
