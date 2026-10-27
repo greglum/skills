@@ -58,5 +58,25 @@ verbatim into its own linked record to satisfy the existing commit hook size lim
   This is a validator compatibility limit; the repository validator accepts that supported field.
 - No native automatic-selection comparison or catalog-wide behavioral evaluation was run.
 
-Final secret scans, remote PRs/checks, merge revisions and no-diff public snapshot receipt are
-recorded below when delivery completes. Source-gate success does not prove every upstream runtime.
+Source-gate success does not prove every upstream runtime.
+
+## Delivery receipt
+
+- Private [PR #46](https://github.com/greglum/skills/pull/46) merged as `76daa2c`.
+  Hosted jobs did not start because the account's Actions budget was exhausted. Local checks
+  passed; no private required status checks were configured. This remains unavailable CI evidence.
+- Public [PR #1](https://github.com/greglum/agent-toolkit/pull/1) merged as `a79c9a8`.
+  Both exact-head hosted checks passed. The public batch adds exactly one commit after `30745cf`.
+  The post-merge main run `40601197242` also passed on that exact merge revision.
+- The clean public main snapshot matches private `76daa2c`: 303 files, zero changed or removed
+  paths, no internal research or maintainer directories. Executable modes are included in comparison.
+- Gitleaks content scans passed for both candidates. Both independent final reviews found no
+  material remaining defect. All 26 original non-main worktrees retain their frozen HEAD/status;
+  primary main was fast-forwarded, and both original stashes remain.
+- Automatic approval review rejected closing superseded draft PRs #38, #39 and #40 because
+  their closure lacked explicit authority. They remain open; no branches or worktrees were deleted.
+- The initial public branch commit used a personal author address. It was replaced with the same
+  tree and verified GitHub noreply author/committer before merge, using an exact remote-SHA lease.
+  GitHub may retain the earlier object. The runbook now checks metadata before the first push.
+
+This receipt and the metadata-check correction change only export-ignored maintainer files.

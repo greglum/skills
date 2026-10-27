@@ -46,6 +46,11 @@ Run `sh scripts/verify.sh`, `git diff --check`, `actionlint` and
 `gitleaks dir . --redact --no-banner` in the public checkout. Run relevant runtime checks
 against these exact files, or verify that they are byte-identical to the checked private files.
 
+Before committing, set the public clone's local author name and GitHub noreply email.
+Inspect `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`; machine defaults may
+contain a personal address. After committing, inspect `git log -1 --format=fuller` before
+pushing. Keep personal addresses, session URLs and assistant trailers out of public metadata.
+
 Commit the complete snapshot once, with a short public description of the useful changes.
 Push that public branch and create one PR. Review its diff and checks, then squash merge with
 the reviewed head guard. Do not force push, mirror, reset main or copy private commit messages.
