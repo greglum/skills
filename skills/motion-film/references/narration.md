@@ -69,7 +69,13 @@ the script is locked after the claim check.
    scene offsets, cues, and fallback durations together. Use actual duration and word timings
    to align scene action and captions. Word timings a synthesizer predicts can be estimates,
    relative to a chunk, or missing for some languages: rebase them onto the track and check
-   them against the final-mix transcript (step 4) before captions rely on them. Check cue occurrence, lead-in, complete sentence ending,
+   them against the final-mix transcript (step 4) before captions rely on them. For forced
+   alignment, compare the full spoken transcript with the timed tokens. Numbers, currency,
+   unsupported characters or a failed segment can leave words untimed; some tools interpolate
+   them from neighbors. Review those intervals against the recording, preserving the written
+   caption text even if alignment needs a spoken-form transcript. Use a checked phrase-level
+   cue when word timing cannot be resolved; keep word highlights disabled for that interval.
+   Check cue occurrence, lead-in, complete sentence ending,
    and tail hold against the scene duration.
    Preserve the source manifest and its text/audio identity. A new picture, line, or take must
    not leave stale timing or speech behind. For a shared track, verify scene intervals and
@@ -112,3 +118,16 @@ A placeholder or silent fallback can support local picture work. It cannot compl
 requested narrated film or establish listening quality. Keep the source and successful
 captures, and identify the missing audio work when provider access or an approved voice is
 unavailable.
+
+## Alignment evidence
+
+The timing-coverage refinement is original synthesis, observed October 27, 2026. WhisperX
+[alignment.py](https://github.com/m-bain/whisperX/blob/5d3678b8535698a2826a5db9eb3e4105aef85dd9/whisperx/alignment.py)
+(BSD-2-Clause) can return a segment with no timed words and interpolate missing word times;
+its README documents dictionary and language limits. PyTorch's independent
+[CTC alignment tutorial](https://docs.pytorch.org/audio/stable/tutorials/ctc_forced_alignment_api_tutorial.html),
+Tokenize the transcript and Advanced handling of partial transcripts, shows that vocabulary
+and transcript coverage affect alignment. This is mechanism evidence, not a measured caption
+accuracy guarantee. Tutorial prose rights not assessed; no source text or code copied.
+Recheck on aligner, language or take changes. Inference, listening and paired skill/control
+evaluation were not run for this refinement.

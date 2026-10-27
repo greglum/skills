@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-27: Faceless 3D Shorts stack
+
+[Assessment](2026-10-27-faceless-video-stack.md). Recovered the post and quoted article; checked twelve pinned repository
+destinations and independent primary evidence. Refined caption timing coverage and imported
+mesh qualification in motion-film. Three execution gaps remain; no install, runtime trial,
+channel results or paired behavioral proof.
+
 ## 2026-10-26: Catalog modularity review
 
 [Assessment](2026-10-26-skill-modularity.md) and [all-skill ledger](skill-modularity-ledger.md).

@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Faceless video stack, October 27, 2026
+
+The [source registry](faceless-video-developers.md) records reviewed authors, rights,
+dispositions and recheck triggers for the twelve-tool stack and independent evidence.
+
 ## Thumbnail production and skill boundaries, October 26, 2026
 
 The [source registry](thumbnail-modularity-developers.md) records authors, rights,
