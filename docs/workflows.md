@@ -1,6 +1,6 @@
 # Choose a workflow
 
-Start with the outcome below. The [alphabetical catalog](../README.md#skills) lists every
+Start with the outcome below. The [alphabetical catalog](catalog.md) lists every
 skill and its invocation mode. This map suggests a path; it does not invoke skills or grant
 permission. Use the shortest path that resolves the task's uncertainty.
 
@@ -70,15 +70,16 @@ Repository instructions and the user's decisions govern the work. A newer plan c
 override either. Continue already authorized steps; ask only for a missing material decision,
 access, or action authority.
 
-For a bounded cross-harness trial, the [manual pilot proposal](research/2026-10-23-agent-team-pilot.md)
-provides a task record, handoff, and evaluation plan. It is optional documentation, with no
-installed automation or delegation authority.
+For a bounded assessment, implementation and review sequence, use the
+[portfolio example](examples/portfolio-improvement.md). Worker support and permission
+to delegate depend on the harness and the task.
 
 ## Where knowledge belongs
 
 - [Authoring](authoring.md): how to write a reusable skill.
 - [Curation](curation.md): source intake, ownership, maintenance, and repository structure.
-- [Research index](research/sources.md): dated assessments and their limitations.
+- A skill's bundled source notes: references, adopted ideas and reuse limits.
+- Local research records: dated assessments and their limitations, kept separately from releases.
 - Project setup, commands, fixtures, and release gates: the owning project's documentation.
 - Personal machine settings and credentials: outside this portable catalog.
 

@@ -1,10 +1,5 @@
 #!/bin/sh
-# Validate skills, run bundled Python tests, and scan staged changes for secrets.
+# Run the same catalog checks as CI, then scan staged changes for secrets.
 set -e
-cd "$(git rev-parse --show-toplevel)"
-python3 scripts/check.py
-python3 -m unittest discover -q -s scripts -p 'test_*.py'
-for d in skills/*/scripts; do
-  ls "$d"/test_*.py >/dev/null 2>&1 && python3 -m unittest discover -q -s "$d" -p 'test_*.py'
-done
+sh "$(git rev-parse --show-toplevel)/scripts/verify.sh"
 gitleaks git --pre-commit --staged --no-banner --redact

@@ -13,6 +13,8 @@ Checks, per skills/<name>/SKILL.md:
 - no machine-specific home path (/Users/<name>/), email address, or /private/tmp path;
   write `~` instead. The same scan covers README.md, THIRD_PARTY_NOTICES.md, and docs/.
 Explicit-only skills must carry both Claude and Codex invocation controls.
+Reader guides in the repository root, docs/, and docs/examples/ must also have
+working local links and heading anchors. Dated internal research is not a reader guide.
 And across the catalog: no skill name also appears in vendor.json (when present), and every harnesses.json
 entry names a catalog skill.
 
@@ -178,9 +180,29 @@ def check_skill(skill: Path) -> list[str]:
     return errors
 
 
+def check_reader_links(root: Path = REPO) -> list[str]:
+    """Check the public entry points, including in an extracted source archive."""
+    paths = sorted(root.glob("*.md")) + sorted((root / "docs").glob("*.md"))
+    paths += sorted((root / "docs/examples").rglob("*.md"))
+    errors = []
+    for path in paths:
+        for raw_target in LINK_RE.findall(path.read_text()):
+            target, _, fragment = unquote(link_target(raw_target)).partition("#")
+            if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("~"):
+                continue
+            resolved = (path.parent / target if target else path).resolve()
+            if not resolved.is_relative_to(root.resolve()):
+                errors.append(f"{path}: link leaves the repository '{target}'")
+            elif not resolved.exists():
+                errors.append(f"{path}: broken relative link '{target}'")
+            elif fragment and resolved.suffix == ".md" and resolved.is_file() and fragment not in heading_anchors(resolved):
+                errors.append(f"{path}: broken heading anchor '{target}#{fragment}'")
+    return errors
+
+
 def main() -> int:
     skills = sorted(p for p in (REPO / "skills").iterdir() if p.is_dir())
-    errors = []
+    errors = check_reader_links()
     for skill in skills:
         if not (skill / "SKILL.md").is_file():
             errors.append(f"{skill}: no SKILL.md")

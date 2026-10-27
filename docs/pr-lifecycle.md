@@ -32,5 +32,5 @@ branch protection and queue policy. Never bypass them. Then verify the recorded 
 does not prove deployment or live behavior unless the requested workflow checks those too.
 
 This organization preserves self-contained `skills/<name>/` bundles and existing invocation
-names. The [tstack assessment](research/2026-10-25-tstack.md) records why two new owners were
-added and why separate full-send, full-stop, council and comment-format skills were not.
+names. Source notes in the continuation and monitoring bundles record the external ideas
+and local departures. There is no required shared orchestration service.

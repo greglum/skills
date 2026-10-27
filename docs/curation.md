@@ -15,7 +15,8 @@ example that adds owners while preserving packaging, see the [PR lifecycle](pr-l
 
 | Location | Owns | Keep out |
 | --- | --- | --- |
-| `README.md` | Entry points, complete skill list, install and validation instructions | Long assessments and duplicate procedures |
+| `README.md` | Task entry points, installation and verification overview | Long assessments and duplicate procedures |
+| `docs/catalog.md` | Complete alphabetical skill list and invocation modes | Rankings and untested performance claims |
 | `docs/workflows.md` | Human navigation by outcome and stage | New execution policy or automatic invocation of explicit skills |
 | `docs/authoring.md` | Shared writing, packaging, and evaluation rules | Project recipes and dated source claims |
 | `docs/research/sources.md` | Index of dated assessments | A second copy of each assessment |
@@ -80,8 +81,7 @@ supports and what still needs runtime verification.
 Before running a scanner, review its own data transfers and execution boundary. A static
 or no-model mode can still send dependency metadata to advisory services. Record the scanner
 revision, enabled checks, exclusions and incomplete coverage; a clean result does not establish
-runtime safety. The [dev-team assessment](research/2026-10-25-kyzorox-dev-team.md) records the
-source and limits behind this refinement.
+runtime safety. Keep the tool revision, inspected configuration and transfer observations in the task record.
 
 Any later pilot should start with synthetic fixtures and an isolated target. Define success,
 cost, stop conditions, cleanup, and rollback before connecting a real repository. Compare
@@ -99,5 +99,14 @@ references by name, installer behavior, installed symlinks, and any known requir
 consumers. Explain the replacement and migration. Preserve unrelated installed copies and
 local modifications. Never prune them merely to make the catalog look clean.
 
-The [HumanLayer assessment](research/2026-10-24-humanlayer-open-source.md) records the
-source-backed reasoning behind this structure and the practices deliberately not adopted.
+## Release only the reusable material
+
+The development repository retains dated research and operational records. Source archives
+exclude `docs/research/` and `docs/maintainers/` through `.gitattributes`. A Git clone still
+contains tracked files and their history; archive exclusions are packaging, not access control.
+
+Public releases keep the reusable skills, tools, examples, verification limits and bundled
+source notes. Preserve third-party notices and the distinction between original procedure,
+adapted text and linked material. Review the extracted archive before publishing it to a new
+repository. Keep a private development repository private rather than changing its visibility
+on the assumption that export rules conceal its history.

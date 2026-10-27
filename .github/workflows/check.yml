@@ -18,18 +18,5 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
-      - name: Validate skills
-        run: python3 scripts/check.py
-      - name: Installer and validator tests
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - name: Skill script tests
-        run: |
-          set -e
-          for d in skills/*/scripts; do
-            if ls "$d"/test_*.py >/dev/null 2>&1; then
-              python3 -m unittest discover -s "$d" -p 'test_*.py'
-            fi
-            for t in "$d"/test_*.mjs; do
-              if [ -e "$t" ]; then node --test "$t"; fi
-            done
-          done
+      - name: Validate catalog and run bundled tests
+        run: sh scripts/verify.sh

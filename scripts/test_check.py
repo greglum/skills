@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from check import check_private_names, check_skill
+from check import check_private_names, check_reader_links, check_skill
 
 
 class BundleChecks(unittest.TestCase):
@@ -130,6 +130,23 @@ class BundleChecks(unittest.TestCase):
         errors = check_skill(self.skill)
         self.assertTrue(any("email address" in e for e in errors))
         self.assertTrue(any("temporary path" in e for e in errors))
+
+    def test_reader_links_survive_a_release_without_internal_research(self):
+        (self.root / "README.md").write_text("[Guide](docs/guide.md#start)\n")
+        docs = self.root / "docs"
+        docs.mkdir()
+        guide = docs / "guide.md"
+        guide.write_text("# Start\n\n[Skill](../example/SKILL.md)\n")
+        self.write_skill()
+        self.assertEqual(check_reader_links(self.root), [])
+        for link, message in (("research/internal.md", "broken relative link"),
+                              ("guide.md#retired", "broken heading anchor"),
+                              ("../../private.md", "link leaves the repository")):
+            with self.subTest(link=link):
+                guide.write_text(f"# Start\n\n[Details]({link})\n")
+                errors = check_reader_links(self.root)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(message, errors[0])
 
 
 if __name__ == "__main__":
