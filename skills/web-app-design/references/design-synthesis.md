@@ -33,6 +33,23 @@ agent to invent all the consequential choices.
 Before building, ask whether the same brief for another product would yield the same
 direction. If it would, the direction is generic; revise that part.
 
+## Arrival paths
+
+For a public landing or detail page, record the known incoming link or visitor question,
+the promise it makes, the first useful evidence on the destination, and the available next
+step. Use verified content and working routes; keep acquisition goals in private planning
+when the project requires it. If the incoming source is unknown, label that assumption.
+
+Inspect the exact destination at a phone width, including its hash, query, and any first-visit
+overlay. A matching headline is insufficient if the example, action, or section is hidden
+behind an intro or several screens of repeated explanation. Keep supporting proof near the
+claim it supports and preserve direct access to the promised task.
+
+A campaign for one offer can prioritize one action. A homepage, portfolio, or reference hub
+may serve several legitimate intents; give them a clear hierarchy rather than forcing a
+sales funnel, invented proof, or mandatory FAQ into the page. Validate reachability and
+comprehension separately from any unmeasured conversion claim.
+
 ## Controlled comparison
 
 Use alternatives to settle a real question, such as whether a dense list needs grouped rows

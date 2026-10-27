@@ -69,6 +69,8 @@ Done when each chosen reference answers a design question and its relevance is e
 
 Write the brief from [design synthesis](references/design-synthesis.md). Where a requested
 effect does not fit, preserve its purpose with a fitting native or existing solution.
+For a public destination, map its arrival promise to visible evidence and a useful next
+step using [arrival paths](references/design-synthesis.md#arrival-paths).
 When a consequential layout choice remains open, compare alternatives against the same
 content and task using [controlled comparison](references/design-synthesis.md#controlled-comparison).
 Once the direction is settled, refine it rather than reopening exploration on every edit.

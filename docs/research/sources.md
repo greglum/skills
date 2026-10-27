@@ -96,6 +96,13 @@ Reviewed the exact post and complete linked talk transcript. Built a portable
 analyze-plan-implement workflow with bounded workers; retained existing verification
 and correction owners. Local outcome evidence is distinct from general productivity
 or automatic-selection claims.
+## 2026-10-26: Elaya design skills and website trial
+
+[Assessment](2026-10-26-elaya-design-skills.md). Read both design skills and the linked
+redesign companion at pinned revisions. Refined public arrival paths and motion reset
+checks; rejected fixed aesthetic replacements. Practical website trial is separate from
+unrun blind/control skill evaluation and the deferred Figma adapter.
+
 
 ## 2026-10-25: Osmani code review
 

@@ -62,6 +62,11 @@ concrete invariant ownership, readable behavior evidence and review preparation.
 No source text, code or media copied; redistribution rights were not established.
 Formal-method tooling and blanket test frameworks were not adopted. Recheck when
 the source or destination repository contracts change.
+## Elaya design sources, October 26, 2026
+
+The [source registry](elaya-design-developers.md) records reviewed authors, rights,
+dispositions and recheck triggers from the [assessment](2026-10-26-elaya-design-skills.md).
+
 
 ## Review convergence sources, October 25, 2026
 

@@ -1,5 +1,13 @@
 # Sources and adaptation
 
+## October 26 design showcase review
+
+Elaya's [design-to-motion](https://github.com/elayadesign/ai-design-skills/blob/a2735a3eaf092eaaffb6dc17df25de33ef3bd048/skills/design-to-motion/SKILL.md),
+MIT, B9 distinguishes the seam, empty interval, and final resting frame. The reset-interval
+check in render review is original guidance based on that distinction. Fixed PSNR thresholds,
+mandatory loops, Figma exports, and platform presets were not adopted. Observed October 26,
+2026; recheck when the capture contract changes. No upstream code is bundled.
+
 ## October 25 painted-short review
 
 [Painted-material sources](sources-painted.md) records the public Shorts Animator assessment,
