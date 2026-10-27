@@ -8,6 +8,7 @@ Dated sections, newest first. Each links its round report.
 checked pinned code, model-license scope, report limitations and independent glTF/OSI
 references. Refined coarse-input preservation and mesh-cost checks in motion-film. Local
 generation and hosted MCP remain gaps; no runtime, installation or behavioral proof.
+The follow-up re-review clarifies same-object inputs and controlled refinement comparisons.
 
 ## 2026-10-27: gstack, pstack and release architecture
 

@@ -24,12 +24,15 @@ remain crisp and readable outside highly reflective, moving surfaces.
 ## Qualify an imported mesh
 
 For an image-generated or downloaded prop, distinguish geometry, textures, rig and animation.
-A successful mesh export establishes only the stages that ran. For coarse-to-fine refinement,
-save the intermediate coarse mesh and preprocessing with the reference image; hold that mesh
-fixed when comparing refiners or settings. Check its global structure first: refinement may
-preserve structural errors. For single-image reconstruction, unseen surfaces may be plausible
-completions. Save the selected asset and its generator/weight revision and input identity in
-the existing asset ledger. Apply the [production rights checks](production.md#establish-the-production-contract) before use.
+A successful mesh export establishes only the stages that ran. For image-conditioned
+coarse-to-fine refinement, confirm the coarse mesh and reference image depict the same object.
+Save each intermediate coarse mesh, reference image and preprocessing. When isolating
+refinement, hold those inputs fixed; vary only the refiner or setting being compared.
+For end-to-end comparisons, preserve each run's coarse mesh instead of requiring identical
+coarse inputs. Check global structure before refinement: structural errors may persist.
+For single-image reconstruction, unseen surfaces may be plausible completions. Save the
+selected asset and its generator/weight revision and input identity in the existing asset
+ledger. Apply the [production rights checks](production.md#establish-the-production-contract) before use.
 
 Import it into the target scene and check scale, orientation, origin, silhouette, normals,
 material and texture bindings, and geometry cost under the shot's actual camera and light.
