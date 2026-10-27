@@ -39,6 +39,19 @@ Use [the workflow map](workflows.md) to find an existing owner before adding a s
     a model-invoked skill, 600 for an explicit-only one. Every automatic description is paid
     for in every session's context.
 
+## Choose the skill boundary
+
+Keep one skill per coherent, independently requestable outcome. A neighboring pipeline stage
+can deserve its own skill when its trigger, inputs, final artifact and proof differ, and it
+can finish without loading the other stage. Shared subject matter alone does not settle ownership.
+Use a conditional reference for a format, engine, stack or permission mode of the same job.
+Do not split only because a file is long or because a workflow has several steps.
+
+Before extracting, name the handoff and canonical owner. Move the procedure instead of copying
+it, repair callers and discovery text, preserve invocation and action boundaries, and check
+single-bundle installation. Added descriptions consume discovery context; a cleaner split
+is not a measured speed, cost or selection improvement. Record the evidence and migration.
+
 ## Failure modes
 
 Before adding a rule, ask whether it would exist without the case that prompted it. If not,

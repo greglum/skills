@@ -2,6 +2,20 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-26: Catalog modularity review
+
+[Assessment](2026-10-26-skill-modularity.md) and [all-skill ledger](skill-modularity-ledger.md).
+Reviewed all 44 starting skill bodies and the extracted thumbnail-production bundle.
+Implemented the thumbnail split and project routing. Ranked design-record extraction next;
+interactive graph authoring and campaign analytics remain conditional candidates.
+No retirements, provider changes or claimed behavioral gains.
+
+## 2026-10-26: Thumbnail production
+
+[Assessment](2026-10-26-thumbnail-production.md). Recovered Noah Vincent's full article and store description; independently checked platform guidance.
+Initially extended motion-film, then extracted thumbnail-production after the user's ownership review. The focused skill keeps provider-neutral production and private photo sourcing.
+Upstream download/server, image generation and paired behavior evaluation remain unverified.
+
 ## 2026-10-26: Motion verification follow-up
 
 [Assessment](2026-10-26-motion-verification-followup.md). Reviewed four additional repos after the seven-repo round.

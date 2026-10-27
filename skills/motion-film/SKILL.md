@@ -17,6 +17,10 @@ For a render-only request, use the procedure as checks and export the existing f
 rewriting its story, scenes, or audio. Report a source defect before making a repair outside
 that scope.
 
+For thumbnails or social covers, use `thumbnail-production`. When a film also needs
+packaging, pass its approved title, script or cut, opening payoff, cleared assets and output
+formats to that skill. Thumbnail production owns the images; this skill owns the video.
+
 ## Procedure
 
 1. **Resolve the brief and owner.** Read applicable instructions, design/tokens, existing film

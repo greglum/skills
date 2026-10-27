@@ -69,6 +69,7 @@ no Claude Code link.
 | [`skill-research`](skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
 | [`social-research`](skills/social-research/SKILL.md) | Research other accounts' public posts and comment threads: per-account outlier lift, sourced audience questions, and a dated evidence record. | Automatic |
 | [`system-anatomy`](skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
+| [`thumbnail-production`](skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers and social post images from a brief, script or video, using cleared photos or generated artwork. | Automatic |
 | [`to-spec`](skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
 | [`tune-tests`](skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
 | [`ui-motion`](skills/ui-motion/SKILL.md) | Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. | Automatic |
@@ -85,6 +86,8 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-26: Catalog modularity review and all-skill decisions](docs/research/2026-10-26-skill-modularity.md)
+- [2026-10-26: Thumbnail research, photo references and platform packaging](docs/research/2026-10-26-thumbnail-production.md)
 - [2026-10-26: Motion verification follow-up and runnable pixel comparison](docs/research/2026-10-26-motion-verification-followup.md)
 - [2026-10-26: Seven motion repos, renderer roles and imported animation clocks](docs/research/2026-10-26-seven-motion-repositories.md)
 
@@ -129,7 +132,7 @@ Research rounds live in [docs/research](docs/research/sources.md), with an
 
 For motion work, use `find-animation-opportunities` to choose where motion helps, `animate`
 to build it, `ui-motion` to fix existing behavior, and `review-animations` to review it, and
-`motion-film` for rendered films. Use `ui-motion` for application editor workflows and
+`motion-film` for rendered films. Use `thumbnail-production` for YouTube thumbnails and LinkedIn covers. Use `ui-motion` for application editor workflows and
 `motion-film` for video editor workflows. Check the preview, saved files and final output
 separately.
 
