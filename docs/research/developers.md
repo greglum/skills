@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Hi3D geometry release, October 27, 2026
+
+See the [assessment](2026-10-27-hi3d.md) for pins, coverage and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Hi3D / OCEANO HK HOLDING LIMITED | Coarse-refinement input and geometry limits; custom code/weight agreement, sample media excluded; no reuse | Source, model, terms or runtime changes |
+| Zhihao Li, Yufei Wang, Heliang Zheng, Yihao Luo and Bihan Wen | Sparc3D research abstract; methodological lineage, no independent Hi3D benchmark or copied text | New evaluation evidence |
+| Khronos glTF Working Group | Scene units and primitive-count definitions; original procedural synthesis, no copied implementation | Format/importer changes |
+| Open Source Initiative | OSD sections 6-7 distinguish source availability from unrestricted use; living text, no reuse | License or definition changes |
+
 ## Faceless video stack, October 27, 2026
 
 The [source registry](faceless-video-developers.md) records reviewed authors, rights,

@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-27: Hi3D geometry release
+
+[Assessment](2026-10-27-hi3d.md). Recovered the full X article and official release page;
+checked pinned code, model-license scope, report limitations and independent glTF/OSI
+references. Refined coarse-input preservation and mesh-cost checks in motion-film. Local
+generation and hosted MCP remain gaps; no runtime, installation or behavioral proof.
+
 ## 2026-10-27: gstack, pstack and release architecture
 
 Read-only notes for the public-release decision: [gstack browser and QA](2026-10-27-gstack-browser.md),
