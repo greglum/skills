@@ -74,6 +74,8 @@ that scope.
    visible state regardless of previous seeks. Derive visual state from time; seed
    random-looking choices and fix input data. For physics, particles, accumulated trails or
    other stateful effects, read [seekable simulations](references/simulations.md).
+   For an embedded animation player or external timeline, read
+   [imported animations](references/imported-animations.md) for time mapping and seek callbacks.
    Keep wall clocks, event history, and incomplete
    asset loads out of frame state. Await fonts, media, and timeline readiness before measuring
    or capturing. Measure geometry before transforms distort it. For an existing Remotion

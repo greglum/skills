@@ -20,6 +20,8 @@ browser/renderer, dimensions, fonts, palette, motion mode, fixed data, assets, s
    seek to a chosen time after forward, backward, and unrelated seeks. Compare frame pixels or
    the relevant geometry, opacity, and layer visibility under identical conditions. Include a
    transition time as well as an endpoint. Encoded file hashes are not frame evidence.
+   Without a project comparator, use the optional [pixel comparator](frame-comparison.md)
+   on saved stills. Its numeric pass does not establish capture identity or visual quality.
 4. Inspect the images. Measure text and subject bounds at the delivery size: captions, titles,
    controls, units, and camera targets must remain readable and unclipped. Unless the owner
    sets other sizes, body text is at least about 2.6% of the frame's short side (28 px at

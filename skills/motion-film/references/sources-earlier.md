@@ -70,3 +70,11 @@ of consecutive frames across cuts and transcribing the final mix against caption
 
 Recheck when the renderer/version, delivery contract, voice/provider scope, or an observed
 capture defect changes. Reading these sources does not establish render or audio validation.
+
+October 26 interchange refinement: Academy Software Foundation's
+[timeline structure](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/94e1ad6c9b3c550b7ef06d999166c99b4be3025a/docs/tutorials/otio-timeline-structure.md),
+Simple Cut List and Transitions, permits source ranges and handles beyond available media;
+effects remain application-specific. Apache-2.0; original handoff verification guidance,
+no code or text copied. No OTIO runtime or adapter bundled. Recheck on interchange,
+media-range or receiving-renderer changes. Pixel comparison provenance lives with the
+[comparison procedure](frame-comparison.md).

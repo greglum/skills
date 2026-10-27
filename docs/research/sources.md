@@ -2,6 +2,18 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-26: Motion verification follow-up
+
+[Assessment](2026-10-26-motion-verification-followup.md). Reviewed four additional repos after the seven-repo round.
+Built an FFmpeg-backed still-frame comparator and refined interchange media/handle checks.
+Three new integration gaps remain; no engine, editor or terminal-capture runtime installed.
+
+## 2026-10-26: Seven motion repositories
+
+[Assessment](2026-10-26-seven-motion-repositories.md). Checked all seven named repositories at bounded source depth.
+Refined imported-animation time mapping and seek callback checks in motion-film.
+Renderer/editor machinery remains external; no installs, renders or paired evaluation.
+
 ## 2026-10-26: ub-mode and companion tools
 
 [Assessment](2026-10-26-ub-mode.md). Read both seed files and all four companion READMEs,

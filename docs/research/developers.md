@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Seven motion repositories, October 26, 2026
+
+The [source registry](seven-motion-developers.md) records reviewed authors, rights and
+recheck triggers from the [assessment](2026-10-26-seven-motion-repositories.md).
+
 ## ub-mode and metric interpretation, October 26, 2026
 
 The [source registry](ub-mode-developers.md) records authors, rights, dispositions and

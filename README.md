@@ -85,6 +85,9 @@ custom skill code and assets, not only prose changes. It may conclude that nothi
 Research rounds live in [docs/research](docs/research/sources.md), with an
 [author registry](docs/research/developers.md).
 
+- [2026-10-26: Motion verification follow-up and runnable pixel comparison](docs/research/2026-10-26-motion-verification-followup.md)
+- [2026-10-26: Seven motion repos, renderer roles and imported animation clocks](docs/research/2026-10-26-seven-motion-repositories.md)
+
 - [2026-10-26: ub-mode, analyzer evidence and mutation interpretation](docs/research/2026-10-26-ub-mode.md)
 - [2026-10-26: Ten AI video repositories and generated-plate qualification](docs/research/2026-10-26-ai-video-stack.md)
 - [2026-10-26: Minsky reliability, agent readiness and repository trial](docs/research/2026-10-26-agent-readiness.md)

@@ -180,6 +180,12 @@ export from those saved inputs. Keep sample edits in a task-owned copy, or resto
 approved values before rendering the deliverable. An editable preview that loses changes on
 reload does not satisfy an editable handoff; a successful export does not prove editability.
 
+For a timeline interchange file, resolve required media and verify the selected source ranges
+and transition handles against the actual files. A valid timeline can reference unavailable
+frames. Check that the receiving renderer supports the promised transitions and effects;
+successful parsing alone does not prove they survive the handoff. Report unsupported parts
+instead of silently dropping them.
+
 Use an existing tuning surface for repeated timing or easing adjustments when available.
 Build a small development-only control only when repeated iteration warrants it. Keep its
 values tied to the canonical scene inputs, so export cannot diverge from preview. Do not
