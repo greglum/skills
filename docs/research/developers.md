@@ -3,6 +3,21 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Faceless video stack, October 27, 2026
+
+The [source registry](faceless-video-developers.md) records reviewed authors, rights,
+dispositions and recheck triggers for the twelve-tool stack and independent evidence.
+
+## Modest release research, October 26, 2026
+
+The [source registry](quiet-video-launch-developers.md) records reviewed authors, rights,
+dispositions and recheck triggers for the Treg, Jev and platform-guidance review.
+
+## Elaya design sources, October 26, 2026
+
+The [source registry](elaya-design-developers.md) records reviewed authors, rights,
+dispositions and recheck triggers from the [assessment](2026-10-26-elaya-design-skills.md).
+
 ## Thumbnail production and skill boundaries, October 26, 2026
 
 The [source registry](thumbnail-modularity-developers.md) records authors, rights,
@@ -169,8 +184,6 @@ claims only when matched output and cost evidence becomes available.
 | Mobbin maintainers | Shipped-screen and flow offering | Retain existing reference owner; no paid access |
 | Collect UI / Panda Network | Current inspiration homepage | Add qualified discovery route; production-flow provenance unverified |
 | Lovable maintainers | Official ownership/export FAQ | Qualify builder comparison; no runtime comparison |
-
-
 
 ## Movez motion-studio sources, October 24, 2026
 

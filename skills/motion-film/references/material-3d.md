@@ -21,6 +21,22 @@ remain crisp and readable outside highly reflective, moving surfaces.
 
 **Ready:** each proposed 3D shot has a communication purpose and a source or declared metaphor.
 
+## Qualify an imported mesh
+
+For an image-generated or downloaded prop, distinguish geometry, textures, rig and animation.
+A successful mesh export establishes only the stages that ran. Save the selected asset and
+its generator/weight revision and input identity in the existing asset ledger. Apply the
+[production rights checks](production.md#establish-the-production-contract) before use.
+
+Import it into the target scene and check scale, orientation, origin, silhouette, normals,
+material and texture bindings, and geometry cost under the shot's actual camera and light.
+For a deforming subject, test the required rig and pose range; a rigid prop needs no rig.
+Render the shortest motion that exposes the needed rotation, contact or deformation before
+reusing the asset across a series. Keep any repair and the accepted asset with the scene.
+
+**Ready:** the imported asset supports its assigned shot, including required motion and the
+existing measured render budget. Geometry generation alone does not establish that result.
+
 ## Convert interaction into authored time
 
 Replace live pointer input with a recorded or authored path in scene time. Name contact,
@@ -98,3 +114,17 @@ film briefs and runtime remain uninspected until identified.
 
 Recheck when the destination's renderer, sampling, solver, aspect ratio, codec, or delivery
 platform changes. No film render, listening pass, or paired skill evaluation was run here.
+
+## Imported-asset evidence
+
+The imported-mesh checks are original synthesis, observed October 27, 2026. No upstream
+code, prompt, mesh or media is copied. Hunyuan3D-2's
+[minimal example](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/f8db63096c8282cb27354314d896feba5ba6ff8a/minimal_demo.py)
+creates shape, then texture, then exports GLB; it does not demonstrate a rig or an animated
+shot. Its custom Tencent community license and individual file notices need review for the
+selected use. The independent Khronos
+[glTF schema](https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/schema/glTF.schema.json)
+separates meshes, materials, skins and animations. It corroborates those distinct components,
+not the quality of a generated asset. Living schema, redistribution rights not assessed.
+Recheck on generator, format, importer or shot changes. No mesh generation, scene import or
+paired skill/control evaluation was run for this refinement.

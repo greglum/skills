@@ -14,7 +14,11 @@ browser/renderer, dimensions, fonts, palette, motion mode, fixed data, assets, s
    of consecutive frames across each cut and changed handoff, from the last frame before to
    the first frame after, including any overlap. For loops, inspect consecutive frames across
    the end/start boundary for position, velocity, visibility, and any audible seam; identical
-   endpoint stills alone do not prove a continuous cycle.
+   endpoint stills alone do not prove a continuous cycle. If a loop includes a reset or empty
+   interval, inspect that interval separately against the intended empty state, plus the
+   settled frame against the approved still. Matching seam endpoints can conceal a layer,
+   mask, counter, or helper that resets late between them. Compare at the same capture scale
+   and keep any background the brief holds fixed unchanged through the reset.
 3. First confirm that seeking changes the picture: identical frames at different times where
    motion is planned mean the capture ignores time, and none of its frame evidence counts. Then
    seek to a chosen time after forward, backward, and unrelated seeks. Compare frame pixels or

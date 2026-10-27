@@ -61,6 +61,11 @@ and channel brief.
 - **Website:** link the relevant public work or video from an appropriate existing surface.
   A proposed placement is a brief, not permission to edit or deploy the site.
 
+For a multi-item launch, keep a release order in the private brief: each item's readiness,
+link dependencies, the owner's channel-frequency limits and a pause/revise condition. Give
+each post one primary destination; future items can follow without being linked at launch.
+Keep this plan outside the strict campaign JSON contract.
+
 Read [platform and measurement boundaries](references/platforms.md) before selecting link
 placements. Verify both the destination and the account's actual linking capability.
 Shorts description URLs are not a clickable traffic route. An unverified source, destination

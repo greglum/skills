@@ -1,6 +1,6 @@
 # Platform and traffic boundaries
 
-Checked October 25, 2026. Recheck these living sources when a platform, account entitlement
+Checked October 26, 2026. Recheck these living sources when a platform, account entitlement
 or reporting definition changes. This is a local-file workflow, not an account integration.
 
 ## YouTube
@@ -9,7 +9,23 @@ or reporting definition changes. This is a local-file workflow, not an account i
 and comment URLs are not clickable. Use a verified related-video or channel-profile route
 instead. Long-form external links need the account's advanced-feature access; check the
 actual account before marking a placement verified. Don't promise a clickable link from a
-draft alone. A related-video route needs an existing eligible video, not an invented ID.
+draft alone. A [Shorts related video](https://support.google.com/youtube/answer/14075157?hl=en)
+must be on the same channel and public or unlisted. Its guide says advanced-feature access
+is required, while the [feature table](https://support.google.com/youtube/answer/9890437?hl=en)
+also lists phone verification. Check actual Related Video availability in the channel's
+Short editor before relying on that route; the documents alone do not settle entitlement.
+
+For a series, distinguish batch preparation from public release. YouTube
+[limits notifications](https://support.google.com/youtube/answer/7389684?hl=en) to three per
+channel per viewer in 24 hours; publishing more than three videos in a short period may
+halt notifications for 24 hours even if most were opted out. Private uploads can be prepared
+together and published separately. This is a notification limit, not a three-video upload cap.
+
+The [performance FAQ](https://support.google.com/youtube/answer/141805?hl=en) establishes no
+daily or weekly quota and no known long-term performance effect from publication time.
+Choose spacing for audience attention, production capacity, link dependencies and time to
+learn; do not promise an algorithm benefit. The [schedule guide](https://support.google.com/youtube/answer/13616979?hl=en)
+supports sustainable frequency and avoiding audience overload, not a universal interval.
 
 [Advanced Mode comparisons](https://support.google.com/youtube/answer/16766491?hl=en) support
 comparing the same elapsed publication lifespan. Use a filtered export or genuine snapshots;

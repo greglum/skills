@@ -2,6 +2,37 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-27: gstack, pstack and release architecture
+
+Read-only notes for the public-release decision: [gstack browser and QA](2026-10-27-gstack-browser.md),
+[gstack evaluation and safety](2026-10-27-gstack-evaluation.md),
+[gstack workflows](2026-10-27-gstack-workflows.md),
+[pstack architecture](2026-10-27-pstack-architecture.md),
+[agent layers](2026-10-27-agent-layer-guidance.md) and
+[skill collection landscape](2026-10-27-skill-collection-landscape.md). Candidate adoptions
+stay deferred; no upstream setup ran and no skill changed.
+
+## 2026-10-27: Faceless 3D Shorts stack
+
+[Assessment](2026-10-27-faceless-video-stack.md). Recovered the post and quoted article; checked twelve pinned repository
+destinations and independent primary evidence. Refined caption timing coverage and imported
+mesh qualification in motion-film. Three execution gaps remain; no install, runtime trial,
+channel results or paired behavioral proof.
+
+## 2026-10-26: Treg, Jev and modest video releases
+
+[Assessment](2026-10-26-quiet-video-launch.md). Recovered the supplied X post and quoted
+announcement, inspected pinned Treg machinery, and checked official platform guidance.
+Refined release order, related-video dependencies and notification limits in content-marketing.
+No collector, contact enrichment, account integration or publication.
+
+## 2026-10-26: Elaya design skills and website trial
+
+[Assessment](2026-10-26-elaya-design-skills.md). Read both design skills and the linked
+redesign companion at pinned revisions. Refined public arrival paths and motion reset
+checks; rejected fixed aesthetic replacements. Practical website trial is separate from
+unrun blind/control skill evaluation and the deferred Figma adapter.
+
 ## 2026-10-26: Catalog modularity review
 
 [Assessment](2026-10-26-skill-modularity.md) and [all-skill ledger](skill-modularity-ledger.md).
@@ -74,7 +105,6 @@ refined PR creation, and organized the lifecycle without changing bundle paths. 
 access was unavailable; the delivery review records a later live snapshot. Paired scenario,
 offline CLI and live evidence have distinct limits.
 
-
 ## 2026-10-25: AI system design and agent engineering
 
 [Assessment](2026-10-25-ai-system-design.md). Pinned the supplied guide, checked relevant chapters against primary
@@ -127,7 +157,6 @@ Playback and paired behavioral evaluation remain unverified.
 [Assessment](2026-10-25-ticket-tear-graphics.md). Unfinished local research reviewed and integrated during the
 [local-work closeout](2026-10-25-local-closeout.md); see that record for current delivery checks.
 
-
 ## 2026-10-25: Shorts Animator
 
 [Assessment](2026-10-25-shorts-animator.md). Recovered the full X Article and public product
@@ -142,6 +171,7 @@ browser after a web-reader 403 and checked eight corroborating primary pages. Re
 qualified outcome/evaluation guidance; rejected blanket model, review and context rules.
 Documented the established X recovery path and its evidence limits at the shared intake
 owner. Two tooling gaps remain; no installation or paired evaluation.
+
 ## 2026-10-25: Content skills build
 
 [Build record](2026-10-25-content-skills.md). Built `social-research` and
@@ -239,8 +269,6 @@ accounted for through public pages, selected docs or explicit access limits. Fol
 three bounded reference routes and makes minor supported refinements explicit in skill-research.
 Existing design/motion procedures remain. Builder superiority,
 one-prompt delivery and broad free-use claims remain unsupported. No install or runtime trial.
-
-
 
 ## 2026-10-24: Movez motion-studio course
 
