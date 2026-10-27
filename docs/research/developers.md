@@ -3,6 +3,11 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Thumbnail production and skill boundaries, October 26, 2026
+
+The [source registry](thumbnail-modularity-developers.md) records authors, rights,
+dispositions and recheck triggers for the thumbnail harvest and catalog modularity review.
+
 ## Seven motion repositories, October 26, 2026
 
 The [source registry](seven-motion-developers.md) records reviewed authors, rights and

@@ -50,6 +50,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
 | [`social-research`](../skills/social-research/SKILL.md) | Research other accounts' public posts and comment threads: per-account outlier lift, sourced audience questions, and a dated evidence record. | Automatic |
 | [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
+| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers and social post images from a brief, script or video, using cleared photos or generated artwork. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
 | [`ui-motion`](../skills/ui-motion/SKILL.md) | Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. | Automatic |

@@ -48,6 +48,9 @@ the project's existing private campaign area or session scratch. Ask before comm
 analytics or private campaign material. Each item needs a title/hook, a complete outline,
 one CTA, claim references and a way to measure its intended action.
 
+For thumbnails or social covers, use `thumbnail-production` with the approved promise
+and channel brief.
+
 - **YouTube:** match the title promise to the opening and an actual demonstration. A brief
   is not a finished film; use the available film workflow when production is requested.
   A missing published video URL stays null in briefs meant to promote that video.
