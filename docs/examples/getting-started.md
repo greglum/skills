@@ -4,9 +4,18 @@ Choose a task you can inspect yourself. Read its skill, install only that bundle
 and run it in a repository you can safely examine. Supply the branch, route,
 file or local fixture the task needs. Begin at that project's `AGENTS.md`.
 
+From this clone's root, preview the two examples below with:
+
+```bash
+python3 scripts/install.py --dry-run --only guided-review,fit-surface
+```
+
+Read the two skills and the dry-run output, then repeat without `--dry-run` to
+install them. Start a new harness session if they do not appear in its skill list.
+
 ## Understand a change
 
-Install `guided-review`. In Codex:
+In your project repository, ask Codex:
 
 ```text
 $guided-review Read AGENTS.md and explain this branch against main.
@@ -19,7 +28,8 @@ Check the guide against the actual diff. A reading guide is not a defect verdict
 
 ## Check a web page
 
-Install `fit-surface` and start the app using its own documented setup. In Claude Code:
+Start the app using its own documented setup and replace “settings page” below
+with the route you want to check. In Claude Code:
 
 ```text
 /fit-surface Read AGENTS.md and audit the local settings page at narrow and wide
@@ -43,3 +53,4 @@ The skill includes its own renderer, example input and verification instructions
 For a larger sequence with separate assessment, implementation and review, see
 [the portfolio workflow](portfolio-improvement.md). Delegation is optional and
 requires a harness with worker support and task authority for that work.
+For Greg's projects and longer explanations, visit [GregLum.com](https://greglum.com/).

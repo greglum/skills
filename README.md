@@ -5,8 +5,11 @@ maintained by Greg Lum. They cover code review, debugging, web design, diagrams,
 films, and source-backed writing.
 
 Each skill combines instructions with the references or scripts needed for one job.
-Choose the parts you need. There is no shared agent runtime to start or account to create.
-Some workflows need tools or services you already use; each skill lists its prerequisites.
+Install the parts you need and use them through your existing agent and tools.
+Each skill lists its extra prerequisites.
+
+Visit [GregLum.com](https://greglum.com/) for Greg's projects and longer explanations
+of his work. This repository holds the installable bundles and usage documentation.
 
 ## Start with a task
 
@@ -19,7 +22,6 @@ Some workflows need tools or services you already use; each skill lists its prer
 | Check a rendered film | [motion-film](skills/motion-film/SKILL.md) | Source, playback and export checks using its production tools |
 | Turn a conversation into buildable work | [to-spec](skills/to-spec/SKILL.md) | A spec with scope, decisions and acceptance conditions |
 
-These are starting points, not a ranking or a claim of better model performance.
 Browse the [full catalog](docs/catalog.md) or [workflow map](docs/workflows.md).
 For a copyable first task, see [usage examples](docs/examples/getting-started.md).
 
@@ -35,8 +37,9 @@ python3 skills/scripts/install.py --dry-run --only fit-surface,guided-review
 python3 skills/scripts/install.py --only fit-surface,guided-review
 ```
 
-Read the selected skill and dry-run output first. Add `--harness claude` or
-`--harness codex` to select one harness; the default is both. Leave out `--only`
+Read the selected skills before running the installer, then inspect the dry-run output
+before installing. Add `--harness claude` or `--harness codex` to select one
+harness; the default is both. Leave out `--only`
 to install the whole catalog.
 
 The installer creates links into your clone. Keep it in one place. It archives
@@ -73,12 +76,10 @@ to another service.
 ## What is checked
 
 The catalog validator checks packaging, invocation controls, portable paths and
-local links. Bundled tools have automated tests. These checks establish structure
-and tested behavior, not that every skill improves an agent on every task.
-Some skills are procedures with no executable tool. Review their output using
+local links. Bundled tools have automated tests. Review a skill's output using
 the destination project's own tests, browser checks and release gates.
 
-Run `sh scripts/verify.sh` for the automated checks. See
+From the clone's root, run `sh scripts/verify.sh` for the automated checks. See
 [verification and limitations](docs/verification.md) for prerequisites and coverage.
 
 For a longer explanation with a runnable example, see [how the toolkit works](docs/overview.md).
@@ -86,8 +87,7 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 ## Sources and contributions
 
 Source notes stay beside the skill they inform. Adapted text and values retain
-credit in [third-party notices](THIRD_PARTY_NOTICES.md). The toolkit was developed
-with AI assistance; that does not establish correctness or effectiveness.
+credit in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 See [curation](docs/curation.md) for adoption and retirement decisions,
 [authoring](docs/authoring.md) before changing a skill, and

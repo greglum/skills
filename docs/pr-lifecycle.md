@@ -17,8 +17,7 @@ Use the existing harness/model unless the user chose another. Give a reviewer th
 intent, fixed comparison and checks. Independently verify its findings. Track stable IDs;
 a later pass checks changed code, open findings and invalidated context. A score, reviewer
 agreement or a round limit does not establish that repository gates passed. A missing reply
-leaves review incomplete. A disputed
-material concern remains visible at the budget boundary. Review does not expand the task.
+leaves review incomplete. A disputed material concern remains visible at the budget boundary. Review does not expand the task.
 
 `review-pr` owns one read-only verdict and its repeated-review evidence rules, not an author
 loop. Multi-provider execution needs the user's provider and data scope. This guide does not
@@ -31,6 +30,5 @@ recheck the live head/base, review and check requirements and repository merge m
 branch protection and queue policy. Never bypass them. Then verify the recorded merge; a merge
 does not prove deployment or live behavior unless the requested workflow checks those too.
 
-This organization preserves self-contained `skills/<name>/` bundles and existing invocation
-names. Source notes in the continuation and monitoring bundles record the external ideas
-and local departures. There is no required shared orchestration service.
+The continuation and monitoring bundles include their own source notes. Install only the
+owners the task needs; these stages do not require a shared orchestration service.

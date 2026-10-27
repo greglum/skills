@@ -47,42 +47,24 @@ Codex; respect the catalog's harness restrictions.
 | Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md), with authority for the identified destination |
 
-## Carry evidence between stages
+## Combine only the steps the task needs
 
-For substantial work, keep observed behavior, proposed changes, and completed checks distinct
-in the existing task record. A small fix can keep these in one short record. A large change
-may need research and design artifacts. Neither requires a new workflow service.
+For a web page, use `web-app-design` to establish the direction, `fit-surface` to measure
+layout and focus, and `review-animations` when motion needs a separate review. A layout audit
+can finish without a redesign. Use [the portfolio example](examples/portfolio-improvement.md)
+for a bounded assessment, implementation and review sequence.
 
-```mermaid
-flowchart LR
-    A[Question and named sources] --> B[Observed behavior and uncertainty]
-    B --> C[Design and acceptance]
-    C --> D[Small verifiable slice]
-    D --> E[Checks tied to revision]
-    E --> F[Review and authorized delivery]
-    E -->|Mismatch| B
-```
+For a film and its cover, `motion-film` owns the film and `thumbnail-production` owns the
+thumbnail or social-cover artifact. Share the approved brief and assets, then check each
+export separately. Creating one does not authorize producing or publishing the other.
 
-Pass the original objective, source revision, artifact paths, resolved decisions, open
-questions, authority, and next action. Recheck affected facts when source or requirements
-change. A checked box or model summary alone does not establish completion.
+Carry the task, source revision, artifact paths, decisions and unresolved findings between
+stages. Follow the destination project's checks. A source assessment, rendered result and
+deployment check supply different evidence; report any missing dimension. Worker support
+and permission to delegate depend on the harness and task.
 
-Repository instructions and the user's decisions govern the work. A newer plan cannot
-override either. Continue already authorized steps; ask only for a missing material decision,
-access, or action authority.
-
-For a bounded assessment, implementation and review sequence, use the
-[portfolio example](examples/portfolio-improvement.md). Worker support and permission
-to delegate depend on the harness and the task.
-
-## Where knowledge belongs
-
-- [Authoring](authoring.md): how to write a reusable skill.
-- [Curation](curation.md): source intake, ownership, maintenance, and repository structure.
-- A skill's bundled source notes: references, adopted ideas and reuse limits.
-- Local research records: dated assessments and their limitations, kept separately from releases.
-- Project setup, commands, fixtures, and release gates: the owning project's documentation.
-- Personal machine settings and credentials: outside this portable catalog.
+See [curation](curation.md) for documentation ownership and [verification](verification.md)
+for the catalog's automated checks.
 
 ## PR lifecycle
 

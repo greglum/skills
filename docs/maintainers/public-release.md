@@ -6,11 +6,14 @@ website edit, deployment, message or launch is authorized by this record.
 
 ## Scope and release design
 
-Assessment base: `43e3d53`, 44 committed skills and 343 tracked files. Main had 38 commits
+Initial assessment base: `43e3d53`, 44 committed skills and 343 tracked files. Main had 38 commits
 on four calendar dates; all local refs held 74 commits at the initial secret scan.
 One main commit contains Claude coauthor trailers and a Claude session URL; two use a
 personal email. Gitleaks found no leaks in that initial history scan. These facts concern
 that revision; they are not permanent privacy guarantees.
+
+Current integrated base: `c1a8ee1` includes the completed thumbnail and modularity work,
+with 45 skills. Local merge `500952d` carries it into this preparation branch.
 
 A fresh public repository should start from a reviewed source snapshot. Keep the private
 history as the development archive. Do not mirror-push or change the private repository's
@@ -39,7 +42,7 @@ second catalog format, generated website, or renamed skill entry points.
 | Website | Current project content and router have existing owners; many unrelated dirty files | Prepare copy and integration brief; leave website source untouched |
 | Public claims | No catalog-wide quality, speed, cost or native-selection benchmark | Publish evidence limits; omit ratings, productivity claims and unmeasured outcomes |
 
-All 44 committed entry points were inventoried for size, invocation, references, bundled
+All 45 committed entry points were inventoried for size, invocation, references, bundled
 tools and source-note locations. Every bundle passes the existing structural and local-link
 rules. This pass does not claim a line-by-line security audit or fresh behavioral comparison
 of every procedure. No skill was removed on the basis of low invocation evidence or length.
@@ -62,10 +65,23 @@ Observed October 27, 2026 through the primary repository pages:
   a Cursor plugin with skills, agents and automation. This toolkit has a different contract:
   portable independent bundles, supporting CLI tools and guides, without a shared runtime.
 
-Recommendation: display name **Greg Lum's Agent Toolkit**, repository slug
-**greg-agent-toolkit**, subject to Greg's choice and destination availability check.
-The neutral working title is **Agent toolkit**. The existing clone URL remains unchanged.
-An optional naming question is pending; no repository has been renamed or reserved.
+Greg rejected abstract surname compounds and prefers a short kit/stack name. Current
+shortlist: **GKit**, **GLStack**, **GStackKit**. No final brand or public slug is selected.
+The neutral working title remains **Agent toolkit** and the clone URL is unchanged.
+
+Bounded naming checks on October 27, 2026:
+
+| Candidate | Primary evidence | Decision evidence |
+| --- | --- | --- |
+| GKit | [celados/gkit](https://github.com/celados/gkit) and [RPA GKit on PyPI](https://pypi.org/project/gkt/) | Existing developer/agent tooling uses the name; not original |
+| GLStack | [glstack.com](https://glstack.com/) | Existing reporting software uses the exact name; not original |
+| GStackKit | [Docker's gstack-kit](https://hub.docker.com/r/sbx/gstack-kit) | Existing kit for Garry Tan's skills uses the hyphenated equivalent; related-use confusion remains |
+
+GitHub repository-name searches returned 213 matches for `gkit in:name`, three for
+`glstack in:name` and zero for `gstackkit in:name`. These are search observations, not
+proof of global originality or a reserved namespace. Exact search results can change.
+Coexistence under `greglum/<name>` is a separate choice from claiming the name is unused.
+Keep naming open rather than replacing the public title by inference.
 
 When chosen, update the README clone command, extracted folder path, repository description,
 website title and launch links together. Do not rename `skills/`, installed skill names or
@@ -86,7 +102,7 @@ tar -xf "$archive_file" -C "$release_dir"
 
 Git archive uses the committed `.gitattributes`. It exports tracked content from the chosen
 revision, excludes the internal directories, preserves executable bits, and does not copy
-`.git`. Working changes and untracked thumbnail/modularity work are not included implicitly.
+`.git`. Working changes and untracked files are not included implicitly.
 Archive exclusions do not hide data in a clone or protect a repository whose visibility changes.
 
 Inspect the tar listing and extracted tree. Confirm no `.git`, internal directories, local
@@ -118,7 +134,8 @@ plan against an older remembered route. The current `AGENTS.md` prohibits GitHub
 requires privacy-safe public copy. Prepare the project page without an external repository
 CTA until Greg approves an exception for this public project.
 
-Proposed stable route: `/agent-toolkit`, with its display title following the name decision.
+A future stable route and display title should follow the selected name. No skills route
+is claimed live. The README links only to the verified website homepage.
 Use the existing project-list owner, lazy route pattern, page header, design tokens and
 architecture-flow component. The page should provide a useful worked explanation on its own:
 question, source evidence, authored model, renderer, inspection and export. Use the synthetic
@@ -139,11 +156,11 @@ paid generator, account connection or analytics project is needed for this relea
 ## Remaining release gates
 
 - Decide public name and destination. Check target availability; update final URLs and copy.
-- Reconcile the concurrently modified README, workflows, film and content skills plus the
-  untracked thumbnail-production and modularity work. Do not ship a stale 44-skill snapshot
-  as if those changes had been integrated or reviewed.
+- The formerly pending thumbnail and modularity changes are now merged at `c1a8ee1`
+  and integrated here. Recheck for later main changes before selecting the final snapshot.
 - Recheck live repository visibility and current remote revision at launch. GitHub CLI access succeeded after a read-only network escalation: the repository is
-  private and remote main is `43e3d53deba51ea600d6dd1bcf26a27a5ae40838`. Recheck at launch.
+  private at the earlier observation. Local main has since advanced to `c1a8ee1`; recheck
+  remote state at launch.
 - Inspect the exact extracted final snapshot; rerun invalidated proof after integration.
 - Approve public repository creation and the website's GitHub-link exception, if desired.
 - Run hosted CI, website implementation/UX gates, then publication and live checks.
@@ -152,7 +169,7 @@ A local passing candidate is reviewable preparation, not a launched public proje
 
 ## Preparation evidence
 
-At the preparation base plus this task's edits:
+Initial 44-skill preparation evidence (superseded by the final 45-skill receipt):
 
 - PASS: all 44 skill bundles and the public reader-guide links.
 - PASS: 125 Python tests and six JavaScript tests through the shared verification command.
@@ -168,3 +185,16 @@ At the preparation base plus this task's edits:
 The snapshot manifest, installer-isolation checks, archive test logs and browser receipts
 are retained in this task's private local evidence folder. Archive inspection must pass
 before treating the candidate as reviewable; publication remains a separate finish.
+
+## Current documentation curation
+
+Three task workers handled reader docs, supporting docs and independent migration review.
+The parent owns integration and the final extracted-snapshot checks. Public docs now center
+on clone/install/use/contribute workflows. Current source credits stay inside bundles;
+research and release diaries remain excluded from the public snapshot. The README includes
+a homepage link to GregLum.com, verified with HTTP 200, without inventing a live skills route.
+
+The independent packaging review at `500952d` retained all 45 skills and four root/bundle
+license-notice files, with no internal directories, Git metadata or private-history self-links.
+Its reader-directory and stale historical-authoring concerns were assigned back to their
+owners and corrected. Final tests and the archive receipt must cover the committed edit.

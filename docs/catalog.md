@@ -1,59 +1,60 @@
 # Skill catalog
 
 Choose a job in the [workflow map](workflows.md), or browse every skill below.
-Install individual bundles with `python3 scripts/install.py --only name`.
+From the clone's root, preview an individual install with
+`python3 scripts/install.py --dry-run --only name`. Remove `--dry-run` after reviewing it.
 
-Automatic skills can be selected from their description. Explicit skills require
-`/name` in Claude Code or `$name` in Codex. Five Git workflows are Codex-only;
-[harnesses.json](../harnesses.json) owns that list. Each bundle includes the
+“Automatic” means the agent can select a skill from its description. “By name” requires
+`/name` in Claude Code or `$name` in Codex. Five Git workflows are Codex-only; the installer skips their Claude Code links.
+[harnesses.json](../harnesses.json) records those names. Each bundle includes the
 references and tools it needs. Extra runtime tools are listed in its `compatibility` field.
 
 | Skill | What it does | Runs |
-|---|---|---|
-| [`acp`](../skills/acp/SKILL.md) | Review task-owned changes, stage and commit them in cohesive groups, then push to the authorized Git destination. | By name, Codex only |
-| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Analyze a repository, plan concrete improvements for agent work, and implement them with bounded parallel workers and verified gates. | Automatic |
-| [`animate`](../skills/animate/SKILL.md) | Build web UI motion that earns its place: gate purpose and frequency, pick the cheapest tool, then set properties, timing, interruption, exit, and reduced motion from project tokens. | Automatic |
-| [`app-verifier`](../skills/app-verifier/SKILL.md) | Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. | Automatic |
-| [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Assess codebase quality with source-grounded measures and a frozen local rubric. | Automatic |
-| [`content-marketing`](../skills/content-marketing/SKILL.md) | Build source-backed website, YouTube and LinkedIn campaign briefs, referral links and matched-window performance reports from local exports. | Automatic |
-| [`continue-pr`](../skills/continue-pr/SKILL.md) | Resume inherited work or reassess an old PR against current architecture, preserving intent and contributors. | Automatic |
-| [`create-pr`](../skills/create-pr/SKILL.md) | Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. | By name, Codex only |
-| [`deslop`](../skills/deslop/SKILL.md) | Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). | Automatic |
-| [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. | Automatic |
-| [`diagram-design`](../skills/diagram-design/SKILL.md) | Create static diagrams or standalone node maps with search, directional tracing, before/after comparison and PNG/SVG export. | Automatic |
-| [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Turn content you own into LinkedIn and X drafts, traced to the source and checked against a used-source ledger, held for your accept, edit, revise, or drop. Never posts. | By name |
-| [`docs-sync`](../skills/docs-sync/SKILL.md) | Audit or update project documentation against current code and commands. | By name |
-| [`encode-correction`](../skills/encode-correction/SKILL.md) | Prevent repeated agent mistakes by finding their source in history or user corrections, then changing the owning architecture, types, or checks. | Automatic |
-| [`extract-documents`](../skills/extract-documents/SKILL.md) | Extract a mixed document corpus into text or Markdown with a per-source manifest of provenance, verified locators, and content loss. | Automatic |
-| [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Find where a web interface should gain motion and where it should not. | Automatic |
-| [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find other instances of an already confirmed defect within a bounded codebase. | Automatic |
-| [`find-docs`](../skills/find-docs/SKILL.md) | Retrieve current authoritative documentation when an answer depends on uncertain, version-specific, or exact API, configuration, migration, CLI, or library behavior. | Automatic |
-| [`fit-surface`](../skills/fit-surface/SKILL.md) | Make one existing web surface fit every supported viewport width, chrome state, theme, and data state, measured in the running app. | Automatic |
-| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against a coding standards file the user names plus any standards the repo documents. | Automatic |
-| [`guided-review`](../skills/guided-review/SKILL.md) | Create a human reading guide for a pull request or significant diff. | Automatic |
-| [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio across Codex, Claude Code, GitHub Copilot, and compatible clients. | By name |
-| [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch a PR with resumable event notifications and verify CI/review readiness separately. | Automatic |
-| [`motion-film`](../skills/motion-film/SKILL.md) | Create, edit, audit, or render films: product demos, explainers, data graphics, motion graphics, music-led typography, and character animation. | Automatic |
-| [`polish-animations`](../skills/polish-animations/SKILL.md) | Run the whole animation loop on a web app with parallel subagents: find opportunities, build each with animate, then review and fix in bounded rounds until no Block findings remain, and verify in the running app. | By name |
-| [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Diagnose PostgreSQL query slowness, estimate errors, lock or connection bottlenecks, and row-security surprises. | Automatic |
-| [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed dashboard number or aggregate to its definition and source records, then reconcile it independently. | Automatic |
-| [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess Git worktrees against an identified base and refresh authorized clean worktrees without losing local work. | Automatic |
-| [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Cut short vertical clips from a long video you own or have licensed: sentence-snapped candidates, overlap suppression, context checks, reframing, and a per-clip edit list. | Automatic |
-| [`review-animations`](../skills/review-animations/SKILL.md) | Review web animation and motion code, in a diff or a named surface, against a strict craft bar: purpose, frequency, timing, origin, interruption, cost, and reduced motion. | Automatic |
-| [`review-integration`](../skills/review-integration/SKILL.md) | Review client-API integration for wire-contract mismatches, transformation costs, validation, and error handling. | By name |
-| [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Assess all requested uncommitted changes, including staged, unstaged, untracked, deleted, and renamed paths, for defects and over-engineering before committing. | By name, Codex only |
-| [`review-pr`](../skills/review-pr/SKILL.md) | Review a pull request for code quality, bugs, over-engineering, and guideline compliance. | By name, Codex only |
-| [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review recent or named Git commits against repository rules and current file state. | By name, Codex only |
-| [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged code, with conditional runtime checks and evidence-based findings. Replaces review-java and review-react. | By name |
-| [`security-audit`](../skills/security-audit/SKILL.md) | Audit a repository's security boundaries and verify suspected vulnerabilities; remediate confirmed findings when requested. | Automatic |
-| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify named code while preserving behavior; explicitly requested comment-only audits and cleanup preserve directives, rationale, and executable semantics. | Automatic |
-| [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources with independent web research and harvest supported lessons, or run a catalog-wide research round. | By name |
-| [`social-research`](../skills/social-research/SKILL.md) | Research other accounts' public posts and comment threads: per-account outlier lift, sourced audience questions, and a dated evidence record. | Automatic |
-| [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. | Automatic |
-| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers and social post images from a brief, script or video, using cleared photos or generated artwork. | Automatic |
-| [`to-spec`](../skills/to-spec/SKILL.md) | Synthesize the current conversation into an implementation spec without another interview. | Automatic |
-| [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, prune, or speed up an existing test suite without losing failure detection. | By name |
-| [`ui-motion`](../skills/ui-motion/SKILL.md) | Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. | Automatic |
-| [`web-app-design`](../skills/web-app-design/SKILL.md) | Build or redesign a web app from researched references, or document its existing design language in DESIGN.md. | Automatic |
+| --- | --- | --- |
+| [`acp`](../skills/acp/SKILL.md) | Review task-owned changes, commit them in cohesive groups, and push to the authorized destination. | By name, Codex only |
+| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repository for agent work, then plan and implement supported improvements. | Automatic |
+| [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
+| [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
+| [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Measure codebase quality against a fixed rubric with source evidence. | Automatic |
+| [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan source-backed website, YouTube and LinkedIn content, then compare matched measurement windows. | Automatic |
+| [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
+| [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
+| [`deslop`](../skills/deslop/SKILL.md) | Edit prose and interface copy for AI writing patterns while preserving meaning. | Automatic |
+| [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
+| [`diagram-design`](../skills/diagram-design/SKILL.md) | Create static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |
+| [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Prepare source-backed LinkedIn and X drafts for human review; never posts them. | By name |
+| [`docs-sync`](../skills/docs-sync/SKILL.md) | Check or update project documentation against current source and commands. | By name |
+| [`encode-correction`](../skills/encode-correction/SKILL.md) | Turn repeated mistakes into constraints at the source of the problem. | Automatic |
+| [`extract-documents`](../skills/extract-documents/SKILL.md) | Extract document collections with source locators, provenance, and content-loss records. | Automatic |
+| [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
+| [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find and verify other instances of an already confirmed defect. | Automatic |
+| [`find-docs`](../skills/find-docs/SKILL.md) | Resolve uncertain technical behavior against exact-version primary documentation. | Automatic |
+| [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
+| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
+| [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
+| [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill across supported agent clients. | By name |
+| [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch PR events and independently assess CI, reviews, and readiness. | Automatic |
+| [`motion-film`](../skills/motion-film/SKILL.md) | Create and check films, with rendered, audio, export, and editable-handoff proof. | Automatic |
+| [`polish-animations`](../skills/polish-animations/SKILL.md) | Coordinate the full interface-motion assessment, build, review, and verification loop. | By name |
+| [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Investigate PostgreSQL query, lock, connection, and row-security behavior. | Automatic |
+| [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
+| [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
+| [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select context-preserving short clips from cleared footage and produce an edit list. | Automatic |
+| [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
+| [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
+| [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
+| [`review-pr`](../skills/review-pr/SKILL.md) | Review a committed PR diff for defects, unnecessary complexity, and guideline compliance. | By name, Codex only |
+| [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review selected Git history against repository rules and the current state. | By name, Codex only |
+| [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with conditional runtime checks. | By name |
+| [`security-audit`](../skills/security-audit/SKILL.md) | Verify repository security findings and remediate confirmed issues when requested. | Automatic |
+| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports explicitly requested comment-only work. | Automatic |
+| [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources or research the catalog and apply supported improvements. | By name |
+| [`social-research`](../skills/social-research/SKILL.md) | Research public posts and comments for outliers and source-backed audience questions. | Automatic |
+| [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create an interactive anatomy, cutaway, or spatial explanation grounded in source. | Automatic |
+| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
+| [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
+| [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, prune, or speed up tests while preserving failure detection and required gates. | By name |
+| [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix loading continuity, transitions, overlays, and gestures in a running app. | Automatic |
+| [`web-app-design`](../skills/web-app-design/SKILL.md) | Build or redesign a web app from researched references, or document its design language. | Automatic |
 
 See [name migrations](migrations.md) before updating an older install.

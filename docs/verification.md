@@ -15,9 +15,8 @@ against real media. Optional browser, graphics, document and provider tools are
 listed in the selected skill. No provider call or dependency install is part of
 this command. Tests use local fixtures and mocked boundaries where appropriate.
 
-The GitHub Check workflow runs the same command. Hosted CI is separate evidence
-from a local run. The optional repository pre-commit hook adds a staged secret scan
-and requires Gitleaks. Keep any existing global hook policy; run these checks
+The GitHub Check workflow runs the same command on its configured runner. The optional
+repository pre-commit hook adds a staged secret scan and requires Gitleaks. Keep any existing global hook policy; run these checks
 manually or integrate them through the hook owner instead of replacing it blindly.
 
 For a local snapshot secret scan with an installed Gitleaks:
@@ -41,7 +40,6 @@ when that check is skipped. Keep that list outside the clone.
 | Supplied-skill trial | Behavior on its recorded task, model and environment | General superiority over a no-skill control |
 | Source or license note | The recorded source and its stated reuse boundary | Current service terms or a license for linked assets |
 
-Some skills provide only a procedure. A useful result still needs the source,
-runtime and human checks that the task requires. No general savings, productivity,
-quality score, benchmark win or production-readiness claim follows from catalog
-size or a passing test run.
+Use the destination project's source, runtime and human checks for the result you intend
+to deliver. These catalog checks do not measure general productivity, model quality or
+production readiness.
