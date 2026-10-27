@@ -2,6 +2,16 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-27: gstack, pstack and release architecture
+
+Read-only notes for the public-release decision: [gstack browser and QA](2026-10-27-gstack-browser.md),
+[gstack evaluation and safety](2026-10-27-gstack-evaluation.md),
+[gstack workflows](2026-10-27-gstack-workflows.md),
+[pstack architecture](2026-10-27-pstack-architecture.md),
+[agent layers](2026-10-27-agent-layer-guidance.md) and
+[skill collection landscape](2026-10-27-skill-collection-landscape.md). Candidate adoptions
+stay deferred; no upstream setup ran and no skill changed.
+
 ## 2026-10-27: Faceless 3D Shorts stack
 
 [Assessment](2026-10-27-faceless-video-stack.md). Recovered the post and quoted article; checked twelve pinned repository
