@@ -1,14 +1,15 @@
-# Ten design skills, October 25, 2026
+# Ten design skills, refreshed October 26, 2026
 
-Last reviewed in the [ten-skill assessment](2026-10-25-ten-design-skills.md), with exact
-source pins, component rights and inspection limits. These rows refine earlier dated
-reviews; they do not authorize installs or endorse comparative quality claims.
+Last reviewed in the [revision refresh](2026-10-26-ten-design-refresh.md). Four repository
+heads match the [ten-skill assessment](2026-10-25-ten-design-skills.md); UI UX Pro Max and
+Impeccable advanced. Original component rights and inspection limits remain dated.
+These rows authorize no installs or comparative quality claims.
 
 | Author or maintainer | Source | Disposition | Recheck trigger |
 | --- | --- | --- | --- |
 | Anthropic | [Skills](https://github.com/anthropics/skills) | Retain frontend direction; refine observable readiness in app-verifier using independent Playwright guidance | Selected component or destination runner version changes |
-| Next Level Builder | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Gap: real searchable design corpus and generator absent locally | Named palette/font research task and licensed corpus pilot |
-| Paul Bakaus | [Impeccable](https://github.com/pbakaus/impeccable) | Gap: structured detector and browser iteration machinery; procedural overlap is partial coverage | Confirmed scanner limitation and bounded implementation fixture |
+| Next Level Builder | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Gap: searchable corpus and generator absent locally; add conditional discovery route | Named palette/font research task and licensed corpus pilot |
+| Paul Bakaus | [Impeccable](https://github.com/pbakaus/impeccable) | Gap: structured detector and browser iteration machinery; add conditional discovery route | Confirmed scanner limitation and bounded implementation fixture |
 | Emil Kowalski | [Skills](https://github.com/emilkowalski/skills) | Retain motion and stress owners; refine tap/hover and input-focus scale probes in fit-surface | Source revision, supported input/browser or observed mobile failure changes |
 | Julien Thibeaut / ibelick | [UI skills](https://github.com/ibelick/ui-skills) | Adopt design-document derivation in web-app-design, preserving project format | Monorepo, URL reconstruction or design-document contract changes |
 | Vercel | [Agent skills](https://github.com/vercel-labs/agent-skills) | Retain maintained installed UI-review owner; no new upstream content or installed edit | Exact guidelines revision or component reuse rights before update |

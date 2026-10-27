@@ -122,9 +122,11 @@ private repository as a public remote. Verify the new repository has one initial
 the intended visibility and no private refs. Enable the normal repository security/check
 settings supported by the account. Verify hosted CI before presenting installation as ready.
 
-Prefer one public source owner after launch. Archive the private development history, then
-move routine maintenance and local links deliberately to the public repository. Keeping two
-editable catalogs would create drift; do not build ongoing two-way synchronization.
+Greg chose continued private development on October 27, 2026. The private repository owns
+development and research; the public repository receives reviewed source snapshots through
+one squash-merged PR per batch. Preserve both histories and import intentional public fixes
+into the private owner before the next release. Follow the [routine sync](routine-sync.md);
+do not mirror refs, reset public history or run a two-way synchronizer.
 
 ## Website handoff
 

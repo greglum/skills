@@ -105,6 +105,28 @@ checks and separated design lint findings from export success in web-app-design.
 corpus, detector, workspace, conversion and playback/effect gaps remain; runtime and paired
 behavioral evaluation are unrun.
 
+## 2026-10-26: Owned catalog machinery
+
+[Research and build](2026-10-26-owned-catalog-machinery.md). Three independent lanes assessed fourteen primary
+repositories. Added original offline design search/drafts/contrast, a rendered DOM geometry
+collector, and a bounded SARIF review reader to existing owners. Remaining parity gaps and
+runtime versus skill-evaluation limits are explicit.
+
+## 2026-10-26: Ten design source refresh
+
+[Refresh](2026-10-26-ten-design-refresh.md). Rechecked six repository heads against the prior ten-item assessment.
+Added conditional design-tool discovery links. Eight seed entries retained; two functional
+gaps remain. No installation, runtime trial or new design-quality evidence.
+
+## 2026-10-26: Video review loop and eleven-resource refresh
+
+[Assessment](2026-10-26-video-review-loop.md) and
+[pinned resource ledger](2026-10-26-video-review-resources.md). Recovered the exact post and
+full linked article, pinned all eleven repository trees and inspected selected tools/licenses.
+Added original paired-frame extraction and reference-conformance checks to motion-film.
+Three machinery gaps remain. The post's video is unavailable; agent behavior/control and
+upstream runtime trials remain unrun. No installation or publication.
+
 ## 2026-10-25: All nine tstack skills
 
 [Assessment](2026-10-25-tstack.md). Read all nine skills, metadata and the bundled watcher at
@@ -127,6 +149,12 @@ Reviewed the exact post and complete linked talk transcript. Built a portable
 analyze-plan-implement workflow with bounded workers; retained existing verification
 and correction owners. Local outcome evidence is distinct from general productivity
 or automatic-selection claims.
+## 2026-10-25: Graphify and graph/loop engineering
+
+[Assessment and local pilot](2026-10-25-graph-engineering.md). Added source-bound change-impact
+and bounded feedback-loop skills, with a deterministic evidence adapter. Existing visualization
+and repository indexing remain separate owners. No installation or savings claim.
+
 
 ## 2026-10-25: Osmani code review
 

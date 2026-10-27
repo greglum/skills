@@ -53,6 +53,10 @@ and corroborating sources from the [assessment](2026-10-26-ai-video-stack.md).
 
 The [source registry](oliver-ui-developers.md) records the reviewed authors, dispositions
 and recheck triggers from the [assessment](2026-10-25-oliver-ui-repositories.md).
+## Owned catalog machinery, October 26, 2026
+
+The [fourteen-source registry](owned-machinery-developers.md) records primary pins, rights,
+inspection depth and dispositions from the [research and build](2026-10-26-owned-catalog-machinery.md).
 
 ## tstack and PR lifecycle sources, October 25, 2026
 
@@ -83,16 +87,26 @@ concrete invariant ownership, readable behavior evidence and review preparation.
 No source text, code or media copied; redistribution rights were not established.
 Formal-method tooling and blanket test frameworks were not adopted. Recheck when
 the source or destination repository contracts change.
+## Graph and loop engineering, October 25, 2026
+
+| Author | Source, rights and reviewed scope | Disposition and recheck |
+| --- | --- | --- |
+| Graphify Labs / Safi Shamsi and contributors | Graphify 0.9.95 at 92741d1; Apache-2.0 with historical MIT notice; README and targeted architecture/query/build/benchmark source | Original evidence/feedback procedures adopted; extractor and reflection gaps recorded. Recheck schema, modes and measured outcomes. |
+| Erik Schluntz and Barry Zhang, Anthropic | Building effective agents, 2024-12-19; living evaluator-optimizer/stopping sections; reuse rights not established | Bounded actionable feedback adopted in original prose; recheck changed guidance or contradictory trial evidence. |
+| Microsoft GraphRAG maintainers | Living query overview, local/global methods; page reuse rights not established | Retain question-dependent retrieval, no Graphify performance corroboration. Recheck when selecting a retrieval implementation. |
+
+[Round report](2026-10-25-graph-engineering.md) records coverage, decisions and limits.
+
 
 ## Review convergence sources, October 25, 2026
 
 The [source registry](osmani-review-developers.md) records authors, source depth, rights,
 dispositions and recheck triggers from the [assessment](2026-10-25-osmani-code-review.md).
 
-## Ten design skills, owner refinements and functional gaps, October 25, 2026
+## Ten design skills, refreshed October 26, 2026
 
 The [source registry](ten-design-developers.md) records reviewed authors and dispositions from the
-[assessment](2026-10-25-ten-design-skills.md).
+[assessment](2026-10-25-ten-design-skills.md) and [revision refresh](2026-10-26-ten-design-refresh.md).
 
 ## Jake Moran, speech editing and frame feedback, October 25, 2026
 
@@ -151,11 +165,12 @@ dispositions, evidence limits and recheck triggers.
 The [Dev-team stack author registry](dev-team-developers.md) records the source maintainers,
 dispositions, evidence limits and recheck triggers.
 
-## Production-studio sources, October 25, 2026
+## Production-studio sources, refreshed October 26, 2026
 
 The [production-studio author registry](production-studio-developers.md) records the
 reviewed authors, dispositions and recheck triggers. Coverage and evidence limits are in the
-[assessment](2026-10-25-claude-production-studio.md).
+[original assessment](2026-10-25-claude-production-studio.md) and the
+[eleven-resource implementation refresh](2026-10-26-video-review-loop.md).
 
 ## Cinematic repository sources, October 24, 2026
 
@@ -173,28 +188,8 @@ The [source registry](buzzoni-developers.md) retains the reviewed authors, dispo
 
 ## AI design bookmark sources, October 24, 2026
 
-[Assessment](2026-10-24-ai-design-bookmarks.md) holds direct source URLs, access depth,
-rights limits, claim verdicts and dispositions. These are living-page observations; nothing
-was copied or installed. Recheck selected source/item terms before use, and comparative
-claims only when matched output and cost evidence becomes available.
-
-| Author or maintainer | Reviewed source | Disposition |
-| --- | --- | --- |
-| Bardhyl Bytyqi / Modulify | Seed, builder, templates and export docs | Retain optional discovery; no comparative ranking |
-| Motionin maintainers | Section library and FAQ | Add bounded reference route; full-site outcome unverified |
-| Azwedo / Landdding / Wonderlist | Gallery ecosystem and package table | Retain reference/asset checks; no package acquired |
-| Iconly maintainers | Branded app-icon directory | Retain icon provenance; no blanket license |
-| Font In Logo maintainers | Font/brand discovery | Retain original-font and license checks |
-| On.design maintainers | Login redirect | Content unavailable; no adoption |
-| Recent / Godly maintainers | Gallery and redirect | Retain existing reference owner |
-| 60fps maintainers | Interaction index | Add interaction-reference route; no clip trial |
-| Footer Design maintainers | Footer styles and original-site links | Retain existing reference owner |
-| Kailash / Backgrounds Supply | Collections and commercial-use FAQ | Retain rights checks; standalone redistribution restricted |
-| Sent maintainers | Messaging homepage and pricing FAQ | Reject design-catalog addition; costs not established |
-| Ikonik / Modulify | Icon search and export controls | Retain pack-specific rights checks; count unverified |
-| Mobbin maintainers | Shipped-screen and flow offering | Retain existing reference owner; no paid access |
-| Collect UI / Panda Network | Current inspiration homepage | Add qualified discovery route; production-flow provenance unverified |
-| Lovable maintainers | Official ownership/export FAQ | Qualify builder comparison; no runtime comparison |
+The [source registry](ai-design-bookmark-developers.md) records reviewed authors, rights
+boundaries, dispositions and recheck triggers.
 
 ## Movez motion-studio sources, October 24, 2026
 
