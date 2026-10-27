@@ -26,3 +26,12 @@ uses audience/search context and notes coverage limits. Neither establishes that
 an outside format will serve a particular campaign. Keep population, units and
 observation separate from interpretation. No API, schema field or collector added.
 The catalog source index records the dated assessment, source coverage and limits.
+
+## Release references, October 26, 2026
+
+Official YouTube Help pages in [the platform reference](platforms.md) inform release
+dependencies, related-video eligibility and notification limits. The private brief records
+readiness, release order and the owner's frequency constraints. Spacing is an editorial
+choice, with no claimed growth effect. These are procedural checks, not live account
+verification or a scheduler. Living-page reuse rights are unspecified; facts are restated
+in original words, with no source text, code or media copied.
