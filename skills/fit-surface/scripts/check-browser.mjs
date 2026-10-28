@@ -34,7 +34,11 @@ const fixture = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Sur
 <div id="rtl"><div>Intentional RTL scroller</div></div><input id="secret" value="DO-NOT-COLLECT-INPUT-VALUES">
 <div id="shadow"></div><iframe title="Uninspected frame" srcdoc="<p>Frame content</p>"></iframe>
 <div class="spacer"></div></main></html>`;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+// Playwright's Chrome Headless Shell (or CHROME_PATH), never the installed Google Chrome: each launch
+// of the Google-signed build adds macOS keychain keys that are never removed (crbug 577651758).
+const executablePath = process.env.CHROME_PATH || undefined;
+if (executablePath?.includes('Google Chrome.app')) throw new Error('CHROME_PATH must not be Google Chrome; use a headless shell or Chrome for Testing');
+const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const context = await browser.newContext({ offline: true, viewport: { width: 1000, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();

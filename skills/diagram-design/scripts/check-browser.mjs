@@ -16,7 +16,11 @@ const before = validateGraph(JSON.parse(await readFile(new URL('../examples/diag
 const files = { diagram: join(output, 'diagram.html'), comparison: join(output, 'comparison.html') };
 await writeFile(files.diagram, await buildHtml(after));
 await writeFile(files.comparison, await buildHtml(after, before));
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+// Playwright's Chrome Headless Shell (or CHROME_PATH), never the installed Google Chrome: each launch
+// of the Google-signed build adds macOS keychain keys that are never removed (crbug 577651758).
+const executablePath = process.env.CHROME_PATH || undefined;
+if (executablePath?.includes('Google Chrome.app')) throw new Error('CHROME_PATH must not be Google Chrome; use a headless shell or Chrome for Testing');
+const browser = await chromium.launch({ headless: true, executablePath });
 const checks = {}, errors = [], requests = [];
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, offline: true, reducedMotion: 'reduce' });
