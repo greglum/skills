@@ -9,7 +9,11 @@ Keep each bundle independently installable. Preserve licenses and record sources
 when adapting material. Keep credentials, personal paths, private project details
 and raw agent transcripts out of changes and issue reports.
 
-Run `sh scripts/verify.sh`. For a behavior change, also run the closest meaningful
+Run `sh scripts/verify.sh` while editing. After committing and pushing the final
+head, run `python3 scripts/local-ci.py` from its clean checkout for the required
+`local-ci` status. Keep the logs and independent review tied to that head and base.
+Follow [local delivery](docs/verification.md#local-delivery) for merge checks.
+For a behavior change, also run the closest meaningful
 trial against the final files and say what it proves. Distinguish static checks,
 fixture results, native skill selection and real app/media checks. Report failures
 and unrun checks explicitly. Preserve existing tests and the destination project's
