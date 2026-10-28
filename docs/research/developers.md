@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Video Editor V2, October 27, 2026
+
+See the [assessment](2026-10-27-tobi-video-editor.md) for source coverage and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Tobia Donadon / Tobi | Full article and public V1/V2 pages; editing-workflow leads only, packages and license unavailable; no copied material | Authorized package access, license or measured trial |
+| Laurin Wagner, Bernhard Thallinger and Mario Zusag / nyra health | CrisperWhisper introduction and disfluency results; original transcript-check refinement; paper rights unestablished, no copied implementation | ASR mode, language or source changes |
+| Adobe | Frame-comparison and color-matching guides; original same-source review procedure, living-page rights unestablished | Edit mapping, comparison or color pipeline changes |
+| HeyGen / HyperFrames maintainers | Pinned README requirements/skill sections, Apache-2.0 license and audio-effects note; package-version limits, no code adopted | Exact bundle dependency pin or engine requirement changes |
+
 ## Hi3D geometry release, October 27, 2026
 
 See the [assessment](2026-10-27-hi3d.md) for pins, coverage and decisions.
@@ -172,108 +183,7 @@ reviewed authors, dispositions and recheck triggers. Coverage and evidence limit
 [original assessment](2026-10-25-claude-production-studio.md) and the
 [eleven-resource implementation refresh](2026-10-26-video-review-loop.md).
 
-## Cinematic repository sources, October 24, 2026
+## Earlier reviews
 
-The [cinematic author registry](cinematic-developers.md) records the eleven reviewed
-authors/maintainers and dispositions. Exact revisions and limits remain in the
-[assessment](2026-10-24-cinematic-repositories.md).
-
-## Roundtable five-skill sources, October 24, 2026
-
-The [source registry](roundtable-developers.md) retains the reviewed authors, dispositions and recheck triggers.
-
-## Buzzoni ecosystem sources, October 24, 2026
-
-The [source registry](buzzoni-developers.md) retains the reviewed authors, dispositions and recheck triggers.
-
-## AI design bookmark sources, October 24, 2026
-
-The [source registry](ai-design-bookmark-developers.md) records reviewed authors, rights
-boundaries, dispositions and recheck triggers.
-
-## Movez motion-studio sources, October 24, 2026
-
-The [Movez author registry](movez-developers.md) records the reviewed maintainers,
-dispositions and recheck triggers. The [assessment](2026-10-24-movez-motion-studio.md)
-holds source coverage and evidence limits.
-
-## Agent cost-control sources, October 24, 2026
-
-The [Cost-control author registry](cost-control-developers.md) records the source maintainers,
-dispositions, evidence limits and recheck triggers.
-
-## Recorded-footage sources, October 24, 2026
-
-The [Recorded-footage author registry](recorded-footage-developers.md) records the source maintainers,
-dispositions, evidence limits and recheck triggers.
-
-## UX reference sources, October 24, 2026
-
-[Assessment and trial](2026-10-24-ux-source-harvest.md) records coverage and limits.
-
-| Author or maintainer | Source | Disposition | Recheck trigger |
-| --- | --- | --- | --- |
-| George, @nurijanian | [UX post](https://x.com/nurijanian/status/2113600826874950119) | Retain useful shortlist; hold heuristic extension as gap; reject violation quota | A useful independent outcome evaluation |
-| Jon Yablonski | [Laws of UX](https://lawsofux.com/) | Conditional explanatory reference, with principle-specific limits | Selected principle or its evidence changes |
-| Nielsen Norman Group | [Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [method](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/) | Retain task/element reasoning; hold added procedure pending value evidence | Evaluation method or relevant app task changes |
-| Government Digital Service | [Design System](https://design-system.service.gov.uk/) | Conditional service-pattern reference, not an accessibility guarantee | Selected pattern or platform contract changes |
-| Heydon Pickering | [Inclusive Components](https://inclusive-components.design/) | Conditional interaction reasoning; recheck older examples | Current widget guidance or implementation changes |
-| Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) | Platform-specific reference; landing page inspected | An Apple-platform task requires detailed guidance |
-| W3C WAI | [Tool limits](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), [captions](https://www.w3.org/WAI/media/av/captions/) | Retain measured/manual evidence, current pattern checks and caption accuracy | Evaluation or widget guidance changes |
-| Duan et al.; Guerino et al. | [CHI 2024](https://people.eecs.berkeley.edu/~bjoern/papers/duan-heuristic-chi2024.pdf), [2025 v1](https://arxiv.org/html/2506.16345v1) | Qualify agent-review benefits; no extrapolation to current models | A relevant current-model/task evaluation becomes available |
-
-## HumanLayer and source customization, October 24, 2026
-
-The [assessment](2026-10-24-humanlayer-open-source.md) records exact revisions, coverage,
-source licenses, and limits. These entries approve no installation or data connection.
-
-| Maintainer | Source | Disposition | Recheck trigger |
-| --- | --- | --- | --- |
-| Dex Horthy and HumanLayer | [Core](https://github.com/humanlayer/humanlayer), [Pi](https://github.com/humanlayer/humanlayer-pi), [OpenCode](https://github.com/humanlayer/humanlayer-opencode) | Adopt research/design/slice discipline; retain tool evaluation as a gap | Workflow, self-host, capture/replay, credentials, or approval contract changes |
-| AI That Works, Dex Horthy and Vaibhav Gupta | [Episode](https://www.youtube.com/watch?v=tGbjIvvYuHE) | Use four-layer vocabulary; retain bounded loops and measured evidence | Runnable implementation or measured outcomes replace proposals |
-| David Crawshaw and Philip Zeyliger | [Essay](https://blog.exe.dev/devtools-must-be-open-source), [Shelley](https://blog.exe.dev/customizing-shelley) | Adopt maintained patch identity and preview/update/rollback distinction | Actual customization or update target changes |
-| Bold Software | [Shelley](https://github.com/boldsoftware/shelley), [meat](https://github.com/boldsoftware/meat) | Document customization ownership; retain complete-diff review | Source-aware update or review-coverage contract changes |
-
-## Grok workflow sources, October 23, 2026
-
-The [source inventory](2026-10-23-grok-project-inventory.md) holds the 20 reviewed repositories,
-exact revisions, sampled files, and dispositions. Keep that source registry in one place.
-The [assessment](2026-10-23-grok-workflow-review.md) also cites the originating article,
-supporting tools, and official platform documentation. Recheck each relevant snapshot and
-license before adopting code, prompts, a service, or a provider integration. Editorial review
-on October 24 did not refresh the repository inspections.
-
-## Earlier source rounds
-
-| Author / repo | License | Last reviewed | Drawn on |
-|---|---|---|---|
-| krillinai/OpenCreator | Apache-2.0 | [2026-10-23](2026-10-23-content-factory.md) at a595282 | Revision-checked, idempotent worker writes |
-| ScrapeCreators/social-media-research-skills | MIT | [2026-10-23](2026-10-23-content-factory.md) at 64ba7b4 | Nothing yet; `social-research` gap |
-| langchain-ai/social-media-agent | MIT | [2026-10-23](2026-10-23-content-factory.md) at 389b5b8 | Gate outcomes and source ledger in `distribution-draft` |
-| LearningCircuit/local-deep-research | MIT | [2026-10-23](2026-10-23-content-factory.md) at 0b40067 | Nothing; covered |
-| souzatharsis/podcastfy | Apache-2.0 | [2026-10-23](2026-10-23-content-factory.md) at 053b54a | Speaker check before synthesis |
-| YILS-LIN/short-video-factory | AGPL-3.0 | [2026-10-23](2026-10-23-content-factory.md) at 5ade9ec | Caption overflow check (idea only) |
-| Anil-matcha/AI-Youtube-Shorts-Generator | MIT | [2026-10-23](2026-10-23-content-factory.md) at 70c5fa9 | Nothing yet; `repurpose-long-video` gap |
-| black-forest-labs/flux2 | Apache-2.0 code, weights per variant | [2026-10-23](2026-10-23-content-factory.md) at 50fe516 | Per-variant weight license, saved seeds |
-| hexgrad/kokoro | Apache-2.0 | [2026-10-23](2026-10-23-content-factory.md) at dfb907a | Predicted word timings |
-| ace-step/ACE-Step-1.5 | MIT | [2026-10-23](2026-10-23-content-factory.md) at ca1e85f | Hosted fallback needs authority |
-
-## Motion sources, October 23, 2026
-
-Reviewed October 23, 2026. This is a focused registry, not a complete inventory of skill
-authors. Entries identify research sources; they do not approve installation or copied assets.
-The [source index](sources.md) links the decisions and evidence.
-
-| Author or maintainer | Primary source | Disposition in this review | Recheck trigger |
-| --- | --- | --- | --- |
-| Anthropic, Diane Sarkis | [Agent architecture](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) | Adopt bounded independent work into film production; retain one integrator | Harness or delegation contract changes |
-| Anthropic | [Opus 5.5](https://www.anthropic.com/claude-opus-5-5), [Claude Motion](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion) | Record model/product distinctions; no model prescription | Model release, access or export change |
-| Matt Perry and Motion | [Studio](https://motion.dev/magazine/introducing-motion-studio), [drag](https://motion.dev/docs/react-drag) | Adopt source round trip and optional inertia | Editor/runtime change or new gesture contract |
-| Jakub Krehel | [Swipe guide](https://jakub.kr/work/drag-gesture), [AI workflow](https://jakub.kr/work/using-ai-as-a-design-engineer) | Adopt interaction-specific snap policy; keep older model attribution | Guide changes or a demonstrated gesture defect |
-| Remotion maintainers | [Interactivity](https://www.remotion.dev/docs/studio/interactivity-best-practices), [skills](https://www.remotion.dev/docs/ai/skills) | Extend editable handoff verification; retain installed-version routing | Installed version or promised editability changes |
-| HeyGen | [HyperFrames pinned workflow](https://github.com/heygen-com/hyperframes/blob/aa4b53533414e5669caf6a9910c499143bbe0465/skills/hyperframes/SKILL.md) | Adopt preservation across human/editor/agent handoffs | Upstream workflow or project source owner changes |
-| Abdullatif | [Motion Director pinned skill](https://github.com/abdullatif06/claude-motion-director/blob/07c162e7b93ce58affecf99b0517e3c6d047e7ea/SKILL.md) | Retain production gates already owned; reject numeric score gates and imposed look | New process invariant or runnable comparison |
-
-Living documentation and articles are cited as observed today unless a publication date is
-shown in the report. Website access does not grant redistribution rights. This review copies
-no upstream prompts, code, presets or media.
+[Reviews through October 24, 2026](developers-through-2026-10-24.md) retain their source coverage,
+dispositions and recheck triggers.
