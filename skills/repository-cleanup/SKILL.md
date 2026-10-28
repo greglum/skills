@@ -37,7 +37,8 @@ detached heads, locks, prunable entries, registered nested worktrees, harness-ow
 recovery refs, stashes and ignored assets. Check repository-owned hidden worktree directories
 for unregistered checkouts; inspect those directories, not unrelated projects or sessions.
 Inventory submodules and nested repositories separately before deleting any parent directory.
-Unavailable remote, activity or filesystem evidence means unknown, never absent.
+Remote-tracking refs without a configured matching remote are local snapshots, not live
+remote branches. Unavailable remote, activity or filesystem evidence means unknown, never absent.
 
 Keep one private ledger keyed by repository identity plus full ref/path and frozen SHA.
 For each item record ownership, dirty/untracked/ignored resources, current PR and base,
@@ -50,6 +51,14 @@ For each stash inspect the tracked worktree snapshot, its staged index in the se
 parent, and any untracked or ignored files in the third parent. Compare each tree with
 current source and preserve its unique content. Default `git stash show` omits third-parent
 files; a small or empty displayed diff cannot prove that a stash has no remaining value.
+
+Index merged PR evidence by repository identity and full PR head SHA across all branch
+names. Match local aliases and detached heads to that index before creating recovery jobs;
+a branch-name-only PR search misses integrated aliases. Also trace source tips into later,
+differently named merged PR heads. That ancestry groups evidence; inspect the final diff
+and dispositions before declaring source changes landed, since later work may revise or
+remove them. Map aliases to the same landed change, while reviewing each worktree's dirty
+files and later commits separately.
 
 For ancestry-merged work, verify the exact tip is reachable from the current base. For
 squash or rebased work, verify the actual PR head and landed merge, inspect the complete
