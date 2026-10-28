@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-27: Tobia Donadon Video Editor V2
+
+[Assessment](2026-10-27-tobi-video-editor.md). Recovered the full article and both public
+product pages; checked independent speech-transcription and frame-comparison evidence.
+Refined verbatim cut evidence and matched-source color review in motion-film. Packages,
+masterclass, automatic editing quality and business claims remain unverified. No purchase,
+email delivery, installation or runtime trial.
+
 ## 2026-10-27: Hi3D geometry release
 
 [Assessment](2026-10-27-hi3d.md). Recovered the full X article and official release page;

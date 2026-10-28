@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Video Editor V2, October 27, 2026
+
+See the [assessment](2026-10-27-tobi-video-editor.md) for source coverage and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Tobia Donadon / Tobi | Full article and public V1/V2 pages; editing-workflow leads only, packages and license unavailable; no copied material | Authorized package access, license or measured trial |
+| Laurin Wagner, Bernhard Thallinger and Mario Zusag / nyra health | CrisperWhisper introduction and disfluency results; original transcript-check refinement; paper rights unestablished, no copied implementation | ASR mode, language or source changes |
+| Adobe | Frame-comparison and color-matching guides; original same-source review procedure, living-page rights unestablished | Edit mapping, comparison or color pipeline changes |
+| HeyGen / HyperFrames maintainers | Pinned README requirements/skill sections, Apache-2.0 license and audio-effects note; package-version limits, no code adopted | Exact bundle dependency pin or engine requirement changes |
+
 ## Hi3D geometry release, October 27, 2026
 
 See the [assessment](2026-10-27-hi3d.md) for pins, coverage and decisions.
