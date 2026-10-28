@@ -14,5 +14,5 @@ limits and benchmark qualifications. No code adopted or tools installed.
 | Adeyemi, Rossi and Dernoncourt | [CAVEWOMAN v1](https://arxiv.org/html/2606.24083v1) | Qualify compression claims by channel, task and meaning | Relevant model/task replication |
 | OpenAI, with SWE-bench authors | [Verified evaluation](https://openai.com/index/introducing-swe-bench-verified/) | Corroborate held-out repair and preservation checks | Evaluation contract changes |
 
-W3C WAI is in the [UX source registry](developers.md#ux-reference-sources-october-24-2026); its automated/manual evaluation boundary was rechecked here.
+W3C WAI is in the [UX source registry](developers-through-2026-10-24.md#ux-reference-sources-october-24-2026); its automated/manual evaluation boundary was rechecked here.
 
