@@ -45,3 +45,12 @@ Reviewed October 29, 2026:
 Recheck on source, protocol, credential design or baseline-format changes, or when a bounded
 trial exposes a missing step. These are procedural refinements; blind/control evaluation
 and native automatic selection remain untested.
+
+
+An October 29, 2026 repository trial reproduced response-status disclosure during dependency
+errors and verified a bounded correction with synthetic failures. It also exposed archived
+probes in broad implementation search results. The resulting original refinements cover
+failure-state response contracts, preserved detection, and current versus carried evidence.
+No project code, private findings or payloads are bundled. This supplied-skill run has no
+no-skill control and does not establish comparative benefit. Recheck when a real audit or
+blind comparison contradicts these procedures.

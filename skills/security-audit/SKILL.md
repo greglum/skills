@@ -35,7 +35,9 @@ and the invariants each owner enforces. Read the narrow applicable lanes in
 when they affect the requested system; source configuration alone is not live-state proof.
 
 Build a coverage ledger: surface, invariant, source anchors, method, observation, and gap.
-Use current source and lockfiles; historical reports are leads requiring a recheck.
+Use current source and lockfiles. Scope implementation discovery to current owners; label
+historical reports and archived probes as carried evidence or leads requiring a recheck.
+Repeated reports are not independent corroboration.
 A scan supplements this map. Successful scans cover their tested rules and paths only.
 For existing local SARIF reports, use the bundled [SARIF evidence reader](references/sarif-ledger.md)
 to retain candidates, source identity and scanner execution gaps without starting a scan.

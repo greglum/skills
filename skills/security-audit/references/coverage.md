@@ -28,3 +28,15 @@ For tool integrations, distinguish advertised read-only behavior from enforced b
 authority. Map credential references without reading secret values. A shared identity
 increases the possible blast radius but does not alone prove an exploitable path. Check
 which attacker capability can reach broader authority and which independent control stops it.
+
+
+## Response contracts under failure
+
+When an endpoint promises response privacy or fail-closed behavior, compare the relevant
+identity and input states during dependency errors, timeouts and exhausted resources as
+well as normal operation. Check status, body and headers; keep timing and failures outside
+the handler's control explicit. Use synthetic failures in the closest existing harness.
+
+When a fix normalizes error responses, preserve the intended detection path. Verify the
+emitted event and configured metric/alarm separately from actual delivered notification.
+A uniform success response must not turn an outage into an unobserved failure.

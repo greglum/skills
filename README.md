@@ -91,7 +91,9 @@ For editable films, the [saved-source handoff checks](skills/motion-film/referen
 cover saved edit targets as well as reopening and export.
 
 For threat-model updates, the [baseline-review procedure](skills/security-audit/references/baseline-review.md)
-preserves scenario IDs and separates resolved threats from retired ones.
+preserves scenario IDs and separates resolved threats from retired ones. The
+[failure-state checks](skills/security-audit/references/coverage.md#response-contracts-under-failure)
+cover response guarantees and preserved failure detection.
 
 For linked X sources, the [recovery procedure](skills/skill-research/references/source-intake.md#x-post-and-article-recovery)
 checks other permitted browsers and rendered text when a reader or browser backend fails.

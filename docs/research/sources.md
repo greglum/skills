@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Security-audit repository trial
+
+[Run and refinements](2026-10-29-security-audit-run-lessons.md). A supplied-skill source audit
+reproduced a conditional response-privacy defect and verified a bounded fix in the existing
+project harness. Refined failure-state response checks, preserved detection and historical
+evidence handling. Blind/control benefit and live enforcement remain unverified.
+
 ## 2026-10-29: Asteri OpenFilm
 
 [Assessment](2026-10-29-openfilm.md). Recovered the full post through Safari and inspected
