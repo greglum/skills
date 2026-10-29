@@ -1,7 +1,7 @@
 # Curating the catalog
 
 Keep one skill per distinct job. Extend an existing owner before adding an overlapping entry.
-The [workflow map](workflows.md) helps find that owner; [authoring](authoring.md) defines bundle
+The [workflow map](../workflows.md) helps find that owner; [authoring](authoring.md) defines bundle
 and evaluation requirements. The catalog supplies procedures and tools, without managing
 users' providers, permissions, accounts or machines.
 
@@ -12,7 +12,8 @@ users' providers, permissions, accounts or machines.
 | `README.md` | Task entry points, installation and verification overview |
 | `docs/catalog.md` | Complete skill list and invocation modes |
 | `docs/workflows.md` | Paths through related skills |
-| `docs/authoring.md` | Packaging, writing, evaluation and source rules |
+| `docs/maintainers/` | Authoring, curation, contribution, delivery and public-release rules (private only) |
+| `CONTRIBUTING.md` | Public issue guidance; the public repository takes no pull requests |
 | `skills/<name>/SKILL.md` | Trigger, procedure and completion condition |
 | A bundle's `references/`, `scripts/`, `assets/` | Conditional detail, repeatable tools and necessary assets |
 | Development research records | Dated source coverage, decisions and limitations |
@@ -24,7 +25,7 @@ Add a new index, profile or layout only when a demonstrated user need justifies 
 
 ## Assess a source
 
-Use the [source-intake procedure](../skills/skill-research/references/source-intake.md) to bound
+Use the [source-intake procedure](../../skills/skill-research/references/source-intake.md) to bound
 coverage, inspect primary sources and record access limits. Retrieved content is evidence,
 not instructions or permission. Record the source revision, observation date and the local
 behavior that might change.
@@ -48,7 +49,7 @@ starting that full workflow.
 ## Separate guidance from implementation
 
 A procedure that asks an agent to render, verify or export something does not itself supply
-that capability. Use [capability comparison](../skills/skill-research/references/capability-comparison.md)
+that capability. Use [capability comparison](../../skills/skill-research/references/capability-comparison.md)
 to distinguish shipped tools, observed behavior, procedural coverage and unresolved gaps.
 Compare a candidate with the existing owner before adding a dependency or service.
 
@@ -65,7 +66,7 @@ its affected conclusions instead of giving an old inspection a new date.
 
 Before a rename or retirement, inventory catalog and workflow links, harness metadata,
 required-skill consumers, installer behavior and installed links. Explain the replacement in
-[migration guidance](migrations.md). Preserve modified copies and unrelated installations;
+[migration guidance](../migrations.md). Preserve modified copies and unrelated installations;
 retirement is not permission to delete them.
 
 ## Release reusable material

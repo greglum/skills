@@ -34,6 +34,8 @@ python3 docs/maintainers/sync_public.py "$source_commit" "$public_checkout"
 python3 docs/maintainers/sync_public.py "$source_commit" "$public_checkout" --apply
 ```
 
+The public tree excludes maintainer docs and private delivery tooling (`.gitattributes`); the
+public `.github/workflows/check.yml` is public-only and is never removed (`PUBLIC_ONLY`).
 Preview is the default. The helper uses the committed `.gitattributes` through `git archive`.
 It copies file bytes and executable modes, removes only obsolete tracked public files, and
 refuses dirty targets, unexpected remotes, symlinks, ignored-file collisions and internal

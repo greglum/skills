@@ -1,8 +1,8 @@
 # Authoring skills
 
 A skill supplies working knowledge a capable agent would otherwise lack. Start with the
-[workflow map](workflows.md) and extend an existing owner when it already handles the job.
-Use [curation](curation.md) to assess sources and [verification](verification.md) to run checks.
+[workflow map](../workflows.md) and extend an existing owner when it already handles the job.
+Use [curation](curation.md) to assess sources and [verification](../verification.md) to run checks.
 For a full audit and behavioral comparison, explicitly invoke `/harden-skill <path>` in
 Claude Code or `$harden-skill <path>` in Codex.
 
@@ -66,7 +66,7 @@ exclusive allowlist or a read-only boundary. Omit tool grants when the skill doe
 Before adding a name, check project, installed, vendor and harness-bundled skills for collisions.
 A personal skill may shadow a project skill. Use a distinct name or preserve the specialized
 project owner. Treat renaming and removal as breaking changes; update callers, catalog entries
-and [migration guidance](migrations.md) together. A consumer may require the old name before
+and [migration guidance](../migrations.md) together. A consumer may require the old name before
 inference begins. Explicit-only workflows must remain explicitly invoked.
 
 This catalog targets Claude Code and Codex. Other upload formats may accept fewer frontmatter

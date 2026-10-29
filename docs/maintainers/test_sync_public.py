@@ -45,6 +45,15 @@ class SnapshotSyncTests(unittest.TestCase):
         (self.target / ".gitignore").write_text("local-only\n")
         commit(self.target)
 
+    def test_public_check_workflow_survives_a_snapshot(self):
+        workflow = self.target / ".github/workflows/check.yml"
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text("name: Check\n")
+        commit(self.target)
+        result = module.sync(self.source, "HEAD", self.target, apply=True)
+        self.assertNotIn(".github/workflows/check.yml", result["removed"])
+        self.assertEqual(workflow.read_text(), "name: Check\n")
+
     def test_snapshot_preserves_history_modes_and_local_files(self):
         (self.target / "local-only").write_text("preserve\n")
         head = git(self.target, "rev-parse", "HEAD")

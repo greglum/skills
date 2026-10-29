@@ -16,6 +16,9 @@ PUBLIC_REMOTES = {
     "https://github.com/greglum/agent-toolkit",
 }
 SOURCE = Path(__file__).resolve().parents[2]
+# Public-only files the private source does not carry. Public repositories run hosted
+# Actions without a budget, so the public Check workflow stays when a snapshot lands.
+PUBLIC_ONLY = {".github/workflows/check.yml"}
 
 
 def git(root, *args):
@@ -34,6 +37,8 @@ def snapshot(source, revision):
                 continue
             if not member.isfile():
                 raise ValueError(f"Only regular files are supported: {member.name}")
+            if member.name in PUBLIC_ONLY:
+                raise ValueError(f"Snapshot must not carry public-only file {member.name}")
             if path.parts[:2] in (("docs", "research"), ("docs", "maintainers")):
                 raise ValueError("Snapshot contains internal files; repair committed export rules")
             files[member.name] = (bundle.extractfile(member).read(), 0o755 if member.mode & 0o111 else 0o644)
@@ -71,7 +76,7 @@ def sync(source, revision, target, apply=False):
             raise ValueError(f"Snapshot would overwrite an unmanaged path: {name}")
         if not path.exists() or path.read_bytes() != data or bool(path.stat().st_mode & 0o111) != bool(mode & 0o111):
             changed.append(name)
-    removed = sorted(tracked - files.keys())
+    removed = sorted(tracked - files.keys() - PUBLIC_ONLY)
     for name in removed:
         path = target / name
         if path.is_symlink() or not path.is_file():
