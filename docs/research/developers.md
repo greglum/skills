@@ -3,6 +3,16 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## MotionClone and browser recovery, October 28, 2026
+
+See the [assessment](2026-10-28-asteri-source-access.md) for source coverage and limits.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Asteri / `@Asteri_eth` | Full post recovered through Safari; discovery and claims only, rights unknown | Changed source or independent evaluation |
+| blix / blixvip, MotionClone | Pinned reconstruction, comparison and export paths; no project-wide license, no code adopted or run | License, runtime or concrete project brief |
+| Meta engineering | Conventional SSIM alignment and aggregation limitations; independent mechanism context, no copied content | Comparison metric or media mapping changes |
+
 ## Video Editor V2, October 27, 2026
 
 See the [assessment](2026-10-27-tobi-video-editor.md) for source coverage and decisions.

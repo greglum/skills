@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-28: Asteri MotionClone and browser recovery
+
+[Assessment and recovery](2026-10-28-asteri-source-access.md). Native Safari recovered the
+post after the in-app browser failed. Inspected pinned MotionClone reconstruction,
+comparison and export paths. Refined browser fallback and truncated-text recovery in
+skill-research. Two functional film-tooling gaps remain; no upstream execution or copying.
+
 ## 2026-10-27: Tobia Donadon Video Editor V2
 
 [Assessment](2026-10-27-tobi-video-editor.md). Recovered the full article and both public
