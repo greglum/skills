@@ -13,7 +13,7 @@ all relevant layers; a browser restriction such as CORS is not server authorizat
 | APIs and availability | Server-enforced authorization and limits, bypass origins, request/body/token caps, timeouts, concurrency and backpressure, amplification, per-project worst-case cost and kill-switch behavior |
 | Infrastructure and data | IAM/OIDC conditions and resource scope, public storage/network paths, encryption, key/secret lifecycle, log redaction and retention, backups and recovery, source configuration versus observed deployment |
 | CI and supply chain | Untrusted PR execution, workflow permissions, action/dependency pins and advisories, install hooks, artifact provenance/digests, release branch binding, deploy target checks, public package exposure |
-| AI and external tools | Prompt and model-output trust boundaries, tool allowlists and argument validation, provider inputs, data egress, generated code execution, token/call budgets, credentials and model authority |
+| AI and external tools | Prompt and model-output trust boundaries, tool allowlists and argument validation, provider inputs, data egress, generated code execution, token/call budgets, credentials and model authority; discovery metadata and definition updates, including steering other tools; caller identity through handler to downstream principal and effective resource/operation grants; shared credentials and which runtimes can obtain them |
 
 For scanners, record version, configuration, rules, paths, advisory observation date, and
 result or failure. Use tools already owned by the project when suitable. Scanner download,
@@ -23,3 +23,8 @@ Avoid treating missing optional tools as a reason to skip source analysis.
 A coverage row can be PASS only for an assertion the method can establish. For example,
 source review can establish that a handler checks a bearer token; it cannot establish that
 all deployed routes reach that handler. Keep that deployment claim in its own row.
+
+For tool integrations, distinguish advertised read-only behavior from enforced backend
+authority. Map credential references without reading secret values. A shared identity
+increases the possible blast radius but does not alone prove an exploitable path. Check
+which attacker capability can reach broader authority and which independent control stops it.

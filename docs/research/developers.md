@@ -3,6 +3,18 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Grim Prompter, October 29, 2026
+
+See the [assessment](2026-10-29-grim-prompter.md) for source coverage and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| RoundtableSpace / 0xMarioNawfal | Full post, discovery and claims only; rights unknown | Changed post or independent evaluation |
+| Jim Manico / Grim Prompter | MIT pin; original control-evidence, baseline-review and tool-authority synthesis; no copied material | Source, contract, license or bounded trial |
+| OWASP contributors | Threat-model maintenance, assumptions and validation; original synthesis | Guidance or local review failures |
+| MCP specification contributors | 2025-11-25 tool discovery, updates and enforcement boundary | Protocol or client changes |
+| Invariant Labs | April 2025 primary tool-poisoning experiments; no payload reuse | Current client evidence or threat surface changes |
+
 ## MotionClone and browser recovery, October 28, 2026
 
 See the [assessment](2026-10-28-asteri-source-access.md) for source coverage and limits.

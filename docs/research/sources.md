@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Grim Prompter threat modeling
+
+[Assessment](2026-10-29-grim-prompter.md). Recovered the full Roundtable post through Safari,
+verified the MIT source pin and prompt counts, and checked independent method and tool-security
+evidence. Extended security-audit with control evidence states, effective tool authority and
+baseline-model review. Two broader capability gaps remain; behavior comparison is unrun.
+
 ## 2026-10-28: Asteri MotionClone and browser recovery
 
 [Assessment and recovery](2026-10-28-asteri-source-access.md). Native Safari recovered the

@@ -87,6 +87,9 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
+For threat-model updates, the [baseline-review procedure](skills/security-audit/references/baseline-review.md)
+preserves scenario IDs and separates resolved threats from retired ones.
+
 For linked X sources, the [recovery procedure](skills/skill-research/references/source-intake.md#x-post-and-article-recovery)
 checks other permitted browsers and rendered text when a reader or browser backend fails.
 
