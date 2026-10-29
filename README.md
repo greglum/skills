@@ -87,6 +87,9 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
+For editable films, the [saved-source handoff checks](skills/motion-film/references/production.md#verify-an-editable-studio-handoff)
+cover saved edit targets as well as reopening and export.
+
 For threat-model updates, the [baseline-review procedure](skills/security-audit/references/baseline-review.md)
 preserves scenario IDs and separates resolved threats from retired ones.
 

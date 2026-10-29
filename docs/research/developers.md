@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## OpenFilm, October 29, 2026
+
+See the [assessment](2026-10-29-openfilm.md) for source coverage and limits.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Asteri / `@Asteri_eth` | Full post as discovery and claims; rights unknown; no copied media or text | Changed source or independent evaluation |
+| OpenFilm contributors | MIT source at a pinned revision; original saved-edit binding refinement; trademarks and external assets remain separate | Selector identity, save behavior, renderer or license changes |
+| Remotion maintainers | Official flickering guide corroborates frame-order independence and readiness; living-page rights unestablished, no copied content | Render model or capture conditions change |
+| Karissa Rae McKelvey, Scott Jenson, Eileen Wagner, Blaine Cook and Martin Kleppmann / Ink & Switch | Upwelling's semantic merge limitations; living-page rights unestablished, no copied material | Handoff or merge mechanism changes |
+
 ## Grim Prompter, October 29, 2026
 
 See the [assessment](2026-10-29-grim-prompter.md) for source coverage and decisions.

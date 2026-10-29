@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Asteri OpenFilm
+
+[Assessment](2026-10-29-openfilm.md). Recovered the full post through Safari and inspected
+pinned OpenFilm persistence, frame checks and render paths. Refined saved edit-target
+preservation in motion-film. The default check samples 12 times, not every output frame.
+Visual-editor and capture-orchestration gaps remain; no upstream execution or installation.
+
 ## 2026-10-29: Grim Prompter threat modeling
 
 [Assessment](2026-10-29-grim-prompter.md). Recovered the full Roundtable post through Safari,
