@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Eval claims and a sponsored harness case
+
+[Assessment](2026-10-29-evals-harness.md). Recovered both X bodies through Safari.
+Separated supported evaluation practices from numerical and sponsored outcome claims.
+Refined regression/capability case grouping and contract-based process grading in
+harden-skill. Media and source deliverables remain unverified; behavioral comparison unrun.
+
 ## 2026-10-29: Lever capability build and iteration
 
 [Build record](2026-10-29-lever-capability-build.md). Three research/refinement rounds added

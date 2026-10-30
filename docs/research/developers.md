@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Eval claims and harness case, October 29, 2026
+
+See the [assessment](2026-10-29-evals-harness.md) for coverage and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| hayato / hayatomaruu | Full post body, media deferred; evaluation leads only, attribution and numerical claims unverified; rights unknown | Original recording or reproducible evaluation appears |
+| beamnxw | Full sponsored article body; workflow anecdote, no source packet or runtime verified; rights unknown, no copied prompts | Deliverables, independent measurements or terms become available |
+| Anthropic engineering | January 9 evaluation article, selected sections; original regression/capability and process-grading synthesis; reuse rights unestablished | Guidance changes or contrary behavioral trial |
+| Viktor | Official approval and security documentation, product claims only; no runtime/security certification or copied material | Actual integration settings, service terms or bounded trial |
+
 ## Lever capability follow-up, October 29, 2026
 
 [Build and iteration](2026-10-29-lever-capability-build.md) records source pins, coverage and limits.
