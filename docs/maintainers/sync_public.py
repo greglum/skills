@@ -7,9 +7,11 @@ Never commits, pushes, imports history, or changes the source checkout.
 import argparse
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import tarfile
+import tempfile
 
 PUBLIC_REMOTES = {
     "https://github.com/greglum/agent-toolkit.git",
@@ -26,7 +28,16 @@ def git(root, *args):
 
 
 def snapshot(source, revision):
-    archive = git(source, "archive", "--format=tar", revision)
+    # A bare clone shares immutable objects, not checkout-local export attributes.
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_ATTR_NOSYSTEM="1")
+    with tempfile.TemporaryDirectory(prefix="skills-export-") as directory:
+        bare = Path(directory) / "source.git"
+        subprocess.run(["git", "clone", "--quiet", "--bare", "--shared", "--template=",
+                        str(source), str(bare)], env=env, check=True)
+        archive = subprocess.check_output(
+            ["git", "--git-dir=" + str(bare), "-c", "core.attributesFile=" + os.devnull,
+             "archive", "--format=tar", revision], env=env)
     files = {}
     with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
         for member in bundle:

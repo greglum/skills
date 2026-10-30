@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("sync_public", Path(__file__).with_name("sync_public.py"))
 module = importlib.util.module_from_spec(spec)
@@ -70,6 +71,25 @@ class SnapshotSyncTests(unittest.TestCase):
         commit(self.target)
         repeated = module.sync(self.source, "HEAD", self.target)
         self.assertEqual((repeated["changed"], repeated["removed"]), ([], []))
+
+    def test_only_committed_attributes_control_snapshot_contents(self):
+        (self.source / "prototype.txt").write_text("unadopted prototype\n")
+        (self.source / ".gitattributes").write_text(
+            "docs/research export-ignore\nprototype.txt export-ignore\n")
+        commit(self.source)
+        revision = git(self.source, "rev-parse", "HEAD").decode().strip()
+        (self.source / ".git/info/attributes").write_text("prototype.txt -export-ignore\n")
+        attributes = Path(self.temp.name) / "local-attributes"
+        attributes.write_text("README.md export-ignore\nprototype.txt -export-ignore\n")
+        git(self.source, "config", "core.attributesFile", str(attributes))
+        config = Path(self.temp.name) / "global-config"
+        config.write_text("[core]\nattributesFile = " + str(attributes) + "\n")
+        (self.source / ".gitattributes").write_text("")
+        with patch.dict("os.environ", {"GIT_CONFIG_GLOBAL": str(config)}):
+            files = module.snapshot(self.source, revision)
+        self.assertIn("README.md", files)
+        self.assertNotIn("prototype.txt", files)
+        self.assertNotIn("docs/research/private.md", files)
 
     def test_rejects_wrong_target_dirty_state_and_private_export(self):
         git(self.target, "remote", "set-url", "origin", "https://example.invalid/other")
