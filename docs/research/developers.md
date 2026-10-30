@@ -3,6 +3,20 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Four AI video repositories, October 29, 2026
+
+See the [assessment](2026-10-29-ai-video-four-repos.md) for pins, coverage and limits.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Shoumya Vishwakarma / Shoumya23 | Full post, partial attachment inspection; discovery only, rights unknown | Source or identity changes |
+| Lightricks | Pinned LTX-Video inference and LTX-2 license routing; code and checkpoint terms separate; no copied material | Implementation, checkpoint or terms change |
+| kijai | Pinned Wan wrapper nodes and native-integration advice; Apache-2.0 code, weights separate | Native support, wrapper or workflow changes |
+| Zeyinzi Jiang, Zhen Han, Chaojie Mao, Jingfeng Zhang, Yulin Pan, Yu Liu / Alibaba VACE | Pinned mask/input contract and encoding, Apache-2.0 code; original preservation checks, weight terms separate | Mask semantics, preprocessing or selected weights change |
+| Zai / CogVideo contributors | Pinned task-specific CLI and variant license distinction; Apache code versus custom weights | Pipeline, model variant or terms change |
+| Chaehun Shin, Heeseung Kim, Che Hyun Lee, Sang-gil Lee, Sungroh Yoon | Edit-A-Video abstract, independent unwanted-region drift evidence; no copied text, rights unassessed | Preservation contract or evaluation changes |
+| Hritik Bansal and VideoPhy coauthors | Historical physical-consistency evaluation, no current-model extrapolation or copied material | Relevant new evaluation |
+
 ## Security-audit trial, October 29, 2026
 
 [Trial record](2026-10-29-security-audit-run-lessons.md). No new external author reviewed.

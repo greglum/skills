@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Four AI video repositories
+
+[Assessment](2026-10-29-ai-video-four-repos.md). Recovered Shoumya's post through Safari;
+checked four pinned repositories and the LTX-2 successor/license mismatch. Refined source/mask
+alignment and preservation checks in motion-film. Generation tooling remains a gap; no
+inference, installation or blind/control evaluation ran.
+
 ## 2026-10-29: Security-audit repository trial
 
 [Run and refinements](2026-10-29-security-audit-run-lessons.md). A supplied-skill source audit

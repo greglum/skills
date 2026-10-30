@@ -87,6 +87,9 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
+For generated video edits, the [source and mask checks](skills/motion-film/references/generated-plates.md)
+cover prepared input alignment and unintended changes outside the edit.
+
 For editable films, the [saved-source handoff checks](skills/motion-film/references/production.md#verify-an-editable-studio-handoff)
 cover saved edit targets as well as reopening and export.
 
