@@ -3,6 +3,37 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Lever capability follow-up, October 29, 2026
+
+[Build and iteration](2026-10-29-lever-capability-build.md) records source pins, coverage and limits.
+All new code and fixtures are original; no upstream implementation, prompt or transcript copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| GitHub, Lever and Copilot SDK contributors | MIT experiment/planner/miner ideas and exact native event fields | Mechanism, format or terms change |
+| David Peter / hyperfine contributors | MIT/Apache measured-work conditions and raw exports | Collector or metric profile changes |
+| Victor Stinner / pyperf contributors | MIT raw-value/stability analysis and process distinction | Sampling or measurement changes |
+| Edward Z. Yang / ghstack contributors | MIT synthetic stack branch structure | Stack identity model changes |
+| Git Town contributors | MIT repository pin, living stack guide with doc rights unestablished; no copied text | Stacking behavior or terms change |
+| OpenAI Codex contributors | Apache-2.0 exact user/session provenance fields; original parser | Export/session provenance changes |
+| Kun Chen / Backpass contributors | MIT interaction-source classification, not its provider pipeline | Adapter or correction evidence changes |
+| Simon Willison / claude-code-transcripts contributors | Apache-2.0 transcript-versus-publication distinction, no Claude adapter | A concrete Claude-export need |
+| ryoppippi / ccusage contributors | MIT existing usage-tool boundary; no usage parser copied | Usage analysis requested |
+| Tim Bray and IETF | RFC 8259 object ambiguity; IETF Trust/BCP 78, original parser fixes | JSON boundary changes |
+| NIST / SEMATECH | Living confirmation/comparison methods, rights unassessed | Sampling/design changes |
+| Shenao Wang and AWI coauthors | May 2026 abstract only, no reproduced exploit or copied payload | Concrete automation deployment review |
+
+## GitHub Lever, October 29, 2026
+
+See the [assessment](2026-10-29-lever.md) for source coverage, pins and decisions.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| GitHub / Lever contributors | MIT pin; original noisy-measurement refinement; no copied code or prompts | Instrument, experiment tooling, plugin or license changes |
+| Evan Boyle | Linked autonomous-delivery gist README and selected skill sections, MIT; contextual guidance, no copied material or measured results | Gist revision or independently inspectable delivery evidence |
+| NIST / SEMATECH e-Handbook contributors | Confirmation and multiple-comparison sections; original synthesis, page reuse rights unassessed | Experimental design or contrary trial evidence |
+| Victor Stinner / pyperf contributors | Benchmark system-noise guide, context only; no API guidance, copied material or system tuning | Measurement environment or guide changes |
+
 ## Four AI video repositories, October 29, 2026
 
 See the [assessment](2026-10-29-ai-video-four-repos.md) for pins, coverage and limits.

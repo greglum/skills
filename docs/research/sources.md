@@ -2,6 +2,20 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-10-29: Lever capability build and iteration
+
+[Build record](2026-10-29-lever-capability-build.md). Three research/refinement rounds added
+compare-experiments, plan-pr-stack and analyze-agent-history with runnable offline tools,
+synthetic CLI tests and independent review. Revised loop acceptance and dependency handoffs.
+Live collectors, private-store access and recurring deployment remain outside the built slice.
+
+## 2026-10-29: GitHub Lever
+
+[Assessment](2026-10-29-lever.md). Checked a pinned Copilot plugin, experiment scripts,
+landing planner, history miner and automation recipes. Refined noisy-measurement acceptance
+and final confirmation in loop-engineering. The initial four gaps are reassessed in the follow-up build record above; upstream runtime
+and installed-state checks remain unrun.
+
 ## 2026-10-29: Four AI video repositories
 
 [Assessment](2026-10-29-ai-video-four-repos.md). Recovered Shoumya's post through Safari;
