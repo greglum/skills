@@ -80,3 +80,37 @@ Source-gate success does not prove every upstream runtime.
   GitHub may retain the earlier object. The runbook now checks metadata before the first push.
 
 This receipt and the metadata-check correction change only export-ignored maintainer files.
+
+## PR 41 completion review, October 30 UTC
+
+Greg requested review, revision and merge into private main, then another pending-change/PR
+round. Main was clean after eval-research PR 63 merged as `0d6668c`. PR 41 was the only
+other open PR. The separate Magic Context worktree retains another session's dirty research;
+its files and the original historical worktrees were preserved.
+
+The previously deferred screenshot board is now adopted as a bounded optional tool inside
+web-app-design. A fresh design would render the comparison as static HTML and progressively
+enhance feedback; the rebuild follows that design with the original responsive grid and
+native controls. It records shared declared viewport/theme/state, per-image source revision
+and intrinsic size, explicit baseline, image hashes and board identity. Notes and selection
+export as JSON; the screenshot packet stays embedded in HTML and works without scripts.
+The builder rejects escaping/absolute paths, symlinks, duplicate JSON fields, active image
+formats and overwrites. Reserved form-property IDs no longer break export. The browser
+checks decoded dimensions and disables export on invalid images or dimension mismatch.
+
+Independent review identified packet escapes, form-property shadowing, missing identity,
+empty no-script content, misleading export copy and unreserved image geometry. All were
+revised at their owning script/template. No upstream code, prompts or media copied.
+Prototype export exclusions were removed only for the adopted builder/template; private
+research and delivery records remain export-ignored. There is no public repository sync
+in this request.
+
+Checks: four bundled packet/identity regression tests and the expanded existing browser
+selection suite passed. The full catalog gate and exact-head local-ci are delivery gates.
+The rendered fixture uses existing Playwright and axe-core with a headless shell, never
+installed Chrome: keyboard-only selection/notes and actual JSON download, 390/1440 widths
+in light/dark, zero axe violations, visible focus, 44px targets, no overflow or HTTP requests,
+390px no-script comparison and malformed-image recovery. Final browser receipts remain in
+the external task evidence folder; no screenshot or raw feedback is committed. Catalog
+packaging and synthetic behavior do not prove real-user design gains, screenshot authenticity,
+or automatic skill selection. Skill/control evaluation and external deployment remain unrun.
