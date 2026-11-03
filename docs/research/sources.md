@@ -2,6 +2,15 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-02: Scenario media and Blender skills
+
+[Assessment and capability comparison](2026-11-02-scenario-skills.md). Inspected the pinned
+catalog and selected media/Blender paths, with a 196-destination coverage ledger. Added an
+offline GLB inventory and refined reference contributions and draft finalization. Hosted
+generation and Blender audit/export machinery remain gaps. Synthetic checks ran; provider,
+engine and blind/control trials did not. Authorized private delivery follows exact-head local
+CI and guarded merge; public snapshot publication and installation remain separate.
+
 ## 2026-10-30: Teardown mechanism implementation
 
 [Implementation and review](2026-10-30-teardown-implementation.md). Extended system-anatomy

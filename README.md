@@ -94,6 +94,11 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 For physical mechanisms, the [modeling guide and offline example](skills/system-anatomy/references/mechanisms.md)
 cover parameter provenance, model limits, numerical checks and synchronized controls/readouts.
 
+For GLB props, the [offline inventory and mesh checks](skills/motion-film/references/material-3d.md#qualify-an-imported-mesh)
+list declared loader dependencies and animation data before scene review. The
+[draft-finalization checks](skills/motion-film/references/generated-plates.md#preserve-requested-and-effective-inputs)
+keep selected take identity and full-route pricing together.
+
 For noisy improvement work, the [measurement procedure](skills/loop-engineering/SKILL.md#freeze-the-contract)
 records unchanged-run variation and confirms selected or combined changes.
 Its [source notes](skills/loop-engineering/references/sources.md#noisy-measurements-and-confirmation)

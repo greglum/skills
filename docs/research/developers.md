@@ -3,6 +3,18 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Scenario media and Blender review, November 2, 2026
+
+[Assessment](2026-11-02-scenario-skills.md) records the immutable pin, capability matrix,
+link coverage, local departures and unrun checks. No upstream text, code or media copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Scenario Inc. / scenario-labs | MIT snapshot `7f4b801c7248d51b093ec365aceb114bd06139e6`; reference contributions, draft identity and GLB inventory; hosted services and model/media rights separate | Relevant bundle, schema, pricing or wrapper deadline changes |
+| Naina Raisinghani / Google DeepMind | August 26, 2025 composition/style examples; living-page rights not assessed, original synthesis | Input controls, contrary evaluation or reference-fidelity failure |
+| BytePlus ModelArk documentation maintainers | Draft identity and creation-time expiry in current primary docs; no copied payload or API invocation, page rights unassessed | Selected provider, draft deadline or billing changes |
+| Khronos glTF and validator maintainers | GLB container, required extensions, external resources and validation boundaries; original local implementation, page rights unassessed | Container format, target loader or inventory contract changes |
+
 ## Teardown implementation, October 30, 2026
 
 [Implementation](2026-10-30-teardown-implementation.md) follows the assessment below.
