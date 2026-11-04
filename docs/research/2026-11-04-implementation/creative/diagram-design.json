@@ -1,0 +1,24 @@
+{
+  "skill": "diagram-design",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/diagram-design/SKILL.md:13",
+    "skills/diagram-design/scripts/graph-model.mjs:32",
+    "skills/diagram-design/scripts/graph-svg.mjs:70"
+  ],
+  "disposition": "deferred",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Automatic layout is a real external capability, but no selected existing/approved layout engine or requested graph fixture establishes a safe local replacement for grid/authored coordinates. Preserve tracing, manual layout, comparison and exports; trial a dense/change fixture before adding dependency or algorithm.",
+  "next_action": "Prototype layout on a cleared graph fixture using an approved existing engine; do not replace the whole renderer."
+}

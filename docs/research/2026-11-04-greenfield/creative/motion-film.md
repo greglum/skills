@@ -1,0 +1,17 @@
+# motion-film
+
+Decision: **rebuild**. Priority P1; confidence medium.
+
+**Current owner and value.** Local reusable machinery includes overview sheets, explicit paired event frames, still-pixel comparison, export probing and offline GLB inventory. The extensive production guidance is not a complete project bootstrap, rendered motion scanner, generation adapter or reference-reconstruction engine. Local evidence: `skills/motion-film/SKILL.md:24`; `skills/motion-film/SKILL.md:88`; `skills/motion-film/scripts/probe_export.py:40`; `skills/motion-film/scripts/inspect_glb.py:1`.
+
+**Alternatives.** [Media Production video director](https://github.com/salomonMuriel/media-production-skills/blob/6ba42845c9d355776fb10091e47ee32e035509fc/skills/video-director/scripts/qa_video.py) (salomonmuriel): Ships Remotion template, timeline context and motion/spec QA CLI; selected code confirms decoded-frame scan/report plumbing. Static source inspection only; no local runtime or comparative quality trial. [Motion Video Production harness](https://github.com/unclejobs-ai/motion-video-skill/blob/5fe3cca881eb1d5e397d415c7862cee73ee473c7/skills/motion-video-production/harness/gate.py) (unclejobs-ai): Implements stage and final checks including frame count, dimensions, audio duration and loudness, under its own story/edit schema. Static source inspection only; no local runtime or comparative quality trial.
+
+**Built today.** Rebuild the internals around one complete local production path: a minimal project-owned manifest, existing renderer command, source/asset identities and repeatable capture/export checks. Start with one real renderer and a complete fixture, not a generic multi-engine interface. Keep narrative craft and unusual simulation/generated-plate branches as conditional references. A later independent film-qa outcome may deserve extraction if users request checks without creation.
+
+**Why and what could change the decision.** The strongest external difference is working production machinery rather than additional taste rules. Recent prose harvests leave repeated setup and verification orchestration to the model. A small complete path can reduce that gap while keeping our source/rights/revision discipline. This is a rebuild candidate for implementation, not a claim that either external toolkit is better in runtime quality. A portable catalog cannot guess the project renderer, licenses or generation provider. Building a universal film framework would be worse than the current project-first method. Limit the experiment to an actual film workflow and measure complete delivered artifacts before expanding.
+
+**Preserve and test.** Existing renderer and design authority; Cleared assets, truthful claims and budgets; Seekable state and exact source timing; Independent playback/listening/export evidence. Acceptance: Build and reopen a cleared short film through one runnable path; Injected blank/frozen/timing faults produce inspectable leads; One final output preserves editable source and does not overwrite known good exports.
+
+**Next move.** Specify a single-renderer vertical slice using existing helpers; keep provider generation and whole-video reconstruction as explicit separate gaps. Pending entrypoint adds live-action/animated-short film-craft routing and continuity guidance. Credit it; it does not supply missing renderer/QA orchestration.
+
+[Source ledger and coverage](../creative.md#primary-source-ledger).

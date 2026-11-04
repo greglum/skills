@@ -1,0 +1,39 @@
+{
+  "skill": "repurpose-long-video",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": [
+    "skills/repurpose-long-video/SKILL.md:68",
+    "skills/repurpose-long-video/SKILL.md:95",
+    "skills/repurpose-long-video/scripts/select_clips.py:99",
+    "scripts/export_clips.py decodes source/output PTS and checks all selected frames",
+    "real synthetic NTSC30000/1001 and VFR CLI exports, including low-frame-rate tail, passed",
+    "existing output/input preservation and invalid source/crop/context refusals passed"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/repurpose-long-video/SKILL.md",
+    "skills/repurpose-long-video/references/sources.md",
+    "skills/repurpose-long-video/references/clip-export.md",
+    "skills/repurpose-long-video/scripts/export_clips.py",
+    "skills/repurpose-long-video/scripts/test_export_clips.py"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    },
+    {
+      "command": "python3 -m unittest discover -s skills/repurpose-long-video/scripts -p 'test_*.py' -q",
+      "status": "PASS",
+      "scope": "21 tests, including3 new real-media pipeline/preservation cases; existing selector tests unchanged"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness",
+    "semantic context/subject review, normal playback/listening and destination-specific acceptance"
+  ],
+  "reason": "Built complete original local export_clips.py path around selector output, source-bound supplied transcript and manual crop plan. Actual PTS/frame bounds, rational/VFR timing, aspect preservation, captions, input/output digests, exclusive outputs and checked edit-list are implemented.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

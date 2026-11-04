@@ -1,0 +1,27 @@
+{
+  "skill": "encode-correction",
+  "assessment_recommendation": "keep",
+  "validation_evidence": "Current owner already changes enforced invariants rather than memory. Ported compatible prerequisite/failure metadata from the pending patch; no new prevention engine or user rule.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/encode-correction/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current owner already changes enforced invariants rather than memory. Ported compatible prerequisite/failure metadata from the pending patch; no new prevention engine or user rule.",
+  "next_action": "Use actual incidents and project gates; no new tooling without a recurrence."
+}

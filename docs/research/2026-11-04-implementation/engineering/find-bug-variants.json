@@ -1,0 +1,28 @@
+{
+  "skill": "find-bug-variants",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Current method calibrates known seed. Inspected pinned ToB Python template with generic sanitizer names/exclusions. Added reusable query/tool identity and safe-lookalike calibration; ported compatibility metadata. No stock query copied or analyzer installed.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/find-bug-variants/SKILL.md",
+    "skills/find-bug-variants/references/sources.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current method calibrates known seed. Inspected pinned ToB Python template with generic sanitizer names/exclusions. Added reusable query/tool identity and safe-lookalike calibration; ported compatibility metadata. No stock query copied or analyzer installed.",
+  "next_action": "Choose a real seed and already available structural analyzer before building a language adapter."
+}

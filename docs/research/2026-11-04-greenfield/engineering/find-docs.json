@@ -1,0 +1,47 @@
+{
+  "skill": "find-docs",
+  "decision": "keep",
+  "priority": "P2",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/find-docs/SKILL.md:13",
+    "skills/find-docs/SKILL.md:28",
+    "skills/find-docs/SKILL.md:42"
+  ],
+  "queries": [
+    "Claude Code Codex skill exact version documentation retrieval context7 find-docs github"
+  ],
+  "alternatives": [
+    {
+      "name": "Context7 Codex skill",
+      "url": "https://github.com/upstash/context7/blob/1496b428efb35acb7bd6a1da98e50fd1d3dccdcc/plugins/codex/context7/skills/context7-mcp/SKILL.md",
+      "source_id": "context7",
+      "capability": "Provides a current resolve-library-ID then query-docs skill for Codex.",
+      "limits": "Broader trigger and service coverage are not guaranteed for every version."
+    },
+    {
+      "name": "Superpowers systematic-debugging",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md",
+      "source_id": "superdebug",
+      "capability": "Requires framework/API evidence while tracing a diagnosis.",
+      "limits": "Adjacent debugging procedure, not a versioned documentation retrieval tool."
+    }
+  ],
+  "greenfield": "Keep this as a minimal uncertainty resolver. Accept one material API or configuration question plus installed version; return an exact source, applicability and any inference. Prefer local dependency source when it settles the question, otherwise an existing exact-ID docs service, then primary versioned web material. The output should be usable by any implementation skill without loading a second general research process. No source crawler or model-backed wrapper is needed.",
+  "reason": "The current 50-line owner has a clear stop condition and distinguishes current docs from installed compatibility. It is narrower than Context7 upstream, whose discovery trigger can fire on almost every library mention. The value is avoiding unnecessary retrieval while preserving exact-version evidence. The refinement pass found no supported need to widen triggers or add another reference. A new wrapper would mostly rename a tool that already exists.",
+  "counterargument": "The owner is largely process around existing documentation tools, and a capable model with the global documentation rule may behave the same. That is a reason to test marginal value, not to remove a useful routing entry without native selection evidence.",
+  "preserved_contracts": [
+    "No installation or credentials workaround",
+    "Public narrow queries only",
+    "Version mismatch explicit",
+    "Stop once uncertainty is resolved"
+  ],
+  "acceptance": [
+    "Compare a question answered by checked-out dependency source with one needing a versioned remote page",
+    "Ensure no redundant lookup in the first case",
+    "Retain unresolved version limits in the second"
+  ],
+  "next_action": "Keep; collect invocation evidence before considering retirement.",
+  "pending_work": "No relevant pending entrypoint change found.",
+  "entry_sha256": "dac9685e7ae28c61f9bc5b7da5a1f3f45840b69c0c149ef61956f66290a96aac"
+}

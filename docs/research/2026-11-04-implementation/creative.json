@@ -1,0 +1,141 @@
+{
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "branch": "implementation/greenfield-creative-20261104",
+  "allowlist": [
+    "skills/content-marketing/SKILL.md",
+    "skills/distribution-draft/SKILL.md",
+    "skills/find-animation-opportunities/SKILL.md",
+    "skills/fit-surface/SKILL.md",
+    "skills/motion-film/SKILL.md",
+    "skills/motion-film/references/export-checks.md",
+    "skills/polish-animations/SKILL.md",
+    "skills/polish-animations/references/resume.md",
+    "skills/repurpose-long-video/SKILL.md",
+    "skills/repurpose-long-video/references/sources.md",
+    "skills/social-research/SKILL.md",
+    "skills/thumbnail-production/SKILL.md",
+    "skills/motion-film/references/film-craft.md",
+    "skills/repurpose-long-video/references/clip-export.md",
+    "skills/repurpose-long-video/scripts/export_clips.py",
+    "skills/repurpose-long-video/scripts/test_export_clips.py"
+  ],
+  "content_sha256": {
+    "skills/content-marketing/SKILL.md": "4efce30aa83361246e7d4cba8687e56eac403d56a66afb269aa1804ae34ca15d",
+    "skills/distribution-draft/SKILL.md": "ccb55c1f832e4d9f67da60ab79c241e77e96be66322aadf881311ad91348aa40",
+    "skills/find-animation-opportunities/SKILL.md": "c183488c3d4e271c54d2ee195845322df5acfa38a59378fbdf088c065e2c5688",
+    "skills/fit-surface/SKILL.md": "32d8d649cf9b4f54803871ce76728c66da79549bc48753cd2a713867740f4bbf",
+    "skills/motion-film/SKILL.md": "5b000fb3e3783dddf0de4f0568e836f0ef3ec9b18bf977d9851703ea9b858dcf",
+    "skills/motion-film/references/export-checks.md": "e719625f24a92a5779f454ec8fa1971cf8fbd3a2786dcba4fe3a9c42ed97760c",
+    "skills/polish-animations/SKILL.md": "b024818742bd5640471a44d94a1f14b7f85123d065c159e0a1f9a6a27a77c453",
+    "skills/polish-animations/references/resume.md": "fdd2b953d78e7e457e983e6b979c481aa6281ebc05dea127a781d305fbeb459f",
+    "skills/repurpose-long-video/SKILL.md": "04427834018111afff72d144791beb275cff4317415934d8e683ac2f14a538fc",
+    "skills/repurpose-long-video/references/sources.md": "039b56f87cf68dac246fe3a5b46fb0ea7675a90602a95d8b673035fa834da4a0",
+    "skills/social-research/SKILL.md": "b08d405ea2f8211366863dd6dc2c04b505ee9f13736673ce8abee4b1f5a95a91",
+    "skills/thumbnail-production/SKILL.md": "61b4835526d914d2f32e9085bfcee39cb5916b5282673a7bf2ad15aa58d27e0e",
+    "skills/motion-film/references/film-craft.md": "803ccb73dc9fbcf6e665df27c5880f7ef447c2c475889621a6443fb7df0c01d9",
+    "skills/repurpose-long-video/references/clip-export.md": "a4d2bcb7abc2e15df7a841fb674c20dcd5ab9d9b6a8f9f4c84e08b5c6729b48f",
+    "skills/repurpose-long-video/scripts/export_clips.py": "a0378c54a8342dc6daf1fe6baf8dceab65862e0d4ecf10ab3127329287d030de",
+    "skills/repurpose-long-video/scripts/test_export_clips.py": "ba37f2346b5c9914c91628162839602ce9cd7c07a6c52e83eaa0bc0adc040d5b"
+  },
+  "tests": {
+    "catalog": "PASS51 skills0 errors",
+    "closest_suite": "PASS21 tests",
+    "whitespace": "PASS"
+  },
+  "runtime_evidence": {
+    "fixture": "/tmp/creative-clip-fixture/export-03/edit-list.json",
+    "decoded_still": "/tmp/creative-clip-export-frame.png",
+    "scope": "synthetic export and decoded-frame inspection only; no full playback/listening claim"
+  },
+  "preservation": "Original dirty checkout unchanged; adopted only8 selected pending file patches and one required original reference. No commits or publication.",
+  "excluded_prototypes": "None. Broader diagram layout, anatomy toolkit and multi-renderer film orchestration remain explicit future project-bound gaps, not partially implemented source.",
+  "records": [
+    {
+      "skill": "animate",
+      "disposition": "already-covered",
+      "detail": "creative/animate.json"
+    },
+    {
+      "skill": "content-marketing",
+      "disposition": "implemented",
+      "detail": "creative/content-marketing.json"
+    },
+    {
+      "skill": "deslop",
+      "disposition": "already-covered",
+      "detail": "creative/deslop.json"
+    },
+    {
+      "skill": "deslop-ui",
+      "disposition": "already-covered",
+      "detail": "creative/deslop-ui.json"
+    },
+    {
+      "skill": "diagram-design",
+      "disposition": "deferred",
+      "detail": "creative/diagram-design.json"
+    },
+    {
+      "skill": "distribution-draft",
+      "disposition": "implemented",
+      "detail": "creative/distribution-draft.json"
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "disposition": "implemented",
+      "detail": "creative/find-animation-opportunities.json"
+    },
+    {
+      "skill": "fit-surface",
+      "disposition": "implemented",
+      "detail": "creative/fit-surface.json"
+    },
+    {
+      "skill": "motion-film",
+      "disposition": "implemented",
+      "detail": "creative/motion-film.json"
+    },
+    {
+      "skill": "polish-animations",
+      "disposition": "implemented",
+      "detail": "creative/polish-animations.json"
+    },
+    {
+      "skill": "repurpose-long-video",
+      "disposition": "implemented",
+      "detail": "creative/repurpose-long-video.json"
+    },
+    {
+      "skill": "review-animations",
+      "disposition": "already-covered",
+      "detail": "creative/review-animations.json"
+    },
+    {
+      "skill": "social-research",
+      "disposition": "implemented",
+      "detail": "creative/social-research.json"
+    },
+    {
+      "skill": "system-anatomy",
+      "disposition": "deferred",
+      "detail": "creative/system-anatomy.json"
+    },
+    {
+      "skill": "thumbnail-production",
+      "disposition": "implemented",
+      "detail": "creative/thumbnail-production.json"
+    },
+    {
+      "skill": "ui-motion",
+      "disposition": "already-covered",
+      "detail": "creative/ui-motion.json"
+    },
+    {
+      "skill": "web-app-design",
+      "disposition": "already-covered",
+      "detail": "creative/web-app-design.json"
+    }
+  ],
+  "stage": "initial frozen handoff; reviewer corrections recorded separately",
+  "path_note": "Task-owned local paths normalized; raw receipts/logs remain in the external task record."
+}

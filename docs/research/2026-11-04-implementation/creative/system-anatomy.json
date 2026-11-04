@@ -1,0 +1,24 @@
+{
+  "skill": "system-anatomy",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/system-anatomy/SKILL.md:20",
+    "skills/system-anatomy/SKILL.md:67",
+    "skills/system-anatomy/scripts/build-mechanism.mjs:1"
+  ],
+  "disposition": "deferred",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "A broader geometry/capture/audit toolkit is a real external gap. No additional requested mechanism/model establishes the smallest reusable extension. Preserve the working slider-crank example and actual visual/model checks; choose one mechanism and approved capture path before growing a second toolkit.",
+  "next_action": "Keep outcome; trial one required geometry/capture capability without copying a whole kit or imposing its aesthetic."
+}

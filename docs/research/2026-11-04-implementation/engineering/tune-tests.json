@@ -1,0 +1,27 @@
+{
+  "skill": "tune-tests",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Ported pending audit-mode artifact clarification and prerequisite metadata. Audit preserves source/assertions/configuration while permitting inspected ordinary measurement outputs; speed/removal boundaries unchanged.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/tune-tests/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Ported pending audit-mode artifact clarification and prerequisite metadata. Audit preserves source/assertions/configuration while permitting inspected ordinary measurement outputs; speed/removal boundaries unchanged.",
+  "next_action": "Use actual runner discovery/durations; no mutation dependency or test removal was added."
+}

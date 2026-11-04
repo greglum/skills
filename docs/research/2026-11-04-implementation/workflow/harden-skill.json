@@ -1,0 +1,35 @@
+{
+  "skill": "harden-skill",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": [
+    "skills/harden-skill/SKILL.md:38-92",
+    "skills/harden-skill/scripts/apply_candidate.py:34-77",
+    "skills/harden-skill/references/portfolio.md:1-62"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/harden-skill/SKILL.md",
+    "skills/harden-skill/references/evaluation.md",
+    "skills/harden-skill/references/native-receipts.md",
+    "skills/harden-skill/scripts/import_codex_receipt.py",
+    "skills/harden-skill/scripts/test_import_codex_receipt.py"
+  ],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/harden-skill/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison",
+    "Native model execution, independent grading and application"
+  ],
+  "reason": "Added a small offline importer for documented Codex exec JSONL into the existing timing.json arm; preserves null metrics and failed/incomplete runtime states, without inventing grades, arms or acceptance.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

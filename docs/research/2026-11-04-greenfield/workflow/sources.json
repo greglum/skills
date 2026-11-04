@@ -1,0 +1,152 @@
+[
+  {
+    "source_id": "official-plugins",
+    "url": "https://github.com/anthropics/claude-plugins-official/tree/fa4eb54397ee2faccb6940512a19c017cb1337f3",
+    "author": "anthropics contributors",
+    "sha": "fa4eb54397ee2faccb6940512a19c017cb1337f3",
+    "date": "2026-11-04T02:41:16Z",
+    "license": "Apache-2.0",
+    "inspected": "commit.md, commit-push-pr.md, clean_gone.md; code-review command; session-report entrypoint and analyzer argument/deduplication sections; PR-review command retrieved but not deeply assessed",
+    "limits": "Commands and source inspected statically; no execution. Plugin-specific model assumptions and automatic actions are not adopted."
+  },
+  {
+    "source_id": "superpowers",
+    "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7",
+    "author": "obra contributors",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "date": "2026-11-03T22:17:07Z",
+    "license": "MIT",
+    "inspected": "finishing-a-development-branch steps1-5, using-git-worktrees entrypoint, requesting-code-review entrypoint",
+    "limits": "Related lifecycle guidance rather than a drop-in continuation or cleanup implementation; no runtime trial."
+  },
+  {
+    "source_id": "guides",
+    "url": "https://github.com/plannotator/guides/tree/3fc8c845ef66f0743ec472785aa5f9b7fcda9e21",
+    "author": "plannotator contributors",
+    "sha": "3fc8c845ef66f0743ec472785aa5f9b7fcda9e21",
+    "date": "2026-10-22T16:08:34Z",
+    "license": "Unestablished: no root license found in the inspected tree",
+    "inspected": "README and guided-review sections for saved diff, chapters, output and coverage",
+    "limits": "Guide CLI and HTML export are documented; renderer implementation not inspected or run. No code or prose may be reused without resolving rights."
+  },
+  {
+    "source_id": "warp",
+    "url": "https://github.com/warpdotdev/common-skills/tree/8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+    "author": "warpdotdev contributors",
+    "sha": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+    "date": "2026-10-20T21:07:08Z",
+    "license": "MIT",
+    "inspected": "review-pr entrypoint, validate_review_json.py diff maps/normalization, create-pr entrypoint, pr-walkthrough four-view contract, skill-doctor scope/collection, research entrypoint",
+    "limits": "Bounded implementation review. Other repository-specific companions and review publishing machinery not audited or run."
+  },
+  {
+    "source_id": "apm",
+    "url": "https://github.com/microsoft/apm/tree/2920043258932f0f67e6f01df7b9047eb42f358c",
+    "author": "microsoft contributors",
+    "sha": "2920043258932f0f67e6f01df7b9047eb42f358c",
+    "date": "2026-10-23T13:37:12Z",
+    "license": "MIT",
+    "inspected": "docs-sync architecture/checklist, docs-impact-classifier L0-L2, docs-grounding-verifier architecture, extract-claims.py and retrieve-evidence.sh, classifier schema",
+    "limits": "Classifier and claim-tool mechanisms inspected, not effectiveness. The advertised short-circuit fraction is unverified. Scope is APM-specific."
+  },
+  {
+    "source_id": "history",
+    "url": "https://github.com/jlreyes/agent-history-skills/tree/493c49665ade4762aed523451020101b662742e6",
+    "author": "jlreyes contributors",
+    "sha": "493c49665ade4762aed523451020101b662742e6",
+    "date": "2026-10-30T15:27:19Z",
+    "license": "MIT",
+    "inspected": "README, exploring-codex-sessions native-read and raw-export/schema recipes; Claude entrypoint retrieved as a lead",
+    "limits": "Documentation/recipes, not a tested adapter for our parser. Claims about current host schemas need an actual supported-export fixture and official-source verification."
+  },
+  {
+    "source_id": "ditto",
+    "url": "https://github.com/ohad6k/ditto/tree/5b6745f0ecbb11027d5dfdc3c97778b0fbd273fe",
+    "author": "ohad6k contributors",
+    "sha": "5b6745f0ecbb11027d5dfdc3c97778b0fbd273fe",
+    "date": "2026-10-02T12:13:11Z",
+    "license": "MIT",
+    "inspected": "agent-profile-from-sessions entrypoint and README",
+    "limits": "The skill delegates to emulo; emulo implementation was not audited. No model-mining or profile install ran."
+  },
+  {
+    "source_id": "markitdown",
+    "url": "https://github.com/microsoft/markitdown/tree/7482c092d9c0074a89803c9fdb63a969e7fe17fc",
+    "author": "microsoft contributors",
+    "sha": "7482c092d9c0074a89803c9fdb63a969e7fe17fc",
+    "date": "2026-10-22T22:31:47Z",
+    "license": "MIT",
+    "inspected": "package README, _markitdown.py conversion entrypoints and dispatch signatures",
+    "limits": "Converter implementation exists; conversion fidelity, OCR, plugins and remote data handling were not exercised."
+  },
+  {
+    "source_id": "research",
+    "url": "https://github.com/hec-ovi/research-skill/tree/109589751168ab42f929f3cd1741bd2946b4880b",
+    "author": "hec-ovi contributors",
+    "sha": "109589751168ab42f929f3cd1741bd2946b4880b",
+    "date": "2026-07-23T19:50:39Z",
+    "license": "MIT",
+    "inspected": "research entrypoint retrieval/depth/contrarian/single-writer/storage workflow, bench README retrieved",
+    "limits": "Procedure inspected. Reported benchmark results not independently replicated; no new memory store justified here."
+  },
+  {
+    "source_id": "forge",
+    "url": "https://github.com/AlisinaDevelo/md-files/tree/c38b6d25964295fe05395357f666957fdbe5bc87",
+    "author": "AlisinaDevelo contributors",
+    "sha": "c38b6d25964295fe05395357f666957fdbe5bc87",
+    "date": "2026-10-03T00:57:37Z",
+    "license": "MIT",
+    "inspected": "stacked-changes entrypoint; forge-stack.py manifest validation and Git inspection; merge adapter retrieved but not fully audited",
+    "limits": "Planning engine implementation inspected; provider mutation/merge-async availability and runtime correctness unverified."
+  },
+  {
+    "source_id": "cleanup",
+    "url": "https://github.com/peetwan/repo-cleanup-skill/tree/3ed80d4823a200cbbd24f88cf677b36d10a5ac8d",
+    "author": "peetwan contributors",
+    "sha": "3ed80d4823a200cbbd24f88cf677b36d10a5ac8d",
+    "date": "2026-07-11T13:51:33Z",
+    "license": "MIT",
+    "inspected": "repo-cleanup SKILL scan/report/inbound links and worktree execution sections",
+    "limits": "Procedure only; no equivalent recovery/inventory implementation observed in the inspected entrypoint."
+  },
+  {
+    "source_id": "melodic",
+    "url": "https://github.com/melodic-software/claude-code-plugins/tree/5d5574c4ba8f535a5162bf7e7ff85a0c3f3d6180",
+    "author": "melodic-software contributors",
+    "sha": "5d5574c4ba8f535a5162bf7e7ff85a0c3f3d6180",
+    "date": "2026-11-04T22:18:40Z",
+    "license": "MIT",
+    "inspected": "pull-request action/monitor/identity contracts, worktree lifecycle and ownership sections, babysit-prs tiers, audit-friction entrypoint; friction.py retrieved",
+    "limits": "Broad plugin fleet with many dependencies; not independently installed or executed. Lower-level lifecycle helpers not fully inspected."
+  },
+  {
+    "source_id": "skill-creator",
+    "url": "https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5",
+    "author": "anthropics contributors",
+    "sha": "ca45fc496a3436251f191354091d557da31c15b5",
+    "date": "2026-10-28T19:20:38Z",
+    "license": "Apache-2.0 for skills/skill-creator, not a blanket repository license",
+    "inspected": "skill-creator entrypoint and comparison/grading/aggregation sections, aggregate_benchmark.py, viewer implementation retrieved",
+    "limits": "Aggregator existence inspected; runner and viewer behavior not exercised. Native invocation accuracy is not inferred from generated answers."
+  },
+  {
+    "source_id": "docling",
+    "url": "https://github.com/docling-project/docling/tree/e3681a613e1be0dd3019bba61b4dc10b92e6e776",
+    "author": "docling-project contributors",
+    "sha": "e3681a613e1be0dd3019bba61b4dc10b92e6e776",
+    "date": "2026-11-04T14:30:38Z",
+    "license": "MIT core, models and linked assets separate",
+    "inspected": "README features and converter API/format dispatch signatures in docling/document_converter.py",
+    "limits": "Parser code exists. Model downloads, OCR accuracy, preservation of page/cell locators and offline resource needs were not tested."
+  },
+  {
+    "source_id": "github-cli",
+    "url": "https://cli.github.com/manual/gh_pr_checks",
+    "author": "GitHub CLI maintainers",
+    "sha": null,
+    "date": "Observed 2026-11-04; living documentation",
+    "license": "Living-page reuse rights unestablished",
+    "inspected": "Official gh pr checks documentation; watch/required capability",
+    "limits": "CLI-only check watching, not review threads, readiness or a durable agent wake-up guarantee."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "repository": "greglum/skills",
+  "visibility": "PRIVATE",
+  "pr": 68,
+  "url": "https://github.com/greglum/skills/pull/68",
+  "reviewed_base": "6e40beed135ede9497410295ffe57c605e162d87",
+  "reviewed_head": "83d3d58cee7e46e79afd53c80f07ab2fa7d17b30",
+  "merged_sha": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "merged_at": "2026-11-04T22:24:33Z",
+  "independent_reviewers": 3,
+  "local_ci": "PASS",
+  "secret_snapshot_scan": "PASS",
+  "secret_commit_scan": "PASS",
+  "guarded_merge": "PASS, expected merge parent checked",
+  "installed_checkout": "not fast-forwarded because unrelated local work remains",
+  "public_snapshot": "NOT PUBLISHED",
+  "install": "NOT RUN"
+}

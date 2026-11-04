@@ -1,0 +1,24 @@
+{
+  "skill": "web-app-design",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/web-app-design/SKILL.md:19",
+    "skills/web-app-design/SKILL.md:43",
+    "skills/web-app-design/scripts/design_reference.py:45"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Current entrypoint already has explicit audit and documentation-only stops, source/brief direction selection and implementation. Extra modes would duplicate existing routing without demonstrated selection failure.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "codebase-metrics",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": "A pending task/harness assessment is a real second scope. Ported the bounded profile, rejected unknown/mixed IDs, retained the default codebase profile, plan hashes, all-eight inventory, unknown denominator and critical-blocker arithmetic. CLI and existing suite confirm preservation.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/codebase-metrics/SKILL.md",
+    "skills/codebase-metrics/references/scoring.md",
+    "skills/codebase-metrics/scripts/score.py",
+    "skills/codebase-metrics/scripts/test_score.py"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    },
+    {
+      "command": "python3 -m unittest discover -q -s skills/codebase-metrics/scripts -p 'test_*.py'",
+      "status": "PASS",
+      "scope": "12 tests, including both profile guard cases"
+    },
+    {
+      "command": "isolated task-harness CLI freeze/score/refusal probe",
+      "status": "PASS",
+      "scope": "successful freeze/score; critical NOT RUN blocks; mixed product IDs invalid"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "A pending task/harness assessment is a real second scope. Ported the bounded profile, rejected unknown/mixed IDs, retained the default codebase profile, plan hashes, all-eight inventory, unknown denominator and critical-blocker arithmetic. CLI and existing suite confirm preservation.",
+  "next_action": "Keep the two explicit profiles; require a concrete representational failure before any configurable scoring redesign."
+}

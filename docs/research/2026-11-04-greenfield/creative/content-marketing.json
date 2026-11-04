@@ -1,0 +1,47 @@
+{
+  "skill": "content-marketing",
+  "decision": "refine",
+  "priority": "P2",
+  "confidence": "medium",
+  "local_evidence": [
+    "skills/content-marketing/SKILL.md:9",
+    "skills/content-marketing/SKILL.md:75",
+    "skills/content-marketing/scripts/performance.py:24"
+  ],
+  "implementation": "The offline campaign builder validates claim-linked input, writes briefs/tagged URLs and compares matching observation cohorts. It is genuine repeatable machinery, but source truth, URL availability and causal marketing effect remain manual checks.",
+  "queries": [
+    "github Claude Code content marketing skill campaign analytics"
+  ],
+  "alternatives": [
+    {
+      "name": "Marketing Skills content strategy",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/88c79f6528a9347420e57ceb1fff9a60de651768/skills/content-strategy/SKILL.md",
+      "source_id": "coreyhaines31",
+      "capability": "Broader topic/product/content portfolio planning, with customer research and distribution routing.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    },
+    {
+      "name": "RampStack content distribution",
+      "url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/content-distribution/SKILL.md",
+      "source_id": "rampstackco",
+      "capability": "Separate audience-channel fit and owned/earned/paid distribution discipline.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    }
+  ],
+  "greenfield": "Start with a campaign decision and evidence package, then distinguish a planning-only invocation from a review of actual exported results. Keep the existing strict builder and output contract. Route optional portfolio/topic research to a conditional reference, and have channel briefs consume checked claims rather than ask a marketing strategist to invent product narrative.",
+  "reason": "The source-backed private campaign package is more concrete than generic content advice and should survive. The current title spans choosing topics, channels, package production and measured review. Sharper mode routing would reduce reading while retaining one coherent campaign lifecycle. A source review alone does not justify importing a full growth-marketing library.",
+  "counterargument": "Planning and review use the same claim IDs, URLs and experiment record. Splitting them into standalone skills could create duplicate ledgers and make provenance worse.",
+  "preserved_contracts": [
+    "Strict schema and exclusive output creation",
+    "No account, analytics or publishing setup",
+    "Matched metric/account/age-window definitions",
+    "Private data remains outside commits"
+  ],
+  "acceptance": [
+    "Plan-only task finishes with usable claim-linked brief",
+    "Review task preserves partial/unavailable observations",
+    "Compare decisions with and without the skill using held-out exports"
+  ],
+  "next_action": "Prototype two conditional routes in a draft, then compare completion and omission errors before adopting.",
+  "pending_work": "No relevant pending refinement established."
+}

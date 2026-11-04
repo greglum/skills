@@ -1,0 +1,29 @@
+{
+  "skill": "app-verifier",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": "Current record already owns launch/features. Official current native recipe docs confirm reuse is possible but can write/commit. Added conditional reuse in that record plus source/rights/availability notes; no second schema or launcher.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/app-verifier/SKILL.md",
+    "skills/app-verifier/references/record-shape.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection",
+    "native app recipe execution and cross-harness record trial"
+  ],
+  "reason": "Current record already owns launch/features. Official current native recipe docs confirm reuse is possible but can write/commit. Added conditional reuse in that record plus source/rights/availability notes; no second schema or launcher.",
+  "next_action": "Trial the existing record with a selected real app in both harnesses before claiming native execution parity."
+}

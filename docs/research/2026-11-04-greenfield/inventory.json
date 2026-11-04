@@ -1,0 +1,490 @@
+[
+  {
+    "skill": "agent-readiness",
+    "group": "engineering",
+    "entry_sha256": "122aa3f1d5ae51ed5b8f02880958e3da74a62578ee734d6844b3f4de3dbfd147",
+    "entry_lines": 154,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "app-verifier",
+    "group": "engineering",
+    "entry_sha256": "c09ed40447a2cf16ea77d11aa5b8b0071fd628abbc6d6b3796653c9605013007",
+    "entry_lines": 83,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "encode-correction",
+    "group": "engineering",
+    "entry_sha256": "711fa89e33ffc41f1f2a4edc158b6c8291379ca95d5365f6546b00aee9757ce7",
+    "entry_lines": 105,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "find-bug-variants",
+    "group": "engineering",
+    "entry_sha256": "47e1756d9fae9901c5f58cbc7513dc71fc50d0ec25067d8816639e3efd6388fc",
+    "entry_lines": 64,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "find-docs",
+    "group": "engineering",
+    "entry_sha256": "dac9685e7ae28c61f9bc5b7da5a1f3f45840b69c0c149ef61956f66290a96aac",
+    "entry_lines": 50,
+    "bundle_files": 1,
+    "scripts": []
+  },
+  {
+    "skill": "graph-engineering",
+    "group": "engineering",
+    "entry_sha256": "1e104a8860ba6bba7380cdc50775b919f6bf247dce8fa54e00cb3215b344b8a3",
+    "entry_lines": 68,
+    "bundle_files": 5,
+    "scripts": [
+      "scripts/evidence-graph.mjs",
+      "scripts/test_evidence_graph.mjs"
+    ]
+  },
+  {
+    "skill": "loop-engineering",
+    "group": "engineering",
+    "entry_sha256": "fd0e7a3b98467f162b67eea4ca24c8d2e2b5c9e6da5198cf7498e5d81b0c1492",
+    "entry_lines": 65,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "postgres-investigate",
+    "group": "engineering",
+    "entry_sha256": "26e72cc989ff3dea1dc332bb2d61f39697a1a88b10d75251a267f377a578032f",
+    "entry_lines": 76,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "reconcile-metric",
+    "group": "engineering",
+    "entry_sha256": "c93dc3dd33d39b7c3e8e2813c13e5387630f7e72bcb58615fd540507142ad941",
+    "entry_lines": 66,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "review-integration",
+    "group": "engineering",
+    "entry_sha256": "e7667919f453ba86b99131a7b12162821eea2f2ea676251531342e740c116872",
+    "entry_lines": 111,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "review-source",
+    "group": "engineering",
+    "entry_sha256": "018135282990b1a9467be16ae31417b120abd3c55c94f6ecf33bd3fd2380fad7",
+    "entry_lines": 76,
+    "bundle_files": 4,
+    "scripts": []
+  },
+  {
+    "skill": "security-audit",
+    "group": "engineering",
+    "entry_sha256": "19642fdd92c687601870862f8db8220770ca89914609be8ff09c05ab2d131683",
+    "entry_lines": 122,
+    "bundle_files": 8,
+    "scripts": [
+      "scripts/test_sarif_review.py",
+      "scripts/sarif_review.py"
+    ]
+  },
+  {
+    "skill": "simplify-code",
+    "group": "engineering",
+    "entry_sha256": "6b2fcec09ab91c4f6866c7eb38438876bb8ecaaa48b091ad452dde2096e711bc",
+    "entry_lines": 44,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "to-spec",
+    "group": "engineering",
+    "entry_sha256": "ceed34584bc8e91bd365221116a38e150dcd0ff1a85169dab970d7e6ee187e8b",
+    "entry_lines": 112,
+    "bundle_files": 5,
+    "scripts": []
+  },
+  {
+    "skill": "tune-tests",
+    "group": "engineering",
+    "entry_sha256": "d66ed9e3374e06341d84e0e87d40be1be360260d2a6939d1008053ed31d3b449",
+    "entry_lines": 112,
+    "bundle_files": 4,
+    "scripts": []
+  },
+  {
+    "skill": "codebase-metrics",
+    "group": "engineering",
+    "entry_sha256": "7013a7fd5fa3be21969cdba960680a0478521aeead19c9096dd9ef52a5860e98",
+    "entry_lines": 67,
+    "bundle_files": 5,
+    "scripts": [
+      "scripts/test_score.py",
+      "scripts/score.py"
+    ]
+  },
+  {
+    "skill": "compare-experiments",
+    "group": "engineering",
+    "entry_sha256": "2c3a0b4b9254d2be3a5d259fe06afc051cfa053c94de1b781ba8e07d1ca6051a",
+    "entry_lines": 48,
+    "bundle_files": 8,
+    "scripts": [
+      "scripts/test_compare.py",
+      "scripts/compare.py"
+    ]
+  },
+  {
+    "skill": "acp",
+    "group": "workflow",
+    "entry_sha256": "a6d2b8dcede82e3e13f1dac605fe4a486706fdc243e34ab2622639d9422e69a8",
+    "entry_lines": 112,
+    "bundle_files": 5,
+    "scripts": []
+  },
+  {
+    "skill": "analyze-agent-history",
+    "group": "workflow",
+    "entry_sha256": "a2c25c9db54f996217c18d581c13f7be8f4ee026f7773f88d5179076168b400a",
+    "entry_lines": 57,
+    "bundle_files": 8,
+    "scripts": [
+      "scripts/history_records.py",
+      "scripts/test_analyze_history.py",
+      "scripts/analyze_history.py"
+    ]
+  },
+  {
+    "skill": "continue-pr",
+    "group": "workflow",
+    "entry_sha256": "01ac8b7b076ce6c2d933fc741025add2fa6dd6eec70490301dc3b9e22d2d5008",
+    "entry_lines": 55,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "create-pr",
+    "group": "workflow",
+    "entry_sha256": "deb21b455a713d04f83b1b0fde3b3845067dab049b9ed5b8d2f252dc23b6328a",
+    "entry_lines": 119,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "docs-sync",
+    "group": "workflow",
+    "entry_sha256": "9ef074bff0c47e59a278a4482fdeaa4a87b19593170b393f6b5dda8baa7b8df5",
+    "entry_lines": 88,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "global-code-review",
+    "group": "workflow",
+    "entry_sha256": "71efd07150d934a4be5c8b05441c1b265cc8308f4c946965da34bda2bba0f2fc",
+    "entry_lines": 159,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "guided-review",
+    "group": "workflow",
+    "entry_sha256": "476baaf9b81469980d9c0b671de05b17ebaaec98f4112a5261ac967f6dc6d402",
+    "entry_lines": 103,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "harden-skill",
+    "group": "workflow",
+    "entry_sha256": "cc4815d0506530e5a8f79a739e0d5f6db01beaf8be600b88a432a7212194e52c",
+    "entry_lines": 112,
+    "bundle_files": 14,
+    "scripts": [
+      "scripts/test_apply_bundle.py",
+      "scripts/test_apply_candidate.py",
+      "scripts/apply_candidate.py",
+      "scripts/bundle_manifest.py",
+      "scripts/skill_frontmatter.py",
+      "scripts/test_inspect_skill.py",
+      "scripts/candidate_fixtures.py",
+      "scripts/inspect_skill.py"
+    ]
+  },
+  {
+    "skill": "monitor-pr",
+    "group": "workflow",
+    "entry_sha256": "db898655d7079e5b09254e3b43506da725fa1b13643e4ffea25d98e57427d7e3",
+    "entry_lines": 59,
+    "bundle_files": 6,
+    "scripts": [
+      "scripts/test_watch_pr.py",
+      "scripts/watch_pr.py"
+    ]
+  },
+  {
+    "skill": "plan-pr-stack",
+    "group": "workflow",
+    "entry_sha256": "c3e0c85c6698410d420c22d4a505280f22de225696116294da3481822548dd94",
+    "entry_lines": 34,
+    "bundle_files": 6,
+    "scripts": [
+      "scripts/test_plan_stack.py",
+      "scripts/plan_stack.py"
+    ]
+  },
+  {
+    "skill": "refresh-worktrees",
+    "group": "workflow",
+    "entry_sha256": "62974c0c8e72e1b6cb5646fb3e7d2405a56eb78bd7604642510e0bb934faffa8",
+    "entry_lines": 110,
+    "bundle_files": 1,
+    "scripts": []
+  },
+  {
+    "skill": "repository-cleanup",
+    "group": "workflow",
+    "entry_sha256": "5a27fe9e7707b780864d27f936d269b45ad8d41206cc68fc34e91c5e53262a18",
+    "entry_lines": 175,
+    "bundle_files": 3,
+    "scripts": [
+      "scripts/test_inventory.py",
+      "scripts/inventory.py"
+    ]
+  },
+  {
+    "skill": "review-pending-changes",
+    "group": "workflow",
+    "entry_sha256": "0d87469a63ee513c09655766b493b9326c0017abab47a95663717a434a961f1c",
+    "entry_lines": 73,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "review-pr",
+    "group": "workflow",
+    "entry_sha256": "32273a4d5147b67e176ce3169f0a49dd8a9e5e83e5d16cc6acabf214cf09aca4",
+    "entry_lines": 152,
+    "bundle_files": 6,
+    "scripts": []
+  },
+  {
+    "skill": "review-recent-commits",
+    "group": "workflow",
+    "entry_sha256": "2425b2285a66aac2b9275519dbb382ee3a7f33de03e5516b1134bed39eedf394",
+    "entry_lines": 106,
+    "bundle_files": 5,
+    "scripts": []
+  },
+  {
+    "skill": "skill-research",
+    "group": "workflow",
+    "entry_sha256": "131b50edc10bedb6a501964d48ff0023a48dbccb0ce753b08a018f1af76af1dd",
+    "entry_lines": 162,
+    "bundle_files": 8,
+    "scripts": []
+  },
+  {
+    "skill": "extract-documents",
+    "group": "workflow",
+    "entry_sha256": "bd1a15fa0ca6839d2717ac183d21e954809e262aabc53fb8190a743b662a57f8",
+    "entry_lines": 72,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "animate",
+    "group": "creative",
+    "entry_sha256": "91c8e801b28654a8d765c31150e15f684f25a47d8aa5b1bbe75a0422761710d2",
+    "entry_lines": 99,
+    "bundle_files": 4,
+    "scripts": []
+  },
+  {
+    "skill": "content-marketing",
+    "group": "creative",
+    "entry_sha256": "72f60dcc6b4c80f12db1b4ffe2f343f4b2b9e8ce4ca2b775c327d04d8bac8898",
+    "entry_lines": 112,
+    "bundle_files": 8,
+    "scripts": [
+      "scripts/campaign.py",
+      "scripts/test_campaign.py",
+      "scripts/performance.py"
+    ]
+  },
+  {
+    "skill": "deslop",
+    "group": "creative",
+    "entry_sha256": "8980c3c1887b5050fbecc66e49886e646be47b11d4936924e109545e1d4d6596",
+    "entry_lines": 94,
+    "bundle_files": 7,
+    "scripts": [
+      "scripts/lint.sh",
+      "scripts/tells.sh"
+    ]
+  },
+  {
+    "skill": "deslop-ui",
+    "group": "creative",
+    "entry_sha256": "a230744008d9714cd79e049bae6489ec09eff2351ed63831850149a9a767862f",
+    "entry_lines": 100,
+    "bundle_files": 5,
+    "scripts": [
+      "scripts/ui-tells.sh",
+      "scripts/test_ui_tells.py"
+    ]
+  },
+  {
+    "skill": "diagram-design",
+    "group": "creative",
+    "entry_sha256": "128a246a422611203f45c634b1034edfc959a5e304444d4119fe0c6e4448af11",
+    "entry_lines": 141,
+    "bundle_files": 16,
+    "scripts": [
+      "scripts/test_diagram.py",
+      "scripts/graph-model.mjs",
+      "scripts/check-browser.mjs",
+      "scripts/test-graph.mjs",
+      "scripts/draw-graph.mjs",
+      "scripts/graph-svg.mjs"
+    ]
+  },
+  {
+    "skill": "distribution-draft",
+    "group": "creative",
+    "entry_sha256": "82c7892dd5f3a2d57fa496579f2b245f22e8fb8cb5d65adadcedbef4d61d9a06",
+    "entry_lines": 95,
+    "bundle_files": 4,
+    "scripts": []
+  },
+  {
+    "skill": "find-animation-opportunities",
+    "group": "creative",
+    "entry_sha256": "3967c40f1ef3db9a51c962ebda20ba5fd9d77e6013e2620de4404c10178557eb",
+    "entry_lines": 104,
+    "bundle_files": 2,
+    "scripts": []
+  },
+  {
+    "skill": "fit-surface",
+    "group": "creative",
+    "entry_sha256": "22e3b8d1c43da2c6ba3b2aa0f485d4a73b597931d5a92d8433ea288355532cc4",
+    "entry_lines": 91,
+    "bundle_files": 7,
+    "scripts": [
+      "scripts/check-browser.mjs",
+      "scripts/collect-surface.mjs"
+    ]
+  },
+  {
+    "skill": "motion-film",
+    "group": "creative",
+    "entry_sha256": "e099ec0fcd23dcfbcf6665c2c71208a26c8a6d01c5dd2cc4f300f0eb320594b3",
+    "entry_lines": 129,
+    "bundle_files": 35,
+    "scripts": [
+      "scripts/pair_event_frames.py",
+      "scripts/contact_sheet.py",
+      "scripts/compare_frames.py",
+      "scripts/probe_export.py",
+      "scripts/test_inspect_glb.py",
+      "scripts/test_pair_event_frames.py",
+      "scripts/inspect_glb.py",
+      "scripts/test_compare_frames.py",
+      "scripts/test_probe_export.py"
+    ]
+  },
+  {
+    "skill": "polish-animations",
+    "group": "creative",
+    "entry_sha256": "a354ae3c130188b351f0c66ce09897d820ead54e67f3114ac43ae205f5f217b6",
+    "entry_lines": 135,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "repurpose-long-video",
+    "group": "creative",
+    "entry_sha256": "e95ba4758893844a8c90d2e7bbc67aa1aafbf11ea8f7ba4561e2a51bdaadf3a9",
+    "entry_lines": 141,
+    "bundle_files": 6,
+    "scripts": [
+      "scripts/test_select_clips.py",
+      "scripts/select_clips.py"
+    ]
+  },
+  {
+    "skill": "review-animations",
+    "group": "creative",
+    "entry_sha256": "94bb266cf26c5c6ba3a9243da04fd0855027774452609743144492961c824207",
+    "entry_lines": 72,
+    "bundle_files": 3,
+    "scripts": []
+  },
+  {
+    "skill": "social-research",
+    "group": "creative",
+    "entry_sha256": "486bb371e258e8f951ee2fe46b32ee94a50698cf88507eb61e8572ec07e35a93",
+    "entry_lines": 108,
+    "bundle_files": 7,
+    "scripts": [
+      "scripts/test_lift.py",
+      "scripts/lift.py"
+    ]
+  },
+  {
+    "skill": "system-anatomy",
+    "group": "creative",
+    "entry_sha256": "9f8e4291d71aee207fffd86964bb13be4bf18a809e227ef65956c17a2056d723",
+    "entry_lines": 132,
+    "bundle_files": 10,
+    "scripts": [
+      "scripts/build-mechanism.mjs",
+      "scripts/slider-crank.mjs",
+      "scripts/test_slider_crank.mjs"
+    ]
+  },
+  {
+    "skill": "thumbnail-production",
+    "group": "creative",
+    "entry_sha256": "ea3955a85337ade0680c0fbb70e5ab9d907aea837936ce2e02bab18f64a5b29f",
+    "entry_lines": 113,
+    "bundle_files": 1,
+    "scripts": []
+  },
+  {
+    "skill": "ui-motion",
+    "group": "creative",
+    "entry_sha256": "c2d4151840c461864dd1e59dd3f42c5ab30fcda4c365e04ec75c3cab6408ca1c",
+    "entry_lines": 80,
+    "bundle_files": 6,
+    "scripts": []
+  },
+  {
+    "skill": "web-app-design",
+    "group": "creative",
+    "entry_sha256": "cefa6f089afde4813736ddd700035a9b4f5ded6ee4a317a625c8d7cc7fd15714",
+    "entry_lines": 146,
+    "bundle_files": 56,
+    "scripts": [
+      "scripts/design_reference.py",
+      "scripts/check-variant-browser.mjs",
+      "scripts/test_variant_review.py",
+      "scripts/review_variants.py",
+      "scripts/test_design_reference.py"
+    ]
+  }
+]

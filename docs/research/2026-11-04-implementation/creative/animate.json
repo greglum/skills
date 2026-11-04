@@ -1,0 +1,24 @@
+{
+  "skill": "animate",
+  "assessment_recommendation": "keep",
+  "validation_evidence": [
+    "skills/animate/SKILL.md:30",
+    "skills/animate/SKILL.md:41",
+    "skills/animate/SKILL.md:69"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Current constructor already isolates state/lifecycle correctness, project motion tokens and conditional recipes. No new timing/taste rule is supported by source comparison.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

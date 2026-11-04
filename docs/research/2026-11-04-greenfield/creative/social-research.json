@@ -1,0 +1,47 @@
+{
+  "skill": "social-research",
+  "decision": "refine",
+  "priority": "P2",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/social-research/SKILL.md:18",
+    "skills/social-research/SKILL.md:64",
+    "skills/social-research/scripts/lift.py:121"
+  ],
+  "implementation": "The offline lift calculator validates comparable cohorts, preserves unavailable/partial counts and reports within-account peer medians. Comment listening remains human/model source analysis. There is no bundled data acquisition connector or causal explanation engine.",
+  "queries": [
+    "site:github.com Claude Code social research competitor outlier audience skill"
+  ],
+  "alternatives": [
+    {
+      "name": "Marketing Skills social listening",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/88c79f6528a9347420e57ceb1fff9a60de651768/skills/social/SKILL.md",
+      "source_id": "coreyhaines31",
+      "capability": "Broader strategy, listening and competitor/outlier guidance with platform recipes; only entrypoint/routing inspected.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    },
+    {
+      "name": "YouTube audience insights",
+      "url": "https://github.com/sergebulaev/youtube-skills/blob/73cd16a05b589d755bf2eef3e4ee9db9e2df5494/skills/yt-audience-insights/SKILL.md",
+      "source_id": "sergebulaev",
+      "capability": "Documents an official API read layer and recurring comment/theme analysis; read-layer implementation and quota claims were not independently validated.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    }
+  ],
+  "greenfield": "Keep a bounded public-evidence study whose input is a question, source/window/sample contract and permitted observations. Make quantitative outliers and qualitative listening independent modes sharing one provenance record. Reuse the existing calculator for descriptive within-account comparisons, and reserve acquisition adapters for a selected platform/account scope rather than implying every public page can be harvested.",
+  "reason": "The current honest evidence boundary is more useful than generic trend advice. The merged baseline confirmation requirement for all inferred study choices needlessly blocks routine research, and the installed pending change already narrows it to material scope/validity/cost decisions. No external marketing pack establishes better inference or authorizes identifying commenters.",
+  "counterargument": "Separating modes can complicate a simple study that naturally uses both counts and comments. Keep one record format and route only the unnecessary steps; do not create two skills merely because the data types differ.",
+  "preserved_contracts": [
+    "No publishing, messaging or sign-in",
+    "Minimal commenter data and honest gaps",
+    "Predeclared windows and descriptive limits",
+    "Platform collection rules and provider authority"
+  ],
+  "acceptance": [
+    "One qualitative-only study skips numeric scoring cleanly",
+    "Routine assumptions are labeled and material scope changes still ask",
+    "Partial metrics never become zero or cross-account causal rankings"
+  ],
+  "next_action": "Reconcile the existing pending confirmation fix, then test independent mode selection with supplied exports.",
+  "pending_work": "Installed pending edit already permits labeled routine assumptions and asks only on material research-scope decisions."
+}

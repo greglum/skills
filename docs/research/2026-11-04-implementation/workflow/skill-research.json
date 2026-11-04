@@ -1,0 +1,40 @@
+{
+  "skill": "skill-research",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/skill-research/SKILL.md:40-118",
+    "skills/skill-research/SKILL.md:120-162",
+    "skills/skill-research/references/capability-comparison.md:1-40"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/skill-research/SKILL.md",
+    "skills/skill-research/references/source-intake.md",
+    "skills/skill-research/references/url-assessment.md",
+    "skills/skill-research/references/x-recovery.md",
+    "skills/skill-research/scripts/recover_x.py",
+    "skills/skill-research/scripts/test_recover_x.py"
+  ],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/skill-research/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    },
+    {
+      "command": "recover_x.py supplied public HyperFrames post --secondary",
+      "status": "PASS",
+      "scope": "both fixed public routes retrieved; PARTIAL and full_review=false retained"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Adopted existing fixed-host bounded public X recovery machinery and routing, preserving secondary provenance and never certifying full coverage. Corrected missing-author embed handling and empty-secondary-body acceptance.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

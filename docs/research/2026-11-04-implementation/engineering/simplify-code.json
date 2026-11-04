@@ -1,0 +1,27 @@
+{
+  "skill": "simplify-code",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Current description already front-loads named/unchanged directory scope. Ported compatibility metadata so missing behavioral preservation cannot be substituted with lint. No unsupported trigger redesign.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/simplify-code/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current description already front-loads named/unchanged directory scope. Ported compatibility metadata so missing behavioral preservation cannot be substituted with lint. No unsupported trigger redesign.",
+  "next_action": "Keep source coverage and behavior proof; evaluate native replacement only on representative broader-scope tasks."
+}

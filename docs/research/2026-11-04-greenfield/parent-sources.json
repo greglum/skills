@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "source_id": "P-CODEX-SKILLS",
+      "url": "https://developers.openai.com/codex/skills",
+      "author": "OpenAI",
+      "sha": null,
+      "date": "living page observed 2026-11-04",
+      "license": "living-page rights unestablished; no copied material",
+      "inspected": "full official skill guide, initial listing budget, explicit policy, local locations and packaging",
+      "limits": "documentation only; not installed-version availability or measured benefit"
+    },
+    {
+      "source_id": "P-CODEX-REVIEW",
+      "url": "https://learn.chatgpt.com/docs/code-review?surface=cli",
+      "author": "OpenAI",
+      "sha": null,
+      "date": "living page observed 2026-11-04",
+      "license": "living-page rights unestablished; original synthesis",
+      "inspected": "CLI scopes and review behavior; CLI overview cross-check",
+      "limits": "no native review trial or parity proof"
+    },
+    {
+      "source_id": "P-CLAUDE-SKILLS",
+      "url": "https://code.claude.com/docs/en/skills",
+      "author": "Anthropic",
+      "sha": null,
+      "date": "living page observed 2026-11-04",
+      "license": "living-page rights unestablished; original synthesis",
+      "inspected": "native run/verify/generator, listing, invocation, eval and unused-skill sections",
+      "limits": "no installed native feature or usage-data trial"
+    },
+    {
+      "source_id": "P-SPEC",
+      "url": "https://agentskills.io/specification",
+      "author": "Agent Skills specification contributors",
+      "sha": null,
+      "date": "living page observed 2026-11-04",
+      "license": "living-page rights not independently checked; no copied code/text",
+      "inspected": "format, progressive disclosure, resource references",
+      "limits": "format guidance does not establish outcome gains"
+    },
+    {
+      "source_id": "P-SKILLSBENCH",
+      "url": "https://arxiv.org/abs/2602.12670v4",
+      "author": "Xiangyi Li and SkillsBench authors",
+      "sha": null,
+      "date": "v4 revised 2026-06-14, observed 2026-11-04",
+      "license": "paper license not relied on for reuse; original summary",
+      "inspected": "current abstract and revision metadata only",
+      "limits": "full experimental artifacts not audited; does not evaluate local catalog"
+    },
+    {
+      "source_id": "P-SWE-SKILLS",
+      "url": "https://arxiv.org/abs/2603.15401v2",
+      "author": "Tingxu Han and SWE-Skills-Bench authors",
+      "sha": null,
+      "date": "v2 revised 2026-10-27, observed 2026-11-04",
+      "license": "paper license not relied on for reuse; original summary",
+      "inspected": "current abstract and revision metadata only",
+      "limits": "full experimental artifacts not audited; no local efficacy classification"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill": "review-recent-commits",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/review-recent-commits/SKILL.md:22-71",
+    "skills/review-recent-commits/SKILL.md:73-106",
+    "skills/review-recent-commits/references/inspection.md:1"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/review-recent-commits/SKILL.md",
+    "skills/review-recent-commits/references/inspection.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    },
+    {
+      "command": "synthetic native Git read probe",
+      "status": "PASS",
+      "scope": "unsafe control executed configured program; hardened reads did not, index unchanged"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Removed tool grants, declared fallback and hardened patch/status reads; retained nonlinear history and immutable attribution.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

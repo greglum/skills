@@ -1,0 +1,22 @@
+{
+  "skill": "refresh-worktrees",
+  "assessment_recommendation": "keep",
+  "validation_evidence": [
+    "skills/refresh-worktrees/SKILL.md:12-60",
+    "skills/refresh-worktrees/SKILL.md:80-110"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Independent refresh outcome already preserves dirty/active/uncertain resources, exact target/base and repeatability; no useful correction was confirmed.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

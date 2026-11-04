@@ -1,0 +1,47 @@
+{
+  "skill": "review-integration",
+  "decision": "refine",
+  "priority": "P1",
+  "confidence": "medium",
+  "local_evidence": [
+    "skills/review-integration/SKILL.md:20",
+    "skills/review-integration/SKILL.md:36",
+    "skills/review-integration/references/focus-areas.md:7"
+  ],
+  "queries": [
+    "Claude Code skill API integration contract review frontend backend github"
+  ],
+  "alternatives": [
+    {
+      "name": "SDLC API contract design",
+      "url": "https://github.com/shafibabar/SDLC-Artifact-Factory/blob/53af4ce5a79c5fe9b255c5a6c4d26ebbfb29be9d/skills/api-contract-design/SKILL.md",
+      "source_id": "apicontract",
+      "capability": "Defines an API-first OpenAPI contract and names scaffold/validation scripts.",
+      "limits": "Design workflow, not observed live wire conformance; AGPL-3.0, code reuse not proposed."
+    },
+    {
+      "name": "Matt Pocock code-review",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md",
+      "source_id": "mattreview",
+      "capability": "Separates standards and originating-spec review.",
+      "limits": "Diff-based review, not complete client/server integration inventory."
+    }
+  ],
+  "greenfield": "Keep the explicit integration audit entrypoint but make its distinctive deliverable a boundary matrix: source schema, serializer/wire shape, client validation and consumer behavior. Input is the requested integration scope plus supplied captures or separately authorized execution. Output is reachable mismatches with exact owner and compatibility constraints. Share conceptual review record fields with review-source, without creating a shared runtime package for prose. Stack-specific transport capture should stay in project tools.",
+  "reason": "This skill adds real domain reasoning around omitted versus null keys, discriminated payloads and transformations that type checks alone miss. It should not be absorbed solely because review-source can inspect the same files. A fresh design should reduce the generic review preamble and put wire-proof requirements first. No implementation here validates an OpenAPI schema or fetches live replies. Scope is about integration behavior, not imposing API-first redesign on existing systems.",
+  "counterargument": "A boundary matrix can duplicate contract tests already maintained in the project. Keep it limited to the actual requested paths and gaps; an audit must not become a schema migration merely to simplify the report.",
+  "preserved_contracts": [
+    "Explicit read-only audit",
+    "Unknown external consumers preserved",
+    "Client/server validation roles remain distinct",
+    "Source, captures and runtime proof separated"
+  ],
+  "acceptance": [
+    "Audit an omitted-null serializer, envelope-only validation and intentional naming transform",
+    "Confirm only reachable mismatches become findings",
+    "Unseen live behavior remains unverified"
+  ],
+  "next_action": "Reuse pending execution-boundary clarification, then test a shorter contract-first audit format.",
+  "pending_work": "Pending entrypoint already states source review does not authorize executing project code or live API calls. Do not report that omission as untouched work.",
+  "entry_sha256": "e7667919f453ba86b99131a7b12162821eea2f2ea676251531342e740c116872"
+}

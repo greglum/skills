@@ -1,0 +1,72 @@
+{
+  "worktree": "<worker>",
+  "relative_to": "original frozen27-file workflow handoff, not Git HEAD",
+  "patch": "/tmp/workflow-review-corrections.patch",
+  "fixed_findings": [
+    "P2 output hard-link alias of requested originals",
+    "P2 out-of-turn agent response accepted as runtime completion"
+  ],
+  "paths": [
+    "skills/extract-documents/references/manifest-check.md",
+    "skills/extract-documents/scripts/check_manifest.py",
+    "skills/extract-documents/scripts/test_check_manifest.py",
+    "skills/harden-skill/references/native-receipts.md",
+    "skills/harden-skill/scripts/import_codex_receipt.py",
+    "skills/harden-skill/scripts/test_import_codex_receipt.py"
+  ],
+  "hashes": {
+    "skills/extract-documents/references/manifest-check.md": {
+      "before_sha256": "5470c5bfb1d1e7c6a221bc8203d77783c6e6ceecd8dd13a886b52d22feadccfe",
+      "after_sha256": "8ab19f8f2618b4408bef24c836fb2b13ad1be9d8c8a5a83d662f97ec2efa0428"
+    },
+    "skills/extract-documents/scripts/check_manifest.py": {
+      "before_sha256": "3ee9b2ac594b14ba11f0248bca58a2208d8b583b95477739185d3dbd490144de",
+      "after_sha256": "e442ca1cad04f13babb9701032dc3f91149ea683cf6695b09db0636e7bcf8cd2"
+    },
+    "skills/extract-documents/scripts/test_check_manifest.py": {
+      "before_sha256": "5248e90de2b64335b34b2aef04beeb1acc7bc2a98625a2b723d578a8503007ea",
+      "after_sha256": "ccf66fcc5add1170f2aa102c7fa2882961ade27ccb81b25471c8438ccc6c310d"
+    },
+    "skills/harden-skill/references/native-receipts.md": {
+      "before_sha256": "faf2d1fbc3fedd572698df2201b9336dc4daa3e21e1bccbe46a31abe494caca4",
+      "after_sha256": "18fceb098ae56513fa0532bd442ef3b48257513bcd0f58dffdc93c2053bd4735"
+    },
+    "skills/harden-skill/scripts/import_codex_receipt.py": {
+      "before_sha256": "2482169d5ca22fb41138b8fd6c3f965d176e313ecfb0070d3190d4b4648534c8",
+      "after_sha256": "f72b829be08990980a575d0d9df33ab987a005e8832a669ee3abd2c47923b9bb"
+    },
+    "skills/harden-skill/scripts/test_import_codex_receipt.py": {
+      "before_sha256": "e0ded1826654fb72722449e65a32ba3f28d38508795c228fee1134054a212fc8",
+      "after_sha256": "ff4f83f1afa65cc69da8d2ed04b3dd95f161f7bc2e7c9c5c9df607f3be615638"
+    }
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/extract-documents/scripts -p test_*.py",
+      "status": "PASS",
+      "count": 4,
+      "scope": "includes real hardlink and explicit failed/missing-input accounting"
+    },
+    {
+      "command": "python3 -m unittest discover -q -s skills/harden-skill/scripts -p test_*.py",
+      "status": "PASS",
+      "count": 49,
+      "scope": "includes both before-turn/after-completion message ordering variants and valid/private-output paths"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "skills": 51,
+      "errors": 0
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "frozen": true,
+  "limits": [
+    "No native model run or blind effectiveness claim",
+    "Original handoff hashes remain original baseline; apply delta and use after hashes for final reviewed content"
+  ]
+}

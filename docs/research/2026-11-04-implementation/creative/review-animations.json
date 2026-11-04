@@ -1,0 +1,24 @@
+{
+  "skill": "review-animations",
+  "assessment_recommendation": "keep",
+  "validation_evidence": [
+    "skills/review-animations/SKILL.md:18",
+    "skills/review-animations/SKILL.md:36",
+    "skills/review-animations/SKILL.md:69"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Current independent audit already respects documented motion decisions, labels rendered-only leads and preserves read-only scope. No confirmed rubric defect supports importing newer upstream taste defaults.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

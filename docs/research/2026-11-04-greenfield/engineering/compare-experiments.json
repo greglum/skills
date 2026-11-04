@@ -1,0 +1,48 @@
+{
+  "skill": "compare-experiments",
+  "decision": "keep",
+  "priority": "P2",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/compare-experiments/SKILL.md:15",
+    "skills/compare-experiments/SKILL.md:26",
+    "skills/compare-experiments/scripts/compare.py:133",
+    "skills/compare-experiments/references/input-contract.md:64"
+  ],
+  "queries": [
+    "site:github.com \"skill\" \"paired\" \"experiment\" \"benchmark\""
+  ],
+  "alternatives": [
+    {
+      "name": "Uxcel controlled experimentation",
+      "url": "https://github.com/Uxcel-Lab/product-skills/blob/5007cd0241ccaa51ae2e4681f9618912dc10e239/pm/processes/experimentation-ab/SKILL.md",
+      "source_id": "abtest",
+      "capability": "Structured controlled product experiments, preregistration, sample size and guardrails.",
+      "limits": "Randomized product experiments differ from supplied paired engineering measurements; no statistical engine verified."
+    },
+    {
+      "name": "Claude Code autoresearch",
+      "url": "https://github.com/sderosiaux/claudecode-autoresearch/blob/c5fca23f7beab20d4eed65d796747116e458c51c/skills/create/SKILL.md",
+      "source_id": "autoresearch",
+      "capability": "Combines a retained plugin optimization recipe with a newer development-preview benchmark workbench.",
+      "limits": "Optimization runner, not a replacement for supplied paired analysis. Root README qualifies accounting and strict Claude caps; no runtime trial."
+    }
+  ],
+  "greenfield": "Keep an offline supplied-evidence analyzer separate from collecting, optimizing or selecting providers. Inputs are frozen plans, explicit observations, guard identity and preserved selection. Output is pair completeness, raw-unit differences, unchanged variation and confirmation verdict with limits. A fresh owner would keep the deliberately descriptive rules and small CLI; a statistical method or new metric family should be an explicit later outcome, not silently squeezed into the existing confirmation label.",
+  "reason": "This is one of the lane strongest concrete tools: it validates phase membership, failure/missing states and discovery/selection identity before confirmation. Product A/B practices and benchmark loops are useful comparators but do not subsume this narrow contract. No new procedure is justified by a fashion for autonomous optimization. The refinement pass found its claims appropriately limited: it does not verify chronology, causality, observation truth or significance. No collector should be added merely to make the bundle look more complete.",
+  "counterargument": "The conservative all-pairs-positive rule may reject useful noisy improvements, and caller-supplied metadata can still be fabricated. Users needing statistical inference require an appropriate independent method rather than treating this tool as a universal benchmark judge.",
+  "preserved_contracts": [
+    "No automatic experiment execution",
+    "Failures/outliers preserved",
+    "Frozen selection before confirmation",
+    "No causal or statistical-significance claim"
+  ],
+  "acceptance": [
+    "Supply a missing pair, guard failure, mixed signs and changed discovery after selection",
+    "Require distinct inconclusive/error outcomes",
+    "A genuine fresh selected comparison retains raw samples"
+  ],
+  "next_action": "Keep the narrow analyzer; test a new statistical branch only for a concrete decision requiring it.",
+  "pending_work": "No relevant pending entrypoint change found.",
+  "entry_sha256": "2c3a0b4b9254d2be3a5d259fe06afc051cfa053c94de1b781ba8e07d1ca6051a"
+}

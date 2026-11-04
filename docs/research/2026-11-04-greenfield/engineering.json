@@ -1,0 +1,389 @@
+{
+  "lane": "engineering",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "skills": [
+    {
+      "skill": "agent-readiness",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail": "engineering/agent-readiness.json",
+      "report": "engineering/agent-readiness.md"
+    },
+    {
+      "skill": "app-verifier",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "high",
+      "detail": "engineering/app-verifier.json",
+      "report": "engineering/app-verifier.md"
+    },
+    {
+      "skill": "encode-correction",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/encode-correction.json",
+      "report": "engineering/encode-correction.md"
+    },
+    {
+      "skill": "find-bug-variants",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail": "engineering/find-bug-variants.json",
+      "report": "engineering/find-bug-variants.md"
+    },
+    {
+      "skill": "find-docs",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/find-docs.json",
+      "report": "engineering/find-docs.md"
+    },
+    {
+      "skill": "graph-engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail": "engineering/graph-engineering.json",
+      "report": "engineering/graph-engineering.md"
+    },
+    {
+      "skill": "loop-engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail": "engineering/loop-engineering.json",
+      "report": "engineering/loop-engineering.md"
+    },
+    {
+      "skill": "postgres-investigate",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/postgres-investigate.json",
+      "report": "engineering/postgres-investigate.md"
+    },
+    {
+      "skill": "reconcile-metric",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/reconcile-metric.json",
+      "report": "engineering/reconcile-metric.md"
+    },
+    {
+      "skill": "review-integration",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail": "engineering/review-integration.json",
+      "report": "engineering/review-integration.md"
+    },
+    {
+      "skill": "review-source",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/review-source.json",
+      "report": "engineering/review-source.md"
+    },
+    {
+      "skill": "security-audit",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail": "engineering/security-audit.json",
+      "report": "engineering/security-audit.md"
+    },
+    {
+      "skill": "simplify-code",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail": "engineering/simplify-code.json",
+      "report": "engineering/simplify-code.md"
+    },
+    {
+      "skill": "to-spec",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail": "engineering/to-spec.json",
+      "report": "engineering/to-spec.md"
+    },
+    {
+      "skill": "tune-tests",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail": "engineering/tune-tests.json",
+      "report": "engineering/tune-tests.md"
+    },
+    {
+      "skill": "codebase-metrics",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail": "engineering/codebase-metrics.json",
+      "report": "engineering/codebase-metrics.md"
+    },
+    {
+      "skill": "compare-experiments",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail": "engineering/compare-experiments.json",
+      "report": "engineering/compare-experiments.md"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "legibility",
+      "url": "https://github.com/openai/build-hours/blob/6ada288c768249573c6770e1b7983de29690bcf5/24-api-codex/skills/agentic-legibility/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "webtest",
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/webapp-testing/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "mattarch",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "mattretro",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/retro/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "mattspec",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-spec/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "mattreview",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "superdebug",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "superverify",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "superreview",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "context7",
+      "url": "https://github.com/upstash/context7/blob/1496b428efb35acb7bd6a1da98e50fd1d3dccdcc/plugins/codex/context7/skills/context7-mcp/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "postgres",
+      "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "variants",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "auditcontext",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "mutation",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "maturity",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/building-secure-contracts/skills/code-maturity-assessor/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "tobloop",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/code-improver/skills/code-improver/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "sarif",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/static-analysis/skills/sarif-parsing/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "java-mut",
+      "url": "https://github.com/GroupCDG-Labs/mutation-skill/blob/51cd28697119f4288a49699f13488c29f219c182/skills/mutation/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "graphify",
+      "url": "https://github.com/Graphify-Labs/graphify/blob/59b5ab1151e031fb42e39cfc9a50bf96f2d57ae0/graphify/skill-vscode.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "taskdag",
+      "url": "https://github.com/gwaghmar/graph/blob/b11e0d50cd5ec4c5609a94b19cc900d99f59bf72/templates/codex/skills/graph/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "autoresearch",
+      "url": "https://github.com/sderosiaux/claudecode-autoresearch/blob/c5fca23f7beab20d4eed65d796747116e458c51c/skills/create/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "skillopt",
+      "url": "https://github.com/microsoft/SkillOpt/blob/01e41dbcdf9ea6e20d6428c152c14178bd1c80f3/plugins/codex/skills/skillopt-sleep/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "glrecon",
+      "url": "https://github.com/anthropics/financial-services/blob/60565064557ca77b12f62aa7877f365d111c129d/plugins/agent-plugins/gl-reconciler/skills/gl-recon/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "apicontract",
+      "url": "https://github.com/shafibabar/SDLC-Artifact-Factory/blob/53af4ce5a79c5fe9b255c5a6c4d26ebbfb29be9d/skills/api-contract-design/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "abtest",
+      "url": "https://github.com/Uxcel-Lab/product-skills/blob/5007cd0241ccaa51ae2e4681f9618912dc10e239/pm/processes/experimentation-ab/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "metricdiag",
+      "url": "https://github.com/openai/plugins/blob/b767f8fa3be1a22b093127dd59956c91ecffca9d/plugins/data-analytics/skills/metric-diagnostics/SKILL.md",
+      "detail": "engineering/sources.json"
+    },
+    {
+      "source_id": "claude-native",
+      "url": "https://code.claude.com/docs/en/skills#run-and-verify-your-app",
+      "detail": "engineering/sources.json"
+    }
+  ],
+  "searches": [
+    {
+      "skill": "agent-readiness",
+      "query": "Claude Code Codex skill agent readiness repository audit AGENTS skills",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "app-verifier",
+      "query": "Claude Code Codex skill app verification browser testing webapp testing",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "encode-correction",
+      "query": "Claude Code skill encode correction learning repeated mistakes architecture",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "find-bug-variants",
+      "query": "Claude Code skill variant analysis find bug variants trailofbits",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "find-docs",
+      "query": "Claude Code Codex skill exact version documentation retrieval context7 find-docs github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "graph-engineering",
+      "query": "Claude Code Codex skill graph engineering dependency impact graph codegraph github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "loop-engineering",
+      "query": "Claude Code skill experiment improvement loop benchmark optimization github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "postgres-investigate",
+      "query": "Claude Code Codex PostgreSQL investigation query plan skill github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "reconcile-metric",
+      "query": "Claude Code Codex skill reconcile metric dashboard aggregate data quality github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "review-integration",
+      "query": "Claude Code skill API integration contract review frontend backend github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "review-source",
+      "query": "Claude Code Codex source code audit review skill github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "security-audit",
+      "query": "Claude Code Codex security audit threat modeling skills trailofbits github",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "simplify-code",
+      "query": "site:github.com \"SKILL.md\" \"simplify\" \"Claude\"",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "to-spec",
+      "query": "site:github.com \"SKILL.md\" \"spec\" \"mattpocock\"",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "tune-tests",
+      "query": "site:github.com \"skills\" \"test\" \"mutation\" \"Claude\"",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "codebase-metrics",
+      "query": "site:github.com \"skill\" \"codebase\" \"quality\" \"rubric\"",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    },
+    {
+      "skill": "compare-experiments",
+      "query": "site:github.com \"skill\" \"paired\" \"experiment\" \"benchmark\"",
+      "result": "Executed live web search 2026-11-04. Primary candidates followed and bounded inspection recorded in alternatives/source ledger; no independent comparative quality result established."
+    }
+  ],
+  "coverage": {
+    "assigned": 17,
+    "entrypoints_read": 17,
+    "tailored_queries_recorded": 17,
+    "skills_with_two_comparators": 17,
+    "note": "Some comparators are adjacent procedures or native/tool capabilities, explicitly identified as non-equivalent. Two direct competing skills were not found for every niche.",
+    "implementation_trials": "NOT RUN",
+    "installed_selection": "NOT RUN",
+    "no_skill_controls": "NOT RUN",
+    "pending_entrypoint_diffs_reviewed": [
+      "encode-correction",
+      "find-bug-variants",
+      "loop-engineering",
+      "reconcile-metric",
+      "review-integration",
+      "simplify-code",
+      "to-spec",
+      "tune-tests",
+      "codebase-metrics"
+    ],
+    "not_reviewed": "Full external repositories, all linked references, runtime tools/models/services, and noncatalog installed/vendor skills."
+  },
+  "status": "complete, parent-integrated assessment"
+}

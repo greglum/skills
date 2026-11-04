@@ -1,0 +1,45 @@
+{
+  "reviewer": "greenfield_workflow",
+  "lane": "engineering",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "findings": [
+    {
+      "id": "WF-ENG-01",
+      "severity": "P3",
+      "file": "docs/research/2026-11-04-greenfield/engineering.md",
+      "line": 51,
+      "claim": "The source ledger is formatted as a table, but blank lines separate its header, delimiter and every row.",
+      "evidence": "engineering.md:51 is the header;52 is blank;53 is the delimiter;54 is blank. GitHub-flavored Markdown table rows must be contiguous, so this renders as disconnected prose rather than the intended comparison ledger.",
+      "correction": "Remove blank lines within the source table, including between header and delimiter. Keep the blank line before and after the complete table."
+    }
+  ],
+  "verdict": "APPROVE_WITH_NITS",
+  "coverage": {
+    "cards_read": 17,
+    "cards_expected": 17,
+    "card_completeness": "PASS: each has query, local evidence, alternatives, Greenfield proposal, decision, counterargument, preservation, acceptance, next action and pending-work note.",
+    "entry_hashes": "PASS: all17 entry hashes match the pinned selected source.",
+    "local_locator_existence": "PASS: all cited local files and line numbers exist. This is separate from semantic citation review.",
+    "local_semantic_spot_checks": [
+      "app-verifier entrypoint and record shape",
+      "codebase-metrics entrypoint and scorer validation/denominator path",
+      "review-integration wire-contract and authority boundary",
+      "graph-engineering evidence tool hashing and reverse impact",
+      "review-source distinction from current PR/diff scope"
+    ],
+    "primary_source_spot_checks": [
+      "Anthropic webapp-testing entrypoint and with_server.py port polling/cleanup",
+      "Trail of Bits variant-analysis entrypoint/resources and CC-BY-SA license header",
+      "Previously inspected Superpowers requesting-code-review exact-SHA handoff",
+      "Native platform claims treated as documented behavior, not verified installed state; parent independently owns current platform verification"
+    ],
+    "not_run": [
+      "Upstream tools",
+      "Native host invocation or adapter experiment",
+      "Blinded baseline/candidate/no-skill trials",
+      "Runtime performance, live database or security probing",
+      "Any source migration, removal or installation"
+    ],
+    "limits": "This is an independent architectural/evidence challenge with complete card reading and targeted source checks, not exhaustive rereading of all27 upstream sources."
+  }
+}

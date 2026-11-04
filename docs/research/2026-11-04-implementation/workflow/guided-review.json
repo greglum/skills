@@ -1,0 +1,30 @@
+{
+  "skill": "guided-review",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/guided-review/SKILL.md:19-53",
+    "skills/guided-review/SKILL.md:55-103",
+    "skills/guided-review/references/guide-format.md:1-62"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/guided-review/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    },
+    {
+      "command": "synthetic native Git read probe",
+      "status": "PASS",
+      "scope": "unsafe control executed configured program; hardened reads did not, index unchanged"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Hardened the existing non-mutating Git scope collection. A new HTML renderer remains unsupported without a repeated requested consumer.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

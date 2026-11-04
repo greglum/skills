@@ -1,0 +1,221 @@
+{
+  "lane": "workflow",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "observed_at": "2026-11-04",
+  "scope": "Assessment only of 17 assigned catalog skills; recommendations are not implementations or deletion decisions.",
+  "skills": [
+    {
+      "skill": "acp",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/acp.json",
+      "report_file": "workflow/acp.md",
+      "queries": [
+        "Claude Code Codex skill commit push pull request commit-commands github"
+      ]
+    },
+    {
+      "skill": "analyze-agent-history",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_file": "workflow/analyze-agent-history.json",
+      "report_file": "workflow/analyze-agent-history.md",
+      "queries": [
+        "Claude Code Codex skill analyze agent history transcripts corrections github"
+      ],
+      "initial_decision": "rebuild",
+      "review_resolution": "CW1 accepted"
+    },
+    {
+      "skill": "continue-pr",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/continue-pr.json",
+      "report_file": "workflow/continue-pr.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"pull request\" \"resume\""
+      ]
+    },
+    {
+      "skill": "create-pr",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/create-pr.json",
+      "report_file": "workflow/create-pr.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"create-pr\" \"fork\""
+      ]
+    },
+    {
+      "skill": "docs-sync",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_file": "workflow/docs-sync.json",
+      "report_file": "workflow/docs-sync.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"docs-sync\""
+      ]
+    },
+    {
+      "skill": "global-code-review",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_file": "workflow/global-code-review.json",
+      "report_file": "workflow/global-code-review.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"global-code-review\" standards"
+      ]
+    },
+    {
+      "skill": "guided-review",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_file": "workflow/guided-review.json",
+      "report_file": "workflow/guided-review.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"guided-review\""
+      ]
+    },
+    {
+      "skill": "harden-skill",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail_file": "workflow/harden-skill.json",
+      "report_file": "workflow/harden-skill.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"skill-creator\" evals benchmark"
+      ]
+    },
+    {
+      "skill": "monitor-pr",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/monitor-pr.json",
+      "report_file": "workflow/monitor-pr.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"monitor\" \"pull request\" CI"
+      ]
+    },
+    {
+      "skill": "plan-pr-stack",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/plan-pr-stack.json",
+      "report_file": "workflow/plan-pr-stack.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"stack\" \"dependencies\" pull requests"
+      ]
+    },
+    {
+      "skill": "refresh-worktrees",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/refresh-worktrees.json",
+      "report_file": "workflow/refresh-worktrees.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"worktrees\" \"refresh\""
+      ]
+    },
+    {
+      "skill": "repository-cleanup",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_file": "workflow/repository-cleanup.json",
+      "report_file": "workflow/repository-cleanup.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"cleanup\" \"worktrees\""
+      ]
+    },
+    {
+      "skill": "review-pending-changes",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_file": "workflow/review-pending-changes.json",
+      "report_file": "workflow/review-pending-changes.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"review\" \"uncommitted\""
+      ]
+    },
+    {
+      "skill": "review-pr",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_file": "workflow/review-pr.json",
+      "report_file": "workflow/review-pr.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"review-pr\""
+      ]
+    },
+    {
+      "skill": "review-recent-commits",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_file": "workflow/review-recent-commits.json",
+      "report_file": "workflow/review-recent-commits.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"review\" \"recent commits\""
+      ]
+    },
+    {
+      "skill": "skill-research",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_file": "workflow/skill-research.json",
+      "report_file": "workflow/skill-research.md",
+      "queries": [
+        "site:github.com Claude Codex skill research skills catalog evaluate alternatives"
+      ]
+    },
+    {
+      "skill": "extract-documents",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail_file": "workflow/extract-documents.json",
+      "report_file": "workflow/extract-documents.md",
+      "queries": [
+        "site:github.com \"SKILL.md\" \"extract\" \"MarkItDown\""
+      ]
+    }
+  ],
+  "coverage": {
+    "assigned": 17,
+    "assessed": 17,
+    "tailored_searches": 17,
+    "unique_primary_source_chains": 15,
+    "runtime_trials": "NOT RUN",
+    "behavioral_comparison": "NOT RUN",
+    "installed_skill_discovery": "NOT RUN",
+    "source_review": "All17 local SKILL.md files read completely; bounded relevant references and implementation sections inspected; primary source coverage listed per source.",
+    "excluded_pending_work": "Compared both selected baseline versus installed checkout and installed git diff HEAD to distinguish pending edits from merged-base drift. No pending work adopted.",
+    "limits": [
+      "Search is a dated bounded survey, not proof of a globally latest or best skill.",
+      "Repository head dates pin what was inspected; they do not imply each skill changed on that date.",
+      "Source existence does not prove reliability, privacy, safety, speed or comparative model performance."
+    ],
+    "decision_counts": {
+      "keep": 4,
+      "refine": 11,
+      "rebuild": 2
+    }
+  },
+  "sources_file": "workflow/sources.json",
+  "searches_file": "workflow/searches.json",
+  "status": "complete, parent-integrated assessment"
+}

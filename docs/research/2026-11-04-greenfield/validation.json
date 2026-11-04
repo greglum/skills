@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "scope": "artifact consistency and source preservation only",
+  "skills": 51,
+  "tailored_queries": 51,
+  "alternative_comparisons": 105,
+  "lane_source_records": 56,
+  "decision_counts": {
+    "refine": 30,
+    "rebuild": 6,
+    "keep": 15
+  },
+  "files_checked": 138,
+  "artifact_sha256_excluding_receipt": "ead9a77f030554dcb4ef87302b96448cc8bc9d15e1be3badedd968a502032ed2",
+  "errors": [],
+  "upstream_runtime": "NOT RUN",
+  "native_selection": "NOT RUN",
+  "paired_task_benefit": "NOT RUN",
+  "skill_source_edits": "NONE",
+  "publication": "LOCAL ONLY",
+  "catalog_verification": {
+    "command": "sh scripts/verify.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "scope": "catalog and all discovered bundled suites; no skill/script source changed"
+  },
+  "catalog_checker_final": {
+    "status": "PASS",
+    "skills": 51,
+    "errors": 0
+  },
+  "snapshot_secret_scan": {
+    "command": "gitleaks dir . --redact --no-banner",
+    "status": "PASS",
+    "exit_code": 0,
+    "result": "no leaks found in scanned snapshot"
+  },
+  "public_archive_boundary": "PASS: existing research export-ignore applies",
+  "tracked_skill_and_script_changes": "NONE",
+  "review_completion": "all three lane cross-reviews, method review, rebuild skepticism and final synthesis/master reviews complete"
+}

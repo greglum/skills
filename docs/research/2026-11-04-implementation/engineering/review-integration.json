@@ -1,0 +1,27 @@
+{
+  "skill": "review-integration",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Pending authority clarification prevents audit from executing code/live APIs. Added a compact schema/serializer-client-consumer ledger using existing contract tests/captures, with source/capture/runtime evidence separated.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/review-integration/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Pending authority clarification prevents audit from executing code/live APIs. Added a compact schema/serializer-client-consumer ledger using existing contract tests/captures, with source/capture/runtime evidence separated.",
+  "next_action": "Evaluate the shorter boundary-ledger output on a supplied wire contract; no schema migration implied."
+}

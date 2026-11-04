@@ -1,0 +1,25 @@
+{
+  "skill": "agent-readiness",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Current steps1-5 already bind current revision, native commands, cold setup, observed checks, one integrator and no generic score. The proposed collector requires an actual project, not another global scanner.",
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current steps1-5 already bind current revision, native commands, cold setup, observed checks, one integrator and no generic score. The proposed collector requires an actual project, not another global scanner.",
+  "next_action": "Keep repository-native collectors; add an adapter only for repeated discovered need."
+}

@@ -1,0 +1,25 @@
+{
+  "skill": "postgres-investigate",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Current three conditional collectors already capture engine/pooler version, caller/tenant semantics, EXPLAIN effects and equivalent outcomes before latency. No database/project supplied to justify reusable SQL.",
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current three conditional collectors already capture engine/pooler version, caller/tenant semantics, EXPLAIN effects and equivalent outcomes before latency. No database/project supplied to justify reusable SQL.",
+  "next_action": "Keep database diagnosis source-grounded; create a project collector only for a repeated authorized target."
+}

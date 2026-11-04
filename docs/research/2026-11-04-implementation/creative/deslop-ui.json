@@ -1,0 +1,24 @@
+{
+  "skill": "deslop-ui",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/deslop-ui/SKILL.md:31",
+    "skills/deslop-ui/SKILL.md:44",
+    "skills/deslop-ui/scripts/ui-tells.sh:1"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Current rendered pass already consumes fit-surface structured geometry conditionally and adjudicates scanner hits against design authority. A new cross-skill schema/detector is not justified without an actual consumer/fixture.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

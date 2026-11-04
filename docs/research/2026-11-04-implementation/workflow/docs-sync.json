@@ -1,0 +1,25 @@
+{
+  "skill": "docs-sync",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/docs-sync/SKILL.md:18-37",
+    "skills/docs-sync/SKILL.md:39-60",
+    "skills/docs-sync/SKILL.md:62-88"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/docs-sync/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Declared execution fallback and reused the existing coverage record as a bounded claim/evidence view, avoiding a new index.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

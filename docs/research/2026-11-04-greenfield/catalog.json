@@ -1,0 +1,521 @@
+{
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "observed_at": "2026-11-04",
+  "decisions": {
+    "refine": 30,
+    "keep": 15,
+    "rebuild": 6
+  },
+  "skills": [
+    {
+      "skill": "acp",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/acp.md",
+      "detail": "workflow/acp.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "agent-readiness",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "engineering/agent-readiness.md",
+      "detail": "engineering/agent-readiness.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "analyze-agent-history",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "workflow/analyze-agent-history.md",
+      "detail": "workflow/analyze-agent-history.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "animate",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/animate.md",
+      "detail": "creative/animate.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "app-verifier",
+      "lane": "engineering",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "engineering/app-verifier.md",
+      "detail": "engineering/app-verifier.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "codebase-metrics",
+      "lane": "engineering",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "engineering/codebase-metrics.md",
+      "detail": "engineering/codebase-metrics.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "compare-experiments",
+      "lane": "engineering",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/compare-experiments.md",
+      "detail": "engineering/compare-experiments.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "content-marketing",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "creative/content-marketing.md",
+      "detail": "creative/content-marketing.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "continue-pr",
+      "lane": "workflow",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/continue-pr.md",
+      "detail": "workflow/continue-pr.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "create-pr",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/create-pr.md",
+      "detail": "workflow/create-pr.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "deslop",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/deslop.md",
+      "detail": "creative/deslop.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "deslop-ui",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "creative/deslop-ui.md",
+      "detail": "creative/deslop-ui.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "diagram-design",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "creative/diagram-design.md",
+      "detail": "creative/diagram-design.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "distribution-draft",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "creative/distribution-draft.md",
+      "detail": "creative/distribution-draft.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "docs-sync",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "workflow/docs-sync.md",
+      "detail": "workflow/docs-sync.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "encode-correction",
+      "lane": "engineering",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/encode-correction.md",
+      "detail": "engineering/encode-correction.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "extract-documents",
+      "lane": "workflow",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "workflow/extract-documents.md",
+      "detail": "workflow/extract-documents.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/find-animation-opportunities.md",
+      "detail": "creative/find-animation-opportunities.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "find-bug-variants",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "engineering/find-bug-variants.md",
+      "detail": "engineering/find-bug-variants.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "find-docs",
+      "lane": "engineering",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/find-docs.md",
+      "detail": "engineering/find-docs.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "fit-surface",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "creative/fit-surface.md",
+      "detail": "creative/fit-surface.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "global-code-review",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "workflow/global-code-review.md",
+      "detail": "workflow/global-code-review.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "graph-engineering",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "engineering/graph-engineering.md",
+      "detail": "engineering/graph-engineering.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "guided-review",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "workflow/guided-review.md",
+      "detail": "workflow/guided-review.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "harden-skill",
+      "lane": "workflow",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "workflow/harden-skill.md",
+      "detail": "workflow/harden-skill.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "loop-engineering",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "engineering/loop-engineering.md",
+      "detail": "engineering/loop-engineering.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "monitor-pr",
+      "lane": "workflow",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/monitor-pr.md",
+      "detail": "workflow/monitor-pr.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "motion-film",
+      "lane": "creative",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "creative/motion-film.md",
+      "detail": "creative/motion-film.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "plan-pr-stack",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/plan-pr-stack.md",
+      "detail": "workflow/plan-pr-stack.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "polish-animations",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "creative/polish-animations.md",
+      "detail": "creative/polish-animations.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "postgres-investigate",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/postgres-investigate.md",
+      "detail": "engineering/postgres-investigate.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "reconcile-metric",
+      "lane": "engineering",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/reconcile-metric.md",
+      "detail": "engineering/reconcile-metric.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "refresh-worktrees",
+      "lane": "workflow",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/refresh-worktrees.md",
+      "detail": "workflow/refresh-worktrees.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "repository-cleanup",
+      "lane": "workflow",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "workflow/repository-cleanup.md",
+      "detail": "workflow/repository-cleanup.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "repurpose-long-video",
+      "lane": "creative",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "creative/repurpose-long-video.md",
+      "detail": "creative/repurpose-long-video.json",
+      "parent_stage": "bounded pilot only"
+    },
+    {
+      "skill": "review-animations",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/review-animations.md",
+      "detail": "creative/review-animations.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "review-integration",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "engineering/review-integration.md",
+      "detail": "engineering/review-integration.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "review-pending-changes",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "workflow/review-pending-changes.md",
+      "detail": "workflow/review-pending-changes.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "review-pr",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "workflow/review-pr.md",
+      "detail": "workflow/review-pr.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "review-recent-commits",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "workflow/review-recent-commits.md",
+      "detail": "workflow/review-recent-commits.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "review-source",
+      "lane": "engineering",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "engineering/review-source.md",
+      "detail": "engineering/review-source.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "security-audit",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "engineering/security-audit.md",
+      "detail": "engineering/security-audit.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "simplify-code",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "card": "engineering/simplify-code.md",
+      "detail": "engineering/simplify-code.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "skill-research",
+      "lane": "workflow",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "workflow/skill-research.md",
+      "detail": "workflow/skill-research.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "social-research",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/social-research.md",
+      "detail": "creative/social-research.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "system-anatomy",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "creative/system-anatomy.md",
+      "detail": "creative/system-anatomy.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "thumbnail-production",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "card": "creative/thumbnail-production.md",
+      "detail": "creative/thumbnail-production.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "to-spec",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "engineering/to-spec.md",
+      "detail": "engineering/to-spec.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "tune-tests",
+      "lane": "engineering",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "engineering/tune-tests.md",
+      "detail": "engineering/tune-tests.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "ui-motion",
+      "lane": "creative",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "card": "creative/ui-motion.md",
+      "detail": "creative/ui-motion.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    },
+    {
+      "skill": "web-app-design",
+      "lane": "creative",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "card": "creative/web-app-design.md",
+      "detail": "creative/web-app-design.json",
+      "parent_stage": "preserve and validate proposed refinement"
+    }
+  ]
+}

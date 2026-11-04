@@ -1,0 +1,26 @@
+{
+  "skill": "social-research",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/social-research/SKILL.md:18",
+    "skills/social-research/SKILL.md:64",
+    "skills/social-research/scripts/lift.py:121"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/social-research/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Adopted routine-assumption handling and made quantitative-only/listening-only collection independently skippable within one record.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

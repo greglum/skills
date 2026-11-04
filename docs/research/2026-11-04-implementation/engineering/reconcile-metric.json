@@ -1,0 +1,27 @@
+{
+  "skill": "reconcile-metric",
+  "assessment_recommendation": "keep",
+  "validation_evidence": "Existing residual/definition/grain method is narrower than generic driver diagnosis. Ported compatibility metadata clarifies exports, completeness and missing definitions without live setup.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/reconcile-metric/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Existing residual/definition/grain method is narrower than generic driver diagnosis. Ported compatibility metadata clarifies exports, completeness and missing definitions without live setup.",
+  "next_action": "Any recurring query/check belongs to the actual project; no connector or live-data claim."
+}

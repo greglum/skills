@@ -1,0 +1,30 @@
+{
+  "skill": "compare-experiments",
+  "assessment_recommendation": "keep",
+  "validation_evidence": "Current source and7 tests preserve explicit supplied pairs, failures, frozen selection and inconclusive results. Alternatives are runners/product A/B guidance, not a narrow analyzer replacement.",
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    },
+    {
+      "command": "python3 -m unittest discover -q -s skills/compare-experiments/scripts -p 'test_*.py'",
+      "status": "PASS",
+      "scope": "7 existing analyzer preservation tests"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current source and7 tests preserve explicit supplied pairs, failures, frozen selection and inconclusive results. Alternatives are runners/product A/B guidance, not a narrow analyzer replacement.",
+  "next_action": "Retain descriptive analyzer; consider statistical inference only for a concrete independent decision."
+}

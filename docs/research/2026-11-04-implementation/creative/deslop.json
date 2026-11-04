@@ -1,0 +1,24 @@
+{
+  "skill": "deslop",
+  "assessment_recommendation": "keep",
+  "validation_evidence": [
+    "skills/deslop/SKILL.md:12",
+    "skills/deslop/SKILL.md:33",
+    "skills/deslop/scripts/tells.sh:1"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Current prose owner already preserves facts, code spans, commands and placeholders with optional helper fallbacks. External checklist freshness does not establish a needed replacement.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

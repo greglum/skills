@@ -1,0 +1,27 @@
+{
+  "skill": "to-spec",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Ported the pending Decision Budget correction and removed its generic bank story example. Routine naming/internal structure no longer demand another owner decision; material product/authority/contract decisions remain explicit.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/to-spec/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Ported the pending Decision Budget correction and removed its generic bank story example. Routine naming/internal structure no longer demand another owner decision; material product/authority/contract decisions remain explicit.",
+  "next_action": "Retain risk-scaled stories and publication target/authority; no further template overhaul needed."
+}

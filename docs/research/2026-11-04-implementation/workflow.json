@@ -1,0 +1,186 @@
+{
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "branch": "implementation/greenfield-workflow-20261104",
+  "integration_owner": "/root",
+  "owned_skills": [
+    "acp",
+    "analyze-agent-history",
+    "continue-pr",
+    "create-pr",
+    "docs-sync",
+    "global-code-review",
+    "guided-review",
+    "harden-skill",
+    "monitor-pr",
+    "plan-pr-stack",
+    "refresh-worktrees",
+    "repository-cleanup",
+    "review-pending-changes",
+    "review-pr",
+    "review-recent-commits",
+    "skill-research",
+    "extract-documents"
+  ],
+  "source_checkouts_preserved": true,
+  "code_origin": "original helpers/tests; selected pending owned patches adopted only after inspection",
+  "publication": "none by worker",
+  "changed_allowlist": [
+    "skills/acp/SKILL.md",
+    "skills/create-pr/SKILL.md",
+    "skills/docs-sync/SKILL.md",
+    "skills/extract-documents/SKILL.md",
+    "skills/global-code-review/SKILL.md",
+    "skills/guided-review/SKILL.md",
+    "skills/harden-skill/SKILL.md",
+    "skills/harden-skill/references/evaluation.md",
+    "skills/repository-cleanup/scripts/inventory.py",
+    "skills/repository-cleanup/scripts/test_inventory.py",
+    "skills/review-pending-changes/SKILL.md",
+    "skills/review-pr/SKILL.md",
+    "skills/review-pr/references/checklist.md",
+    "skills/review-recent-commits/SKILL.md",
+    "skills/review-recent-commits/references/inspection.md",
+    "skills/skill-research/SKILL.md",
+    "skills/skill-research/references/source-intake.md",
+    "skills/skill-research/references/url-assessment.md",
+    "skills/extract-documents/references/manifest-check.md",
+    "skills/extract-documents/scripts/check_manifest.py",
+    "skills/extract-documents/scripts/test_check_manifest.py",
+    "skills/harden-skill/references/native-receipts.md",
+    "skills/harden-skill/scripts/import_codex_receipt.py",
+    "skills/harden-skill/scripts/test_import_codex_receipt.py",
+    "skills/skill-research/references/x-recovery.md",
+    "skills/skill-research/scripts/recover_x.py",
+    "skills/skill-research/scripts/test_recover_x.py"
+  ],
+  "proof_files": [
+    "/tmp/workflow-owned-test-results.json",
+    "/tmp/workflow-safe-git-proof.json",
+    "/tmp/workflow-x-live.json"
+  ],
+  "limits": [
+    "No installed native runner or blind control trial was run",
+    "Document checker covers prepared local bundle accounting, not semantic fidelity",
+    "Codex importer records selected completed-turn metrics and never establishes evaluation acceptance",
+    "No history format or live planning adapter invented without selected need"
+  ],
+  "frozen": true,
+  "content_hashes": {
+    "skills/acp/SKILL.md": "fb01e82ab65ff62054b7d3ec7c84835a9f33264de265699b332c94529ce25327",
+    "skills/create-pr/SKILL.md": "b71b3eef50a270b18b9d957d4859d42e51a86fc58ff016128779eb27c93b39b1",
+    "skills/docs-sync/SKILL.md": "7a248f6fe333abc0a51300f0534db53830626ff76394116ba3b416ee60e0c4ad",
+    "skills/extract-documents/SKILL.md": "6b86f9224a0dba9dfa23866ab7b2bf30920e61c305faad591fafac1ee600684d",
+    "skills/global-code-review/SKILL.md": "cb07bf2d5c51a922fc06aeb862905b1c4cd1020f31b9fc1b970619f3cde323da",
+    "skills/guided-review/SKILL.md": "fec6426e2cdc06a1dd82a49fbf0a02b93204fdb381f1f55d049655c056d7cffe",
+    "skills/harden-skill/SKILL.md": "8a5f06e880b9ea86a9591449e4758980055bf4f3c71e90a38a3f044d6fcdd9a9",
+    "skills/harden-skill/references/evaluation.md": "83aad2b8d312d2ed126bf4a8c5205e646a5869459bd982f13c1bfb55ab5ef9d3",
+    "skills/repository-cleanup/scripts/inventory.py": "64a41848e4b9bb5b406b4c20139641040b2af38b85a917ab8ac374bfae1e2843",
+    "skills/repository-cleanup/scripts/test_inventory.py": "ec55d4f982095f17a5aef78b29bdbcf5e634c39c1634849d75260b2500c3c8e4",
+    "skills/review-pending-changes/SKILL.md": "8f194770cf6f19dcc30ef3ccc594477508bb408e0d971a2582f845660c2682ec",
+    "skills/review-pr/SKILL.md": "d10169ec03af6118c75ce8eabcdde121aa78642e46f23982ec85330f6ee71492",
+    "skills/review-pr/references/checklist.md": "b4bf5ad00b3f73c18398f5b1c16e8d7f5fceb3db62b67d1f099e98a9d5fdbeba",
+    "skills/review-recent-commits/SKILL.md": "6631e25f564bb41d5234a8d885c0b49c90429c7afca83940b62a0ab4bb7f48fe",
+    "skills/review-recent-commits/references/inspection.md": "b014bdba9eeeef1db29a6331ae10392bbef92a4ad3a510a731fa5aa5a04976b5",
+    "skills/skill-research/SKILL.md": "eb6db0512086eb95c37ac098eb553d2512f2b559435e0a697cb9ae1535fe09e2",
+    "skills/skill-research/references/source-intake.md": "15799ff3eed0a032f51d7a992b86a4ac5ffa73c0e12e5fce01a3f21ce83d57d5",
+    "skills/skill-research/references/url-assessment.md": "d387ed238e9afe7e8846bd3b7f243da2e19b7ef76f99c6d64f28f7aa4b4f514a",
+    "skills/extract-documents/references/manifest-check.md": "5470c5bfb1d1e7c6a221bc8203d77783c6e6ceecd8dd13a886b52d22feadccfe",
+    "skills/extract-documents/scripts/check_manifest.py": "3ee9b2ac594b14ba11f0248bca58a2208d8b583b95477739185d3dbd490144de",
+    "skills/extract-documents/scripts/test_check_manifest.py": "5248e90de2b64335b34b2aef04beeb1acc7bc2a98625a2b723d578a8503007ea",
+    "skills/harden-skill/references/native-receipts.md": "faf2d1fbc3fedd572698df2201b9336dc4daa3e21e1bccbe46a31abe494caca4",
+    "skills/harden-skill/scripts/import_codex_receipt.py": "2482169d5ca22fb41138b8fd6c3f965d176e313ecfb0070d3190d4b4648534c8",
+    "skills/harden-skill/scripts/test_import_codex_receipt.py": "e0ded1826654fb72722449e65a32ba3f28d38508795c228fee1134054a212fc8",
+    "skills/skill-research/references/x-recovery.md": "0d522accdb2806fdd1276ac7b61ffa239f03147ffda7d4e689acde23538a067d",
+    "skills/skill-research/scripts/recover_x.py": "33d6cc0a1f246b46c1f36e4ce2ec18905e3459e149060e8d7579d92891edb647",
+    "skills/skill-research/scripts/test_recover_x.py": "c766c3c9f72e92f0d4162cd66c940db49336733744d52e3df2ed168285e23de5"
+  },
+  "records": [
+    {
+      "skill": "acp",
+      "disposition": "implemented",
+      "detail": "workflow/acp.json"
+    },
+    {
+      "skill": "analyze-agent-history",
+      "disposition": "deferred",
+      "detail": "workflow/analyze-agent-history.json"
+    },
+    {
+      "skill": "continue-pr",
+      "disposition": "already-covered",
+      "detail": "workflow/continue-pr.json"
+    },
+    {
+      "skill": "create-pr",
+      "disposition": "implemented",
+      "detail": "workflow/create-pr.json"
+    },
+    {
+      "skill": "docs-sync",
+      "disposition": "implemented",
+      "detail": "workflow/docs-sync.json"
+    },
+    {
+      "skill": "global-code-review",
+      "disposition": "implemented",
+      "detail": "workflow/global-code-review.json"
+    },
+    {
+      "skill": "guided-review",
+      "disposition": "implemented",
+      "detail": "workflow/guided-review.json"
+    },
+    {
+      "skill": "harden-skill",
+      "disposition": "implemented",
+      "detail": "workflow/harden-skill.json"
+    },
+    {
+      "skill": "monitor-pr",
+      "disposition": "already-covered",
+      "detail": "workflow/monitor-pr.json"
+    },
+    {
+      "skill": "plan-pr-stack",
+      "disposition": "deferred",
+      "detail": "workflow/plan-pr-stack.json"
+    },
+    {
+      "skill": "refresh-worktrees",
+      "disposition": "already-covered",
+      "detail": "workflow/refresh-worktrees.json"
+    },
+    {
+      "skill": "repository-cleanup",
+      "disposition": "implemented",
+      "detail": "workflow/repository-cleanup.json"
+    },
+    {
+      "skill": "review-pending-changes",
+      "disposition": "implemented",
+      "detail": "workflow/review-pending-changes.json"
+    },
+    {
+      "skill": "review-pr",
+      "disposition": "implemented",
+      "detail": "workflow/review-pr.json"
+    },
+    {
+      "skill": "review-recent-commits",
+      "disposition": "implemented",
+      "detail": "workflow/review-recent-commits.json"
+    },
+    {
+      "skill": "skill-research",
+      "disposition": "implemented",
+      "detail": "workflow/skill-research.json"
+    },
+    {
+      "skill": "extract-documents",
+      "disposition": "implemented",
+      "detail": "workflow/extract-documents.json"
+    }
+  ],
+  "stage": "initial frozen handoff; reviewer corrections recorded separately",
+  "path_note": "Task-owned local paths normalized; raw receipts/logs remain in the external task record."
+}

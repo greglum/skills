@@ -1,0 +1,25 @@
+{
+  "skill": "acp",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/acp/SKILL.md:27-43",
+    "skills/acp/SKILL.md:57-98",
+    "skills/acp/references/staging.md:9-24"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/acp/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Adopted reviewed existing evidence-reuse clarification; exact destination, staged preservation and commit ownership remain.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

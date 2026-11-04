@@ -1,0 +1,27 @@
+{
+  "skill": "loop-engineering",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Current loop already freezes contracts and confirms composition without a scheduler. Added collector/runner artifact and failure disclosure plus pending-compatible prerequisites. Unrelated pending Harness2/full-access recipe was not adopted.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/loop-engineering/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Current loop already freezes contracts and confirms composition without a scheduler. Added collector/runner artifact and failure disclosure plus pending-compatible prerequisites. Unrelated pending Harness2/full-access recipe was not adopted.",
+  "next_action": "A runner still needs a selected project and execution contract; do not add a catalog scheduler."
+}

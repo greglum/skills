@@ -1,0 +1,27 @@
+{
+  "skill": "plan-pr-stack",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/plan-pr-stack/SKILL.md:10-34",
+    "skills/plan-pr-stack/scripts/plan_stack.py:52-144"
+  ],
+  "disposition": "deferred",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/plan-pr-stack/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Planner already consumes an identity-bound snapshot and separates ancestry/order/readiness. No repeated live-collection need or selected PR set justifies a new collector; existing planner tests pass.",
+  "next_action": "Revalidate the concrete demand/fixture before extending machinery"
+}

@@ -1,0 +1,532 @@
+{
+  "lane": "creative",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "status": "complete, parent-integrated assessment",
+  "skills": [
+    {
+      "skill": "animate",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/animate.md",
+      "detail_json": "creative/animate.json",
+      "source_ids": [
+        "emilkowalski",
+        "pbakaus"
+      ]
+    },
+    {
+      "skill": "content-marketing",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_markdown": "creative/content-marketing.md",
+      "detail_json": "creative/content-marketing.json",
+      "source_ids": [
+        "coreyhaines31",
+        "rampstackco"
+      ]
+    },
+    {
+      "skill": "deslop",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/deslop.md",
+      "detail_json": "creative/deslop.json",
+      "source_ids": [
+        "blader",
+        "pbakaus"
+      ]
+    },
+    {
+      "skill": "deslop-ui",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail_markdown": "creative/deslop-ui.md",
+      "detail_json": "creative/deslop-ui.json",
+      "source_ids": [
+        "pbakaus",
+        "anthropics"
+      ]
+    },
+    {
+      "skill": "diagram-design",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_markdown": "creative/diagram-design.md",
+      "detail_json": "creative/diagram-design.json",
+      "source_ids": [
+        "ddkbs",
+        "wheresryan22"
+      ]
+    },
+    {
+      "skill": "distribution-draft",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_markdown": "creative/distribution-draft.md",
+      "detail_json": "creative/distribution-draft.json",
+      "source_ids": [
+        "socialpostai",
+        "sergebulaev"
+      ]
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/find-animation-opportunities.md",
+      "detail_json": "creative/find-animation-opportunities.json",
+      "source_ids": [
+        "emilkowalski",
+        "pbakaus"
+      ]
+    },
+    {
+      "skill": "fit-surface",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_markdown": "creative/fit-surface.md",
+      "detail_json": "creative/fit-surface.json",
+      "source_ids": [
+        "pbakaus",
+        "rampstackco"
+      ]
+    },
+    {
+      "skill": "motion-film",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail_markdown": "creative/motion-film.md",
+      "detail_json": "creative/motion-film.json",
+      "source_ids": [
+        "salomonmuriel",
+        "unclejobs-ai"
+      ]
+    },
+    {
+      "skill": "polish-animations",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "medium",
+      "detail_markdown": "creative/polish-animations.md",
+      "detail_json": "creative/polish-animations.json",
+      "source_ids": [
+        "emilkowalski",
+        "pbakaus"
+      ],
+      "initial_decision": "combine",
+      "review_resolution": "Parent: retain/refine before any combination"
+    },
+    {
+      "skill": "repurpose-long-video",
+      "decision": "rebuild",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_markdown": "creative/repurpose-long-video.md",
+      "detail_json": "creative/repurpose-long-video.json",
+      "source_ids": [
+        "hadimousavi79",
+        "salomonmuriel"
+      ]
+    },
+    {
+      "skill": "review-animations",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/review-animations.md",
+      "detail_json": "creative/review-animations.json",
+      "source_ids": [
+        "emilkowalski",
+        "pbakaus"
+      ]
+    },
+    {
+      "skill": "social-research",
+      "decision": "refine",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/social-research.md",
+      "detail_json": "creative/social-research.json",
+      "source_ids": [
+        "coreyhaines31",
+        "sergebulaev"
+      ]
+    },
+    {
+      "skill": "system-anatomy",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_markdown": "creative/system-anatomy.md",
+      "detail_json": "creative/system-anatomy.json",
+      "source_ids": [
+        "wheresryan22",
+        "ddkbs"
+      ]
+    },
+    {
+      "skill": "thumbnail-production",
+      "decision": "keep",
+      "priority": "P2",
+      "confidence": "high",
+      "detail_markdown": "creative/thumbnail-production.md",
+      "detail_json": "creative/thumbnail-production.json",
+      "source_ids": [
+        "sergebulaev",
+        "salomonmuriel"
+      ]
+    },
+    {
+      "skill": "ui-motion",
+      "decision": "keep",
+      "priority": "P1",
+      "confidence": "high",
+      "detail_markdown": "creative/ui-motion.md",
+      "detail_json": "creative/ui-motion.json",
+      "source_ids": [
+        "emilkowalski",
+        "pbakaus"
+      ]
+    },
+    {
+      "skill": "web-app-design",
+      "decision": "refine",
+      "priority": "P1",
+      "confidence": "medium",
+      "detail_markdown": "creative/web-app-design.md",
+      "detail_json": "creative/web-app-design.json",
+      "source_ids": [
+        "anthropics",
+        "oniani1",
+        "pbakaus"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "socialpostai",
+      "url": "https://github.com/SocialPostAI/linkedin-founder-skills/tree/ed74650e97d4c440e371a37ba7b05d9e8b334149",
+      "author": "SocialPostAI",
+      "sha": "ed74650e97d4c440e371a37ba7b05d9e8b334149",
+      "date": "2026-10-09T17:45:27+08:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/founder-voice-profile/SKILL.md:scope and interview/sample/output routing",
+        "skills/linkedin-post-creator/SKILL.md:scope, voice and never-publish section routing",
+        "skills/content-repurposer/SKILL.md:scope, angles and adaptation routing",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "anthropics",
+      "url": "https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5",
+      "author": "anthropics",
+      "sha": "ca45fc496a3436251f191354091d557da31c15b5",
+      "date": "2026-10-28T12:20:38-07:00",
+      "license": "Apache-2.0",
+      "inspected": [
+        "skills/frontend-design/SKILL.md:complete 71-line entrypoint",
+        "skills/frontend-design/LICENSE.txt:Apache-2.0 opening terms"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "blader",
+      "url": "https://github.com/blader/humanizer/tree/0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
+      "author": "blader",
+      "sha": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
+      "date": "2026-10-28T00:17:33-07:00",
+      "license": "MIT",
+      "inspected": [
+        "SKILL.md:1-100",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "coreyhaines31",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/88c79f6528a9347420e57ceb1fff9a60de651768",
+      "author": "coreyhaines31",
+      "sha": "88c79f6528a9347420e57ceb1fff9a60de651768",
+      "date": "2026-10-30T23:28:36Z",
+      "license": "MIT",
+      "inspected": [
+        "skills/content-strategy/SKILL.md:intake, section routing and output headings",
+        "skills/social/SKILL.md:intake, platform/repurposing/listening/analytics section routing",
+        "skills/analytics/SKILL.md:intake and decision-first principles",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "ddkbs",
+      "url": "https://github.com/ddkbs/sketchy/tree/0f45a92b2ee24ee50abb56f4343da479894a970e",
+      "author": "ddkbs",
+      "sha": "0f45a92b2ee24ee50abb56f4343da479894a970e",
+      "date": "2026-11-04T12:40:18+01:00",
+      "license": "MIT",
+      "inspected": [
+        "skill/SKILL.md:1-90",
+        "skill/render.ts:complete validation/build/render path",
+        "src/layout/index.ts:1-90 ELK and geometry planning",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "emilkowalski",
+      "url": "https://github.com/emilkowalski/skills/tree/c8a79627b59d72d764d6ab6f2c87c09a48169833",
+      "author": "emilkowalski",
+      "sha": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+      "date": "2026-11-04T16:04:38+01:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/animate/SKILL.md:1-99",
+        "skills/animation-performance/SKILL.md:1-100",
+        "skills/find-animation-opportunities/SKILL.md:1-50",
+        "skills/improve-animations/SKILL.md:operating posture, plan and invocation sections",
+        "skills/review-animations/SKILL.md:standards and escalation sections",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "hadimousavi79",
+      "url": "https://github.com/hadimousavi79/clipify-skill/tree/621855bdc0ea67c40d872ffb8f216f5f10c7bc73",
+      "author": "hadimousavi79",
+      "sha": "621855bdc0ea67c40d872ffb8f216f5f10c7bc73",
+      "date": "2026-05-05T15:45:02+02:00",
+      "license": "MIT",
+      "inspected": [
+        "SKILL.md:1-105",
+        "scripts/analyze.py:1-75",
+        "scripts/build_pan.py:complete",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "oniani1",
+      "url": "https://github.com/oniani1/design-ref-skill/tree/e4455ffac102449c176875fe00a846a966d40d10",
+      "author": "oniani1",
+      "sha": "e4455ffac102449c176875fe00a846a966d40d10",
+      "date": "2026-03-10T17:07:37+04:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/design-ref/SKILL.md:1-24 and six phase headings",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "pbakaus",
+      "url": "https://github.com/pbakaus/impeccable/tree/5af4319c4e7a7ee3e5e2b9fe899bcfb21c6190cb",
+      "author": "pbakaus",
+      "sha": "5af4319c4e7a7ee3e5e2b9fe899bcfb21c6190cb",
+      "date": "2026-11-04T15:09:55Z",
+      "license": "Apache-2.0",
+      "inspected": [
+        ".claude/skills/impeccable/SKILL.md:setup, modes and command routing",
+        "PRODUCT.md:capability/evidence sections",
+        "crates/detect/src/cli.rs:usage and engine dispatch declarations",
+        "crates/detect/src/engines.rs:1-80",
+        "skill/reference/animate.md:motion thesis, implementation and verification",
+        "skill/reference/adapt.md:1-70",
+        "skill/reference/optimize.md:1-60",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "rampstackco",
+      "url": "https://github.com/rampstackco/claude-skills/tree/9b90db257f7395fab76ff9bfcb808456709f6af3",
+      "author": "rampstackco",
+      "sha": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+      "date": "2026-10-19T01:48:11-06:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/content-distribution/SKILL.md:scope, ownership boundaries and reference routing",
+        "skills/accessibility-audit/SKILL.md:scope, required inputs, methodology and report routing",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "salomonmuriel",
+      "url": "https://github.com/salomonMuriel/media-production-skills/tree/6ba42845c9d355776fb10091e47ee32e035509fc",
+      "author": "salomonMuriel",
+      "sha": "6ba42845c9d355776fb10091e47ee32e035509fc",
+      "date": "2026-11-02T18:06:04-05:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/video-director/SKILL.md:1-80",
+        "skills/video-director/scripts/qa_video.py:1-90",
+        "skills/video-director/scripts/_qa_video_motion.py:decode, classify and event-check functions",
+        "skills/video-director/assets/project-template/src/lib/clock.tsx:complete",
+        "skills/image-generation/SKILL.md:1-60",
+        "skills/image-generation/scripts/gen_image.py:1-70",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "sergebulaev",
+      "url": "https://github.com/sergebulaev/youtube-skills/tree/73cd16a05b589d755bf2eef3e4ee9db9e2df5494",
+      "author": "sergebulaev",
+      "sha": "73cd16a05b589d755bf2eef3e4ee9db9e2df5494",
+      "date": "2026-10-27T07:19:44-04:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/yt-audience-insights/SKILL.md:scope, setup and read-layer routing",
+        "skills/yt-thumbnail-brief/SKILL.md:scope, output and publishing handoff routing",
+        "skills/yt-repurposer/SKILL.md:scope and native-fit routing",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "unclejobs-ai",
+      "url": "https://github.com/unclejobs-ai/motion-video-skill/tree/5fe3cca881eb1d5e397d415c7862cee73ee473c7",
+      "author": "unclejobs-ai",
+      "sha": "5fe3cca881eb1d5e397d415c7862cee73ee473c7",
+      "date": "2026-10-30T02:35:35+09:00",
+      "license": "MIT",
+      "inspected": [
+        "skills/motion-video-production/SKILL.md:workflow and harness table",
+        "skills/motion-video-production/harness/gate.py:stage signatures and g_final387-435",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    },
+    {
+      "source_id": "wheresryan22",
+      "url": "https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "author": "wheresryan22",
+      "sha": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "date": "2026-10-18T22:20:24+02:00",
+      "license": "MIT",
+      "inspected": [
+        "SKILL.md:workflow, kit, geometric audit and capture sections",
+        "scripts/turn-check.mjs:1-55 audit mode declarations and browser candidates",
+        "LICENSE:header"
+      ],
+      "limits": "Selected sections only; no runtime/comparative trial. Linked assets/services retain separate terms."
+    }
+  ],
+  "searches": [
+    {
+      "skill": "animate",
+      "query": "github Claude Code skills animate animation design skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "content-marketing",
+      "query": "github Claude Code content marketing skill campaign analytics",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "deslop",
+      "query": "github Claude Code humanizer deslop writing skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "deslop-ui",
+      "query": "github Claude Code frontend design anti slop UI skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "diagram-design",
+      "query": "site:github.com Claude skills diagram design interactive system anatomy",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "distribution-draft",
+      "query": "site:github.com Claude Code skill linkedin distribution social content marketing",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "query": "site:github.com Claude skill find animation opportunities audit motion",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "fit-surface",
+      "query": "site:github.com Claude Code responsive accessibility fit surface skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "motion-film",
+      "query": "site:github.com Claude Code motion film video production skill Remotion",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "polish-animations",
+      "query": "site:github.com Claude Code polish animations skill orchestrate review",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "repurpose-long-video",
+      "query": "site:github.com Claude Code repurpose long video shorts skill clips",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "review-animations",
+      "query": "site:github.com Claude Code review animations skill motion audit",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "social-research",
+      "query": "site:github.com Claude Code social research competitor outlier audience skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "system-anatomy",
+      "query": "site:github.com Claude Code system anatomy interactive explainer skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "thumbnail-production",
+      "query": "site:github.com Claude Code thumbnail production YouTube skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "ui-motion",
+      "query": "site:github.com Claude Code UI motion diagnose animation performance skill",
+      "result": "Primary leads inspected; see skill detail."
+    },
+    {
+      "skill": "web-app-design",
+      "query": "site:github.com Claude Code web app design skill design system references",
+      "result": "Primary leads inspected; see skill detail."
+    }
+  ],
+  "coverage": {
+    "assigned": 17,
+    "completed": 17,
+    "local_entrypoints_read": 17,
+    "tailored_web_queries": 17,
+    "additional_discovery_queries": 4,
+    "primary_repositories_pinned": 14,
+    "local_tools": "static inspected; not executed in this lane",
+    "upstream_runtime": "NOT RUN",
+    "blind_control": "NOT RUN",
+    "automatic_selection": "NOT RUN",
+    "decision_counts": {
+      "keep": 6,
+      "refine": 9,
+      "rebuild": 2
+    }
+  },
+  "detail_contract": "Full per-skill schema lives at each detail_json path relative to this index; source ledger is shared here.",
+  "observed_at": "2026-11-04"
+}

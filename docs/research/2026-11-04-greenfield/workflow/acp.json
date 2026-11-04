@@ -1,0 +1,46 @@
+{
+  "skill": "acp",
+  "decision": "refine",
+  "priority": "P2",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/acp/SKILL.md:27-43",
+    "skills/acp/SKILL.md:57-98",
+    "skills/acp/references/staging.md:9-24"
+  ],
+  "current": "The owner is a procedural publication workflow with scoped staging, cohesive groups, target verification and subtree branches; it ships no commit planner or mutating helper. Its distinctive value is preserving another task's index and verifying the outgoing destination, which a brief commit prompt can miss.",
+  "queries": [
+    "Claude Code Codex skill commit push pull request commit-commands github"
+  ],
+  "alternatives": [
+    {
+      "name": "anthropics contributors",
+      "url": "https://github.com/anthropics/claude-plugins-official/tree/fa4eb54397ee2faccb6940512a19c017cb1337f3",
+      "source_id": "official-plugins",
+      "capability": "The official commit and commit-push-pr commands are much shorter and cover the common single-commit path.",
+      "limits": "The latter assumes origin and one commit. Neither inspected command supplies our task-ownership and unrelated-index protocol."
+    },
+    {
+      "name": "melodic-software contributors",
+      "url": "https://github.com/melodic-software/claude-code-plugins/tree/5d5574c4ba8f535a5162bf7e7ff85a0c3f3d6180",
+      "source_id": "melodic",
+      "capability": "Separates committing, one-shot PR and the wider PR lifecycle through action routing.",
+      "limits": "Large plugin fleet; not a portable drop-in and lower-level commit code was not audited."
+    }
+  ],
+  "greenfield": "Build a short publication decision path: identify task-owned content and destination, choose one or several cohesive commits, apply native Git with exact pre/post identities. Keep subtree edge cases conditional. Start with commands and a minimal receipt rather than an invented planner.",
+  "reason": "Refine evidence wording and shorten the common path; retain the named outcome. Replacing the whole owner with the official concise command would drop established preservation behavior.",
+  "counterargument": "Most ordinary commits need only native Git and user context. A 112-line recipe can add more friction than value if it always reads rare staging and subtree branches.",
+  "preserved_contracts": [
+    "Explicit publication target and authority",
+    "Unrelated staged/unstaged split and hooks",
+    "No history rewrite or attribution invention"
+  ],
+  "acceptance": [
+    "Mixed staged/unstaged same-path fixture preserves excluded hunks",
+    "Clean worktree with outgoing commits is pushed when authorized",
+    "Fork/non-origin remote identity is confirmed"
+  ],
+  "next_action": "Deliberately integrate the existing pending cached-evidence correction, then trial a slimmer common path without adding code.",
+  "pending_delta": "Pending acp edit already distinguishes permitted cached evidence from skipped or unrun checks; do not duplicate it."
+}

@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-04: Validated implementation and toolkit sync
+
+[Implementation](2026-11-04-validated-implementation.md). Revalidated51 skills:32 refined,15 retained,4 extensions deferred. Added local clip export, extraction reconciliation and runtime-receipt import; preserved scoring/evidence guards and fixed four reviewer-reproduced boundaries. Private exact-head delivery precedes a one-way public snapshot. Native selection and general benefit remain unrun.
+
+## 2026-11-04: Greenfield review of all 51 skills
+
+[Assessment and decisions](2026-11-04-greenfield-catalog.md). Three research lanes completed 51 tailored searches and 105 comparison rows, then cross-reviewed each other. Final proposals: 15 keep, 30 refine and 6 bounded rebuild candidates. Native feature overlap, real tooling gaps, source rights and pending work are separated from unrun task-outcome proof. No skill removal, migration, installation or assessment publication.
+
 ## 2026-11-04: HyperFrames skills refresh
 
 [Assessment](2026-11-04-hyperframes-refresh.md). Recovered the official post body and

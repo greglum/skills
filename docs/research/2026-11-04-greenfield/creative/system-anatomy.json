@@ -1,0 +1,47 @@
+{
+  "skill": "system-anatomy",
+  "decision": "refine",
+  "priority": "P1",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/system-anatomy/SKILL.md:20",
+    "skills/system-anatomy/SKILL.md:67",
+    "skills/system-anatomy/scripts/build-mechanism.mjs:1"
+  ],
+  "implementation": "The catalog actually ships a pure slider-crank model, controls, offline builder and tests, alongside a general anatomy authoring workflow. That single runnable example is valuable implementation. It is not a reusable solid/pipe geometry library, general occlusion auditor, orbit capture suite or predictive simulation product.",
+  "queries": [
+    "site:github.com Claude Code system anatomy interactive explainer skill"
+  ],
+  "alternatives": [
+    {
+      "name": "Anatomy geometry/audit kit",
+      "url": "https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/SKILL.md",
+      "source_id": "wheresryan22",
+      "capability": "Ships isometric geometry, lathe/tube tools, depth/clearance/capture and turn-check modes; selected source demonstrates much more reusable spatial machinery.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    },
+    {
+      "name": "Sketchy spatial explanation",
+      "url": "https://github.com/ddkbs/sketchy/blob/0f45a92b2ee24ee50abb56f4343da479894a970e/src/layout/index.ts",
+      "source_id": "ddkbs",
+      "capability": "Parts and callout layout for interactive explanatory scenes; graph/diagram layout rather than a physical-geometry validator.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    }
+  ],
+  "greenfield": "Keep two conditional branches inside one explanatory-figure outcome: source-grounded software/metaphor anatomy and modeled physical mechanisms. Preserve the actual slider-crank example as a complete narrow reference. For an expanded mechanical figure, choose one reusable geometry/capture path only when the requested subject needs it. Tie every derived readout and visual state to a declared model and keep illustrative geometry distinct from fabrication or prediction.",
+  "reason": "The conceptual/physical boundary is already well designed and should not be merged into graph diagrams or film production. Anatomy reveals a genuine toolkit gap, not a reason to claim parity from our instructions. Its mandatory dense-machine aesthetic and part-count targets should not be imported. Selected launcher code also falls back to installed Chrome, which conflicts with this Mac policy and must not be run unchanged.",
+  "counterargument": "Owning a second geometry library and browser audit suite may cost more than using an approved external toolkit for occasional figures. The existing example plus project-specific code could remain the best maintenance choice.",
+  "preserved_contracts": [
+    "Implementation/proposal/model/runtime distinctions",
+    "Truthful units, inputs and visible simplifications",
+    "Keyboard, reduced-motion, no-script and offline fallback",
+    "Actual implemented slider-crank example survives"
+  ],
+  "acceptance": [
+    "Model inputs, drawing and readouts agree through reset and extremes",
+    "An unseen interior stays labeled illustrative",
+    "Any proposed kit uses approved browser binaries and passes selected geometry controls"
+  ],
+  "next_action": "Keep outcome; trial one required geometry/capture capability without copying a whole kit or imposing its aesthetic.",
+  "pending_work": "No relevant pending refinement established."
+}

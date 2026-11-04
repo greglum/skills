@@ -1,0 +1,48 @@
+{
+  "skill": "tune-tests",
+  "decision": "refine",
+  "priority": "P1",
+  "confidence": "high",
+  "local_evidence": [
+    "skills/tune-tests/SKILL.md:17",
+    "skills/tune-tests/SKILL.md:44",
+    "skills/tune-tests/SKILL.md:75",
+    "skills/tune-tests/references/performance-evidence.md:1"
+  ],
+  "queries": [
+    "site:github.com \"skills\" \"test\" \"mutation\" \"Claude\""
+  ],
+  "alternatives": [
+    {
+      "name": "Trail of Bits mutation-testing",
+      "url": "https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "source_id": "mutation",
+      "capability": "Routes mewt/muton setup, results and equivalent-mutant analysis.",
+      "limits": "Tool-specific campaign support, not a general test-removal or speed authority."
+    },
+    {
+      "name": "GroupCDG PiTest mutation skill",
+      "url": "https://github.com/GroupCDG-Labs/mutation-skill/blob/51cd28697119f4288a49699f13488c29f219c182/skills/mutation/SKILL.md",
+      "source_id": "java-mut",
+      "capability": "Has Java/JUnit/PiTest setup and prioritizes actionable survivors.",
+      "limits": "Java-specific supported-project checks and setup approval; README requires an Arcmutate Pro license. Root reuse license unverified."
+    }
+  ],
+  "greenfield": "Keep three distinct modes behind one entrypoint because the requested artifact and permission boundaries differ: audit ledger, assertion-preserving speedup, exact approved removals. Accept runner configuration and actual discovered cases as input. Output stable test IDs, unique failure detection and before/after work counts. Mutation evidence is an optional tool-specific adapter, not a mandatory campaign. A project-owned collector can gather durations/discovery only when repeated manual extraction is costly.",
+  "reason": "The skill protects the exact risk created by pruning: removing the only meaningful detector. It already challenges vacuous success, equivalent mutants, flaky tests and timing noise. Tool-specific mutation packs add actual campaign guidance but cannot replace the approval ledger. Fresh design should emphasize preservation and explain that measuring an audit may produce ordinary runner artifacts. Pending text already fixes that ambiguity, and should be integrated rather than duplicated.",
+  "counterargument": "Audit, speed and prune could become separate explicit skills with simpler triggers. Yet they share test inventory and evidence, and splitting can lose stable approval IDs across stages. No selection or maintenance evidence currently outweighs that cost.",
+  "preserved_contracts": [
+    "No assertion weakening or skip/retry camouflage",
+    "Only selected approval IDs permit removal",
+    "Same meaningful work in speed comparisons",
+    "Mutation timeouts not automatically detector success"
+  ],
+  "acceptance": [
+    "Use a uniquely protective test, a proven duplicate and a fast vacuous test",
+    "A speed change must still fail under a planted defect",
+    "Change evidence after approval and require reassessment"
+  ],
+  "next_action": "Integrate the pending audit-artifact clarification after review, then pilot existing-runner discovery/duration import.",
+  "pending_work": "Pending tune-tests already distinguishes source preservation from ordinary measurement artifacts and inspects runner side effects.",
+  "entry_sha256": "d66ed9e3374e06341d84e0e87d40be1be360260d2a6939d1008053ed31d3b449"
+}

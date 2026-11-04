@@ -1,0 +1,51 @@
+{
+  "worktree": "<worker>",
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "baseline": "Original frozen creative handoff, not git base; apply delta only",
+  "patch": "/tmp/creative-export-corrections.patch",
+  "patch_sha256": "fc2cce69d46a7f34c3fee4bb05cedd1859cd59cd49ef9f6e315fe7ffd7e71b46",
+  "files": [
+    {
+      "path": "skills/repurpose-long-video/scripts/export_clips.py",
+      "before_sha256": "a0378c54a8342dc6daf1fe6baf8dceab65862e0d4ecf10ab3127329287d030de",
+      "after_sha256": "a1422e9dcd33683d6ef056e2661e0f1827b84584828e7b8861492f3f6412c419",
+      "bytes": 15934,
+      "lines": 284
+    },
+    {
+      "path": "skills/repurpose-long-video/scripts/test_export_clips.py",
+      "before_sha256": "ba37f2346b5c9914c91628162839602ce9cd7c07a6c52e83eaa0bc0adc040d5b",
+      "after_sha256": "0955e858e2e5a4e8e56c2f4d1974f52145e9d1b67dd976e4844e30891c583d56",
+      "bytes": 8323,
+      "lines": 160
+    },
+    {
+      "path": "skills/repurpose-long-video/references/clip-export.md",
+      "before_sha256": "a4d2bcb7abc2e15df7a841fb674c20dcd5ab9d9b6a8f9f4c84e08b5c6729b48f",
+      "after_sha256": "172f2fb83dbbd994ab04cdad4bb3264ce5970c50f77b05c061cba88cd27c0f14",
+      "bytes": 6041,
+      "lines": 101
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s skills/repurpose-long-video/scripts -p 'test_*.py' -q",
+      "status": "PASS",
+      "scope": "23 tests; includes NTSC, VFR, real delayed-audio waveform and encoded timing, real rotated matrix pre-output refusal and source preservation"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 skills, 0 errors"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "unrun": [
+    "Human listening/playback acceptance",
+    "Native selection or controlled skill benefit"
+  ],
+  "tail_boundary": "Missing decoded duration was not reproduced with real media; tightened to safe refusal, no inferred endpoint claim."
+}

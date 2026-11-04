@@ -1,0 +1,17 @@
+# web-app-design
+
+Decision: **refine**. Priority P1; confidence medium.
+
+**Current owner and value.** The bundle has a 12-recipe offline search/contrast/draft helper and a variant comparison builder, in addition to a project-first design workflow. The recipes are original bounded examples, not a maintained database of current design practice or evidence of aesthetic quality. Local evidence: `skills/web-app-design/SKILL.md:19`; `skills/web-app-design/SKILL.md:43`; `skills/web-app-design/scripts/design_reference.py:45`; `skills/web-app-design/scripts/review_variants.py:67`.
+
+**Alternatives.** [Anthropic frontend design](https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md) (anthropics): Short current direction/build/critique guidance grounded in the subject and real content. Static source inspection only; no local runtime or comparative quality trial. [Design-ref](https://github.com/oniani1/design-ref-skill/blob/e4455ffac102449c176875fe00a846a966d40d10/skills/design-ref/SKILL.md) (oniani1): Six-phase real-app reference discovery and screenshot/preference refinement, with stronger session-interview gating than this user usually needs. Static source inspection only; no local runtime or comparative quality trial. [Impeccable design router](https://github.com/pbakaus/impeccable/blob/5af4319c4e7a7ee3e5e2b9fe899bcfb21c6190cb/.claude/skills/impeccable/SKILL.md) (pbakaus): One comprehensive entrypoint distinguishes new work, critique/audit, adaptation and live variants, plus optional detector tooling. Static source inspection only; no local runtime or comparative quality trial.
+
+**Built today.** Build a thin product-design owner with explicit document-existing, choose-new-direction and implement modes. Keep accepted project authority and actual user journeys as inputs. Use references to answer specific design uncertainties, then compare a small number of same-content directions in the running app. Preserve offline recipe/contrast tools as optional starting aids, not a quality or relevance ranking. Surface the task mode before loading downstream guidance.
+
+**Why and what could change the decision.** Current content is careful and broadly useful, but its description combines design research, system documentation and implementation. A conditional router can make those finish lines visible without splitting every step into another skill. The current offline tooling is real, yet cannot compete with live visual reference evidence; its bounded role should stay clear. Additional modes may be unnecessary because the entrypoint already has a documentation-only stop. A benchmark could find that more routing text only repeats capability the model already chooses correctly. The proposed change should earn its place through selection and completion evidence.
+
+**Preserve and test.** Existing system and user brief outrank taste; Greenfield thinking preserves behavior/accessibility; No second framework or private transfer by implication; Source, rendered and deployed evidence stay separate. Acceptance: Document-only request stops before product edits; Dense app and expressive gallery receive materially different task-fit designs; Variant choice uses identical content and an unfamiliar no-match query abstains.
+
+**Next move.** Test three task-mode prompts before revising discovery text; preserve tool contracts and avoid a new design-system generator. No relevant pending refinement established.
+
+[Source ledger and coverage](../creative.md#primary-source-ledger).

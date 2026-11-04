@@ -1,0 +1,128 @@
+{
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "checks": [
+    {
+      "claim": "Sketchy supplies automatic layered layout; local viewer uses grid or supplied coordinates",
+      "source": "creative:ddkbs",
+      "source_revision": "0f45a92b2ee24ee50abb56f4343da479894a970e",
+      "primary_checked": "src/layout/index.ts:1-105, ELK import and layoutScene",
+      "local_checked": [
+        "skills/diagram-design/scripts/graph-model.mjs:32-59",
+        "skills/diagram-design/scripts/graph-svg.mjs:70-88"
+      ],
+      "verdict": "supported static capability distinction",
+      "limit": "no upstream layout or rendered quality trial; not a reason to replace tracing/export viewer"
+    },
+    {
+      "claim": "Anatomy supplies specialized visual audits but launcher can select installed Chrome",
+      "source": "creative:wheresryan22",
+      "source_revision": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "primary_checked": "scripts/turn-check.mjs:1-65, audit modes and browser candidate selection",
+      "local_checked": [
+        "docs/research/2026-10-30-teardown-implementation.md",
+        "skills/system-anatomy/scripts/slider-crank.mjs"
+      ],
+      "verdict": "supported bounded static observation",
+      "limit": "no engine execution or general safety audit; any Mac trial must honor configured Chromium policy"
+    },
+    {
+      "claim": "Clipify ships crop/caption machinery but analysis assumes 30 fps",
+      "source": "creative:hadimousavi79",
+      "source_revision": "621855bdc0ea67c40d872ffb8f216f5f10c7bc73",
+      "primary_checked": "scripts/analyze.py:1-75 parses actual timestamps but derives output from index/30",
+      "local_checked": [
+        "skills/repurpose-long-video/SKILL.md"
+      ],
+      "verdict": "supported timing limitation; not drop-in parity",
+      "limit": "no runtime trial or measured clipping quality"
+    },
+    {
+      "claim": "App verification now has native Claude overlap",
+      "source": "parent:P-CLAUDE-SKILLS",
+      "primary_checked": "official skills docs Run and verify your app section",
+      "local_checked": [
+        "skills/app-verifier/SKILL.md"
+      ],
+      "verdict": "documented overlap, not replacement proof",
+      "limit": "native installed availability, Codex portability and complete-feature evidence remain distinct"
+    },
+    {
+      "claim": "Three local review scopes overlap native Codex review",
+      "source": "parent:P-CODEX-REVIEW",
+      "primary_checked": "official code review and CLI scope documentation",
+      "local_checked": [
+        "skills/review-pending-changes/SKILL.md",
+        "skills/review-recent-commits/SKILL.md",
+        "skills/review-pr/SKILL.md"
+      ],
+      "verdict": "documented scope overlap; retain missing custom contracts until tested",
+      "limit": "no native task-level parity, thread-resolution or exact-head proof"
+    },
+    {
+      "claim": "Pending thumbnail patch removes merged Scenario checks",
+      "source": "local pending comparison",
+      "primary_checked": "pending git diff HEAD and current merged thumbnail-production entrypoint",
+      "local_checked": [
+        "skills/thumbnail-production/SKILL.md:46-52"
+      ],
+      "verdict": "refuted as a pending deletion; installed base predates merged additions",
+      "limit": "pending whole-file copies would still risk losing newer work; no pending code adopted"
+    },
+    {
+      "claim": "OpenAI agentic-legibility ships seven heuristic repository scorers",
+      "source": "engineering:legibility",
+      "source_revision": "6ada288c768249573c6770e1b7983de29690bcf5",
+      "primary_checked": "SKILL.md overview/workflow, score_repo.py function map and metric registry",
+      "local_checked": [
+        "skills/agent-readiness/SKILL.md"
+      ],
+      "verdict": "supported code existence, different scope from actual runtime verification",
+      "limit": "not executed, not a product/security quality score, no evidence it should replace local assessment"
+    },
+    {
+      "claim": "Trail of Bits variant search supplies structural query starting points",
+      "source": "engineering:variants",
+      "source_revision": "470419e16f97e112d01fc32f4898aea1755015d9",
+      "primary_checked": "resources/semgrep/python.yaml sources, sinks, sanitizers and exclusions",
+      "local_checked": [
+        "skills/find-bug-variants/SKILL.md"
+      ],
+      "verdict": "supported template capability; calibration required",
+      "limit": "not a proof of reachable bug variants; sanitized patterns and broad sources need seed-based adjustment; no code copied"
+    },
+    {
+      "claim": "Official metric diagnostics is related but broader than discrepancy reconciliation",
+      "source": "engineering:metricdiag",
+      "source_revision": "b767f8fa3be1a22b093127dd59956c91ecffca9d",
+      "primary_checked": "entrypoint, source discovery/required-source guard, definition and driver plan sections",
+      "local_checked": [
+        "skills/reconcile-metric/SKILL.md"
+      ],
+      "verdict": "supported procedural overlap, preserve narrow residual-reconciliation outcome",
+      "limit": "license unverified by lane; no connected data read or measured result"
+    },
+    {
+      "claim": "Official cleanup command is not a safe drop-in replacement",
+      "source": "workflow:official-plugins",
+      "source_revision": "fa4eb54397ee2faccb6940512a19c017cb1337f3",
+      "primary_checked": "clean_gone.md complete: remote-gone selection, force worktree removal and branch deletion; commit-push-pr.md assumes origin",
+      "local_checked": [
+        "skills/repository-cleanup/SKILL.md",
+        "skills/acp/SKILL.md"
+      ],
+      "verdict": "supported preservation/target-identity distinction",
+      "limit": "neither command executed; simpler external command is not equivalent preservation behavior"
+    },
+    {
+      "claim": "Warp review output has a real diff-location validator",
+      "source": "workflow:warp",
+      "source_revision": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+      "primary_checked": "validate_review_json.py:1-95 path normalization and annotated diff map parsing",
+      "local_checked": [
+        "skills/review-pr/SKILL.md"
+      ],
+      "verdict": "supported bounded implementation observation",
+      "limit": "not full validator audit, native parity or evidence that a shared engine is needed"
+    }
+  ]
+}

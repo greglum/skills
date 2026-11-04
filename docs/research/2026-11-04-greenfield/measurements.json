@@ -1,0 +1,660 @@
+[
+  {
+    "skill": "acp",
+    "description_characters": 199,
+    "entry_bytes": 6594,
+    "entry_lines": 112,
+    "explicit": true,
+    "bundle_files": 5,
+    "bundle_bytes": 9878,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "agent-readiness",
+    "description_characters": 251,
+    "entry_bytes": 9936,
+    "entry_lines": 154,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 14777,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "analyze-agent-history",
+    "description_characters": 233,
+    "entry_bytes": 3341,
+    "entry_lines": 57,
+    "explicit": false,
+    "bundle_files": 8,
+    "bundle_bytes": 32049,
+    "runnable_scripts": [
+      "scripts/history_records.py",
+      "scripts/analyze_history.py"
+    ],
+    "test_files": [
+      "scripts/test_analyze_history.py"
+    ]
+  },
+  {
+    "skill": "animate",
+    "description_characters": 344,
+    "entry_bytes": 6303,
+    "entry_lines": 99,
+    "explicit": false,
+    "bundle_files": 4,
+    "bundle_bytes": 14630,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "app-verifier",
+    "description_characters": 324,
+    "entry_bytes": 5738,
+    "entry_lines": 83,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 9856,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "codebase-metrics",
+    "description_characters": 201,
+    "entry_bytes": 4723,
+    "entry_lines": 67,
+    "explicit": false,
+    "bundle_files": 5,
+    "bundle_bytes": 35953,
+    "runnable_scripts": [
+      "scripts/score.py"
+    ],
+    "test_files": [
+      "scripts/test_score.py"
+    ]
+  },
+  {
+    "skill": "compare-experiments",
+    "description_characters": 278,
+    "entry_bytes": 3949,
+    "entry_lines": 48,
+    "explicit": false,
+    "bundle_files": 8,
+    "bundle_bytes": 41633,
+    "runnable_scripts": [
+      "scripts/compare.py"
+    ],
+    "test_files": [
+      "scripts/test_compare.py"
+    ]
+  },
+  {
+    "skill": "content-marketing",
+    "description_characters": 300,
+    "entry_bytes": 7469,
+    "entry_lines": 112,
+    "explicit": false,
+    "bundle_files": 8,
+    "bundle_bytes": 45795,
+    "runnable_scripts": [
+      "scripts/campaign.py",
+      "scripts/performance.py"
+    ],
+    "test_files": [
+      "scripts/test_campaign.py"
+    ]
+  },
+  {
+    "skill": "continue-pr",
+    "description_characters": 207,
+    "entry_bytes": 3438,
+    "entry_lines": 55,
+    "explicit": false,
+    "bundle_files": 3,
+    "bundle_bytes": 6233,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "create-pr",
+    "description_characters": 240,
+    "entry_bytes": 7485,
+    "entry_lines": 119,
+    "explicit": true,
+    "bundle_files": 3,
+    "bundle_bytes": 8228,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "deslop",
+    "description_characters": 297,
+    "entry_bytes": 6141,
+    "entry_lines": 94,
+    "explicit": false,
+    "bundle_files": 7,
+    "bundle_bytes": 18104,
+    "runnable_scripts": [
+      "scripts/lint.sh",
+      "scripts/tells.sh"
+    ],
+    "test_files": []
+  },
+  {
+    "skill": "deslop-ui",
+    "description_characters": 306,
+    "entry_bytes": 6924,
+    "entry_lines": 100,
+    "explicit": false,
+    "bundle_files": 5,
+    "bundle_bytes": 24666,
+    "runnable_scripts": [
+      "scripts/ui-tells.sh"
+    ],
+    "test_files": [
+      "scripts/test_ui_tells.py"
+    ]
+  },
+  {
+    "skill": "diagram-design",
+    "description_characters": 307,
+    "entry_bytes": 9461,
+    "entry_lines": 141,
+    "explicit": false,
+    "bundle_files": 16,
+    "bundle_bytes": 100694,
+    "runnable_scripts": [
+      "scripts/graph-model.mjs",
+      "scripts/check-browser.mjs",
+      "scripts/draw-graph.mjs",
+      "scripts/graph-svg.mjs"
+    ],
+    "test_files": [
+      "scripts/test_diagram.py",
+      "scripts/test-graph.mjs"
+    ]
+  },
+  {
+    "skill": "distribution-draft",
+    "description_characters": 403,
+    "entry_bytes": 4750,
+    "entry_lines": 95,
+    "explicit": true,
+    "bundle_files": 4,
+    "bundle_bytes": 6922,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "docs-sync",
+    "description_characters": 266,
+    "entry_bytes": 4596,
+    "entry_lines": 88,
+    "explicit": true,
+    "bundle_files": 2,
+    "bundle_bytes": 4639,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "encode-correction",
+    "description_characters": 293,
+    "entry_bytes": 6512,
+    "entry_lines": 105,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 8111,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "extract-documents",
+    "description_characters": 249,
+    "entry_bytes": 4646,
+    "entry_lines": 72,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 5630,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "find-animation-opportunities",
+    "description_characters": 311,
+    "entry_bytes": 6288,
+    "entry_lines": 104,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 6437,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "find-bug-variants",
+    "description_characters": 263,
+    "entry_bytes": 3681,
+    "entry_lines": 64,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 4651,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "find-docs",
+    "description_characters": 262,
+    "entry_bytes": 3454,
+    "entry_lines": 50,
+    "explicit": false,
+    "bundle_files": 1,
+    "bundle_bytes": 3454,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "fit-surface",
+    "description_characters": 325,
+    "entry_bytes": 6087,
+    "entry_lines": 91,
+    "explicit": false,
+    "bundle_files": 7,
+    "bundle_bytes": 39980,
+    "runnable_scripts": [
+      "scripts/check-browser.mjs",
+      "scripts/collect-surface.mjs"
+    ],
+    "test_files": []
+  },
+  {
+    "skill": "global-code-review",
+    "description_characters": 284,
+    "entry_bytes": 6991,
+    "entry_lines": 159,
+    "explicit": false,
+    "bundle_files": 3,
+    "bundle_bytes": 8608,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "graph-engineering",
+    "description_characters": 250,
+    "entry_bytes": 3916,
+    "entry_lines": 68,
+    "explicit": false,
+    "bundle_files": 5,
+    "bundle_bytes": 16308,
+    "runnable_scripts": [
+      "scripts/evidence-graph.mjs"
+    ],
+    "test_files": [
+      "scripts/test_evidence_graph.mjs"
+    ]
+  },
+  {
+    "skill": "guided-review",
+    "description_characters": 336,
+    "entry_bytes": 6805,
+    "entry_lines": 103,
+    "explicit": false,
+    "bundle_files": 3,
+    "bundle_bytes": 13652,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "harden-skill",
+    "description_characters": 357,
+    "entry_bytes": 6757,
+    "entry_lines": 112,
+    "explicit": true,
+    "bundle_files": 14,
+    "bundle_bytes": 135503,
+    "runnable_scripts": [
+      "scripts/apply_candidate.py",
+      "scripts/bundle_manifest.py",
+      "scripts/skill_frontmatter.py",
+      "scripts/candidate_fixtures.py",
+      "scripts/inspect_skill.py"
+    ],
+    "test_files": [
+      "scripts/test_apply_bundle.py",
+      "scripts/test_apply_candidate.py",
+      "scripts/test_inspect_skill.py"
+    ]
+  },
+  {
+    "skill": "loop-engineering",
+    "description_characters": 233,
+    "entry_bytes": 3992,
+    "entry_lines": 65,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 7395,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "monitor-pr",
+    "description_characters": 201,
+    "entry_bytes": 3832,
+    "entry_lines": 59,
+    "explicit": false,
+    "bundle_files": 6,
+    "bundle_bytes": 27000,
+    "runnable_scripts": [
+      "scripts/watch_pr.py"
+    ],
+    "test_files": [
+      "scripts/test_watch_pr.py"
+    ]
+  },
+  {
+    "skill": "motion-film",
+    "description_characters": 264,
+    "entry_bytes": 10252,
+    "entry_lines": 129,
+    "explicit": false,
+    "bundle_files": 35,
+    "bundle_bytes": 194563,
+    "runnable_scripts": [
+      "scripts/pair_event_frames.py",
+      "scripts/contact_sheet.py",
+      "scripts/compare_frames.py",
+      "scripts/probe_export.py",
+      "scripts/inspect_glb.py"
+    ],
+    "test_files": [
+      "scripts/test_inspect_glb.py",
+      "scripts/test_pair_event_frames.py",
+      "scripts/test_compare_frames.py",
+      "scripts/test_probe_export.py"
+    ]
+  },
+  {
+    "skill": "plan-pr-stack",
+    "description_characters": 230,
+    "entry_bytes": 2613,
+    "entry_lines": 34,
+    "explicit": false,
+    "bundle_files": 6,
+    "bundle_bytes": 28968,
+    "runnable_scripts": [
+      "scripts/plan_stack.py"
+    ],
+    "test_files": [
+      "scripts/test_plan_stack.py"
+    ]
+  },
+  {
+    "skill": "polish-animations",
+    "description_characters": 350,
+    "entry_bytes": 9865,
+    "entry_lines": 135,
+    "explicit": true,
+    "bundle_files": 3,
+    "bundle_bytes": 13273,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "postgres-investigate",
+    "description_characters": 218,
+    "entry_bytes": 4821,
+    "entry_lines": 76,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 5852,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "reconcile-metric",
+    "description_characters": 272,
+    "entry_bytes": 4098,
+    "entry_lines": 66,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 5036,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "refresh-worktrees",
+    "description_characters": 287,
+    "entry_bytes": 6758,
+    "entry_lines": 110,
+    "explicit": false,
+    "bundle_files": 1,
+    "bundle_bytes": 6758,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "repository-cleanup",
+    "description_characters": 228,
+    "entry_bytes": 12030,
+    "entry_lines": 175,
+    "explicit": false,
+    "bundle_files": 3,
+    "bundle_bytes": 27249,
+    "runnable_scripts": [
+      "scripts/inventory.py"
+    ],
+    "test_files": [
+      "scripts/test_inventory.py"
+    ]
+  },
+  {
+    "skill": "repurpose-long-video",
+    "description_characters": 353,
+    "entry_bytes": 8303,
+    "entry_lines": 141,
+    "explicit": false,
+    "bundle_files": 6,
+    "bundle_bytes": 33332,
+    "runnable_scripts": [
+      "scripts/select_clips.py"
+    ],
+    "test_files": [
+      "scripts/test_select_clips.py"
+    ]
+  },
+  {
+    "skill": "review-animations",
+    "description_characters": 306,
+    "entry_bytes": 4156,
+    "entry_lines": 72,
+    "explicit": false,
+    "bundle_files": 3,
+    "bundle_bytes": 8734,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "review-integration",
+    "description_characters": 214,
+    "entry_bytes": 5803,
+    "entry_lines": 111,
+    "explicit": true,
+    "bundle_files": 3,
+    "bundle_bytes": 7497,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "review-pending-changes",
+    "description_characters": 217,
+    "entry_bytes": 5166,
+    "entry_lines": 73,
+    "explicit": true,
+    "bundle_files": 2,
+    "bundle_bytes": 5209,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "review-pr",
+    "description_characters": 204,
+    "entry_bytes": 10777,
+    "entry_lines": 152,
+    "explicit": true,
+    "bundle_files": 6,
+    "bundle_bytes": 18710,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "review-recent-commits",
+    "description_characters": 256,
+    "entry_bytes": 5821,
+    "entry_lines": 106,
+    "explicit": true,
+    "bundle_files": 5,
+    "bundle_bytes": 10416,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "review-source",
+    "description_characters": 296,
+    "entry_bytes": 5052,
+    "entry_lines": 76,
+    "explicit": true,
+    "bundle_files": 4,
+    "bundle_bytes": 10554,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "security-audit",
+    "description_characters": 278,
+    "entry_bytes": 8299,
+    "entry_lines": 122,
+    "explicit": false,
+    "bundle_files": 8,
+    "bundle_bytes": 51377,
+    "runnable_scripts": [
+      "scripts/sarif_review.py"
+    ],
+    "test_files": [
+      "scripts/test_sarif_review.py"
+    ]
+  },
+  {
+    "skill": "simplify-code",
+    "description_characters": 302,
+    "entry_bytes": 3323,
+    "entry_lines": 44,
+    "explicit": false,
+    "bundle_files": 2,
+    "bundle_bytes": 8561,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "skill-research",
+    "description_characters": 365,
+    "entry_bytes": 9707,
+    "entry_lines": 162,
+    "explicit": true,
+    "bundle_files": 8,
+    "bundle_bytes": 34480,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "social-research",
+    "description_characters": 321,
+    "entry_bytes": 5907,
+    "entry_lines": 108,
+    "explicit": false,
+    "bundle_files": 7,
+    "bundle_bytes": 29464,
+    "runnable_scripts": [
+      "scripts/lift.py"
+    ],
+    "test_files": [
+      "scripts/test_lift.py"
+    ]
+  },
+  {
+    "skill": "system-anatomy",
+    "description_characters": 271,
+    "entry_bytes": 9102,
+    "entry_lines": 132,
+    "explicit": false,
+    "bundle_files": 10,
+    "bundle_bytes": 38562,
+    "runnable_scripts": [
+      "scripts/build-mechanism.mjs",
+      "scripts/slider-crank.mjs"
+    ],
+    "test_files": [
+      "scripts/test_slider_crank.mjs"
+    ]
+  },
+  {
+    "skill": "thumbnail-production",
+    "description_characters": 264,
+    "entry_bytes": 7885,
+    "entry_lines": 113,
+    "explicit": false,
+    "bundle_files": 1,
+    "bundle_bytes": 7885,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "to-spec",
+    "description_characters": 194,
+    "entry_bytes": 6257,
+    "entry_lines": 112,
+    "explicit": false,
+    "bundle_files": 5,
+    "bundle_bytes": 13972,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "tune-tests",
+    "description_characters": 389,
+    "entry_bytes": 5805,
+    "entry_lines": 112,
+    "explicit": true,
+    "bundle_files": 4,
+    "bundle_bytes": 12885,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "ui-motion",
+    "description_characters": 329,
+    "entry_bytes": 5813,
+    "entry_lines": 80,
+    "explicit": false,
+    "bundle_files": 6,
+    "bundle_bytes": 26829,
+    "runnable_scripts": [],
+    "test_files": []
+  },
+  {
+    "skill": "web-app-design",
+    "description_characters": 264,
+    "entry_bytes": 9151,
+    "entry_lines": 146,
+    "explicit": false,
+    "bundle_files": 56,
+    "bundle_bytes": 288923,
+    "runnable_scripts": [
+      "scripts/design_reference.py",
+      "scripts/check-variant-browser.mjs",
+      "scripts/review_variants.py"
+    ],
+    "test_files": [
+      "scripts/test_variant_review.py",
+      "scripts/test_design_reference.py"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "skill": "find-animation-opportunities",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/find-animation-opportunities/SKILL.md:24",
+    "skills/find-animation-opportunities/SKILL.md:44",
+    "skills/find-animation-opportunities/SKILL.md:97"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/find-animation-opportunities/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Adopted the reviewed pending removal of an invented rejection-count minimum; actual rejections and searched scope remain required.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

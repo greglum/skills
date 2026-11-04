@@ -3,6 +3,14 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Validated implementation, November4,2026
+
+[Implementation and source boundaries](2026-11-04-validated-implementation.md) revalidates the Greenfield registry. Original code/procedures only; bundle notes retain primary pins, rights and recheck triggers. No upstream implementation adopted.
+
+## Greenfield catalog review, November 4, 2026
+
+[Assessment](2026-11-04-greenfield-catalog.md) and [reviewed author registry](2026-11-04-greenfield-developers.md) cover all 51 skills and bounded comparisons across 41 pinned repositories. Original designs and source comparisons only; no upstream material adopted or installed. Recheck before any selected pilot or migration.
+
 ## HyperFrames refresh, November 4, 2026
 
 [Assessment](2026-11-04-hyperframes-refresh.md). Original procedural refinements only.

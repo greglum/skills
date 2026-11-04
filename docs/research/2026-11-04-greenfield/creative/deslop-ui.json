@@ -1,0 +1,47 @@
+{
+  "skill": "deslop-ui",
+  "decision": "refine",
+  "priority": "P1",
+  "confidence": "medium",
+  "local_evidence": [
+    "skills/deslop-ui/SKILL.md:31",
+    "skills/deslop-ui/SKILL.md:44",
+    "skills/deslop-ui/scripts/ui-tells.sh:1"
+  ],
+  "implementation": "A shell tell scanner accompanies a rendered coverage/audit workflow. It records visual, structural and conceptual findings, uses computed evidence and fresh review, and preserves the product system. Scanner matches are not an accessibility or design-quality verdict.",
+  "queries": [
+    "github Claude Code frontend design anti slop UI skill"
+  ],
+  "alternatives": [
+    {
+      "name": "Impeccable detector and audit router",
+      "url": "https://github.com/pbakaus/impeccable/blob/5af4319c4e7a7ee3e5e2b9fe899bcfb21c6190cb/crates/detect/src/cli.rs",
+      "source_id": "pbakaus",
+      "capability": "Source/HTML/browser target handling, domain configuration and structured findings; engine seams are implemented Rust interfaces.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    },
+    {
+      "name": "Anthropic frontend design",
+      "url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md",
+      "source_id": "anthropics",
+      "capability": "Current intentional-design and anti-default guidance with a short plan/build/critique process.",
+      "limits": "Static source inspection only; no local runtime or comparative quality trial."
+    }
+  ],
+  "greenfield": "Build this as an evidence-driven design audit, not a list of fashionable things to ban. Input is a scope/state matrix and product design contract. Output is confirmed findings, legitimate patterns kept and an optional owning-layer patch. Keep a lightweight tell scanner, but normalize its observations with geometry and rendered evidence so one issue is not rediscovered by three UI skills.",
+  "reason": "The owner has a distinct cleanup outcome and should stay separate from choosing a fresh direction. Impeccable offers materially richer detector machinery; its existence is a functional gap, while a growing list of banned colors is not progress. Refinement should improve evidence interchange and reduce duplicate inspection, not import a new framework or mandate its launcher.",
+  "counterargument": "A common evidence schema can become a speculative platform and add more files than it saves. First reuse one existing DOM report and one audit report; extract shared machinery only after actual consumers prove the need.",
+  "preserved_contracts": [
+    "Design authority can justify a tell",
+    "Audit/edit distinction",
+    "Fresh visual review and measured reachability",
+    "No second token set or secret source transfer"
+  ],
+  "acceptance": [
+    "A branded gradient must remain a justified choice",
+    "A generic repeated-card page must yield a specific task-grounded finding",
+    "Source scan alone cannot pass rendered acceptance"
+  ],
+  "next_action": "Trial a single state-bound report consumed by deslop-ui and fit-surface before expanding the detector.",
+  "pending_work": "No relevant pending refinement established."
+}

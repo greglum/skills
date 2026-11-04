@@ -1,0 +1,28 @@
+{
+  "skill": "monitor-pr",
+  "assessment_recommendation": "keep",
+  "validation_evidence": [
+    "skills/monitor-pr/SKILL.md:13-59",
+    "skills/monitor-pr/scripts/watch_pr.py:94-148",
+    "skills/monitor-pr/references/watcher.md:1-37"
+  ],
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/monitor-pr/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Native subscriptions, bounded watcher ownership, event-versus-readiness distinction and stop behavior already exist; watcher tests pass.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

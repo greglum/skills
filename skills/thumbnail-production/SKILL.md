@@ -70,8 +70,10 @@ lettering fails. Save the actual prompts, selected inputs and composition privat
 install the source author's studio or pick their model by default. If no suitable tool is
 available, deliver the brief and name the blocked image output explicitly.
 
-Produce separate platform exports from the selected composition. Verify current requirements
-and the actual upload surface before export:
+Produce separate platform exports from the selected composition. Verify current platform
+requirements before export. Private review exports may proceed without account or composer
+access; label those checks unverified. Check the actual upload surface and its account-specific
+controls before describing the exports as ready to publish:
 
 - **YouTube long-form:** use a 16:9 composition; at least 1280 by 720 keeps a comparison set
   above the documented experiment downscaling threshold. Check current file limits. Where

@@ -1,0 +1,28 @@
+{
+  "skill": "motion-film",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": [
+    "skills/motion-film/SKILL.md:24",
+    "skills/motion-film/SKILL.md:88",
+    "skills/motion-film/scripts/probe_export.py:40"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/motion-film/SKILL.md",
+    "skills/motion-film/references/export-checks.md",
+    "skills/motion-film/references/film-craft.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Adopted reviewed live-action/animated-short craft routing and original continuity reference, plus contract-driven mono/stereo/silence export checks. Preserved newer Scenario and HyperFrames guidance.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

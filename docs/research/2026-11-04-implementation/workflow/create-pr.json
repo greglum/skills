@@ -1,0 +1,24 @@
+{
+  "skill": "create-pr",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/create-pr/SKILL.md:22-46",
+    "skills/create-pr/SKILL.md:67-108"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/create-pr/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Removed unnecessary broad tool grants and adopted current cached-evidence semantics without weakening exact target/head identity.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

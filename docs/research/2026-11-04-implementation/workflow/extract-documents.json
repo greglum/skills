@@ -1,0 +1,33 @@
+{
+  "skill": "extract-documents",
+  "assessment_recommendation": "rebuild",
+  "validation_evidence": [
+    "skills/extract-documents/SKILL.md:12-41",
+    "skills/extract-documents/SKILL.md:43-72",
+    "skills/extract-documents/references/provenance.md:1-15"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/extract-documents/SKILL.md",
+    "skills/extract-documents/references/manifest-check.md",
+    "skills/extract-documents/scripts/check_manifest.py",
+    "skills/extract-documents/scripts/test_check_manifest.py"
+  ],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/extract-documents/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Added deterministic local manifest reconciliation with explicit requested-input coverage, source/output hashes, declared failure/loss and preservation. It consumes a prepared bundle; it is not a mixed-format converter or fidelity certifier.",
+  "next_action": "Parent independent review, integrated catalog gate and authorized delivery"
+}

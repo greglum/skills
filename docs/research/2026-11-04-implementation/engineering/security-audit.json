@@ -1,0 +1,32 @@
+{
+  "skill": "security-audit",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Existing10-test SARIF reader already preserves execution and unsupported-input gaps. Clarified report-only triage versus whole-system threat-model scope, keeping source confirmation and stable prior-model IDs.",
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/security-audit/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    },
+    {
+      "command": "python3 -m unittest discover -q -s skills/security-audit/scripts -p 'test_*.py'",
+      "status": "PASS",
+      "scope": "10 existing SARIF contract tests"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Existing10-test SARIF reader already preserves execution and unsupported-input gaps. Clarified report-only triage versus whole-system threat-model scope, keeping source confirmation and stable prior-model IDs.",
+  "next_action": "Use existing parser for supported reports; no new scanner or whole-system certification."
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "skill": "acp",
+    "query": "Claude Code Codex skill commit push pull request commit-commands github",
+    "result": "Primary alternatives inspected: official-plugins, melodic. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "analyze-agent-history",
+    "query": "Claude Code Codex skill analyze agent history transcripts corrections github",
+    "result": "Primary alternatives inspected: history, official-plugins, ditto. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "continue-pr",
+    "query": "site:github.com \"SKILL.md\" \"pull request\" \"resume\"",
+    "result": "Primary alternatives inspected: superpowers, melodic. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "create-pr",
+    "query": "site:github.com \"SKILL.md\" \"create-pr\" \"fork\"",
+    "result": "Primary alternatives inspected: official-plugins, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "docs-sync",
+    "query": "site:github.com \"SKILL.md\" \"docs-sync\"",
+    "result": "Primary alternatives inspected: apm, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "global-code-review",
+    "query": "site:github.com \"SKILL.md\" \"global-code-review\" standards",
+    "result": "Primary alternatives inspected: official-plugins, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "guided-review",
+    "query": "site:github.com \"SKILL.md\" \"guided-review\"",
+    "result": "Primary alternatives inspected: guides, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "harden-skill",
+    "query": "site:github.com \"SKILL.md\" \"skill-creator\" evals benchmark",
+    "result": "Primary alternatives inspected: skill-creator, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "monitor-pr",
+    "query": "site:github.com \"SKILL.md\" \"monitor\" \"pull request\" CI",
+    "result": "Primary alternatives inspected: melodic, github-cli. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "plan-pr-stack",
+    "query": "site:github.com \"SKILL.md\" \"stack\" \"dependencies\" pull requests",
+    "result": "Primary alternatives inspected: forge, melodic. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "refresh-worktrees",
+    "query": "site:github.com \"SKILL.md\" \"worktrees\" \"refresh\"",
+    "result": "Primary alternatives inspected: superpowers, melodic. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "repository-cleanup",
+    "query": "site:github.com \"SKILL.md\" \"cleanup\" \"worktrees\"",
+    "result": "Primary alternatives inspected: official-plugins, cleanup, melodic. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "review-pending-changes",
+    "query": "site:github.com \"SKILL.md\" \"review\" \"uncommitted\"",
+    "result": "Primary alternatives inspected: official-plugins, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "review-pr",
+    "query": "site:github.com \"SKILL.md\" \"review-pr\"",
+    "result": "Primary alternatives inspected: official-plugins, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "review-recent-commits",
+    "query": "site:github.com \"SKILL.md\" \"review\" \"recent commits\"",
+    "result": "Primary alternatives inspected: superpowers, official-plugins. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "skill-research",
+    "query": "site:github.com Claude Codex skill research skills catalog evaluate alternatives",
+    "result": "Primary alternatives inspected: research, warp. No independent superiority benchmark or automatic-selection evidence established."
+  },
+  {
+    "skill": "extract-documents",
+    "query": "site:github.com \"SKILL.md\" \"extract\" \"MarkItDown\"",
+    "result": "Primary alternatives inspected: markitdown, docling. No independent superiority benchmark or automatic-selection evidence established."
+  }
+]

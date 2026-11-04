@@ -1,0 +1,30 @@
+{
+  "skill": "graph-engineering",
+  "assessment_recommendation": "refine",
+  "validation_evidence": "Existing source explicitly distinguishes authored evidence from extraction, unknown edges and existing index reuse. Three graph tests pass, including evidence invalidation, escaping paths and uncertain directional traversal.",
+  "disposition": "already-covered",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51-skill metadata, portability and local links"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "scope": "final engineering diff whitespace"
+    },
+    {
+      "command": "node --test skills/graph-engineering/scripts/test_evidence_graph.mjs",
+      "status": "PASS",
+      "scope": "3 existing graph contract tests"
+    }
+  ],
+  "unrun": [
+    "blind skill/no-skill outcome comparison",
+    "native automatic selection"
+  ],
+  "reason": "Existing source explicitly distinguishes authored evidence from extraction, unknown edges and existing index reuse. Three graph tests pass, including evidence invalidation, escaping paths and uncertain directional traversal.",
+  "next_action": "Use an already authorized index on an actual cross-file change; add no second extractor."
+}

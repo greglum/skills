@@ -1,0 +1,26 @@
+{
+  "skill": "content-marketing",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/content-marketing/SKILL.md:9",
+    "skills/content-marketing/SKILL.md:75",
+    "skills/content-marketing/scripts/performance.py:24"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/content-marketing/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "A results-only review was forced through a full package opening. Added explicit planning versus results-only routing while keeping one campaign identity and existing strict contract.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

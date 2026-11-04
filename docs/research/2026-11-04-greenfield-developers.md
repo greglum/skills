@@ -1,0 +1,52 @@
+# Greenfield source registry, November 4, 2026
+
+Companion to the [assessment](2026-11-04-greenfield-catalog.md). Each author below was reviewed at the bounded scope in the lane ledgers. No upstream code, skill text, media, defaults or model/provider settings were adopted. Commit dates identify snapshots, not the last change to every named skill. Recheck source, rights and host behavior before any adaptation.
+
+| Maintainer | Primary repositories reviewed | Rights at inspected scope | Recheck trigger |
+| --- | --- | --- | --- |
+| AlisinaDevelo | [md-files](https://github.com/AlisinaDevelo/md-files/tree/c38b6d25964295fe05395357f666957fdbe5bc87) | MIT | Selected implementation, license, dependency or native contract changes |
+| anthropics | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/fa4eb54397ee2faccb6940512a19c017cb1337f3), [financial-services](https://github.com/anthropics/financial-services/blob/60565064557ca77b12f62aa7877f365d111c129d/plugins/agent-plugins/gl-reconciler/skills/gl-recon/SKILL.md), [skills](https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5) | Apache-2.0; Apache-2.0 for skills/skill-creator, not a blanket repository license | Selected implementation, license, dependency or native contract changes |
+| blader | [humanizer](https://github.com/blader/humanizer/tree/0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0) | MIT | Selected implementation, license, dependency or native contract changes |
+| coreyhaines31 | [marketingskills](https://github.com/coreyhaines31/marketingskills/tree/88c79f6528a9347420e57ceb1fff9a60de651768) | MIT | Selected implementation, license, dependency or native contract changes |
+| ddkbs | [sketchy](https://github.com/ddkbs/sketchy/tree/0f45a92b2ee24ee50abb56f4343da479894a970e) | MIT | Selected implementation, license, dependency or native contract changes |
+| docling-project | [docling](https://github.com/docling-project/docling/tree/e3681a613e1be0dd3019bba61b4dc10b92e6e776) | MIT core, models and linked assets separate | Selected implementation, license, dependency or native contract changes |
+| emilkowalski | [skills](https://github.com/emilkowalski/skills/tree/c8a79627b59d72d764d6ab6f2c87c09a48169833) | MIT | Selected implementation, license, dependency or native contract changes |
+| Graphify-Labs | [graphify](https://github.com/Graphify-Labs/graphify/blob/59b5ab1151e031fb42e39cfc9a50bf96f2d57ae0/graphify/skill-vscode.md) | Apache-2.0 | Selected implementation, license, dependency or native contract changes |
+| GroupCDG-Labs | [mutation-skill](https://github.com/GroupCDG-Labs/mutation-skill/blob/51cd28697119f4288a49699f13488c29f219c182/skills/mutation/SKILL.md) | UNVERIFIED | Selected implementation, license, dependency or native contract changes |
+| gwaghmar | [graph](https://github.com/gwaghmar/graph/blob/b11e0d50cd5ec4c5609a94b19cc900d99f59bf72/templates/codex/skills/graph/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| hadimousavi79 | [clipify-skill](https://github.com/hadimousavi79/clipify-skill/tree/621855bdc0ea67c40d872ffb8f216f5f10c7bc73) | MIT | Selected implementation, license, dependency or native contract changes |
+| hec-ovi | [research-skill](https://github.com/hec-ovi/research-skill/tree/109589751168ab42f929f3cd1741bd2946b4880b) | MIT | Selected implementation, license, dependency or native contract changes |
+| jlreyes | [agent-history-skills](https://github.com/jlreyes/agent-history-skills/tree/493c49665ade4762aed523451020101b662742e6) | MIT | Selected implementation, license, dependency or native contract changes |
+| mattpocock | [skills](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| melodic-software | [claude-code-plugins](https://github.com/melodic-software/claude-code-plugins/tree/5d5574c4ba8f535a5162bf7e7ff85a0c3f3d6180) | MIT | Selected implementation, license, dependency or native contract changes |
+| microsoft | [SkillOpt](https://github.com/microsoft/SkillOpt/blob/01e41dbcdf9ea6e20d6428c152c14178bd1c80f3/plugins/codex/skills/skillopt-sleep/SKILL.md), [apm](https://github.com/microsoft/apm/tree/2920043258932f0f67e6f01df7b9047eb42f358c), [markitdown](https://github.com/microsoft/markitdown/tree/7482c092d9c0074a89803c9fdb63a969e7fe17fc) | MIT | Selected implementation, license, dependency or native contract changes |
+| obra | [superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) | MIT | Selected implementation, license, dependency or native contract changes |
+| ohad6k | [ditto](https://github.com/ohad6k/ditto/tree/5b6745f0ecbb11027d5dfdc3c97778b0fbd273fe) | MIT | Selected implementation, license, dependency or native contract changes |
+| oniani1 | [design-ref-skill](https://github.com/oniani1/design-ref-skill/tree/e4455ffac102449c176875fe00a846a966d40d10) | MIT | Selected implementation, license, dependency or native contract changes |
+| openai | [build-hours](https://github.com/openai/build-hours/blob/6ada288c768249573c6770e1b7983de29690bcf5/24-api-codex/skills/agentic-legibility/SKILL.md), [plugins](https://github.com/openai/plugins/blob/b767f8fa3be1a22b093127dd59956c91ecffca9d/plugins/data-analytics/skills/metric-diagnostics/SKILL.md) | MIT; UNVERIFIED | Selected implementation, license, dependency or native contract changes |
+| pbakaus | [impeccable](https://github.com/pbakaus/impeccable/tree/5af4319c4e7a7ee3e5e2b9fe899bcfb21c6190cb) | Apache-2.0 | Selected implementation, license, dependency or native contract changes |
+| peetwan | [repo-cleanup-skill](https://github.com/peetwan/repo-cleanup-skill/tree/3ed80d4823a200cbbd24f88cf677b36d10a5ac8d) | MIT | Selected implementation, license, dependency or native contract changes |
+| plannotator | [guides](https://github.com/plannotator/guides/tree/3fc8c845ef66f0743ec472785aa5f9b7fcda9e21) | Unestablished: no root license found in the inspected tree | Selected implementation, license, dependency or native contract changes |
+| rampstackco | [claude-skills](https://github.com/rampstackco/claude-skills/tree/9b90db257f7395fab76ff9bfcb808456709f6af3) | MIT | Selected implementation, license, dependency or native contract changes |
+| salomonMuriel | [media-production-skills](https://github.com/salomonMuriel/media-production-skills/tree/6ba42845c9d355776fb10091e47ee32e035509fc) | MIT | Selected implementation, license, dependency or native contract changes |
+| sderosiaux | [claudecode-autoresearch](https://github.com/sderosiaux/claudecode-autoresearch/blob/c5fca23f7beab20d4eed65d796747116e458c51c/skills/create/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| sergebulaev | [youtube-skills](https://github.com/sergebulaev/youtube-skills/tree/73cd16a05b589d755bf2eef3e4ee9db9e2df5494) | MIT | Selected implementation, license, dependency or native contract changes |
+| shafibabar | [SDLC-Artifact-Factory](https://github.com/shafibabar/SDLC-Artifact-Factory/blob/53af4ce5a79c5fe9b255c5a6c4d26ebbfb29be9d/skills/api-contract-design/SKILL.md) | AGPL-3.0 | Selected implementation, license, dependency or native contract changes |
+| SocialPostAI | [linkedin-founder-skills](https://github.com/SocialPostAI/linkedin-founder-skills/tree/ed74650e97d4c440e371a37ba7b05d9e8b334149) | MIT | Selected implementation, license, dependency or native contract changes |
+| supabase | [agent-skills](https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| trailofbits | [skills](https://github.com/trailofbits/skills/blob/470419e16f97e112d01fc32f4898aea1755015d9/plugins/static-analysis/skills/sarif-parsing/SKILL.md) | CC-BY-SA-4.0 | Selected implementation, license, dependency or native contract changes |
+| unclejobs-ai | [motion-video-skill](https://github.com/unclejobs-ai/motion-video-skill/tree/5fe3cca881eb1d5e397d415c7862cee73ee473c7) | MIT | Selected implementation, license, dependency or native contract changes |
+| upstash | [context7](https://github.com/upstash/context7/blob/1496b428efb35acb7bd6a1da98e50fd1d3dccdcc/plugins/codex/context7/skills/context7-mcp/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| Uxcel-Lab | [product-skills](https://github.com/Uxcel-Lab/product-skills/blob/5007cd0241ccaa51ae2e4681f9618912dc10e239/pm/processes/experimentation-ab/SKILL.md) | MIT | Selected implementation, license, dependency or native contract changes |
+| warpdotdev | [common-skills](https://github.com/warpdotdev/common-skills/tree/8792394ff1b655e0af451b8fabb68ef0cfcbd208) | MIT | Selected implementation, license, dependency or native contract changes |
+| wheresryan22 | [anatomy](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80) | MIT | Selected implementation, license, dependency or native contract changes |
+
+| Documentation/research author | Inspected source | Boundary |
+| --- | --- | --- |
+| OpenAI | [Skills](https://developers.openai.com/codex/skills), [CLI review](https://learn.chatgpt.com/docs/code-review?surface=cli) | Current official documentation; no installed-state or outcome trial |
+| Anthropic | [Skills and native evaluation](https://code.claude.com/docs/en/skills) | Current official sections; differing native formats and availability remain separate |
+| Agent Skills contributors | [Specification](https://agentskills.io/specification) | Format/packaging guidance, no local effectiveness proof |
+| Xiangyi Li and SkillsBench authors | [v4 abstract and version metadata](https://arxiv.org/abs/2602.12670v4) | Abstract only; no local score or universal ranking inferred |
+| Tingxu Han and SWE-Skills-Bench authors | [v2 abstract and version metadata](https://arxiv.org/abs/2603.15401v2) | Abstract only; distinct tasks and models, no local efficacy classification |
+
+The [engineering](2026-11-04-greenfield/engineering.md), [workflow](2026-11-04-greenfield/workflow.md) and [creative](2026-11-04-greenfield/creative.md) ledgers record exact revisions, dates, files/sections inspected and individual access/rights limits. Reused repository evidence remains one source chain.

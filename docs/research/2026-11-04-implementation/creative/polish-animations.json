@@ -1,0 +1,27 @@
+{
+  "skill": "polish-animations",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/polish-animations/SKILL.md:14",
+    "skills/polish-animations/SKILL.md:39",
+    "skills/polish-animations/SKILL.md:91"
+  ],
+  "disposition": "implemented",
+  "changed_paths": [
+    "skills/polish-animations/SKILL.md",
+    "skills/polish-animations/references/resume.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "51 bundles, metadata, links and portability"
+    }
+  ],
+  "unrun": [
+    "native automatic selection",
+    "blind skill/control effectiveness"
+  ],
+  "reason": "Adopted exclusive per-run state/resume identity and replaced fixed four-worker assumptions with actual harness slots counting the parent. Kept explicit callable name and standalone companion reporting.",
+  "next_action": "Independent source review and parent integrated required gates."
+}

@@ -1,0 +1,319 @@
+{
+  "base": "4fc370754e709518d3b2e32fe1395fa84d8642e4",
+  "counts": {
+    "already-covered": 15,
+    "implemented": 32,
+    "deferred": 4
+  },
+  "skills": [
+    {
+      "skill": "acp",
+      "disposition": "implemented",
+      "detail": "workflow/acp.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "agent-readiness",
+      "disposition": "already-covered",
+      "detail": "engineering/agent-readiness.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "analyze-agent-history",
+      "disposition": "deferred",
+      "detail": "workflow/analyze-agent-history.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "animate",
+      "disposition": "already-covered",
+      "detail": "creative/animate.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "app-verifier",
+      "disposition": "implemented",
+      "detail": "engineering/app-verifier.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "codebase-metrics",
+      "disposition": "implemented",
+      "detail": "engineering/codebase-metrics.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "compare-experiments",
+      "disposition": "already-covered",
+      "detail": "engineering/compare-experiments.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "content-marketing",
+      "disposition": "implemented",
+      "detail": "creative/content-marketing.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "continue-pr",
+      "disposition": "already-covered",
+      "detail": "workflow/continue-pr.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "create-pr",
+      "disposition": "implemented",
+      "detail": "workflow/create-pr.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "deslop",
+      "disposition": "already-covered",
+      "detail": "creative/deslop.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "deslop-ui",
+      "disposition": "already-covered",
+      "detail": "creative/deslop-ui.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "diagram-design",
+      "disposition": "deferred",
+      "detail": "creative/diagram-design.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "distribution-draft",
+      "disposition": "implemented",
+      "detail": "creative/distribution-draft.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "docs-sync",
+      "disposition": "implemented",
+      "detail": "workflow/docs-sync.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "encode-correction",
+      "disposition": "implemented",
+      "detail": "engineering/encode-correction.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "extract-documents",
+      "disposition": "implemented",
+      "detail": "workflow/extract-documents.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "disposition": "implemented",
+      "detail": "creative/find-animation-opportunities.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "find-bug-variants",
+      "disposition": "implemented",
+      "detail": "engineering/find-bug-variants.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "find-docs",
+      "disposition": "already-covered",
+      "detail": "engineering/find-docs.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "fit-surface",
+      "disposition": "implemented",
+      "detail": "creative/fit-surface.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "global-code-review",
+      "disposition": "implemented",
+      "detail": "workflow/global-code-review.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "graph-engineering",
+      "disposition": "already-covered",
+      "detail": "engineering/graph-engineering.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "guided-review",
+      "disposition": "implemented",
+      "detail": "workflow/guided-review.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "harden-skill",
+      "disposition": "implemented",
+      "detail": "workflow/harden-skill.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "loop-engineering",
+      "disposition": "implemented",
+      "detail": "engineering/loop-engineering.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "monitor-pr",
+      "disposition": "already-covered",
+      "detail": "workflow/monitor-pr.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "motion-film",
+      "disposition": "implemented",
+      "detail": "creative/motion-film.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "plan-pr-stack",
+      "disposition": "deferred",
+      "detail": "workflow/plan-pr-stack.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "polish-animations",
+      "disposition": "implemented",
+      "detail": "creative/polish-animations.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "postgres-investigate",
+      "disposition": "already-covered",
+      "detail": "engineering/postgres-investigate.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "reconcile-metric",
+      "disposition": "implemented",
+      "detail": "engineering/reconcile-metric.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "refresh-worktrees",
+      "disposition": "already-covered",
+      "detail": "workflow/refresh-worktrees.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "repository-cleanup",
+      "disposition": "implemented",
+      "detail": "workflow/repository-cleanup.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "repurpose-long-video",
+      "disposition": "implemented",
+      "detail": "creative/repurpose-long-video.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "review-animations",
+      "disposition": "already-covered",
+      "detail": "creative/review-animations.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "review-integration",
+      "disposition": "implemented",
+      "detail": "engineering/review-integration.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "review-pending-changes",
+      "disposition": "implemented",
+      "detail": "workflow/review-pending-changes.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "review-pr",
+      "disposition": "implemented",
+      "detail": "workflow/review-pr.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "review-recent-commits",
+      "disposition": "implemented",
+      "detail": "workflow/review-recent-commits.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "review-source",
+      "disposition": "already-covered",
+      "detail": "engineering/review-source.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "security-audit",
+      "disposition": "implemented",
+      "detail": "engineering/security-audit.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "simplify-code",
+      "disposition": "implemented",
+      "detail": "engineering/simplify-code.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "skill-research",
+      "disposition": "implemented",
+      "detail": "workflow/skill-research.json",
+      "lane": "workflow"
+    },
+    {
+      "skill": "social-research",
+      "disposition": "implemented",
+      "detail": "creative/social-research.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "system-anatomy",
+      "disposition": "deferred",
+      "detail": "creative/system-anatomy.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "thumbnail-production",
+      "disposition": "implemented",
+      "detail": "creative/thumbnail-production.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "to-spec",
+      "disposition": "implemented",
+      "detail": "engineering/to-spec.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "tune-tests",
+      "disposition": "implemented",
+      "detail": "engineering/tune-tests.json",
+      "lane": "engineering"
+    },
+    {
+      "skill": "ui-motion",
+      "disposition": "already-covered",
+      "detail": "creative/ui-motion.json",
+      "lane": "creative"
+    },
+    {
+      "skill": "web-app-design",
+      "disposition": "already-covered",
+      "detail": "creative/web-app-design.json",
+      "lane": "creative"
+    }
+  ],
+  "source_tests": "PASS full integrated verify.sh; exact-head delivery gate still required",
+  "native_selection": "NOT RUN",
+  "blind_outcome_benefit": "NOT RUN"
+}

@@ -1,0 +1,28 @@
+{
+  "skill": "analyze-agent-history",
+  "assessment_recommendation": "refine",
+  "validation_evidence": [
+    "skills/analyze-agent-history/SKILL.md:13-55",
+    "skills/analyze-agent-history/scripts/analyze_history.py:42-116",
+    "skills/analyze-agent-history/references/formats.md:1-61"
+  ],
+  "disposition": "deferred",
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -q -s skills/analyze-agent-history/scripts -p test_*.py",
+      "status": "PASS",
+      "scope": "owned bundled Python suite; see private test result receipt"
+    },
+    {
+      "command": "python3 scripts/check.py",
+      "status": "PASS",
+      "scope": "catalog metadata, invocation, portability and links"
+    }
+  ],
+  "unrun": [
+    "Native skill selection and blind skill/no-skill outcome comparison"
+  ],
+  "reason": "Current native_messages dispatch already separates supported formats. No selected unsupported export or representational failure supports a new adapter; existing parser tests pass.",
+  "next_action": "Revalidate the concrete demand/fixture before extending machinery"
+}
