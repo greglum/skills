@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-04: HyperFrames skills refresh
+
+[Assessment](2026-11-04-hyperframes-refresh.md). Recovered the official post body and
+inspected a pinned reverse/media implementation. Refined reconstruction scope and visible
+caption/text matching in motion-film. Three tooling gaps remain. No installation, paid
+operation or upstream runtime trial. Private delivery is tracked by the exact-head receipt.
+
 ## 2026-11-02: Scenario media and Blender skills
 
 [Assessment and capability comparison](2026-11-02-scenario-skills.md). Inspected the pinned
