@@ -67,7 +67,8 @@ Fetch both main branches. Verify the public merge revision, hosted check results
 public commit added for the batch. Preview the same private snapshot against a clean checkout
 of that public main: both `changed` and `removed` must be empty. Verify source executable modes
 and absence of exported internal directories. Keep the private source SHA, public merge SHA,
-PR links, check statuses and any deferred work in the private batch record.
+PR links, check statuses and any deferred work in the private batch record. Add a verified
+row to the private [release ledger](releases.md) so each public head can be traced to its source.
 
 Close superseded private draft PRs only after their changes are integrated and checked.
 Leave original dirty worktrees, stashes and recovery branches intact unless cleanup is requested.

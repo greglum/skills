@@ -33,8 +33,9 @@ For a copyable first task, see [usage examples](docs/examples/getting-started.md
 
 ## Install a few skills
 
-Requires Python 3.10+ and macOS or Linux. Windows symlinks need Developer Mode
-and have not been tested. Some bundled checks also require Node.js 18+.
+Requires Python 3.10+ and macOS or Linux. If your `python3` is older, see
+[troubleshooting](#troubleshooting). Windows symlinks need Developer Mode and have not
+been tested. Some bundled checks also require Node.js 18+.
 
 ```bash
 git clone https://github.com/greglum/agent-toolkit.git
@@ -58,6 +59,30 @@ It does not change providers, permissions, credentials, settings, or Git hooks.
 After installation, check the skill list in your harness. Restart the session
 if a newly installed skill is missing. A personal skill can shadow a project
 skill with the same name; check names before installing globally.
+
+## Update
+
+```bash
+git pull
+python3 scripts/install.py --dry-run --only fit-surface,guided-review
+```
+
+Installed skills are links, so a pull updates their text. Preview using the names you
+installed. To add skills, rerun the installer with those names after reviewing its dry run;
+leaving out `--only` selects the whole catalog. Stale links are reported and kept. Add
+`--prune-stale` only when you intend to remove the reported stale catalog links.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| `Python 3.10 or later is required` | Use a newer installed Python, for example `python3.12 scripts/check.py`. |
+| `Node.js 18+ is required` | The full test run and some bundled tools need Node. Use a supported version, or choose skills that do not require it. |
+| `unknown skills: ...` | Check the spelling against the [catalog](docs/catalog.md). |
+| `conflict: ... differs from the catalog` | That copy was left alone. Compare the copies and inspect other reported actions before rerunning. |
+| `conflict: ... links to ...` | The skill is linked from another clone. See the [migration guide](docs/migrations.md). |
+| A skill is missing from the agent's list | Start a new session. Codex-only skills have no Claude Code link; see the [catalog](docs/catalog.md). |
+| A browser cannot start | Record its error and report rendered checks as unverified. See [verification and limitations](docs/verification.md). |
 
 ## Use a skill
 

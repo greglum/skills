@@ -37,7 +37,7 @@ when that check is skipped. Keep that list outside the clone.
 
 | Evidence | Supports | Does not establish |
 | --- | --- | --- |
-| Catalog validator | Bundle structure, invocation metadata, portability rules, relative links | Native automatic skill selection or successful execution |
+| Catalog validator | Bundle structure, invocation metadata, portability rules, relative links, catalog names matching skill folders | Native automatic skill selection or successful execution |
 | Installer tests | Link, archive and conflict behavior on temporary directories | Every operating system or an existing user's installation |
 | Bundled tool tests | The cases asserted by each suite | Every input, optional integration or real-media result |
 | Supplied-skill trial | Behavior on its recorded task, model and environment | General superiority over a no-skill control |

@@ -13,6 +13,7 @@ Checks, per skills/<name>/SKILL.md:
   Markdown target matches a heading anchor there (GitHub slugs, fenced code ignored);
 - no machine-specific home path (/Users/<name>/), email address, or /private/tmp path;
   write `~` instead. The same scan covers README.md, THIRD_PARTY_NOTICES.md, and docs/.
+- every catalog skill has a row in docs/catalog.md, and every row names a catalog skill.
 Explicit-only skills must carry both Claude and Codex invocation controls.
 Reader guides in the repository root, docs/, and docs/examples/ must also have
 working local links and heading anchors. Dated internal research is not a reader guide.
@@ -31,6 +32,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
+
+if sys.version_info < (3, 10):  # Fail before importing code that requires the supported Python version.
+    sys.exit(f"Python 3.10 or later is required; this python3 is {sys.version.split()[0]}.")
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "skills/harden-skill/scripts"))
@@ -56,6 +60,7 @@ TEMP_RE = re.compile(r"/private/tmp\b")
 LEAK_ROOTS = ("README.md", "THIRD_PARTY_NOTICES.md", "docs")
 TEXT_SUFFIXES = {".md", ".mjs", ".js", ".py", ".sh", ".yaml", ".yml", ".json", ".txt", ".toml", ".ini", ""}
 PRIVATE_NAMES = Path.home() / ".config/skills/private-names.txt"
+CATALOG_ROW_RE = re.compile(r"^\|\s*\[?`([^`]+)`", re.M)
 HOME_RE = re.compile(r"(?<![A-Za-z0-9._~:/-])(?:/(?:Users|home)/[A-Za-z0-9._-]+/|[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+[\\/])")
 
 
@@ -207,9 +212,17 @@ def check_reader_links(root: Path = REPO) -> list[str]:
     return errors
 
 
+def check_catalog(root: Path, names: set[str]) -> list[str]:
+    """The catalog is how readers find a skill, so it and the skills folder must agree."""
+    path = root / "docs/catalog.md"
+    rows = set(CATALOG_ROW_RE.findall(path.read_text())) if path.is_file() else set()
+    errors = [f"{path}: no row for skill '{n}'" for n in sorted(names - rows)]
+    return errors + [f"{path}: row for '{n}', which is not a catalog skill" for n in sorted(rows - names)]
+
+
 def main() -> int:
     skills = sorted(p for p in (REPO / "skills").iterdir() if p.is_dir())
-    errors = check_reader_links()
+    errors = check_reader_links() + check_catalog(REPO, {p.name for p in skills})
     for skill in skills:
         if not (skill / "SKILL.md").is_file():
             errors.append(f"{skill}: no SKILL.md")

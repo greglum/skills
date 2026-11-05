@@ -116,7 +116,7 @@ def main() -> int:
         wanted = set(a.only.split(","))
         unknown = wanted - set(names)
         if unknown:
-            print(f"unknown skills: {', '.join(sorted(unknown))}", file=sys.stderr)
+            print(f"unknown skills: {', '.join(sorted(unknown))}. docs/catalog.md lists every name.", file=sys.stderr)
             return 2
         names = [n for n in names if n in wanted]
     codex_only = set(json.loads((REPO / "harnesses.json").read_text())["codex_only"])

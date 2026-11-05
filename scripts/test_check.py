@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from check import check_private_names, check_reader_links, check_skill
+from check import check_catalog, check_private_names, check_reader_links, check_skill
 
 
 class BundleChecks(unittest.TestCase):
@@ -140,6 +140,17 @@ class BundleChecks(unittest.TestCase):
         errors = check_skill(self.skill)
         self.assertTrue(any("email address" in e for e in errors))
         self.assertTrue(any("temporary path" in e for e in errors))
+
+    def test_catalog_and_skills_folder_agree(self):
+        (self.root / "docs").mkdir()
+        (self.root / "docs/catalog.md").write_text(
+            "| Skill | Runs |\n| --- | --- |\n| [`kept`](../skills/kept/SKILL.md) | Automatic |\n| `ghost` | By name |\n"
+        )
+        errors = check_catalog(self.root, {"kept", "unlisted"})
+        self.assertEqual(len(errors), 2)
+        self.assertIn("no row for skill 'unlisted'", errors[0])
+        self.assertIn("row for 'ghost'", errors[1])
+        self.assertEqual(check_catalog(self.root, {"kept", "ghost"}), [])
 
     def test_reader_links_survive_a_release_without_internal_research(self):
         (self.root / "README.md").write_text("[Guide](docs/guide.md#start)\n")
