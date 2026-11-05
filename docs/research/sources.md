@@ -2,6 +2,39 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-04: Skill gaps and branch recovery
+
+[Implementation and cleanup](2026-11-04-skill-gaps-cleanup.md). Added Swift and native-motion
+coverage, refined live replay, and recovered useful unfinished source and dated research.
+Final source gates and exact-head delivery precede recovery-backed branch cleanup.
+Behavioral benefit, native selection, app/device proof and public sync remain unrun.
+
+## 2026-11-03: Film craft recovery
+
+[Historical assessment](2026-11-03-film-craft.md). Recovers the dated source and license
+record. Its source changes were already merged; no new film or provider claim follows.
+
+## 2026-11-03: Harness2 and task/harness engineering
+
+[Research and pilot](2026-11-03-harness2.md). Added a fixed task-harness scoring profile and
+contrastive harness trials, with user-authorized full-access execution and retained host limits.
+Project runtime proof and skill-effectiveness evidence remain separate.
+
+
+## 2026-10-29: X source-recovery correction
+
+[Correction and live checks](2026-10-29-x-source-recovery.md). Added public embed and optional
+secondary extraction machinery, full Article/entity/link checks and a route ledger before
+calling a source blocked. Four live cases and seven offline regressions cover short posts,
+truncation and two Articles. Canonical integration is checked separately from worktree proof.
+
+## 2026-11-04: Emil skills refresh
+
+[Assessment](2026-11-04-emil-skills-refresh.md). Reviewed the current 17-skill tree. Extended animate with group
+choreography and conditional overlapping removal, and ui-motion with safe motion retirement.
+Native Expo/Swift and live replay remain gaps. Behavioral comparison unrun; shared integration pending.
+
+
 ## 2026-11-04: Validated implementation and toolkit sync
 
 [Implementation](2026-11-04-validated-implementation.md). Revalidated51 skills:32 refined,15 retained,4 extensions deferred. Added local clip export, extraction reconciliation and runtime-receipt import; preserved scoring/evidence guards and fixed four reviewer-reproduced boundaries. Private exact-head delivery precedes a one-way public snapshot. Native selection and general benefit remain unrun.

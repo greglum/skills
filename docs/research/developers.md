@@ -3,6 +3,55 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Native motion and Swift gap implementation, November 4, 2026
+
+[Implementation and cleanup](2026-11-04-skill-gaps-cleanup.md). Original procedures;
+no upstream code, prompts or version tables copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Swift project contributors | Official concurrency/task-group/testing source; living references, no copied implementation | Toolchain, isolation, SDK or runner changes |
+| Meta / React Native contributors | Native driver and accessibility event contracts; official living docs | Native driver or supported platform changes |
+| Expo contributors | SDK-specific setup constraints; official living docs | SDK, architecture or native build changes |
+| Software Mansion contributors | Reanimated compatibility, shared values, worklet scope and reduced motion; official living docs | Installed runtime or architecture changes |
+
+## Harness2, November 3, 2026
+
+[Assessment](2026-11-03-harness2.md). Original implementation and paraphrase; no upstream prompts copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Google Research / Harness2 contributors | Apache-2.0 core at 6868817518876de8fd170c6a8354daca273b6191; candidate contrasts, budget and library mechanisms; benchmark assets retain own terms | Selection, budget, executor or library changes |
+| Ruiyao Xu and coauthors | Harness2 paper methods and limitations, CC-BY-4.0; no local effectiveness inference | Replication or conflicting project trial |
+| Wenxuan Ding and coauthors | Independent Harness-Delta Attribution, CC-BY-4.0; compute and overfitting attribution, not a Harness2 replication | New attribution evidence |
+| Anthropic engineering | Living evaluation guidance; rights unestablished, original synthesis only | Evaluation method changes |
+| OpenAI Codex documentation | Supported user-selected full-access mode; living documentation, rights unestablished | CLI or managed permission changes |
+
+
+## X source-recovery correction, October 29, 2026
+
+[Correction record](2026-10-29-x-source-recovery.md). Original helper and fixtures; no copied
+source bodies or implementation.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| X Corp. | Official public embed and Article documentation; living-page rights unestablished, original procedure/code | Endpoint, completeness or audience changes |
+| FxEmbed contributors | Documented optional secondary public extraction, verified post/Article envelopes; separate from first-party X evidence; no upstream code copied | Schema or provenance change |
+| Bessi S, RoundtableSpace, Hi3D and Tobia Donadon | Public source URLs used as retrieval regressions; content/media rights unknown, no bundled bodies or new topic endorsements | Changed identity, body or audience |
+
+## Emil Kowalski, November 4, 2026
+
+[Assessment](2026-11-04-emil-skills-refresh.md). All ideas restated; no recipe or media copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Emil Kowalski | MIT pin c8a79627; group relationships and removal hazards | Source, product motion policy or lifecycle changes |
+| Motion maintainers | Official presence-mode mechanisms; current docs and exact Context7 retrieval distinguished | Installed runtime or geometry changes |
+| MDN contributors | Completion-event cancellation conditions; original synthesis | Driver or lifecycle changes |
+| W3C WAI contributors | Disabling nonessential interaction movement; no fade mandate | Product accessibility contract changes |
+| Aurora Harley / Nielsen Norman Group | Usability observations about purpose and repetition; no skill-effectiveness inference | Contrary target-user evidence |
+
+
 ## Validated implementation, November4,2026
 
 [Implementation and source boundaries](2026-11-04-validated-implementation.md) revalidates the Greenfield registry. Original code/procedures only; bundle notes retain primary pins, rights and recheck triggers. No upstream implementation adopted.

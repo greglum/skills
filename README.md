@@ -93,6 +93,9 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
+The [Emil skills refresh](docs/research/2026-11-04-emil-skills-refresh.md) records group choreography and
+safe motion-removal refinements, native/replay gaps, and unrun behavioral proof.
+
 For physical mechanisms, the [modeling guide and offline example](skills/system-anatomy/references/mechanisms.md)
 cover parameter provenance, model limits, numerical checks and synchronized controls/readouts.
 
@@ -151,3 +154,7 @@ Report problems and requests through [issues](CONTRIBUTING.md).
 [MIT](LICENSE), with the third-party copyright and license notices listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Linked websites, model weights,
 media and services have their own terms.
+
+The [Harness2 assessment](docs/research/2026-11-03-harness2.md) records a dated task/harness
+pilot. The reusable [trial procedure](skills/loop-engineering/references/harness-trials.md)
+compares candidates and their composition inside the task's selected execution boundary.
