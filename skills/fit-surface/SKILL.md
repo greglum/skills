@@ -33,7 +33,9 @@ them. Preserve the repository's design system, primitives, and library choices.
    setup state, not a finding. Load dense, realistic data. List every view the surface owns:
    in-page tabs, expanded rows, menus, dialogs, and drawers, not just routes. Reach states
    through fixtures or seed data. Never submit forms, mutate real data, or change permissions.
-   Done when every listed view renders real content, or the blocker is recorded and rendered
+   A sandbox can stop a browser from starting: Chromium failed this way under Codex's
+   `workspace-write` sandbox on macOS (Codex 0.165.0, November 2026). Record the error; do not
+   weaken the sandbox on your own. Done when every listed view renders real content, or the blocker is recorded and rendered
    fit is marked unverified.
 
 3. **Measure the matrix.** Read [measuring](references/measuring.md) for the method, traps,

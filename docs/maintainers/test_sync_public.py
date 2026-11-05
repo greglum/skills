@@ -20,6 +20,21 @@ def commit(root):
         "commit", "-qm", "Fixture")
 
 
+class ExportedTreeTests(unittest.TestCase):
+    def test_exported_head_passes_verify(self):
+        # A public guide can link a file the export drops, which only fails once exported.
+        with tempfile.TemporaryDirectory(prefix="skills-exported-") as directory:
+            root = Path(directory)
+            for name, (data, mode) in module.snapshot(module.SOURCE, "HEAD").items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+                path.chmod(mode)
+            result = subprocess.run(["sh", str(root / "scripts/verify.sh")], capture_output=True, text=True,
+                                    check=False)
+            self.assertEqual(result.returncode, 0, (result.stdout + result.stderr)[-3000:])
+
+
 class SnapshotSyncTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

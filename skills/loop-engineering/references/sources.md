@@ -70,4 +70,4 @@ Departures: baseline remains eligible; no automatic adoption, model launcher, pe
 harness library or benchmark datasets are added. Execution remains inside the permissions
 already selected for the task. Trials and lessons stay in the responsible project's records.
 Recheck when a controlled trial contradicts this procedure or experiment isolation changes.
-The linked research was checked in the dated historical round, not rerun during recovery.
+The linked research was checked once, in a dated earlier round, and has not been rechecked since.

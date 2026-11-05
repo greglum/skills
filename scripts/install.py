@@ -10,8 +10,8 @@ An installed real directory whose files match the catalog copy is archived under
 left alone and reported: copy its edits into the catalog first.
 
 A link into this clone's skills/ for a skill no longer in the catalog, or a Claude link for a
-Codex-only skill, is reported as stale. Nothing is deleted unless --prune-stale is given,
-which removes only those links.
+Codex-only skill, is reported as stale. Nothing is deleted unless --prune-stale or --prune-only
+is given, which remove only those links; --prune-only also installs nothing.
 """
 
 import argparse
@@ -27,8 +27,8 @@ SKILLS = REPO / "skills"
 
 
 def same_tree(a: Path, b: Path) -> bool:
-    cmp = filecmp.dircmp(a, b, ignore=[".DS_Store"])
-    if cmp.left_only or cmp.right_only or cmp.funny_files:
+    cmp = filecmp.dircmp(a, b, ignore=[".DS_Store", "__pycache__"])
+    if cmp.left_only or cmp.right_only or cmp.common_funny or cmp.funny_files:
         return False
     _, mismatch, errors = filecmp.cmpfiles(a, b, cmp.common_files, shallow=False)
     if mismatch or errors:
@@ -36,11 +36,18 @@ def same_tree(a: Path, b: Path) -> bool:
     return all(same_tree(a / d, b / d) for d in cmp.common_dirs)
 
 
+def same_link(dest: Path, source: Path) -> bool:
+    try:
+        return dest.resolve() == source.resolve()
+    except (OSError, RuntimeError):  # A link loop, which Python 3.10 reports by raising.
+        return False
+
+
 def link_agents(name: str, home: Path, archive: Path, dry: bool) -> str:
     source = SKILLS / name
     dest = home / ".agents/skills" / name
     if dest.is_symlink():
-        if dest.resolve() == source.resolve():
+        if same_link(dest, source):
             return "ok"
         return f"conflict: {dest} links to {dest.readlink()}"
     if dest.exists():
@@ -66,11 +73,11 @@ def link_claude(name: str, home: Path, dry: bool, *, shared: bool = True) -> str
     source = home / ".agents/skills" / name if shared else SKILLS / name
     dest = home / ".claude/skills" / name
     if dest.is_symlink():
-        if dest.resolve() == source.resolve():
+        if same_link(dest, source):
             return "ok"
         return f"conflict: {dest} links to {dest.readlink()}"
     if dest.exists():
-        return f"conflict: {dest} is a real directory"
+        return f"conflict: {dest} is a real file or directory"
     if not dry:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.symlink_to(Path("../../.agents/skills") / name if shared else source)
@@ -79,11 +86,13 @@ def link_claude(name: str, home: Path, dry: bool, *, shared: bool = True) -> str
 
 def stale_links(home: Path, codex_only: set[str]) -> list[tuple[Path, str]]:
     """Find links into this catalog that it no longer installs. Never other links or folders."""
-    found = []
+    found, seen = [], set()
     for root in (".agents/skills", ".claude/skills"):
         directory = home / root
-        if not directory.is_dir():
+        # One folder can serve both harnesses through a directory link; count its links once.
+        if not directory.is_dir() or directory.resolve() in seen:
             continue
+        seen.add(directory.resolve())
         for link in sorted(directory.iterdir()):
             if not link.is_symlink():
                 continue
@@ -100,26 +109,35 @@ def stale_links(home: Path, codex_only: set[str]) -> list[tuple[Path, str]]:
     return found
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dry-run", action="store_true", help="print the plan and change nothing")
-    ap.add_argument("--only", help="comma-separated skill names")
-    ap.add_argument("--harness", choices=["both", "codex", "claude"], default="both",
-                    help="install for both harnesses (default), Codex, or Claude Code")
-    ap.add_argument("--prune-stale", action="store_true",
-                    help="remove stale links into this catalog; nothing else is removed")
-    ap.add_argument("--home", default=str(Path.home()), help=argparse.SUPPRESS)
-    a = ap.parse_args()
+def report_unknown(unknown: list[str], stale: list[tuple[Path, str]]) -> int:
+    """Refuse the selection and change nothing, but still show the links a pull left stale."""
+    for link, reason in stale:
+        print(f"stale: {link} links to {link.readlink()} ({reason}); kept")
+    sys.stdout.flush()  # Stale links first, even when both streams share a pipe.
+    removed = sorted({link.name for link, _ in stale} & set(unknown))
+    print(f"unknown skills: {', '.join(unknown)}. docs/catalog.md lists every current name.", file=sys.stderr)
+    if removed:
+        print(f"{', '.join(removed)} left the catalog: drop it from --only. To remove only the stale "
+              "links above and install nothing, run this with --prune-only.", file=sys.stderr)
+    return 2
+
+
+def run(a: argparse.Namespace) -> int:
     home = Path(a.home)
     names = sorted(p.name for p in SKILLS.iterdir() if (p / "SKILL.md").is_file())
-    if a.only:
-        wanted = set(a.only.split(","))
-        unknown = wanted - set(names)
-        if unknown:
-            print(f"unknown skills: {', '.join(sorted(unknown))}. docs/catalog.md lists every name.", file=sys.stderr)
-            return 2
-        names = [n for n in names if n in wanted]
     codex_only = set(json.loads((REPO / "harnesses.json").read_text())["codex_only"])
+    if a.prune_only:
+        names = []
+    elif a.only is not None:
+        wanted = [name.strip() for name in a.only.split(",")]
+        if not all(wanted):
+            print("--only needs comma-separated skill names, with none empty; leave it out for the whole catalog.",
+                  file=sys.stderr)
+            return 2
+        unknown = sorted(set(wanted) - set(names))
+        if unknown:
+            return report_unknown(unknown, stale_links(home, codex_only))
+        names = [n for n in names if n in wanted]
     archive = home / ".agents/skills-archive" / f"pre-catalog-{time.strftime('%Y%m%dT%H%M%S')}-{time.time_ns()}"
     conflicts = 0
     for name in names:
@@ -140,16 +158,38 @@ def main() -> int:
         conflicts += agents.startswith("conflict") + claude.startswith("conflict")
         print(f"{name:<26} agents: {agents}; claude: {claude}")
     stale = stale_links(home, codex_only)
-    prune = a.prune_stale and not a.dry_run
+    pruning = a.prune_stale or a.prune_only
+    prune = pruning and not a.dry_run
     for link, reason in stale:
         target = link.readlink()
         if prune:
             link.unlink()
-        action = "removed" if prune else "would remove" if a.prune_stale else "kept; --prune-stale removes it"
+        action = "removed" if prune else "would remove" if pruning else "kept; --prune-stale removes it"
         print(f"stale: {link} links to {target} ({reason}); {action}")
     print(f"\n{len(names)} skills, {conflicts} conflicts, {len(stale)} stale links"
           f"{' (dry run, nothing changed)' if a.dry_run else ''}")
     return 1 if conflicts else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true", help="print the plan and change nothing")
+    ap.add_argument("--only", help="comma-separated skill names")
+    ap.add_argument("--harness", choices=["both", "codex", "claude"], default="both",
+                    help="install for both harnesses (default), Codex, or Claude Code")
+    ap.add_argument("--prune-stale", action="store_true",
+                    help="after installing, remove stale links into this catalog; nothing else is removed")
+    ap.add_argument("--prune-only", action="store_true",
+                    help="remove stale links into this catalog and install nothing")
+    ap.add_argument("--home", default=str(Path.home()), help=argparse.SUPPRESS)
+    a = ap.parse_args()
+    if a.prune_only and (a.only is not None or a.prune_stale):
+        ap.error("--prune-only takes no --only or --prune-stale")
+    try:
+        return run(a)
+    except OSError as error:  # For example, a file where a skills folder belongs.
+        print(f"Stopped: {error}. Fix that path and rerun; earlier lines show what already changed.", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

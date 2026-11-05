@@ -29,7 +29,7 @@ The destination must have origin `greglum/agent-toolkit` and be clean.
 Run from the private checkout, using the frozen private main commit and public clone path:
 
 ```sh
-python3 docs/maintainers/test_sync_public.py
+python3 docs/maintainers/test_sync_public.py  # Includes verify.sh on the exported form of HEAD.
 python3 docs/maintainers/sync_public.py "$source_commit" "$public_checkout"
 python3 docs/maintainers/sync_public.py "$source_commit" "$public_checkout" --apply
 ```
