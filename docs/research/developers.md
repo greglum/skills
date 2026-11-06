@@ -3,6 +3,8 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 5 source registry](2026-11-05-developers.md) covers the catalog sweep and Caldo review.
+
 ## Native motion and Swift gap implementation, November 4, 2026
 
 [Implementation and cleanup](2026-11-04-skill-gaps-cleanup.md). Original procedures;

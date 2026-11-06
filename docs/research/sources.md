@@ -2,6 +2,18 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-05: Catalog sweep
+
+[Assessment](2026-11-05-catalog-sweep.md). Reviewed all 52 owners with primary web
+sources. Refined 20 owners, including two bundled tool fixes. Kept the existing bundles
+and separated fixture proof from behavioral and native harness evidence.
+
+## 2026-11-05: untangle-codebase
+
+[Assessment](2026-11-05-untangle-codebase.md). Added a conditional Git history check to
+simplify-code. The review covers repeated edits, ownership and the limits of a one-pass
+rewrite. Behavioral comparison remains unrun.
+
 ## 2026-11-04: Skill gaps and branch recovery
 
 [Implementation and cleanup](2026-11-04-skill-gaps-cleanup.md). Added Swift and native-motion
