@@ -178,6 +178,10 @@ cover coarse inputs, scene scale and exported geometry cost.
 For recorded footage, the [speech-editing notes](skills/motion-film/references/sources-editing.md#october-27-video-editor-review)
 explain verbatim transcript checks and matched-frame correction review.
 
+For a film based on an existing format, [map the reference's story beats to the new subject](skills/motion-film/references/direction.md#adapt-a-references-story-structure)
+before making assets. The [source notes](skills/motion-film/references/sources.md#november-7-reference-format-adaptation)
+explain the scope of the Scenario comparison.
+
 For reference reconstruction, the [source notes](skills/motion-film/references/sources.md#november-4-reference-reconstruction)
 record caption/text matching, timing checks and remaining tooling gaps.
 

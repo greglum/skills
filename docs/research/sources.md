@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-07: Scenario Content Engine
+
+[Assessment](2026-11-07-scenario-content-engine.md). Added a storyboard handoff for adapting
+a reference's story structure. The downloadable bundle also measures references and renders
+episodes; neither tool was imported or run.
+
 ## 2026-11-05: Catalog sweep
 
 [Assessment](2026-11-05-catalog-sweep.md). Reviewed all 52 owners with primary web
