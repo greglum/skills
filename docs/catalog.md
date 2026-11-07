@@ -16,6 +16,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze supplied agent-history exports into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
+| [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Build and verify model-selected layouts that preserve app-owned facts and evidence. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Measure codebase or task/harness quality against a fixed profile with source evidence. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan source-backed website, YouTube and LinkedIn content, then compare matched measurement windows. | Automatic |
