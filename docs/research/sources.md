@@ -2,6 +2,11 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-08: Implicit state machines and Pstack
+
+[Assessment and website trial](2026-11-08-state-machine-audit.md). Added a portable state-machine audit
+with source-backed transitions, bounded checks and a user-flow statechart.
+
 ## 2026-11-07: Scenario Content Engine
 
 [Assessment](2026-11-07-scenario-content-engine.md). Added a storyboard handoff for adapting
