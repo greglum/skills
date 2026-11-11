@@ -72,6 +72,8 @@ animating the right thing with the wrong ingredients.
    a symmetric curve; constant motion is linear. Use a spring for gestures and values the
    user can reverse mid-flight. Make deliberate phases slow and system responses fast (hold to
    confirm fills slowly; release snaps back).
+   For a draggable surface, use the [drag recipe](references/recipes.md#drag-release)
+   to keep linked effects aligned from tracking through release and reversal.
 6. **Handle interruption, exit, and lifecycle.** Rapid triggers retarget from the displayed
    value: transitions or springs, not keyframes that restart. Exit along the entry path. The
    semantic action commits immediately and never waits for an animation. Cancel animations,

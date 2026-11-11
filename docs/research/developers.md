@@ -3,6 +3,8 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 8–11 source registry](2026-11-08-to-11-developers.md) covers opening questions, agent skills, gestures and browser support.
+
 [November 8 source registry](2026-11-08-state-machine-developers.md) covers Pstack and state machines.
 
 [November 7 source registry](2026-11-07-scenario-developers.md) covers Scenario Content Engine.

@@ -2,6 +2,29 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-11: Modern Web Guidance 1.0
+
+[Assessment](2026-11-11-modern-web-guidance.md). Extended the browser support check in
+web-app-design. Recorded guide lookup and legacy scanning as tooling gaps.
+
+## 2026-11-09: AI for UI gestures
+
+[Assessment](2026-11-09-ai-for-ui.md). Extended the drag recipe and rendered review for
+backdrops and other visuals that follow a gesture. Includes the source delta, accessibility
+checks and limits of the website examples.
+
+## 2026-11-08: Five agent-skills repositories
+
+[Assessment](2026-11-08-brucky-agent-skills.md). Checked the five repositories linked
+by Brucky and added a spec handoff check to `to-spec`. Recorded separate gaps for
+structured audit validation and repeatable skill-routing fixtures.
+
+## 2026-11-08: Opening questions
+
+[Assessment](2026-11-08-opening-questions.md). Added a fresh-reader check for
+question-led openings. The studies describe specific attention and curiosity
+tasks. Effects on feed performance remain unmeasured.
+
 ## 2026-11-08: Implicit state machines and Pstack
 
 [Assessment and website trial](2026-11-08-state-machine-audit.md). Added a portable state-machine audit
