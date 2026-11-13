@@ -2,6 +2,11 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-12: Learn Taste
+
+[Assessment](2026-11-12-learn-taste.md). Added an automatically selectable skill for
+carrying verified lessons into the guidance future work uses.
+
 ## 2026-11-11: Modern Web Guidance 1.0
 
 [Assessment](2026-11-11-modern-web-guidance.md). Extended the browser support check in

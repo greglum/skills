@@ -134,6 +134,9 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
+[Learn Taste](skills/learn-taste/SOURCE.md) credits the correction-to-guidance workflow and
+explains the scope of the adaptation.
+
 The [browser support check](skills/web-app-design/references/design-synthesis.md#browser-support-check)
 credits the Modern Web Guidance research on browser targets and fallback behavior.
 
