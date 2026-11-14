@@ -3,11 +3,14 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 14 motion and campaigns](2026-11-14-eigen-motion-library.md#source-registry)
+and [November 13 AI for UI](2026-11-13-emil-skill-corrections.md#source-registry).
+
 [Learn Taste source registry](2026-11-12-learn-taste.md#source-registry).
 
-[November 8–11 source registry](2026-11-08-to-11-developers.md) covers opening questions, agent skills, gestures and browser support.
+[November 8–11 source registry](2026-11-08-to-11-developers.md).
 
-[November 8 source registry](2026-11-08-state-machine-developers.md) covers Pstack and state machines.
+[November 8 Pstack and state machines](2026-11-08-state-machine-developers.md).
 
 [November 7 source registry](2026-11-07-scenario-developers.md) covers Scenario Content Engine.
 

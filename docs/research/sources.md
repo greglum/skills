@@ -2,6 +2,17 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-14: Motion references and reusable campaigns
+
+[Assessment](2026-11-14-eigen-motion-library.md). Reviewed eigen's motion roundup and
+linked campaign article. Routed design and motion skills to the reference library and refined
+variant preflight in motion-film.
+
+## 2026-11-13: AI for UI skill corrections
+
+[Assessment](2026-11-13-emil-skill-corrections.md). Checked the changes across all 19
+upstream skills. Refined drag release ownership and Swift value semantics.
+
 ## 2026-11-12: Learn Taste
 
 [Assessment](2026-11-12-learn-taste.md). Added an automatically selectable skill for
