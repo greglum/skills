@@ -3,6 +3,8 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 14 Google Agent Skills](2026-11-14-google-agent-skills.md#source-registry).
+
 [November 14 motion and campaigns](2026-11-14-eigen-motion-library.md#source-registry)
 and [November 13 AI for UI](2026-11-13-emil-skill-corrections.md#source-registry).
 

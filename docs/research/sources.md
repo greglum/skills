@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-14: Google Agent Skills
+
+[Assessment](2026-11-14-google-agent-skills.md). Reviewed the catalog index and four
+selected skill bundles. Added an optional Google documentation route and tightened
+the policy simulation evidence check.
+
 ## 2026-11-14: Motion references and reusable campaigns
 
 [Assessment](2026-11-14-eigen-motion-library.md). Reviewed eigen's motion roundup and
