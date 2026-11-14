@@ -12,9 +12,9 @@ and [November 13 AI for UI](2026-11-13-emil-skill-corrections.md#source-registry
 
 [November 8 Pstack and state machines](2026-11-08-state-machine-developers.md).
 
-[November 7 source registry](2026-11-07-scenario-developers.md) covers Scenario Content Engine.
-
-[November 5 source registry](2026-11-05-developers.md) covers the catalog sweep and Caldo review.
+[November 7](2026-11-07-scenario-developers.md).
+[November 6 video and web](2026-11-06-source-registry.md).
+[November 5](2026-11-05-developers.md).
 
 ## Native motion and Swift gap implementation, November 4, 2026
 

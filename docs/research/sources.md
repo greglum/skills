@@ -52,6 +52,12 @@ with source-backed transitions, bounded checks and a user-flow statechart.
 a reference's story structure. The downloadable bundle also measures references and renders
 episodes; neither tool was imported or run.
 
+## 2026-11-06: Video editing and web tools
+
+[Video editing tools](2026-11-06-video-editing-tools.md) informed listening checks for proposed
+cuts and approval tied to a saved edit. [Web development tools](2026-11-06-seven-web-development-tools.md)
+clarified which 21st.dev requests run on its hosted service.
+
 ## 2026-11-05: Catalog sweep
 
 [Assessment](2026-11-05-catalog-sweep.md). Reviewed all 52 owners with primary web
