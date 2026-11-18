@@ -1,7 +1,7 @@
 ---
 name: delete-first
 description: Audit a whole repository or subtree for unnecessary code, overcomplicated layers or weak assumptions, refute each candidate independently and, when asked to make changes, apply only verified cuts. Prefers deleting over simplifying. Invoke by name. For named files use simplify-code; for defects use review-source.
-compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing tests, features, contracts, security checks, data or migrations needs explicit approval.
+compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,8 @@ depend on the result, so every cut carries proof, not confidence.
 ## Roles
 
 - **Lead:** the main session. It owns scope, the ledger, every decision and every write. It never
-  accepts a worker claim it has not checked.
+  accepts a worker claim it has not checked. If the harness offers a stronger model as an advisor,
+  consult it when freezing the contracts and before applying cuts.
 - **Finders:** read-only subagents, one per partition. They return candidates, never edits.
 - **Refuters:** read-only subagents in fresh context. Each gets claims and paths, not the
   finder's reasoning, and tries to prove each cut unsafe.
@@ -39,8 +40,9 @@ write, report the rest as not run, and keep the ledger outside the checkout.
 3. Find what lives outside this tree's call graph: other repositories that copy these paths, a
    template it syncs with, published components, generated files and their generators.
 4. Read recent history for earlier cleanup or audit work, so you do not redo it.
-5. Run the repository's standard checks before editing. A failing baseline is a finding; it is
-   not something the cuts may hide.
+5. Run the repository's standard checks before editing, and record each as passed, failed,
+   unavailable (it cannot run here) or not run (withheld for an audit-only request). A failing baseline is a finding; it is not something the cuts may hide. A cut that
+   depends on an unavailable check is Decide.
 6. Keep a ledger file in the scratch or temp area the repository already ignores. Write the
    target, partitions, each worker's result as it returns, decisions and check results to it. An
    interrupted run resumes from the ledger.
@@ -121,9 +123,10 @@ unless the user asked.
 
 ## 6. Simplify what remains
 
-Now that the cuts exist, look once more at the areas they touched for indirection, flags, branches
-and parameters that only served the deleted parts. Each result is a new candidate: send it through
-step 4 before applying it. Then stop.
+Now that the cuts exist, look once more at the paths they touched for indirection, flags, branches
+and parameters that only served the deleted parts. Use `simplify-code` in dry-run mode when it is
+available; otherwise do this pass by hand, preserving behavior. Each result is a new
+candidate: send it through step 4 before applying it. Then stop.
 
 ## 7. Prove
 
@@ -139,6 +142,6 @@ blocked, a split did not recover a finder's withheld candidates, or any candidat
 Then lead with what was removed and the net change, or with the proposed cuts if none were applied.
 Group Decide items by the question that settles them, so the user answers a few questions rather
 than dozens, with the largest first. Then give candidate, Cut, Decide and Drop counts, Drop totals
-by reason, optimization and automation ideas, checks that passed, failed or did not run, partition
-totals with their statuses, and whether refutation ran. If little survived refutation, say so;
+by reason, optimization and automation ideas, checks that passed, failed, were unavailable or did
+not run, partition totals with their statuses, and whether refutation ran. If little survived refutation, say so;
 never pad the result.
