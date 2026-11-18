@@ -22,6 +22,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan source-backed website, YouTube and LinkedIn content, then compare matched measurement windows. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
+| [`delete-first`](../skills/delete-first/SKILL.md) | Audit a repository for what can go, refute each candidate, and apply verified cuts when asked. | By name |
 | [`deslop`](../skills/deslop/SKILL.md) | Edit prose and interface copy for AI writing patterns while preserving meaning. | Automatic |
 | [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
 | [`diagram-design`](../skills/diagram-design/SKILL.md) | Create static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |
