@@ -1,6 +1,6 @@
 ---
 name: retro-guardrails
-description: "Run a retrospective on recent commits and pull request reviews. Use for a retro, lessons learned, recurring mistakes or what keeps breaking. Finds repeated defects and simplicity debt, checks whether earlier fixes held, and reports which deserve a guardrail. Report-only; encode-correction implements one; session exports go to analyze-agent-history."
+description: "Guardrails retrospective on recent commits and pull request reviews. Use for recurring mistakes, what keeps breaking or simplicity debt. Checks whether earlier fixes held and reports which lessons deserve a guardrail. Report-only; encode-correction implements one; a general retro starts at retro."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. Subagents are optional. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 

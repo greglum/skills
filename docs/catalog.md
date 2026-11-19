@@ -51,6 +51,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
 | [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed branches and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
+| [`retro`](../skills/retro/SKILL.md) | Triage recent work across the retro focuses and run the two most useful. | Automatic |
 | [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near a limit, and report the fix for each. | Automatic |
 | [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
 | [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find mistakes that recur in recent commits and reviews, check earlier controls, and report which lessons deserve a control. | Automatic |

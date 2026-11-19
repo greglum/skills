@@ -89,12 +89,22 @@ def main() -> int:
         "commits_remaining_after_batch": remaining,
         "empty_window": not commits,
         "pull_requests": prs.get("matched") if prs["status"] == "ok" else prs["status"],
+        "pull_requests_with_human_review": (
+            sum(1 for p in items if p["human_review"]) if prs["status"] == "ok" else "unknown"
+        ),
         "pull_requests_with_review_activity": (
             sum(1 for p in items if p["review_count"] or p["thread_count"] or p["comment_count"])
             if prs["status"] == "ok"
             else "unknown"
         ),
-        "confidence_cap": "confirmed" if tier == "git+github" and not gaps else "candidate",
+        # confirmed needs review by a person other than the author, not only a reachable GitHub
+        "confidence_cap": (
+            "confirmed"
+            if tier == "git+github"
+            and not gaps
+            and any(p["human_review"] for p in items)
+            else "candidate"
+        ),
         # Only a marker-based or explicitly started tracked run may move the marker, so a one-off
         # "last week" run never skips history between the old marker and its window.
         "marker_advance": (

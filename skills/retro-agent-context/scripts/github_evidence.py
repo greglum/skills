@@ -38,9 +38,22 @@ def author(node: dict[str, Any] | None) -> dict[str, Any]:
     return {"login": node.get("login"), "bot": node.get("__typename") == "Bot"}
 
 
+def human_review(pr: dict[str, Any]) -> bool:
+    """A review, comment or thread comment by a person other than the pull request's author."""
+    owner = (pr.get("author") or {}).get("login")
+    nodes = [*pr["reviews"]["nodes"], *pr["comments"]["nodes"]]
+    nodes += [c for t in pr["reviewThreads"]["nodes"] for c in t["comments"]["nodes"]]
+    for node in nodes:
+        who = author(node.get("author"))
+        if not who["bot"] and who["login"] and who["login"] != owner:
+            return True
+    return False
+
+
 def pr_item(pr: dict[str, Any]) -> dict[str, Any]:
     threads = pr["reviewThreads"]
     return {
+        "human_review": human_review(pr),
         "number": pr["number"],
         "title": short(pr["title"]),
         "body": short(pr["body"]),
