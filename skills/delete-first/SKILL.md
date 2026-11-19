@@ -97,7 +97,9 @@ short. Classify each candidate once:
 These are always Decide:
 
 - user-visible behavior, or a public, wire, URL or command contract
-- a test file, case or assertion covering still-live code, or a fixture still-live tests depend on (deleting dead production code together with tests or fixtures that exclusively exercise that dead code is eligible for Cut once refuted, provided every assertion covering still-live code is preserved and repository policy does not require approval for test removal)
+- an edit that deletes or rewrites a test, assertion or fixture covering still-live code. Tests and
+  fixtures that only exercise the dead code may go with it, unless repository policy requires
+  approval to remove tests.
 - a security check or other guardrail
 - data, a migration, or retained records and evidence
 - a surface shared with another repository, a template or published components
@@ -114,18 +116,22 @@ Apply cuts only if the user asked for changes. Otherwise stop here and report Cu
 proposals whose proofs have not run.
 
 Apply Cut items smallest blast radius first, one coherent change per commit-sized group, working
-from the refuter's edit list. Order dependent cuts. Edit canonical sources, not generated copies,
-and regenerate them. Hold cuts in files that other active work is changing until it lands. If a
-repository gate blocks a correct cut, do not bypass it: keep the patch and report the cut as deferred.
+from the refuter's edit list. Order dependent cuts. Before a parallel apply, intersect the cuts'
+`required_edits` file sets and give each file one owner. Edit canonical sources, not generated
+copies; regenerate them with their script, again after merging the base, and never hand-merge
+them. Hold cuts in files that other active work is changing until it lands. Never bypass a gate
+that blocks a correct cut. If a size gate blocks an already oversized file, a move-only split in
+its own commit may go first; otherwise keep the patch and report the cut as deferred.
 
 For each group of deletions, show its check can fail: leave or add one reference to a deleted name,
 see the check fail on that reference, remove the reference and see that failure clear. If this
 cannot be shown, revert the group and mark it Decide.
 
-If HEAD moved after refutation, re-run each cut's search and proof at the new HEAD before applying
-it. When the user has approved retiring a command that callers may still use, leave a short message
-that exits nonzero, so an old invocation cannot appear to succeed. Do not commit, push or open a PR
-unless the user asked.
+If HEAD moved after refutation, re-run each cut's search and proof at the new HEAD and record it
+as already applied (name the commit), still dead or now live. Apply only still-dead cuts; report
+the rest as Drop with that reason. When the user has approved retiring a command that callers may
+still use, leave a short message that exits nonzero, so an old invocation cannot appear to
+succeed. Do not commit, push or open a PR unless the user asked.
 
 ## 6. Simplify what remains
 

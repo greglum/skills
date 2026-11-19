@@ -11,7 +11,9 @@ Every finder gets this text plus its partition:
   reports only candidates inside them.
 - **Contracts:** the instruction files and product docs that define required behavior, by path.
 - **Hidden consumers:** reference paths plain search misses in this stack, such as names built
-  from strings or called from another language, and script, hook and check registries.
+  from strings or called from another language, and script, hook and check registries. A clean
+  typecheck does not prove "no callers": also search dev harness pages, scripts, selectors held
+  in strings (tours, end-to-end tests) and documentation links.
 - **Shared surfaces:** paths copied by other repositories or templates, published components and
   generated files. A candidate that touches one says so in `risk`.
 - **Questions:** the two questions from step 3 and the delete-first ladder.
@@ -63,7 +65,7 @@ id: <id>
 verdict: cut | decide | drop
 reason: <one or two sentences>
 evidence: <exact searches or file:line relied on>
-required_edits: <everything the change must also touch, or none>
+required_edits: <everything the change must also touch, or none; flag any test assertion it deletes or rewrites>
 search_control: <a known use of the same kind that the reference search found>
 check: <the narrowest check that should fail if the cut were wrong>
 unverified: <what could not be confirmed for this candidate, or none>
