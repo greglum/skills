@@ -134,7 +134,7 @@ def main():
     report, incomplete = aggregate(paths, skip_oversized=bool(args.repo))
     if discovery is not None:
         report['discovery'] = discovery
-        incomplete = incomplete or discovery['sessions_capped'] > 0
+        incomplete = incomplete or discovery['sessions_capped'] > 0 or bool(discovery['blocked'])
         report['status'] = 'partial' if incomplete else report['status']
     print(json.dumps(report, indent=2, sort_keys=True))
     return 2 if incomplete else 0

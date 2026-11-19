@@ -18,7 +18,7 @@ Pick one mode:
 - **Selected files:** use the exports the user named.
 - **This repository:** with no files named, `--repo <repo> --days <n>` reads the Claude Code
   and Codex sessions whose recorded working directory resolves to the repository's git common
-  dir. Linked worktrees count; lookalike folder names and subagent transcripts do not. Any
+  dir or to another clone of the same origin. Linked worktrees and clones count; lookalike folder names and subagent transcripts do not. Any
   other private store, or another repository, needs the user's scope first.
 
 The tool never follows session references, calls a model or writes instructions.

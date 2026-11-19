@@ -55,7 +55,8 @@ checkout may differ.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
   adding `--start-tracking` if the user wants that window to reseed tracking.
 - A long backlog arrives oldest first. Report `commits_remaining_after_batch`.
-- If the sandbox blocks `gh`, say so. Use wider permission only under the harness's normal approval.
+- If the sandbox blocks `gh` or the network, finish and deliver the git-only report first. Ask for
+  wider access only after that, because a denied request can end a non-interactive run.
 - Read agent session exports only when the user selected them.
 
 Done when coverage is recorded and every gap and limit is named.
@@ -98,7 +99,8 @@ of one incident is still one. Then cap each group by this run's evidence:
 - `already-owned`, `one-off` or `rejected`, with the reason.
 
 Check the ledger first; a rejected idea returns only with new evidence. Verify an unused or broken
-symbol at `coverage.head`, not through an index that may describe another checkout. When an
+symbol at `coverage.head`, not through an index that may describe another checkout, and search the
+whole tree including hidden folders: hooks under `.claude/` or `.codex/` often hold the only caller. When an
 independent reviewer is available, ask it to refute each `confirmed` group from the sources.
 Otherwise say the review was not independent.
 

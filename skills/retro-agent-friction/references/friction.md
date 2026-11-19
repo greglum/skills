@@ -45,7 +45,8 @@ confirm one mechanism and keep it out of the report. Call-side events, such as
 
 - Claude Code sessions are `~/.claude/projects/*/*.jsonl` and subagent transcripts
   `*/<session>/subagents/*.jsonl`; Codex rollouts are `~/.codex/sessions/YYYY/MM/DD/*.jsonl`.
-- A session matches when its first recorded `cwd` resolves to the repository's git common dir. A
+- A session matches when its first recorded `cwd` resolves to the repository's git common dir, or
+  to another clone with the same normalized origin URL (`matched_other_clone`). A
   deleted worktree resolves through its nearest existing parent and is counted as
   `matched_via_deleted_worktree`. A cwd that resolves nowhere is `unresolved_cwd`.
 - Files older than the window are skipped by modification time; events are then windowed by

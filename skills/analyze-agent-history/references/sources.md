@@ -27,7 +27,9 @@ need justifies tested adapters.
 
 The owner approved automatic discovery of the current repository's sessions on 2026-11-18,
 reversing the earlier explicit-files-only decision. `--repo` reads only Claude Code and Codex
-sessions whose recorded working directory resolves to the repository's git common dir; it never
+sessions whose recorded working directory resolves to the repository's git common dir, or to
+another clone with the same origin URL (added after an Antigravity test found clones matched
+nothing, 2026-11-19); it never
 matches by folder-name slug. Antigravity's SQLite store is reported as uncovered, not parsed.
 Explicit-file mode is unchanged. The Claude Code adapter and the newer Codex `UserMessage` item
 shape come from field names and enum values inspected locally in current Claude Code desktop and

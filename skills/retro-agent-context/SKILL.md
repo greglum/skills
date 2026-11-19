@@ -47,6 +47,9 @@ Use the first for a tracked run, the second for a requested window, and the thir
 tracked run. Exit 2 means an evidence gap, not a failure. Report `coverage.gaps` and `limits`, and
 say whether you checked that the local ref is fresh. Keep "no reviews exist" apart from "reviews
 were unavailable". If the sandbox blocks `gh`, say so; findings then cap at `candidate`.
+Deliver the git-only report before asking for wider access, because a denied request can end a
+non-interactive run. The same holds for harness configuration outside the repository, such as a
+global Codex config: when it cannot be read, use the documented default limit and say so.
 
 - An empty window still gets the inventory in step 3.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a

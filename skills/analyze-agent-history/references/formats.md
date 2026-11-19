@@ -11,8 +11,10 @@ may still contribute to a partial ledger. Errors identify input ordinals, not pa
 `--repo <path> --days <n>` lists `~/.claude/projects/*/*.jsonl` and
 `~/.codex/sessions/YYYY/MM/DD/*.jsonl`, skips files not modified in the window, and reads the
 first recorded `cwd` (Claude records, Codex `session_meta.payload.cwd`). That directory is
-resolved with `git rev-parse --git-common-dir` and must equal the repository's common dir, so
-linked worktrees match and a sibling clone or a lookalike folder slug does not. A deleted
+resolved with `git rev-parse --git-common-dir` and must equal the repository's common dir or
+belong to another clone with the same normalized origin URL (`matched_other_clone`), so linked
+worktrees and clones of one remote match and a lookalike folder slug does not. A folder the run
+cannot read is `unreadable_cwd`, and an unreadable store is listed under `blocked`. A deleted
 worktree resolves through its nearest existing parent and is counted separately. A cwd that
 resolves nowhere is `unresolved_cwd`. Folder names are never matched.
 

@@ -55,7 +55,8 @@ because the checkout may differ.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
   adding `--start-tracking` if the user wants that window to reseed tracking.
 - A long backlog arrives oldest first. Report `commits_remaining_after_batch`.
-- If the sandbox blocks `gh`, say so. Use wider permission only under the harness's normal approval.
+- If the sandbox blocks `gh` or the network, finish and deliver the git-only report first. Ask for
+  wider access only after that, because a denied request can end a non-interactive run.
 
 Done when both coverages are recorded and every gap and limit is named.
 

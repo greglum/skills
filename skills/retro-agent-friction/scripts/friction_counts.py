@@ -230,6 +230,11 @@ def main():
     since = parse_time(args.since) if args.since else now - args.days * 86400
     sessions, discovery = discover(args.repo, since)
     gaps, limits = [], []
+    # A blocked store is unmeasured, not empty; the marker holds until it can be read.
+    gaps += [f'{name} unreadable here; grant read access to measure it' for name in discovery['blocked']]
+    unreadable = sum(c.get('unreadable_cwd', 0) for c in discovery['harnesses'].values())
+    if unreadable:
+        limits.append(f'{unreadable} sessions recorded a working directory this run cannot read')
     remaining = max(0, len(sessions) - args.max_sessions)
     if remaining:
         # Oldest first: the window ends at the last processed session, so the marker still advances.

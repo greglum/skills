@@ -245,11 +245,28 @@ def parse_time(value):
         return None
 
 
+def folder_state(path):
+    """'dir', 'missing' or 'denied': a sandbox that blocks a folder must not look like an empty one."""
+    try:
+        if not stat.S_ISDIR(os.stat(path).st_mode):
+            return 'missing'
+        # macOS sandboxes allow stat on a blocked folder and refuse only the listing
+        with os.scandir(path):
+            return 'dir'
+    except PermissionError:
+        return 'denied'
+    except OSError:
+        return 'missing'
+
+
 def git_common_dir(path, cache, worktree_parents=()):
     """Resolve a recorded cwd. A missing cwd matches only when its first missing folder sat directly
-    in a folder that holds one of the target's worktrees, so a deleted nested repository does not."""
+    in a folder that holds one of the target's worktrees, so a deleted nested repository does not.
+    Returns 'denied' when the cwd or an ancestor cannot be read."""
     probe, via_ancestor = Path(path), False
-    while not probe.is_dir():
+    while (state := folder_state(probe)) != 'dir':
+        if state == 'denied':
+            return 'denied', via_ancestor
         if probe.parent == probe:
             return None, via_ancestor
         probe, via_ancestor = probe.parent, True
@@ -307,21 +324,40 @@ def recorded_cwd(path, harness):
     return None
 
 
+def remote_identity(common_dir, cache):
+    """The normalized origin URL of a repository, so separate clones of one remote match."""
+    key = ('remote', common_dir)
+    if key not in cache:
+        result = subprocess.run(['git', '--git-dir', common_dir, 'remote', 'get-url', 'origin'],
+                                capture_output=True, text=True, check=False)
+        url = result.stdout.strip() if result.returncode == 0 else ''
+        identity = re.sub(r'^(ssh://)?(git@|https?://)', '', url).replace(':', '/')
+        cache[key] = identity.removesuffix('.git').rstrip('/').lower() or None
+    return cache[key]
+
+
 def discover(repo, since, include_subagents=True, roots=None):
-    """Sessions whose recorded cwd shares the repository's git common dir. Never matches by slug."""
+    """Sessions whose recorded cwd belongs to this repository: the same git common dir, or another
+    clone with the same origin URL. Never matches by slug. Blocked folders are reported, not
+    counted as empty."""
     roots = roots or ROOTS
     cache = {}
     target, _ = git_common_dir(Path(repo).resolve(), cache)
-    if target is None:
+    if target in (None, 'denied'):
         raise SystemExit('not a git repository')
     cache['target'], parents = target, worktree_parents(Path(repo).resolve())
+    target_remote = remote_identity(target, cache)
     coverage = {name: Counter() for name in ('claude', 'codex')}
+    blocked = []
     candidates = []
-    if Path(roots['claude']).is_dir():
-        candidates += [('claude', p, False) for p in Path(roots['claude']).glob('*/*.jsonl')]
-        candidates += [('claude', p, True) for p in Path(roots['claude']).glob('*/*/subagents/*.jsonl')]
-    if Path(roots['codex']).is_dir():
-        candidates += [('codex', p, False) for p in Path(roots['codex']).glob('*/*/*/*.jsonl')]
+    for name, patterns in (('claude', (('*/*.jsonl', False), ('*/*/subagents/*.jsonl', True))),
+                           ('codex', (('*/*/*/*.jsonl', False),))):
+        state = folder_state(roots[name])
+        if state == 'denied':
+            blocked.append(f'{name} session store')
+        elif state == 'dir':
+            for pattern, subagent in patterns:
+                candidates += [(name, p, subagent) for p in Path(roots[name]).glob(pattern)]
     sessions = []
     for harness, path, subagent in candidates:
         counts = coverage[harness]
@@ -341,21 +377,29 @@ def discover(repo, since, include_subagents=True, roots=None):
             counts['no_recorded_cwd'] += 1
             continue
         common, via_ancestor = git_common_dir(cwd, cache, parents)
-        if common is None:
+        same_remote = (common not in (None, 'denied', target) and target_remote is not None
+                       and remote_identity(common, cache) == target_remote)
+        if common == 'denied':
+            counts['unreadable_cwd'] += 1
+        elif common is None:
             counts['unresolved_cwd'] += 1
-        elif common != target:
+        elif common != target and not same_remote:
             counts['other_repository'] += 1
         else:
             counts['matched'] += 1
+            counts['matched_other_clone'] += same_remote
             counts['matched_via_deleted_worktree'] += via_ancestor
             counts['matched_subagent_transcripts'] += subagent
             sessions.append({'harness': harness, 'path': path, 'subagent': subagent, 'mtime': mtime})
     sessions.sort(key=lambda s: (s['mtime'], str(s['path'])))
     store = Path(roots['antigravity'])
     uncovered = {}
-    if store.is_dir():
+    state = folder_state(store)
+    if state == 'denied':
+        uncovered['antigravity_store_unreadable'] = True
+    elif state == 'dir':
         uncovered['antigravity_sqlite_not_parsed'] = sum(
             1 for p in store.glob('*.db') if p.stat().st_mtime >= since)
     report = {name: dict(sorted(c.items())) for name, c in coverage.items()}
-    return sessions, {'harnesses': report, 'uncovered_stores': uncovered,
+    return sessions, {'harnesses': report, 'uncovered_stores': uncovered, 'blocked': blocked,
                       'window_start': datetime.fromtimestamp(since, timezone.utc).isoformat()}

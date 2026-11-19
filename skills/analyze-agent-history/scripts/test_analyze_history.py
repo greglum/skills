@@ -156,6 +156,13 @@ class HistoryCliTests(unittest.TestCase):
                 subprocess.run(['git', '-C', str(repo), 'worktree', 'add', '-q', str(worktree)], check=True, env=git)
             nested.mkdir(parents=True)
             subprocess.run(['git', 'init', '-q', str(nested)], check=True, env=git)
+            # a separate clone of the same remote matches; a folder this run cannot read is reported
+            origin = 'ssh://' + 'git' + '@' + 'github.com/example/repo.git'  # parts keep the email scan quiet
+            subprocess.run(['git', '-C', str(repo), 'remote', 'add', 'origin', origin], check=True, env=git)
+            clone, locked = home / 'clone', home / 'locked'
+            subprocess.run(['git', 'clone', '-q', str(repo), str(clone)], check=True, env=git)
+            subprocess.run(['git', '-C', str(clone), 'remote', 'set-url', 'origin', origin], check=True, env=git)
+            (locked / 'work').mkdir(parents=True)
 
             def claude(cwd, rows):
                 base = {'sessionId': cwd.name + secret, 'cwd': str(cwd), 'userType': 'external',
@@ -175,6 +182,8 @@ class HistoryCliTests(unittest.TestCase):
                 # a sibling repository next to this one, later deleted: unresolved, not matched
                 'p5/e.jsonl': claude(sibling / 'src', [cue]),
                 'p3/c.jsonl': claude(twin, [cue]),
+                'p6/f.jsonl': claude(clone, [{'message': {'content': 'Normal request.'}}]),
+                'p7/g.jsonl': claude(locked / 'work', [cue]),
                 'p1/a/subagents/agent-1.jsonl': claude(linked, [{**cue, 'isSidechain': True}]),
             }
             sessions['p1/fork.jsonl'][0]['sessionId'] = 'fork'
@@ -188,23 +197,48 @@ class HistoryCliTests(unittest.TestCase):
                 {'type': 'event_msg', 'payload': {'type': 'item_completed', 'item': {
                     'type': 'UserMessage', 'id': 'u1', 'content': [{'type': 'text', 'text': 'Normal request.'}]}}},
                 {'type': 'token_usage_record', 'payload': {}}])
-            result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(linked), '--days', '1'],
-                                    text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
+            locked.chmod(0)
+            try:
+                result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(linked), '--days', '1'],
+                                        text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
+            finally:
+                locked.chmod(0o755)
             self.assertEqual(result.stderr, '')
             report = json.loads(result.stdout)
             self.assertEqual(result.returncode, 0)
             found = report['discovery']['harnesses']
-            self.assertEqual((found['claude']['matched'], found['claude']['other_repository']), (3, 1))
+            self.assertEqual((found['claude']['matched'], found['claude']['other_repository']), (4, 1))
+            self.assertEqual(found['claude']['matched_other_clone'], 1)
             self.assertEqual(found['claude']['matched_via_deleted_worktree'], 1)
             self.assertEqual(found['claude']['unresolved_cwd'], 2)
+            self.assertEqual(found['claude']['unreadable_cwd'], 1)
             self.assertEqual(found['claude']['subagent_transcripts_skipped'], 1)
             self.assertEqual(found['codex']['matched'], 1)
-            self.assertEqual(report['totals']['eligible_messages'], 3)
+            self.assertEqual(report['totals']['eligible_messages'], 4)
             self.assertEqual(report['totals']['duplicate_messages'], 1)
             categories = {row['category']: row for row in report['candidate_categories']}
             self.assertEqual(categories['repeated_request']['messages'], 1)
             self.assertNotIn(secret, result.stdout)
             self.assertNotIn(str(home), result.stdout)
+
+    def test_store_that_cannot_be_listed_is_blocked_not_empty(self):
+        # macOS sandboxes allow stat on a blocked folder and refuse only the listing; 0o111 does the same
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home).resolve()
+            git = {'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}
+            repo, store = home / 'repo', home / '.codex' / 'sessions'
+            repo.mkdir()
+            subprocess.run(['git', 'init', '-q', str(repo)], check=True, env=git)
+            store.mkdir(parents=True)
+            store.chmod(0o111)
+            try:
+                result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
+                                        text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
+            finally:
+                store.chmod(0o755)
+            report = json.loads(result.stdout)
+            self.assertEqual(report['discovery']['blocked'], ['codex session store'])
+            self.assertEqual((result.returncode, report['status']), (2, 'partial'))
 
     def write_nested(self, path, rows):
         path.parent.mkdir(parents=True, exist_ok=True)

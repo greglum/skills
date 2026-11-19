@@ -48,11 +48,14 @@ python3 scripts/friction_counts.py --repo <repo> --days 7 --start-tracking --out
 ```
 
 The script finds sessions by the working directory each one recorded, resolved to the git common
-dir, so linked and deleted worktrees count and lookalike folders do not. It prints categories,
+dir or the origin URL, so linked and deleted worktrees and other clones count and lookalike
+folders do not. It prints categories,
 counts and short hashes only.
 
 Read `coverage` first. Report `gaps`, `limits`, `uncovered_stores` (Antigravity) and the
-`unresolved_cwd` counts as coverage limits. Exit 2 means a gap. An empty window is a result: run
+`unresolved_cwd` counts as coverage limits. A `blocked` store or `unreadable_cwd` count means this
+run could not read it, not that nothing happened there; name the read access that would measure it.
+Exit 2 means a gap. An empty window is a result: run
 step 3, skip to step 7 and report it.
 
 - Files over 64 MiB are skipped and listed under `limits`; they do not block the marker.

@@ -42,6 +42,9 @@ Run only the steps that produce each installed focus's signals, as one-off runs 
 - `retro-agent-context`: steps 2 and 3, without reading diffs.
 - `retro-agent-friction`: step 2, the friction counter.
 
+Run these collections git-only when the sandbox blocks GitHub or the network, and finish the triage
+before asking for wider access: a denied request can end a non-interactive run and lose it.
+
 Count the signals in the table above for each focus. When a focus is not installed, use git alone for
 its history signals:
 
