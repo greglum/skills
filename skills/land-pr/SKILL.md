@@ -1,17 +1,17 @@
 ---
-name: ship-pr
+name: land-pr
 description: "Take committed branch work from ready to merged: resolve or open its PR, review the diff against repo standards and spec, apply justified revisions, re-review independently, run required gates, and squash-merge on a clean result. Requires explicit ship or merge authority. Not for review-only runs or merging without review."
 compatibility: Requires Git, source access, the repository's verification gates, and the GitHub CLI (gh) or an equivalent PR client for remote PR operations. Independent subagents are preferred for fresh re-review; without them, run a fresh self-review from the revised diff. Pushing, creating PRs, and merging require explicit user authorization.
 disable-model-invocation: true
 ---
 
-# Ship PR
+# Land PR
 
 Take committed branch work from ready to merged: resolve or open its pull request, review it against repository standards and the originating spec, apply justified revisions, re-review independently, run required repository gates, and squash-merge on a clean result.
 
 ## Invocation and authority
 
-Run this only when the user names `ship-pr`. Only the user's explicit request to ship, merge, or land this branch authorizes remote writes (`git push`, `gh pr create`, `gh pr merge`) or committing branch work. Without that request, run read-only: review the diff, report findings, and stop before any write.
+Run this only when the user names `land-pr`. If the repository has its own ship or merge workflow, use that instead; its rules take precedence. Only the user's explicit request to ship, merge, or land this branch authorizes remote writes (`git push`, `gh pr create`, `gh pr merge`) or committing branch work. Without that request, run read-only: review the diff, report findings, and stop before any write.
 
 Disclose high-risk surfaces as soon as the diff is resolved: database schemas or migrations, recorded architecture decisions, authentication/credential/environment configuration, or repository CI/workflow/agent instruction files. Explain what automated gates cannot prove. Continue through review and gates, then pause before merging unless the user gives informed authorization after seeing that disclosure. Never treat a green gate as authorization, and never treat authorization as a waiver for a failing gate or unresolved finding.
 
@@ -102,7 +102,7 @@ If any condition fails, do not merge. Report the exact failed condition and the 
 ## Output
 
 ```markdown
-## Shipped: PR #<n> (<head> -> <base>)
+## Landed: PR #<n> (<head> -> <base>)
 - **Review verdict:** <initial> -> <final after N revision cycles>
 - **Revisions applied:** <count and themes, pushed as <sha> | none>
 - **Reported, not applied:** <count outside permitted surface | none>

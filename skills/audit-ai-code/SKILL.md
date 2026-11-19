@@ -1,12 +1,14 @@
 ---
-name: fix-llm-tendencies
-description: "Audit changed code for recurring AI-authoring defects: one-caller indirection, hand-rolled security, mirrored state, failure-path leaks, weak failure tests, dev-scale data handling, invented locking, races, premature config, reinvented helpers, and unverified symbols. Use during or after AI-assisted work, or as a review pass. Not for whole-repo sweeps."
+name: audit-ai-code
+description: "Audit changed code for recurring AI-authoring defects: one-caller indirection, hand-rolled security, mirrored state, failure-path leaks, weak failure tests, dev-scale data handling, invented locking, races, premature config, reinvented helpers, and unverified symbols. Use after AI-assisted work. Prefer a repository's own audit. Not for whole-repo sweeps."
 compatibility: Requires Git and read access to the target files and repository standards (such as AGENTS.md). Report mode is read-only; applying fixes with --fix requires write access and an explicitly authorized current-worktree target. Runs the repository's existing checks after edits; report missing checks as unavailable.
 ---
 
-# Fix LLM tendencies
+# Audit AI code
 
 Find recurring structural defects that AI-assisted code introduces into a repository, report confirmed findings, and apply the smallest fix only when explicitly asked (`--fix`). Defer stack-specific rules, canonical helper lists, and verification gates to the repository's `AGENTS.md` and local standards.
+
+If the repository has its own AI-authoring audit, use that instead; its catalog and authority take precedence.
 
 Use this during or right after AI-assisted implementation, before committing, or as a focused pass inside a review. Do not use it for whole-repository sweeps, spec-conformance reviews, or as a substitute for repository build and lint gates.
 

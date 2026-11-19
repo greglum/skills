@@ -3,10 +3,8 @@
   "codex_only": [
     "acp",
     "create-pr",
-    "fix-llm-tendencies",
     "review-pending-changes",
     "review-pr",
-    "review-recent-commits",
-    "ship-pr"
+    "review-recent-commits"
   ]
 }
