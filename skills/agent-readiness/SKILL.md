@@ -1,6 +1,6 @@
 ---
 name: agent-readiness
-description: Analyze a repository for reliable agent work, make an evidence-backed improvement plan, and implement it with bounded parallel workers. Use to prepare or optimize a codebase for agents. Assessment-only requests produce a plan without repository edits.
+description: Analyze a repository for reliable agent work, plan evidence-backed improvements, and implement them. Use to prepare a codebase for agents, cut instruction or context cost, judge module boundaries or folder structure for agents, or enforce a decided architecture rule with checks. Assessment-only requests produce a plan without edits.
 compatibility: Needs repository read access and a shell for its native checks. Native subagents enable parallel discovery, disjoint implementation, and independent review; without them, work sequentially and mark independent review unavailable. Use the current harness, model, and settings. Installs no agent framework or external service.
 ---
 
@@ -18,6 +18,20 @@ run. An analyze, plan-only, or assessment-only request stays read-only: return t
 response or its authorized output location. Repository rules and existing task authority govern
 every action. This skill supplies no authority to publish, deploy, spend, change harness
 permissions, send source to a new provider, delete tests, or clean up someone else's work.
+
+A request about the whole repository or a bounded surface runs steps 1 to 5 on that scope. A
+narrow request, such as one instruction file, one rule to enforce, one boundary, or structure work
+inside another task, runs this path instead:
+
+1. Do step 1 for the named scope. Then, before editing, read the
+   [structure and context reference](references/structure-and-context.md) and follow each section
+   that applies. Skip the scout swarm. An assessment-only request stops at a report.
+2. Edit the files the request names and those needed to complete it. List any others before
+   editing them.
+3. Run the closest checks and any gate the repository requires for those files. Prove any new
+   check fails on each bad form it must catch.
+4. Report the changes, the measurements the reference requires, each check as passed, failed,
+   unavailable, or not run, and wider issues left unchanged.
 
 ## 1. Establish the working boundary
 
@@ -53,6 +67,9 @@ Useful lanes, combined when small:
 - **Ownership and invariants:** trace important flows, boundary validation, representable
   states, shared owners, generated artifacts, and dangerous operations. Use the
   [reliability reference](references/reliability.md) for this lane.
+- **Structure and context:** instruction bytes against harness limits, stale or contradicted
+  rules, one-caller abstractions, oversized files, and rules that only prose enforces. Use the
+  [structure and context reference](references/structure-and-context.md) for this lane.
 - **Coordination:** instruction routing across the requested harnesses, stale workflows,
   safe parallel edits, review independence, and evidence tied to the tested source.
 
