@@ -42,6 +42,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-gh", action="store_true", help="use git evidence only")
     parser.add_argument("--output", type=Path, help="write JSON here and print only coverage")
     parser.add_argument("--print-repo-key", action="store_true", help="print the state key and exit")
+    parser.add_argument(
+        "--start-tracking", action="store_true", help="first tracked run: let a --days window seed the marker"
+    )
     args = parser.parse_args()
     if args.days < 1 or args.max_commits < 1 or args.max_prs < 1:
         parser.error("--days, --max-commits and --max-prs must be positive")
@@ -105,7 +108,11 @@ def main() -> int:
             else "unknown"
         ),
         "confidence_cap": "confirmed" if tier == "git+github" and not gaps else "candidate",
-        "marker_advance": None if gaps else last,
+        # Only a marker-based or explicitly started tracked run may move the marker, so a one-off
+        # "last week" run never skips history between the old marker and its window.
+        "marker_advance": (
+            last if not gaps and (window["kind"] == "since_sha" or args.start_tracking) else None
+        ),
         "gaps": gaps,
         "limits": limits,
     }

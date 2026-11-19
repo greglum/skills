@@ -1,8 +1,7 @@
 ---
 name: retro-guardrails
-description: "Guardrails retrospective: on request or on a schedule, read recent commits and pull request reviews, find mistakes and agent friction that recur, track whether earlier controls held, and report which lessons deserve a control. Report-only. encode-correction implements a chosen control; analyze-agent-history reads session exports."
+description: "Run a retrospective on recent commits and pull request reviews. Use for a retro, lessons learned, recurring mistakes or what keeps breaking. Finds repeated defects and agent friction, checks whether earlier fixes held, and reports which deserve a guardrail. Report-only; encode-correction implements one; session exports go to analyze-agent-history."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. Subagents are optional. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.
-disable-model-invocation: true
 ---
 
 # Guardrails retrospective
@@ -28,10 +27,12 @@ ref and window.
 - State folder: `~/.agents/state/retro-guardrails/<repo_key>/` with `marker.json`, `ledger.jsonl` and
   `reports/`, or another folder the user names. Keep it out of the repository. If a sandbox denies
   writes there, say so; do not substitute a folder the user did not name.
-- Window: use the requested one. Otherwise use `last_sha` from `marker.json`, or 30 days on a first
-  run.
+- Tracking: a run is tracked when `marker.json` exists or the user asks to track retros for this
+  repository. Otherwise it is a one-off: read the ledger if one exists, but write nothing.
+- Window: use the requested one. A tracked run with no window uses `last_sha`; a first tracked run
+  uses 30 days with `--start-tracking`. A requested window never moves an existing marker.
 
-Done when the target, window and state location are stated.
+Done when the target, window, tracking mode and state location are stated.
 
 ## 2. Collect evidence
 
@@ -40,7 +41,11 @@ Run the collector from this skill's folder with one window option:
 ```sh
 python3 scripts/collect_history.py --repo <repo> --since-sha <last_sha> --output <private-temp-file>
 python3 scripts/collect_history.py --repo <repo> --days <n> --output <private-temp-file>
+python3 scripts/collect_history.py --repo <repo> --days 30 --start-tracking --output <private-temp-file>
 ```
+
+Use the first for a tracked run, the second for a requested window, and the third only for the first
+tracked run.
 
 Read `coverage` first and report `gaps` and `limits`. Exit 2 means an evidence gap. Keep "no reviews
 exist" apart from "reviews were unavailable". The local ref may be stale, so state how you checked
@@ -48,7 +53,8 @@ freshness, or say you did not. Read later files from `coverage.head` with `git s
 checkout may differ.
 
 - An empty window is a result. Run step 3, skip to step 7 and report it.
-- If the marker is rejected, report it. Rerun without the marker only when the user chooses a window.
+- If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
+  adding `--start-tracking` if the user wants that window to reseed tracking.
 - A long backlog arrives oldest first. Report `commits_remaining_after_batch`.
 - If the sandbox blocks `gh`, say so. Use wider permission only under the harness's normal approval.
 - Read agent session exports only when the user selected them.
@@ -121,9 +127,11 @@ Keep the report under 150 lines:
 7. The next decision for the user.
 
 Label each number as measured, source-reported or estimated. Save the report in `reports/` and update
-the ledger. Set `last_sha` to `coverage.marker_advance` only when it is not null, and set
-`completed_at` on every completed run. If the marker cannot advance, keep it and explain why.
+the ledger only on a tracked run. Set `last_sha` to `coverage.marker_advance` only when it is not
+null, and set `completed_at` on every completed tracked run. If the marker cannot advance, keep it and
+explain why. A one-off run delivers the report and writes no state.
 
-Done when the report is delivered, and the ledger and marker were written or their failure is stated.
+Done when the report is delivered, and the ledger and marker were written, their failure is stated, or
+the run was a one-off.
 
 Sources and intentional departures: [sources](references/sources.md).
