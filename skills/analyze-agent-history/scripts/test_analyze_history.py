@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -136,6 +137,78 @@ class HistoryCliTests(unittest.TestCase):
             result, report = self.invoke(path)
             self.assertEqual(result.returncode, 2)
             self.assertEqual(report['inputs'][0]['status'], 'record_limit')
+
+    def test_repo_mode_matches_worktrees_not_lookalikes_and_keeps_only_typed_prompts(self):
+        secret = 'PRIVATE_SENTINEL_never_emit'
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home).resolve()
+            git = {'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't', 'GIT_COMMITTER_NAME': 't',
+                   'GIT_COMMITTER_EMAIL': 't', 'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}
+            repo, twin, linked = home / 'repo', home / 'repo-bare', home / 'linked'
+            sibling = home / 'sibling'  # beside the main worktree and the linked one, later deleted
+            for folder in (repo, twin, sibling):
+                folder.mkdir()
+                subprocess.run(['git', 'init', '-q', str(folder)], check=True, env=git)
+                subprocess.run(['git', '-C', str(folder), 'commit', '-q', '--allow-empty', '-m', 'x'],
+                               check=True, env=git)
+            gone, nested = home / 'wts' / 'gone', repo / 'vendor' / 'other'
+            for worktree in (linked, gone):
+                subprocess.run(['git', '-C', str(repo), 'worktree', 'add', '-q', str(worktree)], check=True, env=git)
+            nested.mkdir(parents=True)
+            subprocess.run(['git', 'init', '-q', str(nested)], check=True, env=git)
+
+            def claude(cwd, rows):
+                base = {'sessionId': cwd.name + secret, 'cwd': str(cwd), 'userType': 'external',
+                        'timestamp': '2026-10-30T00:00:00Z'}
+                return [{**base, 'type': 'user', 'uuid': f'{cwd.name}-{n}', **row} for n, row in enumerate(rows)]
+            cue = {'message': {'role': 'user', 'content': 'I already asked ' + secret}}
+            sessions = {
+                'p1/a.jsonl': claude(linked, [cue, {**cue, 'isMeta': True}, {**cue, 'turnOrigin': 'peer'},
+                                              {**cue, 'origin': {'kind': 'task-notification'}},
+                                              {**cue, 'promptSource': 'system'}, {**cue, 'isCompactSummary': True},
+                                              {'message': {'content': [{'type': 'tool_result', 'content': 'I already asked'}]}},
+                                              {'message': {'content': [{'type': 'text', 'text': '<command-name>/x I already asked'}]}}]),
+                'p1/fork.jsonl': claude(linked, [cue]),  # same uuid replayed by a fork: counted once
+                'p2/b.jsonl': claude(gone / 'x', [{'message': {'content': 'Normal request.'}}]),
+                # a separate repository nested in this one, later deleted: unresolved, not matched
+                'p4/d.jsonl': claude(nested / 'sub', [cue]),
+                # a sibling repository next to this one, later deleted: unresolved, not matched
+                'p5/e.jsonl': claude(sibling / 'src', [cue]),
+                'p3/c.jsonl': claude(twin, [cue]),
+                'p1/a/subagents/agent-1.jsonl': claude(linked, [{**cue, 'isSidechain': True}]),
+            }
+            sessions['p1/fork.jsonl'][0]['sessionId'] = 'fork'
+            for name, rows in sessions.items():
+                self.write_nested(home / '.claude/projects' / name, rows)
+            shutil.rmtree(gone)  # deleted worktree, still listed as prunable
+            shutil.rmtree(nested)
+            shutil.rmtree(sibling)
+            self.write_nested(home / '.codex/sessions/2026/10/30/rollout-1.jsonl', [
+                {'type': 'session_meta', 'payload': {'id': 'codex-1', 'source': 'cli', 'cwd': str(linked)}},
+                {'type': 'event_msg', 'payload': {'type': 'item_completed', 'item': {
+                    'type': 'UserMessage', 'id': 'u1', 'content': [{'type': 'text', 'text': 'Normal request.'}]}}},
+                {'type': 'token_usage_record', 'payload': {}}])
+            result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(linked), '--days', '1'],
+                                    text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
+            self.assertEqual(result.stderr, '')
+            report = json.loads(result.stdout)
+            self.assertEqual(result.returncode, 0)
+            found = report['discovery']['harnesses']
+            self.assertEqual((found['claude']['matched'], found['claude']['other_repository']), (3, 1))
+            self.assertEqual(found['claude']['matched_via_deleted_worktree'], 1)
+            self.assertEqual(found['claude']['unresolved_cwd'], 2)
+            self.assertEqual(found['claude']['subagent_transcripts_skipped'], 1)
+            self.assertEqual(found['codex']['matched'], 1)
+            self.assertEqual(report['totals']['eligible_messages'], 3)
+            self.assertEqual(report['totals']['duplicate_messages'], 1)
+            categories = {row['category']: row for row in report['candidate_categories']}
+            self.assertEqual(categories['repeated_request']['messages'], 1)
+            self.assertNotIn(secret, result.stdout)
+            self.assertNotIn(str(home), result.stdout)
+
+    def write_nested(self, path, rows):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
 
 
 if __name__ == '__main__':

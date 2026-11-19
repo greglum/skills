@@ -13,7 +13,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | --- | --- | --- |
 | [`acp`](../skills/acp/SKILL.md) | Review task-owned changes, commit them in cohesive groups, and push to the authorized destination. | By name, Codex only |
 | [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repository for agent work, then plan and implement supported improvements. | Automatic |
-| [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze supplied agent-history exports into text-free correction candidates and coverage counts. | Automatic |
+| [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code for recurring AI-authoring defects and fix confirmed issues when requested. | Automatic |
@@ -52,6 +52,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed branches and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near a limit, and report the fix for each. | Automatic |
+| [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
 | [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find mistakes that recur in recent commits and reviews, check earlier controls, and report which lessons deserve a control. | Automatic |
 | [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that got past tests, gates, self-scores or review, and report the layer that keeps missing them. | Automatic |
 | [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |

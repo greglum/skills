@@ -19,6 +19,7 @@ SHARED = {
         "scripts/retro_state.py",
         "references/ledger.md",
     ),
+    ("analyze-agent-history", "retro-*"): ("scripts/session_records.py",),
 }
 
 

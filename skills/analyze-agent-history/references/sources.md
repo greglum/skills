@@ -9,7 +9,7 @@ No upstream prompts, implementation or transcript data copied. Fixtures are synt
 | [OpenAI Codex](https://github.com/openai/codex/blob/c9750d7f50052b29f53def02b5cf2160ae49a3d9/codex-rs/protocol/src/protocol.rs) | `UserMessageEvent`, `SessionSource`, `ThreadSource`, `SessionMeta`: source/subagent/internal distinctions, parent/fork/history fields; native user event text | Apache-2.0; LICENSE inspected |
 | [Copilot SDK](https://github.com/github/copilot-sdk/blob/e22b95e6ead5e1de7e9a68d3087b8d28dc5f364a/nodejs/src/generated/session-events.ts) | `StartData`, `UserMessageData`, event agent IDs; source, autopilot, displayed versus transformed content. SDK README send options confirm omitted source and user/system/agent provenance | MIT, GitHub Inc.; LICENSE inspected |
 | [Backpass](https://github.com/kunchenguid/backpass/tree/0c864ce29e355590a4ccea6eea79e5c3147b302b) | README, Codex/Claude discovery adapters and interaction classifier: separate interactive evidence, typed-role versus harness context, and distinct-session corroboration. Broader proposal/model pipeline not reviewed or reused | MIT, Kun Chen; LICENSE inspected |
-| [claude-code-transcripts](https://github.com/simonw/claude-code-transcripts/tree/316fd093aca3c9c0ad8aa70092711aee3adacc6e) | README and summary/tool-result extraction sections: transcript publishing is a separate outcome; meta and tool-result records can share apparent user roles. No Claude adapter adopted | Apache-2.0; LICENSE inspected |
+| [claude-code-transcripts](https://github.com/simonw/claude-code-transcripts/tree/316fd093aca3c9c0ad8aa70092711aee3adacc6e) | README and summary/tool-result extraction sections: transcript publishing is a separate outcome; meta and tool-result records can share apparent user roles. A Claude adapter was added on 2026-11-18 from locally inspected fields, below | Apache-2.0; LICENSE inspected |
 | [ccusage](https://github.com/ccusage/ccusage/tree/757b457f91028948f2cef22deeecf70f38fddfd8) | README supported-source table and resolved apps/ccusage license: usage/cost aggregation already has dedicated tooling. No token/cost parser or claimed equivalence adopted | MIT, ryoppippi; LICENSE inspected |
 
 Public web searches independently discovered transcript, usage and correction-mining tools.
@@ -18,10 +18,21 @@ cache misses and sandbox DNS failures. No upstream program or private session st
 Code existence establishes format handling and available machinery, not efficacy or privacy.
 
 A fresh owned slice is a bounded offline parser with fixed aggregate categories. It omits
-home-store discovery, SSH, SQLite, schema conversion, raw-text export, model scoring, prompt
-rewriting and instruction application. These are separate capabilities with different input,
-provider or mutation boundaries. Claude, normalized interchange and compressed exports remain
-unsupported until a concrete need justifies tested adapters.
+SSH, SQLite, schema conversion, raw-text export, model scoring, prompt rewriting and instruction
+application. These are separate capabilities with different input, provider or mutation
+boundaries. Normalized interchange and compressed exports remain unsupported until a concrete
+need justifies tested adapters.
+
+## Repository discovery decision, 2026-11-18
+
+The owner approved automatic discovery of the current repository's sessions on 2026-11-18,
+reversing the earlier explicit-files-only decision. `--repo` reads only Claude Code and Codex
+sessions whose recorded working directory resolves to the repository's git common dir; it never
+matches by folder-name slug. Antigravity's SQLite store is reported as uncovered, not parsed.
+Explicit-file mode is unchanged. The Claude Code adapter and the newer Codex `UserMessage` item
+shape come from field names and enum values inspected locally in current Claude Code desktop and
+Codex sessions on 2026-11-18; no session text was bundled and fixtures stay synthetic. The
+reader moved to `session_records.py` and is shared byte-for-byte with `retro-agent-friction`.
 
 Recheck native fields and provenance when the exporting harness revision changes, when a
 fixture reproduces misattribution, or before adding another format. Treat new metadata as
