@@ -1,10 +1,12 @@
 {
-  "note": "Codex-only skills: workflows whose generic names could shadow a project's own Claude Code skills, so the installer gives them no Claude link. Review this list before adding a global name that could shadow a project skill.",
+  "note": "Codex-only skills: names that could shadow a project's own skills, so the installer gives them no Claude Code or Antigravity link. Review this list before adding a global name that could shadow a project skill.",
   "codex_only": [
     "acp",
     "create-pr",
+    "fix-llm-tendencies",
     "review-pending-changes",
     "review-pr",
-    "review-recent-commits"
+    "review-recent-commits",
+    "ship-pr"
   ]
 }

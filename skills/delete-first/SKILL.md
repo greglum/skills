@@ -1,13 +1,19 @@
 ---
 name: delete-first
-description: Audit a whole repository or subtree for unnecessary code, overcomplicated layers or weak assumptions, refute each candidate independently and, when asked to make changes, apply only verified cuts. Prefers deleting over simplifying. Invoke by name. For named files use simplify-code; for defects use review-source.
-compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
-disable-model-invocation: true
+description: Find and remove dead code or overbuilt layers, with independent refutation before any edit. Use when asked to clean up, delete from, or simplify a module, directory, PR, or repository. Reports proposals unless changes were requested. For behavior-preserving cleanup use simplify-code; for defects use review-source.
+compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 
 # Delete first
 
-Run this only when the user names `delete-first`. If it was selected automatically, stop and ask.
+Scope the pass to match how it was triggered:
+
+- **Touched scope (automatic):** When the user asks to clean up, delete from, or simplify a
+  module, directory, or PR, work only there, without fanning out across the whole repository.
+  Do not start this pass during ordinary feature or bug work.
+- **Whole-repo sweep (explicit or scheduled):** Run full repository partitioning and parallel
+  finder fan-out only when explicitly requested for a whole repository or named subtree, or on
+  an approved scheduled sweep.
 
 Ask what the product would need if it were built today, then find the rest. Work down the ladder:
 **delete**, then **simplify what remains**, then **simplify what should have been simple from the
@@ -91,7 +97,7 @@ short. Classify each candidate once:
 These are always Decide:
 
 - user-visible behavior, or a public, wire, URL or command contract
-- a test file, case or assertion, or a fixture one depends on
+- a test file, case or assertion covering still-live code, or a fixture still-live tests depend on (deleting dead production code together with tests or fixtures that exclusively exercise that dead code is eligible for Cut once refuted, provided every assertion covering still-live code is preserved and repository policy does not require approval for test removal)
 - a security check or other guardrail
 - data, a migration, or retained records and evidence
 - a surface shared with another repository, a template or published components

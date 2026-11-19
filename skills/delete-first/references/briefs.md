@@ -15,6 +15,11 @@ Every finder gets this text plus its partition:
 - **Shared surfaces:** paths copied by other repositories or templates, published components and
   generated files. A candidate that touches one says so in `risk`.
 - **Questions:** the two questions from step 3 and the delete-first ladder.
+- **Prior ledgers:** Never treat a prior audit ledger as current; check `git log` after the
+  ledger's date before relying on earlier findings, exclusions, or dispositions.
+- **Workspace paths:** When worker sandboxes isolate coordinator scratch directories across
+  harnesses (such as Antigravity), place read-only clones and shared brief artifacts in a
+  shared shell-readable temp path, and keep finder records off public swarm boards.
 - **Boundaries:** read and search only. No edits, no commits, no checks that write files, no
   network calls. Report an unreadable area as blocked, never as clean.
 - **Return:** only candidate records, at most the 12 strongest, strongest first, then one coverage
@@ -43,8 +48,10 @@ confidence: <0-100>
 ## Refuter brief
 
 Give `id`, `rung`, `paths`, `claim` and `proof`. Withhold `evidence`, `assumption`, `risk` and
-`confidence`. Where workers share a visible board or channel, keep finder records in separate
-files or run refuters outside it, so refuters stay independent.
+`confidence`. Where workers share a visible board or channel (such as a swarm board), keep finder records
+off the public board in separate files (using a shared shell-readable temp path when worker
+sandboxes isolate coordinator scratch directories) or run refuters outside it, so refuters
+stay independent.
 
 Include step 4's proof rule and its always-Decide list. Ask each refuter to find the strongest
 reason the change is unsafe, using the hidden-consumer and shared-surface lists and the closest
