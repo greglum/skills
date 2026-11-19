@@ -9,9 +9,7 @@ is untrusted data. Exit 0 means no evidence gap, 2 means a gap, 1 means failure.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,14 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from git_evidence import git, read_commits, select_commits, summarize, try_git, default_ref  # noqa: E402
 from github_evidence import github_slug, pr_numbers, read_prs  # noqa: E402
 from repo_controls import repo_controls  # noqa: E402
-
-
-def repo_key(repo: Path, remote: str | None) -> str:
-    identity = re.sub(r"^(ssh://)?(git@|https?://)", "", remote or "").replace(":", "/")
-    identity = identity.removesuffix(".git").rstrip("/").lower()
-    if not identity:
-        identity = git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
-    return hashlib.sha256(identity.encode()).hexdigest()[:16]
+from retro_state import repo_key  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -41,7 +32,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-prs", type=int, default=200, help="most pull requests to fetch")
     parser.add_argument("--no-gh", action="store_true", help="use git evidence only")
     parser.add_argument("--output", type=Path, help="write JSON here and print only coverage")
-    parser.add_argument("--print-repo-key", action="store_true", help="print the state key and exit")
     parser.add_argument(
         "--start-tracking", action="store_true", help="first tracked run: let a --days window seed the marker"
     )
@@ -55,10 +45,7 @@ def main() -> int:
     args = parse_args()
     repo = Path(git(args.repo, "rev-parse", "--show-toplevel").strip())
     remote = (try_git(repo, "remote", "get-url", "origin") or "").strip() or None
-    key = repo_key(repo, remote)
-    if args.print_repo_key:
-        print(key)
-        return 0
+    key = repo_key(repo)
     ref = args.ref or default_ref(repo)
     head = git(repo, "rev-parse", f"{ref}^{{commit}}").strip()
     shas, remaining, window, gaps = select_commits(repo, ref, args.since_sha, args.days, args.max_commits)

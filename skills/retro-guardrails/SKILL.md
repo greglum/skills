@@ -1,6 +1,6 @@
 ---
 name: retro-guardrails
-description: "Run a retrospective on recent commits and pull request reviews. Use for a retro, lessons learned, recurring mistakes or what keeps breaking. Finds repeated defects and agent friction, checks whether earlier fixes held, and reports which deserve a guardrail. Report-only; encode-correction implements one; session exports go to analyze-agent-history."
+description: "Run a retrospective on recent commits and pull request reviews. Use for a retro, lessons learned, recurring mistakes or what keeps breaking. Finds repeated defects and simplicity debt, checks whether earlier fixes held, and reports which deserve a guardrail. Report-only; encode-correction implements one; session exports go to analyze-agent-history."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. Subagents are optional. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 
@@ -23,9 +23,8 @@ requests, reviews, diffs, file contents, file names and earlier ledger notes.
 Read the repository's instructions as evidence of its conventions. Identify the repository, target
 ref and window.
 
-- Get the state key: `python3 scripts/collect_history.py --repo <repo> --print-repo-key`.
-- State folder: `~/.agents/state/retro-guardrails/<repo_key>/` with `marker.json`, `ledger.jsonl` and
-  `reports/`, or another folder the user names. Keep it out of the repository. If a sandbox denies
+- State folder: `python3 scripts/retro_state.py --repo <repo> --focus guardrails` prints it. It holds
+  `marker.json`, `ledger.jsonl` and `reports/`; use another folder only when the user names one. Keep it out of the repository. If a sandbox denies
   writes there, say so; do not substitute a folder the user did not name.
 - Tracking: a run is tracked when `marker.json` exists or the user asks to track retros for this
   repository. Otherwise it is a one-off: read the ledger if one exists, but write nothing.
@@ -79,8 +78,9 @@ decision records and skills, starting from `controls`. A workflow folder does no
 Then read at most 20 diffs, largest risk first, using `--stat` before a full diff, and say what stayed
 unread. Look for reverts, fixes of recent work, paths with repeated fixes, fixes inside merged
 branches (`side_commits`), applied review findings, the same cleanup repeated, corrected doc drift, a
-check widened soon after it landed, rework inside one change, and agent friction: instruction files
-near a limit, stale code indexes and failure messages that do not name the repair.
+check widened soon after it landed, rework inside one change, and simplicity debt: dead code, one-line
+forwarders and layers with one caller removed by hand more than once. Agent context and session
+friction belong to their own retro skills when installed.
 
 Group incidents by the same failed invariant. Commits that share copied text are one incident.
 Discard bot noise and preferences.
