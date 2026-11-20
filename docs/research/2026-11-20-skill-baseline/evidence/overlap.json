@@ -1,0 +1,1057 @@
+{
+ "pairs": [
+  {
+   "a": "acp",
+   "b": "create-pr",
+   "shared_request": "Commit my changes and open a PR",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "acp",
+   "b": "land-pr",
+   "shared_request": "Commit this work and ship it to main",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "create-pr",
+   "b": "land-pr",
+   "shared_request": "Open a PR for this branch and merge it",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "create-pr",
+   "b": "monitor-pr",
+   "shared_request": "Open the PR and keep an eye on CI",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "land-pr",
+   "b": "monitor-pr",
+   "shared_request": "Babysit this PR until it is merged",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "continue-pr",
+   "b": "monitor-pr",
+   "shared_request": "Pick up PR 42 and get it green",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "continue-pr",
+   "b": "land-pr",
+   "shared_request": "Finish off this stale PR and merge it",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "continue-pr",
+   "b": "plan-pr-stack",
+   "shared_request": "We have five open PRs; which should I resume first?",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "plan-pr-stack",
+   "b": "land-pr",
+   "shared_request": "Land these stacked PRs in the right order",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "plan-pr-stack",
+   "b": "monitor-pr",
+   "shared_request": "Track these dependent PRs and tell me when the next one is ready",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "acp",
+   "b": "review-pending-changes",
+   "shared_request": "Review my uncommitted changes and then commit them",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pending-changes",
+   "b": "review-pr",
+   "shared_request": "Review my changes before I merge",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "review-pr",
+   "b": "review-recent-commits",
+   "shared_request": "Review what went in on this branch",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-pending-changes",
+   "b": "review-recent-commits",
+   "shared_request": "Review the work I just did",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-pr",
+   "b": "land-pr",
+   "shared_request": "Review this PR and merge it if it is good",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pr",
+   "b": "guided-review",
+   "shared_request": "Help me review this big PR",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pr",
+   "b": "global-code-review",
+   "shared_request": "Review this PR against my coding standards",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pending-changes",
+   "b": "global-code-review",
+   "shared_request": "Check my diff for over-engineering before I commit",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-recent-commits",
+   "b": "global-code-review",
+   "shared_request": "Review my last three commits against our standards",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pr",
+   "b": "audit-ai-code",
+   "shared_request": "Review this Claude-written PR for problems",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pending-changes",
+   "b": "audit-ai-code",
+   "shared_request": "Check the code the agent just wrote before I commit",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-recent-commits",
+   "b": "audit-ai-code",
+   "shared_request": "Audit the commits the agent made today",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "global-code-review",
+   "b": "audit-ai-code",
+   "shared_request": "Check this AI-written diff for unnecessary complexity",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "audit-ai-code",
+   "shared_request": "Audit this module the agent wrote for defects",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "review-pr",
+   "shared_request": "Review the auth code in this PR",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-source",
+   "b": "review-recent-commits",
+   "shared_request": "Review the parser and the recent commits that touched it",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-source",
+   "b": "security-audit",
+   "shared_request": "Audit this service for bugs and vulnerabilities",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "review-integration",
+   "shared_request": "Review how the client calls the API in this feature",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "state-machine-audit",
+   "shared_request": "Find bugs in the job retry and cancellation logic",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "find-bug-variants",
+   "shared_request": "We fixed a null deref in parseA; review the codebase for similar issues",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "delete-first",
+   "shared_request": "Review this module and tell me what can go",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-source",
+   "b": "simplify-code",
+   "shared_request": "Review and clean up this file",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-source",
+   "b": "global-code-review",
+   "shared_request": "Review this codebase against my standards file",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "security-audit",
+   "b": "find-bug-variants",
+   "shared_request": "We found an SSRF; check if the same hole exists elsewhere",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "security-audit",
+   "b": "review-pr",
+   "shared_request": "Do a security review of this PR",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "security-audit",
+   "b": "audit-ai-code",
+   "shared_request": "Check the agent-written auth code for hand-rolled security",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "security-audit",
+   "b": "review-integration",
+   "shared_request": "Audit the API client for validation and auth handling",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "security-audit",
+   "b": "postgres-investigate",
+   "shared_request": "Users can see rows they should not; check our row-level security",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-integration",
+   "b": "state-machine-audit",
+   "shared_request": "Audit the client sync flow for request ordering problems",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "state-machine-audit",
+   "b": "find-bug-variants",
+   "shared_request": "We found a stale-callback race in one screen; find the same pattern elsewhere",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "state-machine-audit",
+   "b": "write-swift",
+   "shared_request": "Fix the actor isolation and cancellation bugs in this Swift task flow",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "state-machine-audit",
+   "b": "ui-motion",
+   "shared_request": "The modal sometimes reopens after closing; fix the overlay lifecycle",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "guided-review",
+   "b": "plan-pr-stack",
+   "shared_request": "Walk me through this stack of agent PRs",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "guided-review",
+   "b": "review-pending-changes",
+   "shared_request": "Help me understand these uncommitted agent changes before I commit",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "delete-first",
+   "b": "simplify-code",
+   "shared_request": "Simplify this directory",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "delete-first",
+   "b": "global-code-review",
+   "shared_request": "Find over-engineering in this code",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "delete-first",
+   "b": "audit-ai-code",
+   "shared_request": "Remove the pointless indirection the agent added",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "delete-first",
+   "b": "tune-tests",
+   "shared_request": "Delete dead tests and code in this package",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "delete-first",
+   "b": "repository-cleanup",
+   "shared_request": "Clean up this repo",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "simplify-code",
+   "b": "global-code-review",
+   "shared_request": "Make this code less over-engineered",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "simplify-code",
+   "b": "deslop",
+   "shared_request": "Clean up the AI slop in this file",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "simplify-code",
+   "b": "audit-ai-code",
+   "shared_request": "Tidy up the code the agent just wrote",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "tune-tests",
+   "b": "retro-verification",
+   "shared_request": "Our tests keep passing while bugs ship; fix the test suite",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "tune-tests",
+   "b": "loop-engineering",
+   "shared_request": "Iteratively speed up the test suite until it is under a minute",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "deslop",
+   "b": "deslop-ui",
+   "shared_request": "De-AI the copy and look of this page",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "deslop",
+   "b": "distribution-draft",
+   "shared_request": "Rewrite this release note so it does not sound like AI and is post-ready",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "deslop",
+   "b": "docs-sync",
+   "shared_request": "Clean up the README",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "deslop-ui",
+   "b": "web-app-design",
+   "shared_request": "Redesign this UI so it does not look AI-generated",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "deslop-ui",
+   "b": "fit-surface",
+   "shared_request": "Fix this page; it looks generic and breaks on mobile",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "web-app-design",
+   "b": "fit-surface",
+   "shared_request": "Make this dashboard look good on phones",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "web-app-design",
+   "b": "bounded-generative-ui",
+   "shared_request": "Design a dashboard whose layout the model picks",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "deslop-ui",
+   "b": "bounded-generative-ui",
+   "shared_request": "Review the model-generated layout for generic AI look",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "web-app-design",
+   "b": "app-verifier",
+   "shared_request": "Redesign this page and record how to verify it works",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "app-verifier",
+   "b": "fit-surface",
+   "shared_request": "Check that the app works on mobile",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "app-verifier",
+   "b": "deslop-ui",
+   "shared_request": "Audit the UI of this app",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "app-verifier",
+   "b": "agent-readiness",
+   "shared_request": "Make this repo easy for agents to run and test",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "app-verifier",
+   "b": "docs-sync",
+   "shared_request": "Update the docs on how to run the app after this change",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "deslop-ui",
+   "b": "find-animation-opportunities",
+   "shared_request": "Make this UI pop and feel alive",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "animate",
+   "b": "find-animation-opportunities",
+   "shared_request": "Add some animation to this page",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "animate",
+   "b": "review-animations",
+   "shared_request": "Animate this card and check the motion is good",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "animate",
+   "b": "ui-motion",
+   "shared_request": "Make this drawer transition smooth",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "animate",
+   "b": "polish-animations",
+   "shared_request": "Animate the app",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "find-animation-opportunities",
+   "b": "polish-animations",
+   "shared_request": "What should animate in this app?",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "review-animations",
+   "b": "polish-animations",
+   "shared_request": "Review and fix all the animations in this app",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "ui-motion",
+   "b": "polish-animations",
+   "shared_request": "Polish the motion in this app",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "find-animation-opportunities",
+   "b": "review-animations",
+   "shared_request": "Audit the motion on this page",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "review-animations",
+   "b": "ui-motion",
+   "shared_request": "This animation stutters; review it",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "find-animation-opportunities",
+   "b": "ui-motion",
+   "shared_request": "The loading states feel janky; where should motion change?",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "ui-motion",
+   "b": "motion-film",
+   "shared_request": "Make the motion in the product demo smoother",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "animate",
+   "b": "motion-film",
+   "shared_request": "Animate a product explainer",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "review-animations",
+   "b": "motion-film",
+   "shared_request": "Review the animation in this web-embedded film",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "web-app-design",
+   "b": "ui-motion",
+   "shared_request": "Redesign this screen including its transitions",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "web-app-design",
+   "b": "animate",
+   "shared_request": "Build this page with nice transitions",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "fit-surface",
+   "b": "ui-motion",
+   "shared_request": "The bottom sheet jumps when the mobile keyboard opens",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "motion-film",
+   "b": "thumbnail-production",
+   "shared_request": "Make a video and its YouTube thumbnail",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "motion-film",
+   "b": "repurpose-long-video",
+   "shared_request": "Turn this talk into short animated clips",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "motion-film",
+   "b": "system-anatomy",
+   "shared_request": "Make an animated explainer of how the engine works",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "thumbnail-production",
+   "b": "repurpose-long-video",
+   "shared_request": "Make shorts and covers from this long video",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "content-marketing",
+   "b": "thumbnail-production",
+   "shared_request": "Plan the YouTube launch and its thumbnails",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "content-marketing",
+   "b": "distribution-draft",
+   "shared_request": "Promote this blog post on LinkedIn",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "content-marketing",
+   "b": "social-research",
+   "shared_request": "What content is working on LinkedIn for our niche?",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "content-marketing",
+   "b": "repurpose-long-video",
+   "shared_request": "Get more reach from our webinar recording",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "distribution-draft",
+   "b": "repurpose-long-video",
+   "shared_request": "Turn this video into LinkedIn and X posts",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "social-research",
+   "b": "distribution-draft",
+   "shared_request": "Research what works on X and draft our post",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "content-marketing",
+   "b": "reconcile-metric",
+   "shared_request": "Our campaign click numbers disagree between reports",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "extract-documents",
+   "b": "social-research",
+   "shared_request": "Pull text from these saved posts and PDFs to see what audiences ask",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "extract-documents",
+   "b": "skill-research",
+   "shared_request": "Ingest these articles and PDFs to improve our skills",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "diagram-design",
+   "b": "system-anatomy",
+   "shared_request": "Make an interactive diagram of how this system works",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "diagram-design",
+   "b": "graph-engineering",
+   "shared_request": "Map the dependencies of this module",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "graph-engineering",
+   "b": "agent-readiness",
+   "shared_request": "Check the module boundaries in this repo",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "graph-engineering",
+   "b": "codebase-metrics",
+   "shared_request": "Measure coupling across the codebase",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro",
+   "b": "retro-guardrails",
+   "shared_request": "What keeps going wrong lately?",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro",
+   "b": "retro-verification",
+   "shared_request": "Retro on why bugs got past our checks",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "retro",
+   "b": "retro-agent-context",
+   "shared_request": "Run a retro on our agent setup",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro",
+   "b": "retro-agent-friction",
+   "shared_request": "Weekly retro on agent sessions",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro",
+   "b": "analyze-agent-history",
+   "shared_request": "Retro on my recent agent sessions",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "retro-agent-friction",
+   "shared_request": "Why are agents wasting so many tokens here?",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "retro-guardrails",
+   "b": "retro-verification",
+   "shared_request": "What mistakes keep shipping past review?",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro-agent-friction",
+   "b": "analyze-agent-history",
+   "shared_request": "Analyze my Claude Code sessions for repeated problems",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "retro-guardrails",
+   "b": "retro-agent-friction",
+   "shared_request": "What keeps breaking in our agent workflow?",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro-verification",
+   "b": "review-recent-commits",
+   "shared_request": "Check recent commits for fixes that passed tests but broke",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "analyze-agent-history",
+   "b": "encode-correction",
+   "shared_request": "Find repeated corrections I give agents and fix them",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "analyze-agent-history",
+   "b": "learn-taste",
+   "shared_request": "Learn from my session history what I keep correcting",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "encode-correction",
+   "b": "learn-taste",
+   "shared_request": "Stop the agent from making this mistake again",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "encode-correction",
+   "b": "retro-guardrails",
+   "shared_request": "Add a guardrail for the mistakes we keep making",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "encode-correction",
+   "b": "retro-verification",
+   "shared_request": "Make the gate catch the defects that keep slipping through",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "encode-correction",
+   "b": "global-code-review",
+   "shared_request": "The same review finding keeps coming up; fix it at the source",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro-guardrails",
+   "b": "learn-taste",
+   "shared_request": "Turn our recurring PR feedback into standards",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "docs-sync",
+   "shared_request": "Our AGENTS.md and docs keep drifting; fix it",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "agent-readiness",
+   "shared_request": "Cut the instruction cost for agents in this repo",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "encode-correction",
+   "shared_request": "Agents keep misreading our docs; fix the root cause",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "retro-guardrails",
+   "shared_request": "Retro on what keeps going wrong with our agent instructions",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "retro-agent-context",
+   "b": "harden-skill",
+   "shared_request": "Our skills are stale and too long; fix them",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "docs-sync",
+   "b": "agent-readiness",
+   "shared_request": "Update AGENTS.md so agents work well here",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "agent-readiness",
+   "b": "codebase-metrics",
+   "shared_request": "Score how ready this codebase is for agents",
+   "tiebreaker": "body_only"
+  },
+  {
+   "a": "codebase-metrics",
+   "b": "harden-skill",
+   "shared_request": "Baseline score every skill in the catalog",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "codebase-metrics",
+   "b": "loop-engineering",
+   "shared_request": "Raise our quality score to 9.5 through repeated improve-review rounds",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "codebase-metrics",
+   "b": "compare-experiments",
+   "shared_request": "Did the refactor actually improve our quality scores?",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "harden-skill",
+   "b": "skill-research",
+   "shared_request": "Improve our skills based on these articles",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "harden-skill",
+   "b": "loop-engineering",
+   "shared_request": "Iterate on this skill until its evals pass",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "harden-skill",
+   "b": "learn-taste",
+   "shared_request": "Fold this lesson into the skill guidance",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "harden-skill",
+   "b": "agent-readiness",
+   "shared_request": "Cut the context cost of our skills",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "skill-research",
+   "b": "learn-taste",
+   "shared_request": "Learn from this thread and update our skills",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "skill-research",
+   "b": "find-docs",
+   "shared_request": "Look up current docs on the agent skills spec",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "loop-engineering",
+   "b": "compare-experiments",
+   "shared_request": "Run benchmark rounds until the speedup is real",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "compare-experiments",
+   "b": "temporal-validation",
+   "shared_request": "Is model B really better than model A on our session data?",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "compare-experiments",
+   "b": "reconcile-metric",
+   "shared_request": "These two runs report different cost totals",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "reconcile-metric",
+   "b": "temporal-validation",
+   "shared_request": "Our validation metric looks too good; reconcile it",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "reconcile-metric",
+   "b": "postgres-investigate",
+   "shared_request": "The dashboard total is wrong and the query is slow",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "telemetry-anomalies",
+   "b": "telemetry-contract",
+   "shared_request": "Find bad readings in our vehicle telemetry",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "telemetry-anomalies",
+   "b": "temporal-validation",
+   "shared_request": "Evaluate our anomaly detector on held-out sessions",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "telemetry-contract",
+   "b": "temporal-validation",
+   "shared_request": "Prep this sensor dataset for training a model",
+   "tiebreaker": "both_descriptions"
+  },
+  {
+   "a": "telemetry-contract",
+   "b": "reconcile-metric",
+   "shared_request": "Fleet average temperature differs between two reports",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "repository-cleanup",
+   "b": "refresh-worktrees",
+   "shared_request": "Clean up my worktrees after the merges",
+   "tiebreaker": "one_description"
+  },
+  {
+   "a": "repository-cleanup",
+   "b": "continue-pr",
+   "shared_request": "Find unfinished branches worth picking back up",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "refresh-worktrees",
+   "b": "continue-pr",
+   "shared_request": "Rebase my old worktree branch and continue it",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "find-docs",
+   "b": "write-swift",
+   "shared_request": "Use the right Swift concurrency API for this",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "find-docs",
+   "b": "postgres-investigate",
+   "shared_request": "Why does this Postgres planner setting behave this way?",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "land-pr",
+   "b": "global-code-review",
+   "shared_request": "Review this against my standards and merge it",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "review-pr",
+   "b": "monitor-pr",
+   "shared_request": "Check on this PR",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "to-spec",
+   "b": "plan-pr-stack",
+   "shared_request": "Turn this discussion into a plan of PRs",
+   "tiebreaker": "none"
+  },
+  {
+   "a": "map-data-source",
+   "b": "learn-domain",
+   "shared_request": "We just got a CSV drop from a hospital billing system and I know nothing about medical billing; help me understand what these tables and codes mean.",
+   "tiebreaker": "both_descriptions",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "onboard-data",
+   "shared_request": "I'm starting on a new client's data; figure out the grain, keys and joins of these exports and give me a data dictionary.",
+   "tiebreaker": "one_description",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "telemetry-contract",
+   "shared_request": "Profile this folder of vehicle sensor CSVs: what is each row, which columns are timestamps, and are there sentinel values like -999?",
+   "tiebreaker": "one_description",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "extract-documents",
+   "shared_request": "Here is a vendor drop with CSVs, a data dictionary PDF and some Excel sheets; work out what the fields mean.",
+   "tiebreaker": "one_description",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "reconcile-metric",
+   "shared_request": "The orders and payments tables give different totals when I join them; which key should I join on and why do rows multiply?",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "telemetry-anomalies",
+   "shared_request": "Look through this fleet telemetry JSONL and tell me which readings look wrong or suspicious.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "temporal-validation",
+   "shared_request": "Before I train a model on this event log, tell me which time column is event time versus load time and whether the data drifts over time.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "postgres-investigate",
+   "shared_request": "Map the tables in this database for me: keys, row counts and which tables join to which.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "diagram-design",
+   "shared_request": "Draw how these source tables relate to each other through their join keys.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "map-data-source",
+   "b": "content-marketing",
+   "shared_request": "Make sense of these YouTube and LinkedIn analytics CSV exports: what is one row and how do they line up?",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "extract-documents",
+   "shared_request": "Read these industry PDFs and slide decks and build me a glossary of the terms I need for this project.",
+   "tiebreaker": "one_description",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "onboard-data",
+   "shared_request": "I'm new to insurance claims and starting a data project next week; get me up to speed and list questions for the SMEs.",
+   "tiebreaker": "one_description",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "find-docs",
+   "shared_request": "Find the authoritative spec for the HL7 message format so I understand the fields in this feed.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "social-research",
+   "shared_request": "Research what practitioners in freight logistics talk about and the questions they ask, so I understand the field.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "reconcile-metric",
+   "shared_request": "What does net revenue retention mean in SaaS, and why does our dashboard number differ from the standard definition?",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "system-anatomy",
+   "shared_request": "Explain how a power grid dispatch system works so I can follow this utility data project.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "learn-domain",
+   "b": "skill-research",
+   "shared_request": "Vet these linked articles about the retail pharmacy industry and summarize what is reliable.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "onboard-data",
+   "b": "telemetry-contract",
+   "shared_request": "Onboard me to this new fleet sensor dataset and check it is fit for analysis.",
+   "tiebreaker": "body_only",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "onboard-data",
+   "b": "temporal-validation",
+   "shared_request": "Get me started on this unfamiliar clickstream data so we can build a forecasting model on it.",
+   "tiebreaker": "body_only",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "onboard-data",
+   "b": "reconcile-metric",
+   "shared_request": "New project: learn this sales data and explain why finance's monthly total differs from the dashboard.",
+   "tiebreaker": "body_only",
+   "added_at": "b59c6a0"
+  },
+  {
+   "a": "onboard-data",
+   "b": "extract-documents",
+   "shared_request": "Start the project from this folder of CSV extracts plus the client's PDF manuals and Word specs.",
+   "tiebreaker": "none",
+   "added_at": "b59c6a0"
+  }
+ ]
+}

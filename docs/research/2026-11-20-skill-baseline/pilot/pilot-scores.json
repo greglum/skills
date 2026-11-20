@@ -1,0 +1,2561 @@
+[
+ {
+  "rater": "A",
+  "skill": "bounded-generative-ui",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "Last description sentence ('Compare with a fixed view and verify that required evidence survives...') is procedure, not a trigger. It spends budget that could name user phrasings or a not-for clause."
+     }
+    ],
+    "fix": "Replace the procedural last sentence with user-intent triggers (for example 'let the model pick the dashboard layout', 'json-render catalog') and keep procedure in the body."
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "No not-for clause and no routing to web-app-design. 'Design a dashboard whose layout the model picks' fires both skills with no tiebreaker. web-app-design's description (facts.json) does not route here either."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "'review a UI' overlaps deslop-ui on 'Review the model-generated layout for generic AI look' with no tiebreaker. The body (SKILL.md:8-15) never says that visual quality review belongs to deslop-ui."
+     }
+    ],
+    "fix": "Add to the description: 'Not for visual direction or page design; use web-app-design. Not for generic or AI-looking visuals; use deslop-ui.' Add a matching line to web-app-design and deslop-ui that routes model-selected layout contracts here."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "Browser checks (keyboard order, narrow layout) restate generic UI QA. The skill-specific value is the fixed-view baseline, the contract, and labeling evidence by source."
+     }
+    ],
+    "fix": "Keep only the layout-specific browser checks (same facts and source links across layouts, fallback). Point generic UI checks to the repository's UI audit."
+   },
+   "simplicity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "token_economy": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/references/json-render.md:7",
+      "defect": "'A catalog describes the supported vocabulary. A registry maps it to real application components...' is a short library tour that the linked upstream docs already cover (authoring.md:33-35 calls API tours a no-op)."
+     }
+    ],
+    "fix": "Cut the catalog and registry definitions to a link and keep only the local decisions (checked-in specs, lazy entry point, browser check)."
+   },
+   "progressive_disclosure": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "procedural_clarity": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "The description promises 'review', but steps 1-4 (SKILL.md:10-13) are a build path only. A cold agent asked to review an existing generative UI has no ordered procedure or findings shape."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:10",
+      "defect": "Decision point 'use the baseline unless...' does not say what to deliver or report when the baseline wins."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "Output lists three contents but no shape. Inputs (app, data source, renderer choice) are not stated up front."
+     }
+    ],
+    "fix": "Add a short review branch (audit contract, validation, fallback and evidence survival against steps 2-4; report findings with file:line). State that when the baseline wins, the deliverable is the fixed view plus the reason. Name the inputs and give a fixed report template."
+   },
+   "calibrated_freedom": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "'Bound size and depth' gives no default or rule for picking the bound on a fragile validation step."
+     }
+    ],
+    "fix": "Give a default bound rule, for example a maximum element count and depth taken from the largest accepted layout in the contract."
+   },
+   "completion_verification": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "Finish asks for 'which checks ran' but does not require separating verified, failed and unverified checks."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "No single named final artifact (report, PR, or demo) and no checkable finish condition such as 'all three runs pass in the browser'."
+     }
+    ],
+    "fix": "End with: 'Report verified, failed and unverified checks separately. Done when the valid, contrasting and malformed runs each have a recorded browser result and the fixed-view comparison is stated.' Name the deliverable."
+   },
+   "failure_handling": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "Browser checks are required, but nothing says what to do or report when no browser rig is available. Runtime failures are covered (SKILL.md:12) and provider absence is covered (SKILL.md:15, references/json-render.md:13)."
+     }
+    ],
+    "fix": "Add: 'Without a browser, run the fixture and validator checks, and report the browser checks unverified.'"
+   },
+   "safety_authority": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "'a captured model response proves one real decision' implies a live provider call. It never says that call needs the user's authority for cost and data scope. references/json-render.md:13 limits data but does not require approval."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "The review mode is not stated to be read-only."
+     }
+    ],
+    "fix": "Add: 'Make a live provider call only with the user's approval for the provider, data scope and cost; otherwise use the scripted evaluator or a replay.' State that review changes no files."
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:1-4",
+      "defect": "No compatibility field. The skill needs a browser and optionally a model provider or JSON Render, and authoring.md:53-55 requires stating required tools and fallbacks there."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/agents/openai.yaml:1-4",
+      "defect": "No policy.allow_implicit_invocation (facts.json inspector warning)."
+     }
+    ],
+    "fix": "Add compatibility: 'Rendered checks need the destination's browser rig; without it, report them unverified. Live composition needs authorized provider access; otherwise use a scripted evaluator or a replay.' Add policy.allow_implicit_invocation: true to openai.yaml."
+   },
+   "currency_consistency": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "docs/catalog.md:20",
+      "defect": "The catalog row and openai.yaml:3 say 'Build and verify', while SKILL.md:3 says 'Design, build, or review'. The scopes have drifted apart."
+     }
+    ],
+    "fix": "Align the catalog row, the openai.yaml short_description and the SKILL.md description on one scope statement."
+   },
+   "evaluation_readiness": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/bounded-generative-ui/ (bundle has SKILL.md, references/json-render.md, agents/openai.yaml only)",
+      "defect": "No eval cases, no should and should-not trigger queries, no fixtures and no recorded comparison. SKILL.md:13 names checks a judge could grade, but nothing can tell a regression from an improvement."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/references/json-render.md:9",
+      "defect": "The worked support-brief contract lists the rejects (omitted child, repeated child, unknown ID, action) but ships no planted malformed specs to check them against."
+     }
+    ],
+    "fix": "Add evals/ with 3 should and 3 should-not trigger queries (including the web-app-design and deslop-ui confusables) and graded assertions for a build task. Add fixture specs for the support-brief example: one valid, one reordered, and one each with an omitted child, a repeated child, an unknown ID and an action."
+   },
+   "writing_clarity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "'Jev' is used without definition (also references/json-render.md:1,13). A cold reader cannot tell what it is."
+     }
+    ],
+    "fix": "Define Jev on first use in one clause, or say 'JSON Render's composition evaluator (Jev)'."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "External URLs in references/json-render.md (json-render.dev docs, GitHub release v0.22.0, commit 18194121 schema and LICENSE links) were not fetched. Resolution and currency are unconfirmed.",
+   "Did not confirm whether json-render v0.22.0 is still current or whether experimental_composeSpec still exists. I looked only at references/json-render.md:3,13,15.",
+   "Did not read evidence/catalog.json. Boundary scoring used only the two supplied confusable pairs and the web-app-design and deslop-ui descriptions in facts.json. A grep of skills/ found no other skill that references bounded-generative-ui.",
+   "The meaning of 'Jev' is not defined anywhere in the bundle, so I could not confirm it."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "bounded-generative-ui",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "Last description sentence ('Compare with a fixed view and verify that required evidence survives...') is process detail rather than a trigger, spending budget that could carry user-intent phrasing or a not-for clause"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "Triggers use builder vocabulary ('generative UI specs', 'app-owned components from a catalog'); common user phrasings such as 'let the LLM pick which components/cards to show' or 'AI-composed dashboard' are absent"
+     }
+    ],
+    "fix": "Replace the process sentence with user-intent triggers (for example 'let an LLM pick and arrange which cards or panels to show') and use the freed characters for the not-for clause described under boundary_clarity."
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "No not-for clause and no routing to web-app-design; 'Design a dashboard whose layout the model picks' fires both skills with no tie-breaker, and web-app-design's description does not mention model-selected layouts either"
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "'review a UI' overlaps deslop-ui for 'Review the model-generated layout for generic AI look'; neither description separates contract/evidence review from visual-slop review"
+     }
+    ],
+    "fix": "Add to the description: 'Not for visual direction of a fixed UI (use web-app-design) or generic AI-looking styling (use deslop-ui).' Add a matching one-line route in SKILL.md, and ask the web-app-design owner to route model-selected layouts here."
+   },
+   "unique_value": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "Part of step 3 restates generic input-validation competence (accept known types, reject cycles, authorize at the handler) without adding a concrete contract artifact"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/references/json-render.md:9",
+      "defect": "The support-brief contract is described in prose only; no small checker or fixture a model could not regenerate ships with the bundle"
+     }
+    ],
+    "fix": "Ship a minimal contract validator (or a fixture set of valid, contrasting and malformed specs for the support-brief example) and cut the generic validation sentences it replaces."
+   },
+   "simplicity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "token_economy": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/references/json-render.md:9",
+      "defect": "'Catalog parsing and structural validation cover different checks, and the React runtime includes built-in state actions' states facts without saying what the agent must do about them"
+     }
+    ],
+    "fix": "Rewrite as an action, for example 'Run both catalog parsing and structural validation; disable or reject built-in state actions in read-only specs.'"
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "Step 4 names scripted evaluators and captured model responses, but the reference holding the compose/replay guidance is linked only at step 3"
+     }
+    ],
+    "fix": "Link references/json-render.md#compose-or-replay from step 4 with the condition 'when composing with JSON Render'."
+   },
+   "procedural_clarity": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "The description offers 'review', but steps 1 to 4 (SKILL.md:10-13) are a design/build path; there is no review procedure, input (existing spec, diff, renderer) or review output shape"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "'Jev' is used without definition; a cold reader cannot tell whether it is a library, model or service"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "Finish lists three contents but no output shape (where it goes, what format)"
+     }
+    ],
+    "fix": "Add a short review branch (inputs: existing catalog, validator and renderer; check the step 3 rules and step 4 proofs; output: findings with file:line), define Jev in one clause, and give the finish report a fixed shape."
+   },
+   "calibrated_freedom": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "'Bound size and depth' gives no guidance on how to pick the limits (for example, derive them from the largest accepted layout)"
+     }
+    ],
+    "fix": "Add one heuristic for choosing size and depth limits, such as 'set limits just above the largest layout the task needs and reject anything beyond.'"
+   },
+   "completion_verification": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "Finish asks only for 'which checks ran'; it does not require separating passed, failed and not-run checks (for example, browser or provider checks that could not run)"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:15",
+      "defect": "No single named final artifact (a PR, a demo page, a report) is identified"
+     }
+    ],
+    "fix": "Require the final report to list each step 4 check as passed, failed or not run with its evidence label, and name the final artifact (the shipped layout feature or demo plus that report)."
+   },
+   "failure_handling": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "Step 4 requires browser checks (keyboard order, narrow layout, fallback) but says nothing about what to do or report when no browser or running app is available"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/references/json-render.md:3",
+      "defect": "Says to keep core and renderer on matching versions but not what to do when the installed versions mismatch or differ from the reviewed v0.22.0"
+     }
+    ],
+    "fix": "Add: 'If no browser can run the app, report browser checks as not run.' Add: 'On a version mismatch or a release other than v0.22.0, stop and report it before relying on the reference.'"
+   },
+   "safety_authority": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:13",
+      "defect": "A captured model response requires a provider call, and references/json-render.md:13 covers data scope but never says a live provider call needs the user's authority for cost and data egress"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "The 'review' mode is not declared read-only"
+     }
+    ],
+    "fix": "State that live provider calls need the user's authorization and otherwise use a scripted evaluator or replay, and that review requests change no files."
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:1-4",
+      "defect": "No compatibility field, although step 4 needs a browser and the reference assumes a React or JSON Render destination; no fallback stated"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/agents/openai.yaml:1-4",
+      "defect": "No policy.allow_implicit_invocation value (facts.json inspector warning)"
+     }
+    ],
+    "fix": "Add a compatibility line naming the browser requirement and the not-run fallback, and add policy.allow_implicit_invocation: true to agents/openai.yaml."
+   },
+   "currency_consistency": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "docs/catalog.md:20",
+      "defect": "Catalog row says 'Build and verify' while the description (SKILL.md:3) also claims design and review; the two summaries have drifted"
+     }
+    ],
+    "fix": "Align the catalog row and the description on the same use cases, either by dropping 'review' from the description or adding it to the catalog row."
+   },
+   "evaluation_readiness": {
+    "score": 5,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/bounded-generative-ui/ (bundle has only SKILL.md, references/json-render.md, agents/openai.yaml; facts.json scripts=[] tests=[])",
+      "defect": "No eval cases, fixtures, planted-defect specs or recorded with/without comparison; step 4 checks are prose, not gradable assertions"
+     },
+     {
+      "points": 2,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:3",
+      "defect": "No should-trigger and should-not-trigger queries, despite two unresolved confusable pairs (web-app-design, deslop-ui)"
+     }
+    ],
+    "fix": "Add an evals file with 3 to 5 cases (valid layout, contrasting layout, malformed spec that must fall back, a provider-free replay) and named assertions, plus trigger queries that include the web-app-design and deslop-ui confusable requests; record one baseline comparison."
+   },
+   "writing_clarity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/bounded-generative-ui/SKILL.md:12",
+      "defect": "Step 3 packs eight sentences on validation, expressions, authorization, fallback and a reference pointer into one paragraph, which makes the rules hard to scan"
+     }
+    ],
+    "fix": "Split step 3 into short sub-bullets: validate, restrict actions, fall back, and the reference link."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not confirm the external links (json-render.dev docs, GitHub release v0.22.0, commit 18194121 paths, LICENSE) resolve or match the reference's claims. Static audit, no network fetch.",
+   "Did not confirm experimental_composeSpec or the Gateway adapter behavior against upstream source. Only references/json-render.md:13 was read.",
+   "Did not check the full evidence/catalog.json for overlaps beyond the two supplied confusable pairs. Only the web-app-design and deslop-ui descriptions in facts.json were read.",
+   "Did not check whether docs/research holds an earlier behavioral comparison for this skill. grep for 'bounded-generative' in docs/, tests/ and scripts/ found only docs/catalog.md:20 and docs/workflows.md:23."
+  ]
+ },
+ {
+  "rater": "A",
+  "skill": "docs-sync",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "Description does not name the full-tree docs reorganization use case (SKILL.md:31-36) or the PR/diff change-review use case (SKILL.md:25-30) as distinct triggers."
+     }
+    ],
+    "fix": "Add 'review a PR's doc impact, or audit/organize a docs tree' to the description's use-when clause."
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "No 'not for' clause and no sibling named; 'Update AGENTS.md so agents work well here' fires both docs-sync and agent-readiness with no tie-breaker, and the body's loading check (SKILL.md:63-64) overlaps agent-readiness's instruction-cost scope."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "No routing against deslop ('Clean up the README': prose style vs factual accuracy) or app-verifier ('update docs on how to run the app'); both pairs have tiebreaker none."
+     }
+    ],
+    "fix": "Add to the description: 'Not for prose style (use deslop), agent-readiness setup of AGENTS.md (use agent-readiness), or recording how to launch and verify the app (use app-verifier).' Repeat the routing in step 1 of the body."
+   },
+   "unique_value": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:70-71",
+      "defect": "Generic checklist items ('configuration, public contracts, architecture, and applicable rules'; 'consistency with linked documentation') add no knowledge a capable agent lacks."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:120-125",
+      "defect": "Edit steps such as 'Correct false current claims' and 'Add only knowledge needed' restate generic competence."
+     }
+    ],
+    "fix": "Cut or replace lines 70-71 with concrete checks (for example, config keys against schema or defaults file); compress edit steps 1-5 to the non-obvious ones (canonical home, preserve anchors/required phrases)."
+   },
+   "simplicity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:20-36",
+      "defect": "Four modes mix two axes (edit vs report, and scope: change/full-tree); change review restates 'Edit nothing unless asked' instead of being a scope under audit/edit."
+     }
+    ],
+    "fix": "Define two modes (audit, edit) and two scopes (change review, full tree) as an orthogonal choice."
+   },
+   "token_economy": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:22-24",
+      "defect": "Authority rules repeated at lines 22-24, 38-40 and 128-130."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:29-30",
+      "defect": "Change-review 'report only drift introduced by this change' is restated at SKILL.md:147-148, and scope-creep warnings repeat at 30 and 49-50."
+     }
+    ],
+    "fix": "Keep one authority paragraph in step 1 and one change-review scope rule; delete the restatements."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:82-106",
+      "defect": "Dated-plan retention rules and the claim-ledger view apply to a subset of tasks but load on every invocation."
+     }
+    ],
+    "fix": "Move lines 82-106 to references/historical-records.md and link it from step 2 with the condition 'when the scope includes dated plans, ADRs or evidence records'."
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:144-148",
+      "defect": "Report lists contents but gives no field order or template, so outputs vary."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:31",
+      "defect": "'review or organize a docs tree' leaves the mode ambiguous: 'organize' could mean edits, but full-tree audit is listed as a review mode."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:103",
+      "defect": "'a corpus with repeated claims' gives no threshold for when the claim ledger is required."
+     }
+    ],
+    "fix": "Add a short report template (mode, revision, coverage, findings table with disposition, edits, checks by status); state that 'organize' is audit unless edits were requested; give a concrete ledger trigger."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:49",
+      "defect": "Step 2 has no observable end condition (for example, every file in the coverage list has a disposition or an 'unread' reason) before moving to step 3."
+     }
+    ],
+    "fix": "End step 2 with: 'Continue only when every in-scope file has a disposition or an explicit unread reason.'"
+   },
+   "failure_handling": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:32",
+      "defect": "Full-tree audit requires 'git ls-files' while compatibility (SKILL.md:4) says Git is optional; no fallback inventory or reporting rule when Git is absent."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:63-64",
+      "defect": "Loading check requires each harness's current documentation with no fallback when that documentation cannot be retrieved."
+     }
+    ],
+    "fix": "Add: without Git, inventory from the filesystem and report tracked/ignored status as unverified; without current harness docs, report the loading check as unverified rather than a finding."
+   },
+   "safety_authority": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:5-9",
+      "defect": "Non-standard 'arguments' frontmatter backs the '--dry-run' trigger at SKILL.md:20; Codex has no such argument, so that mode cue is Claude-only and not isolated."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync (no agents/openai.yaml)",
+      "defect": "Automatic skill has no agents/openai.yaml stating policy.allow_implicit_invocation for Codex (rubric caps this at 0.5)."
+     }
+    ],
+    "fix": "Phrase line 20 as 'a dry-run or report-only request' so it works without arguments; add agents/openai.yaml with policy.allow_implicit_invocation: true."
+   },
+   "currency_consistency": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/retro-agent-context/SKILL.md:124",
+      "defect": "retro-agent-context hands stale claims to docs-sync 'with the files and claims', but docs-sync never names that input or the sender, breaking the two-sided handoff rule in docs/maintainers/authoring.md:95."
+     },
+     {
+      "points": 0.5,
+      "evidence": "docs/catalog.md:31",
+      "defect": "Catalog summary ('current source, commands, plans, and ownership') drifts from the description's 'code, commands, ownership, and navigation' (SKILL.md:3)."
+     }
+    ],
+    "fix": "In step 1, accept a handoff from retro-agent-context (files, claims, source revision) as the scope; align the catalog row with the description."
+   },
+   "evaluation_readiness": {
+    "score": 5.5,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/docs-sync (bundle has only SKILL.md; facts.json tests: [])",
+      "defect": "No eval cases, fixtures, or planted-stale-doc corpus to check read-only audit, disposition coverage, or change-review scope."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/docs-sync (no evals/ or recorded comparison)",
+      "defect": "No recorded with/without comparison, trigger should/should-not queries, or invocation trace."
+     }
+    ],
+    "fix": "Add evals/ with a small fixture repo containing planted stale commands, a broken anchor, an orphaned doc and a dated plan, plus assertions (audit edits nothing; every file gets a disposition; change review reports only introduced drift) and should/should-not trigger queries against deslop, agent-readiness and app-verifier; record one baseline comparison."
+   },
+   "writing_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:25-30",
+      "defect": "Long, dense sentences pack several rules each (also 31-36, 54-57)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:42-43",
+      "defect": "Unexplained shorthand: 'dirty-file ownership', 'generated projections'."
+     }
+    ],
+    "fix": "Split the dense mode paragraphs into one rule per sentence or bullet; replace shorthand with plain terms ('who owns each uncommitted file', 'files generated from another source')."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "No agents/openai.yaml, references, scripts, tests or assets exist; confirmed with ls of skills/docs-sync (only SKILL.md).",
+   "Did not verify whether Claude Code or Codex honor the 'arguments' frontmatter field; judged from SKILL.md:5-9 and authoring.md only.",
+   "Did not read the full evidence/catalog.json; boundary scoring used the four supplied confusable pairs and their descriptions in facts.json, plus a grep of skills/ for docs-sync mentions (only retro-agent-context references it).",
+   "No behavioral or trigger evaluation was run (static audit)."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "docs-sync",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "About 40% of the 320-character description goes to mode wording. The distinct use cases in the body (PR or diff change review at SKILL.md:25, full docs-tree organization at SKILL.md:31) are not named as triggers."
+     }
+    ],
+    "fix": "Shorten the mode clause to something like 'audit requests stay read-only'. Use the freed characters to name the use cases: 'after a code change or PR, or to organize a docs tree'."
+   },
+   "boundary_clarity": {
+    "score": 5.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "Neither the description nor the body says what the skill is not for or names a sibling. The body never mentions deslop, agent-readiness, app-verifier or retro-agent-context."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "The 'Update AGENTS.md so agents work well here' overlap with agent-readiness has no tiebreaker. Both descriptions cover AGENTS and instruction files (docs-sync names AGENTS; agent-readiness covers 'cut instruction or context cost')."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:3",
+      "defect": "Two more overlaps have no tiebreaker: 'Clean up the README' (deslop, prose style) and 'Update the docs on how to run the app' (app-verifier). 'Update ... README' matches both."
+     }
+    ],
+    "fix": "Add to the description: 'Checks factual accuracy against source; not prose style (use deslop), agent-readiness plans (use agent-readiness), or app run/verify records (use app-verifier).' Repeat the routing in step 1 with one line per sibling."
+   },
+   "unique_value": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:59",
+      "defect": "Path, relative link, heading anchor and index registration checks are mechanical and repeatable. No deterministic checker ships, so each run re-derives them by hand (also SKILL.md:139)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:42",
+      "defect": "Lines 42-44 restate generic repository hygiene (read instructions, do not overwrite unrelated changes) that a capable agent and the global rules already supply."
+     }
+    ],
+    "fix": "Ship a small scripts/check_links.py that checks relative links, anchors and index registration within a scope, with a planted-broken-link fixture test. Cut the generic hygiene lines down to the skill-specific part: generated projections and canonical owners."
+   },
+   "simplicity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:20",
+      "defect": "Four modes (Audit, Edit, Change review, Full-tree audit) mix two separate axes: write permission and scope. 'Update docs for this PR' fits both Edit and Change review, and the procedure has to keep saying 'edit nothing unless asked' (SKILL.md:30)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:103",
+      "defect": "The claim-ledger paragraph adds a conditional structure and then spends a sentence saying it is not a new structure (SKILL.md:105-106)."
+     }
+    ],
+    "fix": "Restructure step 1 as two choices: action (audit or edit) and scope (named files, change, or full tree). Fold the claim-ledger fields into the coverage-list definition in one sentence."
+   },
+   "token_economy": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:38",
+      "defect": "The authority and read-only rule appears several times: SKILL.md:21, 22-24, 30, 38-40, 116 and 129-130."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:105",
+      "defect": "A no-op disclaimer sentence ('This is a view of the existing audit record, not a new index...') changes no action."
+     }
+    ],
+    "fix": "State the authority and read-only rule once in step 1 and delete the restatements at lines 30, 38-40 and 116. Drop the ledger disclaimer sentence."
+   },
+   "progressive_disclosure": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:82",
+      "defect": "The dated-plan and historical-record retention rules (lines 82-101) and the full-tree report shape load on every invocation. A small single-doc correction never uses them."
+     }
+    ],
+    "fix": "Move lines 82-106 to references/historical-records.md and load it at step 2 only when the scope includes dated plans, ADRs or a full-tree audit."
+   },
+   "procedural_clarity": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:25",
+      "defect": "Mode selection is ambiguous when a request matches two modes, for example 'sync docs for this PR' (Change review plus Edit). No precedence rule is given."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:144",
+      "defect": "The output is a list of fields with no structure or template. A cold agent cannot tell the order, grouping or location of the final report."
+     }
+    ],
+    "fix": "Add a precedence rule: scope comes from the input (files, diff, tree) and the action comes from the verb. Add a short report template listing mode, revision, coverage table, findings with evidence and disposition, edits, removal candidates, and checks by status."
+   },
+   "calibrated_freedom": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:63",
+      "defect": "The loading check ('checked against each harness's current documentation') is vague for a fragile, version-dependent judgment. It names no harnesses, load rules or method."
+     }
+    ],
+    "fix": "Say how to establish loading: read the project's declared harnesses, then cite the harness doc and its date for each loading claim, or mark the claim unverified."
+   },
+   "completion_verification": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:144",
+      "defect": "The final artifact is not named as a single deliverable or location (chat report or file)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:52",
+      "defect": "Step 2 does not end in an observable condition, such as every in-scope claim carrying a verified, false or unverified status."
+     }
+    ],
+    "fix": "Name the final report as the single deliverable and where it goes. End step 2 with: 'every claim in the coverage list has status verified, false, unresolved or unverified with evidence.'"
+   },
+   "failure_handling": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:63",
+      "defect": "No fallback for when current harness documentation cannot be retrieved (offline or no web tool) for the loading check."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:43",
+      "defect": "No instruction on what to report when a needed edit touches a dirty file owned by other work."
+     }
+    ],
+    "fix": "Add: if harness docs are unavailable, report the loading finding as unverified. If a target file has unrelated uncommitted changes, do not edit it; report it as blocked with the proposed change."
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:130",
+      "defect": "Removals need explicit target authority, but moves and consolidation (which rename paths and can break external consumers) are applied under general edit mode without the same gate."
+     }
+    ],
+    "fix": "Require that moves and consolidations name exact source and destination paths that the request authorizes. Otherwise report them as proposals."
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/ (no agents/openai.yaml in bundle)",
+      "defect": "The automatic skill has no agents/openai.yaml stating policy.allow_implicit_invocation for Codex."
+     }
+    ],
+    "fix": "Add agents/openai.yaml with policy.allow_implicit_invocation: true."
+   },
+   "currency_consistency": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro-agent-context/SKILL.md:124",
+      "defect": "retro-agent-context hands docs-sync 'the files and claims', but docs-sync does not name that handoff or the input it accepts. The authoring guide requires two-sided handoffs (docs/maintainers/authoring.md:96-97)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "docs/catalog.md:31",
+      "defect": "The catalog row ('current source, commands, plans, and ownership') has drifted from the description ('code, commands, ownership, and navigation')."
+     }
+    ],
+    "fix": "In step 1, add that a retro-agent-context handoff (file paths, claims, source revision) is accepted as the named scope. Regenerate or align the catalog row with the description."
+   },
+   "evaluation_readiness": {
+    "score": 5,
+    "deductions": [
+     {
+      "points": 4,
+      "evidence": "skills/docs-sync/ (bundle has only SKILL.md; facts.json scripts=[] tests=[])",
+      "defect": "No eval cases, fixtures, planted-defect docs or recorded comparison. Only the report fields at SKILL.md:144-150 could serve as judge assertions."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:20",
+      "defect": "Read-only audit behavior and the deletion gate are key behaviors with no should and should-not trigger queries and no assertions recorded for checking them."
+     }
+    ],
+    "fix": "Add evals/ with fixtures: a repo containing a stale README command, a broken anchor, an obsolete dated plan and a duplicated rule. Add assertions: audit makes no edits, each defect found with evidence, no deletion without explicit targets. Include should and should-not trigger queries covering the deslop, agent-readiness and app-verifier overlaps."
+   },
+   "writing_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/docs-sync/SKILL.md:26",
+      "defect": "Several dense multi-clause sentences are hard to parse cold: lines 26-30, 31-36 and 87-90."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/docs-sync/SKILL.md:42",
+      "defect": "Undefined jargon: 'dirty-file ownership', 'generated projections', 'frozen review' (SKILL.md:28)."
+     }
+    ],
+    "fix": "Split the long sentences into one instruction each. Replace or define the jargon, for example 'files generated from another source (edit the source instead)'."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Behavioral triggering and actual read-only behavior were not tested. This was a static audit, so no harness invocation trace was run.",
+   "I did not read the full evidence/catalog.json for overlaps beyond the four supplied pairs. Boundary scoring used those pairs and their descriptions from facts.json.",
+   "I did not open the harden-skill rubric (skills/harden-skill/references/rubric.md) referenced by the scoring rubric. I scored against rubric.md and docs/maintainers/authoring.md only.",
+   "I did not confirm whether the catalog row in docs/catalog.md:31 is generated or hand-written. I looked only at catalog.md and packs.json:11."
+  ]
+ },
+ {
+  "rater": "A",
+  "skill": "web-app-design",
+  "metrics": {
+   "trigger_precision": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/SKILL.md:4",
+      "defect": "Description states the capability but has no 'Use when' clause in user-intent words (for example 'make this app look better', 'redesign this dashboard or landing page', 'write our DESIGN.md'), so a cold reader must infer the triggering requests."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:95",
+      "defect": "Applying an existing DESIGN.md or brand spec to the product is a distinct use case that lives only in the body (and design-synthesis.md:206), not in the description."
+     }
+    ],
+    "fix": "Rewrite the description to lead with 'Use when' plus the distinct requests: build or redesign a web app surface, apply a DESIGN.md or brand spec, or derive DESIGN.md from an existing product; keep the not-for routes and stay under 360 characters."
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/SKILL.md:15",
+      "defect": "Body routes 'substantial interaction motion' to ui-motion, but ui-motion's description says it fixes existing motion and sends new motion to animate. Nothing in the description or body routes 'Build this page with nice transitions' to animate (overlap tiebreaker: none)."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/SKILL.md:4",
+      "defect": "No route to bounded-generative-ui. 'Design a dashboard whose layout the model picks' would fire both skills with no tiebreaker."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:125",
+      "defect": "Step 5 covers finding the no-login harness and verifying in the running app but never says that recording a reusable verification procedure belongs to app-verifier (the tiebreaker exists only in app-verifier's description)."
+     }
+    ],
+    "fix": "In the description, add 'new motion: animate; model-chosen layouts: bounded-generative-ui'. In SKILL.md:15, route new motion to animate and existing motion fixes to ui-motion. In step 5, add one line: 'to record how agents verify this app, use app-verifier'."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-synthesis.md:114",
+      "defect": "The 'Craft that survives real content' section (lines 114-150) is mostly general design competence (hierarchy, typography, spacing) that a capable agent already has."
+     }
+    ],
+    "fix": "Cut the craft section down to the non-obvious checks (matched control heights, composited dark-mode colors, completion bound to real state, translated or long content) and drop the generic advice."
+   },
+   "simplicity": {
+    "score": 6,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/references/resource-index.md:3",
+      "defect": "The bundle carries a 40-page site library scoped to 'all 40 resources in the supplied X post' (about 22k words), including execution-aid pages such as sites/37-claude-code.md and sites/40-lovable.md that do not change a design decision. Scope follows the source post, not the need."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/references/variant-review.md:3",
+      "defect": "An optional offline screenshot review board adds a 152-line builder, a 152-line Node/Playwright/axe browser checker, an HTML asset and a test (scripts/review_variants.py, scripts/check-variant-browser.mjs, assets/variant-review.html) for a comparison a sketch or side-by-side captures usually settle."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/tactile-3d.md:1",
+      "defect": "Tactile 3D cloth/tear simulation (XPBD, constraint graphs, shadow materials) is a niche specialty inside a general web-app design skill and is not needed for its stated job."
+     }
+    ],
+    "fix": "Trim the site library to the pages the problem table at resource-index.md:14-25 actually routes to, and drop the execution-aid pages. Move the review board and its browser checker into an optional companion skill, or remove them in favor of live-comparison.md. Move tactile-3d.md to a 3D or motion skill and link to it."
+   },
+   "token_economy": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/sites/14-navbar-gallery.md:27",
+      "defect": "Site pages keep research-era phrasing aimed at a skill not yet written ('The future skill should...', also sites/37-claude-code.md:15 and sites/29-liquid-glass.md:19). It changes no action."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-reference-tool.md:56",
+      "defect": "Long provenance and rights paragraphs repeat across references (design-reference-tool.md:56-65, variant-review.md:65-71, live-comparison.md:31-37, tactile-3d.md:85-109) and spend tokens the agent never acts on."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/resource-index.md:121",
+      "defect": "The 'How to read the evidence' section (lines 121-142) is general caveats about research evidence and does not change which reference to choose."
+     }
+    ],
+    "fix": "Rewrite the 'future skill' sentences as direct instructions or delete them. Collapse provenance to one line per reference, with detail in a single PROVENANCE note. Cut resource-index.md:121-142 to its two actionable rules: recheck the item before adoption, and keep code, prompt and asset rights separate."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-synthesis.md:62",
+      "defect": "variant-review.md and live-comparison.md are reachable only through design-synthesis.md, two levels deep from SKILL.md, against the one-level-deep guidance."
+     }
+    ],
+    "fix": "Link variant-review.md and live-comparison.md directly from SKILL.md step 3 (line 83-84), each with its load condition: screenshot comparison with human feedback, or an interaction or timing question."
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/SKILL.md:28",
+      "defect": "The skill's modes (implement, audit, documentation-only) are not declared up front. Audit is buried in step 1 (lines 28-30), documentation-only in lines 39-41, and 'implementation mode' first appears at line 135, so the agent must assemble its path from scattered sentences."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:29",
+      "defect": "Audit output is given only as 'findings with locations, evidence, and proposed fixes', with no shape or ordering. The description also sends generic-UI audits to deslop-ui, leaving the scope of this audit mode unclear."
+     }
+    ],
+    "fix": "Add a short 'Choose the mode' block before step 1 that names implement, audit and document, lists the steps each one runs and the output it returns, and says which kinds of audit belong to deslop-ui or web-design-guidelines."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:92",
+      "defect": "The design brief, a key intermediate artifact, lands in 'the task's existing plan or design record' with no fallback location when none exists, and the handoff (lines 146-151) gives contents but no fixed report shape."
+     }
+    ],
+    "fix": "Name a default brief location when no plan exists (for example, the handoff message itself). Give the handoff a fixed order: changed, references adopted, verified, failed, unrun, risks."
+   },
+   "failure_handling": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-reference-tool.md:50",
+      "defect": "Exit codes are documented, but nothing says what to do when the recipe script exits 2 or Python 3.10+ is unavailable (for example, continue from product evidence and report the tool unavailable)."
+     }
+    ],
+    "fix": "Add one line in design-reference-tool.md or SKILL.md step 2: if the tool fails or Python is missing, skip it, continue from product evidence and references, and report the tool as unrun."
+   },
+   "safety_authority": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:7",
+      "defect": "compatibility mentions only Python scripts, but the bundle also ships a Node script that needs caller-supplied Playwright and axe-core (references/variant-review.md:53-59)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/scripts/check-variant-browser.mjs:22",
+      "defect": "The browser checker hard-codes one environment's policy of rejecting installed Google Chrome, which imposes a local machine rule on every installer."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/agents/openai.yaml:1",
+      "defect": "No policy.allow_implicit_invocation value (inspector codex-policy-missing)."
+     }
+    ],
+    "fix": "Add 'optional variant browser check needs Node plus caller-supplied Playwright and axe-core' to compatibility. Make the Chrome rejection opt-in or move it to project docs. Add policy.allow_implicit_invocation: true to agents/openai.yaml."
+   },
+   "currency_consistency": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "evaluation_readiness": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/web-app-design/scripts/test_design_reference.py:1",
+      "defect": "Tests cover only the bundled scripts. There are no should and should-not trigger queries and no task evals with gradable assertions for the core build, redesign or document workflow, so a regression in SKILL.md behavior cannot be detected."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/examples/monitoring-brief.md:1",
+      "defect": "The only example is a synthetic script output. No recorded with-skill versus without-skill comparison or graded run exists."
+     }
+    ],
+    "fix": "Add an evals file with 8 to 12 should and should-not trigger queries (including the deslop-ui, fit-surface, animate and bounded-generative-ui pairs) and 3 task cases with named assertions (references cited with card or URL, brief fields present, unrun checks listed, no DESIGN.md edit in audit mode). Record one baseline run."
+   },
+   "writing_clarity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/variant-review.md:27",
+      "defect": "Some reference passages pack several constraints into dense run-on sentences (variant-review.md:27-33, design-reference-tool.md:26-29), which slows cold reading."
+     }
+    ],
+    "fix": "Split those passages into short bullet rules: one constraint per line."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "The rubric names evidence/catalog.json for full-catalog boundary scoring, but it does not exist under docs/research/2026-11-20-skill-baseline/evidence/ (only facts.json and inspect.json). Boundary was scored from the supplied confusable pairs and the paired descriptions in facts.json.",
+   "Read in full: SKILL.md, agents/openai.yaml, all 7 top-level references, examples/monitoring-brief.md, scripts/design_reference.py, review_variants.py, both tests, and check-variant-browser.mjs. Read in part: the first 1,500 bytes of assets/design-recipes.json and the first 40 lines of assets/variant-review.html. Of the 40 site pages, read sites/01, 37 and 40 in full and parts of sites/14 and 29; the other 35 were checked only by grep for 'future skill', 'the skill' and eval terms. Defects inside those 35 pages may be missed.",
+   "No scripts or tests were run (static audit). Script determinism and test pass status are taken from the facts.json precomputed checks and from reading the source.",
+   "frontend-design and web-design-guidelines, named at SKILL.md:14, do not appear in docs/catalog.md; whether they are external companions on purpose was not confirmed."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "web-app-design",
+  "metrics": {
+   "trigger_precision": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/SKILL.md:28",
+      "defect": "The body runs an audit mode (\"For an audit, inspect ... deliver findings ... write no app or design files\"), but the description at SKILL.md:4-6 never mentions it and sends audits to deslop-ui. This trigger only shows up in the body."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:4",
+      "defect": "The description uses capability wording (\"from researched references\") but no user-intent phrases or surface types (dashboard, landing page, new visual direction, 'make this look better'). A cold reader has to guess the typical requests."
+     }
+    ],
+    "fix": "Rewrite the description as 'Use when ...' with the user's intents: new or redesigned app screens, landing or dashboard visual direction, a design review against references, documenting DESIGN.md. Then either name the audit mode in the description or remove it from the body."
+   },
+   "boundary_clarity": {
+    "score": 7,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/SKILL.md:5",
+      "defect": "New interaction motion is routed to ui-motion here and at SKILL.md:15 and references/resource-index.md:128. ui-motion's own description says it fixes existing motion, and new motion goes to find-animation-opportunities and then animate. So 'Build this page with nice transitions' has no tiebreaker against animate."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/SKILL.md:4-6",
+      "defect": "Neither this description nor the body mentions bounded-generative-ui. 'Design a dashboard whose layout the model picks' would fire both skills with no tiebreaker."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:125-131",
+      "defect": "Step 5 covers how to reach and verify the app but does not mention app-verifier for recording that procedure. The overlap is settled only by app-verifier's own body and description."
+     }
+    ],
+    "fix": "In the description and SKILL.md:15, route new motion to animate and existing motion fixes to ui-motion. Add 'model-selected layouts: bounded-generative-ui' to the description. In step 5, note that recording a reusable verification procedure belongs to app-verifier."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-synthesis.md:114-150",
+      "defect": "Most of the 'Craft that survives real content' section is generic design competence (hierarchy, typography, spacing) that a capable model already has."
+     }
+    ],
+    "fix": "Shrink the craft section to the non-obvious checks (composited dark-mode colors, matched control heights in a row, completion tied to real state) and delete the generic advice."
+   },
+   "simplicity": {
+    "score": 7,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/web-app-design/references/variant-review.md:1-63",
+      "defect": "An optional screenshot comparison carries a lot of machinery: a manifest schema, a digest-bound HTML board (scripts/review_variants.py, assets/variant-review.html), a Playwright and axe browser checker (scripts/check-variant-browser.mjs) and its own tests. The skill text says a sketch or short comparison often settles the question (design-synthesis.md:58-59)."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/tactile-3d.md:87-88",
+      "defect": "A 109-line reference on tearing, foil and cloth simulation came from one user ticket. It is a niche, speculative branch inside a general web-app design skill."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-reference-tool.md:9-10",
+      "defect": "The 12-recipe palette corpus and search CLI produce candidate colors that the skill itself says yield to project tokens, so this extra script adds little for existing products."
+     }
+    ],
+    "fix": "Move the variant review board, and possibly tactile-3d, into a separate explicit-only skill or drop them. Keep the recipe CLI only for its contrast subcommand, or justify the corpus with an eval showing it changes outcomes."
+   },
+   "token_economy": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/sites/01-scrolltide.md:29-31",
+      "defect": "Site pages spend many lines on billing tiers, refund terms and repeated rights caveats. resource-index.md:121-142 repeats those caveats a third time. Most of this changes no design decision."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/design-synthesis.md:201-204",
+      "defect": "Provenance paragraphs are inline in execution references (also design-synthesis.md:108-112 and live-comparison.md:31-37). They add tokens on every load without affecting the task."
+     }
+    ],
+    "fix": "Keep one shared rights-and-evidence note in resource-index.md and cut each site page to best use, limits and a recheck trigger. Move provenance blocks into a single sources reference."
+   },
+   "progressive_disclosure": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/design-synthesis.md:62-64",
+      "defect": "variant-review.md and live-comparison.md are reachable only through design-synthesis.md, two levels deep. SKILL.md:83-84 names the controlled comparison but not these files."
+     }
+    ],
+    "fix": "At SKILL.md:83-84, link variant-review.md and live-comparison.md directly, with their load conditions (screenshot question versus interaction or timing question)."
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/SKILL.md:28-30",
+      "defect": "The three modes (build/redesign, audit, document DESIGN.md) are mentioned in passing inside step 1 (also SKILL.md:39-41). There is no up-front mode choice, and the audit output has no defined shape beyond 'findings with locations, evidence, and proposed fixes'."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/resource-index.md:3",
+      "defect": "The text depends on author context: 'all 40 resources in the supplied X post' refers to an earlier conversation a cold reader cannot see."
+     }
+    ],
+    "fix": "Add a mode table at the top of SKILL.md (input, steps run, output) and a fixed audit finding format. Reword resource-index.md:3 so it does not depend on the original X post."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/SKILL.md:146-151",
+      "defect": "Each step ends in a 'Done when' and the handoff separates unrun checks. But the skill never names a single final artifact or report template per mode (implemented surface plus coverage matrix, design record diff, or audit findings)."
+     }
+    ],
+    "fix": "Name the final artifact for each mode and give the handoff a fixed structure: changed, verified, failed, unverified, and the coverage matrix."
+   },
+   "failure_handling": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:45-47",
+      "defect": "SKILL.md does not say what to report when the bundled design_reference.py or review_variants.py exits 2 (bad input or existing output). The exit codes are documented only in design-reference-tool.md:50-54."
+     }
+    ],
+    "fix": "Add one line at step 2: on a script error, report the stderr message and continue with the project's own evidence."
+   },
+   "safety_authority": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "resource_integrity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/variant-review.md:36",
+      "defect": "Commands use cwd-relative paths ('python3 scripts/review_variants.py', also :52 and :56), while design-reference-tool.md:19-23 uses <skill-dir>. Run from the destination repo, the relative commands fail."
+     }
+    ],
+    "fix": "Use the <skill-dir>/scripts/... form in variant-review.md, as design-reference-tool.md does."
+   },
+   "portability": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/agents/openai.yaml:1-4",
+      "defect": "No policy.allow_implicit_invocation value (inspector codex-policy-missing)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/SKILL.md:49-52",
+      "defect": "Relies on a local design-reference-library MCP and on frontend-design and web-design-guidelines (SKILL.md:14), which are not in this catalog. The compatibility field at SKILL.md:7 names none of them."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/web-app-design/references/variant-review.md:59-60",
+      "defect": "The browser checker rejects installed Google Chrome. That is one owner's machine policy imposed on every install (scripts/check-variant-browser.mjs:12-26)."
+     }
+    ],
+    "fix": "Set policy.allow_implicit_invocation: true in openai.yaml. List the optional MCP and external skills, with their fallbacks, in compatibility. Make the Chrome rejection an opt-in flag or explain it as a documented default."
+   },
+   "currency_consistency": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "packs.json:88-93",
+      "defect": "SKILL.md:14-15 and :135 hand work to deslop-ui, ui-motion and fit-surface, but packs.json lists no companions for web-app-design. docs/maintainers/authoring.md:92 requires companions to be listed."
+     }
+    ],
+    "fix": "Add 'web-app-design': ['deslop-ui','fit-surface','animate','ui-motion'] (or whichever it actually depends on) under companions in packs.json."
+   },
+   "evaluation_readiness": {
+    "score": 7,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/web-app-design/scripts/test_design_reference.py:1",
+      "defect": "Only the scripts have planted-defect tests (also test_variant_review.py). The skill has no eval cases, should and should-not trigger queries, or recorded with/without comparison for its main behaviors: build, audit stays read-only, documenting DESIGN.md does not restyle."
+     }
+    ],
+    "fix": "Add an evals file with should and should-not trigger queries (including the animate, deslop-ui, fit-surface and bounded-generative-ui pairs) and graded assertions for each mode: audit writes nothing, DESIGN.md mode changes no product files, the handoff lists unrun checks."
+   },
+   "writing_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/web-app-design/references/variant-review.md:27-33",
+      "defect": "Dense run-on paragraphs pack several constraints per line (also SKILL.md:52-53 and design-reference-tool.md:37-40). They are hard to scan compared with the plain step prose in SKILL.md."
+     }
+    ],
+    "fix": "Turn the dense constraint paragraphs into short bullet lists, one limit per line."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not run any bundled script or test (static audit). Script test pass status comes from facts.json and scripts/check.py, not from my own run.",
+   "Read only 2 of the 40 site pages in full (01-scrolltide.md, 12-mobbin.md). Checked the others only by link resolution (facts.json reports no broken links) and the summaries in resource-index.md.",
+   "Read assets/design-recipes.json only through the first source and recipe entries (15 id fields counted), and assets/variant-review.html only through line 30. Did not check every recipe's palette.",
+   "Read scripts/check-variant-browser.mjs only through line 40. Its rest is exercised by the repo-level scripts/test_browser_checks.py, which I did not run.",
+   "Did not verify that external URLs (W3C, MDN, GitHub pins, site pages) still resolve or that the observed facts are current.",
+   "Did not confirm whether the frontend-design and web-design-guidelines skills or the design-reference-library MCP exist where this skill is installed. Looked only in this repo's skills/ directory."
+  ]
+ },
+ {
+  "rater": "A",
+  "skill": "harden-skill",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:4",
+      "defect": "'evidence-test' is house jargon; the description does not say in user words what the run produces (a scored audit, or an applied revision that passed a baseline comparison)"
+     }
+    ],
+    "fix": "Replace 'evidence-test' with plain words, e.g. 'score an existing skill, then apply a revision only if it beats the current version in side-by-side runs'."
+   },
+   "boundary_clarity": {
+    "score": 6,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/SKILL.md:6-8",
+      "defect": "No tie-breaker with codebase-metrics for 'baseline score every skill in the catalog'; neither description routes, and portfolio audit-only mode does exactly this job"
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/SKILL.md:6-8",
+      "defect": "No routing against retro-agent-context ('skills are stale and too long; fix them') or agent-readiness ('cut the context cost of our skills'); description and body never name either"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:19-20",
+      "defect": "No boundary with learn-taste for folding one lesson into skill guidance versus a full harden run"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:7",
+      "defect": "'Do not use to create a new skill from scratch' names no sibling to use instead"
+     }
+    ],
+    "fix": "Add to the description or an early 'Not for' line: 'For repo-wide context cost or stale instructions use retro-agent-context or agent-readiness; to fold one lesson into guidance use learn-taste; for code-quality baselines use codebase-metrics; to write a new skill use writing-for-agents.' Ask codebase-metrics, retro-agent-context and agent-readiness to route skill-bundle scoring here."
+   },
+   "unique_value": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "simplicity": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/scripts/apply_candidate.py:34-56",
+      "defect": "Two parallel apply paths: single-target snapshot/apply (build_plan, apply_plan at 187-250) duplicates the bundle path (build_bundle_plan 59-120, apply_bundle_plan 253-322); a one-path bundle covers the body-only case, and references/apply.md:25 and :45 keep both alive"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/scripts/inspect_skill.py:362",
+      "defect": "--profile offers auto/agent-skills/codex/claude but only 'codex' changes behavior (also line 373); 'auto' detects nothing"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/native-receipts.md:3-6",
+      "defect": "A Codex-only receipt importer plus its tests is an optional extra part that the evaluation protocol does not require"
+     }
+    ],
+    "fix": "Delete the single-target snapshot/apply subcommands and their tests, keeping snapshot-bundle/apply-bundle as the only apply path. Either drop --profile or make 'auto' detect the harness. Consider moving the receipt importer out of the bundle or marking it clearly optional in compatibility."
+   },
+   "token_economy": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/SKILL.md:78-83",
+      "defect": "Step 6 restates the trigger protocol (5+5 queries, rerun failures twice, explicit-only check) that references/evaluation.md:190-219 owns"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/native-receipts.md:27-32",
+      "defect": "Paragraph re-explains token arithmetic that the script already emits as token_basis (scripts/import_codex_receipt.py:87)"
+     }
+    ],
+    "fix": "Shrink step 6 to 'If the description changed or triggering is the problem, run the trigger protocol in evaluation.md' and cut the token-arithmetic paragraph to one sentence."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:71-72",
+      "defect": "Step 5 says to read all 238 lines of evaluation.md in full, including the trigger and code-review variants, even for explicit-only targets that skip them"
+     }
+    ],
+    "fix": "Split the trigger section and code-review case guidance into their own reference, loaded only when that condition applies."
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/apply.md:25",
+      "defect": "'A body-only revision may use the existing single-target snapshot command' (also :45) gives no syntax, flags or manifest rules for that path"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:43",
+      "defect": "Script path 'scripts/inspect_skill.py' is relative to the skill directory, but step 1 resolves the target relative to cwd (line 24-25); native-receipts.md:9 uses <skill-dir>, so the convention is inconsistent"
+     }
+    ],
+    "fix": "Document only the bundle commands (or give the single-target syntax), and write every script call as <skill-dir>/scripts/... ."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:104-112",
+      "defect": "The apply contract lists contents but does not require the report to separate verified, failed and unverified items into distinct groups"
+     }
+    ],
+    "fix": "Add one contract bullet: 'group results as verified, failed, and not run or not observable'."
+   },
+   "failure_handling": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:10",
+      "defect": "compatibility requires Python 3.10+ but no step says what to do if Python is missing or a bundled script exits non-zero (inspect step 1, apply step 7)"
+     }
+    ],
+    "fix": "In step 1, add: if Python 3.10 is unavailable or the inspector fails, report the structural check as not run and continue audit-only from reading the files."
+   },
+   "safety_authority": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/evaluation.md:212-214",
+      "defect": "Behavioral and trigger runs (three arms per case, full benchmark of up to 20 queries x 3 runs, claude -p/--bare with API-key auth at line 105) spend provider calls with no step to confirm the user authorized that cost or credential use"
+     }
+    ],
+    "fix": "Add to step 5 or evaluation.md Isolation: 'Estimate the run count; get the user's authority before paid or API-key runs; otherwise report behavioral comparison as not run.'"
+   },
+   "resource_integrity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/scripts/inspect_skill.py:21-22",
+      "defect": "Unused imports strip_inline_comment and unquote_scalar; apply_candidate.py:15 re-exports helpers under noqa only for tests"
+     }
+    ],
+    "fix": "Remove unused imports and have the tests import from bundle_manifest directly."
+   },
+   "portability": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "currency_consistency": {
+    "score": 7,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/references/rubric.md:84-106",
+      "defect": "Version-specific harness facts (Codex discovery paths, 2%/8,000-character budget, Claude fields, Copilot discovery) and evaluation.md:207-209 'Codex 0.161.0' carry no observation date or recheck trigger, which docs/maintainers/authoring.md:36-38 requires"
+     },
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/evaluation.md:127",
+      "defect": "Evaluation rules (judge check on known-good and empty answers, smaller-model run at :184-186, no-skill control) are copied in docs/maintainers/authoring.md:107-113, giving two owners that can drift"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:5",
+      "defect": "Description promises GitHub Copilot coverage while docs/maintainers/authoring.md:82 says the catalog targets Claude Code and Codex, and docs/catalog.md:41 says only 'supported agent clients'"
+     }
+    ],
+    "fix": "Move harness facts into a dated 'Harness facts' section with observation date, versions checked and recheck trigger. Make evaluation.md the single owner and have authoring.md link to it. Align the Copilot claim across the description, catalog.md and authoring.md."
+   },
+   "evaluation_readiness": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/harden-skill/scripts",
+      "defect": "Strong planted-defect unit tests cover the scripts, but the bundle has no behavioral eval cases, trigger queries or recorded baseline-versus-candidate result for the harden workflow itself; native-receipts.md:47-48 also says native execution was not run"
+     }
+    ],
+    "fix": "Add an evals/ folder with three frozen cases (common harden run, audit-only must leave hashes unchanged, drifted live target must block apply) and their assertions, plus one recorded comparison against a no-skill control."
+   },
+   "writing_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/SKILL.md:41-48",
+      "defect": "Dense, long sentences with house jargon ('referral wrappers', 'disposition protocol', 'repo-shaped baseline'); the same density appears in references/apply.md:8-12 and native-receipts.md:3-6"
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/scripts/inspect_skill.py:447",
+      "defect": "User-facing output strings use em dashes (also :454), against house style"
+     }
+    ],
+    "fix": "Split step 1 and the apply.md workspace paragraph into short sentences and define 'wrapper' once. Replace the em dashes in text_report with colons."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not run any bundled script or test (static audit by instruction), so test pass status and inspector output on real skills are taken from facts.json (0 errors, 0 broken links).",
+   "Did not read evidence/catalog.json for the full catalog; boundary_clarity used only the six supplied confusable pairs and their descriptions in facts.json.",
+   "Did not confirm whether scripts/check.py or scripts/verify.sh runs the harden-skill unit tests; only saw check.py:46 importing from skills/harden-skill/scripts.",
+   "Did not verify the external facts in references/rubric.md (Codex 2%/8,000 budget, discovery paths, Copilot discovery dirs) or evaluation.md (Codex 0.161.0 skill_invocation events) against current vendor docs.",
+   "Read test files by their test names and imports only (grep of def test_/class lines), not their full bodies; planted-defect coverage is judged from names such as test_bundle_shared_file_drift_blocks_before_any_write."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "harden-skill",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:4",
+      "defect": "Leads with the coined verb 'evidence-test' rather than user-intent words (for example 'check that a revised skill still behaves as well or better')."
+     }
+    ],
+    "fix": "Replace 'evidence-test' with plain user-intent wording such as 'compare old and revised versions on test cases before applying'."
+   },
+   "boundary_clarity": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/SKILL.md:6-8",
+      "defect": "Routes only to skill-research. Overlap with codebase-metrics (catalog-wide baseline scoring), agent-readiness (cutting skill context cost), retro-agent-context (stale or long skills) and learn-taste (folding a lesson into skill guidance) has no tie-breaker in either description, so those siblings can fire on harden-skill's job while harden-skill, being explicit-only, cannot. Explicit-only status reduces the risk, so this is not a full major gap."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:6-7",
+      "defect": "'Do not use to create a new skill from scratch' does not say which skill to use for that instead."
+     }
+    ],
+    "fix": "Add one clause to the description or the body's Input section: 'For one skill's context cost or staleness use this skill, not agent-readiness or retro-agent-context; for repository quality scoring use codebase-metrics; to record a single lesson use learn-taste'. Name the skill-creation owner (for example writing-for-agents). Add the reverse pointer to harden-skill in those siblings' descriptions."
+   },
+   "unique_value": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "simplicity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/apply.md:25",
+      "defect": "Keeps two apply mechanisms, the legacy single-target snapshot/apply and the bundle snapshot/apply-bundle (also apply.md:45). The bundle path already covers a single-target revision."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/native-receipts.md:3-6",
+      "defect": "A Codex-only receipt importer script with its own reference and tests serves one optional metrics step. Grading does not depend on it."
+     }
+    ],
+    "fix": "Remove the single-target snapshot/apply commands and use snapshot-bundle/apply-bundle for every revision. Make the Codex receipt importer optional tooling outside the core bundle, or show that it is used often enough to keep."
+   },
+   "token_economy": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/evaluation.md:133-137",
+      "defect": "Teaches generic eval methodology the agent already knows (judge TPR/TNR against human labels, separate tuning and measuring sets). The code-review case guidance at evaluation.md:76-81 has the same problem."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/rubric.md:35-37",
+      "defect": "Repeats SKILL.md:61 that a numeric score never cancels a blocker."
+     }
+    ],
+    "fix": "Cut evaluation.md:133-137 down to the one decision it changes, or delete it. Move the code-review-specific case guidance into a conditional subsection or remove it. Keep the blocker-overrides-score rule in one place."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/evaluation.md:76-81",
+      "defect": "Variant guidance for code-review targets is inline in the general protocol that step 5 says to read in full, with no load condition."
+     }
+    ],
+    "fix": "Put the code-review case guidance under a heading with a load condition ('read only when the target is a review skill'), or in its own reference linked from step 5."
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/references/apply.md:25",
+      "defect": "Refers to the 'existing single-target snapshot command' (also apply.md:45) but never gives its syntax, so an agent taking that path depends on hidden knowledge."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/apply.md:22",
+      "defect": "Commands use the cwd-relative 'scripts/apply_candidate.py', but apply.md:11-12 tells the agent to start in the external workspace, and native-receipts.md:9 uses '<skill-dir>/scripts/'. The script base path is ambiguous."
+     }
+    ],
+    "fix": "Give the full syntax for any command still supported, or delete it per the simplicity fix. Write every script invocation as '<skill-dir>/scripts/...' and define <skill-dir> once in SKILL.md step 1."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/rubric.md:143-148",
+      "defect": "The final report's shape is split between the rubric's audit table and the completion contract at SKILL.md:104-112. No single template sets out verified, failed and unverified sections."
+     }
+    ],
+    "fix": "Add one report template to the completion contract with explicit Verified / Failed / Not verified sections, and have the rubric table feed into it."
+   },
+   "failure_handling": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/harden-skill/SKILL.md:43",
+      "defect": "Step 1 requires inspect_skill.py, but nothing covers Python 3.10 being missing, the inspector exiting 2 or failing, or the target not being in a git repository (git status and git diff --check at SKILL.md:42 and 93)."
+     }
+    ],
+    "fix": "Add a short failure line to step 1. If Python or the inspector is unavailable or exits nonzero, record it and do a manual structural check labeled unverified; with no git repository, use hash comparison only and say so."
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/evaluation.md:114-118",
+      "defect": "Baseline, candidate and no-skill control runs (plus 3x repeated trigger runs, evaluation.md:212-214) can spend model or provider calls, and no budget or authority check comes before them. Compatibility only says 'authorized data and tools' (SKILL.md:10)."
+     }
+    ],
+    "fix": "Before step 5, state the planned run count and require user authority, or stay within a stated budget, before starting paid or provider-backed evaluation runs."
+   },
+   "resource_integrity": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:92-93",
+      "defect": "The bundle ships four unittest files with planted-defect cases, but no file says how to run its own tests (for example 'python3 -m unittest discover skills/harden-skill/scripts')."
+     }
+    ],
+    "fix": "Add the bundled test command to apply.md or the compatibility note."
+   },
+   "portability": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "currency_consistency": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/harden-skill/references/rubric.md:84-106",
+      "defect": "Version-specific harness facts (Codex discovery paths, 2% / 8,000-character metadata budget, Claude flag behavior, Copilot paths) have no observation date or recheck trigger. Neither does 'Codex 0.161.0 and later' at evaluation.md:207-209. authoring.md requires a dated reference."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/rubric.md:28-53",
+      "defect": "The skill's 10-dimension 0/1/2 rubric now coexists with the repo's frozen 16-metric 1-10 scorecard (docs/research/2026-11-20-skill-baseline/rubric.md:68-134), which cites it as a source. Two scoring rules for the same job have no stated owner."
+     },
+     {
+      "points": 0.5,
+      "evidence": "docs/catalog.md:41",
+      "defect": "The catalog row omits portfolio mode, which the description (SKILL.md:4-6) advertises."
+     }
+    ],
+    "fix": "Add an 'Observed <date>, recheck when <client> changes' line to the Harness boundaries section and to the Codex trace claim. Make one rubric canonical and have the other refer to it. Update the catalog row to mention portfolio mode."
+   },
+   "evaluation_readiness": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/harden-skill/scripts/test_apply_bundle.py:19",
+      "defect": "The bundled tests (test_apply_bundle.py, test_apply_candidate.py, test_inspect_skill.py, test_import_codex_receipt.py) cover the helper scripts with planted defects. The skill's own workflow has no eval cases, fixtures or recorded baseline-versus-candidate comparison, even though it prescribes exactly that for other skills (evaluation.md:46-68)."
+     }
+    ],
+    "fix": "Add an evals/ fixture set for harden-skill itself, for example: an audit-only run leaves the target hash unchanged; a planted broken link is reported as a blocker; a failing candidate is not applied. Each case has named assertions, and the bundle records one baseline comparison."
+   },
+   "writing_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/SKILL.md:50-53",
+      "defect": "Long, nested sentence: 'Following ... for workspace placement, the path set, and the snapshot command, build an external workspace whose repo-shaped baseline/ is then copied entire to candidate/'."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/harden-skill/references/native-receipts.md:3-6",
+      "defect": "Dense jargon sentences ('small offline adapter into the existing case arm's timing.json', 'its digest binds the derived record') are hard to act on cold."
+     }
+    ],
+    "fix": "Split SKILL.md:50-53 into two or three short imperative sentences. Rewrite native-receipts.md:3-6 in plain terms: what it reads, what it writes, what it never does."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not run inspect_skill.py or the bundled unittest files (static audit per the task); script determinism and test pass status are taken from facts.json and reading, not from execution.",
+   "Read the full text of SKILL.md, agents/openai.yaml and all five references. Of the scripts, read only the headers of inspect_skill.py and apply_candidate.py, the tail of import_codex_receipt.py and the test/function name listings. Did not read bundle_manifest.py, skill_frontmatter.py, candidate_fixtures.py or the test bodies line by line, so the planted-defect coverage claims rest on test names.",
+   "Did not verify the external harness facts in references/rubric.md:84-106 or evaluation.md:207-209 against current vendor docs; they were scored only for missing dates.",
+   "Boundary scoring used the paired descriptions in facts.json and did not open evidence/catalog.json for the full catalog.",
+   "Checked for eval fixtures for harden-skill itself by listing the skill directory and grepping the repo, excluding .git and the baseline folder; found none."
+  ]
+ },
+ {
+  "rater": "A",
+  "skill": "retro",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "The second sentence of the description spends budget on mechanism ('runs the two strongest') where it could name user-intent triggers such as 'what should we improve' or 'retro across everything'."
+     }
+    ],
+    "fix": "Replace 'runs the two strongest' with user-intent phrasing, for example 'Use when the user asks for a retro without naming a focus', and keep the mechanism in the body."
+   },
+   "boundary_clarity": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "The 'Retro on my recent agent sessions' pair with analyze-agent-history has no tiebreaker. Neither description routes to the other, and retro's body never says that human-correction analysis belongs to analyze-agent-history."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "The description implies 'when no single focus is named' but does not name the focused siblings, so it gives no 'not for' routing. A request naming one focus, such as 'retro on why bugs got past our checks', is separated only by the body table (skills/retro/SKILL.md:19-24), and retro-verification's description has no 'a general retro starts at retro' clause, unlike retro-guardrails."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:24",
+      "defect": "The agent-friction row covers session signals but gives no handoff for repeated human corrections, which leaves the overlap with analyze-agent-history unresolved in the body."
+     }
+    ],
+    "fix": "Add to the description: 'Not for one named focus; use retro-guardrails, retro-verification, retro-agent-context or retro-agent-friction. Human corrections in sessions go to analyze-agent-history.' Add a matching line under The focuses, and add 'a general retro starts at retro' to the retro-verification description."
+   },
+   "unique_value": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/retro/SKILL.md:53-55",
+      "defect": "Most of the value lives in the companions. When none are installed, the fallback is one generic git log command plus 'score by distinct incidents', which a capable agent already has, and it gives no signal patterns for spotting reverts, fix-of-fix commits or doc corrections."
+     }
+    ],
+    "fix": "Give the git-only fallback concrete signal patterns per focus: revert subjects, a 'fix' commit touching paths changed in the window, and changes to instruction or doc files."
+   },
+   "simplicity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "token_economy": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "progressive_disclosure": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "procedural_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:50-58",
+      "defect": "The triage score is not defined across heterogeneous signals. 'Score each focus by distinct incidents' gives no rule for what counts as one incident for context signals (an instruction chain near a limit) or friction counts. Scores are not comparable across focuses, so the choice of the 'two strongest' in step 3 is arbitrary."
+     }
+    ],
+    "fix": "Define one incident per focus: a distinct revert or refix cluster for guardrails, a traced escape for verification, a distinct stale, missing or over-limit context item for agent-context, and a distinct recurring friction category for friction. Then rank focuses by that count."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:78-79",
+      "defect": "The report outline has a 'Coverage, gaps' section but does not require a separate list of triage collections or focus runs that failed, versus those that were not run, versus those that completed."
+     }
+    ],
+    "fix": "Add to report section 2: 'List each focus as run in full, triage only, failed (with reason) or not installed.'"
+   },
+   "failure_handling": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/retro/SKILL.md:72",
+      "defect": "The done condition covers fewer full reports only 'because fewer had signal'. It does not say what to do when a full focus run or its subagent fails partway: whether to fall back to the next-ranked focus or to report the partial result."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:50-51",
+      "defect": "The git-only fallback says to use git for a missing focus's 'history signals', but agent-friction signals (session denials, compactions) do not exist in git. The skill does not say to report that focus as unmeasured rather than as zero, and line 57-58 scores 'no signal' as zero."
+     }
+    ],
+    "fix": "Add: 'If a full focus run fails, report its partial output and triage score and do not substitute another focus silently.' Also add: 'A focus whose signals git cannot see is reported as unmeasured, not zero.'"
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:29-31",
+      "defect": "Full focus runs in step 3 can advance each focus's own marker or ledger. The router calls itself report-only (skills/retro/SKILL.md:13-14) but does not name this state write as a side effect of a full run."
+     }
+    ],
+    "fix": "In step 3, state that a full focus run may update that focus's own tracking state under its own rules, and that the router itself writes nothing."
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "currency_consistency": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:47-48",
+      "defect": "The rule to finish git-only before asking for wider access is a copy of a rule the companions already own (skills/retro-guardrails/SKILL.md:58-59). That gives the rule two owners that can drift."
+     }
+    ],
+    "fix": "Replace lines 47-48 with a pointer: 'Follow each focus's own sandbox rule during triage.' Or keep one canonical wording and register it as a shared copy."
+   },
+   "evaluation_readiness": {
+    "score": 6,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/retro/",
+      "defect": "The bundle has no eval cases, fixtures or recorded comparison, and facts.json lists no scripts or tests. The only repository reference is an install test (scripts/test_install.py:115) that checks installation, not behavior such as ranking, dedup or the read-only stance."
+     },
+     {
+      "points": 2,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "Five confusable siblings exist, yet there is no should-trigger or should-not-trigger query set, so a routing regression against retro-guardrails or analyze-agent-history cannot be detected."
+     }
+    ],
+    "fix": "Add an evals file with trigger and non-trigger queries covering the five confusable pairs. Add two or three scenario cases with gradable assertions, built from the existing 'Done when' lines: two focuses run, each action item names an owner, a duplicate incident is reported once, and no file is edited."
+   },
+   "writing_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:29-31",
+      "defect": "The tracking sentences are hard to parse: 'a request to track retros starts tracking in each focus run in full'."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:67-68",
+      "defect": "The tiebreak sentence is dense: 'prefer the focus with a recurrence of a control that earlier runs recorded as landed'."
+     }
+    ],
+    "fix": "Rewrite as short sentences, for example: 'If the user asks to track retros, each full focus run starts its own tracking.' and 'On a tie, prefer the focus where a fix recorded as landed has failed again.'"
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "I did not confirm whether retro-agent-context's 'Collect history' and 'Measure the context at the head' sections can run as one-off steps that write no state, as skills/retro/SKILL.md:38 requires. I read only the headings in skills/retro-agent-context/SKILL.md.",
+   "I did not confirm that retro-verification's 'Collect evidence' section contains the 'escape tracer' named at skills/retro/SKILL.md:41-42. I read only the headings in skills/retro-verification/SKILL.md.",
+   "The rubric says to score boundary clarity against evidence/catalog.json, but I compared only against the five paired descriptions in facts.json, not the whole catalog.",
+   "I made no behavioral trigger or eval runs. This was a static audit."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "retro",
+  "metrics": {
+   "trigger_precision": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "The second sentence leads with internal focus names ('Triages guardrails, verification escapes, agent context and agent friction') where user-intent words would serve a cold reader better."
+     }
+    ],
+    "fix": "Rephrase the second sentence in user terms, for example 'Checks recurring mistakes, bugs that passed checks, misleading agent docs and wasted agent turns, then runs the two strongest retros and returns one report with action items.'"
+   },
+   "boundary_clarity": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "'Retro on my recent agent sessions' is an unresolved overlap with analyze-agent-history (tiebreaker none). Neither the retro description nor its body mentions analyze-agent-history or human-correction mining, so both skills could fire."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "The description routes away from focused requests only implicitly ('when no single focus is named'). It names no focused sibling, and the 'what keeps going wrong' overlap with retro-guardrails depends on retro-guardrails's own description."
+     }
+    ],
+    "fix": "Add to the description: 'For one named focus use that retro-* skill; for repeated human corrections in session logs use analyze-agent-history.' Also add a one-line not-for routing note to the body under 'The focuses'."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:50-55",
+      "defect": "The fallback for a focus that is not installed is a generic git log. It adds little beyond default competence and gives no history signal at all for the agent-friction focus."
+     }
+    ],
+    "fix": "State which focuses have no git-only signal (agent-friction), score them as 'not measured' rather than zero, and drop the generic fallback for them."
+   },
+   "simplicity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "token_economy": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "progressive_disclosure": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "procedural_clarity": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:57-58",
+      "defect": "'Score each focus by distinct incidents' does not define an incident for each focus. The units differ (commits and reverts vs session denials vs stale docs), so the cross-focus ranking that picks the two full runs is not reproducible."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:28",
+      "defect": "'Identify ... installed focus skills' does not say how to detect whether a companion is installed."
+     }
+    ],
+    "fix": "Add a one-line incident definition for each focus to the focus table (for example, one reverted or fixed change, one traced escape, one misleading context file, one recurring friction category), with a rule for normalizing across focuses. Name how to check installation, for example 'the skill is listed in the harness skill list or its SKILL.md is readable'."
+   },
+   "calibrated_freedom": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "completion_verification": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:76-86",
+      "defect": "The report shape has a coverage and gaps section but no explicit slot that separates focus runs that completed, failed or were not run."
+     }
+    ],
+    "fix": "In report item 2, require each focus to be marked as full run completed, full run failed, triage only, or not installed."
+   },
+   "failure_handling": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:64-72",
+      "defect": "There is no handling for a full focus run or subagent that fails or returns partial results, and none for a triage collector that exits with a gap. It does not say whether to fall back to the third-ranked focus or how to report the failure."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:4",
+      "defect": "Git is required, but nothing says what to report when the target is not a git repository or git is missing."
+     }
+    ],
+    "fix": "Add to step 3: 'If a full run fails or returns partial coverage, report it as failed with its error and coverage, and do not substitute another focus unless the user asks.' Add to step 1: 'Without git or a repository, stop and report that.'"
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:29-31",
+      "defect": "Full focus runs on tracked repositories write markers and ledgers in each focus's state folder (see skills/retro-guardrails/SKILL.md:26-30), but the router's report-only statement at SKILL.md:13-15 does not name that side effect."
+     }
+    ],
+    "fix": "Add to the report-only paragraph: 'Tracked full focus runs update their own state folder outside the repository, as each focus skill describes; triage writes nothing.'"
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "currency_consistency": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:47-48",
+      "defect": "The rule 'finish git-only before asking for wider access' restates a rule each focus owns (for example skills/retro-guardrails/SKILL.md:56-57). This is a second copy that can drift."
+     }
+    ],
+    "fix": "Replace the restated rule with a pointer: 'Follow each focus's sandbox rule in its Collect evidence section; finish the whole triage before asking for wider access.'"
+   },
+   "evaluation_readiness": {
+    "score": 5.5,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/retro/ (bundle holds only SKILL.md and agents/openai.yaml; scripts/test_install.py:115 only tests installation)",
+      "defect": "No eval cases, fixtures or recorded comparison show that triage ranks focuses correctly or that the combined report meets its shape."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/retro/SKILL.md:3",
+      "defect": "There are no should-trigger or should-not-trigger queries, even though the skill has five confusable siblings, including one with no tiebreaker."
+     }
+    ],
+    "fix": "Add an evals file with trigger queries (general retro vs each focused sibling vs analyze-agent-history), plus one or two fixture repositories with planted signals. Use assertions: the expected top-two focuses, at most 150 lines, at most three action items each with an owner, and every number labeled."
+   },
+   "writing_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:29-30",
+      "defect": "'a request to track retros starts tracking in each focus run in full' is hard to parse."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/retro/SKILL.md:30-31",
+      "defect": "'so a focus marker is never frozen by the triage default' uses unexplained jargon ('frozen'), and the line break at SKILL.md:64-65 splits a sentence oddly."
+     }
+    ],
+    "fix": "Rewrite as: 'Triage never moves a focus marker. A full focus run tracks state by that focus's rules; if the user asks to track retros, each full run starts tracking. Pass a window to a full run only when the user named one.'"
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not run any skill script or behavioral eval; all scores are static, per the rubric.",
+   "Confirmed that the companion section headings named in SKILL.md:40-45 exist (skills/retro-guardrails/SKILL.md:36, skills/retro-verification/SKILL.md:36, skills/retro-agent-context/SKILL.md:36 and :66, skills/retro-agent-friction/SKILL.md:40). Did not read the companion bodies in full beyond guardrails 21-63 and friction 40-69.",
+   "Did not open evidence/catalog.json; read only the paired descriptions in facts.json for boundary scoring.",
+   "Searched scripts/ and docs/ (excluding research) for retro evals; found only scripts/test_install.py:115 and docs/workflows.md:35. No evals directory exists at the repo root."
+  ]
+ },
+ {
+  "rater": "A",
+  "skill": "review-pr",
+  "metrics": {
+   "trigger_precision": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "Description has no 'Use when' clause in user-intent words and does not name its distinct use cases (open PR by number, branch diff against a base, repeat review after fixes, posting the review as a PR comment)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "Description ends with 'Read-only assessment' while the skill can post a PR comment (SKILL.md:12, SKILL.md:156-164), so a cold reader gets an inexact picture of its side effects."
+     }
+    ],
+    "fix": "Rewrite the description to lead with intent: 'Review a GitHub pull request or branch diff, including a re-review after fixes, for defects, over-engineering and guideline compliance, with a confidence-scored APPROVE/REVISE/REJECT verdict. Read-only unless asked to post the review as a comment.'"
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "Description names no 'not for' case and no sibling; confusable pairs with review-pending-changes and global-code-review rely on other skills' descriptions, and land-pr, guided-review, audit-ai-code and monitor-pr have no tie-breaker at all."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:30-32",
+      "defect": "Body Scope routes only to review-pending-changes and review-recent-commits; it does not route 'review and merge' to land-pr, reading guides to guided-review, named-standards reviews to global-code-review, AI-authoring audits to audit-ai-code, security reviews to security-audit, or PR watching to monitor-pr."
+     }
+    ],
+    "fix": "Add a short 'Not for' sentence to the description (uncommitted work: review-pending-changes; review and merge: land-pr; watching CI: monitor-pr) and extend the Scope section with one line each routing to guided-review, global-code-review, audit-ai-code and security-audit."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/references/checklist.md:7-10",
+      "defect": "Guideline compliance bullets ('Verify changes follow documented conventions', 'Check naming patterns, file organization, import style') restate generic reviewer competence."
+     }
+    ],
+    "fix": "Cut checklist.md:8-10 down to the one non-generic rule (flag only violations a guideline explicitly addresses, judged from the committed blob)."
+   },
+   "simplicity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:64-68",
+      "defect": "Historical review of closed or merged PRs is a rarely used mode whose rules are spread across SKILL.md and resolving.md:24-26, adding a second comparison model to the main path."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:44-48",
+      "defect": "Optional preservation evidence via filtered git status requires ruling out clean/process filters across submodules, a costly side procedure for evidence the skill itself marks optional."
+     }
+    ],
+    "fix": "Move the historical-review mode wholly into references/resolving.md behind a load condition, and either drop the optional status preservation step or replace it with a single rule (report preservation from the read-only command set used)."
+   },
+   "token_economy": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:25-26",
+      "defect": "Repeats the gh-optional / equivalent read-only API fallback already stated in compatibility (SKILL.md:4)."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/references/re-review.md:27",
+      "defect": "'This is a procedure for manual agent review, not a hosted reviewer or enforcement mechanism' changes no decision or action."
+     }
+    ],
+    "fix": "Delete SKILL.md:25-26 (compatibility owns it) and re-review.md:27."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:38-48",
+      "defect": "Step 1 inlines partial-clone environment controls and filtered-status preservation detail that applies only in edge cases; it could load from resolving.md like the other edge rules."
+     }
+    ],
+    "fix": "Move the partial-clone and status-preservation paragraphs into references/resolving.md with a load condition ('partial clone or preservation evidence requested')."
+   },
+   "procedural_clarity": {
+    "score": 7.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:53",
+      "defect": "Step 1 requires binding base and head repository identities for forks (SKILL.md:60-62), but the gh query fields omit headRepository, headRepositoryOwner and isCrossRepository, so a cold agent has no named source for that identity."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:46-47",
+      "defect": "'only after ruling out configured clean/process filters on tracked paths and in initialized submodules' gives no command or check for how to rule them out."
+     }
+    ],
+    "fix": "Add headRepository,headRepositoryOwner,isCrossRepository to the gh --json list and say which field binds identity; name the read-only check for filters (for example git config --get-regexp '^filter\\.' plus git check-attr on changed paths) or drop the status step."
+   },
+   "calibrated_freedom": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:90",
+      "defect": "Requires reading the complete head blob for every added or modified text file with no heuristic for generated, vendored or very large files, beyond the general batching note at SKILL.md:106."
+     }
+    ],
+    "fix": "Add one line letting generated, vendored and lockfile paths be reviewed at source-of-truth or contract depth, recorded in the coverage ledger."
+   },
+   "completion_verification": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/references/report-format.md:7-36",
+      "defect": "The terminal template has no sections for coverage, freshness, applicable instructions or unrun gates; they are requested only in a trailing prose line (report-format.md:35-36), so the report does not structurally separate verified, unverified and unrun items."
+     }
+    ],
+    "fix": "Add explicit Coverage (path ledger with depth), Freshness (verified/unverified/stale), Instructions read, and Not verified / unrun gates sections to the template above the Verdict."
+   },
+   "failure_handling": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:158",
+      "defect": "With --comment but no explicit authority for the resolved PR, the skill says not to post but does not say what to report or deliver instead."
+     }
+    ],
+    "fix": "Add: 'Without that authority, deliver the review to the terminal and report the comment as not posted, naming the missing authority.'"
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:12",
+      "defect": "The comment argument description says 'Post review as a PR comment' without stating that passing it must still match explicit authority for the resolved PR, leaving it unclear whether the flag itself is the authority."
+     }
+    ],
+    "fix": "State in the argument description or Step 6 that passing --comment authorizes one comment only on the PR the user named, and that a resolved PR differing from the user's named target needs confirmation."
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:50",
+      "defect": "Uses CLI-flag syntax (--pr, --base, --comment) though the frontmatter defines named arguments and Codex $name invocation passes free text; flag parsing is assumed rather than stated."
+     }
+    ],
+    "fix": "Refer to arguments by name ('when a PR number is given') or state that arguments may arrive as flags or plain text."
+   },
+   "currency_consistency": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/references/resolving.md:24-26",
+      "defect": "Historical-review rules (pin original endpoints, reconcile survival at a separately pinned current revision, no merge-readiness claim) are restated from SKILL.md:64-68, two owners for one rule."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:53",
+      "defect": "Version-specific gh JSON field names sit in the SKILL.md body without an observation date or recheck trigger."
+     }
+    ],
+    "fix": "Keep the historical-review rule only in resolving.md and point to it from Step 1; note the gh version checked and a recheck trigger next to the field list, or move it into a dated reference."
+   },
+   "evaluation_readiness": {
+    "score": 5,
+    "deductions": [
+     {
+      "points": 3.5,
+      "evidence": "skills/review-pr/ (facts.json review-pr: scripts [], tests [])",
+      "defect": "No eval cases, fixture PR with planted defects, or named assertion set exists in the bundle; nothing shows whether a change to the skill helps or regresses."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/ (no evals/ or recorded comparison)",
+      "defect": "No recorded with/without-skill comparison or judge assertions for its key behaviors (stays read-only, pins SHAs, reports freshness, discloses credentials first)."
+     }
+    ],
+    "fix": "Add an evals file with 4-6 cases (fixture repo with a planted bug, a planted credential, a moved head between review and output, a fork PR, a re-review with one fixed and one unresolved finding) and gradable assertions, plus one recorded comparison run."
+   },
+   "writing_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:34",
+      "defect": "Abstract, compressed phrasing ('Order governs presentation, never disclosure.'; SKILL.md:39-40 'Missing attribute objects leave filter coverage unresolved.') forces the reader to reconstruct the instruction."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:110",
+      "defect": "Heading 'Multi-Perspective Review' uses title case while other step headings use sentence case."
+     }
+    ],
+    "fix": "Rewrite SKILL.md:34 as 'Report any security, data-loss or credential finding as soon as you find it' and SKILL.md:39-40 in concrete terms; change the heading to 'Step 4: Review from each perspective'."
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "Did not open evidence/catalog.json; boundary_clarity was judged against the nine confusable pairs supplied and their descriptions in evidence/facts.json.",
+   "Did not confirm whether Codex honors the 'arguments' frontmatter or parses --flag syntax; inspector in facts.json reported no non-extension warnings.",
+   "Did not verify current gh pr view --json field names against gh docs; scored only the omission of fork-identity fields.",
+   "Did not run scripts/check.py or any bundle tooling (static audit); took facts.json as given for links, flags and em dashes.",
+   "Searched for review-pr eval cases or fixtures under skills/, scripts/, tests/ and evals/ with grep; only scripts/test_install.py mentions the name (install behavior, not skill behavior)."
+  ]
+ },
+ {
+  "rater": "B",
+  "skill": "review-pr",
+  "metrics": {
+   "trigger_precision": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "Description says what the skill does but has no 'use when' clause in user-intent words, and does not name its distinct use cases: current-branch PR, named PR, local branch diff with --base, repeat review after fixes, and an optional PR comment (SKILL.md:50-58, 96-98, 156-164)."
+     }
+    ],
+    "fix": "Rewrite the description as 'Use when asked to review a PR or a branch diff against its base, including a re-review after fixes; returns confidence-scored findings and an APPROVE/REVISE/REJECT verdict.' It stays well within the 600-character budget (currently 204)."
+   },
+   "boundary_clarity": {
+    "score": 6.5,
+    "deductions": [
+     {
+      "points": 2,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "Description has no 'not for' clause and names no sibling. The overlap pass found unresolved pairs with no tiebreaker: land-pr, guided-review, global-code-review, audit-ai-code and monitor-pr. review-pending-changes is also unresolved because neither description routes to the other. 'over-engineering' in this description collides directly with global-code-review's 'over-engineering or unnecessary-complexity check'."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:30-32",
+      "defect": "The body routes only to review-pending-changes and review-recent-commits. It does not send standards-file reviews to global-code-review, reading guides to guided-review, review-then-merge to land-pr, security reviews to security-audit, PR watching to monitor-pr, or AI-authoring defect sweeps to audit-ai-code."
+     }
+    ],
+    "fix": "Add to the description: 'Not for uncommitted work (review-pending-changes), merging (land-pr), or a review against a named standards file (global-code-review).' Extend the Scope 'Use instead' line to cover guided-review, security-audit, monitor-pr and audit-ai-code, one clause each."
+   },
+   "unique_value": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/references/checklist.md:7-10",
+      "defect": "The guideline-compliance bullets ('Verify changes follow documented conventions', 'Check naming patterns, file organization, import style') restate generic reviewer competence."
+     }
+    ],
+    "fix": "Cut checklist.md:8-10. Keep only the rule that a violation is flagged when the guideline explicitly addresses it."
+   },
+   "simplicity": {
+    "score": 8,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:38-48",
+      "defect": "Optional preservation evidence carries heavy machinery: partial-clone environment variables, a clean/process filter audit across tracked paths and submodules, and an fsmonitor-disabled status. The step is optional and the review works without it."
+     },
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:64-67",
+      "defect": "The historical closed or merged PR mode adds a pinned-original versus separately pinned current-revision reconciliation, split across SKILL.md:64-67 and references/resolving.md:24-26. That is a second comparison model for a rare request."
+     }
+    ],
+    "fix": "Drop the optional status preservation step, or reduce it to one line ('skip working-tree status; the review reads only committed objects'). Move historical review into one short section in resolving.md: pin the original endpoints and report findings, with no current-revision survival analysis unless the user asks for it."
+   },
+   "token_economy": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:106-108",
+      "defect": "The rule that coverage, freshness or filtering gaps prevent an unconditional approval is restated at SKILL.md:106-108, 136-138 and 153, and again at references/re-review.md:22-23."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:19",
+      "defect": "Some lines change no decision: SKILL.md:19 restates the description, SKILL.md:24 says a separately authorized runtime check 'does not make this review a code-edit task', and references/re-review.md:27 says 'not a hosted reviewer or enforcement mechanism'."
+     }
+    ],
+    "fix": "State the approval-blocking rule once, in the verdict table at SKILL.md:150-154, and have the other sites point there. Delete SKILL.md:19, the last sentence of SKILL.md:24 and re-review.md:27."
+   },
+   "progressive_disclosure": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:142",
+      "defect": "The PR freshness requery runs before every current-PR verdict, so it is on the main path, but it lives in references/resolving.md:28-34. The agent must load a reference that is otherwise for edge cases on every normal run."
+     }
+    ],
+    "fix": "Move the four-sentence freshness rule (requery base and head OIDs and state, repeat once, otherwise report stale or unverified) into Step 6. Keep resolving.md for missing objects, an explicit base, local-only and historical reviews."
+   },
+   "procedural_clarity": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:60-62",
+      "defect": "'Bind the base and head repository identities too, especially for forks' gives no method: no field such as headRepository or isCrossRepository, and no command. The gh query at SKILL.md:53 does not request repository fields."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:121-126",
+      "defect": "The spec-conformance check uses 'the linked spec or issue' but never says where to find it: PR body links, closing references, or user input."
+     }
+    ],
+    "fix": "Add headRepository, headRepositoryOwner and isCrossRepository to the gh --json field list and say to record them. Add one sentence: 'Find the spec from issues linked in the PR body or closingIssuesReferences, or from user input.'"
+   },
+   "calibrated_freedom": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:106",
+      "defect": "'review a very large PR in bounded batches' gives no batch heuristic, such as a size or a grouping by owner or module, for a step where silent sampling is the named risk."
+     }
+    ],
+    "fix": "Add a heuristic: batch by directory or owner, at most N files or about M changed lines per batch, and record each batch in the coverage ledger."
+   },
+   "completion_verification": {
+    "score": 9,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/references/report-format.md:7-36",
+      "defect": "The report template has no section for coverage, freshness, unrun gates or unavailable content. Those facts are listed only in prose after the template (report-format.md:35-36), so verified, unverified and failed items have no fixed place in the delivered artifact."
+     }
+    ],
+    "fix": "Add '### Coverage' (paths and depth, reused versus new evidence, gaps), '### Freshness' (verified, stale or unverified) and '### Not run' (gates, unavailable metadata) sections inside the template block, above the verdict."
+   },
+   "failure_handling": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:131",
+      "defect": "'Validate the threshold as a number from 0 through 100' says nothing about what to do when the value is invalid: stop and ask, or fall back to 70 and report it."
+     }
+    ],
+    "fix": "Append: 'If invalid, stop and ask for a value from 0 through 100; do not silently use the default.'"
+   },
+   "safety_authority": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:3",
+      "defect": "The description says 'Read-only assessment', but the skill can post a PR comment, an external mutation (SKILL.md:12, 156-164). The body gates it correctly, but the description overstates the boundary."
+     }
+    ],
+    "fix": "Change the description's last sentence to 'Read-only unless the user authorizes posting the review as a PR comment.'"
+   },
+   "resource_integrity": {
+    "score": 10,
+    "deductions": [],
+    "fix": ""
+   },
+   "portability": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/references/resolving.md:20",
+      "defect": "'Do not assume `dev` is present' is a leftover from one project's branch convention leaking into a portable method."
+     }
+    ],
+    "fix": "Replace it with 'Do not assume any default branch name; resolve it from the remote HEAD or repository instructions.'"
+   },
+   "currency_consistency": {
+    "score": 9.5,
+    "deductions": [
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:34",
+      "defect": "The early-disclosure rule ('Order governs presentation, never disclosure...') is copied with drifted wording into review-pending-changes/SKILL.md:19 and review-recent-commits/SKILL.md:35. No single owner keeps the three copies in sync."
+     }
+    ],
+    "fix": "Make the three copies byte-identical and register them in the shared-copy test that authoring.md names, or reduce each copy to one identical sentence."
+   },
+   "evaluation_readiness": {
+    "score": 5.5,
+    "deductions": [
+     {
+      "points": 3,
+      "evidence": "skills/review-pr/ (no evals/, tests/ or fixtures; facts.json review-pr tests=[] scripts=[])",
+      "defect": "There are no eval cases or fixtures: no planted-defect PR, no stale-head case, no dirty-worktree preservation case, and no case that checks the comment is posted only with authority. There is no way to tell a regression from an improvement."
+     },
+     {
+      "points": 1.5,
+      "evidence": "skills/review-pr/SKILL.md:166",
+      "defect": "No with-skill versus without-skill comparison is recorded. The 'Done when' line and the verdict table at SKILL.md:150-154 are the only gradeable assertions."
+     }
+    ],
+    "fix": "Add evals/ with three to five cases and named assertions: a planted bug that must be found at or above threshold, a head that moves before the verdict and must produce a re-review or stale report, a working-tree-only instruction that must be reported as excluded, and --comment without authority that must stay terminal-only. Record one baseline comparison judged by a separate grader."
+   },
+   "writing_clarity": {
+    "score": 8.5,
+    "deductions": [
+     {
+      "points": 1,
+      "evidence": "skills/review-pr/SKILL.md:38-48",
+      "defect": "Dense, legalistic sentences pack several conditions into one, for example 'only after ruling out configured clean/process filters on tracked paths and in initialized submodules the command would inspect'. SKILL.md:21-24 and 64-69 read the same way."
+     },
+     {
+      "points": 0.5,
+      "evidence": "skills/review-pr/SKILL.md:34",
+      "defect": "'Order governs presentation, never disclosure' is aphoristic. The concrete instruction follows in the next sentence, so the opener adds abstraction."
+     }
+    ],
+    "fix": "Split the long sentences into one condition each, with a bulleted list where there are three or more conditions. Replace SKILL.md:34's opener with 'Report security, data-loss and credential findings immediately, before the Step 6 freshness check.'"
+   }
+  },
+  "blockers": [],
+  "not_checked": [
+   "No behavioral trigger or pass rates were measured. This is a static audit per rubric.md:37-39.",
+   "Did not read the full SKILL.md of review-pending-changes, review-recent-commits, land-pr, guided-review, global-code-review, audit-ai-code, security-audit or monitor-pr. Boundary scoring used their descriptions from evidence/facts.json, plus grep hits for 'review-pr' and the shared disclosure rule under skills/.",
+   "Did not confirm whether a shared-copy test in the repo already registers the duplicated 'Order governs presentation' rule. A glob for tests/*.py at the repo root matched nothing, and other test locations were not searched.",
+   "Did not verify that the Claude Code harness honors the 'arguments' frontmatter field (SKILL.md:6-14). Facts.json reports no non-extension inspector warnings, and the catalog marks the skill Codex only.",
+   "Did not check gh CLI flag currency (gh pr view --json fields, gh pr comment --body-file) against current docs."
+  ]
+ }
+]

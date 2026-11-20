@@ -1,0 +1,2080 @@
+{
+ "acp": {
+  "description": "Review task-owned changes, stage and commit them in cohesive groups, then push to the authorized Git destination. Use for add/commit/push requests; preserve unrelated staged and working-tree changes.",
+  "description_chars": 199,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": true,
+  "compatibility": "Requires Git and, to publish, authorized access to the target remote. Subtree publication also needs git subtree. Without publish access, finish the authorized local commits and report publication pending.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 115,
+  "skill_md_tokens_est": 1707,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 2525,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "agent-readiness": {
+  "description": "Analyze a repository for reliable agent work, plan evidence-backed improvements, and implement them. Use to prepare a codebase for agents, cut instruction or context cost, judge module boundaries or folder structure for agents, or enforce a decided architecture rule with checks. Assessment-only requests produce a plan without edits.",
+  "description_chars": 334,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs repository read access and a shell for its native checks. Native subagents enable parallel discovery, disjoint implementation, and independent review; without them, work sequentially and mark independent review unavailable. Use the current harness, model, and settings. Installs no agent framework or external service.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 171,
+  "skill_md_tokens_est": 2796,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 5900,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "analyze-agent-history": {
+  "description": "Analyze agent session history for aggregate correction candidates and coverage limits, from supplied Codex, Copilot or Claude Code JSONL or this repository's own sessions. Use for session retrospectives or finding repeated human feedback. Emits counts only and changes no instructions; tool and sandbox friction goes to retro-agent-friction.",
+  "description_chars": 341,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Python 3.10+, the standard library and git for --repo. Supports bounded native Codex rollout, Copilot session-event and Claude Code transcript shapes; --repo reads ~/.claude/projects and ~/.codex/sessions. Other formats need an adapter or an explicit assessment without this tool; no install or model service is required.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 69,
+  "skill_md_tokens_est": 1052,
+  "bundle_files": 8,
+  "bundle_text_tokens_est": 13944,
+  "scripts": [
+   "scripts/analyze_history.py",
+   "scripts/session_records.py"
+  ],
+  "tests": [
+   "scripts/test_analyze_history.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "animate": {
+  "description": "Build UI motion for web or React Native/Expo. Gate purpose and frequency, reuse project tokens and primitives, and implement timing, gestures, interruption, exits and reduced motion. Use to animate an element, add a transition, or build a find-animation-opportunities row. Verify the implemented motion in its target runtime.",
+  "description_chars": 325,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 115,
+  "skill_md_tokens_est": 1890,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 6941,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/animate/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "app-verifier": {
+  "description": "Set up a way for agents to run and check this app: create or update a project-owned skill or doc that records how to launch it, reach each feature without real credentials, and see the end state proving it works. Use to record how to verify features, or refresh that record after code changes. Not for auditing or fixing UI.",
+  "description_chars": 324,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs a shell to run the repository's own setup and dev commands, and browser automation or a headless browser to drive the running app. Without a browser, launch and HTTP checks can still be recorded, and rendered end states are marked unverified. Installs nothing beyond the repository's documented setup.",
+  "packs": [
+   "engineering",
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 90,
+  "skill_md_tokens_est": 1588,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 2993,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "audit-ai-code": {
+  "description": "Audit changed code for recurring AI-authoring defects: one-caller indirection, hand-rolled security, mirrored state, failure-path leaks, weak failure tests, dev-scale data handling, invented locking, races, premature config, reinvented helpers, and unverified symbols. Use after AI-assisted work. Prefer a repository's own audit. Not for whole-repo sweeps.",
+  "description_chars": 356,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Git and read access to the target files and repository standards (such as AGENTS.md). Report mode is read-only; applying fixes with --fix requires write access and an explicitly authorized current-worktree target. Runs the repository's existing checks after edits; report missing checks as unavailable.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 122,
+  "skill_md_tokens_est": 2490,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 2490,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "bounded-generative-ui": {
+  "description": "Design, build, or review a UI that lets a model choose and arrange app-owned components from a catalog. Use for model-selected layouts, generative UI specs, and replayable layout demos. Compare with a fixed view and verify that required evidence survives every accepted layout.",
+  "description_chars": 277,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 15,
+  "skill_md_tokens_est": 576,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 1326,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/bounded-generative-ui/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "codebase-metrics": {
+  "description": "Assess codebase quality or task and harness engineering with source-grounded measures and a frozen local rubric. Use for a quality baseline, scored improvement workshop, checking a requested quality target, or recurring repository health audit.",
+  "description_chars": 244,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Works with Codex and Claude Code. The optional scorer requires Python 3.10+ and only the standard library. Use existing project tools; unavailable analyzers remain unknown.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 74,
+  "skill_md_tokens_est": 1298,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 11059,
+  "scripts": [
+   "scripts/score.py"
+  ],
+  "tests": [
+   "scripts/test_score.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "compare-experiments": {
+  "description": "Analyze supplied paired experiment samples against a frozen practical improvement rule. Use to compare noisy timing, cost or quality measurements, audit missing or failed runs, and confirm a selected candidate on fresh observations; this does not collect measurements or run CI.",
+  "description_chars": 278,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The offline analyzer needs Python 3.10+ and only its standard library. It reads explicit local JSON files and writes JSON to stdout; no network, provider, collector or installation is required.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 48,
+  "skill_md_tokens_est": 987,
+  "bundle_files": 8,
+  "bundle_text_tokens_est": 10404,
+  "scripts": [
+   "scripts/compare.py"
+  ],
+  "tests": [
+   "scripts/test_compare.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "content-marketing": {
+  "description": "Plan and review source-backed marketing campaigns for owned projects across a website, YouTube and LinkedIn. Build channel briefs, campaign links and matched-window performance reports from local exports. Use for promoting work or choosing the next content experiment; not posting or film production.",
+  "description_chars": 300,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The bundled offline builder needs Python 3.10 or newer and no third-party packages. Public-source checks need browsing; analytics need authorized exports. Missing evidence or destinations stay blocked. No account, paid API, analytics installation or platform connector is required.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 122,
+  "skill_md_tokens_est": 2044,
+  "bundle_files": 8,
+  "bundle_text_tokens_est": 11818,
+  "scripts": [
+   "scripts/campaign.py",
+   "scripts/performance.py"
+  ],
+  "tests": [
+   "scripts/test_campaign.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "continue-pr": {
+  "description": "Resume a PR, branch or agent handoff, or reassess an old PR before rebasing. Recover intent, preserve contributors and local work, and check whether the goal is still useful against the current architecture.",
+  "description_chars": 207,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Git and access to the selected source commits. GitHub metadata needs gh or an equivalent connector. Without remote access, assess local evidence only and mark current PR state unavailable. Rebase, push, publication and closure require authority for the identified target.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 55,
+  "skill_md_tokens_est": 859,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 1557,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "create-pr": {
+  "description": "Create a pull request from committed branch changes after verifying the head repository, push destination, and intended base. Use for PR creation; preserve uncommitted work and report an existing matching PR instead of creating a duplicate.",
+  "description_chars": 240,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": true,
+  "compatibility": "Requires Git, push access to the head repository, and the GitHub CLI (gh) or an equivalent GitHub API client with access to the base repository. Without a client, report the PR as unrun with the blocker; nothing is installed or configured automatically.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 123,
+  "skill_md_tokens_est": 1962,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2147,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "delete-first": {
+  "description": "Find and remove dead code or overbuilt layers, with independent refutation before any edit. Use when asked to clean up, delete from, or simplify a module, directory, PR, or repository. Reports proposals unless changes were requested. For behavior-preserving cleanup use simplify-code; for defects use review-source.",
+  "description_chars": 315,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 159,
+  "skill_md_tokens_est": 2512,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 3409,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "deslop": {
+  "description": "Remove AI tells from prose in docs, READMEs, and web UI copy (labels, messages, i18n strings). Run the tells and Vale scripts, rewrite plainer, then check. Audit mode reports and changes nothing. Use to de-slop, humanize, plain-language, or de-AI text. Not for simplifying code; use simplify-code.",
+  "description_chars": 297,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Bundled scanners require POSIX shell and standard text tools. Vale, humanizer, and no-ai-slop are optional; unavailable helpers leave their checks unrun.",
+  "packs": [
+   "engineering",
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 94,
+  "skill_md_tokens_est": 1535,
+  "bundle_files": 7,
+  "bundle_text_tokens_est": 4128,
+  "scripts": [
+   "scripts/lint.sh",
+   "scripts/tells.sh"
+  ],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/deslop/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "deslop-ui": {
+  "description": "Audit or fix a web UI that looks AI-generated: repeated visual, structural, and copy patterns. Use to deslop, de-AI, modernize, sharpen, or make a UI pop. Keeps the repository's design system; an audit changes nothing. For new visual direction use web-app-design; for width or overflow fit use fit-surface.",
+  "description_chars": 306,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Source review needs file access. Bundled scanner needs Bash, grep, find, xargs, sed, and Perl. Browser tooling and companion skills are optional; absent capabilities leave corresponding checks unrun.",
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 100,
+  "skill_md_tokens_est": 1730,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 6166,
+  "scripts": [
+   "scripts/ui-tells.sh"
+  ],
+  "tests": [
+   "scripts/test_ui_tells.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "diagram-design": {
+  "description": "Create source-grounded system diagrams and standalone interactive node maps with search, upstream/downstream tracing, route inspection, before/after comparison, and PNG/SVG export. Use Mermaid for small Markdown diagrams, existing FigJam tools for editable boards, and plotting tools for statistical charts.",
+  "description_chars": 307,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Bundled interactive graph generation requires Node.js 18 or later; no runtime packages or network access. PNG/SVG downloads need a browser. Source access and rendering tools are needed for fidelity, layout and export proof. Static Mermaid/SVG remains available when the bundled renderer is unsuitable.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 143,
+  "skill_md_tokens_est": 2404,
+  "bundle_files": 16,
+  "bundle_text_tokens_est": 24321,
+  "scripts": [
+   "scripts/graph-model.mjs",
+   "scripts/check-browser.mjs",
+   "scripts/test-graph.mjs",
+   "scripts/draw-graph.mjs",
+   "scripts/graph-svg.mjs",
+   "assets/graph-viewer.js",
+   "assets/graph-export.js"
+  ],
+  "tests": [
+   "scripts/test_diagram.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "distribution-draft": {
+  "description": "Turn content the user owns (a post, doc, pull request, release note, or page) into LinkedIn and X drafts. Each draft is traced to the source, checked against a used-source ledger, and held for the user to accept, edit, revise, or drop. Drafts only: never posts, schedules, or signs in. Invoke explicitly with /distribution-draft SOURCE or $distribution-draft SOURCE. For prose cleanup alone, use deslop.",
+  "description_chars": 403,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Uses the catalog's deslop skill; without it, the prose pass is reported as unrun. Confirming a platform's counting rule needs web access; without it, counts are labeled unconfirmed. Needs no platform account or API key.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [
+   "deslop"
+  ],
+  "in_catalog_md": true,
+  "skill_md_lines": 97,
+  "skill_md_tokens_est": 1229,
+  "bundle_files": 4,
+  "bundle_text_tokens_est": 1766,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "docs-sync": {
+  "description": "Audit or update project documentation against current code, commands, ownership, and navigation. Use when changes leave README, AGENTS, plans, or linked docs stale, duplicated, or obsolete. Audit, review, check, and dry-run requests report findings without edits; sync, fix, and update requests apply scoped corrections.",
+  "description_chars": 320,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs access to the selected documentation and its owning source. Git is optional for history and change comparisons. Without command execution, assess source claims and mark commands and gates unrun. Installs no tools.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 150,
+  "skill_md_tokens_est": 2426,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 2426,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "encode-correction": {
+  "description": "Prevent repeated agent mistakes by finding their source in history or user corrections, then changing the owning architecture, types, or checks. Use for recurring review findings, correction sweeps, or requests inspired by pstack /correct. A single incident needs evidence of a recurring rule.",
+  "description_chars": 293,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs repository read access and incident evidence or an explicit user rule. Prevention proof uses the repository's native checks. Without history or check execution, report the evidence gap and leave recurrence or prevention unverified. Installs no tools or hooks.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 106,
+  "skill_md_tokens_est": 1698,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 2097,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "extract-documents": {
+  "description": "Extract a mixed document corpus into text or Markdown with a per-source manifest of provenance, verified locators, and content loss. Use for preparing sources for comparison or search, not document authoring, browser automation, or vector ingestion.",
+  "description_chars": 249,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Use installed readers/converters and authorized local files or streams. The optional manifest checker needs Python 3.10+ and its standard library. OCR/external conversion require suitable tools and approved data scope. Without a reader, record the unsupported input; do not install packages or require MarkItDown.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 76,
+  "skill_md_tokens_est": 1236,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 6324,
+  "scripts": [
+   "scripts/check_manifest.py"
+  ],
+  "tests": [
+   "scripts/test_check_manifest.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "find-animation-opportunities": {
+  "description": "Find where a web interface should gain motion and where it should not. Read-only sweep that returns a gated, ranked ledger with file:line evidence and rejected candidates. Use for \"what should animate here?\" or \"make this feel alive\". To build motion use animate; to grade existing motion use review-animations.",
+  "description_chars": 311,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 106,
+  "skill_md_tokens_est": 1612,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1649,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/find-animation-opportunities/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "find-bug-variants": {
+  "description": "Find other instances of an already confirmed defect within a bounded codebase. Use when asked whether the same bug occurs elsewhere or to audit sibling paths after diagnosis. Requires a known seed and cause; not a general security review or initial bug diagnosis.",
+  "description_chars": 263,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs read and search access to the selected source and a confirmed defect. Use existing repository tools; no scanner installation is required. Without access to the seed or a search capability, report the calibration or coverage gap rather than claiming an absence of variants.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 71,
+  "skill_md_tokens_est": 1103,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1534,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "find-docs": {
+  "description": "Retrieve current authoritative documentation when an answer depends on uncertain, version-specific, or exact API, configuration, migration, CLI, or library behavior. Do not use for general concepts or facts already established by the current repository and task.",
+  "description_chars": 262,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses available local versioned sources, Context7 through MCP or an installed ctx7 CLI, and web access. Without a docs integration, read official versioned documentation, release notes, or source through an available web capability; with none, report the gap. Nothing is installed.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 63,
+  "skill_md_tokens_est": 1089,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 1089,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "fit-surface": {
+  "description": "Make one existing web surface fit every supported viewport width, chrome state, theme, and data state, measured in the running app. Use for overflow, worst-case content, or controls hidden by mobile chrome or keyboards. For new design direction use web-app-design; for generic AI-looking UI, deslop-ui; for motion, ui-motion.",
+  "description_chars": 325,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs a way to load the running app at chosen viewport sizes and read DOM measurements, such as browser automation or a headless browser script. Without it, source fixes can proceed but rendered fit is reported unverified.",
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 97,
+  "skill_md_tokens_est": 1670,
+  "bundle_files": 7,
+  "bundle_text_tokens_est": 10277,
+  "scripts": [
+   "scripts/check-browser.mjs",
+   "scripts/collect-surface.mjs"
+  ],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "global-code-review": {
+  "description": "Review a diff against a coding standards file the user names plus any standards the repo documents. Use when asked for a global code review, a review against their own standards, an over-engineering or unnecessary-complexity check, or a standards review in a repo that documents none.",
+  "description_chars": 284,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Git. Reads the user's standards file when one is named; without one, says so and continues with the repository's documented standards only, without inventing rules.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 169,
+  "skill_md_tokens_est": 1971,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2376,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/global-code-review/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "graph-engineering": {
+  "description": "Use repository graphs to plan and verify a change: trace dependencies, test impact, and missing relationships before choosing what to rebuild. Use for cross-file change impact and architecture questions; graph visualization belongs to diagram-design.",
+  "description_chars": 250,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Use an existing authorized graph index when available, or scoped source reads. The optional evidence snapshot and impact tool needs Node.js 18+ and Git; it neither extracts code nor installs a graph backend.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 68,
+  "skill_md_tokens_est": 979,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 4075,
+  "scripts": [
+   "scripts/evidence-graph.mjs"
+  ],
+  "tests": [
+   "scripts/test_evidence_graph.mjs"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "guided-review": {
+  "description": "Create a human reading guide for a pull request or significant diff. Use for guided reviews, code tours, or help understanding large agent-generated changes. Explain behavior before and after, order the review by dependencies and risk, and account for the complete diff. Complements defect review and does not issue an approval verdict.",
+  "description_chars": 336,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Git and access to the selected source snapshots, or a supplied patch with its context. GitHub CLI or equivalent APIs are optional. Produces Markdown with source links; requires no package installation, app connection, or new model provider.",
+  "packs": [
+   "engineering",
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 114,
+  "skill_md_tokens_est": 1930,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 3641,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "harden-skill": {
+  "description": "Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio across Codex, Claude Code, GitHub Copilot, and compatible clients. Invoke explicitly with $harden-skill PATH, /harden-skill PATH, or /harden-skill portfolio. Do not use to create a new skill from scratch, or to research outside sources for the catalog (use skill-research).",
+  "description_chars": 357,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Bundled inspection and candidate-apply tools require Python 3.10+ and its standard library. Behavioral comparison needs independent native agents or fresh harness sessions with authorized data and tools. Without isolation or observable invocation, retain the live target and report the missing evidence.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 115,
+  "skill_md_tokens_est": 1803,
+  "bundle_files": 17,
+  "bundle_text_tokens_est": 37389,
+  "scripts": [
+   "scripts/apply_candidate.py",
+   "scripts/bundle_manifest.py",
+   "scripts/import_codex_receipt.py",
+   "scripts/skill_frontmatter.py",
+   "scripts/candidate_fixtures.py",
+   "scripts/inspect_skill.py"
+  ],
+  "tests": [
+   "scripts/test_apply_bundle.py",
+   "scripts/test_apply_candidate.py",
+   "scripts/test_import_codex_receipt.py",
+   "scripts/test_inspect_skill.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "land-pr": {
+  "description": "Take committed branch work from ready to merged: resolve or open its PR, review the diff against repo standards and spec, apply justified revisions, re-review independently, run required gates, and squash-merge on a clean result. Requires explicit ship or merge authority. Not for review-only runs or merging without review.",
+  "description_chars": 324,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Requires Git, source access, the repository's verification gates, and the GitHub CLI (gh) or an equivalent PR client for remote PR operations. Independent subagents are preferred for fresh re-review; without them, run a fresh self-review from the revised diff. Pushing, creating PRs, and merging require explicit user authorization.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 112,
+  "skill_md_tokens_est": 2044,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 2054,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "learn-domain": {
+  "description": "Get competent fast in an unfamiliar industry or subject at the start of a data project. Builds a cited primer, glossary, source map and ranked expert question list, each claim with a source and status. Not for a codebase's own terms or ADRs (domain-modeling), profiling the data (map-data-source) or converting files to text (extract-documents).",
+  "description_chars": 345,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The checker needs Python 3.10+ and only its standard library; it reads local Markdown and writes JSON. Web search is optional; send only public, generic terms. Private documents stay local. Without web access, work from supplied documents and mark gaps Open. No package install or credentials.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 131,
+  "skill_md_tokens_est": 1806,
+  "bundle_files": 11,
+  "bundle_text_tokens_est": 12841,
+  "scripts": [
+   "scripts/check_domain_notes.py"
+  ],
+  "tests": [
+   "scripts/test_check_domain_notes.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "learn-taste": {
+  "description": "Turn repeated corrections, accepted tradeoffs, or verified gaps into durable project standards or better skill guidance. Use when work reveals a lesson that should carry into future sessions, or when asked to learn from project history. Pairs with the skill doing the work.",
+  "description_chars": 273,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 62,
+  "skill_md_tokens_est": 902,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1173,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "loop-engineering": {
+  "description": "Design or run a bounded engineering feedback loop with a fixed objective, observable acceptance, independent checks, and stop conditions. Use for repeated improve-review-verify work; skill-specific evaluation belongs to harden-skill.",
+  "description_chars": 233,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses the repository's existing measurement and check tools. Independent reviewers are optional unless the repository requires them. Without execution access, return the loop contract and mark iterations and measured acceptance unrun. Installs no scheduler, framework or service.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 75,
+  "skill_md_tokens_est": 1213,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 3198,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "map-data-source": {
+  "description": "Map unfamiliar data (CSV, TSV or JSONL drops, SQLite) into a source map and data dictionary tied to evidence, with grain, exact keys, join candidates, sentinels, drift and re-checkable claims. Not for learning the domain (learn-domain), sensor data with a known contract (telemetry-contract), documents (extract-documents) or code terms (domain-modeling).",
+  "description_chars": 355,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Scripts need Python 3.10+ and only its standard library. They run offline, read sources read-only, stage file tables in a temporary SQLite file and write JSON to stdout. No network, install or credentials. DuckDB or warehouse access is optional and the user's choice; the same checks are written as SQL in the methods reference.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 132,
+  "skill_md_tokens_est": 1858,
+  "bundle_files": 19,
+  "bundle_text_tokens_est": 21844,
+  "scripts": [
+   "scripts/column_profile.py",
+   "scripts/survey.py",
+   "scripts/map_data.py",
+   "scripts/joins.py",
+   "scripts/claims.py",
+   "scripts/keys.py",
+   "scripts/sources.py"
+  ],
+  "tests": [
+   "scripts/test_map_data.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "monitor-pr": {
+  "description": "Monitor an existing GitHub pull request for CI, review, thread, head and base changes. Use when asked to watch or babysit a PR; verify findings and report readiness separately from event notifications.",
+  "description_chars": 201,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires authenticated GitHub CLI and Python 3.10+ on macOS or Linux for the bundled watcher. Without them, use an available read-only PR connector and report monitoring limits. No installation, provider setup, or durable background scheduling is automatic.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 59,
+  "skill_md_tokens_est": 958,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 6748,
+  "scripts": [
+   "scripts/watch_pr.py"
+  ],
+  "tests": [
+   "scripts/test_watch_pr.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "motion-film": {
+  "description": "Create, edit, audit, or render films: live action, animated shorts, mixed footage and animation, product demos, explainers, motion graphics, character animation, and films that play live in a web page. Plan shots and continuity, reuse the project's renderer, and verify the output. For application interaction motion, use ui-motion instead.",
+  "description_chars": 340,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs the project's existing renderer and capture surface, plus a way to inspect encoded output, such as ffprobe. Without them, do a source-only review and report rendered, encoded, and playback acceptance as unverified.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 139,
+  "skill_md_tokens_est": 2809,
+  "bundle_files": 38,
+  "bundle_text_tokens_est": 55607,
+  "scripts": [
+   "scripts/pair_event_frames.py",
+   "scripts/contact_sheet.py",
+   "scripts/compare_frames.py",
+   "scripts/probe_export.py",
+   "scripts/inspect_glb.py"
+  ],
+  "tests": [
+   "scripts/test_inspect_glb.py",
+   "scripts/test_pair_event_frames.py",
+   "scripts/test_compare_frames.py",
+   "scripts/test_probe_export.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "onboard-data": {
+  "description": "Start a project that has unfamiliar data in an unfamiliar domain, in any industry. Invoked by name only. Sequences learn-domain (sources and glossary first, then primer and SME questions) and map-data-source (grain, keys, joins and a data dictionary), merges their open questions into one ranked list, and writes an onboarding index. Does no analysis itself. Arguments: data locations, documents, SMEs, and an optional artifact folder or time box.",
+  "description_chars": 447,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Needs read access to the data and documents. Requires the learn-domain and map-data-source skills for their steps; if one is missing, that step is reported as not run with the install command. telemetry-contract, temporal-validation and reconcile-metric are optional follow-ons. Writes only under the agreed artifact folder. Installs nothing.",
+  "packs": [
+   "data"
+  ],
+  "companions": [
+   "learn-domain",
+   "map-data-source"
+  ],
+  "in_catalog_md": true,
+  "skill_md_lines": 121,
+  "skill_md_tokens_est": 1574,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2282,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "plan-pr-stack": {
+  "description": "Plan dependency waves for a set of pull requests from a revision-bound snapshot. Use for stack ordering, overlap decisions and unresolved dependencies. Produces a read-only plan; it does not assess merge readiness or land changes.",
+  "description_chars": 230,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The bundled offline planner requires Python 3.10+. Live collection needs an authorized read-only repository connector or GitHub CLI. Without live access, use a supplied snapshot and report its age and missing evidence. No installation, Git mutation or GitHub write is required.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 34,
+  "skill_md_tokens_est": 653,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 7240,
+  "scripts": [
+   "scripts/plan_stack.py"
+  ],
+  "tests": [
+   "scripts/test_plan_stack.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "polish-animations": {
+  "description": "Run the whole animation loop on a web app with parallel subagents: find opportunities, build each with animate, then review and fix in bounded rounds until no Block findings remain, and verify in the running app. Explicit only. Edits code in the current workspace; never commits. Arguments: an optional scope path, max=N rows, rounds=N, or plan-only.",
+  "description_chars": 350,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Requires find-animation-opportunities; building also requires animate and review-animations, source access, and the project's verification tools. Subagents and ui-motion are optional. Installing this bundle alone does not include companions. Report missing companions without installing them; deliver source-only planning when possible and mark the other phases blocked.",
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [
+   "find-animation-opportunities",
+   "animate",
+   "review-animations"
+  ],
+  "in_catalog_md": true,
+  "skill_md_lines": 139,
+  "skill_md_tokens_est": 2541,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 3422,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "postgres-investigate": {
+  "description": "Diagnose PostgreSQL query slowness, estimate errors, lock or connection bottlenecks, and row-security surprises. Produce evidence and a bounded remedy; use the project's migration workflow for schema or policy changes.",
+  "description_chars": 218,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Use an existing authorized PostgreSQL connection or supplied plans and schema. Without database access, produce an evidence-based diagnosis with explicit missing checks. Requires version-matched PostgreSQL documentation for engine-specific conclusions; no installer or database changes are included.",
+  "packs": [
+   "engineering",
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 79,
+  "skill_md_tokens_est": 1278,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1535,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "reconcile-metric": {
+  "description": "Trace a disputed dashboard number or aggregate to its definition and source records, then reconcile it independently. Use for conflicting totals, join inflation, rate denominators, weighted averages, or time-window mismatches; not general chart styling or database tuning.",
+  "description_chars": 272,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses authorized source records, metric definitions and an existing read-only query or calculation tool. Supplied exports can replace live access when their completeness and snapshot are known. Missing definitions or source rows limit the reconciliation; no database or connector setup is included.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 67,
+  "skill_md_tokens_est": 1102,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1336,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "refresh-worktrees": {
+  "description": "Assess Git worktrees against an identified base and refresh authorized clean worktrees without losing local work. Use after merges or when asked to refresh worktrees. Preserve dirty, active, or unmerged work; removal, recreation, and branch reset require authority for the exact targets.",
+  "description_chars": 287,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Git 2.x with worktree support. Updating the base needs remote access and runs only when the request authorizes it; without it, assess against the locally cached base and label that evidence stale.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 117,
+  "skill_md_tokens_est": 1805,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 1805,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "repository-cleanup": {
+  "description": "Audit remote branches, local branches, worktrees and stashes; recover useful unfinished work before removing verified completed resources. Use for repository cleanup and stale-work sweeps, rather than a routine worktree refresh.",
+  "description_chars": 228,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires Git and Python 3.10+. Current branch protection and PR evidence need remote access plus a forge connector or CLI. Delegated recovery needs authorized subagents; without them, preserve uncertain work and report that review as unavailable. Mutations follow task authority and repository gates.",
+  "packs": [
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 182,
+  "skill_md_tokens_est": 3142,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 8331,
+  "scripts": [
+   "scripts/inventory.py"
+  ],
+  "tests": [
+   "scripts/test_inventory.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "repurpose-long-video": {
+  "description": "Cut short vertical clips from licensed long video using sentence-snapped selection, context checks, reviewed reframing, captions and edit lists. Includes an offline selector and fixed-crop exporter; uses existing tools for transcription/tracking. Film/export rules: motion-film.",
+  "description_chars": 278,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The offline selector needs Python 3.10+. Local clip export also needs FFmpeg/ffprobe with libx264/AAC and a supplied timed transcript/manual crop. Other paths use existing transcription/tracking tools. Missing motion-film guidance leaves final caption/export acceptance blocked; selection remains usable. No installs, paid APIs or hosted providers without user authority.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 146,
+  "skill_md_tokens_est": 2142,
+  "bundle_files": 9,
+  "bundle_text_tokens_est": 16131,
+  "scripts": [
+   "scripts/export_clips.py",
+   "scripts/select_clips.py"
+  ],
+  "tests": [
+   "scripts/test_select_clips.py",
+   "scripts/test_export_clips.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/repurpose-long-video/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "retro": {
+  "description": "Run a general retrospective on recent repository work when no single focus is named: a weekly retro, lessons learned, or what to improve next. Triages guardrails, verification escapes, agent context and agent friction, runs the two strongest and returns one report with action items. Report-only.",
+  "description_chars": 296,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs git. Works best with the retro-guardrails, retro-verification, retro-agent-context and retro-agent-friction skills installed; without them it gives a git-only triage and names what to install. Subagents are optional. Installs nothing.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [
+   "retro-guardrails",
+   "retro-verification",
+   "retro-agent-context",
+   "retro-agent-friction"
+  ],
+  "in_catalog_md": true,
+  "skill_md_lines": 88,
+  "skill_md_tokens_est": 1134,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1197,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "retro-agent-context": {
+  "description": "Run a retrospective on agent context: instruction files, skills, docs and code indexes that mislead agents, cost too much or go stale. Use for a context retro, an instruction chain near a harness limit, or docs that keep needing drift fixes. Report-only; hands fixes to docs-sync, agent-readiness, retro-guardrails or encode-correction.",
+  "description_chars": 336,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. The state folder needs write access only on a tracked run; if it is denied, report that and leave the marker unchanged. Installs nothing.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 151,
+  "skill_md_tokens_est": 2148,
+  "bundle_files": 11,
+  "bundle_text_tokens_est": 14713,
+  "scripts": [
+   "scripts/git_evidence.py",
+   "scripts/repo_controls.py",
+   "scripts/collect_history.py",
+   "scripts/context_inventory.py",
+   "scripts/retro_state.py",
+   "scripts/github_evidence.py"
+  ],
+  "tests": [
+   "scripts/test_context_inventory.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "retro-agent-friction": {
+  "description": "Run a retro on agent friction in this repository's Claude Code and Codex sessions. Use to find wasted turns and tokens: sandbox or permission denials, hook reruns, classifier retries, shell breakage, slow gates, repeated failures or compactions. Reports recurring friction and its durable fix. Report-only; human corrections go to analyze-agent-history.",
+  "description_chars": 353,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs Python 3.10+ and git. Reads ~/.claude/projects and ~/.codex/sessions; Antigravity's SQLite store is reported as a coverage gap, not parsed. Tracked runs need write access to the state folder; if it is denied, report that and leave the marker unchanged. Installs nothing and calls no model or network service.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 149,
+  "skill_md_tokens_est": 2022,
+  "bundle_files": 10,
+  "bundle_text_tokens_est": 16789,
+  "scripts": [
+   "scripts/friction_counts.py",
+   "scripts/retro_state.py",
+   "scripts/session_records.py",
+   "scripts/record_view.py"
+  ],
+  "tests": [
+   "scripts/test_friction_counts.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "retro-guardrails": {
+  "description": "Guardrails retrospective on recent commits and pull request reviews. Use for recurring mistakes, what keeps breaking or simplicity debt. Checks whether earlier fixes held and reports which lessons deserve a guardrail. Report-only; encode-correction implements one; a general retro starts at retro.",
+  "description_chars": 297,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. Subagents are optional. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 139,
+  "skill_md_tokens_est": 1976,
+  "bundle_files": 9,
+  "bundle_text_tokens_est": 8838,
+  "scripts": [
+   "scripts/git_evidence.py",
+   "scripts/repo_controls.py",
+   "scripts/collect_history.py",
+   "scripts/retro_state.py",
+   "scripts/github_evidence.py"
+  ],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "retro-verification": {
+  "description": "Run a retrospective on verification escapes: defects that passed tests, gates, self-scores or review and were fixed later. Use when a checked or self-scored change still broke, review keeps finding what checks missed, or rework followed a passing check. Traces fixes to the changes that introduced them and reports which layer keeps missing. Report-only.",
+  "description_chars": 354,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs Python 3.10+ and git. Pull request bodies and reviews need an authenticated gh; without it the run stays git-only, cannot see escapes squashed inside a pull request, and caps findings at candidate. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 159,
+  "skill_md_tokens_est": 2344,
+  "bundle_files": 12,
+  "bundle_text_tokens_est": 15724,
+  "scripts": [
+   "scripts/git_evidence.py",
+   "scripts/repo_controls.py",
+   "scripts/collect_history.py",
+   "scripts/retro_state.py",
+   "scripts/find_escapes.py",
+   "scripts/github_evidence.py"
+  ],
+  "tests": [
+   "scripts/test_find_escapes.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "review-animations": {
+  "description": "Review web animation and motion code, in a diff or a named surface, against a strict craft bar: purpose, frequency, timing, origin, interruption, cost, and reduced motion. Read-only; returns file:line findings with a Block or Approve verdict. Build new motion with animate; diagnose stutter with ui-motion.",
+  "description_chars": 306,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 75,
+  "skill_md_tokens_est": 1112,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2340,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/review-animations/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "review-integration": {
+  "description": "Review client-API integration for wire-contract mismatches, transformation costs, validation, and error handling. Audit a requested feature or integration scope; keep findings read-only unless fixes are authorized.",
+  "description_chars": 214,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "Requires source access. Discover the actual client, server and schema mechanisms; no particular language or framework is required. Supplied wire captures can support a contract check without a live API. Missing runtime or schema evidence remains unverified.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 128,
+  "skill_md_tokens_est": 1807,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2231,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "review-pending-changes": {
+  "description": "Assess all requested uncommitted changes, including staged, unstaged, untracked, deleted, and renamed paths, for defects and over-engineering before committing. Read-only assessment with APPROVE/REVISE/REJECT verdict.",
+  "description_chars": 217,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": true,
+  "compatibility": "Requires read-only Git and file access. Does not execute target code unless separately authorized, or change the index or working tree.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 92,
+  "skill_md_tokens_est": 1626,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 1636,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "review-pr": {
+  "description": "Review a pull request for code quality, bugs, over-engineering, and guideline compliance. Analyzes the full PR diff with confidence-scored findings and APPROVE/REVISE/REJECT verdict. Read-only assessment.",
+  "description_chars": 204,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": true,
+  "compatibility": "Requires Git with the PR's base and head commits available locally, or an authorized read to fetch them. The GitHub CLI or an equivalent read-only API is optional for PR metadata and for posting a comment. Without it, review a named local base and head and report the PR metadata as unavailable.",
+  "packs": [
+   "engineering",
+   "git-and-pr"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 166,
+  "skill_md_tokens_est": 2817,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 4843,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "review-recent-commits": {
+  "description": "Review recent or named Git commits against repository rules and current file state. Use for an evidence-based, read-only APPROVE/REVISE/REVERT verdict on committed work. Use review-pending-changes for uncommitted work and review-pr for a PR or branch diff.",
+  "description_chars": 256,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": true,
+  "compatibility": "Requires native Git and source access. Reviews local committed objects without fetching or executing target code. Missing objects, unreadable artifacts or unavailable upstream evidence remain explicit coverage gaps; runtime checks retain their own authority.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 105,
+  "skill_md_tokens_est": 1478,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 2930,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "review-source": {
+  "description": "Review named source files, a feature, or a codebase for reachable defects, contract failures, and maintenance problems with concrete impact, including unchanged code. Read-only source audit; not a PR verdict or commit-history assessment. Discover the stack and apply only relevant runtime checks.",
+  "description_chars": 296,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires source access and native read-only file or Git tools. Exact-version framework documentation is needed for claims that depend on it; missing contracts remain unverified. No package, server, credentials, or model provider is required.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 75,
+  "skill_md_tokens_est": 1255,
+  "bundle_files": 3,
+  "bundle_text_tokens_est": 2686,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "security-audit": {
+  "description": "Audit security boundaries, build or update a source-grounded threat model, and verify suspected vulnerabilities; remediate confirmed findings when requested. Use for whole-system security reviews and audit follow-up, rather than routine diff review or variants of one known bug.",
+  "description_chars": 278,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Source and shell access support the audit. Bundled local SARIF interpretation uses Python 3.10+ without dependencies. Scanners and independent workers are optional; missing execution or coverage remains explicit.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 132,
+  "skill_md_tokens_est": 2266,
+  "bundle_files": 8,
+  "bundle_text_tokens_est": 13064,
+  "scripts": [
+   "scripts/sarif_review.py"
+  ],
+  "tests": [
+   "scripts/test_sarif_review.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "simplify-code": {
+  "description": "Simplify code in named files or directories, including unchanged code, while preserving behavior and project conventions. Use for recursive, filtered, shallow, or dry-run simplification. For an explicit comment-only request, audit or clean comments without changing code behavior. For prose use deslop.",
+  "description_chars": 302,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses source access and the destination repository's existing checks. No specific language, framework or additional analyzer is required. If equivalent old/new behavior cannot be checked with available tools, report preservation unverified rather than substituting a lint pass.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 59,
+  "skill_md_tokens_est": 1148,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 2457,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "skill-research": {
+  "description": "Vet linked articles, threads, videos, or repositories with independent web research, identify functional gaps, and build supported improvements into custom skills and tooling, or run a catalog-wide research round. Invoke /skill-research or $skill-research with URLs, a focus, skills, or a date window. To audit and evidence-test one skill, use harden-skill instead.",
+  "description_chars": 365,
+  "budget": 600,
+  "invocation": "explicit-only",
+  "claude_flag": true,
+  "codex_flag": true,
+  "codex_only": false,
+  "compatibility": "URL assessments need web search and source retrieval. The public X helper needs Python 3.10+; without it, use the documented HTTP routes. If retrieval or search is unavailable, keep claims provisional. Catalog sweeps can use GitHub CLI or blobless clones; optional workers can be replaced by sequential reads.",
+  "packs": [
+   "agent-meta"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 184,
+  "skill_md_tokens_est": 2866,
+  "bundle_files": 11,
+  "bundle_text_tokens_est": 16177,
+  "scripts": [
+   "scripts/recover_x.py"
+  ],
+  "tests": [
+   "scripts/test_recover_x.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "social-research": {
+  "description": "Research public posts and comment threads from other accounts, peers or a niche to find what works and what audiences ask. Use for competitor outliers, topic or comment listening, and audience questions; writes a dated evidence record. For owned campaign measurement use content-marketing; for drafts, distribution-draft.",
+  "description_chars": 321,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The bundled lift script needs Python 3.10 or newer and no third-party packages; it makes no network calls. Public pages need browsing; without it, work only from exports the user supplies. Needs no account, API key or paid service.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 112,
+  "skill_md_tokens_est": 1583,
+  "bundle_files": 7,
+  "bundle_text_tokens_est": 7522,
+  "scripts": [
+   "scripts/lift.py"
+  ],
+  "tests": [
+   "scripts/test_lift.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/social-research/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "state-machine-audit": {
+  "description": "Find implicit state machines in existing code, map source-backed transitions, and check a risky invariant or event ordering. Use for lifecycle, retry, cancellation, stale callbacks, concurrent state, or user-flow statecharts. Report counterexamples and what the evidence covers.",
+  "description_chars": 278,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 64,
+  "skill_md_tokens_est": 1074,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 1074,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "system-anatomy": {
+  "description": "Create a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. Use when parts, layers, and user-controlled state changes teach how it works. For ordinary architecture graphs use diagram-design; for timeline videos use motion-film.",
+  "description_chars": 271,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The optional offline slider-crank example builder needs Node.js 18+. Without Node, author the figure using the project's existing tools; the mechanism guidance does not require the bundled example or a graphics library.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 133,
+  "skill_md_tokens_est": 2297,
+  "bundle_files": 10,
+  "bundle_text_tokens_est": 7785,
+  "scripts": [
+   "scripts/build-mechanism.mjs",
+   "scripts/slider-crank.mjs",
+   "assets/slider-crank/controls.js"
+  ],
+  "tests": [
+   "scripts/test_slider_crank.mjs"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "telemetry-anomalies": {
+  "description": "Detect and evaluate anomalies in multichannel sensor telemetry, such as vehicle, machine or fleet temperatures, pressures and speeds. Use to pick a method, calibrate alarms to a session budget, and score events against labels. Not for data-contract checks (telemetry-contract), or validation splits (temporal-validation).",
+  "description_chars": 321,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The bundled tools need Python 3.10+ and only its standard library. They read local CSV and JSON files, write JSON to stdout, and run offline. Optional libraries (ruptures, STUMPY, Beam) or BigQuery are the user's choice and their own install, cost and data-access decision; this skill installs nothing.",
+  "packs": [
+   "data"
+  ],
+  "companions": [
+   "telemetry-contract"
+  ],
+  "in_catalog_md": true,
+  "skill_md_lines": 96,
+  "skill_md_tokens_est": 1644,
+  "bundle_files": 12,
+  "bundle_text_tokens_est": 15801,
+  "scripts": [
+   "scripts/telemetry_core.py",
+   "scripts/calibrate.py",
+   "scripts/detect.py",
+   "scripts/score.py"
+  ],
+  "tests": [
+   "scripts/test_telemetry.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "telemetry-contract": {
+  "description": "Check a sensor or telemetry dataset against a declared data contract before analysis or modeling. Use to catch unit and scale errors, saturated or missing readings, sample-rate drift, gaps, bad timestamps and ingest lag. Not for faults in valid data (use telemetry-anomalies) or validation splits (use temporal-validation).",
+  "description_chars": 323,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Scripts need Python 3.10+ and only its standard library. They run offline on local JSON and CSV files and write JSON to stdout. No network, package install or credentials. Pipeline enforcement notes are optional references for tools the project already uses.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 90,
+  "skill_md_tokens_est": 1477,
+  "bundle_files": 10,
+  "bundle_text_tokens_est": 11162,
+  "scripts": [
+   "scripts/check_contract.py",
+   "scripts/infer_contract.py"
+  ],
+  "tests": [
+   "scripts/test_telemetry_contract.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "temporal-validation": {
+  "description": "Plan and audit validation for models on time-ordered or grouped data (sessions, events) with rolling-origin folds, purge, embargo, lookahead, group and label-window leaks, naive baselines. Not for comparing models on shared folds (compare-experiments), disputed totals (reconcile-metric), sensor checks (telemetry-contract) or anomalies (telemetry-anomalies).",
+  "description_chars": 359,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "The planner, auditor and baseline scorer need Python 3.10+ and only its standard library. They read local CSV and JSON files and write JSON to stdout. No network, provider, database or installation is required. Model training and feature pipelines stay in the project's own tools.",
+  "packs": [
+   "data"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 115,
+  "skill_md_tokens_est": 1647,
+  "bundle_files": 13,
+  "bundle_text_tokens_est": 13322,
+  "scripts": [
+   "scripts/temporal.py",
+   "scripts/baseline.py"
+  ],
+  "tests": [
+   "scripts/test_temporal.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "thumbnail-production": {
+  "description": "Create or revise YouTube thumbnails, LinkedIn video covers, and social post images from a film brief, script, or existing video. Research concepts, use cleared photos or generated artwork, and deliver checked platform exports. Use motion-film for video production.",
+  "description_chars": 264,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Needs an available image-generation or composition tool to produce images. Research needs browsing; photo inputs must be supplied or authorized for the task. Without required tools, deliver the brief and state which images or checks remain blocked.",
+  "packs": [
+   "film-and-content"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 121,
+  "skill_md_tokens_est": 2109,
+  "bundle_files": 1,
+  "bundle_text_tokens_est": 2109,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "to-spec": {
+  "description": "Synthesize the current conversation into an implementation spec without another interview. Publish to the identified issue tracker when the user authorizes it, or deliver a complete local draft.",
+  "description_chars": 194,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses the current conversation and available repository source. A tracker connector or CLI is optional and used only for an authorized publication. Without one, deliver the complete local draft and identify any missing source or tracker evidence.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 121,
+  "skill_md_tokens_est": 1794,
+  "bundle_files": 5,
+  "bundle_text_tokens_est": 3666,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "tune-tests": {
+  "description": "Audit, prune, or speed up a test suite without losing failure detection. Audit scores tests without edits; speed makes measured behavior-preserving speedups; prune gates live-code test removals on approval while allowing cleanup of tests covering only deleted dead code. Use when a suite is slow, flaky, bloated, or due for review.",
+  "description_chars": 331,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Uses the destination repository's existing test runner and measurement tools. Read runner setup and side effects before execution; no dependency or service installation is implied. Missing timing, coverage or mutation evidence remains unavailable or unrun, rather than an inferred pass.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 128,
+  "skill_md_tokens_est": 1791,
+  "bundle_files": 4,
+  "bundle_text_tokens_est": 3549,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/tune-tests/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "ui-motion": {
+  "description": "Fix or diagnose existing application motion: loading continuity, state handoffs, overlay lifecycles, interruptible gestures, or animations that stutter under load, with rendered checks. Preserve tokens and real state. New motion: find-animation-opportunities, then animate; grading a diff: review-animations; videos: motion-film.",
+  "description_chars": 329,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": null,
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 84,
+  "skill_md_tokens_est": 1540,
+  "bundle_files": 6,
+  "bundle_text_tokens_est": 7153,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ },
+ "web-app-design": {
+  "description": "Build or redesign a web app from researched references, or document its existing design language in DESIGN.md. To audit generic or AI-looking UI use deslop-ui; for interaction motion use ui-motion; to make an existing surface fit widths and states use fit-surface.",
+  "description_chars": 264,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Design-reference search and draft briefs use bundled Python 3.10+ scripts with no network dependency. Rendered verification needs the destination's browser rig; without it, report visual acceptance unverified.",
+  "packs": [
+   "design-and-motion"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 151,
+  "skill_md_tokens_est": 2428,
+  "bundle_files": 57,
+  "bundle_text_tokens_est": 72046,
+  "scripts": [
+   "scripts/design_reference.py",
+   "scripts/check-variant-browser.mjs",
+   "scripts/review_variants.py"
+  ],
+  "tests": [
+   "scripts/test_variant_review.py",
+   "scripts/test_design_reference.py"
+  ],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": [
+    "codex-policy-missing skills/web-app-design/agents/openai.yaml:None agents/openai.yaml has no policy.allow_implicit_invocation value"
+   ]
+  }
+ },
+ "write-swift": {
+  "description": "Write or revise Swift code using the target toolchain, platform and language mode. Use for Swift implementation, actor-isolation errors, asynchronous task ownership, cancellation and error handling. Preserve existing application architecture and test frameworks; use platform design guidance for visual interface work.",
+  "description_chars": 318,
+  "budget": 360,
+  "invocation": "automatic",
+  "claude_flag": false,
+  "codex_flag": false,
+  "codex_only": false,
+  "compatibility": "Requires the project's Swift toolchain and build environment for compilation. Package checks can run without Apple UI tools; platform builds and device behavior require their own SDK and runner. Without them, report source-only findings and unrun checks.",
+  "packs": [
+   "engineering"
+  ],
+  "companions": [],
+  "in_catalog_md": true,
+  "skill_md_lines": 74,
+  "skill_md_tokens_est": 1152,
+  "bundle_files": 2,
+  "bundle_text_tokens_est": 2134,
+  "scripts": [],
+  "tests": [],
+  "broken_relative_links": [],
+  "em_dash_lines": 0,
+  "inspector": {
+   "errors": 0,
+   "non_extension_warnings": []
+  }
+ }
+}

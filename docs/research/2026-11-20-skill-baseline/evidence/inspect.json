@@ -1,0 +1,762 @@
+{
+ "acp": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/acp/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 6,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/acp/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "agent-readiness": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "analyze-agent-history": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "animate": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/animate/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "app-verifier": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "audit-ai-code": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "bounded-generative-ui": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/bounded-generative-ui/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "codebase-metrics": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "compare-experiments": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "content-marketing": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "continue-pr": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "create-pr": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/create-pr/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 6,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/create-pr/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "delete-first": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "deslop": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/deslop/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "deslop-ui": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "diagram-design": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "distribution-draft": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 9,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/distribution-draft/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "docs-sync": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/docs-sync/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "encode-correction": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "extract-documents": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "find-animation-opportunities": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/find-animation-opportunities/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "find-bug-variants": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "find-docs": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "fit-surface": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "global-code-review": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/global-code-review/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/global-code-review/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "graph-engineering": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "guided-review": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "harden-skill": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 9,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/harden-skill/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "land-pr": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/land-pr/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "learn-taste": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "loop-engineering": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "monitor-pr": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "motion-film": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "plan-pr-stack": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "polish-animations": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 8,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/polish-animations/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "postgres-investigate": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "reconcile-metric": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "refresh-worktrees": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "repository-cleanup": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "repurpose-long-video": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/repurpose-long-video/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "retro": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "retro-agent-context": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "retro-agent-friction": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "retro-guardrails": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "retro-verification": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "review-animations": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/review-animations/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "review-integration": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 4,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-integration/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 6,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-integration/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "review-pending-changes": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 4,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-pending-changes/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'argument-hint' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-pending-changes/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "review-pr": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-pr/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 6,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-pr/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "review-recent-commits": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 8,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-recent-commits/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "harness-extension",
+    "line": 10,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/review-recent-commits/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "review-source": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "security-audit": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "simplify-code": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "skill-research": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 9,
+    "message": "'disable-model-invocation' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/skill-research/SKILL.md",
+    "severity": "warning"
+   }
+  ]
+ },
+ "social-research": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/social-research/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "state-machine-audit": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "system-anatomy": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "telemetry-anomalies": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "telemetry-contract": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "temporal-validation": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "thumbnail-production": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "to-spec": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "tune-tests": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 2
+  },
+  "findings": [
+   {
+    "code": "harness-extension",
+    "line": 5,
+    "message": "'arguments' is a Claude Code extension; it is not portable Agent Skills metadata",
+    "path": "skills/tune-tests/SKILL.md",
+    "severity": "warning"
+   },
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/tune-tests/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "ui-motion": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ },
+ "web-app-design": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 1
+  },
+  "findings": [
+   {
+    "code": "codex-policy-missing",
+    "line": null,
+    "message": "agents/openai.yaml has no policy.allow_implicit_invocation value",
+    "path": "skills/web-app-design/agents/openai.yaml",
+    "severity": "warning"
+   }
+  ]
+ },
+ "write-swift": {
+  "exit": 0,
+  "summary": {
+   "errors": 0,
+   "warnings": 0
+  },
+  "findings": []
+ }
+}
