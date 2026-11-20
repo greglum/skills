@@ -128,13 +128,15 @@ def _not_null(ws, table, claim, show):
 
 def _accepted_values(ws, table, claim, show):
     col = table.col(claim["column"])
-    accepted = [as_text(v) for v in claim["values"]]
-    marks = ", ".join("?" for _ in accepted) or "NULL"
-    where = "%s IS NOT NULL AND CAST(%s AS TEXT) NOT IN (%s)" % (col, col, marks)
-    bad = ws.scalar("SELECT COUNT(*) FROM %s WHERE %s" % (table.sql, where), accepted)
+    accepted = {as_text(v) for v in claim["values"]}
+    # Compare with the same canonical text on both sides. SQL's CAST(2.0 AS TEXT) is "2.0" while
+    # as_text(2) and as_text(2.0) are both "2", so a native REAL column would fail a true claim.
+    ws.db.create_function("map_data_accepted", 1, lambda value: as_text(value) in accepted, deterministic=True)
+    where = "%s IS NOT NULL AND NOT map_data_accepted(%s)" % (col, col)
+    bad = ws.scalar("SELECT COUNT(*) FROM %s WHERE %s" % (table.sql, where))
     out = _verdict(bad, rows_outside=bad)
     if bad:
-        values = ws.db.execute("SELECT DISTINCT %s FROM %s WHERE %s LIMIT %d" % (col, table.sql, where, EXAMPLES), accepted)
+        values = ws.db.execute("SELECT DISTINCT %s FROM %s WHERE %s LIMIT %d" % (col, table.sql, where, EXAMPLES))
         out["examples"] = [clip(v, show) for (v,) in values]
     return out
 

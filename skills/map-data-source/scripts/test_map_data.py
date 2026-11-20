@@ -213,6 +213,18 @@ class MapDataTests(unittest.TestCase):
         self.assertEqual(column(table(run("survey", path)[1], "t"), "b")["max"], 4)
         self.assertEqual([c["name"] for c in run("keys", path, "--table", "t")[1]["columns"]], ["a", "b"])
 
+    def test_accepted_values_match_native_sqlite_numbers(self):
+        path = self.root / "r.sqlite"
+        db = sqlite3.connect(path)
+        db.execute("CREATE TABLE t (grade REAL, code TEXT)")
+        db.executemany("INSERT INTO t VALUES (?, ?)", [(2.0, "A"), (3.5, "B")])
+        db.commit()
+        db.close()
+        code, report, _ = run("check-claims", self.claims(
+            {"id": "g", "type": "accepted_values", "table": "t", "column": "grade", "values": [2, 3.5]},
+            {"id": "x", "type": "accepted_values", "table": "t", "column": "grade", "values": [2]}), path)
+        self.assertEqual((code, [r["status"] for r in report["results"]]), (1, ["pass", "fail"]))
+
     def sqlite_copy(self):
         path = self.root / "shop.sqlite"
         db = sqlite3.connect(path)

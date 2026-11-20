@@ -106,8 +106,9 @@ row count) in a claims file beside the dictionary. The format is in
 python3 <skill>/scripts/map_data.py check-claims <claims.json> <path>
 ```
 
-A failed claim, a missing table or column, and a `vacuous` claim (a table with no rows, or
-a column with no non-null values) all exit 1. NaN and infinity count as out of range. Rerun after every data refresh and report each claim that no longer holds, with
+A failed claim, a missing table or column, and a `vacuous` claim (any claim except `row_count` on a table
+with no rows, or a `unique`, `accepted_values` or `range` claim on a column with no non-null
+values) all exit 1. `accepted_values` compares canonical text, so a stored 2.0 matches 2. NaN and infinity count as out of range. Rerun after every data refresh and report each claim that no longer holds, with
 its counts. Update the dictionary only after the cause is understood.
 
 ## Finish
