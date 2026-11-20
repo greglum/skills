@@ -27,6 +27,7 @@ of his work. This repository holds the installable bundles and usage documentati
 | Check a rendered film | [motion-film](skills/motion-film/SKILL.md) | Source, playback and export checks using its production tools |
 | Export selected short clips | [repurpose-long-video](skills/repurpose-long-video/SKILL.md) | Local MP4s, caption sidecars and an edit list from supplied timings and crops |
 | Reconcile an extracted corpus | [extract-documents](skills/extract-documents/SKILL.md) | Requested-input coverage, file identities and explicit conversion failures |
+| Check sensor data, find faults or validate time-ordered models | [telemetry-contract](skills/telemetry-contract/SKILL.md), [telemetry-anomalies](skills/telemetry-anomalies/SKILL.md), [temporal-validation](skills/temporal-validation/SKILL.md) | Contract findings, budgeted event-level faults and leakage audits |
 | Turn a conversation into buildable work | [to-spec](skills/to-spec/SKILL.md) | A spec with scope, decisions and acceptance conditions |
 
 Browse the [full catalog](docs/catalog.md) or [workflow map](docs/workflows.md).
@@ -49,8 +50,23 @@ python3 scripts/install.py --only fit-surface,guided-review
 Read the selected skills before running the installer, then inspect the dry-run output
 before installing. Add `--harness claude`, `--harness codex`, `--harness antigravity`,
 or `--harness all` to select harnesses; the default is `both` (Codex and Claude Code).
-Leave out `--only` to install the whole catalog. Use `--only` with Antigravity to keep its
+Leave out `--only` and `--pack` to install the whole catalog. Use `--only` with Antigravity to keep its
 list curated; Codex-only skills get no Claude Code or Antigravity link.
+
+To install a group, use a pack from `packs.json`. `--list-packs` prints each pack and its
+skills. `--pack` takes comma-separated pack names and combines with `--only`:
+
+```bash
+python3 scripts/install.py --list-packs
+python3 scripts/install.py --dry-run --pack engineering,data
+python3 scripts/install.py --pack engineering,data --only fit-surface
+```
+
+An unknown pack name stops the run, changes nothing, and lists the valid packs. Some skills
+need companions: for example, `polish-animations` needs `find-animation-opportunities`,
+`animate` and `review-animations`. When a selected skill's companions are neither selected
+nor installed, the run warns, names them, and prints the `--only` line that adds them. It
+never installs a companion on its own.
 
 The installer creates links into your clone. Keep it in one place. In `~/.agents/skills`
 it archives an identical existing directory before linking. A differing copy there, any
@@ -89,6 +105,7 @@ python3 scripts/install.py --prune-only
 | --- | --- |
 | `Python 3.10 or later is required` | Use a newer installed Python, for example `python3.12 scripts/check.py`. `sh scripts/verify.sh` always runs `python3`, so put the newer one first on your `PATH` for it. |
 | `Node.js 18+ is required` | The full test run and some bundled tools need Node. Use a supported version, or choose skills that do not require it. |
+| `unknown packs: ...` | Nothing was installed. Run `python3 scripts/install.py --list-packs` for the valid names. |
 | `unknown skills: ...` | Nothing was installed. Check the spelling against the [catalog](docs/catalog.md). If a stale link has the same name, that skill has left the catalog; see [update](#update). |
 | `conflict: ... differs from the catalog` | A real file or directory in `~/.agents/skills` differs from this clone's copy. It was left alone; other names in the same run were still installed. It stays a conflict until it matches or moves. To use the catalog version, copy out anything you want and move it elsewhere, then rerun. To keep yours, leave that name out of `--only`. |
 | `conflict: ... is a real file or directory` | Something other than a link occupies that `~/.claude/skills` or `~/.gemini/config/skills` path. It is left alone even when its files match the catalog; only `~/.agents/skills` copies are archived. Handle it the same way. |
@@ -125,7 +142,8 @@ to another service.
 ## What is checked
 
 The catalog validator checks packaging, invocation controls, portable paths, local
-links and that the catalog table agrees with the skills folder. Bundled tools have automated tests. Review a skill's output using
+links, that the catalog table and workflow map agree with the skills folder, and that
+`packs.json` names real skills and places every skill in a pack. Bundled tools have automated tests. Review a skill's output using
 the destination project's own tests, browser checks and release gates.
 
 From the clone's root, run `sh scripts/verify.sh` for the automated checks. See

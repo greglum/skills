@@ -1,0 +1,94 @@
+{
+  "note": "Install groups for scripts/install.py --pack. A skill may sit in several packs; every catalog skill sits in at least one. companions lists the skills a skill needs or works best with; the installer warns when they are missing and installs nothing extra. scripts/check.py validates this file.",
+  "packs": {
+    "engineering": [
+      "app-verifier",
+      "audit-ai-code",
+      "codebase-metrics",
+      "delete-first",
+      "deslop",
+      "diagram-design",
+      "docs-sync",
+      "find-bug-variants",
+      "find-docs",
+      "global-code-review",
+      "graph-engineering",
+      "guided-review",
+      "loop-engineering",
+      "postgres-investigate",
+      "review-integration",
+      "review-pending-changes",
+      "review-pr",
+      "review-recent-commits",
+      "review-source",
+      "security-audit",
+      "simplify-code",
+      "state-machine-audit",
+      "system-anatomy",
+      "to-spec",
+      "tune-tests",
+      "write-swift"
+    ],
+    "git-and-pr": [
+      "acp",
+      "continue-pr",
+      "create-pr",
+      "guided-review",
+      "land-pr",
+      "monitor-pr",
+      "plan-pr-stack",
+      "refresh-worktrees",
+      "repository-cleanup",
+      "review-pr"
+    ],
+    "agent-meta": [
+      "agent-readiness",
+      "analyze-agent-history",
+      "app-verifier",
+      "encode-correction",
+      "harden-skill",
+      "learn-taste",
+      "retro",
+      "retro-agent-context",
+      "retro-agent-friction",
+      "retro-guardrails",
+      "retro-verification",
+      "skill-research"
+    ],
+    "design-and-motion": [
+      "animate",
+      "bounded-generative-ui",
+      "deslop-ui",
+      "find-animation-opportunities",
+      "fit-surface",
+      "polish-animations",
+      "review-animations",
+      "ui-motion",
+      "web-app-design"
+    ],
+    "film-and-content": [
+      "content-marketing",
+      "deslop",
+      "distribution-draft",
+      "motion-film",
+      "repurpose-long-video",
+      "social-research",
+      "thumbnail-production"
+    ],
+    "data": [
+      "compare-experiments",
+      "extract-documents",
+      "postgres-investigate",
+      "reconcile-metric",
+      "telemetry-anomalies",
+      "telemetry-contract",
+      "temporal-validation"
+    ]
+  },
+  "companions": {
+    "distribution-draft": ["deslop"],
+    "polish-animations": ["find-animation-opportunities", "animate", "review-animations"],
+    "retro": ["retro-guardrails", "retro-verification", "retro-agent-context", "retro-agent-friction"],
+    "telemetry-anomalies": ["telemetry-contract"]
+  }
+}

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from install import REPO, link_agents, same_tree
+from install import REPO, link_agents, load_packs, same_tree
 
 
 class InstallChecks(unittest.TestCase):
@@ -83,6 +83,38 @@ class InstallChecks(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("to-spec", result.stdout)
 
+    def test_packs_expand_combine_and_list(self):
+        packs = load_packs()["packs"]
+        listed = self.run_install("--list-packs")
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        for name, skills in packs.items():
+            self.assertIn(f"{len(skills):>3} skills", next(l for l in listed.stdout.splitlines() if l.startswith(name)))
+        result = self.run_install("--dry-run", "--pack", "data", "--only", "find-docs")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"\n{len(packs['data']) + 1} skills,", result.stdout)
+        for skill in [*packs["data"], "find-docs"]:
+            self.assertIn(f"{skill} ", result.stdout)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_unknown_or_empty_pack_changes_nothing(self):
+        for value, message in (("data,no-such-pack", "Valid packs: "), ("data,", "none empty")):
+            with self.subTest(value=value):
+                result = self.run_install("--pack", value)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(message, result.stderr)
+                self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_missing_companions_warn_without_installing(self):
+        result = self.run_install("--only", "retro,retro-guardrails")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("warning: retro works with retro-verification, retro-agent-context, retro-agent-friction", result.stdout)
+        self.assertIn("--only retro-agent-context,retro-agent-friction,retro-verification", result.stdout)
+        self.assertFalse((self.home / ".agents/skills/retro-verification").exists())
+        later = self.run_install("--only", "retro-agent-context,retro-agent-friction,retro-verification")
+        self.assertNotIn("warning:", later.stdout)
+        again = self.run_install("--only", "retro")  # Companions are installed now.
+        self.assertNotIn("warning:", again.stdout)
+
     def test_prune_only_installs_nothing(self):
         agents = self.home / ".agents/skills"
         agents.mkdir(parents=True)
@@ -94,6 +126,7 @@ class InstallChecks(unittest.TestCase):
         self.assertEqual(self.run_install("--prune-only").returncode, 0)
         self.assertEqual(list(agents.iterdir()), [])
         self.assertEqual(self.run_install("--prune-only", "--only", "find-docs").returncode, 2)
+        self.assertEqual(self.run_install("--prune-only", "--pack", "data").returncode, 2)
 
     def test_same_tree_needs_matching_kinds_but_ignores_caches(self):
         source = REPO / "skills/fit-surface"

@@ -22,12 +22,22 @@ is not a measured speed, cost or selection improvement. Record the evidence and 
 ## Write the procedure
 
 - Put the job and its distinct use cases in `description`. Selection guidance hidden in the
-  body arrives too late. Keep descriptions within the catalog's 360-character automatic or
+  body arrives too late. Spend the remaining characters on the closest confusable sibling:
+  say what the skill is not for and name that sibling. Wrong selection between near
+  neighbors costs more than a longer listing. Keep descriptions within the catalog's 360-character automatic or
   600-character explicit-only budget; passing the budget does not prove native selection.
 - Use ordered steps, concrete decisions and a checkable finish. Preserve a material finding
   as soon as it is known; a staged output format must not delay its disclosure.
 - Keep the execution path in `SKILL.md`. Load long rubrics, variants and schemas from linked
   `references/` only when needed. Put repeatable operations in `scripts/`.
+- Ship what a capable model cannot regenerate on demand: a checker, a simulator, a fixture
+  that must fail on the defect, or a fixed evaluator. A tour of a library's API is usually a
+  no-op. Prove each script with a planted-defect fixture its tests catch.
+- Keep version-specific facts (product names, function limits, library versions, rule
+  values) in a dated reference with the observation date, the version checked and a recheck
+  trigger, not in the `SKILL.md` body.
+- A rule that must hold on every task belongs in a hook or always-loaded instructions, not a
+  skill that may not be selected.
 - Keep each rule in one owner. Move a skipped instruction to the step that needs it instead
   of duplicating it. Before adding a rule, confirm the skill loaded and the rule was reached.
 - Use examples to explain the symptom and the evidence that exposes it. Keep incident history
@@ -72,6 +82,21 @@ inference begins. Explicit-only workflows must remain explicitly invoked.
 This catalog targets Claude Code and Codex. Other upload formats may accept fewer frontmatter
 fields and may not preserve invocation controls. Validate a separately packaged copy against
 its destination before distributing it; do not silently weaken an explicit-only contract.
+
+## Compose skills
+
+- Prefer several single-job skills to one broad skill, and prune near-duplicates before adding
+  more. Do not mix an automatic mode and an explicit-only mode in one automatic skill.
+- An orchestrator or router owns no evidence. It names its children by heading anchor, not
+  step number, and never needs to invoke an explicit-only skill; it tells the user to run one.
+- List companion skills in `packs.json` under `companions`. Each bundle still works installed
+  alone: at the step that uses a companion, it checks that the companion is available, and
+  otherwise names it and reports that step as not run.
+- A handoff is two-sided: the sender names the receiving skill and the receiver names the
+  input it accepts (source revision, artifact path, finding ID, evidence, unresolved items).
+- Add every new skill to at least one pack in `packs.json`, so a device can install a subset.
+- Register a file copied across bundles in the shared-copy test. The test also fails when two
+  same-named files look like a copy that has drifted; make them match or rename one.
 
 ## Evaluating
 

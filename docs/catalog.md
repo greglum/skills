@@ -68,6 +68,9 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`social-research`](../skills/social-research/SKILL.md) | Research public posts and comments for outliers and source-backed audience questions. | Automatic |
 | [`state-machine-audit`](../skills/state-machine-audit/SKILL.md) | Trace implicit state, check risky transitions, and draw a source-backed statechart. | Automatic |
 | [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create an interactive anatomy, cutaway, or spatial explanation grounded in source. | Automatic |
+| [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
+| [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
+| [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
 | [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |

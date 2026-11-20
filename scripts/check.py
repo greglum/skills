@@ -16,6 +16,10 @@ Checks, per skills/<name>/SKILL.md:
 - the first table headed `Skill` in docs/catalog.md has exactly one row per catalog skill, each
   linking its name to that skill's SKILL.md. A row starts with a pipe, indented at most three
   spaces. Later tables, fences and HTML comments are not read.
+- docs/workflows.md links every catalog skill as ../skills/<name>/SKILL.md;
+- packs.json, when present, has a `packs` object of non-empty name lists and an optional
+  `companions` object; every name in it is a catalog skill, every catalog skill is in a pack,
+  and each pack holds the companions of its members.
 Explicit-only skills must carry both Claude and Codex invocation controls.
 Reader guides in the repository root, docs/, and docs/examples/ must also have
 working local links and heading anchors. Dated internal research is not a reader guide.
@@ -256,6 +260,51 @@ def check_catalog(root: Path, names: set[str]) -> list[str]:
     return errors + [f"{path}: row for '{n}', which is not a catalog skill" for n in sorted(rows.keys() - names)]
 
 
+def check_workflows(root: Path, names: set[str]) -> list[str]:
+    """Readers browse by workflow, so every skill needs a link there."""
+    path = root / "docs/workflows.md"
+    linked = set(re.findall(r"\.\./skills/([^/)#\s]+)/SKILL\.md", path.read_text())) if path.is_file() else set()
+    return [f"{path}: no link to ../skills/{n}/SKILL.md" for n in sorted(names - linked)]
+
+
+def check_packs(root: Path, names: set[str]) -> list[str]:
+    """packs.json drives install.py --pack and its companion warnings."""
+    path = root / "packs.json"
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        return [f"{path}: invalid JSON: {error}"]
+    if not isinstance(data, dict):
+        return [f"{path}: top level must be an object"]
+    errors = [f"{path}: unknown key '{k}'" for k in sorted(data.keys() - {"note", "packs", "companions"})]
+    groups = {}
+    for key in ("packs", "companions"):
+        value = data.get(key, {} if key == "companions" else None)
+        ok = isinstance(value, dict) and all(
+            isinstance(v, list) and v and all(isinstance(s, str) for s in v) for v in value.values())
+        if not ok:
+            errors.append(f"{path}: '{key}' must map names to non-empty lists of skill names")
+            value = {}
+        groups[key] = value
+    packs, companions = groups["packs"], groups["companions"]
+    for pack, skills in packs.items():
+        if not NAME_RE.match(pack):
+            errors.append(f"{path}: pack name '{pack}' must be lowercase hyphen-case")
+        errors += [f"{path}: pack '{pack}' lists '{s}' more than once" for s, c in sorted(Counter(skills).items()) if c > 1]
+        errors += [f"{path}: pack '{pack}' lists '{s}', which is not a catalog skill" for s in sorted(set(skills) - names)]
+        for skill in sorted(set(skills) & companions.keys()):
+            errors += [f"{path}: pack '{pack}' has '{skill}' but not its companion '{c}'"
+                       for c in companions[skill] if c not in skills]
+    for skill, needed in sorted(companions.items()):
+        errors += [f"{path}: companions name '{s}', which is not a catalog skill"
+                   for s in [skill, *needed] if s not in names]
+    if "packs" in data and isinstance(data["packs"], dict):
+        errors += [f"{path}: '{n}' is in no pack" for n in sorted(names - set().union(set(), *packs.values()))]
+    return errors
+
+
 def only_leftovers(path: Path) -> bool:
     """A folder a pull emptied of tracked files: nothing left but caches, Finder files or empty folders."""
     return all("__pycache__" in f.relative_to(path).parts or f.name == ".DS_Store"
@@ -264,7 +313,9 @@ def only_leftovers(path: Path) -> bool:
 
 def main() -> int:
     skills = sorted(p for p in (REPO / "skills").iterdir() if p.is_dir() and not only_leftovers(p))
-    errors = check_reader_links() + check_catalog(REPO, {p.name for p in skills})
+    catalog = {p.name for p in skills}
+    errors = check_reader_links() + check_catalog(REPO, catalog)
+    errors += check_workflows(REPO, catalog) + check_packs(REPO, catalog)
     for skill in skills:
         if not (skill / "SKILL.md").is_file():
             errors.append(f"{skill}: no SKILL.md")

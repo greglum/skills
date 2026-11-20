@@ -7,7 +7,8 @@ question, not an endorsement.
 
 ## 1. Bind scope and read the sources
 
-Read the destination repository's instructions and relevant existing skills. Consult its
+Resolve the destination and isolate the checkout as in step 1 of the main workflow. Read the
+destination repository's instructions and relevant existing skills. Consult its
 authoring/curation guidance and workflow map when present. Record the base revision and unrelated dirty files. Discover
 current owners before proposing new ones. If the target is ambiguous, investigate the current
 catalog first and ask only when the remaining choice affects where edits belong.
@@ -41,7 +42,8 @@ Use web search beyond the supplied links. Search for supporting evidence and for
 counterexamples, failures, or contrary findings for each claim that could change a procedure.
 Prefer original research, official specifications/docs, and inspectable implementation or
 evaluation artifacts. Use exact version-matched documentation for API or CLI claims; use
-Context7 where required by the destination's instructions. Compare proposed principles with
+Context7 where required by the destination's instructions, and check that what it returns is
+documentation, not an issue thread or internal plan. Compare proposed principles with
 the evidence and mechanisms behind them, rather than treating familiar slogans as proof.
 
 Trace sources back to their origin. Reposts, vendor claims, and articles citing the same
@@ -107,7 +109,8 @@ using [report upkeep](report.md). Include source coverage, claim verdicts, indep
 evidence, dispositions, changed owners, source identity, license limits, and recheck triggers.
 For web pages without immutable revisions, record URL, title/author, publication date when
 available, observation date, and a precise section or timestamp. Keep this run's findings in
-the report; only reusable procedures belong in skill bodies.
+the report; only reusable procedures belong in skill bodies. Apply the lessons-ledger and
+promotion rule in step 6 of the main workflow.
 
 Finish with the verdict on each seed's usefulness, applied changes, retained/rejected lessons,
 report path, and checks labeled PASS, FAIL, UNAVAILABLE, or NOT RUN. Identify material missing

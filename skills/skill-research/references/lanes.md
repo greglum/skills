@@ -5,14 +5,19 @@
 - **Recency** comes from commit history, changelog entries, and dated posts. Stars, install
   counts, leaderboards, and push timestamps are discovery leads only.
 - **Pin** every source to a commit SHA or tag with its date. An installer folder hash is a Git
-  tree hash; find the commit whose `git rev-parse <commit>:<folder>` equals it.
+  tree hash and a file hash is a blob hash; neither is a commit. Find the commit whose
+  `git rev-parse <commit>:<path>` equals it.
 - **License** is read at that revision. Public access is not permission to copy. Restate ideas in
   your own words; never paste upstream prose or code into a skill.
 - **Read cheaply.** Prefer `gh api` reads of commits and contents, or blobless clones
   (`git clone --filter=blob:none`) in a scratch directory with selected `git show` reads. Never
-  run upstream scripts, hooks, or installers.
+  run upstream scripts, hooks, or installers. List the pinned tree before reading files; a
+  guessed path's 404 proves only that the path is absent. Cap each read, save long responses
+  to scratch, and reread any clipped range before relying on it.
 - **Blocked hosts.** When a host or API refuses, say so, use search excerpts only as secondary
-  evidence, and mark the claim unverified until a primary source confirms it.
+  evidence, and mark the claim unverified until a primary source confirms it. A sandbox DNS,
+  TLS or network refusal is a route restriction, not a dead host: try the available connector,
+  fetch tool or an approved read before calling the source unavailable.
 - **Privacy.** Search queries and fetches carry only public, generic terms: no repository
   content, private names, paths, or URLs.
 - **Capability check.** For tools and artifacts, return source/local implementation evidence
@@ -29,6 +34,18 @@ own words, candidate target skill and the line that would change, likely no-op o
 confidence); the sources checked with no change; and what it could not confirm and where it
 looked. Give a word cap and a finish line, for example "every registry author is listed as
 changed or unchanged".
+
+## Lane presets
+
+- **Catalog sweep** (default without URLs): the four lane briefs below.
+- **New domain** (the catalog has no owner for the area): skip known authors. Run vendor
+  skills, community skills, domain methods (papers, rules, open data), and current tool
+  versions, plus history. Start a registry section for the domain.
+- **Topic lanes**: split by subject when one question per lane stays self-contained. Each
+  topic lane still returns the format above and names its finish line.
+- **Catalog structure** (only when the user asks to reconsider structure): one read-only
+  lane audits overlap, granularity, orchestration, discovery cost and packaging across every
+  skill, with file and line evidence and a proposal per finding.
 
 ## Lane briefs
 
@@ -48,5 +65,5 @@ Run the lanes the focus selects. Each brief is one self-contained question.
    consequence for the authoring guide, the checker, or a specific skill. Finish line: each
    platform marked changed, with items, or unchanged since the recorded version.
 4. **History.** Read the catalog's past round reports for process lessons, failures, and open
-   recheck items, with file and line evidence. It runs by default; it can be short when the
-   previous report's process lessons are already in this skill.
+   recheck items, with file and line evidence. It runs by default. Read the lessons ledger
+   when one exists, so repeats across non-adjacent rounds count.

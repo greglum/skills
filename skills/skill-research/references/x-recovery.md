@@ -93,7 +93,8 @@ recommendations and profile navigation. Media requires its own inspection/playba
 
 Inventory every substantive outbound link from the recovered body, including shortened links,
 Article entities and evidence-bearing quoted posts. Resolve the actual destination and record
-both URLs. Read the linked repository, paper, release/license or other evidence required for
+both URLs. An embed's shortlink can point at the quoted post, so reconcile the embed's link
+list with the page's before counting coverage. Read the linked repository, paper, release/license or other evidence required for
 the consequential claims. Do not evaluate a supplied repository as though it must be the
 repository named by the post. Deduplicate shared evidence while retaining each seed's scope.
 Navigation, profiles, promotions and unrelated branches can be deferred with a reason.

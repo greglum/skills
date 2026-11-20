@@ -37,10 +37,12 @@ stated.
 
 Run only the steps that produce each installed focus's signals, as one-off runs that write no state:
 
-- `retro-guardrails`: step 2, the history collector.
-- `retro-verification`: step 2, including its escape tracer; count traced escapes.
-- `retro-agent-context`: steps 2 and 3, without reading diffs.
-- `retro-agent-friction`: step 2, the friction counter.
+- `retro-guardrails`: its "Collect evidence" section, the history collector.
+- `retro-verification`: its "Collect evidence" section, including the escape tracer; count
+  traced escapes.
+- `retro-agent-context`: its "Collect history" and "Measure the context at the head" sections,
+  without reading diffs.
+- `retro-agent-friction`: its "Count friction" section.
 
 Run these collections git-only when the sandbox blocks GitHub or the network, and finish the triage
 before asking for wider access: a denied request can end a non-interactive run and lose it.

@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-20: Racing data science and catalog structure
+
+[Assessment](2026-11-20-racing-data-science.md). Reviewed vendor and community data science
+skills, motorsport strategy and anomaly-detection literature, current Google Cloud and Python
+tool versions, and skill-suite practice. Added three data skills, install packs, a drift check
+for shared files, a lessons ledger and `skill-research` presets.
+
 ## 2026-11-14: Google Agent Skills
 
 [Assessment](2026-11-14-google-agent-skills.md). Reviewed the catalog index and four
