@@ -41,8 +41,11 @@ Read each included file and follow the entry point through callers, shared types
 persistence, response construction, consumers, and relevant tests. For each candidate,
 establish the triggering input or event order, violated invariant, owning layer, and impact.
 Check failure handling, resource lifetime, authorization, data integrity, concurrency,
-compatibility, and performance where the path makes them relevant. A cost mechanism is an
-unmeasured inference until measured. Source accessibility evidence does not prove rendering.
+compatibility, and performance where the path makes them relevant. Check that each test is
+hermetic: it reads only fixtures and inputs it controls, never the developer's checkout or
+machine state such as dependency install times, lockfiles, environment variables, Git state,
+or installed tools. Flag one that does and name the parameter or fixture to pin. A cost
+mechanism is an unmeasured inference until measured. Source accessibility evidence does not prove rendering.
 
 Try to refute the candidate using surrounding guards, framework behavior, tests, and actual
 consumers. A documented API contract does not prove every shipped runtime implements it.

@@ -75,6 +75,8 @@ If new findings appear, return to step 3. Cap the loop at **two** revision cycle
 Read the repository's `AGENTS.md`, build scripts, and test configuration to determine every required gate for the repository and touched layers, and run them on the current head.
 
 - A gate that cannot run (missing toolchain, credentials, or environment) is `unavailable`, never `passed`.
+- A database gate that fails only because the local database is behind the committed schema is `failed`. Report the repository's documented update command. Run it only after the user authorizes that database, and back the database up first. Then rerun the gate.
+- If the base moves before merge, fetch it and recheck step 7, condition 7. Update the branch only when the PR is not mergeable or branch protection requires an up-to-date branch, and only under the user's request to ship, merge or land (see Invocation and authority). Record `git diff <remote>/<base>...HEAD | git patch-id --stable`, then run `git merge <remote>/<base>`. On any conflict, run `git merge --abort` and stop for the user. Push with a plain `git push` and recompute the patch-id against the same fetched ref. If it is unchanged, the latest verdict applies to the new head SHA. If it changed, review the new diff from step 2 and count it as a revision cycle. Rerun every gate on the new head.
 - A pre-commit hook failure on any commit made in step 1 or step 4 is a blocking gate failure.
 - Never downgrade a failing or unavailable gate to a warning.
 
