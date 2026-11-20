@@ -10,8 +10,8 @@ question, not an endorsement.
 Resolve the destination and isolate the checkout as in step 1 of the main workflow. Read the
 destination repository's instructions and relevant existing skills. Consult its
 authoring/curation guidance and workflow map when present. Record the base revision and unrelated dirty files. Discover
-current owners before proposing new ones. If the target is ambiguous, investigate the current
-catalog first and ask only when the remaining choice affects where edits belong.
+current owners before proposing new ones. If the owning skill is ambiguous, investigate the
+current catalog first and ask only when the remaining choice affects where edits belong.
 
 Before editing alongside another round or session, bind the single integration owner and
 isolated writer worktrees using [integration ownership](integration-ownership.md). Keep that

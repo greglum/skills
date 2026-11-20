@@ -27,11 +27,12 @@ long lane outputs may add a same-named folder of lane files linked from that rep
 ## Upkeep in the same change
 
 - Before appending to a registry, index or ledger, check its size against the repository's
-  commit gates. When the next row would cross a limit, first move the oldest sections verbatim
-  into a dated archive file as its own move-only change, then append. Commit it only with the
-  authority step 7 requires; otherwise leave it staged as a separate change.
-- Add each process lesson to the lessons ledger with the report citation, or add the new
-  citation to its existing row.
+  commit gates. When the next row would cross a limit, first move the oldest sections or rows
+  verbatim into a dated archive file as its own move-only change, then append. Commit each only
+  with the authority step 7 requires; otherwise report the move and the append as two changes,
+  in that order.
+- When a lessons ledger exists, add each process lesson with the report citation, or add the
+  new citation to its existing row.
 - Add or update one registry row per author reviewed, adopted or not, with the new "last
   reviewed" link and what was drawn on.
 - Add a dated section to the source index that links the report.

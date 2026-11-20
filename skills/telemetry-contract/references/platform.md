@@ -30,8 +30,9 @@ Reported by research lane 2026-11-20, not rechecked. No release-note URL was con
 either claim below; verify against the version in use.
 
 - **polars 2.0** does not guarantee row order after `join` or `group_by`. Sort by sensor time
-  (and by session or car key when present) before any rate, gap or monotonic check, and
-  before export to the local checker. Otherwise the checker reports false regressions.
+  before any rate, gap or monotonic check, and before export to the local checker. When a
+  session or car key is present, export one file per key. Otherwise the checker reports false
+  regressions.
 - **DuckDB 2.0** changed its storage format. Older database files may need an export and
   re-import. Export the checked slice to CSV or Parquet with explicit column types rather
   than relying on a database file across versions.

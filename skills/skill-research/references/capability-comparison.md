@@ -40,7 +40,7 @@ an installation concern into a reason to ignore the capability.
 Within authorized local harvest, implement bounded, justified skill/tooling improvements in the
 owner and exercise the complete path. Larger work or work needing new authority stays a gap
 with a concrete next action and the exact missing decision, access or dependency. Assessment-only
-stays read-only. Installation, providers, billing and publication keep their existing boundaries.
+makes no skill or tooling edits. Installation, providers, billing and publication keep their existing boundaries.
 
 **Ready:** every consequential outcome has a source/local evidence row, a disposition and an
 applied improvement or actionable gap. The final report states functional advantages and the

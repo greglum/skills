@@ -57,8 +57,11 @@ The skill does not collect data, change a live alerting system, or decide operat
 
    ```sh
    python3 <skill>/scripts/score.py events.json labels.json --data session.csv \
-     --baseline-reference reference.csv
+     --baseline-reference reference.csv --tolerance 0.5
    ```
+
+   `--tolerance` widens each label by that many seconds when matching; choose it from the
+   detection delay you can accept and report it.
 
    It reports event precision and recall by range overlap, detection delay, and counts of
    detected, missed and false events, for the detector and for a trivial static-threshold

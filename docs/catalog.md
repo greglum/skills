@@ -40,10 +40,13 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill across supported agent clients. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take committed branch work from ready to merged through review, fixes, gates, and squash-merge. | By name |
+| [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |
 | [`loop-engineering`](../skills/loop-engineering/SKILL.md) | Run bounded improve, review, and verify iterations against fixed acceptance conditions. | Automatic |
+| [`map-data-source`](../skills/map-data-source/SKILL.md) | Survey unfamiliar files or a SQLite database, prove grain and keys, score joins, and write an evidence-backed data dictionary. | Automatic |
 | [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch PR events and independently assess CI, reviews, and readiness. | Automatic |
 | [`motion-film`](../skills/motion-film/SKILL.md) | Create and check films, with rendered, audio, export, and editable-handoff proof. | Automatic |
+| [`onboard-data`](../skills/onboard-data/SKILL.md) | Sequence domain learning and data mapping for a new project, then merge their open questions. | By name |
 | [`plan-pr-stack`](../skills/plan-pr-stack/SKILL.md) | Plan candidate dependency waves from a supplied PR snapshot, without claiming merge readiness. | Automatic |
 | [`polish-animations`](../skills/polish-animations/SKILL.md) | Coordinate the full interface-motion assessment, build, review, and verification loop. | By name |
 | [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Investigate PostgreSQL query, lock, connection, and row-security behavior. | Automatic |

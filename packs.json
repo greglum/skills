@@ -78,6 +78,9 @@
     "data": [
       "compare-experiments",
       "extract-documents",
+      "learn-domain",
+      "map-data-source",
+      "onboard-data",
       "postgres-investigate",
       "reconcile-metric",
       "telemetry-anomalies",
@@ -87,6 +90,7 @@
   },
   "companions": {
     "distribution-draft": ["deslop"],
+    "onboard-data": ["learn-domain", "map-data-source"],
     "polish-animations": ["find-animation-opportunities", "animate", "review-animations"],
     "retro": ["retro-guardrails", "retro-verification", "retro-agent-context", "retro-agent-friction"],
     "telemetry-anomalies": ["telemetry-contract"]

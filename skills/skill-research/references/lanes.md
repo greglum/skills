@@ -4,10 +4,12 @@
 
 - **Recency** comes from commit history, changelog entries, and dated posts. Stars, install
   counts, leaderboards, and push timestamps are discovery leads only.
-- **Pin** every source to a commit SHA or tag with its date. An installer folder hash is a Git
+- **Pin** every repository source to a commit SHA or tag with its date. Identify a paper,
+  dataset, rule or living page by URL, author or publisher, publication and observation dates,
+  and section or version. An installer folder hash is a Git
   tree hash and a file hash is a blob hash; neither is a commit. Find the commit whose
   `git rev-parse <commit>:<path>` equals it.
-- **License** is read at that revision. Public access is not permission to copy. Restate ideas in
+- **License** is read at that revision or on that page. Public access is not permission to copy. Restate ideas in
   your own words; never paste upstream prose or code into a skill.
 - **Read cheaply.** Prefer `gh api` reads of commits and contents, or blobless clones
   (`git clone --filter=blob:none`) in a scratch directory with selected `git show` reads. Never

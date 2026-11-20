@@ -2,6 +2,12 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-20: Hardening and data onboarding
+
+[Assessment](2026-11-20-hardening-and-data-onboarding.md). Hardened the three data skills and
+`skill-research` against no-skill controls, then reviewed existing data-onboarding skills and
+methods. Added `map-data-source`, `learn-domain` and the `onboard-data` orchestrator.
+
 ## 2026-11-20: Racing data science and catalog structure
 
 [Assessment](2026-11-20-racing-data-science.md). Reviewed vendor and community data science

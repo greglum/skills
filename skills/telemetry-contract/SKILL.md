@@ -58,6 +58,8 @@ that runs backwards, and sensor time confused with ingest time.
    - `saturated`, `zero_outside_range` and `out_of_range` bias peaks, means and model targets.
      Keep them out of physical statistics unless the contract says otherwise.
    - `contract_not_confirmed` and `unit_undeclared` mean the result is provisional.
+   - `channel_absent`, `no_data_rows`, `no_valid_samples` and `time_unparseable` mean part of
+     the contract was not checked. Report that part as unchecked, never as passing.
 
    Never fix data silently. Report first. When cleaning is approved, keep the raw file
    unchanged, write the cleaned data separately, and record the rows changed or dropped per

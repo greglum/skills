@@ -1,6 +1,6 @@
 ---
 name: temporal-validation
-description: Plan and audit validation for models on time-ordered or grouped data such as sessions or events. Covers rolling-origin folds, purge, embargo, lookahead, group and label-window leaks, naive baselines. Not for paired runs (compare-experiments), disputed totals (reconcile-metric), sensor checks (telemetry-contract) or anomaly detectors (telemetry-anomalies).
+description: Plan and audit validation for models on time-ordered or grouped data (sessions, events) with rolling-origin folds, purge, embargo, lookahead, group and label-window leaks, naive baselines. Not for comparing models on shared folds (compare-experiments), disputed totals (reconcile-metric), sensor checks (telemetry-contract) or anomalies (telemetry-anomalies).
 compatibility: The planner, auditor and baseline scorer need Python 3.10+ and only its standard library. They read local CSV and JSON files and write JSON to stdout. No network, provider, database or installation is required. Model training and feature pipelines stay in the project's own tools.
 ---
 
