@@ -1,5 +1,8 @@
 # IaC teardown checklist
 
+Observed 2026-11-21. Provider resource names, validation record formats, and Terraform/OpenTofu
+CLI flags change over time; verify against active provider versions before applying.
+
 Use these patterns when `scripts/preflight_tf.py` flags hazards in a Terraform or OpenTofu stack.
 
 ## 1. Unapplied `import` blocks in a retiring stack

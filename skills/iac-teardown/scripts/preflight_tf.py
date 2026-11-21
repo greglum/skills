@@ -18,13 +18,14 @@ import sys
 
 TOP_RESOURCE_RE = re.compile(r'(resource|data)\s+"([^"]+)"\s+"([^"]+)"\s*\{')
 TOP_IMPORT_RE = re.compile(r'import\s*\{')
-HEREDOC_RE = re.compile(r'<<-?([A-Za-z_][A-Za-z0-9_]*)[ \t]*\r?\n')
-IMPORT_TO_RE = re.compile(r'\bto\s*=\s*([^\s#/{}]+)')
+HEREDOC_RE = re.compile(r'<<-?([A-Za-z_][A-Za-z0-9_-]*)[ \t]*\r?\n')
+IMPORT_TO_RE = re.compile(r'\bto\s*=\s*((?:[^\s#/{}"\[]+|\[(?:"(?:\\.|[^"\\])*"|[^\]])*\])+)')
 LIFECYCLE_LOCK_RE = re.compile(r'\b(prevent_destroy|skip_destroy)\s*=\s*true\b')
 DEL_PROT_RE = re.compile(
     r'\b(deletion_protection(?:_enabled)?)\s*=\s*(?:true|"ACTIVE")'
 )
-DNS_TYPES = frozenset({'aws_route53_record', 'google_dns_record_set', 'cloudflare_record'})
+DNS_ZONE_TYPES = frozenset({'aws_route53_zone', 'google_dns_managed_zone'})
+DNS_TYPES = frozenset({'aws_route53_record', 'google_dns_record_set', 'cloudflare_record', 'cloudflare_dns_record'}) | DNS_ZONE_TYPES
 HIGH_DNS_RE = re.compile(
     r'(?:^|[^A-Za-z0-9])(?:MX|CAA|TXT|SPF|DKIM|DMARC|validation|site_apex|site_www)(?:$|[^A-Za-z0-9])'
     r'|_dmarc|v=spf1|_domainkey|acm-validations',
@@ -60,6 +61,12 @@ def strip_hcl_comments(text: str) -> str:
             out.append(ch)
             i += 1
             continue
+        if ch == '<' and i + 1 < n and text[i + 1] == '<':
+            after_hd = _consume_heredoc(text, i)
+            if after_hd is not None:
+                out.append(text[i:after_hd])
+                i = after_hd
+                continue
         if ch == '#' or (ch == '/' and i + 1 < n and text[i + 1] == '/'):
             while i < n and text[i] != '\n':
                 out.append(' ')
@@ -160,7 +167,7 @@ def extract_top_blocks(stripped: str) -> list[dict]:
             if after_hd is not None:
                 i = after_hd
                 continue
-        if i == 0 or stripped[i - 1].isspace():
+        if i == 0 or not (stripped[i - 1].isalnum() or stripped[i - 1] == '_'):
             res_match = TOP_RESOURCE_RE.match(stripped, i)
             if res_match:
                 brace_idx = res_match.end() - 1
@@ -240,7 +247,7 @@ def scan_tf_file(path: Path, display: str, state_addrs: set[str] | None) -> list
             continue
 
         if rtype in DNS_TYPES:
-            is_high = bool(HIGH_DNS_RE.search(rname) or HIGH_DNS_RE.search(body))
+            is_high = rtype in DNS_ZONE_TYPES or bool(HIGH_DNS_RE.search(rname) or HIGH_DNS_RE.search(body))
             findings.append({
                 'rule': 'shared_dns_or_email_record',
                 'severity': 'high' if is_high else 'medium',
@@ -311,7 +318,7 @@ def scan_plan_json(plan_path: Path) -> list[dict]:
         actions = [str(a) for a in (change.get('actions') or [])]
         if 'delete' in actions and 'create' not in actions:
             has_delete = True
-        if actions == ['update'] or set(actions) == {'delete', 'create'}:
+        if actions in (['update'], ['create']) or set(actions) == {'delete', 'create'}:
             updates_and_replaces.append((addr, actions))
 
         rtype = str(rc.get('type') or '')
@@ -355,8 +362,10 @@ def collect_tf_files(targets: list[str]) -> list[tuple[Path, str]]:
         if not p.exists():
             raise FileNotFoundError(f'Path does not exist: {raw}')
         if p.is_file():
+            if p.suffix != '.tf':
+                raise ValueError(f'Not a .tf file: {raw}')
             resolved = p.resolve()
-            if resolved not in seen and p.suffix == '.tf':
+            if resolved not in seen:
                 seen.add(resolved)
                 found.append((resolved, p.name))
         elif p.is_dir():

@@ -190,6 +190,87 @@ class PreflightTfTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn('does not exist', proc.stderr)
 
+    def test_non_tf_explicit_file_exits_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            txt = Path(tmp) / 'notes.txt'
+            txt.write_text('not terraform', encoding='utf-8')
+            proc, _ = self.run_cli(str(txt))
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn('.tf', proc.stderr)
+
+    def test_heredoc_with_unquoted_comment_or_quote_preserves_following_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tf_dir = Path(tmp)
+            tf_file = tf_dir / 'heredoc.tf'
+            tf_file.write_text(
+                'locals {\n'
+                '  script = <<-EOF\n'
+                '    /* unclosed comment in heredoc\n'
+                '    echo "unclosed quote\n'
+                '  EOF\n'
+                '}resource "aws_s3_bucket" "locked" {\n'
+                '  bucket = "locked-bucket"\n'
+                '  lifecycle {\n'
+                '    prevent_destroy = true\n'
+                '  }\n'
+                '}\n'
+                'resource "aws_route53_zone" "main" {\n'
+                '  name = "example.com"\n'
+                '}\n'
+                'resource "cloudflare_dns_record" "web" {\n'
+                '  zone_id = "z1"\n'
+                '  name    = "www"\n'
+                '  type    = "CNAME"\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            proc, report = self.run_cli(str(tf_file))
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(report['counts'].get('lifecycle_lock'), 1)
+            self.assertEqual(report['counts'].get('versioned_or_nonempty_store'), 1)
+            self.assertEqual(report['counts'].get('shared_dns_or_email_record'), 2)
+            lock = next(f for f in report['findings'] if f['rule'] == 'lifecycle_lock')
+            self.assertEqual(lock['line'], 9)
+            zone = next(f for f in report['findings'] if f['address'] == 'aws_route53_zone.main')
+            self.assertEqual(zone['severity'], 'high')
+
+    def test_quoted_map_key_import_matches_state_and_plan_create_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tf_dir = Path(tmp)
+            (tf_dir / 'imports.tf').write_text(
+                'import {\n'
+                '  to = aws_ssm_parameter.cfg["/prod/key"]\n'
+                '  id = "/prod/key"\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            state_file = tf_dir / 'state.txt'
+            state_file.write_text('aws_ssm_parameter.cfg["/prod/key"]\n', encoding='utf-8')
+            plan = tf_dir / 'plan.json'
+            plan.write_text(json.dumps({
+                'resource_changes': [
+                    {
+                        'address': 'aws_s3_bucket.old',
+                        'type': 'aws_s3_bucket',
+                        'change': {'actions': ['delete'], 'before': {}, 'after': None},
+                    },
+                    {
+                        'address': 'aws_ssm_parameter.new_drift',
+                        'type': 'aws_ssm_parameter',
+                        'change': {'actions': ['create'], 'before': None, 'after': {}},
+                    },
+                ],
+            }), encoding='utf-8')
+            proc, report = self.run_cli(
+                str(tf_dir), '--state-list', str(state_file), '--plan-json', str(plan)
+            )
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(report['counts'].get('stale_import_block'), 1)
+            self.assertIsNone(report['counts'].get('unapplied_import_block'))
+            stale = next(f for f in report['findings'] if f['rule'] == 'stale_import_block')
+            self.assertEqual(stale['address'], 'aws_ssm_parameter.cfg["/prod/key"]')
+            self.assertEqual(report['counts'].get('plan_unexpected_drift'), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

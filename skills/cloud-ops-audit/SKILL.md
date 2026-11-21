@@ -26,6 +26,9 @@ Read the repository's agent, infrastructure, runbook, and cost-guard instruction
   export cloud admin credentials into build or test shells.
 - Note per-call billing API charges (for example AWS Cost Explorer API calls) and batch reads
   rather than polling repeatedly.
+- When `aws` or `gcloud` CLI access, billing APIs, or account permissions fail, are denied, or
+  return partial data, continue the static IaC and doc audit, report each failed or unavailable
+  live check separately, and never infer live spend or alarm state from missing calls.
 
 Done when project scope, sibling exclusions, and credential boundaries are established.
 

@@ -45,8 +45,11 @@ python3 scripts/preflight_tf.py /path/to/tf-dir
 ```
 
 `preflight_tf.py` emits JSON and exits `0` when clean, `2` when teardown hazards are found, or
-`1` on invalid arguments or unreadable inputs. When live read-only inspection is authorized, capture `terraform state list` to a private temp
-file outside the repo and pass `--state-list <file>`. Load
+`1` on invalid arguments or unreadable inputs. If `preflight_tf.py` exits `1`, stop and resolve
+the input error before continuing. When live read-only inspection is authorized, capture `terraform state list` to a private temp
+file outside the repo and pass `--state-list <file>`. If `terraform` or `tofu` or cloud
+credentials are unavailable, run static preflight only, mark live state and plan checks
+unavailable, and stop before any state mutation or apply step. Load
 [the teardown checklist](references/teardown-checklist.md) to classify and stage every finding:
 
 - **Unapplied or stale `import` blocks:** strip unapplied production `import` blocks from retiring
