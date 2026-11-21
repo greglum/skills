@@ -90,6 +90,7 @@
     ]
   },
   "companions": {
+    "delete-first": ["simplify-code"],
     "distribution-draft": ["deslop"],
     "learn-domain": ["extract-documents"],
     "onboard-data": ["learn-domain", "map-data-source"],

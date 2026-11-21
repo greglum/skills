@@ -16,7 +16,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
-| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code for recurring AI-authoring defects and fix confirmed issues when requested. | Automatic |
+| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Build and verify model-selected layouts that preserve app-owned facts and evidence. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Measure codebase or task/harness quality against a fixed profile with source evidence. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
@@ -24,7 +24,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive code comments, move decisions into ADRs, draft excuse issues, and set up a comment-ban ratchet. | By name |
-| [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers on request, using blind refutation; whole-repo sweeps need an explicit or scheduled request. | Automatic |
+| [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
 | [`deslop`](../skills/deslop/SKILL.md) | Edit prose and interface copy for AI writing patterns while preserving meaning. | Automatic |
 | [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
 | [`diagram-design`](../skills/diagram-design/SKILL.md) | Create static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |
@@ -65,9 +65,9 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
 | [`review-pr`](../skills/review-pr/SKILL.md) | Review a committed PR diff for defects, unnecessary complexity, and guideline compliance. | By name, Codex only |
 | [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review selected Git history against repository rules and the current state. | By name, Codex only |
-| [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with conditional runtime checks. | Automatic |
-| [`security-audit`](../skills/security-audit/SKILL.md) | Verify repository security findings and remediate confirmed issues when requested. | Automatic |
-| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports explicitly requested comment-only work. | Automatic |
+| [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with stack-specific source contract references. | Automatic |
+| [`security-audit`](../skills/security-audit/SKILL.md) | Model threats, triage SARIF scanner reports, verify security boundaries, and remediate confirmed findings when requested. | Automatic |
+| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports comment-only audit or cleanup scopes. | Automatic |
 | [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources or research the catalog and apply supported improvements. | By name |
 | [`social-research`](../skills/social-research/SKILL.md) | Research public posts and comments for outliers and source-backed audience questions. | Automatic |
 | [`state-machine-audit`](../skills/state-machine-audit/SKILL.md) | Trace implicit state, check risky transitions, and draw a source-backed statechart. | Automatic |
