@@ -224,7 +224,7 @@ For skill evaluations, the [case and grading protocol](skills/harden-skill/refer
 separates regression protection from capability probes and checks required behavior while
 allowing valid alternative methods.
 
-For linked X sources, the [recovery procedure](skills/skill-research/references/source-intake.md#x-post-and-article-recovery)
+For linked X sources, the [recovery procedure](skills/skill-research/references/url-and-source-intake.md#x-post-and-article-recovery)
 checks other permitted browsers and rendered text when a reader or browser backend fails.
 
 For generated 3D props, the [film mesh checks](skills/motion-film/references/material-3d.md#qualify-an-imported-mesh)

@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 from html.parser import HTMLParser
+import http.client
 import json
 import re
 import urllib.error
@@ -193,7 +194,7 @@ def recover(url, secondary=False):
             record = reader(data, source)
             result["records"].append(record)
             attempt["status"] = "RETRIEVED"
-        except (OSError, ValueError, urllib.error.URLError) as error:
+        except (OSError, ValueError, urllib.error.URLError, http.client.HTTPException) as error:
             attempt["status"] = "FAILED"
             attempt["error"] = str(error)
             if isinstance(error, urllib.error.HTTPError):

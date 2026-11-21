@@ -7,10 +7,10 @@ without editing.
 
 ## Hold the scope
 
-Edit the files the request names and those needed to complete it. Delete or inline only code the
-task already changes, with a check covering its behavior. Except for step 4 of "Measure before
-adding instructions", list other candidates in the report with path and reason, and leave them
-unchanged.
+Apply the named-file edit rule in [SKILL.md](../SKILL.md) (narrow path step 2): delete or inline
+only code the task already changes, with a check covering its behavior. Except for step 4 of
+"Measure before adding instructions", list other candidates in the report with path and reason,
+and leave them unchanged.
 
 Whole-repository cuts, folder moves, and unneeded file splits need a request for that scope. A
 general request to optimize for agents does not supply it.
@@ -71,8 +71,9 @@ only if the task authorizes commits. Otherwise keep the patch and report the sea
 
 ## Enforce a decided architecture rule
 
-Use this when the rule is already agreed and prose alone carries it. For a recurring mistake whose
-cause or rule is still unclear, use `encode-correction` when available.
+Use this only when the invariant is already decided and prose alone carries it (for unclear
+recurring mistakes, follow the `encode-correction` handoff in
+[step 3](../SKILL.md#3-plan-around-existing-owners)).
 
 1. If a type or module boundary can make the violation impossible, do that instead.
 2. Otherwise extend the repository's existing checker or an installed tool. Add no second framework.
@@ -83,7 +84,7 @@ cause or rule is still unclear, use `encode-correction` when available.
    Move shared code to app/services/ or pass the value in from the handler.
    ```
 
-4. Show that each import or syntax form of the violation fails and that the valid tree passes. Fix
+4. Prove bad and valid forms per [step 5](../SKILL.md#5-verify-and-review-the-resulting-tree). Fix
    existing violations at their owner, or record a named baseline. Add no blanket exemption.
 5. Reduce the prose copies to one short statement that names the check.
 6. Prefer a repository check, which every harness and CI can run. A harness hook covers one
