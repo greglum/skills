@@ -50,10 +50,10 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Learn what works for peers and audiences | [social-research](../skills/social-research/SKILL.md) | [content-marketing](../skills/content-marketing/SKILL.md) to plan the next experiment | Each account's gain over its peers with raw numbers, audience claims quoted with where they appear, or a plain statement that evidence is too thin |
 | Cut short clips from a long video | [repurpose-long-video](../skills/repurpose-long-video/SKILL.md) | [Local export](../skills/repurpose-long-video/references/clip-export.md), then [motion-film](../skills/motion-film/SKILL.md) caption and export checks; explicit distribution drafting for posts | Rights confirmed, clips checked in context, frames reviewed, outputs inspected and an edit list for each clip |
 | Retrieve exact technical documentation | [find-docs](../skills/find-docs/SKILL.md) | Current repository implementation | Primary documentation for the exact version in use |
-| Resume or reassess existing PR work | [continue-pr](../skills/continue-pr/SKILL.md) | Repository implementation and publication workflow | The original intent recovered, current architecture checked, contributors credited and the continuation checked |
+| Resume or reassess existing PR work | [continue-pr](../skills/continue-pr/SKILL.md) | Repository delivery plus optional [monitor-pr](../skills/monitor-pr/SKILL.md) for live PR watching | The original intent recovered, current architecture checked, contributors credited and the continuation checked |
 | Plan dependencies across several PRs | [plan-pr-stack](../skills/plan-pr-stack/SKILL.md) | Repository delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) for each live PR | Proposed merge waves tied to one snapshot, open dependencies listed and overlap decisions recorded |
 | Watch CI and review on a PR | [monitor-pr](../skills/monitor-pr/SKILL.md) | Authorized fixes and repository delivery gates | Events you can resume from, readiness checked independently and the watcher stopped at the end |
-| Clean stale branches and worktrees | [repository-cleanup](../skills/repository-cleanup/SKILL.md) | Delegated recovery, repository delivery and safe cleanup | Every branch, worktree and stash accounted for, useful work landed or kept, only the named targets removed and proof they can be recovered |
+| Clean stale branches, PRs, and worktrees | [repository-cleanup](../skills/repository-cleanup/SKILL.md) | Delegated recovery, repository delivery and safe cleanup | Every branch, worktree and stash accounted for, useful work landed or kept, only the named targets removed and proof they can be recovered |
 | Assess and refresh worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repository setup and checks | Local work kept, and each worktree confirmed on the right base and revision |
 | Write or revise Swift code | [write-swift](../skills/write-swift/SKILL.md) | Target build/tests and platform UI guidance when needed | Supported toolchain and isolation owners checked, cancellation/errors preserved and build evidence separated from device behavior |
 
@@ -67,7 +67,7 @@ Codex; respect the catalog's harness restrictions.
 | Review client/API integration | [review-integration](../skills/review-integration/SKILL.md) |
 | Clean out code comments, extract ADRs, draft excuse issues, and install a comment-ban ratchet | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Run the full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
-| Take committed branch work to merged | [land-pr](../skills/land-pr/SKILL.md) |
+| Take branch work (or authorized in-scope dirty branch paths) to merged | [land-pr](../skills/land-pr/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md), with authority for the identified destination |

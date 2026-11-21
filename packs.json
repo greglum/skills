@@ -92,6 +92,7 @@
   },
   "companions": {
     "animate": ["review-animations", "ui-motion"],
+    "continue-pr": ["monitor-pr"],
     "delete-first": ["simplify-code"],
     "deslop-ui": ["fit-surface", "deslop"],
     "distribution-draft": ["deslop"],

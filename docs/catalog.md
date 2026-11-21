@@ -40,7 +40,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and change impact, then verify affected consumers. | Automatic |
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
-| [`land-pr`](../skills/land-pr/SKILL.md) | Take committed branch work from ready to merged through review, fixes, gates, and squash-merge. | By name |
+| [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |
 | [`loop-engineering`](../skills/loop-engineering/SKILL.md) | Run bounded improve, review, and verify iterations against fixed acceptance conditions. | Automatic |
@@ -53,7 +53,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Investigate PostgreSQL query, lock, connection, and row-security behavior. | Automatic |
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
-| [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed branches and worktrees. | Automatic |
+| [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed local or remote branches, PRs, and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`retro`](../skills/retro/SKILL.md) | Triage recent work across the retro focuses and run the two most useful. | Automatic |
 | [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near an instruction/context budget limit, and report the fix for each. | Automatic |
@@ -63,7 +63,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
-| [`review-pr`](../skills/review-pr/SKILL.md) | Review a committed PR diff for defects, unnecessary complexity, and guideline compliance. | By name, Codex only |
+| [`review-pr`](../skills/review-pr/SKILL.md) | Review an open PR or local branch diff (and repeat reviews) for defects, spec fit, and standards; read-only unless PR comment is authorized. | By name, Codex only |
 | [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review selected Git history against repository rules and the current state. | By name, Codex only |
 | [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with stack-specific source contract references. | Automatic |
 | [`security-audit`](../skills/security-audit/SKILL.md) | Model threats, triage SARIF scanner reports, verify security boundaries, and remediate confirmed findings when requested. | Automatic |

@@ -22,6 +22,10 @@ SHARED = {
         "references/ledger.md",
     ),
     ("analyze-agent-history", "retro-*"): ("scripts/session_records.py",),
+    ("repository-cleanup", "refresh-worktrees"): (
+        "scripts/inventory.py",
+        "scripts/test_inventory.py",
+    ),
 }
 
 PER_BUNDLE = {"SKILL.md", "agents/openai.yaml", "references/sources.md", "LICENSE", "SOURCE.md"}

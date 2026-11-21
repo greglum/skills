@@ -188,7 +188,7 @@ share mutable backing.
 The [state machine audit source notes](skills/state-machine-audit/SKILL.md#sources) credit
 the verification workflow and distinguish a model check from an implementation test.
 
-The [cleanup inventory](skills/repository-cleanup/SKILL.md#establish-scope-and-a-complete-inventory)
+The [cleanup inventory](skills/repository-cleanup/SKILL.md#1-establish-scope-and-a-complete-inventory)
 keeps worktree status unavailable when inspection would need a configured Git filter.
 The [extraction checker](skills/extract-documents/references/manifest-check.md) accounts for
 unsupported inputs and refuses ambiguous manifest keys.
