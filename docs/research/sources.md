@@ -2,6 +2,14 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-20: Skill quality baselines
+
+[First baseline](2026-11-20-skill-baseline/README.md) and
+[independent rubric v2 baseline](2026-11-20-skill-rubric-v2/README.md). Two separately built
+rubrics scored all 69 skills from agent-skill authoring guides, skill-evaluation guides and
+recent skill-benchmark papers. The second run compares its scores with the first and plans
+hardening batches. Both are audits: neither changed a skill.
+
 ## 2026-11-20: Hardening and data onboarding
 
 [Assessment](2026-11-20-hardening-and-data-onboarding.md). Hardened the three data skills and

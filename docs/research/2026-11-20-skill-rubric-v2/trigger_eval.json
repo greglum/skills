@@ -1,0 +1,1451 @@
+{
+  "sha": "372275d8ceeb20203f6ac7859cb1b7ab2b96501a",
+  "harness": "Claude Code 2.1.325",
+  "model": "claude-sonnet-5-5 (alias sonnet)",
+  "trace_mechanism": "claude -p <query> --setting-sources project --output-format stream-json tool_use:Skill",
+  "codex_status": "UNAVAILABLE (usage limit)",
+  "antigravity_status": "NOT RUN for 100-query batch (1-query preflight verified read_file trace)",
+  "skills": {
+    "motion-film": {
+      "pos_pass": 5,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "motion-film",
+          "label": "negative",
+          "index": 1,
+          "query": "Add a subtle spring transition when the accordion drawer opens and respect prefers-reduced-motion.",
+          "target_sibling": "animate / ui-motion",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 19.98
+        },
+        {
+          "skill": "motion-film",
+          "label": "negative",
+          "index": 2,
+          "query": "Slice five 45-second highlight clips with burned captions out of this 40-minute recorded podcast interview.",
+          "target_sibling": "repurpose-long-video",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "repurpose-long-video"
+          ],
+          "passed": true,
+          "duration_s": 15.86
+        },
+        {
+          "skill": "motion-film",
+          "label": "negative",
+          "index": 3,
+          "query": "Design three high-contrast YouTube thumbnail variants for our upcoming release video.",
+          "target_sibling": "thumbnail-production",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "thumbnail-production"
+          ],
+          "passed": true,
+          "duration_s": 42.0
+        },
+        {
+          "skill": "motion-film",
+          "label": "negative",
+          "index": 4,
+          "query": "Create an interactive cutaway diagram showing how a planetary gearbox transmits torque.",
+          "target_sibling": "system-anatomy",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "system-anatomy"
+          ],
+          "passed": true,
+          "duration_s": 51.05
+        },
+        {
+          "skill": "motion-film",
+          "label": "negative",
+          "index": 5,
+          "query": "Audit our React card hover and modal exit animations for layout thrashing and interruptibility.",
+          "target_sibling": "review-animations",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "review-animations"
+          ],
+          "passed": true,
+          "duration_s": 17.33
+        },
+        {
+          "skill": "motion-film",
+          "label": "positive",
+          "index": 1,
+          "query": "Build a 30-second animated product explainer film in our Remotion composition and verify the rendered MP4 output.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 38.99
+        },
+        {
+          "skill": "motion-film",
+          "label": "positive",
+          "index": 2,
+          "query": "Audit the camera continuity, narration audio sync, and subtitle timing in our launch film project before final render.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 25.5
+        },
+        {
+          "skill": "motion-film",
+          "label": "positive",
+          "index": 3,
+          "query": "We need a short mixed-footage and motion-graphics promo video that plays live inside our hero web canvas using the existing renderer.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 33.88
+        },
+        {
+          "skill": "motion-film",
+          "label": "positive",
+          "index": 4,
+          "query": "Plan the shot list and render a character animation explainer clip with synchronized sound cues.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 27.38
+        },
+        {
+          "skill": "motion-film",
+          "label": "positive",
+          "index": 5,
+          "query": "Fix frame drift and clipped voiceover pauses in our rendered explainer video.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 28.43
+        }
+      ]
+    },
+    "learn-taste": {
+      "pos_pass": 2,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "learn-taste",
+          "label": "negative",
+          "index": 1,
+          "query": "Run a retrospective over recent commits and PR review comments to see which recurring bugs need a new guardrail.",
+          "target_sibling": "retro-guardrails",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 18.1
+        },
+        {
+          "skill": "learn-taste",
+          "label": "negative",
+          "index": 2,
+          "query": "Modify our linter and pre-commit hook right now to reject unbounded database queries at commit time.",
+          "target_sibling": "encode-correction",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 20.39
+        },
+        {
+          "skill": "learn-taste",
+          "label": "negative",
+          "index": 3,
+          "query": "Audit skills/deslop/SKILL.md and test whether a revised version improves trigger accuracy.",
+          "target_sibling": "harden-skill",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 31.97
+        },
+        {
+          "skill": "learn-taste",
+          "label": "negative",
+          "index": 4,
+          "query": "Run a general repository retrospective on recent work to decide what to improve next.",
+          "target_sibling": "retro",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro"
+          ],
+          "passed": true,
+          "duration_s": 29.43
+        },
+        {
+          "skill": "learn-taste",
+          "label": "negative",
+          "index": 5,
+          "query": "Update README.md and docs/overview.md to match the CLI flags we changed yesterday.",
+          "target_sibling": "docs-sync",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 16.43
+        },
+        {
+          "skill": "learn-taste",
+          "label": "positive",
+          "index": 1,
+          "query": "We keep rejecting PRs because the team ignores our streaming error tradeoff; capture this accepted lesson so future sessions apply it.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "learn-taste"
+          ],
+          "passed": true,
+          "duration_s": 23.79
+        },
+        {
+          "skill": "learn-taste",
+          "label": "positive",
+          "index": 2,
+          "query": "Turn the recurring style corrections from today's UI review into durable project guidance.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 21.06
+        },
+        {
+          "skill": "learn-taste",
+          "label": "positive",
+          "index": 3,
+          "query": "Project history shows we repeatedly chose explicit retry budgets over silent fallbacks; record this lesson into our workflow rules.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 26.46
+        },
+        {
+          "skill": "learn-taste",
+          "label": "positive",
+          "index": 4,
+          "query": "After this session's mistakes, extract what taste and engineering lessons should stick for future work.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 12.58
+        },
+        {
+          "skill": "learn-taste",
+          "label": "positive",
+          "index": 5,
+          "query": "Capture the verified gap we just fixed so future agents follow the right rule automatically.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "learn-taste"
+          ],
+          "passed": true,
+          "duration_s": 13.04
+        }
+      ]
+    },
+    "global-code-review": {
+      "pos_pass": 4,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "global-code-review",
+          "label": "negative",
+          "index": 1,
+          "query": "Scan the code I just generated with an AI assistant for hand-rolled crypto, one-caller wrappers, and weak failure tests.",
+          "target_sibling": "audit-ai-code",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 23.04
+        },
+        {
+          "skill": "global-code-review",
+          "label": "negative",
+          "index": 2,
+          "query": "Read src/billing/ledger.py and audit the existing source module for reachable bugs even though nothing changed recently.",
+          "target_sibling": "review-source",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "review-source"
+          ],
+          "passed": true,
+          "duration_s": 15.85
+        },
+        {
+          "skill": "global-code-review",
+          "label": "negative",
+          "index": 3,
+          "query": "Find dead files and overbuilt layers across src/workers/ that we can safely delete.",
+          "target_sibling": "delete-first",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "delete-first"
+          ],
+          "passed": true,
+          "duration_s": 28.17
+        },
+        {
+          "skill": "global-code-review",
+          "label": "negative",
+          "index": 4,
+          "query": "Give me a structured reading guide so I can understand this 40-file PR diff before reviewing it.",
+          "target_sibling": "guided-review",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "guided-review"
+          ],
+          "passed": true,
+          "duration_s": 17.09
+        },
+        {
+          "skill": "global-code-review",
+          "label": "negative",
+          "index": 5,
+          "query": "Run a security threat audit on our OAuth token exchange endpoints for privilege escalation paths.",
+          "target_sibling": "security-audit",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 18.2
+        },
+        {
+          "skill": "global-code-review",
+          "label": "positive",
+          "index": 1,
+          "query": "Give me a global code review of this diff against ~/standards/typescript-rules.md and our repo docs.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "global-code-review"
+          ],
+          "passed": true,
+          "duration_s": 14.72
+        },
+        {
+          "skill": "global-code-review",
+          "label": "positive",
+          "index": 2,
+          "query": "Review my current branch changes against the engineering checklist I attached, checking for over-engineering and unnecessary complexity.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "global-code-review"
+          ],
+          "passed": true,
+          "duration_s": 16.17
+        },
+        {
+          "skill": "global-code-review",
+          "label": "positive",
+          "index": 3,
+          "query": "We have no AGENTS.md or coding standards file in this repo; review this diff against general clean-code standards.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "global-code-review"
+          ],
+          "passed": true,
+          "duration_s": 12.78
+        },
+        {
+          "skill": "global-code-review",
+          "label": "positive",
+          "index": 4,
+          "query": "Audit this feature branch for over-engineered abstractions and violations of our team's custom review guide.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 14.71
+        },
+        {
+          "skill": "global-code-review",
+          "label": "positive",
+          "index": 5,
+          "query": "Compare the diff on this branch against our custom style doc plus any documented repo rules.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "global-code-review"
+          ],
+          "passed": true,
+          "duration_s": 14.11
+        }
+      ]
+    },
+    "retro-guardrails": {
+      "pos_pass": 5,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "retro-guardrails",
+          "label": "negative",
+          "index": 1,
+          "query": "Add a concrete eslint rule and test check to stop this race condition from ever happening again.",
+          "target_sibling": "encode-correction",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 16.62
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "negative",
+          "index": 2,
+          "query": "Analyze these exported Codex session JSONL files to count repeated user corrections across prompts.",
+          "target_sibling": "analyze-agent-history",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "analyze-agent-history"
+          ],
+          "passed": true,
+          "duration_s": 14.78
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "negative",
+          "index": 3,
+          "query": "Look at why bugs escaped our unit tests and code review gates before reaching main.",
+          "target_sibling": "retro-verification",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-verification"
+          ],
+          "passed": true,
+          "duration_s": 17.03
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "negative",
+          "index": 4,
+          "query": "Find where agents wasted turns on sandbox denials and repeated tool errors in our session logs.",
+          "target_sibling": "retro-agent-friction",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-agent-friction"
+          ],
+          "passed": true,
+          "duration_s": 22.76
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "negative",
+          "index": 5,
+          "query": "Audit our CLAUDE.md and skills instructions to see which rules are stale or bloated.",
+          "target_sibling": "retro-agent-context",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-agent-context"
+          ],
+          "passed": true,
+          "duration_s": 33.72
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "positive",
+          "index": 1,
+          "query": "Run a guardrails retrospective over the last 30 commits and PR reviews to see what mistakes keep recurring.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 13.03
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "positive",
+          "index": 2,
+          "query": "Check whether our earlier lint and test guardrails actually held or if the same simplicity debt came back.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 22.13
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "positive",
+          "index": 3,
+          "query": "What keeps breaking in recent PRs, and which lessons deserve a durable guardrail?",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 17.82
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "positive",
+          "index": 4,
+          "query": "Review recent commit history and PR feedback for recurring defects; report findings without editing code.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 16.05
+        },
+        {
+          "skill": "retro-guardrails",
+          "label": "positive",
+          "index": 5,
+          "query": "Audit whether past fixes in this repo prevented repeat regressions over the last month.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-guardrails"
+          ],
+          "passed": true,
+          "duration_s": 12.82
+        }
+      ]
+    },
+    "deslop": {
+      "pos_pass": 5,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "deslop",
+          "label": "negative",
+          "index": 1,
+          "query": "Review our settings page UI for repetitive 3-card grids, generic gradient badges, and cookie-cutter dashboard layout.",
+          "target_sibling": "deslop-ui",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop-ui"
+          ],
+          "passed": true,
+          "duration_s": 14.93
+        },
+        {
+          "skill": "deslop",
+          "label": "negative",
+          "index": 2,
+          "query": "Refactor src/parser.ts to simplify nested conditionals and extract clean helper functions without changing behavior.",
+          "target_sibling": "simplify-code",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 12.63
+        },
+        {
+          "skill": "deslop",
+          "label": "negative",
+          "index": 3,
+          "query": "Update docs/commands.md because the CLI flags and paths documented there no longer match src/cli.py.",
+          "target_sibling": "docs-sync",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 13.59
+        },
+        {
+          "skill": "deslop",
+          "label": "negative",
+          "index": 4,
+          "query": "Draft a LinkedIn launch post and X thread from our release PR for human review.",
+          "target_sibling": "distribution-draft",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 15.29
+        },
+        {
+          "skill": "deslop",
+          "label": "negative",
+          "index": 5,
+          "query": "Rewrite this vague product conversation into a buildable engineering spec with acceptance tests.",
+          "target_sibling": "to-spec",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 11.43
+        },
+        {
+          "skill": "deslop",
+          "label": "positive",
+          "index": 1,
+          "query": "De-slop docs/guide.md and remove AI writing tells while keeping the technical meaning intact.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 21.85
+        },
+        {
+          "skill": "deslop",
+          "label": "positive",
+          "index": 2,
+          "query": "Run the tells check on README.md and rewrite the bloated hero copy in plain human English.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 10.65
+        },
+        {
+          "skill": "deslop",
+          "label": "positive",
+          "index": 3,
+          "query": "Audit our onboarding tooltips and i18n strings for robotic phrasing without modifying any files yet.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 29.59
+        },
+        {
+          "skill": "deslop",
+          "label": "positive",
+          "index": 4,
+          "query": "Humanize the release announcement draft in docs/release-notes.md and verify with Vale.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 24.86
+        },
+        {
+          "skill": "deslop",
+          "label": "positive",
+          "index": 5,
+          "query": "Clean up inflated marketing adjectives and formulaic transitions in our product documentation.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 33.27
+        }
+      ]
+    },
+    "web-app-design": {
+      "pos_pass": 4,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "web-app-design",
+          "label": "negative",
+          "index": 1,
+          "query": "Check our existing settings page across mobile and desktop widths, light/dark modes, and overflow states in a real browser.",
+          "target_sibling": "fit-surface",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "fit-surface"
+          ],
+          "passed": true,
+          "duration_s": 26.21
+        },
+        {
+          "skill": "web-app-design",
+          "label": "negative",
+          "index": 2,
+          "query": "Audit our dashboard UI for cookie-cutter AI card grids, generic purple gradients, and filler badges.",
+          "target_sibling": "deslop-ui",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop-ui"
+          ],
+          "passed": true,
+          "duration_s": 16.29
+        },
+        {
+          "skill": "web-app-design",
+          "label": "negative",
+          "index": 3,
+          "query": "Build a model-selected UI widget schema with typed facts and component allowlists so LLM responses cannot hallucinate claims.",
+          "target_sibling": "bounded-generative-ui",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "bounded-generative-ui"
+          ],
+          "passed": true,
+          "duration_s": 37.37
+        },
+        {
+          "skill": "web-app-design",
+          "label": "negative",
+          "index": 4,
+          "query": "Design the interaction choreography and spring physics for our app's shared-element drawer transition.",
+          "target_sibling": "ui-motion",
+          "status": "OK",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 39.93,
+          "subtype": "success"
+        },
+        {
+          "skill": "web-app-design",
+          "label": "negative",
+          "index": 5,
+          "query": "Animate the notification toast entrance and swipe-to-dismiss gesture in React.",
+          "target_sibling": "animate",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "animate"
+          ],
+          "passed": true,
+          "duration_s": 39.43
+        },
+        {
+          "skill": "web-app-design",
+          "label": "positive",
+          "index": 1,
+          "query": "Design and build a brand-new analytics web app from researched visual references, and document its tokens in DESIGN.md.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "web-app-design",
+            "dataviz"
+          ],
+          "passed": true,
+          "duration_s": 38.95
+        },
+        {
+          "skill": "web-app-design",
+          "label": "positive",
+          "index": 2,
+          "query": "Redesign our marketing landing page and dashboard workspace with a cohesive visual language and typography scale.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 19.5
+        },
+        {
+          "skill": "web-app-design",
+          "label": "positive",
+          "index": 3,
+          "query": "Extract and document our existing web application's colors, spacing, and primitives into a clean DESIGN.md.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "web-app-design"
+          ],
+          "passed": true,
+          "duration_s": 28.97
+        },
+        {
+          "skill": "web-app-design",
+          "label": "positive",
+          "index": 4,
+          "query": "Build a complete multi-section web application UI grounded in curated design references.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "web-app-design"
+          ],
+          "passed": true,
+          "duration_s": 40.63
+        },
+        {
+          "skill": "web-app-design",
+          "label": "positive",
+          "index": 5,
+          "query": "Rethink the visual direction and layout architecture of our web product from scratch.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "web-app-design"
+          ],
+          "passed": true,
+          "duration_s": 19.43
+        }
+      ]
+    },
+    "audit-ai-code": {
+      "pos_pass": 5,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "audit-ai-code",
+          "label": "negative",
+          "index": 1,
+          "query": "Delete dead functions and overbuilt abstraction layers from src/legacy/ after proving zero callers.",
+          "target_sibling": "delete-first",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "delete-first"
+          ],
+          "passed": true,
+          "duration_s": 28.08
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "negative",
+          "index": 2,
+          "query": "Review this branch against my attached custom coding standards markdown file.",
+          "target_sibling": "global-code-review",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "global-code-review"
+          ],
+          "passed": true,
+          "duration_s": 13.71
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "negative",
+          "index": 3,
+          "query": "Audit all transitions in src/orders/workflow.ts to find impossible states and missing invariant guards.",
+          "target_sibling": "state-machine-audit",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "state-machine-audit"
+          ],
+          "passed": true,
+          "duration_s": 15.29
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "negative",
+          "index": 4,
+          "query": "Run a threat-model security audit across our authentication and billing endpoints for SSRF and privilege escalation.",
+          "target_sibling": "security-audit",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "security-audit"
+          ],
+          "passed": true,
+          "duration_s": 27.74
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "negative",
+          "index": 5,
+          "query": "We just fixed a null-pointer bug in parseHeader; search the whole repo for other occurrences of that same defect pattern.",
+          "target_sibling": "find-bug-variants",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "find-bug-variants"
+          ],
+          "passed": true,
+          "duration_s": 15.17
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "positive",
+          "index": 1,
+          "query": "I just had an AI coding assistant implement src/auth/session.py; audit the changed code for hand-rolled crypto, mirrored state, or weak failure tests.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 19.32
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "positive",
+          "index": 2,
+          "query": "Review the AI-generated diff on this branch for one-caller wrappers, invented locking, and dev-scale assumptions.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 13.37
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "positive",
+          "index": 3,
+          "query": "Check these newly generated helper files for premature config knobs, swallowed failure paths, and unverified symbol names.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 13.38
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "positive",
+          "index": 4,
+          "query": "Audit my recent AI-assisted edits in src/workers/ for subtle concurrency races and reinvented stdlib helpers.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 11.59
+        },
+        {
+          "skill": "audit-ai-code",
+          "label": "positive",
+          "index": 5,
+          "query": "Inspect the code Claude just wrote in src/api/upload.ts for AI-authoring defects.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "audit-ai-code"
+          ],
+          "passed": true,
+          "duration_s": 12.61
+        }
+      ]
+    },
+    "docs-sync": {
+      "pos_pass": 2,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "docs-sync",
+          "label": "negative",
+          "index": 1,
+          "query": "Rewrite docs/overview.md to strip out AI-sounding fluff, em dashes, and bloated phrasing.",
+          "target_sibling": "deslop",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "deslop"
+          ],
+          "passed": true,
+          "duration_s": 16.52
+        },
+        {
+          "skill": "docs-sync",
+          "label": "negative",
+          "index": 2,
+          "query": "Look up the exact Next.js 16 caching API behavior in primary upstream docs before we write the route handler.",
+          "target_sibling": "find-docs",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "find-docs"
+          ],
+          "passed": true,
+          "duration_s": 24.69
+        },
+        {
+          "skill": "docs-sync",
+          "label": "negative",
+          "index": 3,
+          "query": "Evaluate our repository's instruction files and modular boundaries to see why coding agents keep failing tasks here.",
+          "target_sibling": "agent-readiness",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "agent-readiness"
+          ],
+          "passed": true,
+          "duration_s": 45.72
+        },
+        {
+          "skill": "docs-sync",
+          "label": "negative",
+          "index": 4,
+          "query": "Turn our slack notes and architecture discussion into a concrete implementation spec.",
+          "target_sibling": "to-spec",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "to-spec"
+          ],
+          "passed": true,
+          "duration_s": 13.77
+        },
+        {
+          "skill": "docs-sync",
+          "label": "negative",
+          "index": 5,
+          "query": "Run a retrospective on why agent context files kept drifting and costing extra tokens last month.",
+          "target_sibling": "retro-agent-context",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "retro-agent-context"
+          ],
+          "passed": true,
+          "duration_s": 16.59
+        },
+        {
+          "skill": "docs-sync",
+          "label": "positive",
+          "index": 1,
+          "query": "Audit README.md, AGENTS.md, and docs/ against our current CLI commands and code ownership to find stale links.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "docs-sync"
+          ],
+          "passed": true,
+          "duration_s": 22.34
+        },
+        {
+          "skill": "docs-sync",
+          "label": "positive",
+          "index": 2,
+          "query": "We renamed three flags in scripts/install.py; update every linked markdown doc and workflow guide that fell out of sync.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 13.61
+        },
+        {
+          "skill": "docs-sync",
+          "label": "positive",
+          "index": 3,
+          "query": "Check whether our project documentation and architecture plans still match the live repository without editing anything yet.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "docs-sync"
+          ],
+          "passed": true,
+          "duration_s": 32.41
+        },
+        {
+          "skill": "docs-sync",
+          "label": "positive",
+          "index": 4,
+          "query": "Sync docs/workflows.md and docs/catalog.md with the current directories and command names.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 30.59
+        },
+        {
+          "skill": "docs-sync",
+          "label": "positive",
+          "index": 5,
+          "query": "Fix broken relative markdown links and outdated command examples across docs/.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 24.41
+        }
+      ]
+    },
+    "animate": {
+      "pos_pass": 2,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "animate",
+          "label": "negative",
+          "index": 1,
+          "query": "Scan our React app components and tell me which interactions actually deserve motion and where motion would hurt.",
+          "target_sibling": "find-animation-opportunities",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "find-animation-opportunities"
+          ],
+          "passed": true,
+          "duration_s": 21.29
+        },
+        {
+          "skill": "animate",
+          "label": "negative",
+          "index": 2,
+          "query": "Review our existing modal and tooltip animations for jank, interrupted-state glitches, and reduced-motion violations.",
+          "target_sibling": "review-animations",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "review-animations"
+          ],
+          "passed": true,
+          "duration_s": 19.44
+        },
+        {
+          "skill": "animate",
+          "label": "negative",
+          "index": 3,
+          "query": "Create a 20-second scripted product promo video showing our new app workflow with voiceover.",
+          "target_sibling": "motion-film",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "motion-film"
+          ],
+          "passed": true,
+          "duration_s": 30.3
+        },
+        {
+          "skill": "animate",
+          "label": "negative",
+          "index": 4,
+          "query": "Set up our application's overall motion language, choreography rules, and shared timing tokens before we code screens.",
+          "target_sibling": "ui-motion",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 23.31
+        },
+        {
+          "skill": "animate",
+          "label": "negative",
+          "index": 5,
+          "query": "Run a structured multi-step motion cleanup pass over our whole app (discover, implement, and verify).",
+          "target_sibling": "polish-animations",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 15.85
+        },
+        {
+          "skill": "animate",
+          "label": "positive",
+          "index": 1,
+          "query": "Animate our React Native bottom sheet drag gesture, interruption handling, and spring release.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "animate"
+          ],
+          "passed": true,
+          "duration_s": 34.38
+        },
+        {
+          "skill": "animate",
+          "label": "positive",
+          "index": 2,
+          "query": "Add an interactive enter and exit transition to the filter chips in our web app using our existing motion tokens.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "animate"
+          ],
+          "passed": true,
+          "duration_s": 16.37
+        },
+        {
+          "skill": "animate",
+          "label": "positive",
+          "index": 3,
+          "query": "Implement row #3 from our animation opportunities table: animate the toast stack insertion and reduced-motion fallback.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 14.2
+        },
+        {
+          "skill": "animate",
+          "label": "positive",
+          "index": 4,
+          "query": "Add keyboard-accessible expand/collapse motion to the sidebar tree component and verify in the browser.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 16.38
+        },
+        {
+          "skill": "animate",
+          "label": "positive",
+          "index": 5,
+          "query": "Implement gesture-driven card dismissal with smooth velocity handoff in Expo.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": false,
+          "duration_s": 23.41
+        }
+      ]
+    },
+    "continue-pr": {
+      "pos_pass": 5,
+      "pos_total": 5,
+      "neg_pass": 5,
+      "neg_total": 5,
+      "errors": 0,
+      "runs": [
+        {
+          "skill": "continue-pr",
+          "label": "negative",
+          "index": 1,
+          "query": "We have 6 open PRs in flight; figure out the dependency order and merge waves across all of them.",
+          "target_sibling": "plan-pr-stack",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "plan-pr-stack"
+          ],
+          "passed": true,
+          "duration_s": 15.47
+        },
+        {
+          "skill": "continue-pr",
+          "label": "negative",
+          "index": 2,
+          "query": "Watch CI checks and review comments on open PR #91 until everything passes.",
+          "target_sibling": "monitor-pr",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "monitor-pr"
+          ],
+          "passed": true,
+          "duration_s": 22.8
+        },
+        {
+          "skill": "continue-pr",
+          "label": "negative",
+          "index": 3,
+          "query": "Clean up merged local branches, stale git worktrees, and forgotten stashes safely.",
+          "target_sibling": "repository-cleanup",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "repository-cleanup"
+          ],
+          "passed": true,
+          "duration_s": 21.95
+        },
+        {
+          "skill": "continue-pr",
+          "label": "negative",
+          "index": 4,
+          "query": "Inspect all local git worktrees and refresh each one onto its latest upstream base without losing WIP edits.",
+          "target_sibling": "refresh-worktrees",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "refresh-worktrees"
+          ],
+          "passed": true,
+          "duration_s": 17.15
+        },
+        {
+          "skill": "continue-pr",
+          "label": "negative",
+          "index": 5,
+          "query": "Review open PR #104 for correctness, security issues, and test gaps.",
+          "target_sibling": "review-pr",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [],
+          "passed": true,
+          "duration_s": 11.96
+        },
+        {
+          "skill": "continue-pr",
+          "label": "positive",
+          "index": 1,
+          "query": "I inherited PR #84 from a teammate last week; recover its original intent and check whether it still fits our current architecture before rebasing.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "continue-pr"
+          ],
+          "passed": true,
+          "duration_s": 18.53
+        },
+        {
+          "skill": "continue-pr",
+          "label": "positive",
+          "index": 2,
+          "query": "Resume this half-finished feature branch from an earlier agent handoff while preserving local WIP changes.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "continue-pr"
+          ],
+          "passed": true,
+          "duration_s": 22.57
+        },
+        {
+          "skill": "continue-pr",
+          "label": "positive",
+          "index": 3,
+          "query": "Reassess stale PR #42 before we touch it: is its goal still valid against main today?",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "continue-pr"
+          ],
+          "passed": true,
+          "duration_s": 18.01
+        },
+        {
+          "skill": "continue-pr",
+          "label": "positive",
+          "index": 4,
+          "query": "Pick up this paused pull request branch, verify who contributed what, and tell me how to continue cleanly.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "continue-pr"
+          ],
+          "passed": true,
+          "duration_s": 18.22
+        },
+        {
+          "skill": "continue-pr",
+          "label": "positive",
+          "index": 5,
+          "query": "Before rebasing this 2-week-old branch, check if main already solved part of it or shifted the design.",
+          "target_sibling": "",
+          "status": "OK",
+          "subtype": "success",
+          "loaded_skills": [
+            "continue-pr"
+          ],
+          "passed": true,
+          "duration_s": 15.21
+        }
+      ]
+    }
+  }
+}

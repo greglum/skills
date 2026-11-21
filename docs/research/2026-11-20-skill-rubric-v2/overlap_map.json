@@ -1,0 +1,1815 @@
+{
+  "sha": "372275d8ceeb20203f6ac7859cb1b7ab2b96501a",
+  "generated_by": "overlap-mapper",
+  "model": "gemini-4-neon-high",
+  "pair_count": 139,
+  "pairs": [
+    {
+      "pair_id": "P001",
+      "skill_a": "acp",
+      "skill_b": "create-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Commit and push my changes and open a pull request.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/acp/SKILL.md:3",
+        "skill_b": "skills/create-pr/SKILL.md:3"
+      },
+      "notes": "`create-pr` description explicitly scopes to 'committed branch changes' and says 'preserve uncommitted work' (body L19 adds it does not authorize committing); `acp` description and body do not mention PR creation."
+    },
+    {
+      "pair_id": "P002",
+      "skill_a": "acp",
+      "skill_b": "land-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Commit my changes, push, and get this branch merged.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/acp/SKILL.md:3",
+        "skill_b": "skills/land-pr/SKILL.md:3"
+      },
+      "notes": "`acp` commits and pushes task-owned changes; `land-pr` also commits in-scope dirty branch paths (body L32) before reviewing and merging. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P003",
+      "skill_a": "acp",
+      "skill_b": "review-pending-changes",
+      "mode": "explicit-explicit",
+      "shared_request": "Review my pending changes before committing and pushing them.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/acp/SKILL.md:3",
+        "skill_b": "skills/review-pending-changes/SKILL.md:3"
+      },
+      "notes": "`acp` description starts with 'Review task-owned changes, stage and commit them'; `review-pending-changes` is a read-only pre-commit assessment. Neither description nor body names or routes to the other."
+    },
+    {
+      "pair_id": "P004",
+      "skill_a": "agent-readiness",
+      "skill_b": "app-verifier",
+      "mode": "auto-auto",
+      "shared_request": "Set up this repository so coding agents can reliably launch and verify features.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:100",
+        "skill_b": "skills/app-verifier/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other; `agent-readiness` body L100 explicitly states 'Use `app-verifier` when the missing deliverable is a repeatable app verification record'."
+    },
+    {
+      "pair_id": "P005",
+      "skill_a": "agent-readiness",
+      "skill_b": "codebase-metrics",
+      "mode": "auto-auto",
+      "shared_request": "Assess how well this repository is engineered for coding agents and give me a health baseline.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:102",
+        "skill_b": "skills/codebase-metrics/SKILL.md:9"
+      },
+      "notes": "Neither description mentions the other (`codebase-metrics` explicitly covers 'task and harness engineering' and 'recurring repository health audit'). `agent-readiness` body L102 routes scored baselines to `codebase-metrics`, while `codebase-metrics` body L9 itself claims 'recurring maintainability and agent-readiness audit'."
+    },
+    {
+      "pair_id": "P006",
+      "skill_a": "agent-readiness",
+      "skill_b": "docs-sync",
+      "mode": "auto-auto",
+      "shared_request": "Clean up our AGENTS.md and repository docs so instructions are not stale or bloated.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:3",
+        "skill_b": "skills/docs-sync/SKILL.md:3"
+      },
+      "notes": "`agent-readiness` cuts instruction/context cost and prepares repos for agents; `docs-sync` audits and updates stale/duplicated AGENTS and repo docs. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P007",
+      "skill_a": "agent-readiness",
+      "skill_b": "encode-correction",
+      "mode": "auto-auto",
+      "shared_request": "Enforce an architecture rule with automated checks so agents stop breaking this boundary.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:101",
+        "skill_b": "skills/encode-correction/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other (`agent-readiness` explicitly claims 'enforce a decided architecture rule with checks'). `agent-readiness` body L101 routes known recurring mistakes to `encode-correction`."
+    },
+    {
+      "pair_id": "P008",
+      "skill_a": "agent-readiness",
+      "skill_b": "graph-engineering",
+      "mode": "auto-auto",
+      "shared_request": "Judge our module boundaries and cross-file dependencies to decide what to restructure.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:3",
+        "skill_b": "skills/graph-engineering/SKILL.md:3"
+      },
+      "notes": "`agent-readiness` judges module boundaries/folder structure for agents; `graph-engineering` traces cross-file dependencies and architecture questions to choose what to rebuild. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P009",
+      "skill_a": "agent-readiness",
+      "skill_b": "retro-agent-context",
+      "mode": "auto-auto",
+      "shared_request": "Audit our instruction files and context setup for bloat and stale paths that mislead agents.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/agent-readiness/SKILL.md:3",
+        "skill_b": "skills/retro-agent-context/SKILL.md:3"
+      },
+      "notes": "`retro-agent-context` description explicitly says 'Report-only; hands fixes to docs-sync, agent-readiness, retro-guardrails or encode-correction' (also body L125); `agent-readiness` does not mention `retro-agent-context`."
+    },
+    {
+      "pair_id": "P010",
+      "skill_a": "analyze-agent-history",
+      "skill_b": "encode-correction",
+      "mode": "auto-auto",
+      "shared_request": "Find repeated user corrections in our recent agent sessions and turn them into durable fixes.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/analyze-agent-history/SKILL.md:3",
+        "skill_b": "skills/encode-correction/SKILL.md:3"
+      },
+      "notes": "`analyze-agent-history` description explicitly says 'Emits counts only and changes no instructions' (distinguishing count-only extraction from implementing fixes, though without naming `encode-correction`); `encode-correction` does not mention `analyze-agent-history`."
+    },
+    {
+      "pair_id": "P011",
+      "skill_a": "analyze-agent-history",
+      "skill_b": "retro",
+      "mode": "auto-auto",
+      "shared_request": "Run a retrospective on recent agent sessions in this repository.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/analyze-agent-history/SKILL.md:3",
+        "skill_b": "skills/retro/SKILL.md:3"
+      },
+      "notes": "`analyze-agent-history` description says 'Use for session retrospectives'; `retro` description says 'Run a general retrospective on recent repository work'. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P012",
+      "skill_a": "analyze-agent-history",
+      "skill_b": "retro-agent-friction",
+      "mode": "auto-auto",
+      "shared_request": "Analyze our recent Claude Code and Codex sessions to see where agents keep struggling.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/analyze-agent-history/SKILL.md:3",
+        "skill_b": "skills/retro-agent-friction/SKILL.md:3"
+      },
+      "notes": "`analyze-agent-history` description states 'tool and sandbox friction goes to retro-agent-friction'; `retro-agent-friction` description states 'human corrections go to analyze-agent-history'."
+    },
+    {
+      "pair_id": "P013",
+      "skill_a": "analyze-agent-history",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Look through recent history to find repeated mistakes and user corrections.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/analyze-agent-history/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:3"
+      },
+      "notes": "`analyze-agent-history` finds repeated human feedback in session history while `retro-guardrails` finds recurring mistakes in commits/PR reviews. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P014",
+      "skill_a": "animate",
+      "skill_b": "find-animation-opportunities",
+      "mode": "auto-auto",
+      "shared_request": "Make this web page feel more alive with purposeful transitions.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/animate/SKILL.md:3",
+        "skill_b": "skills/find-animation-opportunities/SKILL.md:3"
+      },
+      "notes": "`animate` description says 'build a find-animation-opportunities row'; `find-animation-opportunities` description states 'Read-only sweep... To build motion use animate'."
+    },
+    {
+      "pair_id": "P015",
+      "skill_a": "animate",
+      "skill_b": "motion-film",
+      "mode": "auto-auto",
+      "shared_request": "Build an animated product explainer that plays live in our web page.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/animate/SKILL.md:45",
+        "skill_b": "skills/motion-film/SKILL.md:3"
+      },
+      "notes": "`motion-film` description routes application interaction motion away ('For application interaction motion, use ui-motion instead', though it omits `animate` by name); `animate` omits `motion-film` from its description and only routes timeline films to `motion-film` in body L43-45."
+    },
+    {
+      "pair_id": "P016",
+      "skill_a": "animate",
+      "skill_b": "polish-animations",
+      "mode": "auto-explicit",
+      "shared_request": "Add and refine animations across this web app.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/animate/SKILL.md:3",
+        "skill_b": "skills/polish-animations/SKILL.md:3"
+      },
+      "notes": "`polish-animations` description explicitly scopes itself as the full explicit-only loop ('Run the whole animation loop... find opportunities, build each with animate... Explicit only'); `animate` description and body do not mention `polish-animations`."
+    },
+    {
+      "pair_id": "P017",
+      "skill_a": "animate",
+      "skill_b": "review-animations",
+      "mode": "auto-auto",
+      "shared_request": "Check the animations on this component and improve their timing and reduced-motion handling.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/animate/SKILL.md:96",
+        "skill_b": "skills/review-animations/SKILL.md:3"
+      },
+      "notes": "`review-animations` description states 'Read-only... Build new motion with animate'; `animate` omits `review-animations` from its description and only invokes it as a post-build check in body L96."
+    },
+    {
+      "pair_id": "P018",
+      "skill_a": "animate",
+      "skill_b": "ui-motion",
+      "mode": "auto-auto",
+      "shared_request": "Improve the transition, interruption, and gesture motion on this drawer.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/animate/SKILL.md:95",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`ui-motion` description explicitly states 'New motion: find-animation-opportunities, then animate'; `animate` omits `ui-motion` from its description and only references `ui-motion`'s rendered review in body L95."
+    },
+    {
+      "pair_id": "P019",
+      "skill_a": "app-verifier",
+      "skill_b": "deslop-ui",
+      "mode": "auto-auto",
+      "shared_request": "Launch the web app in a browser and check how each screen looks and behaves.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/app-verifier/SKILL.md:3",
+        "skill_b": "skills/deslop-ui/SKILL.md:3"
+      },
+      "notes": "`app-verifier` description explicitly says 'Not for auditing or fixing UI' (body L85 notes `deslop-ui` consumes its harness); `deslop-ui` description and body do not mention `app-verifier`."
+    },
+    {
+      "pair_id": "P020",
+      "skill_a": "app-verifier",
+      "skill_b": "fit-surface",
+      "mode": "auto-auto",
+      "shared_request": "Run the app in a browser across states and check that every feature renders cleanly.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/app-verifier/SKILL.md:3",
+        "skill_b": "skills/fit-surface/SKILL.md:3"
+      },
+      "notes": "`app-verifier` description explicitly says 'Not for auditing or fixing UI' (body L85 notes `fit-surface` consumes its harness); `fit-surface` description and body do not mention `app-verifier`."
+    },
+    {
+      "pair_id": "P021",
+      "skill_a": "app-verifier",
+      "skill_b": "tune-tests",
+      "mode": "auto-auto",
+      "shared_request": "Set up and audit how we test and verify this app's features.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/app-verifier/SKILL.md:3",
+        "skill_b": "skills/tune-tests/SKILL.md:3"
+      },
+      "notes": "`app-verifier` records repeatable agent feature verification steps; `tune-tests` audits, speeds up, and prunes test suites. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P022",
+      "skill_a": "audit-ai-code",
+      "skill_b": "delete-first",
+      "mode": "auto-auto",
+      "shared_request": "Audit my recent AI-written PR for overbuilt layers, dead wrappers, and one-caller indirection.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/delete-first/SKILL.md:3"
+      },
+      "notes": "Both target overbuilt layers and one-caller indirection in a PR or changed scope. Neither description nor body distinguishes them from each other."
+    },
+    {
+      "pair_id": "P023",
+      "skill_a": "audit-ai-code",
+      "skill_b": "global-code-review",
+      "mode": "auto-auto",
+      "shared_request": "Review the diff I just wrote with AI for over-engineering and structural defects against our standards.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/global-code-review/SKILL.md:3"
+      },
+      "notes": "Both review diffs for over-engineering and structural problems against repository standards. Neither description nor body names or excludes the other."
+    },
+    {
+      "pair_id": "P024",
+      "skill_a": "audit-ai-code",
+      "skill_b": "review-pending-changes",
+      "mode": "auto-explicit",
+      "shared_request": "Audit my uncommitted AI-generated changes for defects and unnecessary indirection before committing.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/review-pending-changes/SKILL.md:3"
+      },
+      "notes": "Both default to uncommitted working-tree and staged changes before commit and flag defects and over-engineering. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P025",
+      "skill_a": "audit-ai-code",
+      "skill_b": "review-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Review this AI-authored PR diff for defects, races, and over-engineering.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "Both review branch/PR diffs for defects and over-engineering (`audit-ai-code` supports `--branch`). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P026",
+      "skill_a": "audit-ai-code",
+      "skill_b": "review-source",
+      "mode": "auto-auto",
+      "shared_request": "Audit these files from my AI-assisted feature for reachable defects, failure-path leaks, and contract issues.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`audit-ai-code` description scopes to changed code after AI work and says 'Not for whole-repo sweeps'; `review-source` description covers named files/features including unchanged code and has no tie-breaker against `audit-ai-code`."
+    },
+    {
+      "pair_id": "P027",
+      "skill_a": "audit-ai-code",
+      "skill_b": "security-audit",
+      "mode": "auto-auto",
+      "shared_request": "Audit my recent auth changes for hand-rolled security, token checks, and vulnerabilities.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/security-audit/SKILL.md:3"
+      },
+      "notes": "`audit-ai-code` explicitly targets 'hand-rolled security' in changed code ('Not for whole-repo sweeps'); `security-audit` explicitly scopes to 'whole-system security reviews and audit follow-up, rather than routine diff review'."
+    },
+    {
+      "pair_id": "P028",
+      "skill_a": "audit-ai-code",
+      "skill_b": "simplify-code",
+      "mode": "auto-auto",
+      "shared_request": "Clean up the one-caller indirection and reinvented helpers in the AI-written code I just changed.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/simplify-code/SKILL.md:3"
+      },
+      "notes": "Both inspect and simplify unnecessarily complex or redundant code in changed files (`audit-ai-code` supports `--fix`). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P029",
+      "skill_a": "audit-ai-code",
+      "skill_b": "state-machine-audit",
+      "mode": "auto-auto",
+      "shared_request": "Audit these recent changes for mirrored state, invented locking, and race conditions.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/audit-ai-code/SKILL.md:3",
+        "skill_b": "skills/state-machine-audit/SKILL.md:3"
+      },
+      "notes": "`audit-ai-code` explicitly lists 'mirrored state', 'invented locking, races'; `state-machine-audit` targets implicit state machines and concurrent state/event ordering. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P030",
+      "skill_a": "bounded-generative-ui",
+      "skill_b": "web-app-design",
+      "mode": "auto-auto",
+      "shared_request": "Design and build a web UI that adapts its component layout dynamically for different user queries.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/bounded-generative-ui/SKILL.md:3",
+        "skill_b": "skills/web-app-design/SKILL.md:3"
+      },
+      "notes": "Both design and build web UIs; neither description nor body distinguishes model-selected component catalog UIs from general web-app design."
+    },
+    {
+      "pair_id": "P031",
+      "skill_a": "codebase-metrics",
+      "skill_b": "compare-experiments",
+      "mode": "auto-auto",
+      "shared_request": "Compare before-and-after quality and timing benchmark measurements for two harness configurations.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/codebase-metrics/SKILL.md:3",
+        "skill_b": "skills/compare-experiments/SKILL.md:3"
+      },
+      "notes": "`codebase-metrics` scores codebase/task/harness quality baselines while `compare-experiments` analyzes paired timing/cost/quality samples. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P032",
+      "skill_a": "codebase-metrics",
+      "skill_b": "loop-engineering",
+      "mode": "auto-auto",
+      "shared_request": "Run a scored improvement loop to raise our codebase quality against a fixed rubric and target.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/codebase-metrics/SKILL.md:3",
+        "skill_b": "skills/loop-engineering/SKILL.md:3"
+      },
+      "notes": "`codebase-metrics` runs a 'scored improvement workshop' against a frozen rubric and target; `loop-engineering` runs bounded improve-review-verify loops against fixed rubrics/acceptance. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P033",
+      "skill_a": "codebase-metrics",
+      "skill_b": "review-source",
+      "mode": "auto-auto",
+      "shared_request": "Run a codebase quality and maintainability audit on this repository.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/codebase-metrics/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "Both perform whole-repository quality/maintenance audits (`codebase-metrics` with a local rubric, `review-source` for concrete defects/maintenance problems). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P034",
+      "skill_a": "compare-experiments",
+      "skill_b": "reconcile-metric",
+      "mode": "auto-auto",
+      "shared_request": "Compare these two sets of metric numbers and check why the totals differ.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/compare-experiments/SKILL.md:3",
+        "skill_b": "skills/reconcile-metric/SKILL.md:3"
+      },
+      "notes": "`compare-experiments` compares paired experiment observations while `reconcile-metric` traces disputed totals/aggregates. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P035",
+      "skill_a": "compare-experiments",
+      "skill_b": "temporal-validation",
+      "mode": "auto-auto",
+      "shared_request": "Evaluate and compare two time-series forecasting models on backtest folds.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/compare-experiments/SKILL.md:3",
+        "skill_b": "skills/temporal-validation/SKILL.md:3"
+      },
+      "notes": "`temporal-validation` description explicitly says 'Not for comparing models on shared folds (compare-experiments)'; `compare-experiments` description and body do not mention `temporal-validation`."
+    },
+    {
+      "pair_id": "P036",
+      "skill_a": "content-marketing",
+      "skill_b": "distribution-draft",
+      "mode": "auto-explicit",
+      "shared_request": "Promote my new blog post and project release on LinkedIn and X.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/content-marketing/SKILL.md:70",
+        "skill_b": "skills/distribution-draft/SKILL.md:3"
+      },
+      "notes": "Both descriptions say they do not post ('not posting' vs 'never posts'), leaving campaign planning vs post drafting unresolved in frontmatter. `content-marketing` body L70 explicitly routes LinkedIn/X drafting ledgers to `distribution-draft`."
+    },
+    {
+      "pair_id": "P037",
+      "skill_a": "content-marketing",
+      "skill_b": "motion-film",
+      "mode": "auto-auto",
+      "shared_request": "Create a YouTube product demo video to promote my open-source project.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/content-marketing/SKILL.md:3",
+        "skill_b": "skills/motion-film/SKILL.md:3"
+      },
+      "notes": "`content-marketing` description explicitly says 'not posting or film production' (body L65 repeats this); `motion-film` description and body do not mention `content-marketing`."
+    },
+    {
+      "pair_id": "P038",
+      "skill_a": "content-marketing",
+      "skill_b": "repurpose-long-video",
+      "mode": "auto-auto",
+      "shared_request": "Repurpose my YouTube video into short clips and links for a LinkedIn campaign.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/content-marketing/SKILL.md:3",
+        "skill_b": "skills/repurpose-long-video/SKILL.md:140"
+      },
+      "notes": "Neither description mentions the other; `repurpose-long-video` body L140 explicitly says 'For campaign planning or link placement, use `content-marketing`'."
+    },
+    {
+      "pair_id": "P039",
+      "skill_a": "content-marketing",
+      "skill_b": "social-research",
+      "mode": "auto-auto",
+      "shared_request": "Analyze what performs best on YouTube and LinkedIn to plan my next content experiment.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/content-marketing/SKILL.md:3",
+        "skill_b": "skills/social-research/SKILL.md:3"
+      },
+      "notes": "`social-research` description explicitly says 'For owned campaign measurement use content-marketing' (also body L11); `content-marketing` description and body do not mention `social-research`."
+    },
+    {
+      "pair_id": "P040",
+      "skill_a": "content-marketing",
+      "skill_b": "thumbnail-production",
+      "mode": "auto-auto",
+      "shared_request": "Plan and produce the packaging and social post images for my YouTube and LinkedIn launch.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/content-marketing/SKILL.md:61",
+        "skill_b": "skills/thumbnail-production/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other; `content-marketing` body L61 explicitly says 'For thumbnails or social covers, use `thumbnail-production`'."
+    },
+    {
+      "pair_id": "P041",
+      "skill_a": "continue-pr",
+      "skill_b": "land-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Pick up this existing PR, update it against main, and get it merged.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/continue-pr/SKILL.md:3",
+        "skill_b": "skills/land-pr/SKILL.md:3"
+      },
+      "notes": "Both resume and update an existing PR toward delivery. Neither description nor body distinguishes continuation/reassessment from `land-pr`."
+    },
+    {
+      "pair_id": "P042",
+      "skill_a": "continue-pr",
+      "skill_b": "monitor-pr",
+      "mode": "auto-auto",
+      "shared_request": "Check on this open PR, handle review comments and CI failures, and keep it moving.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/continue-pr/SKILL.md:50",
+        "skill_b": "skills/monitor-pr/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other; `continue-pr` body L50 explicitly states 'For requested monitoring, `monitor-pr` owns event handling'."
+    },
+    {
+      "pair_id": "P043",
+      "skill_a": "continue-pr",
+      "skill_b": "plan-pr-stack",
+      "mode": "auto-auto",
+      "shared_request": "Reassess these open PRs and decide which ones should be rebased and in what order.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/continue-pr/SKILL.md:3",
+        "skill_b": "skills/plan-pr-stack/SKILL.md:3"
+      },
+      "notes": "`continue-pr` reassesses old PRs before rebasing while `plan-pr-stack` orders a set of PRs into dependency waves. Neither description nor body distinguishes them from each other."
+    },
+    {
+      "pair_id": "P044",
+      "skill_a": "continue-pr",
+      "skill_b": "repository-cleanup",
+      "mode": "auto-auto",
+      "shared_request": "Review our old open PRs and stale branches to see what is still worth keeping vs closing.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/continue-pr/SKILL.md:3",
+        "skill_b": "skills/repository-cleanup/SKILL.md:3"
+      },
+      "notes": "`continue-pr` reassesses whether old PRs are still useful; `repository-cleanup` audits branches/PRs and recovers useful unfinished work before cleanup. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P045",
+      "skill_a": "continue-pr",
+      "skill_b": "review-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Look over this existing PR and tell me whether the diff and goal still fit the current architecture.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/continue-pr/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "Both inspect an existing PR's full diff and intent against the current codebase. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P046",
+      "skill_a": "create-pr",
+      "skill_b": "land-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Open a PR for my committed branch and get it ready to merge.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/create-pr/SKILL.md:19",
+        "skill_b": "skills/land-pr/SKILL.md:3"
+      },
+      "notes": "Both open a PR from committed branch work (`land-pr` 'resolve or open its PR'). Neither description routes to the other; `create-pr` body L19 explicitly states 'creating a PR does not authorize... merging'."
+    },
+    {
+      "pair_id": "P047",
+      "skill_a": "create-pr",
+      "skill_b": "monitor-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Open a PR for this branch and watch CI until it passes.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/create-pr/SKILL.md:119",
+        "skill_b": "skills/monitor-pr/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other; `create-pr` body L119 states '`monitor-pr` can supply event handling when available' and separates PR creation from CI/review readiness."
+    },
+    {
+      "pair_id": "P048",
+      "skill_a": "delete-first",
+      "skill_b": "global-code-review",
+      "mode": "auto-auto",
+      "shared_request": "Review this PR for over-engineering, unnecessary complexity, and overbuilt layers.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/delete-first/SKILL.md:3",
+        "skill_b": "skills/global-code-review/SKILL.md:3"
+      },
+      "notes": "`delete-first` reports overbuilt-layer removal proposals on a PR; `global-code-review` explicitly targets 'an over-engineering or unnecessary-complexity check' on a diff. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P049",
+      "skill_a": "delete-first",
+      "skill_b": "review-source",
+      "mode": "auto-auto",
+      "shared_request": "Audit this module to clean up dead code and find any broken or overbuilt paths.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/delete-first/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`delete-first` description explicitly states 'for defects use review-source'; `review-source` description and body do not mention `delete-first`."
+    },
+    {
+      "pair_id": "P050",
+      "skill_a": "delete-first",
+      "skill_b": "simplify-code",
+      "mode": "auto-auto",
+      "shared_request": "Clean up and simplify this module.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/delete-first/SKILL.md:3",
+        "skill_b": "skills/simplify-code/SKILL.md:3"
+      },
+      "notes": "`delete-first` description explicitly states 'For behavior-preserving cleanup use simplify-code'; `simplify-code` description and body do not mention `delete-first`."
+    },
+    {
+      "pair_id": "P051",
+      "skill_a": "delete-first",
+      "skill_b": "tune-tests",
+      "mode": "auto-auto",
+      "shared_request": "Remove dead tests and overbuilt test helpers from this module.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/delete-first/SKILL.md:3",
+        "skill_b": "skills/tune-tests/SKILL.md:3"
+      },
+      "notes": "`delete-first` removes dead code/overbuilt layers and `tune-tests` explicitly prunes bloated tests and cleans up tests covering deleted dead code. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P052",
+      "skill_a": "deslop",
+      "skill_b": "deslop-ui",
+      "mode": "auto-auto",
+      "shared_request": "Deslop our web app's UI copy and screens so it stops looking AI-generated.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/deslop/SKILL.md:3",
+        "skill_b": "skills/deslop-ui/SKILL.md:3"
+      },
+      "notes": "High-risk auto-auto overlap: `deslop` covers 'web UI copy (labels, messages, i18n strings)' and `deslop-ui` covers 'visual, structural, and copy patterns' using the same 'deslop/de-AI' trigger words. Neither description nor body provides a routing tie-breaker (`deslop-ui` body L22 only compares its two modes to `deslop`)."
+    },
+    {
+      "pair_id": "P053",
+      "skill_a": "deslop",
+      "skill_b": "distribution-draft",
+      "mode": "auto-explicit",
+      "shared_request": "Rewrite this release note into clean, human-sounding LinkedIn and X copy.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/deslop/SKILL.md:3",
+        "skill_b": "skills/distribution-draft/SKILL.md:3"
+      },
+      "notes": "`distribution-draft` description explicitly states 'For prose cleanup alone, use deslop'; `deslop` description and body do not mention `distribution-draft`."
+    },
+    {
+      "pair_id": "P054",
+      "skill_a": "deslop",
+      "skill_b": "docs-sync",
+      "mode": "auto-auto",
+      "shared_request": "Clean up our README and project docs so they are accurate and read clearly.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/deslop/SKILL.md:3",
+        "skill_b": "skills/docs-sync/SKILL.md:3"
+      },
+      "notes": "Both edit READMEs and project docs (`deslop` removes AI prose tells, `docs-sync` fixes stale/duplicated claims). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P055",
+      "skill_a": "deslop",
+      "skill_b": "simplify-code",
+      "mode": "auto-auto",
+      "shared_request": "Clean up and simplify the wording, comments, and code in this package.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/deslop/SKILL.md:3",
+        "skill_b": "skills/simplify-code/SKILL.md:3"
+      },
+      "notes": "`deslop` description states 'Not for simplifying code; use simplify-code'; `simplify-code` description states 'For prose use deslop'."
+    },
+    {
+      "pair_id": "P056",
+      "skill_a": "deslop-ui",
+      "skill_b": "fit-surface",
+      "mode": "auto-auto",
+      "shared_request": "Fix this cramped, generic-looking web page so it looks sharp on desktop and mobile.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/deslop-ui/SKILL.md:3",
+        "skill_b": "skills/fit-surface/SKILL.md:3"
+      },
+      "notes": "`deslop-ui` description says 'for width or overflow fit use fit-surface'; `fit-surface` description says 'for generic AI-looking UI, deslop-ui'."
+    },
+    {
+      "pair_id": "P057",
+      "skill_a": "deslop-ui",
+      "skill_b": "web-app-design",
+      "mode": "auto-auto",
+      "shared_request": "Redesign this AI-generated web dashboard so it has a stronger visual language.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/deslop-ui/SKILL.md:3",
+        "skill_b": "skills/web-app-design/SKILL.md:3"
+      },
+      "notes": "`deslop-ui` description says 'For new visual direction use web-app-design'; `web-app-design` description says 'To audit generic or AI-looking UI use deslop-ui'."
+    },
+    {
+      "pair_id": "P058",
+      "skill_a": "diagram-design",
+      "skill_b": "graph-engineering",
+      "mode": "auto-auto",
+      "shared_request": "Map our repository's module dependencies and trace upstream/downstream impact.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/diagram-design/SKILL.md:3",
+        "skill_b": "skills/graph-engineering/SKILL.md:3"
+      },
+      "notes": "`graph-engineering` description explicitly states 'graph visualization belongs to diagram-design'; `diagram-design` description and body do not mention `graph-engineering`."
+    },
+    {
+      "pair_id": "P059",
+      "skill_a": "diagram-design",
+      "skill_b": "system-anatomy",
+      "mode": "auto-auto",
+      "shared_request": "Create an interactive visual explainer of how our system's layers and components work.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/diagram-design/SKILL.md:14",
+        "skill_b": "skills/system-anatomy/SKILL.md:3"
+      },
+      "notes": "`system-anatomy` description explicitly states 'For ordinary architecture graphs use diagram-design' (also body L37, L101); `diagram-design` omits `system-anatomy` from its description and only notes keeping 'spatial anatomy' with its own skill in body L14."
+    },
+    {
+      "pair_id": "P060",
+      "skill_a": "distribution-draft",
+      "skill_b": "repurpose-long-video",
+      "mode": "auto-explicit",
+      "shared_request": "Cut clips from my talk video and draft LinkedIn and X posts for them.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/distribution-draft/SKILL.md:3",
+        "skill_b": "skills/repurpose-long-video/SKILL.md:139"
+      },
+      "notes": "Neither description mentions the other; `repurpose-long-video` body L139 explicitly states 'For posting copy, tell the user to invoke `distribution-draft` by name'."
+    },
+    {
+      "pair_id": "P061",
+      "skill_a": "distribution-draft",
+      "skill_b": "social-research",
+      "mode": "auto-explicit",
+      "shared_request": "See what topics work on LinkedIn and X in my niche and draft posts from my article.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/distribution-draft/SKILL.md:3",
+        "skill_b": "skills/social-research/SKILL.md:3"
+      },
+      "notes": "`social-research` description explicitly states 'for drafts, distribution-draft'; `distribution-draft` description and body do not mention `social-research`."
+    },
+    {
+      "pair_id": "P062",
+      "skill_a": "docs-sync",
+      "skill_b": "find-docs",
+      "mode": "auto-auto",
+      "shared_request": "Check the documentation for this CLI's flags and configuration options.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/docs-sync/SKILL.md:3",
+        "skill_b": "skills/find-docs/SKILL.md:3"
+      },
+      "notes": "`find-docs` description explicitly says 'Do not use for general concepts or facts already established by the current repository and task'; `docs-sync` description and body do not mention `find-docs`."
+    },
+    {
+      "pair_id": "P063",
+      "skill_a": "docs-sync",
+      "skill_b": "retro-agent-context",
+      "mode": "auto-auto",
+      "shared_request": "Audit our AGENTS.md and linked docs that keep drifting out of sync with the repo.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/docs-sync/SKILL.md:3",
+        "skill_b": "skills/retro-agent-context/SKILL.md:3"
+      },
+      "notes": "`retro-agent-context` description explicitly says 'Report-only; hands fixes to docs-sync, agent-readiness, retro-guardrails or encode-correction' (also body L124); `docs-sync` does not mention `retro-agent-context`."
+    },
+    {
+      "pair_id": "P064",
+      "skill_a": "docs-sync",
+      "skill_b": "to-spec",
+      "mode": "auto-auto",
+      "shared_request": "Turn our discussion about the new feature architecture into updated project documentation/spec.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/docs-sync/SKILL.md:3",
+        "skill_b": "skills/to-spec/SKILL.md:3"
+      },
+      "notes": "`docs-sync` updates project plans and linked docs; `to-spec` synthesizes a conversation into an implementation spec draft or tracker issue. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P065",
+      "skill_a": "encode-correction",
+      "skill_b": "learn-taste",
+      "mode": "auto-auto",
+      "shared_request": "Turn these repeated user corrections from recent work into durable project rules so future sessions do not repeat them.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/encode-correction/SKILL.md:10",
+        "skill_b": "skills/learn-taste/SKILL.md:38"
+      },
+      "notes": "High-risk auto-auto overlap: both descriptions claim 'repeated corrections' from history with zero cross-reference. Bodies draw the boundary: `encode-correction` L10 fixes architecture/types/checks 'rather than accumulating instructions about it', while `learn-taste` L38-40 keeps judgment in guides and defers mechanical invariants to enforcement."
+    },
+    {
+      "pair_id": "P066",
+      "skill_a": "encode-correction",
+      "skill_b": "retro-agent-context",
+      "mode": "auto-auto",
+      "shared_request": "Audit prose rules in AGENTS.md that agents keep breaking and encode them properly.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/encode-correction/SKILL.md:3",
+        "skill_b": "skills/retro-agent-context/SKILL.md:3"
+      },
+      "notes": "`retro-agent-context` description explicitly says 'Report-only; hands fixes to docs-sync, agent-readiness, retro-guardrails or encode-correction' (also body L122); `encode-correction` does not mention `retro-agent-context`."
+    },
+    {
+      "pair_id": "P067",
+      "skill_a": "encode-correction",
+      "skill_b": "retro-agent-friction",
+      "mode": "auto-auto",
+      "shared_request": "Find recurring shell and hook failures in recent sessions and add a wrapper or check to prevent them.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/encode-correction/SKILL.md:3",
+        "skill_b": "skills/retro-agent-friction/SKILL.md:120"
+      },
+      "notes": "Neither description mentions the other (`retro-agent-friction` only routes human corrections to `analyze-agent-history`). `retro-agent-friction` body L120 explicitly hands code-level controls (wrappers/checks/scripts) to `encode-correction`."
+    },
+    {
+      "pair_id": "P068",
+      "skill_a": "encode-correction",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Inspect recent commits and PR reviews for recurring mistakes and add guardrails.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/encode-correction/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:3"
+      },
+      "notes": "`retro-guardrails` description explicitly states 'Report-only; encode-correction implements one' (also body L12, L93, L112); `encode-correction` description and body do not mention `retro-guardrails`."
+    },
+    {
+      "pair_id": "P069",
+      "skill_a": "encode-correction",
+      "skill_b": "retro-verification",
+      "mode": "auto-auto",
+      "shared_request": "Review recent verification escapes and harden our gates so these bugs cannot slip past again.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/encode-correction/SKILL.md:3",
+        "skill_b": "skills/retro-verification/SKILL.md:131"
+      },
+      "notes": "Neither description mentions the other; `retro-verification` body L131 explicitly routes gate, lane, or mechanical rules to `encode-correction`."
+    },
+    {
+      "pair_id": "P070",
+      "skill_a": "extract-documents",
+      "skill_b": "learn-domain",
+      "mode": "auto-auto",
+      "shared_request": "Process this folder of industry PDFs and specs so we can learn the domain glossary.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/extract-documents/SKILL.md:3",
+        "skill_b": "skills/learn-domain/SKILL.md:3"
+      },
+      "notes": "`learn-domain` description explicitly says 'Not for ... converting files to text (extract-documents)'; `extract-documents` description and body do not mention `learn-domain`."
+    },
+    {
+      "pair_id": "P071",
+      "skill_a": "extract-documents",
+      "skill_b": "map-data-source",
+      "mode": "auto-auto",
+      "shared_request": "Inspect this mixed folder of CSVs, PDFs, and spreadsheets to build a source inventory.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/extract-documents/SKILL.md:3",
+        "skill_b": "skills/map-data-source/SKILL.md:3"
+      },
+      "notes": "`map-data-source` description explicitly says 'Not for ... documents (extract-documents)'; `extract-documents` description and body do not mention `map-data-source`."
+    },
+    {
+      "pair_id": "P072",
+      "skill_a": "find-animation-opportunities",
+      "skill_b": "polish-animations",
+      "mode": "auto-explicit",
+      "shared_request": "Scan this web app for animation opportunities and add motion where it helps.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/find-animation-opportunities/SKILL.md:105",
+        "skill_b": "skills/polish-animations/SKILL.md:3"
+      },
+      "notes": "`polish-animations` description distinguishes itself as the full explicit-only loop ('Run the whole animation loop... Explicit only'); `find-animation-opportunities` omits `polish-animations` from its description and only routes to it in body L105-106."
+    },
+    {
+      "pair_id": "P073",
+      "skill_a": "find-animation-opportunities",
+      "skill_b": "review-animations",
+      "mode": "auto-auto",
+      "shared_request": "Audit the animations in this web app and tell me what should or should not animate.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/find-animation-opportunities/SKILL.md:3",
+        "skill_b": "skills/review-animations/SKILL.md:3"
+      },
+      "notes": "`find-animation-opportunities` description explicitly says 'to grade existing motion use review-animations'; `review-animations` description only routes to `animate` and `ui-motion`, not `find-animation-opportunities`."
+    },
+    {
+      "pair_id": "P074",
+      "skill_a": "find-animation-opportunities",
+      "skill_b": "ui-motion",
+      "mode": "auto-auto",
+      "shared_request": "Look over this web app's motion and tell me where transitions should be added or fixed.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/find-animation-opportunities/SKILL.md:3",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`ui-motion` description explicitly states 'New motion: find-animation-opportunities, then animate'; `find-animation-opportunities` description and body do not mention `ui-motion`."
+    },
+    {
+      "pair_id": "P075",
+      "skill_a": "find-bug-variants",
+      "skill_b": "review-source",
+      "mode": "auto-auto",
+      "shared_request": "We found a validation bug in this handler; audit this feature for the same issue or related defects.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/find-bug-variants/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`find-bug-variants` description states 'Requires a known seed and cause; not a general security review or initial bug diagnosis'; `review-source` description and body do not mention `find-bug-variants`."
+    },
+    {
+      "pair_id": "P076",
+      "skill_a": "find-bug-variants",
+      "skill_b": "security-audit",
+      "mode": "auto-auto",
+      "shared_request": "We confirmed an auth bypass in one endpoint; check the codebase for other vulnerable paths.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/find-bug-variants/SKILL.md:3",
+        "skill_b": "skills/security-audit/SKILL.md:3"
+      },
+      "notes": "`find-bug-variants` description says 'Requires a known seed and cause; not a general security review'; `security-audit` description says 'Use for whole-system security reviews... rather than routine diff review or variants of one known bug'."
+    },
+    {
+      "pair_id": "P077",
+      "skill_a": "find-docs",
+      "skill_b": "learn-domain",
+      "mode": "auto-auto",
+      "shared_request": "Research authoritative docs and sources to get up to speed on this unfamiliar domain and platform.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/find-docs/SKILL.md:3",
+        "skill_b": "skills/learn-domain/SKILL.md:3"
+      },
+      "notes": "Both research external authoritative documentation/sources to resolve unfamiliar behavior or concepts. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P078",
+      "skill_a": "find-docs",
+      "skill_b": "skill-research",
+      "mode": "auto-explicit",
+      "shared_request": "Research external articles, repos, and official docs for the latest best practices on this tool.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/find-docs/SKILL.md:3",
+        "skill_b": "skills/skill-research/SKILL.md:3"
+      },
+      "notes": "Both perform web research over external documentation and repositories. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P079",
+      "skill_a": "fit-surface",
+      "skill_b": "ui-motion",
+      "mode": "auto-auto",
+      "shared_request": "Fix this mobile drawer that stutters and gets clipped by mobile chrome and the keyboard.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/fit-surface/SKILL.md:3",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`fit-surface` description explicitly says 'for motion, ui-motion'; `ui-motion` description and body do not mention `fit-surface`."
+    },
+    {
+      "pair_id": "P080",
+      "skill_a": "fit-surface",
+      "skill_b": "web-app-design",
+      "mode": "auto-auto",
+      "shared_request": "Redesign this responsive web page so its layout works cleanly across all screen widths and states.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/fit-surface/SKILL.md:3",
+        "skill_b": "skills/web-app-design/SKILL.md:3"
+      },
+      "notes": "`fit-surface` description says 'For new design direction use web-app-design'; `web-app-design` description says 'to make an existing surface fit widths and states use fit-surface'."
+    },
+    {
+      "pair_id": "P081",
+      "skill_a": "global-code-review",
+      "skill_b": "guided-review",
+      "mode": "auto-auto",
+      "shared_request": "Help me review this large diff and check whether it is cleanly written.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/global-code-review/SKILL.md:3",
+        "skill_b": "skills/guided-review/SKILL.md:3"
+      },
+      "notes": "`guided-review` description states 'Complements defect review and does not issue an approval verdict'; `global-code-review` description and body do not mention `guided-review`."
+    },
+    {
+      "pair_id": "P082",
+      "skill_a": "global-code-review",
+      "skill_b": "review-pending-changes",
+      "mode": "auto-explicit",
+      "shared_request": "Review my uncommitted changes against our coding standards for over-engineering.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/global-code-review/SKILL.md:3",
+        "skill_b": "skills/review-pending-changes/SKILL.md:3"
+      },
+      "notes": "Both assess uncommitted diffs for over-engineering and standards compliance (`global-code-review` body handles uncommitted diffs). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P083",
+      "skill_a": "global-code-review",
+      "skill_b": "review-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Review this PR diff for over-engineering and compliance with our coding standards.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/global-code-review/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "Both review a PR/branch diff for over-engineering and repository coding standards. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P084",
+      "skill_a": "global-code-review",
+      "skill_b": "review-recent-commits",
+      "mode": "auto-explicit",
+      "shared_request": "Review the last few commits against our coding standards.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/global-code-review/SKILL.md:3",
+        "skill_b": "skills/review-recent-commits/SKILL.md:3"
+      },
+      "notes": "Both review committed diffs against repository rules/standards. `review-recent-commits` routes to `review-pending-changes` and `review-pr`, but neither skill mentions the other."
+    },
+    {
+      "pair_id": "P085",
+      "skill_a": "global-code-review",
+      "skill_b": "review-source",
+      "mode": "auto-auto",
+      "shared_request": "Review this feature's code against our standards for maintenance problems and unnecessary complexity.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/global-code-review/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`global-code-review` reviews diffs against standards/complexity while `review-source` audits named source/features including unchanged code; `review-source` only excludes PR verdicts and commit-history assessments, not `global-code-review`."
+    },
+    {
+      "pair_id": "P086",
+      "skill_a": "guided-review",
+      "skill_b": "review-pending-changes",
+      "mode": "auto-explicit",
+      "shared_request": "Walk me through and review this large set of uncommitted agent-generated changes.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/guided-review/SKILL.md:3",
+        "skill_b": "skills/review-pending-changes/SKILL.md:3"
+      },
+      "notes": "`guided-review` description explicitly states 'Complements defect review and does not issue an approval verdict'; `review-pending-changes` description and body do not mention `guided-review`."
+    },
+    {
+      "pair_id": "P087",
+      "skill_a": "guided-review",
+      "skill_b": "review-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Review this large agent-generated PR so I can understand what changed and whether to approve it.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/guided-review/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "`guided-review` description explicitly states 'Complements defect review and does not issue an approval verdict'; `review-pr` description and body do not mention `guided-review`."
+    },
+    {
+      "pair_id": "P088",
+      "skill_a": "harden-skill",
+      "skill_b": "learn-taste",
+      "mode": "auto-explicit",
+      "shared_request": "Improve this skill's guidance based on gaps we found during recent runs.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/harden-skill/SKILL.md:3",
+        "skill_b": "skills/learn-taste/SKILL.md:3"
+      },
+      "notes": "`harden-skill` audits, revises, and evidence-tests an Agent Skill; `learn-taste` turns verified gaps into 'better skill guidance' (body L58-59 also revises skill steps on trial defects). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P089",
+      "skill_a": "harden-skill",
+      "skill_b": "loop-engineering",
+      "mode": "auto-explicit",
+      "shared_request": "Run an iterative evaluate-and-improve loop on this Agent Skill until it beats the baseline.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/harden-skill/SKILL.md:3",
+        "skill_b": "skills/loop-engineering/SKILL.md:3"
+      },
+      "notes": "`loop-engineering` description explicitly states 'skill-specific evaluation belongs to harden-skill'; `harden-skill` description and body do not mention `loop-engineering`."
+    },
+    {
+      "pair_id": "P090",
+      "skill_a": "harden-skill",
+      "skill_b": "retro-agent-context",
+      "mode": "auto-explicit",
+      "shared_request": "Audit our repository's skills to find ones that mislead agents or cost too much context.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/harden-skill/SKILL.md:3",
+        "skill_b": "skills/retro-agent-context/SKILL.md:3"
+      },
+      "notes": "`harden-skill` audits a skill or portfolio; `retro-agent-context` runs a retrospective on 'instruction files, skills, docs and code indexes that mislead agents, cost too much or go stale'. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P091",
+      "skill_a": "harden-skill",
+      "skill_b": "skill-research",
+      "mode": "explicit-explicit",
+      "shared_request": "Audit and improve our skills catalog using best practices and evaluation.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/harden-skill/SKILL.md:3",
+        "skill_b": "skills/skill-research/SKILL.md:3"
+      },
+      "notes": "`harden-skill` description says 'Do not use... to research outside sources for the catalog (use skill-research)'; `skill-research` description says 'To audit and evidence-test one skill, use harden-skill instead'."
+    },
+    {
+      "pair_id": "P092",
+      "skill_a": "land-pr",
+      "skill_b": "monitor-pr",
+      "mode": "auto-explicit",
+      "shared_request": "Watch this PR's CI and reviews and merge it once everything is green.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/land-pr/SKILL.md:3",
+        "skill_b": "skills/monitor-pr/SKILL.md:3"
+      },
+      "notes": "Both track PR reviews/CI toward landing (`monitor-pr` body L18 even lists 'an authorized merge' as a stop condition). Neither description nor body mentions the other."
+    },
+    {
+      "pair_id": "P093",
+      "skill_a": "land-pr",
+      "skill_b": "plan-pr-stack",
+      "mode": "auto-explicit",
+      "shared_request": "Figure out the order to land this stack of PRs and merge them.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/land-pr/SKILL.md:3",
+        "skill_b": "skills/plan-pr-stack/SKILL.md:3"
+      },
+      "notes": "`plan-pr-stack` description explicitly says 'Produces a read-only plan; it does not assess merge readiness or land changes'; `land-pr` description and body do not mention `plan-pr-stack`."
+    },
+    {
+      "pair_id": "P094",
+      "skill_a": "land-pr",
+      "skill_b": "review-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Review this PR against repo standards and let me know if it is ready to merge.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/land-pr/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "`land-pr` description explicitly states 'Not for review-only runs or merging without review'; `review-pr` description states 'Read-only assessment' without routing ship/merge requests to `land-pr`."
+    },
+    {
+      "pair_id": "P095",
+      "skill_a": "learn-domain",
+      "skill_b": "map-data-source",
+      "mode": "auto-auto",
+      "shared_request": "Help me get up to speed on this unfamiliar healthcare dataset and its business terms.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/learn-domain/SKILL.md:3",
+        "skill_b": "skills/map-data-source/SKILL.md:3"
+      },
+      "notes": "`learn-domain` description says 'Not for ... profiling the data (map-data-source)'; `map-data-source` description says 'Not for learning the domain (learn-domain)'."
+    },
+    {
+      "pair_id": "P096",
+      "skill_a": "learn-domain",
+      "skill_b": "onboard-data",
+      "mode": "auto-explicit",
+      "shared_request": "Start onboarding me onto this unfamiliar industry domain and its data project.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/learn-domain/SKILL.md:3",
+        "skill_b": "skills/onboard-data/SKILL.md:3"
+      },
+      "notes": "`onboard-data` description explicitly states 'Invoked by name only. Sequences learn-domain ... and map-data-source'; `learn-domain` description and body do not mention `onboard-data`."
+    },
+    {
+      "pair_id": "P097",
+      "skill_a": "learn-taste",
+      "skill_b": "retro",
+      "mode": "auto-auto",
+      "shared_request": "Review lessons learned from recent repository work so they carry into future sessions.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/learn-taste/SKILL.md:3",
+        "skill_b": "skills/retro/SKILL.md:3"
+      },
+      "notes": "`retro` description explicitly lists 'lessons learned, or what to improve next' (report-only); `learn-taste` turns lessons from project history into durable standards. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P098",
+      "skill_a": "learn-taste",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Review recent PR feedback and turn recurring lessons into durable standards.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/learn-taste/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:3"
+      },
+      "notes": "`retro-guardrails` reports which recurring review lessons deserve a guardrail (handing off only to `encode-correction`), while `learn-taste` turns repeated corrections into durable standards. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P099",
+      "skill_a": "map-data-source",
+      "skill_b": "onboard-data",
+      "mode": "auto-explicit",
+      "shared_request": "Onboard me onto these unfamiliar CSV drops and domain documents.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/map-data-source/SKILL.md:3",
+        "skill_b": "skills/onboard-data/SKILL.md:3"
+      },
+      "notes": "`onboard-data` description explicitly states 'Invoked by name only. Sequences learn-domain ... and map-data-source'; `map-data-source` description and body do not mention `onboard-data`."
+    },
+    {
+      "pair_id": "P100",
+      "skill_a": "map-data-source",
+      "skill_b": "reconcile-metric",
+      "mode": "auto-auto",
+      "shared_request": "Inspect the grain, keys, and join candidates in these tables to see why our totals look inflated.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/map-data-source/SKILL.md:3",
+        "skill_b": "skills/reconcile-metric/SKILL.md:3"
+      },
+      "notes": "`map-data-source` profiles grain, exact keys, and join candidates; `reconcile-metric` traces conflicting totals and join inflation. Neither description nor body mentions the other."
+    },
+    {
+      "pair_id": "P101",
+      "skill_a": "map-data-source",
+      "skill_b": "telemetry-contract",
+      "mode": "auto-auto",
+      "shared_request": "Profile this CSV sensor telemetry drop for missing readings, bad timestamps, and unit drift.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/map-data-source/SKILL.md:3",
+        "skill_b": "skills/telemetry-contract/SKILL.md:3"
+      },
+      "notes": "`map-data-source` description explicitly says 'Not for ... sensor data with a known contract (telemetry-contract)'; `telemetry-contract` description only excludes `telemetry-anomalies` and `temporal-validation`."
+    },
+    {
+      "pair_id": "P102",
+      "skill_a": "monitor-pr",
+      "skill_b": "plan-pr-stack",
+      "mode": "auto-auto",
+      "shared_request": "Check CI and merge readiness across this stack of open PRs.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/monitor-pr/SKILL.md:3",
+        "skill_b": "skills/plan-pr-stack/SKILL.md:3"
+      },
+      "notes": "`plan-pr-stack` description states 'it does not assess merge readiness or land changes' (body L9-10 notes single-PR readiness belongs to delivery workflow); `monitor-pr` does not mention `plan-pr-stack`."
+    },
+    {
+      "pair_id": "P103",
+      "skill_a": "motion-film",
+      "skill_b": "repurpose-long-video",
+      "mode": "auto-auto",
+      "shared_request": "Edit this recorded long video into vertical short clips with captions and reframing.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/motion-film/SKILL.md:3",
+        "skill_b": "skills/repurpose-long-video/SKILL.md:3"
+      },
+      "notes": "`repurpose-long-video` description targets cutting short vertical clips and notes 'Film/export rules: motion-film'; `motion-film` description and body do not mention `repurpose-long-video`."
+    },
+    {
+      "pair_id": "P104",
+      "skill_a": "motion-film",
+      "skill_b": "review-animations",
+      "mode": "auto-auto",
+      "shared_request": "Review this web-embedded animation / explainer video for motion craft and timing.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/motion-film/SKILL.md:3",
+        "skill_b": "skills/review-animations/SKILL.md:24"
+      },
+      "notes": "Neither description names the other (`motion-film` only routes interaction motion to `ui-motion`). `review-animations` body L22-24 explicitly states a timeline film's durations and holds are judged by `motion-film`."
+    },
+    {
+      "pair_id": "P105",
+      "skill_a": "motion-film",
+      "skill_b": "system-anatomy",
+      "mode": "auto-auto",
+      "shared_request": "Build a visual animated explainer showing how our request pipeline works.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/motion-film/SKILL.md:3",
+        "skill_b": "skills/system-anatomy/SKILL.md:3"
+      },
+      "notes": "`system-anatomy` description explicitly states 'for timeline videos use motion-film' (also body L37); `motion-film` description and body do not mention `system-anatomy`."
+    },
+    {
+      "pair_id": "P106",
+      "skill_a": "motion-film",
+      "skill_b": "thumbnail-production",
+      "mode": "auto-auto",
+      "shared_request": "Create the packaging, cover art, and YouTube thumbnail for this product video.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/motion-film/SKILL.md:20",
+        "skill_b": "skills/thumbnail-production/SKILL.md:3"
+      },
+      "notes": "`thumbnail-production` description explicitly states 'Use motion-film for video production'; `motion-film` omits `thumbnail-production` from its description and only routes thumbnails/covers to `thumbnail-production` in body L20-22."
+    },
+    {
+      "pair_id": "P107",
+      "skill_a": "motion-film",
+      "skill_b": "ui-motion",
+      "mode": "auto-auto",
+      "shared_request": "Audit or build smooth motion graphics and transitions playing live in our web app.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/motion-film/SKILL.md:3",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`motion-film` description states 'For application interaction motion, use ui-motion instead'; `ui-motion` description states 'videos: motion-film'."
+    },
+    {
+      "pair_id": "P108",
+      "skill_a": "polish-animations",
+      "skill_b": "review-animations",
+      "mode": "auto-explicit",
+      "shared_request": "Review our app's animations and fix every blocking issue until it is clean.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/polish-animations/SKILL.md:3",
+        "skill_b": "skills/review-animations/SKILL.md:3"
+      },
+      "notes": "`polish-animations` description scopes itself as the explicit-only full loop that builds, reviews, and fixes in rounds (body L14 names `review-animations`); `review-animations` states 'Read-only' and routes to `animate`/`ui-motion` without mentioning `polish-animations`."
+    },
+    {
+      "pair_id": "P109",
+      "skill_a": "polish-animations",
+      "skill_b": "ui-motion",
+      "mode": "auto-explicit",
+      "shared_request": "Audit and fix all the animations across this web app.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/polish-animations/SKILL.md:3",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`polish-animations` runs a multi-round build/review/fix loop (body L19 only notes `ui-motion` as an optional rendered-review helper) and `ui-motion` fixes existing motion without mentioning `polish-animations`. Neither description nor body states a routing tie-breaker."
+    },
+    {
+      "pair_id": "P110",
+      "skill_a": "postgres-investigate",
+      "skill_b": "reconcile-metric",
+      "mode": "auto-auto",
+      "shared_request": "This Postgres dashboard query is slow and returns unexpected aggregate totals.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/postgres-investigate/SKILL.md:3",
+        "skill_b": "skills/reconcile-metric/SKILL.md:3"
+      },
+      "notes": "`reconcile-metric` description explicitly says 'not general chart styling or database tuning'; `postgres-investigate` description and body do not mention `reconcile-metric`."
+    },
+    {
+      "pair_id": "P111",
+      "skill_a": "reconcile-metric",
+      "skill_b": "temporal-validation",
+      "mode": "auto-auto",
+      "shared_request": "Check why our backtest time-window metrics do not match the dashboard totals.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/reconcile-metric/SKILL.md:3",
+        "skill_b": "skills/temporal-validation/SKILL.md:3"
+      },
+      "notes": "`temporal-validation` description explicitly says 'Not for ... disputed totals (reconcile-metric)'; `reconcile-metric` description and body do not mention `temporal-validation`."
+    },
+    {
+      "pair_id": "P112",
+      "skill_a": "refresh-worktrees",
+      "skill_b": "repository-cleanup",
+      "mode": "auto-auto",
+      "shared_request": "Clean up and update my git worktrees and old branches after recent merges.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/refresh-worktrees/SKILL.md:3",
+        "skill_b": "skills/repository-cleanup/SKILL.md:3"
+      },
+      "notes": "`repository-cleanup` description explicitly says 'Use for repository cleanup and stale-work sweeps, rather than a routine worktree refresh' (body L132 names `refresh-worktrees`); `refresh-worktrees` does not mention `repository-cleanup`."
+    },
+    {
+      "pair_id": "P113",
+      "skill_a": "repurpose-long-video",
+      "skill_b": "thumbnail-production",
+      "mode": "auto-auto",
+      "shared_request": "Extract short clips and cover thumbnails from this recorded video.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/repurpose-long-video/SKILL.md:3",
+        "skill_b": "skills/thumbnail-production/SKILL.md:3"
+      },
+      "notes": "Both take an existing long video as input to create distribution assets (clips vs thumbnails/covers). Neither description nor body mentions the other."
+    },
+    {
+      "pair_id": "P114",
+      "skill_a": "retro",
+      "skill_b": "retro-agent-context",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on our repository's docs and agent instructions.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/retro/SKILL.md:3",
+        "skill_b": "skills/retro-agent-context/SKILL.md:3"
+      },
+      "notes": "`retro` description says 'when no single focus is named' (body L23 routes agent context to `retro-agent-context`); `retro-agent-context` description and body do not route general retros back to `retro`."
+    },
+    {
+      "pair_id": "P115",
+      "skill_a": "retro",
+      "skill_b": "retro-agent-friction",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on recent agent sessions and wasted tokens in this repo.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/retro/SKILL.md:3",
+        "skill_b": "skills/retro-agent-friction/SKILL.md:3"
+      },
+      "notes": "`retro` description says 'when no single focus is named' (body L24 routes session friction to `retro-agent-friction`); `retro-agent-friction` description and body do not route general retros back to `retro`."
+    },
+    {
+      "pair_id": "P116",
+      "skill_a": "retro",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on recent commits and what keeps breaking in this repo.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/retro/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:3"
+      },
+      "notes": "`retro` description says 'when no single focus is named'; `retro-guardrails` description explicitly states 'a general retro starts at retro'."
+    },
+    {
+      "pair_id": "P117",
+      "skill_a": "retro",
+      "skill_b": "retro-verification",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on recent bugs that slipped past tests and checks.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/retro/SKILL.md:3",
+        "skill_b": "skills/retro-verification/SKILL.md:3"
+      },
+      "notes": "`retro` description says 'when no single focus is named' (body L22 routes verification escapes to `retro-verification`); `retro-verification` description and body do not route general retros back to `retro`."
+    },
+    {
+      "pair_id": "P118",
+      "skill_a": "retro-agent-context",
+      "skill_b": "retro-agent-friction",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on why agents are burning tokens and struggling in this repository.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/retro-agent-context/SKILL.md:14",
+        "skill_b": "skills/retro-agent-friction/SKILL.md:3"
+      },
+      "notes": "Both descriptions cite token/context cost in agent work without naming each other. `retro-agent-context` body L14 explicitly states 'Agent session transcripts belong to retro-agent-friction when it is installed; this skill does not read them'."
+    },
+    {
+      "pair_id": "P119",
+      "skill_a": "retro-agent-context",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on why agents keep ignoring our documented rules and repeating mistakes.",
+      "tie_breaker_location": "a_description_only",
+      "citations": {
+        "skill_a": "skills/retro-agent-context/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:83"
+      },
+      "notes": "`retro-agent-context` description routes defect patterns to `retro-guardrails` (also body L123); `retro-guardrails` omits `retro-agent-context` from its description and only routes agent context to its own retro skill in body L83-84."
+    },
+    {
+      "pair_id": "P120",
+      "skill_a": "retro-agent-friction",
+      "skill_b": "retro-guardrails",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on repeated command failures and recurring mistakes in this repo.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/retro-agent-friction/SKILL.md:3",
+        "skill_b": "skills/retro-guardrails/SKILL.md:83"
+      },
+      "notes": "Neither description mentions the other; `retro-guardrails` body L83-84 explicitly states 'Agent context and session friction belong to their own retro skills when installed'."
+    },
+    {
+      "pair_id": "P121",
+      "skill_a": "retro-agent-friction",
+      "skill_b": "retro-verification",
+      "mode": "auto-auto",
+      "shared_request": "Our checks and gates are slow and keep failing or letting issues through; run a retro.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/retro-agent-friction/SKILL.md:3",
+        "skill_b": "skills/retro-verification/SKILL.md:3"
+      },
+      "notes": "`retro-agent-friction` targets 'slow gates, repeated failures' in sessions; `retro-verification` targets defects that passed gates/checks and needed rework. Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P122",
+      "skill_a": "retro-guardrails",
+      "skill_b": "retro-verification",
+      "mode": "auto-auto",
+      "shared_request": "Run a retro on recent commits where bugs slipped past checks and had to be fixed later.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/retro-guardrails/SKILL.md:3",
+        "skill_b": "skills/retro-verification/SKILL.md:3"
+      },
+      "notes": "Both inspect recent commits and PR reviews for fixes of recent work (`retro-guardrails` for recurring mistakes, `retro-verification` for verification escapes). Neither description nor body distinguishes them (`retro-guardrails` body L83-84 only excludes context and friction)."
+    },
+    {
+      "pair_id": "P123",
+      "skill_a": "retro-verification",
+      "skill_b": "tune-tests",
+      "mode": "auto-auto",
+      "shared_request": "Our tests keep passing while real bugs escape to main; audit our tests and verification.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/retro-verification/SKILL.md:131",
+        "skill_b": "skills/tune-tests/SKILL.md:3"
+      },
+      "notes": "Neither description mentions the other; `retro-verification` body L131 explicitly hands missing-test recommendations to `tune-tests`."
+    },
+    {
+      "pair_id": "P124",
+      "skill_a": "review-animations",
+      "skill_b": "ui-motion",
+      "mode": "auto-auto",
+      "shared_request": "Review the animations in this web app for jank, timing, and interruption bugs.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/review-animations/SKILL.md:3",
+        "skill_b": "skills/ui-motion/SKILL.md:3"
+      },
+      "notes": "`review-animations` description states 'diagnose stutter with ui-motion'; `ui-motion` description states 'grading a diff: review-animations'."
+    },
+    {
+      "pair_id": "P125",
+      "skill_a": "review-integration",
+      "skill_b": "review-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Review this PR that changes the frontend API client and backend wire contract.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/review-integration/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:3"
+      },
+      "notes": "Both review changes affecting client-API boundaries; neither description nor body distinguishes a PR diff review from a client-API integration review."
+    },
+    {
+      "pair_id": "P126",
+      "skill_a": "review-integration",
+      "skill_b": "review-source",
+      "mode": "auto-explicit",
+      "shared_request": "Audit this feature's client-API boundary for contract failures, validation gaps, and error handling.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/review-integration/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "Both are read-only feature audits that explicitly check 'contract' failures; neither description nor body mentions or routes to the other."
+    },
+    {
+      "pair_id": "P127",
+      "skill_a": "review-pending-changes",
+      "skill_b": "review-pr",
+      "mode": "explicit-explicit",
+      "shared_request": "Review my current branch changes for defects before I push and merge.",
+      "tie_breaker_location": "body_only",
+      "citations": {
+        "skill_a": "skills/review-pending-changes/SKILL.md:3",
+        "skill_b": "skills/review-pr/SKILL.md:32"
+      },
+      "notes": "Neither description names the other (`review-pending-changes` only routes committed work to `review-recent-commits` in body L14). `review-pr` body L32 explicitly states 'Use instead: `review-pending-changes` for uncommitted work'."
+    },
+    {
+      "pair_id": "P128",
+      "skill_a": "review-pending-changes",
+      "skill_b": "review-recent-commits",
+      "mode": "explicit-explicit",
+      "shared_request": "Review my latest local work for defects before pushing.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/review-pending-changes/SKILL.md:14",
+        "skill_b": "skills/review-recent-commits/SKILL.md:3"
+      },
+      "notes": "`review-recent-commits` description explicitly says 'Use review-pending-changes for uncommitted work'; `review-pending-changes` omits this from its description and only routes committed work to `review-recent-commits` in body L14."
+    },
+    {
+      "pair_id": "P129",
+      "skill_a": "review-pending-changes",
+      "skill_b": "review-source",
+      "mode": "auto-explicit",
+      "shared_request": "Review these modified files in my working tree for defects.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/review-pending-changes/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`review-source` explicitly reads current-tree dirty and untracked files (body L21-22) and only excludes PR/commit-history verdicts in its description; neither skill distinguishes working-tree source review from `review-pending-changes`."
+    },
+    {
+      "pair_id": "P130",
+      "skill_a": "review-pr",
+      "skill_b": "review-recent-commits",
+      "mode": "explicit-explicit",
+      "shared_request": "Review the commits on this branch.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/review-pr/SKILL.md:32",
+        "skill_b": "skills/review-recent-commits/SKILL.md:3"
+      },
+      "notes": "`review-recent-commits` description explicitly states 'review-pr for a PR or branch diff'; `review-pr` omits this from its description and only routes already-committed work to `review-recent-commits` in body L32."
+    },
+    {
+      "pair_id": "P131",
+      "skill_a": "review-pr",
+      "skill_b": "review-source",
+      "mode": "auto-explicit",
+      "shared_request": "Review the files changed in this PR for reachable defects and contract failures.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/review-pr/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`review-source` description explicitly states 'not a PR verdict or commit-history assessment'; `review-pr` description and body do not mention `review-source`."
+    },
+    {
+      "pair_id": "P132",
+      "skill_a": "review-recent-commits",
+      "skill_b": "review-source",
+      "mode": "auto-explicit",
+      "shared_request": "Audit the code touched by the last few commits for bugs and maintenance issues.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/review-recent-commits/SKILL.md:3",
+        "skill_b": "skills/review-source/SKILL.md:3"
+      },
+      "notes": "`review-source` description explicitly states 'not a PR verdict or commit-history assessment'; `review-recent-commits` description only distinguishes `review-pending-changes` and `review-pr`."
+    },
+    {
+      "pair_id": "P133",
+      "skill_a": "review-source",
+      "skill_b": "security-audit",
+      "mode": "auto-auto",
+      "shared_request": "Audit this codebase for security bugs and reachable vulnerabilities.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/review-source/SKILL.md:3",
+        "skill_b": "skills/security-audit/SKILL.md:3"
+      },
+      "notes": "Both audit whole codebases or features for reachable defects/vulnerabilities. `security-audit` excludes routine diff review and single-bug variants, but neither skill distinguishes general source audit from security threat modeling."
+    },
+    {
+      "pair_id": "P134",
+      "skill_a": "review-source",
+      "skill_b": "state-machine-audit",
+      "mode": "auto-auto",
+      "shared_request": "Audit this async request manager for stale callbacks, retry bugs, and broken lifecycle transitions.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/review-source/SKILL.md:3",
+        "skill_b": "skills/state-machine-audit/SKILL.md:3"
+      },
+      "notes": "Both audit existing source modules for lifecycle, callback, and contract bugs. Neither description nor body mentions or routes to the other."
+    },
+    {
+      "pair_id": "P135",
+      "skill_a": "state-machine-audit",
+      "skill_b": "write-swift",
+      "mode": "auto-auto",
+      "shared_request": "Check and fix the actor-isolation, task cancellation, and concurrent state transitions in this Swift service.",
+      "tie_breaker_location": "none",
+      "citations": {
+        "skill_a": "skills/state-machine-audit/SKILL.md:3",
+        "skill_b": "skills/write-swift/SKILL.md:3"
+      },
+      "notes": "Both explicitly target cancellation and concurrent state ownership (`write-swift` for Swift actor isolation/async tasks, `state-machine-audit` for implicit state machines/concurrency). Neither description nor body distinguishes them."
+    },
+    {
+      "pair_id": "P136",
+      "skill_a": "telemetry-anomalies",
+      "skill_b": "telemetry-contract",
+      "mode": "auto-auto",
+      "shared_request": "Check this multichannel vehicle telemetry dataset for sensor dropouts, spikes, and anomalies.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/telemetry-anomalies/SKILL.md:3",
+        "skill_b": "skills/telemetry-contract/SKILL.md:3"
+      },
+      "notes": "`telemetry-anomalies` description says 'Not for data-contract checks (telemetry-contract)'; `telemetry-contract` description says 'Not for faults in valid data (use telemetry-anomalies)'."
+    },
+    {
+      "pair_id": "P137",
+      "skill_a": "telemetry-anomalies",
+      "skill_b": "temporal-validation",
+      "mode": "auto-auto",
+      "shared_request": "Design and evaluate an anomaly detection pipeline on time-ordered sensor sessions.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/telemetry-anomalies/SKILL.md:3",
+        "skill_b": "skills/temporal-validation/SKILL.md:3"
+      },
+      "notes": "`telemetry-anomalies` description says 'Not for ... validation splits (temporal-validation)'; `temporal-validation` description says 'Not for ... anomalies (telemetry-anomalies)'."
+    },
+    {
+      "pair_id": "P138",
+      "skill_a": "telemetry-contract",
+      "skill_b": "temporal-validation",
+      "mode": "auto-auto",
+      "shared_request": "Audit our time-ordered sensor dataset for timestamp leaks, gaps, and ingest lag before modeling.",
+      "tie_breaker_location": "both_descriptions",
+      "citations": {
+        "skill_a": "skills/telemetry-contract/SKILL.md:3",
+        "skill_b": "skills/temporal-validation/SKILL.md:3"
+      },
+      "notes": "`telemetry-contract` description says 'Not for ... validation splits (use temporal-validation)'; `temporal-validation` description says 'Not for ... sensor checks (telemetry-contract)'."
+    },
+    {
+      "pair_id": "P139",
+      "skill_a": "ui-motion",
+      "skill_b": "web-app-design",
+      "mode": "auto-auto",
+      "shared_request": "Redesign this web app's screens and interactive transitions.",
+      "tie_breaker_location": "b_description_only",
+      "citations": {
+        "skill_a": "skills/ui-motion/SKILL.md:3",
+        "skill_b": "skills/web-app-design/SKILL.md:3"
+      },
+      "notes": "`web-app-design` description explicitly states 'for interaction motion use ui-motion'; `ui-motion` description and body do not mention `web-app-design`."
+    }
+  ]
+}

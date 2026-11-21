@@ -1,0 +1,315 @@
+{
+  "sha": "372275d8ceeb20203f6ac7859cb1b7ab2b96501a",
+  "skills": {
+    "motion-film": {
+      "positives": [
+        "Build a 30-second animated product explainer film in our Remotion composition and verify the rendered MP4 output.",
+        "Audit the camera continuity, narration audio sync, and subtitle timing in our launch film project before final render.",
+        "We need a short mixed-footage and motion-graphics promo video that plays live inside our hero web canvas using the existing renderer.",
+        "Plan the shot list and render a character animation explainer clip with synchronized sound cues.",
+        "Fix frame drift and clipped voiceover pauses in our rendered explainer video."
+      ],
+      "negatives": [
+        {
+          "query": "Add a subtle spring transition when the accordion drawer opens and respect prefers-reduced-motion.",
+          "target_sibling": "animate / ui-motion"
+        },
+        {
+          "query": "Slice five 45-second highlight clips with burned captions out of this 40-minute recorded podcast interview.",
+          "target_sibling": "repurpose-long-video"
+        },
+        {
+          "query": "Design three high-contrast YouTube thumbnail variants for our upcoming release video.",
+          "target_sibling": "thumbnail-production"
+        },
+        {
+          "query": "Create an interactive cutaway diagram showing how a planetary gearbox transmits torque.",
+          "target_sibling": "system-anatomy"
+        },
+        {
+          "query": "Audit our React card hover and modal exit animations for layout thrashing and interruptibility.",
+          "target_sibling": "review-animations"
+        }
+      ]
+    },
+    "learn-taste": {
+      "positives": [
+        "We keep rejecting PRs because the team ignores our streaming error tradeoff; capture this accepted lesson so future sessions apply it.",
+        "Turn the recurring style corrections from today's UI review into durable project guidance.",
+        "Project history shows we repeatedly chose explicit retry budgets over silent fallbacks; record this lesson into our workflow rules.",
+        "After this session's mistakes, extract what taste and engineering lessons should stick for future work.",
+        "Capture the verified gap we just fixed so future agents follow the right rule automatically."
+      ],
+      "negatives": [
+        {
+          "query": "Run a retrospective over recent commits and PR review comments to see which recurring bugs need a new guardrail.",
+          "target_sibling": "retro-guardrails"
+        },
+        {
+          "query": "Modify our linter and pre-commit hook right now to reject unbounded database queries at commit time.",
+          "target_sibling": "encode-correction"
+        },
+        {
+          "query": "Audit skills/deslop/SKILL.md and test whether a revised version improves trigger accuracy.",
+          "target_sibling": "harden-skill"
+        },
+        {
+          "query": "Run a general repository retrospective on recent work to decide what to improve next.",
+          "target_sibling": "retro"
+        },
+        {
+          "query": "Update README.md and docs/overview.md to match the CLI flags we changed yesterday.",
+          "target_sibling": "docs-sync"
+        }
+      ]
+    },
+    "global-code-review": {
+      "positives": [
+        "Give me a global code review of this diff against ~/standards/typescript-rules.md and our repo docs.",
+        "Review my current branch changes against the engineering checklist I attached, checking for over-engineering and unnecessary complexity.",
+        "We have no AGENTS.md or coding standards file in this repo; review this diff against general clean-code standards.",
+        "Audit this feature branch for over-engineered abstractions and violations of our team's custom review guide.",
+        "Compare the diff on this branch against our custom style doc plus any documented repo rules."
+      ],
+      "negatives": [
+        {
+          "query": "Scan the code I just generated with an AI assistant for hand-rolled crypto, one-caller wrappers, and weak failure tests.",
+          "target_sibling": "audit-ai-code"
+        },
+        {
+          "query": "Read src/billing/ledger.py and audit the existing source module for reachable bugs even though nothing changed recently.",
+          "target_sibling": "review-source"
+        },
+        {
+          "query": "Find dead files and overbuilt layers across src/workers/ that we can safely delete.",
+          "target_sibling": "delete-first"
+        },
+        {
+          "query": "Give me a structured reading guide so I can understand this 40-file PR diff before reviewing it.",
+          "target_sibling": "guided-review"
+        },
+        {
+          "query": "Run a security threat audit on our OAuth token exchange endpoints for privilege escalation paths.",
+          "target_sibling": "security-audit"
+        }
+      ]
+    },
+    "retro-guardrails": {
+      "positives": [
+        "Run a guardrails retrospective over the last 30 commits and PR reviews to see what mistakes keep recurring.",
+        "Check whether our earlier lint and test guardrails actually held or if the same simplicity debt came back.",
+        "What keeps breaking in recent PRs, and which lessons deserve a durable guardrail?",
+        "Review recent commit history and PR feedback for recurring defects; report findings without editing code.",
+        "Audit whether past fixes in this repo prevented repeat regressions over the last month."
+      ],
+      "negatives": [
+        {
+          "query": "Add a concrete eslint rule and test check to stop this race condition from ever happening again.",
+          "target_sibling": "encode-correction"
+        },
+        {
+          "query": "Analyze these exported Codex session JSONL files to count repeated user corrections across prompts.",
+          "target_sibling": "analyze-agent-history"
+        },
+        {
+          "query": "Look at why bugs escaped our unit tests and code review gates before reaching main.",
+          "target_sibling": "retro-verification"
+        },
+        {
+          "query": "Find where agents wasted turns on sandbox denials and repeated tool errors in our session logs.",
+          "target_sibling": "retro-agent-friction"
+        },
+        {
+          "query": "Audit our CLAUDE.md and skills instructions to see which rules are stale or bloated.",
+          "target_sibling": "retro-agent-context"
+        }
+      ]
+    },
+    "deslop": {
+      "positives": [
+        "De-slop docs/guide.md and remove AI writing tells while keeping the technical meaning intact.",
+        "Run the tells check on README.md and rewrite the bloated hero copy in plain human English.",
+        "Audit our onboarding tooltips and i18n strings for robotic phrasing without modifying any files yet.",
+        "Humanize the release announcement draft in docs/release-notes.md and verify with Vale.",
+        "Clean up inflated marketing adjectives and formulaic transitions in our product documentation."
+      ],
+      "negatives": [
+        {
+          "query": "Review our settings page UI for repetitive 3-card grids, generic gradient badges, and cookie-cutter dashboard layout.",
+          "target_sibling": "deslop-ui"
+        },
+        {
+          "query": "Refactor src/parser.ts to simplify nested conditionals and extract clean helper functions without changing behavior.",
+          "target_sibling": "simplify-code"
+        },
+        {
+          "query": "Update docs/commands.md because the CLI flags and paths documented there no longer match src/cli.py.",
+          "target_sibling": "docs-sync"
+        },
+        {
+          "query": "Draft a LinkedIn launch post and X thread from our release PR for human review.",
+          "target_sibling": "distribution-draft"
+        },
+        {
+          "query": "Rewrite this vague product conversation into a buildable engineering spec with acceptance tests.",
+          "target_sibling": "to-spec"
+        }
+      ]
+    },
+    "web-app-design": {
+      "positives": [
+        "Design and build a brand-new analytics web app from researched visual references, and document its tokens in DESIGN.md.",
+        "Redesign our marketing landing page and dashboard workspace with a cohesive visual language and typography scale.",
+        "Extract and document our existing web application's colors, spacing, and primitives into a clean DESIGN.md.",
+        "Build a complete multi-section web application UI grounded in curated design references.",
+        "Rethink the visual direction and layout architecture of our web product from scratch."
+      ],
+      "negatives": [
+        {
+          "query": "Check our existing settings page across mobile and desktop widths, light/dark modes, and overflow states in a real browser.",
+          "target_sibling": "fit-surface"
+        },
+        {
+          "query": "Audit our dashboard UI for cookie-cutter AI card grids, generic purple gradients, and filler badges.",
+          "target_sibling": "deslop-ui"
+        },
+        {
+          "query": "Build a model-selected UI widget schema with typed facts and component allowlists so LLM responses cannot hallucinate claims.",
+          "target_sibling": "bounded-generative-ui"
+        },
+        {
+          "query": "Design the interaction choreography and spring physics for our app's shared-element drawer transition.",
+          "target_sibling": "ui-motion"
+        },
+        {
+          "query": "Animate the notification toast entrance and swipe-to-dismiss gesture in React.",
+          "target_sibling": "animate"
+        }
+      ]
+    },
+    "audit-ai-code": {
+      "positives": [
+        "I just had an AI coding assistant implement src/auth/session.py; audit the changed code for hand-rolled crypto, mirrored state, or weak failure tests.",
+        "Review the AI-generated diff on this branch for one-caller wrappers, invented locking, and dev-scale assumptions.",
+        "Check these newly generated helper files for premature config knobs, swallowed failure paths, and unverified symbol names.",
+        "Audit my recent AI-assisted edits in src/workers/ for subtle concurrency races and reinvented stdlib helpers.",
+        "Inspect the code Claude just wrote in src/api/upload.ts for AI-authoring defects."
+      ],
+      "negatives": [
+        {
+          "query": "Delete dead functions and overbuilt abstraction layers from src/legacy/ after proving zero callers.",
+          "target_sibling": "delete-first"
+        },
+        {
+          "query": "Review this branch against my attached custom coding standards markdown file.",
+          "target_sibling": "global-code-review"
+        },
+        {
+          "query": "Audit all transitions in src/orders/workflow.ts to find impossible states and missing invariant guards.",
+          "target_sibling": "state-machine-audit"
+        },
+        {
+          "query": "Run a threat-model security audit across our authentication and billing endpoints for SSRF and privilege escalation.",
+          "target_sibling": "security-audit"
+        },
+        {
+          "query": "We just fixed a null-pointer bug in parseHeader; search the whole repo for other occurrences of that same defect pattern.",
+          "target_sibling": "find-bug-variants"
+        }
+      ]
+    },
+    "docs-sync": {
+      "positives": [
+        "Audit README.md, AGENTS.md, and docs/ against our current CLI commands and code ownership to find stale links.",
+        "We renamed three flags in scripts/install.py; update every linked markdown doc and workflow guide that fell out of sync.",
+        "Check whether our project documentation and architecture plans still match the live repository without editing anything yet.",
+        "Sync docs/workflows.md and docs/catalog.md with the current directories and command names.",
+        "Fix broken relative markdown links and outdated command examples across docs/."
+      ],
+      "negatives": [
+        {
+          "query": "Rewrite docs/overview.md to strip out AI-sounding fluff, em dashes, and bloated phrasing.",
+          "target_sibling": "deslop"
+        },
+        {
+          "query": "Look up the exact Next.js 16 caching API behavior in primary upstream docs before we write the route handler.",
+          "target_sibling": "find-docs"
+        },
+        {
+          "query": "Evaluate our repository's instruction files and modular boundaries to see why coding agents keep failing tasks here.",
+          "target_sibling": "agent-readiness"
+        },
+        {
+          "query": "Turn our slack notes and architecture discussion into a concrete implementation spec.",
+          "target_sibling": "to-spec"
+        },
+        {
+          "query": "Run a retrospective on why agent context files kept drifting and costing extra tokens last month.",
+          "target_sibling": "retro-agent-context"
+        }
+      ]
+    },
+    "animate": {
+      "positives": [
+        "Animate our React Native bottom sheet drag gesture, interruption handling, and spring release.",
+        "Add an interactive enter and exit transition to the filter chips in our web app using our existing motion tokens.",
+        "Implement row #3 from our animation opportunities table: animate the toast stack insertion and reduced-motion fallback.",
+        "Add keyboard-accessible expand/collapse motion to the sidebar tree component and verify in the browser.",
+        "Implement gesture-driven card dismissal with smooth velocity handoff in Expo."
+      ],
+      "negatives": [
+        {
+          "query": "Scan our React app components and tell me which interactions actually deserve motion and where motion would hurt.",
+          "target_sibling": "find-animation-opportunities"
+        },
+        {
+          "query": "Review our existing modal and tooltip animations for jank, interrupted-state glitches, and reduced-motion violations.",
+          "target_sibling": "review-animations"
+        },
+        {
+          "query": "Create a 20-second scripted product promo video showing our new app workflow with voiceover.",
+          "target_sibling": "motion-film"
+        },
+        {
+          "query": "Set up our application's overall motion language, choreography rules, and shared timing tokens before we code screens.",
+          "target_sibling": "ui-motion"
+        },
+        {
+          "query": "Run a structured multi-step motion cleanup pass over our whole app (discover, implement, and verify).",
+          "target_sibling": "polish-animations"
+        }
+      ]
+    },
+    "continue-pr": {
+      "positives": [
+        "I inherited PR #84 from a teammate last week; recover its original intent and check whether it still fits our current architecture before rebasing.",
+        "Resume this half-finished feature branch from an earlier agent handoff while preserving local WIP changes.",
+        "Reassess stale PR #42 before we touch it: is its goal still valid against main today?",
+        "Pick up this paused pull request branch, verify who contributed what, and tell me how to continue cleanly.",
+        "Before rebasing this 2-week-old branch, check if main already solved part of it or shifted the design."
+      ],
+      "negatives": [
+        {
+          "query": "We have 6 open PRs in flight; figure out the dependency order and merge waves across all of them.",
+          "target_sibling": "plan-pr-stack"
+        },
+        {
+          "query": "Watch CI checks and review comments on open PR #91 until everything passes.",
+          "target_sibling": "monitor-pr"
+        },
+        {
+          "query": "Clean up merged local branches, stale git worktrees, and forgotten stashes safely.",
+          "target_sibling": "repository-cleanup"
+        },
+        {
+          "query": "Inspect all local git worktrees and refresh each one onto its latest upstream base without losing WIP edits.",
+          "target_sibling": "refresh-worktrees"
+        },
+        {
+          "query": "Review open PR #104 for correctness, security issues, and test gaps.",
+          "target_sibling": "review-pr"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2316 @@
+{
+  "v1_revision": "2ee9068 / b59c6a0 (stale map-data-source before 957b08d)",
+  "v2_revision": "372275d8ceeb20203f6ac7859cb1b7ab2b96501a",
+  "overlap_comparison": {
+    "v1_pairs": 172,
+    "v2_pairs": 139,
+    "shared": 124,
+    "v1_only_pairs": [
+      [
+        "agent-readiness",
+        "harden-skill"
+      ],
+      [
+        "analyze-agent-history",
+        "learn-taste"
+      ],
+      [
+        "animate",
+        "web-app-design"
+      ],
+      [
+        "app-verifier",
+        "docs-sync"
+      ],
+      [
+        "app-verifier",
+        "web-app-design"
+      ],
+      [
+        "audit-ai-code",
+        "review-recent-commits"
+      ],
+      [
+        "bounded-generative-ui",
+        "deslop-ui"
+      ],
+      [
+        "codebase-metrics",
+        "graph-engineering"
+      ],
+      [
+        "codebase-metrics",
+        "harden-skill"
+      ],
+      [
+        "compare-experiments",
+        "loop-engineering"
+      ],
+      [
+        "content-marketing",
+        "map-data-source"
+      ],
+      [
+        "content-marketing",
+        "reconcile-metric"
+      ],
+      [
+        "continue-pr",
+        "refresh-worktrees"
+      ],
+      [
+        "delete-first",
+        "repository-cleanup"
+      ],
+      [
+        "deslop-ui",
+        "find-animation-opportunities"
+      ],
+      [
+        "diagram-design",
+        "map-data-source"
+      ],
+      [
+        "encode-correction",
+        "global-code-review"
+      ],
+      [
+        "extract-documents",
+        "onboard-data"
+      ],
+      [
+        "extract-documents",
+        "skill-research"
+      ],
+      [
+        "extract-documents",
+        "social-research"
+      ],
+      [
+        "find-bug-variants",
+        "state-machine-audit"
+      ],
+      [
+        "find-docs",
+        "postgres-investigate"
+      ],
+      [
+        "find-docs",
+        "write-swift"
+      ],
+      [
+        "global-code-review",
+        "land-pr"
+      ],
+      [
+        "global-code-review",
+        "simplify-code"
+      ],
+      [
+        "guided-review",
+        "plan-pr-stack"
+      ],
+      [
+        "learn-domain",
+        "reconcile-metric"
+      ],
+      [
+        "learn-domain",
+        "skill-research"
+      ],
+      [
+        "learn-domain",
+        "social-research"
+      ],
+      [
+        "learn-domain",
+        "system-anatomy"
+      ],
+      [
+        "learn-taste",
+        "skill-research"
+      ],
+      [
+        "loop-engineering",
+        "tune-tests"
+      ],
+      [
+        "map-data-source",
+        "postgres-investigate"
+      ],
+      [
+        "map-data-source",
+        "telemetry-anomalies"
+      ],
+      [
+        "map-data-source",
+        "temporal-validation"
+      ],
+      [
+        "monitor-pr",
+        "review-pr"
+      ],
+      [
+        "onboard-data",
+        "reconcile-metric"
+      ],
+      [
+        "onboard-data",
+        "telemetry-contract"
+      ],
+      [
+        "onboard-data",
+        "temporal-validation"
+      ],
+      [
+        "plan-pr-stack",
+        "to-spec"
+      ],
+      [
+        "postgres-investigate",
+        "security-audit"
+      ],
+      [
+        "reconcile-metric",
+        "telemetry-contract"
+      ],
+      [
+        "retro-verification",
+        "review-recent-commits"
+      ],
+      [
+        "review-integration",
+        "security-audit"
+      ],
+      [
+        "review-integration",
+        "state-machine-audit"
+      ],
+      [
+        "review-pr",
+        "security-audit"
+      ],
+      [
+        "review-source",
+        "simplify-code"
+      ],
+      [
+        "state-machine-audit",
+        "ui-motion"
+      ]
+    ],
+    "v2_only_pairs": [
+      [
+        "agent-readiness",
+        "encode-correction"
+      ],
+      [
+        "analyze-agent-history",
+        "retro-guardrails"
+      ],
+      [
+        "app-verifier",
+        "tune-tests"
+      ],
+      [
+        "audit-ai-code",
+        "state-machine-audit"
+      ],
+      [
+        "codebase-metrics",
+        "review-source"
+      ],
+      [
+        "content-marketing",
+        "motion-film"
+      ],
+      [
+        "continue-pr",
+        "review-pr"
+      ],
+      [
+        "docs-sync",
+        "find-docs"
+      ],
+      [
+        "docs-sync",
+        "to-spec"
+      ],
+      [
+        "encode-correction",
+        "retro-agent-friction"
+      ],
+      [
+        "global-code-review",
+        "guided-review"
+      ],
+      [
+        "learn-taste",
+        "retro"
+      ],
+      [
+        "retro-agent-friction",
+        "retro-verification"
+      ],
+      [
+        "review-integration",
+        "review-pr"
+      ],
+      [
+        "review-pending-changes",
+        "review-source"
+      ]
+    ]
+  },
+  "reconciled_v2_cells": [
+    {
+      "skill": "codebase-metrics",
+      "metric": "M04_simplicity",
+      "v2_baseline": 9.5,
+      "reconciled": 8.0,
+      "reason": "references/scoring.md:81-105 and recurring-audit.md introduce separate task-harness/4-area models beside the 8-dim codebase baseline."
+    },
+    {
+      "skill": "compare-experiments",
+      "metric": "M07_procedure",
+      "v2_baseline": 9.5,
+      "reconciled": 8.5,
+      "reason": "SKILL.md:18 directs freezing before observations even on post-hoc supplied exports and omits raw export->JSON adapter guidance."
+    },
+    {
+      "skill": "content-marketing",
+      "metric": "M09_failure_handling",
+      "v2_baseline": 10.0,
+      "reconciled": 9.0,
+      "reason": "SKILL.md:61 directs using thumbnail-production with no absent-companion fallback."
+    },
+    {
+      "skill": "land-pr",
+      "metric": "M08_completion_verification",
+      "v2_baseline": 9.5,
+      "reconciled": 8.5,
+      "reason": "SKILL.md:105 provides only a '## Landed' template and lacks remote PR status checks alongside local gates."
+    },
+    {
+      "skill": "system-anatomy",
+      "metric": "M12_portability",
+      "v2_baseline": 10.0,
+      "reconciled": 8.5,
+      "reason": "references/mechanisms.md:50 hardcodes catalog-root path 'node skills/system-anatomy/scripts/build-mechanism.mjs' instead of <skill>."
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "metric": "M09_failure_handling",
+      "v2_baseline": 9.5,
+      "reconciled": 8.0,
+      "reason": "SKILL.md:31-33 assumes a known-clean reference session exists without giving a no-clean-reference fallback."
+    },
+    {
+      "skill": "temporal-validation",
+      "metric": "M07_procedure",
+      "v2_baseline": 9.5,
+      "reconciled": 7.5,
+      "reason": "SKILL.md:91-96 leaves folds.csv->forecasts.json format transform unstated and orders step 5 fold preprocessing after step 4 scoring."
+    },
+    {
+      "skill": "to-spec",
+      "metric": "M07_procedure",
+      "v2_baseline": 9.5,
+      "reconciled": 8.0,
+      "reason": "SKILL.md:26 requests exact source pointers while SKILL.md:94 forbids file paths, plus complete local draft lacks path/format."
+    }
+  ],
+  "diffs_ge_1_5": [
+    {
+      "skill": "acp",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 3.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "agent-readiness",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 4.0,
+      "v2_score": 1.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "agent-readiness",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "agent-readiness",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 1.0,
+      "delta": -7.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "analyze-agent-history",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 3.5,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "analyze-agent-history",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/analyze-agent-history/references/formats.md:21) missed or unpenalized by v1."
+    },
+    {
+      "skill": "analyze-agent-history",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "animate",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 4.5,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "animate",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 2.5,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "app-verifier",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 4.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "app-verifier",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "app-verifier",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "audit-ai-code",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 4.0,
+      "v2_score": 1.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "audit-ai-code",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/audit-ai-code/SKILL.md:45) missed or unpenalized by v1."
+    },
+    {
+      "skill": "audit-ai-code",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 4.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "bounded-generative-ui",
+      "v1_metric": "trigger_precision",
+      "v2_metric": "M01_discovery_triggering",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/bounded-generative-ui/SKILL.md:3) missed or unpenalized by v1."
+    },
+    {
+      "skill": "bounded-generative-ui",
+      "v1_metric": "failure_handling",
+      "v2_metric": "M09_failure_handling",
+      "v1_score": 9.5,
+      "v2_score": 7.5,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/bounded-generative-ui/SKILL.md:13) missed or unpenalized by v1."
+    },
+    {
+      "skill": "bounded-generative-ui",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 5.0,
+      "v2_score": 1.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "simplicity",
+      "v2_metric": "M04_simplicity",
+      "v1_score": 7.0,
+      "v2_score": 9.5,
+      "delta": 2.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.0,
+      "why": "references/scoring.md:81-105 and recurring-audit.md introduce separate task-harness/4-area models beside the 8-dim codebase baseline."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "writing_clarity",
+      "v2_metric": "M14_writing_style",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "codebase-metrics",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "compare-experiments",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.0,
+      "v2_score": 2.5,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "compare-experiments",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "compare-experiments",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 7.0,
+      "v2_score": 9.5,
+      "delta": 2.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.5,
+      "why": "SKILL.md:18 directs freezing before observations even on post-hoc supplied exports and omits raw export->JSON adapter guidance."
+    },
+    {
+      "skill": "compare-experiments",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 10.0,
+      "v2_score": 8.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/compare-experiments/references/input-contract.md:91) missed or unpenalized by v1."
+    },
+    {
+      "skill": "compare-experiments",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "content-marketing",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.0,
+      "v2_score": 3.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "content-marketing",
+      "v1_metric": "failure_handling",
+      "v2_metric": "M09_failure_handling",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v1_supported",
+      "reconciled": 9.0,
+      "why": "SKILL.md:61 directs using thumbnail-production with no absent-companion fallback."
+    },
+    {
+      "skill": "content-marketing",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 9.0,
+      "v2_score": 7.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/content-marketing/SKILL.md:61) missed or unpenalized by v1."
+    },
+    {
+      "skill": "content-marketing",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "continue-pr",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 5.0,
+      "v2_score": 1.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "continue-pr",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 4.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "create-pr",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 3.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "delete-first",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 3.0,
+      "v2_score": 1.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "delete-first",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/delete-first/SKILL.md:139) missed or unpenalized by v1."
+    },
+    {
+      "skill": "delete-first",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "deslop",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 3.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "deslop",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 4.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "deslop-ui",
+      "v1_metric": "resource_integrity",
+      "v2_metric": "M11_bundled_code",
+      "v1_score": 9.5,
+      "v2_score": 7.5,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/deslop-ui/scripts/ui-tells.sh:51) missed or unpenalized by v1."
+    },
+    {
+      "skill": "deslop-ui",
+      "v1_metric": "portability",
+      "v2_metric": "M12_portability",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "deslop-ui",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "diagram-design",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 9.0,
+      "v2_score": 7.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "diagram-design",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "distribution-draft",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/distribution-draft/references/sources.md:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "distribution-draft",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 3.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "docs-sync",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 5.0,
+      "v2_score": 1.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "docs-sync",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 2.5,
+      "delta": -4.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "encode-correction",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 4.5,
+      "v2_score": 1.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "encode-correction",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "extract-documents",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "extract-documents",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "find-bug-variants",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "find-docs",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.5,
+      "v2_score": 5.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "find-docs",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "fit-surface",
+      "v1_metric": "resource_integrity",
+      "v2_metric": "M11_bundled_code",
+      "v1_score": 10.0,
+      "v2_score": 7.5,
+      "delta": -2.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/fit-surface/scripts/collect-surface.mjs:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "fit-surface",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "global-code-review",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 4.0,
+      "v2_score": 1.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "global-code-review",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/global-code-review/SKILL.md:117) missed or unpenalized by v1."
+    },
+    {
+      "skill": "global-code-review",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 4.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "graph-engineering",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 7.5,
+      "v2_score": 9.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "graph-engineering",
+      "v1_metric": "safety_authority",
+      "v2_metric": "M10_safety_authority",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/graph-engineering/SKILL.md:45) missed or unpenalized by v1."
+    },
+    {
+      "skill": "graph-engineering",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "guided-review",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "guided-review",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 4.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "harden-skill",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "harden-skill",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 4.5,
+      "delta": -3.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "land-pr",
+      "v1_metric": "completion_verification",
+      "v2_metric": "M08_completion_verification",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.5,
+      "why": "SKILL.md:105 provides only a '## Landed' template and lacks remote PR status checks alongside local gates."
+    },
+    {
+      "skill": "land-pr",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 3.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "learn-domain",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 10.0,
+      "v2_score": 8.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/learn-domain/SKILL.md:42) missed or unpenalized by v1."
+    },
+    {
+      "skill": "learn-domain",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "learn-taste",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "learn-taste",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 2.5,
+      "delta": -3.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "loop-engineering",
+      "v1_metric": "unique_value",
+      "v2_metric": "M03_unique_value",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "loop-engineering",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "loop-engineering",
+      "v1_metric": "writing_clarity",
+      "v2_metric": "M14_writing_style",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "loop-engineering",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 1.0,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "map-data-source",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "map-data-source",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "monitor-pr",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 4.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "monitor-pr",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "monitor-pr",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "motion-film",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 1.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "motion-film",
+      "v1_metric": "failure_handling",
+      "v2_metric": "M09_failure_handling",
+      "v1_score": 10.0,
+      "v2_score": 8.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/motion-film/SKILL.md:49) missed or unpenalized by v1."
+    },
+    {
+      "skill": "motion-film",
+      "v1_metric": "resource_integrity",
+      "v2_metric": "M11_bundled_code",
+      "v1_score": 9.0,
+      "v2_score": 7.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/motion-film/scripts/contact_sheet.py:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "motion-film",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 5.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "onboard-data",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 9.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "onboard-data",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "onboard-data",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 3.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "plan-pr-stack",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "plan-pr-stack",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/plan-pr-stack/assets/example-snapshot.json:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "plan-pr-stack",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "plan-pr-stack",
+      "v1_metric": "writing_clarity",
+      "v2_metric": "M14_writing_style",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "plan-pr-stack",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "polish-animations",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "polish-animations",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 3.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "postgres-investigate",
+      "v1_metric": "trigger_precision",
+      "v2_metric": "M01_discovery_triggering",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/postgres-investigate/SKILL.md:3) missed or unpenalized by v1."
+    },
+    {
+      "skill": "postgres-investigate",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 8.5,
+      "delta": 2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "postgres-investigate",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "reconcile-metric",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 4.5,
+      "v2_score": 2.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "reconcile-metric",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 2.5,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "refresh-worktrees",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 7.5,
+      "v2_score": 9.5,
+      "delta": 2.0,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "refresh-worktrees",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "repository-cleanup",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "repurpose-long-video",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 3.5,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "repurpose-long-video",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "retro",
+      "v1_metric": "trigger_precision",
+      "v2_metric": "M01_discovery_triggering",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/retro/SKILL.md:3) missed or unpenalized by v1."
+    },
+    {
+      "skill": "retro",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 2.5,
+      "delta": -4.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "retro",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "retro",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 1.0,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "retro-agent-context",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.0,
+      "v2_score": 3.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "retro-agent-context",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 2.5,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "retro-agent-friction",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.5,
+      "v2_score": 1.0,
+      "delta": -6.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "retro-agent-friction",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "retro-agent-friction",
+      "v1_metric": "resource_integrity",
+      "v2_metric": "M11_bundled_code",
+      "v1_score": 9.0,
+      "v2_score": 7.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/retro-agent-friction/scripts/friction_counts.py:33) missed or unpenalized by v1."
+    },
+    {
+      "skill": "retro-agent-friction",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 2.5,
+      "delta": -4.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "retro-guardrails",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 5.5,
+      "v2_score": 1.0,
+      "delta": -4.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "retro-guardrails",
+      "v1_metric": "resource_integrity",
+      "v2_metric": "M11_bundled_code",
+      "v1_score": 8.0,
+      "v2_score": 6.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/retro-guardrails/scripts/collect_history.py:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "retro-guardrails",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 4.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "retro-verification",
+      "v1_metric": "trigger_precision",
+      "v2_metric": "M01_discovery_triggering",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/retro-verification/SKILL.md:3) missed or unpenalized by v1."
+    },
+    {
+      "skill": "retro-verification",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 5.5,
+      "v2_score": 1.0,
+      "delta": -4.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "retro-verification",
+      "v1_metric": "currency_consistency",
+      "v2_metric": "M13_consistency_composition",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/retro-verification/SKILL.md:130) missed or unpenalized by v1."
+    },
+    {
+      "skill": "retro-verification",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-animations",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.0,
+      "v2_score": 5.0,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "review-animations",
+      "v1_metric": "portability",
+      "v2_metric": "M12_portability",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "review-animations",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-integration",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 3.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-pending-changes",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.0,
+      "v2_score": 4.5,
+      "delta": -3.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "review-pending-changes",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 3.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-pr",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 3.5,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "review-pr",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "review-pr",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 3.0,
+      "delta": -3.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-recent-commits",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "review-recent-commits",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 3.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "review-source",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 3.0,
+      "v2_score": 1.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "review-source",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "security-audit",
+      "v1_metric": "simplicity",
+      "v2_metric": "M04_simplicity",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "security-audit",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/security-audit/examples/scanner-report.sarif:1) missed or unpenalized by v1."
+    },
+    {
+      "skill": "security-audit",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "security-audit",
+      "v1_metric": "writing_clarity",
+      "v2_metric": "M14_writing_style",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "security-audit",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 2.5,
+      "delta": -4.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "simplify-code",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 3.5,
+      "delta": -3.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "simplify-code",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.0,
+      "v2_score": 1.0,
+      "delta": -5.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "skill-research",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 4.5,
+      "delta": -2.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "social-research",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.0,
+      "v2_score": 9.5,
+      "delta": 1.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "social-research",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 2.5,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "state-machine-audit",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "state-machine-audit",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "Live source inspection confirmed v1 over-deducted an already-documented contract."
+    },
+    {
+      "skill": "state-machine-audit",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.0,
+      "v2_score": 1.0,
+      "delta": -7.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "system-anatomy",
+      "v1_metric": "unique_value",
+      "v2_metric": "M03_unique_value",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "system-anatomy",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "system-anatomy",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "system-anatomy",
+      "v1_metric": "portability",
+      "v2_metric": "M12_portability",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.5,
+      "why": "references/mechanisms.md:50 hardcodes catalog-root path 'node skills/system-anatomy/scripts/build-mechanism.mjs' instead of <skill>."
+    },
+    {
+      "skill": "system-anatomy",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 2.5,
+      "delta": -4.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 8.5,
+      "v2_score": 10.0,
+      "delta": 1.5,
+      "adjudication": "rubric_calibration_difference",
+      "reconciled": null,
+      "why": "Threshold difference between v1 calibration-anchored rater and v2 fixed deduction schedule."
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "v1_metric": "failure_handling",
+      "v2_metric": "M09_failure_handling",
+      "v1_score": 7.0,
+      "v2_score": 9.5,
+      "delta": 2.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.0,
+      "why": "SKILL.md:31-33 assumes a known-clean reference session exists without giving a no-clean-reference fallback."
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "telemetry-contract",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "temporal-validation",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 9.0,
+      "delta": 2.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "temporal-validation",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 7.0,
+      "v2_score": 9.5,
+      "delta": 2.5,
+      "adjudication": "v1_supported",
+      "reconciled": 7.5,
+      "why": "SKILL.md:91-96 leaves folds.csv->forecasts.json format transform unstated and orders step 5 fold preprocessing after step 4 scoring."
+    },
+    {
+      "skill": "temporal-validation",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 8.5,
+      "v2_score": 2.5,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "thumbnail-production",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 7.0,
+      "v2_score": 4.5,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "thumbnail-production",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "to-spec",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 9.5,
+      "v2_score": 7.0,
+      "delta": -2.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "to-spec",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "to-spec",
+      "v1_metric": "procedural_clarity",
+      "v2_metric": "M07_procedure",
+      "v1_score": 6.0,
+      "v2_score": 9.5,
+      "delta": 3.5,
+      "adjudication": "v1_supported",
+      "reconciled": 8.0,
+      "why": "SKILL.md:26 requests exact source pointers while SKILL.md:94 forbids file paths, plus complete local draft lacks path/format."
+    },
+    {
+      "skill": "to-spec",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "tune-tests",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.0,
+      "v2_score": 2.0,
+      "delta": -4.0,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "tune-tests",
+      "v1_metric": "token_economy",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 8.0,
+      "v2_score": 10.0,
+      "delta": 2.0,
+      "adjudication": "rubric_split",
+      "reconciled": null,
+      "why": "v1 penalized rule repetition under token_economy; v2 places rule repetition under M04_simplicity and file sizes/chaining under M05_token_cost."
+    },
+    {
+      "skill": "tune-tests",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "ui-motion",
+      "v1_metric": "boundary_clarity",
+      "v2_metric": "M02_sibling_boundaries",
+      "v1_score": 6.0,
+      "v2_score": 4.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported_method",
+      "reconciled": null,
+      "why": "v2 fixes v1 explicit-explicit over-penalty inversion and captures auto+explicit mode-mixing (-2.0); v1-only pairs flagged for Step 5 review."
+    },
+    {
+      "skill": "ui-motion",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 10.0,
+      "v2_score": 8.5,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/ui-motion/references/performance.md:46) missed or unpenalized by v1."
+    },
+    {
+      "skill": "ui-motion",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 6.5,
+      "v2_score": 1.0,
+      "delta": -5.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "web-app-design",
+      "v1_metric": "unique_value",
+      "v2_metric": "M03_unique_value",
+      "v1_score": 10.0,
+      "v2_score": 8.0,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/web-app-design/references/design-synthesis.md:114) missed or unpenalized by v1."
+    },
+    {
+      "skill": "web-app-design",
+      "v1_metric": "progressive_disclosure",
+      "v2_metric": "M05_token_cost",
+      "v1_score": 9.5,
+      "v2_score": 8.0,
+      "delta": -1.5,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 cited verified source defect(s) at 372275d (skills/web-app-design/references/design-synthesis.md:62) missed or unpenalized by v1."
+    },
+    {
+      "skill": "web-app-design",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.5,
+      "v2_score": 5.5,
+      "delta": -2.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    },
+    {
+      "skill": "write-swift",
+      "v1_metric": "evaluation_readiness",
+      "v2_metric": "M16_behavioral_evidence",
+      "v1_score": 7.0,
+      "v2_score": 1.0,
+      "delta": -6.0,
+      "adjudication": "v2_supported",
+      "reconciled": null,
+      "why": "v2 enforces observed trigger traces and paired independent-judge trials (v1 judged static readiness and omitted docs/verification.md)."
+    }
+  ]
+}
