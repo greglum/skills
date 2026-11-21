@@ -219,7 +219,6 @@ def main() -> int:
                 errors.append(f"{name} (index {idx}): missing second scorer")
             for r in raters:
                 errors.extend(validate_entry(name, r, doc.get("sha", ""), line_cache))
-            # Check final merged metrics
             final_m = row.get("final_metrics", {})
             if set(final_m.keys()) != set(METRICS):
                 errors.append(f"{name}: final_metrics key mismatch")
@@ -229,7 +228,6 @@ def main() -> int:
                     sc = v.get("score")
                     if float(sc) <= 6.0 and not v.get("verifier_status"):
                         errors.append(f"{name}.final.{m}: score {sc} <= 6.0 missing Carbon verifier_status")
-        # Check Markdown sizes < 20,000 bytes in RESEARCH_DIR
         for md in sorted(RESEARCH_DIR.rglob("*.md")):
             sz = md.stat().st_size
             if sz >= 20000:

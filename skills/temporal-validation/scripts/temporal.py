@@ -111,8 +111,6 @@ def test_period(test_rows):
     return min(r["_pt"] for r in test_rows), max(r["_le"] for r in test_rows)
 
 
-# ---------------------------------------------------------------- plan
-
 def plan(args):
     clock = Clock()
     columns, rows = read_rows(args.rows, ("row_id", "group", "prediction_time"))
@@ -190,8 +188,6 @@ def plan(args):
                   "Rows not assigned to train or test are kept with their split label for audit."],
     }
 
-
-# ---------------------------------------------------------------- audit
 
 def load_contract(path, clock):
     def unique(pairs):

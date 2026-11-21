@@ -143,6 +143,28 @@ class BundleChecks(unittest.TestCase):
         self.assertTrue(any("email address" in e for e in errors))
         self.assertTrue(any("temporary path" in e for e in errors))
 
+    def test_python_tests_allow_rfc2606_and_example_ssh_only(self):
+        self.write_skill()
+        scripts_dir = self.skill / "scripts"
+        scripts_dir.mkdir()
+        (scripts_dir / "test_fixtures.py").write_text(
+            "A = 'jane.doe@example.org'\n"
+            "B = 'bob@corp.example'\n"
+            "C = 'https://alice:pw@git.example.com/x'\n"
+            "D = 'ssh://git@github.com/example/repo.git'\n"
+        )
+        self.assertEqual(check_skill(self.skill), [])
+
+        (scripts_dir / "test_fixtures.py").write_text("BAD = 'alice@realcorp.io'\n")
+        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
+
+        (scripts_dir / "test_fixtures.py").write_text("BAD = 'ssh://git@github.com/myorg/repo.git'\n")
+        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
+
+        (scripts_dir / "test_fixtures.py").unlink()
+        (scripts_dir / "helper.py").write_text("A = 'jane.doe@example.org'\n")
+        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
+
     def test_catalog_table_and_skills_folder_agree(self):
         (self.root / "docs").mkdir()
         head = "| Skill | Runs |\n| --- | --- |\n"

@@ -58,7 +58,6 @@ def unquote(raw: str) -> str:
 
 def header_path(line: str) -> str | None:
     raw = line[4:].rstrip("\n")
-    # git ends a ---/+++ name that contains a space with a tab
     raw = unquote(raw[:-1] if raw.endswith("\t") else raw)
     if raw == "/dev/null":
         return None
@@ -221,7 +220,6 @@ def trace_fix(repo: Path, fix: dict[str, Any], parents: list[str], args: argpars
                 unattributed.append(path)
             continue
         blameable.append((path, entry))
-    # Smallest files first, so one large file cannot spend the whole line budget.
     blameable.sort(key=lambda item: sum(end - start + 1 for start, end in item[1]["ranges"]))
     for path, entry in blameable:
         ranges, lines = [], 0

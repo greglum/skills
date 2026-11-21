@@ -39,8 +39,6 @@ def main():
         print(json.dumps(dict(status="UNAVAILABLE", error=str(error))))
         return 2
 
-    # Select actual decoded frames, retaining their time relative to the first
-    # decoded frame. Unlike fps resampling, this does not invent sample times.
     filters = (
         "setpts=PTS-STARTPTS,"
         f"select='isnan(prev_selected_t)+gte(t-prev_selected_t,{args.every})',"

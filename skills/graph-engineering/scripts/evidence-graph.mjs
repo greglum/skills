@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Original source-evidence snapshots. No source extraction or runtime reachability claim.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
@@ -68,7 +67,6 @@ export function check(graph, root) {
 
 export function impact(graph, id) {
   if (!graph.nodes.some(node => node.id === id)) fail(`Unknown node: ${id}`);
-  // Edges mean consumer -> dependency. Include inferred/proposed paths visibly as leads.
   const queue = [id];
   const seen = new Set(queue);
   const paths = [];

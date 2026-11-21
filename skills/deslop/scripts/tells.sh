@@ -1,18 +1,4 @@
 #!/bin/sh
-# Grep the strongest AI-writing tells and print file:line hits, grouped by tell.
-# Works on any text or source file (Markdown, TSX, JSON catalogs, templates).
-# Exit 1 on strong hits, 0 on weak/no hits, 2 on usage or a scan failure.
-#
-# Usage: tells.sh FILE...
-#
-# Strong tells justify an edit on one sighting (humanizer §1-§5, §8, §12-§13, §22-§23).
-# Weak tells need company from other tells in the same passage before acting.
-# Patterns follow blader/humanizer 3.0.0 (MIT), petergyang/no-ai-slop (MIT), and
-# hardikpandya/stop-slop (MIT); see the skill's SKILL.md for the workflow.
-# humanizer's tell categories come from "Wikipedia:Signs of AI writing" by Wikipedia
-# contributors, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing, licensed
-# CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Only short keywords and
-# stock phrases are kept here as search patterns; no article prose is included.
 
 [ "$#" -ge 1 ] || { echo "usage: tells.sh FILE..." >&2; exit 2; }
 for file do

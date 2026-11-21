@@ -17,7 +17,7 @@ LOAD_HINT = re.compile(r"(load|ingest|insert|etl|extract|import|sync|batch|recei
 NINES = re.compile(r"^-?9{2,}(\.0+)?$")
 DATA_LIKE = re.compile(r"^[+-]?[\d.,]+$|@")
 TEXT_CAP = 80
-MAX_DIGITS = 15  # beyond this a float cannot hold the value; treat it as an identifier
+MAX_DIGITS = 15
 
 
 def clip(value, show=True):
@@ -49,7 +49,7 @@ def as_text(value):
 def parse_time(text):
     """Return a sortable UTC-or-naive datetime and whether it was timezone-aware."""
     if text.endswith("Z"):
-        text = text[:-1] + "+00:00"  # Python 3.10 fromisoformat rejects Z
+        text = text[:-1] + "+00:00"
     if len(text) > 19 and text[-5] in "+-" and text[-3] != ":":
         text = text[:-2] + ":" + text[-2:]
     moment = datetime.fromisoformat(text.replace(" ", "T", 1))
@@ -118,8 +118,8 @@ class Extremes:
     """Exact count of the two smallest and two largest distinct numeric values."""
 
     def __init__(self):
-        self.low = []  # [[value, count], ...] ascending, at most 2
-        self.high = []  # descending, at most 2
+        self.low = []
+        self.high = []
 
     @staticmethod
     def _add(slots, number, better):
@@ -186,8 +186,8 @@ class ColumnProfile:
         self.tokens = {}
         self.present = 0
         self.leading_zero = 0
-        self.raw = Distinct(distinct_cap)  # every non-null, non-empty raw value, as SQL counts it
-        self.normalized = Distinct(distinct_cap)  # trimmed, null tokens left out
+        self.raw = Distinct(distinct_cap)
+        self.normalized = Distinct(distinct_cap)
         self.extremes = Extremes()
         self.time_low = self.time_high = None
         self.aware = {"naive": 0, "aware": 0}

@@ -67,7 +67,6 @@ class TelemetryTests(unittest.TestCase):
                 code, replay = run("detect.py", REFERENCE, "--calibration", path)
                 self.assertEqual(code, 0, replay)
                 self.assertEqual(replay["total_events"], calibration["alarms_total"])
-        # The budget binds: a lower shared threshold would exceed it on the same reference.
         looser = self.detect(REFERENCE, "--mode-column", "mode", "--threshold", 2.5)
         self.assertGreater(looser["total_events"], 2)
 
@@ -92,7 +91,6 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(code, 0, report)
         self.assertIs(report["point_adjust"], False)
         self.assertLess(report["detector"]["precision"], 0.2)
-        # Point adjustment on the same random flags would look far better.
         labels = json.loads(LABELS.read_text())
         flagged_points = {(e["channel"], t) for e in events for t in times if e["start"] <= t <= e["end"]}
         label_points = {(l["channel"], t) for l in labels for t in times if l["start"] <= t <= l["end"]}
@@ -125,7 +123,6 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(run("calibrate.py", REFERENCE, "--channels", CHANNELS)[0], 2)
         self.assertEqual(run("detect.py", SESSION, "--channels", CHANNELS, "--threshold", 5,
                              "--window", 5, "--min-history", 6)[0], 2)
-        # A rate that rounds to zero alarms over a 60 s reference is refused, not silently zero.
         self.assertEqual(run("calibrate.py", REFERENCE, "--channels", CHANNELS, "--alarms-per-hour", 2)[0], 2)
         flat = self.root / "flat.csv"
         flat.write_text("t,x\n" + "".join(f"{i},5\n" for i in range(10)))
@@ -143,8 +140,6 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(run("score.py", events, labels, "--data", flat)[0], 2)
 
     def test_exact_score_uses_mad_constant_and_window(self):
-        # Last row: window 0..4 has median 2 and MAD 1, so the score is 8 / 1.4826.
-        # A longer window would pull 50..90 into the baseline and remove the event.
         hand = self.root / "hand.csv"
         values = [50, 60, 70, 80, 90, 0, 1, 2, 3, 4, 10]
         hand.write_text("t,x\n" + "".join(f"{i},{v}\n" for i, v in enumerate(values)))
@@ -157,7 +152,7 @@ class TelemetryTests(unittest.TestCase):
         def spikes(minimum):
             report = self.detect(SESSION, "--mode-column", "mode", "--threshold", 5, "--min-duration", minimum)
             return [e for e in report["events"] if e["channel"] == "fuel_pressure_kpa" and overlap(e, 15.0, 15.2)]
-        self.assertEqual(len(spikes(0.2)), 1)  # alarms at 15.0, 15.1 and 15.2 s last exactly 0.2 s
+        self.assertEqual(len(spikes(0.2)), 1)
         self.assertEqual(spikes(0.25), [])
 
     def test_calibrated_threshold_is_lowest_adjacent_fit(self):
@@ -166,7 +161,6 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(code, 0, calibration)
         chosen = calibration["thresholds"]["oil_temp_c"]
         self.assertGreater(chosen, 1)
-        # Just below the chosen value, the sample that set it alarms and the budget is exceeded.
         lower = {c: chosen - 1e-9 for c in calibration["thresholds"]}
         path = self.root / "lower.json"
         path.write_text(json.dumps({**calibration, "thresholds": lower}))

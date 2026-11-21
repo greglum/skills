@@ -12,7 +12,6 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
 
-# canonical bundle -> files other bundles may carry; candidates are the bundles matching the glob
 SHARED = {
     ("retro-guardrails", "retro-*"): (
         "scripts/collect_history.py",
@@ -25,10 +24,7 @@ SHARED = {
     ("analyze-agent-history", "retro-*"): ("scripts/session_records.py",),
 }
 
-# Paths every bundle writes for itself; never compared.
 PER_BUNDLE = {"SKILL.md", "agents/openai.yaml", "references/sources.md", "LICENSE", "SOURCE.md"}
-# Same-named files below this line similarity are unrelated documents that share a name, such as
-# two different score.py scripts. At or above it, a differing pair is treated as a drifted copy.
 DRIFT_SIMILARITY = 0.6
 
 

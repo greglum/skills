@@ -10,12 +10,9 @@ import unittest
 
 SCRIPT = Path(__file__).with_name('friction_counts.py')
 SECRET = 'PRIVATE_SENTINEL_never_emit'
-# Synthetic credential shapes the --locate view must redact; AT keeps the catalog's email scan quiet.
-AT = '@'
-CURL = 'cu' + 'rl'  # keeps the staged secret scan from reading the synthetic login as real
-LEAKS = ('token=hidden-value', f'https://alice:hunter2pw{AT}git.example.com/x',
-         f'DATABASE_URL=postgres://admin:Pa55word{AT}db.example/x', 'PGPASSWORD=s3cr3tpw',
-         'GITHUB_TOKEN=abc123short', 'AKIAIOSFODNN7EXAMPLE', f'bob{AT}corp.example', 'see git.example.com')
+LEAKS = ('token=hidden-value', 'https://alice:hunter2pw@git.example.com/x',
+         'DATABASE_URL=postgres://admin:Pa55word@db.example/x', 'PGPASSWORD=s3cr3tpw',
+         'GITHUB_TOKEN=abc123short', 'AKIAIOSFODNN7EXAMPLE', 'bob@corp.example', 'see git.example.com')
 
 
 def write(path, rows):
@@ -78,18 +75,18 @@ class FrictionCountsTests(unittest.TestCase):
             self.assertIn('record 2\ttls_failure', located.stdout)
             self.assertIn('x509', located.stdout)
             for private in (str(home), SECRET, 'hidden-value', 'hunter2pw', 'Pa55word', 's3cr3tpw',
-                            'abc123short', 'AKIAIOSFODNN7EXAMPLE', 'alice', 'git.example.com', 'bob' + AT):
+                            'abc123short', 'AKIAIOSFODNN7EXAMPLE', 'alice', 'git.example.com', 'bob@'):
                 self.assertNotIn(private, located.stdout)
 
     def test_redaction_covers_flag_and_header_credentials(self):
         sys.path.insert(0, str(SCRIPT.parent))
         from record_view import redact
         for text, secret in (('Authorization: Bearer shortTok9', 'shortTok9'),
-                             (f'{CURL} -u admin:hunter2x https://h', 'hunter2x'),
+                             ('curl -u admin:hunter2x https://h', 'hunter2x'),
                              ('psql --password hunter2y', 'hunter2y'),
                              ('mysql -phunter2z db', 'hunter2z'),
-                             (f'scp f alice:hunter2q{AT}host:/tmp', 'hunter2q'),
-                             (f'{CURL} -H "Cookie: session=abc123"', 'abc123'),
+                             ('scp f alice:hunter2q@host:/tmp', 'hunter2q'),
+                             ('curl -H "Cookie: session=abc123"', 'abc123'),
                              ('sshpass -p hunter2s', 'hunter2s'),
                              ('redis-cli -a hunter2r', 'hunter2r'),
                              ('gh auth login --with-token ghp_short', 'ghp_short'),

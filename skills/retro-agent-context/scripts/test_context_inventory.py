@@ -22,10 +22,10 @@ class CodexChainTest(unittest.TestCase):
             (repo / "sub").mkdir()
             (repo / "AGENTS.md").write_text("r" * 100)
             (repo / "sub/AGENTS.override.md").write_text("o" * 40)
-            (repo / "sub/AGENTS.md").write_text("a" * 900)  # shadowed by the override
+            (repo / "sub/AGENTS.md").write_text("a" * 900)
             git(repo, "add", ".")
             git(repo, "-c", "user.name=t", "-c", "user.email=t", "commit", "-qm", "init")
-            (repo / "AGENTS.md").write_text("r" * 50_000)  # uncommitted, must not count
+            (repo / "AGENTS.md").write_text("r" * 50_000)
             out = subprocess.run(
                 [sys.executable, "-B", str(SCRIPT), "--repo", str(repo), "--ref", "HEAD", "--codex-max-bytes", "150"],
                 check=True, capture_output=True, text=True,

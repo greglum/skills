@@ -96,7 +96,7 @@ def main(argv=None):
     except (InputError, sqlite3.Error) as error:
         print(json.dumps({"error": str(error)}))
         return 2
-    except Exception as error:  # an unexpected crash is invalid input, never "findings"
+    except Exception as error:
         print(json.dumps({"error": "%s: %s" % (type(error).__name__, error)}))
         return 2
     print(json.dumps(report, indent=2, default=str))

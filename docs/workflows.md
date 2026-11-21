@@ -66,6 +66,7 @@ Codex; respect the catalog's harness restrictions.
 | Audit and behavior-test an existing skill | [harden-skill](../skills/harden-skill/SKILL.md) |
 | Review client/API integration | [review-integration](../skills/review-integration/SKILL.md) |
 | Audit or clean only comments | Request that scope explicitly with [simplify-code](../skills/simplify-code/SKILL.md); an unclear comment request is an audit |
+| Clean out code comments, extract ADRs, draft excuse issues, and install a comment-ban ratchet | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Run the full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Take committed branch work to merged | [land-pr](../skills/land-pr/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |

@@ -129,8 +129,6 @@ def _not_null(ws, table, claim, show):
 def _accepted_values(ws, table, claim, show):
     col = table.col(claim["column"])
     accepted = {as_text(v) for v in claim["values"]}
-    # Compare with the same canonical text on both sides. SQL's CAST(2.0 AS TEXT) is "2.0" while
-    # as_text(2) and as_text(2.0) are both "2", so a native REAL column would fail a true claim.
     ws.db.create_function("map_data_accepted", 1, lambda value: as_text(value) in accepted, deterministic=True)
     where = "%s IS NOT NULL AND NOT map_data_accepted(%s)" % (col, col)
     bad = ws.scalar("SELECT COUNT(*) FROM %s WHERE %s" % (table.sql, where))
@@ -160,7 +158,7 @@ def _range(ws, table, claim, show):
             unparseable += 1
             continue
         if not timed and not math.isfinite(value):
-            not_finite += 1  # NaN compares false with everything, so it would slip through
+            not_finite += 1
         elif low is not None and value < low:
             below += 1
         elif high is not None and value > high:

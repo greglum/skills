@@ -89,7 +89,7 @@ def same_tree(a: Path, b: Path) -> bool:
 def same_link(dest: Path, source: Path) -> bool:
     try:
         return dest.resolve() == source.resolve()
-    except (OSError, RuntimeError):  # A link loop, which Python 3.10 reports by raising.
+    except (OSError, RuntimeError):
         return False
 
 
@@ -109,7 +109,6 @@ def link_agents(name: str, home: Path, archive: Path, dry: bool) -> str:
             try:
                 dest.symlink_to(source)
             except OSError:
-                # A failed link must not leave a working installed copy missing.
                 shutil.move(str(archive / name), str(dest))
                 raise
         return f"linked (archived the identical copy to {archive / name})"
@@ -147,7 +146,6 @@ def stale_links(home: Path, codex_only: set[str]) -> list[tuple[Path, str]]:
     found, seen = [], set()
     for root in (".agents/skills", ".claude/skills", ".gemini/config/skills"):
         directory = home / root
-        # One folder can serve multiple harnesses through a directory link; count its links once.
         if not directory.is_dir() or directory.resolve() in seen:
             continue
         seen.add(directory.resolve())
@@ -171,7 +169,7 @@ def report_unknown(unknown: list[str], stale: list[tuple[Path, str]]) -> int:
     """Refuse the selection and change nothing, but still show the links a pull left stale."""
     for link, reason in stale:
         print(f"stale: {link} links to {link.readlink()} ({reason}); kept")
-    sys.stdout.flush()  # Stale links first, even when both streams share a pipe.
+    sys.stdout.flush()
     removed = sorted({link.name for link, _ in stale} & set(unknown))
     print(f"unknown skills: {', '.join(unknown)}. docs/catalog.md lists every current name.", file=sys.stderr)
     if removed:
@@ -208,7 +206,7 @@ def run(a: argparse.Namespace) -> int:
         if a.pack is not None or a.list_packs:
             print(f"Stopped: {error}", file=sys.stderr)
             return 2
-        packs = {}  # Plain installs never depend on packs.json; companions are then unknown.
+        packs = {}
     if a.list_packs:
         return list_packs(packs)
     if a.prune_only:
@@ -244,7 +242,6 @@ def run(a: argparse.Namespace) -> int:
     archive = home / ".agents/skills-archive" / f"pre-catalog-{time.strftime('%Y%m%dT%H%M%S')}-{time.time_ns()}"
     conflicts = 0
     for name in names:
-        # Single-harness Claude/Antigravity installs link directly to the catalog without creating Codex paths.
         if a.harness == "claude":
             agents = "not selected"
             claude = "codex only" if name in codex_only else link_claude(name, home, a.dry_run, shared=False)
@@ -318,7 +315,7 @@ def main() -> int:
         ap.error("--prune-only takes no --only, --pack or --prune-stale")
     try:
         return run(a)
-    except OSError as error:  # For example, a file where a skills folder belongs.
+    except OSError as error:
         print(f"Stopped: {error.strerror or error}: {error.filename2 or error.filename}. Fix that path and rerun; "
               "any links already made stay in place.", file=sys.stderr)
         return 2

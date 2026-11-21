@@ -28,7 +28,7 @@ def lowest_fitting(channels, times, modes, scored, params, budget, floor):
     Not guaranteed to be the global lowest fitting threshold, because counts are not monotone.
     """
     magnitudes = sorted({abs(s) for c in channels for s in scored[c][0] if s is not None and abs(s) >= floor})
-    candidates = [floor] + magnitudes  # alarm means |score| > threshold, so the top value always fits
+    candidates = [floor] + magnitudes
 
     def total(threshold):
         return sum(count_events(channels, times, modes, scored, {c: threshold for c in channels}, params).values())
@@ -36,7 +36,6 @@ def lowest_fitting(channels, times, modes, scored, params, budget, floor):
     low, high = 0, len(candidates) - 1
     if total(candidates[low]) <= budget:
         return candidates[low]
-    # Invariant: candidates[high] fits and candidates[low] does not.
     while high - low > 1:
         middle = (low + high) // 2
         if total(candidates[middle]) <= budget:
@@ -84,7 +83,7 @@ def calibrate(args):
     if any(t == args.min_threshold for t in thresholds.values()):
         notes.append("At least one threshold sits at --min-threshold; the budget was not the binding limit.")
     return {"tool": "telemetry-anomalies calibrate", "params": params,
-            "thresholds": thresholds,  # unrounded: rounding down could add alarms
+            "thresholds": thresholds,
             "mode": "per-channel" if args.per_channel else "shared",
             "reference": session, "budget": {"total_alarms": budget, "per_channel_share": share,
                                              "source": "alarms_per_hour" if args.alarms_per_hour is not None else "count",

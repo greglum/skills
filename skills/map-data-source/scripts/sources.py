@@ -17,7 +17,7 @@ from column_profile import looks_like_data
 EXTENSIONS = {".csv": ",", ".tsv": "\t", ".jsonl": None, ".ndjson": None}
 SQLITE_MAGIC = b"SQLite format 3\x00"
 BATCH = 1000
-HEADER_OVERLAP = 0.5  # Jaccard overlap of column names needed to join a file group
+HEADER_OVERLAP = 0.5
 REPORTED_NOTES = ("ragged_rows", "bad_lines", "duplicate_headers", "header_suspect", "delimiter_warning",
                   "empty_file")
 
@@ -112,7 +112,7 @@ def discover(path):
         raise InputError("no CSV, TSV or JSONL files under %s" % path)
     tables = {}
     for pattern in sorted(patterns):
-        groups = []  # [(first header, files)]; split files whose headers do not overlap
+        groups = []
         for file in patterns[pattern]:
             header = peek_header(file)
             match = next((g for g in groups if _overlap(g[0], header) >= HEADER_OVERLAP), None)
@@ -122,7 +122,7 @@ def discover(path):
                 groups.append((header, [file]))
         for index, (_, members) in enumerate(groups):
             stem = pattern.rsplit(".", 1)[0]
-            if index:  # split-off groups are named after their first file
+            if index:
                 stem = members[0].relative_to(base).with_suffix("").as_posix()
             name = logical_name(stem)
             while name in tables:
@@ -158,7 +158,6 @@ def _delimited(handle, delimiter, notes, show):
         notes["header"] = []
         return
     if any(looks_like_data(cell) for cell in header):
-        # The first row may be data. Under --no-values never echo it as column names.
         notes["header_suspect"] = "first row looks like data; the file may have no header"
         if not show:
             header = ["col_%d" % (i + 1) for i in range(len(header))]
@@ -194,7 +193,7 @@ def _jsonl(handle, notes, show):
         if not isinstance(row, dict):
             notes["bad_lines"] = notes.get("bad_lines", 0) + 1
             continue
-        if not show:  # keys that look like values are renamed, never echoed
+        if not show:
             row = {renamed.setdefault(k, "col_%d" % (len(renamed) + 1)) if looks_like_data(k) else k: v
                    for k, v in row.items()}
             if renamed:
@@ -220,7 +219,7 @@ def input_notes(notes):
 class Table:
     def __init__(self, name, sql, columns, kind, files=()):
         self.name, self.sql, self.kind, self.files = name, sql, kind, list(files)
-        self.columns = columns  # display name -> quoted SQL identifier
+        self.columns = columns
 
     def col(self, name):
         if name not in self.columns:
@@ -250,7 +249,7 @@ class Workspace:
                 for index, (name, group) in enumerate(groups.items()):
                     self._stage(name, "t%d" % index, group["files"])
             except BaseException:
-                self.close()  # never leave a staged copy of the data behind
+                self.close()
                 raise
 
     def _add_column(self, sql, columns, key):
@@ -265,7 +264,7 @@ class Workspace:
             batch, order = [], list(columns)
             for row in read_file(file, file_notes, self.show):
                 if any(key not in columns for key in row):
-                    if batch:  # flush rows shaped for the old column list first
+                    if batch:
                         self._insert(sql, columns, order, batch)
                         batch = []
                     for key in row:
@@ -278,7 +277,7 @@ class Workspace:
                     batch = []
             if batch and order:
                 self._insert(sql, columns, order, batch)
-            for key in file_notes.get("header", []):  # a header-only file still declares columns
+            for key in file_notes.get("header", []):
                 if key not in columns:
                     self._add_column(sql, columns, key)
         self.db.commit()

@@ -61,7 +61,6 @@ def _measure(ws, child, c, cs, parent, p, ps, min_containment, show):
     matched = ws.scalar("SELECT COUNT(DISTINCT %s) FROM %s WHERE %s IN (%s)" % (cc, child.sql, cc, in_parent))
     zero_only = 0
     if cs["leading_zero"] or ps["leading_zero"]:
-        # Values that match only once leading zeros are trimmed: "007" against "7".
         trimmed = "SELECT LTRIM(%s, '0') FROM %s WHERE %s" % (pc, parent.sql, DIGITS % (pc, pc))
         zero_only = ws.scalar(
             "SELECT COUNT(DISTINCT %s) FROM %s WHERE %s AND LTRIM(%s, '0') IN (%s) AND %s NOT IN (%s)"

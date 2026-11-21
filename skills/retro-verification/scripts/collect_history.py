@@ -97,7 +97,6 @@ def main() -> int:
             if prs["status"] == "ok"
             else "unknown"
         ),
-        # confirmed needs review by a person other than the author, not only a reachable GitHub
         "confidence_cap": (
             "confirmed"
             if tier == "git+github"
@@ -105,8 +104,6 @@ def main() -> int:
             and any(p["human_review"] for p in items)
             else "candidate"
         ),
-        # Only a marker-based or explicitly started tracked run may move the marker, so a one-off
-        # "last week" run never skips history between the old marker and its window.
         "marker_advance": (
             last if not gaps and (window["kind"] == "since_sha" or args.start_tracking) else None
         ),

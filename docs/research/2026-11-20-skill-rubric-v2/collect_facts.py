@@ -126,7 +126,6 @@ def collect() -> dict[str, object]:
         budget = repo_check.EXPLICIT_BUDGET if claude_explicit else repo_check.AUTO_BUDGET
 
         insp = inspect_skill.inspect(skill_dir, profile="auto")
-        # Make finding paths repo-relative
         for item in insp["findings"]:
             p = Path(str(item["path"]))
             if p.is_relative_to(REPO):
@@ -162,7 +161,6 @@ def collect() -> dict[str, object]:
                     elif not fenced and repo_check.EM_DASH in line:
                         em_dashes.append(f"{f.relative_to(REPO)}:{n}")
 
-        # Check unlinked markdown files inside bundle
         linked_targets = set()
         for f in all_files:
             if f.suffix == ".md":

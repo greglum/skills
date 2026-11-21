@@ -53,7 +53,6 @@ class ApiRedirects(urllib.request.HTTPRedirectHandler):
 def fetch_json(url):
     request = urllib.request.Request(url, headers={"User-Agent": "skill-research/1.0",
                                                  "Accept": "application/json"})
-    # This opener has no browser cookie jar or authentication handler.
     with urllib.request.build_opener(ApiRedirects()).open(request, timeout=25) as response:
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:

@@ -81,7 +81,6 @@ class DomainNotesTests(unittest.TestCase):
             ("questions", "| Are grade D lots ever re-reeled and regraded? |", "| |",
              "question_missing_question"),
             ("primer", "a `batch`, but", "a batches, but", "avoided_synonym_used"),
-            # False passes found in review.
             ("sources", "| S5 | Cocoon sorting notes from one farm | practitioner |",
              "\n| S5 | Cocoon sorting notes from one farm | forum |", "source_unknown_kind"),
             ("sources", "| S5 |", "Farms are paid fast.\n| S5 |", "untabled_prose"),
@@ -96,7 +95,7 @@ class DomainNotesTests(unittest.TestCase):
              "multi_sentence_claim"),
             ("primer", "[S4 p. 9; Reported]", "[S4 p. 9; Reported] Fees are four percent.", "uncited_claim"),
             ("questions", "| Q5 | 5 |", "| Q5 | \u00b2 |", "question_bad_rank"),
-            ("questions", "| Intake clerk |", "| jane.doe\u0040example.org |", "answerer_not_role"),
+            ("questions", "| Intake clerk |", "| jane.doe@example.org |", "answerer_not_role"),
             ("questions", "| Intake clerk |", "| Jane Doe |", "answerer_not_role"),
             ("primer", "[Q2; Open]", "[Q2; Reported]", "question_ref_not_open"),
             ("primer", "[Q2; Open]", "[Q7; Open]", "unknown_question"),

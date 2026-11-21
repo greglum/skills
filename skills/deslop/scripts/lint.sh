@@ -1,13 +1,4 @@
 #!/bin/sh
-# Run Vale on prose files with the deslop configuration (write-good, proselint,
-# Readability; E-Prime and spelling off). Styles are synced once into a cache
-# directory, so no repository is touched. Exit 0 clean, 1 alerts, 2 setup failure.
-#
-# Usage: lint.sh [--all] FILE.md...
-#   --all   report suggestions as well as warnings and errors
-#
-# Vale handles Markdown, MDX, reStructuredText, AsciiDoc, HTML, and plain text.
-# Point tells.sh at source files instead; Vale cannot parse JSX or JSON.
 
 command -v vale >/dev/null 2>&1 || {
   echo "vale is not installed. macOS: brew install vale. Other: https://vale.sh/docs/install" >&2

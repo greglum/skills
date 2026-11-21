@@ -21,10 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from git_evidence import ENV, default_ref, git, try_git  # noqa: E402
 
-CODEX_DEFAULT_BYTES = 32 * 1024  # developers.openai.com/codex/guides/agents-md, observed 2026-11-18
-CLAUDE_IMPORT_HOPS = 4  # code.claude.com/docs/en/memory
-CLAUDE_ON_DEMAND_CHARS = 40_000  # per-file cut for on-demand files with a 200K context window
-CLAUDE_LINE_TARGET = 200  # advisory, same page
+CODEX_DEFAULT_BYTES = 32 * 1024
+CLAUDE_IMPORT_HOPS = 4
+CLAUDE_ON_DEMAND_CHARS = 40_000
+CLAUDE_LINE_TARGET = 200
 INDEX_DIRS = (".codegraph", ".serena")
 SKILL_ROOT = re.compile(r"(^|/)\.(agents|claude)/skills/")
 IMPORT = re.compile(r"(?<![\w`@])@((?:\\ |[^\s`'\"()\[\]<>])+)")
@@ -138,7 +138,7 @@ def codex_chains(tree: Tree, names: list[str], limit: int, near: float) -> list[
     for leaf in leaves:
         files = []
         for directory in ancestors(leaf):
-            for name in names:  # one file per directory, first non-empty name wins
+            for name in names:
                 path = join(directory, name)
                 if tree.exists(path) and tree.text(path).strip():
                     files.append(path)
@@ -183,7 +183,7 @@ def claude_chains(tree: Tree) -> list[dict[str, Any]]:
         dirs = ancestors(leaf)
         roots = [join(d, n) for d in dirs for n in names if tree.exists(join(d, n))]
         mode = "claude-md"
-        if not roots:  # default setting reads AGENTS.md only when no CLAUDE.md is in the chain
+        if not roots:
             roots, mode = [join(d, "AGENTS.md") for d in dirs if tree.exists(join(d, "AGENTS.md"))], "agents-md"
         report: dict[str, list] = {"files": [], "missing_imports": [], "external_imports": [],
                                    "imports_past_hop_limit": []}
@@ -241,7 +241,7 @@ def skills(tree: Tree) -> dict[str, Any]:
             continue
         if path.endswith("/SKILL.md"):
             head, body = frontmatter(tree.text(path))
-            if body.strip() in first_by_body:  # a projection in a second root; frontmatter may differ
+            if body.strip() in first_by_body:
                 mirrors.append({"path": path, "mirror_of": first_by_body[body.strip()]})
                 continue
             first_by_body[body.strip()] = path
@@ -273,7 +273,7 @@ def candidates(text: str, source: str, top: set[str]) -> list[tuple[str, str]]:
             continue
         if kind == "link":
             out.append((kind, posixpath.normpath(posixpath.join(posixpath.dirname(source), target))))
-        elif target.split("/")[0] in top:  # a span only counts when it names a top-level entry
+        elif target.split("/")[0] in top:
             out.append((kind, posixpath.normpath(target.lstrip("/"))))
     return out
 
@@ -309,7 +309,7 @@ def index_state(repo: Path, ref: str) -> dict[str, Any]:
                 "commits_ahead_of_ref": int(counts[0]) if len(counts) == 2 else None}
 
     here = [name for name in INDEX_DIRS if (top / name).is_dir()]
-    ancestor = None  # a tool that walks up uses this only when the checkout has no index
+    ancestor = None
     for level, parent in enumerate([] if here else top.parents, 1):
         names = [name for name in INDEX_DIRS if (parent / name).is_dir()]
         if names:

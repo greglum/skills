@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# ui-tells.sh: grep source trees for the class-name and markup tells of AI-generated UI.
-# Usage: ui-tells.sh PATH...   Exit 1 on a strong hit, 0 otherwise, 2 on scan failure.
 set -euo pipefail
 if [ $# -eq 0 ]; then echo "usage: ui-tells.sh PATH..." >&2; exit 2; fi
 for dependency in grep find xargs sed perl; do
@@ -15,7 +13,6 @@ for target in "$@"; do
     printf 'ui-tells: target is not a file or directory: %s\n' "$target" >&2
     exit 2
   fi
-  # find has no end-of-options marker, and perl opens names magically: anchor relative paths.
   case "$target" in /*) targets+=("$target") ;; *) targets+=("./$target") ;; esac
 done
 set -- "${targets[@]}"
@@ -51,7 +48,7 @@ run_all() {
   run "V4 glassmorphism" 'backdrop-blur|bg-white/[0-9]{1,2}\b.*border-white/|bg-black/[0-9]{1,2}\b.*border-white/' strong "$@"
   run "V6 uniform large radius" 'rounded-(2xl|3xl|\[[0-9]{2,}px\])' weak "$@"
   run "V7 heavy shadow on content" 'shadow-(xl|2xl)\b' weak "$@"
-  # shellcheck disable=SC2016 # Perl owns these variables, so keep shell expansion off.
+  # shellcheck disable=SC2016
   if emoji_hits=$(find -H "$@" \( -type d \( -name node_modules -o -name dist -o -name build -o -name coverage -o -name .git \) -prune \) -o \( -type f \( -name '*.tsx' -o -name '*.jsx' -o -name '*.ts' -o -name '*.js' -o -name '*.vue' -o -name '*.svelte' -o -name '*.html' -o -name '*.mdx' \) ! -name '*.test.*' ! -name '*.spec.*' ! -name '*.stories.*' -print0 \) | xargs -0 perl -CSD -ne 'print "$ARGV:$.:$_" if /[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}\x{2705}]/; close ARGV if eof' --); then
     emit_hits "V8 emoji in markup or strings" strong "$emoji_hits"
   else

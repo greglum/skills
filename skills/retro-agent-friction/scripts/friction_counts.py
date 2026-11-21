@@ -28,7 +28,6 @@ from session_records import discover, parse_time, read_export  # noqa: E402
 SLOW_SECONDS, SLOW_HOOK_MS = 120, 10_000
 DENIALS = {'automode-unavailable': 'classifier_no_verdict', 'automode-blocked': 'classifier_blocked',
            'permission-rule': 'permission_rule_denied'}
-# ponytail: ordered English cues over error text; first match wins, and each is a lead to verify.
 TEXT_RULES = [(name, re.compile(pattern, re.I)) for name, pattern in (
     ('hook_blocked', r'hook error|blocked by (?:a )?hook|(?:PreToolUse|PostToolUse):'),
     ('tls_failure', r'x509|certificate verify|ssl|tls handshake|\btls:'),
@@ -230,14 +229,12 @@ def main():
     since = parse_time(args.since) if args.since else now - args.days * 86400
     sessions, discovery = discover(args.repo, since)
     gaps, limits = [], []
-    # A blocked store is unmeasured, not empty; the marker holds until it can be read.
     gaps += [f'{name} unreadable here; grant read access to measure it' for name in discovery['blocked']]
     unreadable = sum(c.get('unreadable_cwd', 0) for c in discovery['harnesses'].values())
     if unreadable:
         limits.append(f'{unreadable} sessions recorded a working directory this run cannot read')
     remaining = max(0, len(sessions) - args.max_sessions)
     if remaining:
-        # Oldest first: the window ends at the last processed session, so the marker still advances.
         sessions = sessions[:args.max_sessions]
         now = sessions[-1]['mtime']
         limits.append(f'sessions capped at {args.max_sessions}; {remaining} newer remain for the next run')

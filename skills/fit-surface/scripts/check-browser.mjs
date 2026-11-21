@@ -7,7 +7,6 @@ import { collectSurface } from './collect-surface.mjs';
 
 const [playwrightPath, destination] = process.argv.slice(2);
 if (!playwrightPath || !destination) throw new Error('Usage: node check-browser.mjs playwright/index.mjs output-folder');
-// Keep each collector independently installable. Preflight explicit browsers before creating evidence.
 const configured = process.env.CHROME_PATH || undefined;
 let executablePath;
 if (configured) {
@@ -18,7 +17,6 @@ if (configured) {
   } catch (cause) {
     throw new Error('CHROME_PATH must name an executable headless browser; use a headless shell or Chrome for Testing', { cause });
   }
-  // Installed Chrome grows the macOS keychain on every launch (Chromium issue 577651758).
   const installedChrome = /(?:^|[/\\])(?:Google Chrome(?: (?:Beta|Canary|Dev))?\.app|google-chrome(?:-stable|-beta|-unstable)?)(?:[/\\]|$)|^\/opt\/google\/chrome(?:-beta|-unstable)?(?:\/|$)/i;
   if ([configured, executablePath].some(path => installedChrome.test(path))) {
     throw new Error('CHROME_PATH must not use installed Google Chrome; use a headless shell or Chrome for Testing');

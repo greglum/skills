@@ -28,7 +28,7 @@ def keys(ws, table, max_width, max_combos, show):
             product = 1
             for name in combo:
                 product *= distinct[name]
-            if product < rows:  # too few value combinations to label every row
+            if product < rows:
                 skipped += 1
                 continue
             if checked >= max_combos:

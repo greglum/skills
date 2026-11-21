@@ -74,7 +74,6 @@ class InspectSkillTests(unittest.TestCase):
                     link.unlink()
                     if relative == "SKILL.md":
                         (skill / "SKILL.md").write_text("---\nname: valid-skill\ndescription: Valid.\n---\nBody\n")
-            # The root link is an intended harness install, unlike internal links.
             installed = root / "installed" / "valid-skill"
             installed.parent.mkdir()
             installed.symlink_to(skill, target_is_directory=True)

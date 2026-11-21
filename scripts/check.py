@@ -39,12 +39,12 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 
-if sys.version_info < (3, 10):  # Fail before importing code that requires the supported Python version.
+if sys.version_info < (3, 10):
     sys.exit(f"Python 3.10 or later is required; this python3 is {sys.version.split()[0]}.")
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "skills/harden-skill/scripts"))
-from inspect_skill import (  # Reuse the catalog's existing dependency-free YAML reader.
+from inspect_skill import (
     CLAUDE_FIELDS,
     LINK_RE,
     STANDARD_FIELDS,
@@ -62,6 +62,8 @@ AUTO_BUDGET, EXPLICIT_BUDGET = 360, 600
 EM_DASH = "\u2014"
 HEADING_RE = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+EXAMPLE_DOMAIN_RE = re.compile(r"(?:^|\.)(?:example|example\.(?:com|org|net))$", re.IGNORECASE)
+EXAMPLE_GIT_SSH_RE = re.compile(r"git@github\.com[:/]example/", re.IGNORECASE)
 TEMP_RE = re.compile(r"/private/tmp\b")
 LEAK_ROOTS = ("README.md", "THIRD_PARTY_NOTICES.md", "docs")
 TEXT_SUFFIXES = {".md", ".mjs", ".js", ".py", ".sh", ".yaml", ".yml", ".json", ".txt", ".toml", ".ini", ""}
@@ -70,12 +72,22 @@ CATALOG_CELL_RE = re.compile(r"^\[`?([^`\]]+)`?\]\(\.\./skills/([^/)]+)/SKILL\.m
 HOME_RE = re.compile(r"(?<![A-Za-z0-9._~:/-])(?:/(?:Users|home)/[A-Za-z0-9._-]+/|[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+[\\/])")
 
 
+def is_allowed_test_email(path: Path, line: str, match: re.Match[str]) -> bool:
+    """Allow RFC 2606 example domains and synthetic github.com/example/ SSH URLs in Python tests."""
+    if not (path.name.startswith("test_") and path.suffix == ".py"):
+        return False
+    domain = match.group(0).rsplit("@", 1)[1]
+    if EXAMPLE_DOMAIN_RE.search(domain):
+        return True
+    return EXAMPLE_GIT_SSH_RE.match(line, match.start()) is not None
+
+
 def leak_errors(path: Path, line: str, n: int) -> list[str]:
     """Machine-specific or personal details that must not ship."""
     found = []
     if HOME_RE.search(line):
         found.append(f"{path}:{n}: machine-specific home path; use ~")
-    if EMAIL_RE.search(line):
+    if any(not is_allowed_test_email(path, line, m) for m in EMAIL_RE.finditer(line)):
         found.append(f"{path}:{n}: email address")
     if TEMP_RE.search(line):
         found.append(f"{path}:{n}: local temporary path")
@@ -330,7 +342,7 @@ def main() -> int:
     errors += private
     if notice:
         print(notice)
-    if (REPO / "vendor.json").is_file():  # Optional local list of third-party skills used alongside.
+    if (REPO / "vendor.json").is_file():
         vendor = json.loads((REPO / "vendor.json").read_text())
         clash = {s["name"] for s in vendor["skills"]} & {p.name for p in skills}
         errors += [f"vendor.json: '{n}' is also a catalog skill" for n in sorted(clash)]

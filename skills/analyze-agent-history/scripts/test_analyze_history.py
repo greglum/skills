@@ -145,7 +145,7 @@ class HistoryCliTests(unittest.TestCase):
             git = {'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't', 'GIT_COMMITTER_NAME': 't',
                    'GIT_COMMITTER_EMAIL': 't', 'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}
             repo, twin, linked = home / 'repo', home / 'repo-bare', home / 'linked'
-            sibling = home / 'sibling'  # beside the main worktree and the linked one, later deleted
+            sibling = home / 'sibling'
             for folder in (repo, twin, sibling):
                 folder.mkdir()
                 subprocess.run(['git', 'init', '-q', str(folder)], check=True, env=git)
@@ -156,8 +156,7 @@ class HistoryCliTests(unittest.TestCase):
                 subprocess.run(['git', '-C', str(repo), 'worktree', 'add', '-q', str(worktree)], check=True, env=git)
             nested.mkdir(parents=True)
             subprocess.run(['git', 'init', '-q', str(nested)], check=True, env=git)
-            # a separate clone of the same remote matches; a folder this run cannot read is reported
-            origin = 'ssh://' + 'git' + '@' + 'github.com/example/repo.git'  # parts keep the email scan quiet
+            origin = 'ssh://git@github.com/example/repo.git'
             subprocess.run(['git', '-C', str(repo), 'remote', 'add', 'origin', origin], check=True, env=git)
             clone, locked = home / 'clone', home / 'locked'
             subprocess.run(['git', 'clone', '-q', str(repo), str(clone)], check=True, env=git)
@@ -175,11 +174,9 @@ class HistoryCliTests(unittest.TestCase):
                                               {**cue, 'promptSource': 'system'}, {**cue, 'isCompactSummary': True},
                                               {'message': {'content': [{'type': 'tool_result', 'content': 'I already asked'}]}},
                                               {'message': {'content': [{'type': 'text', 'text': '<command-name>/x I already asked'}]}}]),
-                'p1/fork.jsonl': claude(linked, [cue]),  # same uuid replayed by a fork: counted once
+                'p1/fork.jsonl': claude(linked, [cue]),
                 'p2/b.jsonl': claude(gone / 'x', [{'message': {'content': 'Normal request.'}}]),
-                # a separate repository nested in this one, later deleted: unresolved, not matched
                 'p4/d.jsonl': claude(nested / 'sub', [cue]),
-                # a sibling repository next to this one, later deleted: unresolved, not matched
                 'p5/e.jsonl': claude(sibling / 'src', [cue]),
                 'p3/c.jsonl': claude(twin, [cue]),
                 'p6/f.jsonl': claude(clone, [{'message': {'content': 'Normal request.'}}]),
@@ -189,7 +186,7 @@ class HistoryCliTests(unittest.TestCase):
             sessions['p1/fork.jsonl'][0]['sessionId'] = 'fork'
             for name, rows in sessions.items():
                 self.write_nested(home / '.claude/projects' / name, rows)
-            shutil.rmtree(gone)  # deleted worktree, still listed as prunable
+            shutil.rmtree(gone)
             shutil.rmtree(nested)
             shutil.rmtree(sibling)
             self.write_nested(home / '.codex/sessions/2026/10/30/rollout-1.jsonl', [
@@ -222,7 +219,6 @@ class HistoryCliTests(unittest.TestCase):
             self.assertNotIn(str(home), result.stdout)
 
     def test_store_that_cannot_be_listed_is_blocked_not_empty(self):
-        # macOS sandboxes allow stat on a blocked folder and refuse only the listing; 0o111 does the same
         with tempfile.TemporaryDirectory() as home:
             home = Path(home).resolve()
             git = {'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}

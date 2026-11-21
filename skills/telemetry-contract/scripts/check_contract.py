@@ -15,8 +15,7 @@ from pathlib import Path
 
 MISSING = ("", "na", "nan", "null", "none", "-")
 TIME_SCALE = {"s": 1.0, "ms": 1e-3, "us": 1e-6, "ns": 1e-9}
-CAP = 20  # longest example list in the output
-# Linear map to an SI base: si = a * x + b. Units in one family convert to each other.
+CAP = 20
 UNITS = {
     "pressure": {"pa": (1, 0), "kpa": (1e3, 0), "mpa": (1e6, 0), "bar": (1e5, 0),
                  "mbar": (100, 0), "psi": (6894.757, 0)},
@@ -97,7 +96,7 @@ def parse_time(raw, unit):
             stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         except ValueError:
             return None
-        if stamp.tzinfo is None:  # read as UTC; see limits
+        if stamp.tzinfo is None:
             stamp = stamp.replace(tzinfo=timezone.utc)
         return stamp.timestamp()
     try:

@@ -17,7 +17,6 @@ def block_text(content):
     return ''
 
 
-# ponytail: patterns, not a guarantee; order matters (URLs and keyed secrets before paths).
 REDACTIONS = [(re.compile(pattern, re.I), label) for pattern, label in (
     (r'\b[a-z][\w+.-]*://\S+', '<url>'),
     (r'[\w.%+-]+@[\w-]+(?:\.[\w-]+)+', '<email>'),
@@ -59,7 +58,6 @@ def risky(token):
 def redact(text):
     """Deny by default: a value after ':' or '=', after a flag, or with risky shape is redacted."""
     text = KEY_BLOCK.sub(' REDACTEDKEYBLOCK ', str(text))
-    # JSON arrays, quoted keys and markup become separate words, so their values meet the token rules
     text = ' '.join(re.sub(r'[,<>\[\]{}"\']', ' ', text).split()).replace('REDACTEDKEYBLOCK', '<redacted>')
     for pattern, label in REDACTIONS:
         text = pattern.sub(label, text)
@@ -67,7 +65,6 @@ def redact(text):
     for token in text.split(' '):
         if hide_next and token and not LABEL.match(token):
             words.append('<redacted>')
-            # "password is X": a filler word moves the value one token on
             hide_next = token.lower() in {'is', 'was', 'of', 'to', 'as', 'set', 'equals', ':', '='} or hides_next(token)
             continue
         hide_next = False

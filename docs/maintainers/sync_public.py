@@ -18,8 +18,6 @@ PUBLIC_REMOTES = {
     "https://github.com/greglum/agent-toolkit",
 }
 SOURCE = Path(__file__).resolve().parents[2]
-# Public-only files the private source does not carry. Public repositories run hosted
-# Actions without a budget, so the public Check workflow stays when a snapshot lands.
 PUBLIC_ONLY = {".github/workflows/check.yml"}
 
 
@@ -28,7 +26,6 @@ def git(root, *args):
 
 
 def snapshot(source, revision):
-    # A bare clone shares immutable objects, not checkout-local export attributes.
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_ATTR_NOSYSTEM="1")
     with tempfile.TemporaryDirectory(prefix="skills-export-") as directory:
@@ -75,7 +72,6 @@ def sync(source, revision, target, apply=False):
     changed = []
     for name, (data, mode) in files.items():
         path = target / name
-        # Check ignored files and ancestor symlinks before any writes or deletions.
         for part in (path, *path.parents):
             if part == target:
                 break

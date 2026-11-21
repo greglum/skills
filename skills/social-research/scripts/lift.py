@@ -78,7 +78,6 @@ def parse_row(n, raw):
         raise ValueError(f"{label}: source must be export, api or page")
     if row["status"] == "complete":
         try:
-            # A date-only publication time could be as late as the end of that day.
             late = timedelta(days=0 if "T" in row["published_at"] else 1)
             end = times["published_at"] + late + timedelta(hours=hours)
         except OverflowError:

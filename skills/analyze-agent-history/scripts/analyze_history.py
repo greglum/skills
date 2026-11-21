@@ -13,7 +13,6 @@ from session_records import discover, native_messages, read_export
 
 MAX_EXPLICIT_INPUTS, MAX_REPO_INPUTS = 128, 2000
 
-# ponytail: fixed English cues are candidates, not semantic correction detection.
 CUES = {
     'repeated_request': re.compile(r'\b(?:i (?:already|previously) (?:asked|told)|still (?:broken|wrong|failing)|once again)\b', re.I),
     'scope_correction': re.compile(r'\b(?:not what i asked|i asked (?:you )?(?:for|to)|you (?:missed|ignored)|out of scope)\b', re.I),
@@ -65,7 +64,6 @@ def aggregate(paths, skip_oversized=False):
             totals['unparsed_or_excluded_inputs'] += 1
             continue
         for event_id, text in messages:
-            # Claude uuids are global, so a forked or resumed copy cannot count twice.
             key = (identity[0], event_id) if identity[0] == 'claude' else (identity, str(event_id))
             version = hashlib.sha256(text.encode('utf-8', 'surrogatepass')).digest()
             if key in event_versions:
@@ -81,7 +79,6 @@ def aggregate(paths, skip_oversized=False):
                 continue
             totals['eligible_messages'] += 1
             sessions.add(identity)
-            # Exclude quoted/code lines from cue matching, retaining no snippets.
             prose = []
             fenced = False
             for line in text.splitlines():

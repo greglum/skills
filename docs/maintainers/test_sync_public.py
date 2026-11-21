@@ -22,7 +22,6 @@ def commit(root):
 
 class ExportedTreeTests(unittest.TestCase):
     def test_exported_head_passes_verify(self):
-        # A public guide can link a file the export drops, which only fails once exported.
         with tempfile.TemporaryDirectory(prefix="skills-exported-") as directory:
             root = Path(directory)
             for name, (data, mode) in module.snapshot(module.SOURCE, "HEAD").items():
@@ -44,7 +43,6 @@ class SnapshotSyncTests(unittest.TestCase):
         for root in (self.source, self.target):
             root.mkdir()
             git(root, "init", "-q")
-            # Fixtures have no repository hooks; exercise the sync's file boundary only.
             git(root, "config", "core.hooksPath", str(Path(self.temp.name) / "no-hooks"))
         git(self.target, "remote", "add", "origin", "https://github.com/greglum/agent-toolkit.git")
         for name in ("README.md", "LICENSE", "scripts/verify.sh"):
@@ -115,7 +113,6 @@ class SnapshotSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "clean"):
             module.sync(self.source, "HEAD", self.target, apply=True)
         (self.target / "draft").unlink()
-        # An ignored input collision must also fail before removing any public file.
         (self.target / "local-only").write_text("preserve\n")
         (self.source / "local-only").write_text("collision\n")
         git(self.source, "add", "-f", "local-only")

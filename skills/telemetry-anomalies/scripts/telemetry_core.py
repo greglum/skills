@@ -131,14 +131,12 @@ def events_from_scores(channel, times, scores, modes, threshold, min_duration, m
     for index, score in enumerate(scores):
         if score is None or abs(score) <= threshold:
             continue
-        # Adjacent alarm rows always join; separated runs join when the gap is within merge_gap.
         if runs and (index == runs[-1][1] + 1 or (merge_gap > 0 and round(times[index] - times[runs[-1][1]], 9) <= merge_gap)):
             runs[-1][1] = index
         else:
             runs.append([index, index])
     events = []
     for first, last in runs:
-        # Rounding keeps an event of exactly min_duration (for example 1.2 - 1.0) from being dropped.
         if round(times[last] - times[first], 9) < min_duration:
             continue
         peak = max(range(first, last + 1), key=lambda i: abs(scores[i]) if scores[i] is not None else -1)

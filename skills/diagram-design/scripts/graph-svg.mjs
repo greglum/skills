@@ -51,7 +51,6 @@ function edgePoints(edge, nodes) {
 }
 
 function crossesBox(a, b, box) {
-  // Clip the segment against the open rectangle, including diagonal authored routes.
   let low = 0, high = 1;
   for (const [start, delta, min, max] of [[a[0], b[0] - a[0], box.x + 1, box.x + box.w - 1],
     [a[1], b[1] - a[1], box.y + 1, box.y + box.h - 1]]) {

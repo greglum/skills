@@ -133,7 +133,6 @@ def codex_messages(records, counts):
             continue
         item = payload.get('item')
         if payload['type'] == 'item_completed' and isinstance(item, dict) and item.get('type') == 'UserMessage':
-            # Newer rollouts carry user turns only as completed items; legacy user events never coexist.
             blocks = item.get('content')
             if (not isinstance(item.get('id'), str) or not item['id'] or not isinstance(blocks, list)
                     or not all(isinstance(b, dict) for b in blocks)):
@@ -250,7 +249,6 @@ def folder_state(path):
     try:
         if not stat.S_ISDIR(os.stat(path).st_mode):
             return 'missing'
-        # macOS sandboxes allow stat on a blocked folder and refuse only the listing
         with os.scandir(path):
             return 'dir'
     except PermissionError:

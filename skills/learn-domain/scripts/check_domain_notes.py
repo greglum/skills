@@ -92,7 +92,7 @@ def empty(value):
 class Checker:
     def __init__(self):
         self.findings, self.sources, self.terms, self.questions = [], {}, {}, {}
-        self.claims, self.prose = [], []  # prose: (file, line, text, owner term or None)
+        self.claims, self.prose = [], []
         self.seen_parts, self.seen_sections, self.primer_claims, self.ranks = set(), set(), 0, set()
 
     def add(self, check, file, line, detail):
@@ -222,7 +222,7 @@ class Checker:
                 self.claims.append((file, line, sid))
 
     def read_primer(self, file, lines):
-        claims = []  # [line number, text]
+        claims = []
         for i, (number, line) in enumerate(lines):
             if not line.strip() or line.lstrip().startswith("<!--"):
                 continue
@@ -232,7 +232,7 @@ class Checker:
                 continue
             if SEPARATOR.match(line):
                 if claims and claims[-1][0] == lines[i - 1][0]:
-                    claims.pop()  # the header row of a table
+                    claims.pop()
                 continue
             joined = i > 0 and lines[i - 1][1].strip() and not LIST_MARKER.match(line.lstrip())
             if line[:1] in (" ", "\t") and claims and joined and not line.lstrip().startswith("|"):
@@ -323,6 +323,6 @@ if __name__ == "__main__":
     except InputError as error:
         print(json.dumps({"error": str(error)}))
         sys.exit(2)
-    except Exception as error:  # never a traceback: unexpected input is invalid input
+    except Exception as error:
         print(json.dumps({"error": f"unexpected {error.__class__.__name__}: {short(error)}"}))
         sys.exit(2)

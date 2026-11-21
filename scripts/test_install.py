@@ -112,7 +112,7 @@ class InstallChecks(unittest.TestCase):
         self.assertFalse((self.home / ".agents/skills/retro-verification").exists())
         later = self.run_install("--only", "retro-agent-context,retro-agent-friction,retro-verification")
         self.assertNotIn("warning:", later.stdout)
-        again = self.run_install("--only", "retro")  # Companions are installed now.
+        again = self.run_install("--only", "retro")
         self.assertNotIn("warning:", again.stdout)
 
     def test_prune_only_installs_nothing(self):
@@ -155,14 +155,14 @@ class InstallChecks(unittest.TestCase):
         self.home.joinpath(".agents/skills").mkdir()
         self.home.joinpath(".claude").mkdir()
         self.home.joinpath(".claude/skills").write_text("a file\n")
-        self.assertEqual(self.run_install("--only", "review-pr").returncode, 0)  # Codex-only: needs no Claude folder.
+        self.assertEqual(self.run_install("--only", "review-pr").returncode, 0)
         self.home.joinpath(".claude/skills").unlink()
         self.home.joinpath(".agents/skills/review-pr").unlink()
         self.home.joinpath(".agents/skills").chmod(0o555)
         self.addCleanup(self.home.joinpath(".agents/skills").chmod, 0o755)
         result = self.run_install("--only", "find-docs")
         self.assertEqual(result.returncode, 2)
-        self.assertIn(str(self.home / ".agents/skills/find-docs"), result.stderr)  # The link, not its target.
+        self.assertIn(str(self.home / ".agents/skills/find-docs"), result.stderr)
         self.home.joinpath(".agents/skills").chmod(0o755)
         loop = self.home / ".agents/skills/find-docs"
         loop.symlink_to(loop)
@@ -222,7 +222,6 @@ class InstallChecks(unittest.TestCase):
 
 
     def test_antigravity_and_all_harnesses(self):
-        # Single-harness antigravity links directly to the catalog without creating .agents or .claude.
         dry = self.run_install("--harness", "antigravity", "--only", "find-docs,acp", "--dry-run")
         self.assertEqual(dry.returncode, 0, dry.stderr)
         self.assertEqual(list(self.home.iterdir()), [])
@@ -241,7 +240,6 @@ class InstallChecks(unittest.TestCase):
         self.assertEqual(second.returncode, 0, second.stderr)
         self.assertEqual((self.home / ".gemini/config/skills/find-docs").lstat().st_mtime_ns, stamp)
 
-        # --harness all installs Codex, plus Claude and Antigravity except codex_only, via ~/.agents/skills.
         with tempfile.TemporaryDirectory() as directory:
             self.home = Path(directory)
             result = self.run_install("--harness", "all", "--only", "find-docs,acp")
@@ -256,7 +254,6 @@ class InstallChecks(unittest.TestCase):
             )
             self.assertFalse((self.home / ".gemini/config/skills/acp").exists())
             self.assertEqual((self.home / ".gemini/config/skills/find-docs").resolve(), REPO / "skills/find-docs")
-            # Default --harness both does not create .gemini.
         with tempfile.TemporaryDirectory() as directory:
             self.home = Path(directory)
             both = self.run_install("--harness", "both", "--only", "find-docs")
@@ -295,7 +292,6 @@ class InstallChecks(unittest.TestCase):
         self.assertTrue(foreign.is_symlink())
         self.assertTrue((gemini / "personal").is_dir())
 
-        # Blocked paths under .gemini, .gemini/config, and .gemini/config/skills stop cleanly.
         for blocker in (".gemini", ".gemini/config", ".gemini/config/skills"):
             with self.subTest(blocker=blocker), tempfile.TemporaryDirectory() as directory:
                 self.home = Path(directory)
