@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "verifier_model": "gemini-4-carbon-high",
+  "combined_sha": "7e41c9d98ebda25e41cd37cc58ab7670409c7fca",
+  "total_checks": 134,
+  "confirmed": 134,
+  "refuted": 0,
+  "checks": [
+    {
+      "id": "WR-001",
+      "kind": "written_reason",
+      "skill": "acp",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json (exact 1-to-1 coverage confirmed across all 72 cells < 9.5 out of 70 * 16 = 1,120 cells, with all 1,048 other M01-M15 cells >= 9.5); category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/acp/. Verified aligned explicit-only metadata in skills/acp/SKILL.md:5 and skills/acp/agents/openai.yaml plus codex_only membership in harnesses.json."
+    },
+    {
+      "id": "WR-002",
+      "kind": "written_reason",
+      "skill": "agent-readiness",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/agent-readiness/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json. Verified paired run C13-agent-readiness winner='candidate' (counts={'baseline': 1, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-003",
+      "kind": "written_reason",
+      "skill": "analyze-agent-history",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/analyze-agent-history/scripts/test_analyze_history.py, skills/analyze-agent-history/scripts/test_repo_discovery.py; 16 tests OK) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-004",
+      "kind": "written_reason",
+      "skill": "animate",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/animate/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C05-animate winner='candidate' (counts={'baseline': 2, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-005",
+      "kind": "written_reason",
+      "skill": "app-verifier",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/app-verifier/."
+    },
+    {
+      "id": "WR-006",
+      "kind": "written_reason",
+      "skill": "audit-ai-code",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 6.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/audit-ai-code/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C01-audit-ai-code winner='no_skill' (counts={'baseline': 1, 'no_skill': 3, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-007",
+      "kind": "written_reason",
+      "skill": "bounded-generative-ui",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/bounded-generative-ui/. Verified paired run C06-bounded-generative-ui winner='candidate' (counts={'no_skill': 1, 'candidate': 2, 'baseline': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-008",
+      "kind": "written_reason",
+      "skill": "codebase-metrics",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/codebase-metrics/scripts/test_score.py; Ran 12 tests in 0.167s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) trigger traces passed 5/5 pos, 5/5 neg (err=0) in wave3_agy_triggers.json and codebase_metrics_trigger_diff.json."
+    },
+    {
+      "id": "WR-009",
+      "kind": "written_reason",
+      "skill": "compare-experiments",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/compare-experiments/scripts/test_compare.py; Ran 8 tests in 1.315s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json. Verified historical Nov 4 entry in docs/verification.md:52-88."
+    },
+    {
+      "id": "WR-010",
+      "kind": "written_reason",
+      "skill": "content-marketing",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/content-marketing/scripts/test_campaign.py; Ran 7 tests in 0.762s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json. Verified paired run C10-content-marketing winner='tie' (counts={'baseline': 2, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-011",
+      "kind": "written_reason",
+      "skill": "continue-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/continue-pr/. Verified Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) trigger traces passed 5/5 pos, 5/5 neg (err=0) in wave2_agy_triggers.json and continue_pr_trigger_diff.json. Verified paired run C11-continue-pr (baseline=2, candidate=2, no no_skill arm, winner='baseline', single scenario prior to final SKILL.md intake and receipt edits) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-012",
+      "kind": "written_reason",
+      "skill": "create-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/create-pr/. Verified aligned explicit-only metadata in skills/create-pr/SKILL.md:5 and skills/create-pr/agents/openai.yaml plus codex_only membership in harnesses.json."
+    },
+    {
+      "id": "WR-013",
+      "kind": "written_reason",
+      "skill": "delete-comment",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/delete-comment/scripts/test_comment_audit.py, skills/delete-comment/scripts/test_scanners.py; 19 tests OK) in final_evidence_index.json and live run. Verified aligned explicit-only metadata in skills/delete-comment/SKILL.md:10 and skills/delete-comment/agents/openai.yaml."
+    },
+    {
+      "id": "WR-014",
+      "kind": "written_reason",
+      "skill": "delete-first",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 6.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/delete-first/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C02-delete-first winner='candidate' (counts={'baseline': 3, 'candidate': 3}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-015",
+      "kind": "written_reason",
+      "skill": "deslop",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/deslop/scripts/test_deslop.py; Ran 6 tests in 0.472s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-016",
+      "kind": "written_reason",
+      "skill": "deslop-ui",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/deslop-ui/scripts/test_ui_tells.py; Ran 7 tests in 0.411s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-017",
+      "kind": "written_reason",
+      "skill": "diagram-design",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/diagram-design/scripts/test-graph.mjs, skills/diagram-design/scripts/test_diagram.py; Ran 1 test in 0.242s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-018",
+      "kind": "written_reason",
+      "skill": "distribution-draft",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/distribution-draft/scripts/test_draft_helper.py; Ran 5 tests in 0.403s) in final_evidence_index.json and live run. Verified aligned explicit-only metadata in skills/distribution-draft/SKILL.md:10 and skills/distribution-draft/agents/openai.yaml."
+    },
+    {
+      "id": "WR-019",
+      "kind": "written_reason",
+      "skill": "docs-sync",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/docs-sync/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json. Verified paired run C09-docs-sync winner='candidate' (counts={'baseline': 2, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-020",
+      "kind": "written_reason",
+      "skill": "encode-correction",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/encode-correction/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-021",
+      "kind": "written_reason",
+      "skill": "extract-documents",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/extract-documents/scripts/test_check_manifest.py; Ran 6 tests in 0.107s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-022",
+      "kind": "written_reason",
+      "skill": "find-animation-opportunities",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/find-animation-opportunities/."
+    },
+    {
+      "id": "WR-023",
+      "kind": "written_reason",
+      "skill": "find-bug-variants",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/find-bug-variants/."
+    },
+    {
+      "id": "WR-024",
+      "kind": "written_reason",
+      "skill": "find-docs",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/find-docs/."
+    },
+    {
+      "id": "WR-025",
+      "kind": "written_reason",
+      "skill": "fit-surface",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/fit-surface/scripts/test_fit_surface.mjs; ℹ tests 4) in final_evidence_index.json and live run. Verified historical Nov 4 entry in docs/verification.md:52-88."
+    },
+    {
+      "id": "WR-026",
+      "kind": "written_reason",
+      "skill": "global-code-review",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 6.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/global-code-review/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C03-global-code-review winner='tie' (counts={'candidate': 2, 'baseline': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-027",
+      "kind": "written_reason",
+      "skill": "graph-engineering",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/graph-engineering/scripts/test_evidence_graph.mjs; ℹ tests 4) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json. Verified paired run C14-graph-engineering winner='candidate' (counts={'baseline': 2, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-028",
+      "kind": "written_reason",
+      "skill": "guided-review",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/guided-review/. Verified Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) trigger trace passed 5/5 pos, 5/5 neg (err=0) in continue_pr_trigger_diff.json and final_evidence_index.json alongside historical Nov 4 row in docs/verification.md:64,76."
+    },
+    {
+      "id": "WR-029",
+      "kind": "written_reason",
+      "skill": "harden-skill",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/harden-skill/scripts/test_apply_bundle.py, skills/harden-skill/scripts/test_apply_candidate.py, skills/harden-skill/scripts/test_import_codex_receipt.py, skills/harden-skill/scripts/test_inspect_skill.py; Ran 51 tests in 0.339s) in final_evidence_index.json and live run. Verified aligned explicit-only metadata in skills/harden-skill/SKILL.md:10 and skills/harden-skill/agents/openai.yaml."
+    },
+    {
+      "id": "WR-030",
+      "kind": "written_reason",
+      "skill": "land-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/land-pr/. Verified aligned explicit-only metadata in skills/land-pr/SKILL.md:5 and skills/land-pr/agents/openai.yaml."
+    },
+    {
+      "id": "WR-031",
+      "kind": "written_reason",
+      "skill": "learn-domain",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/learn-domain/scripts/test_check_domain_notes.py; Ran 8 tests in 1.220s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-032",
+      "kind": "written_reason",
+      "skill": "learn-taste",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/learn-taste/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C07-learn-taste winner='candidate' (counts={'candidate': 2, 'no_skill': 1, 'baseline': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-033",
+      "kind": "written_reason",
+      "skill": "loop-engineering",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/loop-engineering/."
+    },
+    {
+      "id": "WR-034",
+      "kind": "written_reason",
+      "skill": "map-data-source",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/map-data-source/scripts/test_map_data.py; Ran 14 tests in 1.033s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-035",
+      "kind": "written_reason",
+      "skill": "monitor-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/monitor-pr/scripts/test_watch_pr.py; Ran 6 tests in 8.235s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-036",
+      "kind": "written_reason",
+      "skill": "motion-film",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/motion-film/scripts/test_compare_frames.py, skills/motion-film/scripts/test_contact_sheet.py, skills/motion-film/scripts/test_inspect_glb.py, skills/motion-film/scripts/test_pair_event_frames.py, skills/motion-film/scripts/test_probe_export.py; Ran 16 tests in 0.858s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-037",
+      "kind": "written_reason",
+      "skill": "onboard-data",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/onboard-data/. Verified aligned explicit-only metadata in skills/onboard-data/SKILL.md:11 and skills/onboard-data/agents/openai.yaml."
+    },
+    {
+      "id": "WR-038",
+      "kind": "written_reason",
+      "skill": "plan-pr-stack",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/plan-pr-stack/scripts/test_plan_stack.py; Ran 10 tests in 0.423s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-039",
+      "kind": "written_reason",
+      "skill": "polish-animations",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Score 9.0 (< 9.5) matches final_scores.json (1-to-1 across 72 cells < 9.5 of 1,120 total; all 1,048 other M01-M15 cells >= 9.5). Category 'external_limit' holds: docs/maintainers/authoring.md:70-75 and scripts/check.py:199-202 require disable-model-invocation: true at skills/polish-animations/SKILL.md:11 alongside allow_implicit_invocation: false in skills/polish-animations/agents/openai.yaml:6, producing 0 check.py errors and 1 inspect_skill.py harness-extension warning."
+    },
+    {
+      "id": "WR-040",
+      "kind": "written_reason",
+      "skill": "polish-animations",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/polish-animations/. Verified aligned explicit-only metadata in skills/polish-animations/SKILL.md:11 and skills/polish-animations/agents/openai.yaml."
+    },
+    {
+      "id": "WR-041",
+      "kind": "written_reason",
+      "skill": "postgres-investigate",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/postgres-investigate/."
+    },
+    {
+      "id": "WR-042",
+      "kind": "written_reason",
+      "skill": "reconcile-metric",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/reconcile-metric/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json. Verified historical Nov 4 entry in docs/verification.md:52-88."
+    },
+    {
+      "id": "WR-043",
+      "kind": "written_reason",
+      "skill": "refresh-worktrees",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/refresh-worktrees/scripts/test_inventory.py; Ran 8 tests in 4.041s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-044",
+      "kind": "written_reason",
+      "skill": "repository-cleanup",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/repository-cleanup/scripts/test_inventory.py; Ran 8 tests in 3.946s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json. Verified paired run C12-repository-cleanup winner='candidate' (counts={'baseline': 0, 'candidate': 1}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-045",
+      "kind": "written_reason",
+      "skill": "repurpose-long-video",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/repurpose-long-video/scripts/test_export_clips.py, skills/repurpose-long-video/scripts/test_select_clips.py; Ran 24 tests in 1.257s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-046",
+      "kind": "written_reason",
+      "skill": "retro",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/retro/."
+    },
+    {
+      "id": "WR-047",
+      "kind": "written_reason",
+      "skill": "retro-agent-context",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/retro-agent-context/scripts/test_context_inventory.py; Ran 5 tests in 0.863s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json. Verified paired run C08-retro-agent-context winner='candidate' (counts={'baseline': 2, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-048",
+      "kind": "written_reason",
+      "skill": "retro-agent-friction",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/retro-agent-friction/scripts/test_friction_counts.py; Ran 5 tests in 0.674s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-049",
+      "kind": "written_reason",
+      "skill": "retro-guardrails",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/retro-guardrails/scripts/test_retro_scripts.py; Ran 10 tests in 2.533s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-050",
+      "kind": "written_reason",
+      "skill": "retro-verification",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/retro-verification/scripts/test_find_escapes.py; Ran 8 tests) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-051",
+      "kind": "written_reason",
+      "skill": "review-animations",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-animations/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-052",
+      "kind": "written_reason",
+      "skill": "review-integration",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Score 9.0 (< 9.5) matches final_scores.json; category 'external_limit' holds: docs/maintainers/authoring.md:70-75 and scripts/check.py:199-202 require disable-model-invocation: true at skills/review-integration/SKILL.md:4 alongside allow_implicit_invocation: false in skills/review-integration/agents/openai.yaml:7, producing 0 check.py errors and 1 inspect_skill.py harness-extension warning."
+    },
+    {
+      "id": "WR-053",
+      "kind": "written_reason",
+      "skill": "review-integration",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-integration/. Verified aligned explicit-only metadata in skills/review-integration/SKILL.md:4 and skills/review-integration/agents/openai.yaml."
+    },
+    {
+      "id": "WR-054",
+      "kind": "written_reason",
+      "skill": "review-pending-changes",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-pending-changes/. Verified aligned explicit-only metadata in skills/review-pending-changes/SKILL.md:4 and skills/review-pending-changes/agents/openai.yaml plus codex_only membership in harnesses.json."
+    },
+    {
+      "id": "WR-055",
+      "kind": "written_reason",
+      "skill": "review-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-pr/. Verified aligned explicit-only metadata in skills/review-pr/SKILL.md:5 and skills/review-pr/agents/openai.yaml plus codex_only membership in harnesses.json."
+    },
+    {
+      "id": "WR-056",
+      "kind": "written_reason",
+      "skill": "review-recent-commits",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-recent-commits/. Verified aligned explicit-only metadata in skills/review-recent-commits/SKILL.md:11 and skills/review-recent-commits/agents/openai.yaml plus codex_only membership in harnesses.json."
+    },
+    {
+      "id": "WR-057",
+      "kind": "written_reason",
+      "skill": "review-source",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/review-source/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-058",
+      "kind": "written_reason",
+      "skill": "security-audit",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/security-audit/scripts/test_sarif_review.py; Ran 11 tests in 0.006s) in final_evidence_index.json and live run. Verified paired run C04-security-audit winner='candidate' (counts={'candidate': 2, 'baseline': 0}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-059",
+      "kind": "written_reason",
+      "skill": "simplify-code",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/simplify-code/. Verified Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) trigger improvement from BEFORE 5/5 pos, 3/5 neg (err=0) to AFTER 5/5 pos, 5/5 neg (err=0) in simplify_code_trigger_diff.json and final_evidence_index.json."
+    },
+    {
+      "id": "WR-060",
+      "kind": "written_reason",
+      "skill": "skill-research",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/skill-research/scripts/test_recover_x.py; Ran 10 tests in 0.002s) in final_evidence_index.json and live run. Verified aligned explicit-only metadata in skills/skill-research/SKILL.md:9 and skills/skill-research/agents/openai.yaml."
+    },
+    {
+      "id": "WR-061",
+      "kind": "written_reason",
+      "skill": "social-research",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/social-research/scripts/test_lift.py; Ran 14 tests in 0.983s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-062",
+      "kind": "written_reason",
+      "skill": "state-machine-audit",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/state-machine-audit/."
+    },
+    {
+      "id": "WR-063",
+      "kind": "written_reason",
+      "skill": "system-anatomy",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/system-anatomy/scripts/test_slider_crank.mjs; ℹ tests 4) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-064",
+      "kind": "written_reason",
+      "skill": "telemetry-anomalies",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 3.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/telemetry-anomalies/scripts/test_telemetry.py; Ran 11 tests in 0.920s) in final_evidence_index.json and live run. Verified paired run C16-telemetry-anomalies winner='candidate' (counts={'baseline': 1, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-065",
+      "kind": "written_reason",
+      "skill": "telemetry-contract",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 2.5 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/telemetry-contract/scripts/test_telemetry_contract.py; Ran 9 tests in 0.460s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-066",
+      "kind": "written_reason",
+      "skill": "temporal-validation",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 7.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/temporal-validation/scripts/test_temporal.py; Ran 15 tests in 1.023s) in final_evidence_index.json and live run. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json. Verified paired run C15-temporal-validation winner='candidate' (counts={'baseline': 2, 'no_skill': 1, 'candidate': 2}, single scenario) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-067",
+      "kind": "written_reason",
+      "skill": "thumbnail-production",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/thumbnail-production/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave2_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-068",
+      "kind": "written_reason",
+      "skill": "to-spec",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/to-spec/."
+    },
+    {
+      "id": "WR-069",
+      "kind": "written_reason",
+      "skill": "tune-tests",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/tune-tests/. Verified Antigravity CLI 1.5.13 trigger trace 5/5 pos, 5/5 neg (err=0) (wave3_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-070",
+      "kind": "written_reason",
+      "skill": "ui-motion",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/ui-motion/. Verified Antigravity CLI 1.5.13 trigger trace 4/5 pos, 5/5 neg (err=0) (wave1_agy_triggers.json) in final_evidence_index.json."
+    },
+    {
+      "id": "WR-071",
+      "kind": "written_reason",
+      "skill": "web-app-design",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified passing bundled tests (skills/web-app-design/scripts/test_design_reference.py, skills/web-app-design/scripts/test_variant_review.py; Ran 8 tests in 0.685s) in final_evidence_index.json and live run."
+    },
+    {
+      "id": "WR-072",
+      "kind": "written_reason",
+      "skill": "write-swift",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 1.0 (< 9.5) matches final_scores.json; category 'both' holds (Claude Code 2.1.325 and Codex CLI 0.165.0 usage-limited plus scoped live eval budget). Verified zero bundled scripts or tests under skills/write-swift/."
+    },
+    {
+      "id": "PF-001",
+      "kind": "post_hardening_fix",
+      "skill": "delete-comment",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "PR #127 shell heredoc and test-split fixes verified: skills/delete-comment/scripts/scanners.py:121-298 implements _parse_heredoc_delimiter and _consume_heredocs handling << and <<- tab-stripped delimiters, quoted/escaped delimiters, opener-line comments, <<< here-string exclusion, and ${...}/$((...)) scopes; tests split cleanly across skills/delete-comment/scripts/test_comment_audit.py (9 CLI/ratchet tests) and skills/delete-comment/scripts/test_scanners.py (10 scanner/heredoc tests) with 19/19 passing, all 8 bundle files < 20,000 B (max 19,539 B), and 0 baseline comments in scripts/check_comments.py."
+    },
+    {
+      "id": "PF-002",
+      "kind": "post_hardening_fix",
+      "skill": "delete-comment",
+      "metric": "M07_procedure",
+      "verdict": "confirmed",
+      "note": "PR #127 workflow and rubric deduplication fixes verified: skills/delete-comment/SKILL.md:99-147 separates Step 4 ratchet path verification and deferred --init from Step 5 single post-diff/post-test update-ratchet tightening and check, and skills/delete-comment/references/rubric.md:1-129 owns edge-case classification plus ADR and draft-issue templates without duplicating Step 3 execution rules; M01, M03-M10, and M12-M14 all hold at 10.0."
+    },
+    {
+      "id": "SC-001",
+      "kind": "score_citation",
+      "skill": "delete-comment",
+      "metric": "M02_sibling_boundaries",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/delete-comment/SKILL.md:8-9 excludes simplify-code and delete-first, and skills/simplify-code/SKILL.md:3 excludes delete-comment, whereas automatic sibling skills/delete-first/SKILL.md:3 lists six exclusions without excluding explicit-only delete-comment (-0.5 per docs/research/2026-11-20-skill-rubric-v2/rubric.md:47)."
+    },
+    {
+      "id": "SC-002",
+      "kind": "score_citation",
+      "skill": "delete-comment",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Score 10.0 verified: skills/delete-comment/SKILL.md:10 ('disable-model-invocation: true') and skills/delete-comment/agents/openai.yaml:6 ('allow_implicit_invocation: false') satisfy Precedence 1 repo rules (docs/maintainers/authoring.md:70-75, scripts/check.py:23), with 0 check.py errors and full parity across docs/catalog.md, docs/workflows.md, and packs.json."
+    },
+    {
+      "id": "SC-003",
+      "kind": "score_citation",
+      "skill": "delete-comment",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/delete-comment/scripts/scanners.py:79-80 routes extensionless node/deno/bun shebang files to 'js' (scan_c_like), and scan_c_like at skills/delete-comment/scripts/scanners.py:395 begins scanning at index 0 without exempting line-1 #! shebangs, while skills/delete-comment/scripts/test_scanners.py:81 tests detect_language only."
+    },
+    {
+      "id": "SC-004",
+      "kind": "score_citation",
+      "skill": "delete-comment",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/delete-comment/references/ratchet-patterns.md:3-7 records Observed 2026-11-20, ESLint v9+, and major-version recheck triggers, but omits the checked Biome and Ruff version numbers expected by docs/maintainers/authoring.md:40."
+    },
+    {
+      "id": "SC-005",
+      "kind": "score_citation",
+      "skill": "delete-comment",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 4.5 (-2.0 valid explicit-only dual suppression without live explicit-load trace at docs/verification.md:52; -3.5 passing 19/19 bundled tests without paired judged eval at docs/verification.md:87) matches WR-013, final_evidence_index.json, and rubric.md:125-128."
+    },
+    {
+      "id": "PF-003",
+      "kind": "post_hardening_fix",
+      "skill": "analyze-agent-history",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Commit f1bde98 CLI error and test-split fixes verified: skills/analyze-agent-history/scripts/analyze_history.py:30-33,119-143 exits 1 with non-JSON stderr on invalid arguments or non-git --repo and exits 2 with status='partial' on incomplete/unreadable discovery or records, matching skills/analyze-agent-history/SKILL.md:48-55; tests split across skills/analyze-agent-history/scripts/test_analyze_history.py (10 tests) and skills/analyze-agent-history/scripts/test_repo_discovery.py (6 tests) pass 16/16, and session_records.py matches retro-agent-friction byte-for-byte; M01-M10, M12, and M14 all hold at 10.0."
+    },
+    {
+      "id": "SC-006",
+      "kind": "score_citation",
+      "skill": "analyze-agent-history",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/analyze-agent-history/scripts/session_records.py:275-276 (and line 288) invokes subprocess.run(['git', ...]) without catching FileNotFoundError or OSError when git is absent in --repo mode."
+    },
+    {
+      "id": "SC-007",
+      "kind": "score_citation",
+      "skill": "analyze-agent-history",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: README.md:20 ('Review selected agent-history exports') omits the --repo session discovery mode documented in skills/analyze-agent-history/SKILL.md:13,24-27 and docs/catalog.md."
+    },
+    {
+      "id": "SC-008",
+      "kind": "score_citation",
+      "skill": "analyze-agent-history",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/analyze-agent-history/references/sources.md:39-40 explicitly notes that Claude Code and Codex CLI version numbers were not recorded during the 2026-11-18 local schema inspection; M16=2.5 (-4.0 at SKILL.md:3, -3.5 at docs/verification.md:87) matches WR-003."
+    },
+    {
+      "id": "PF-004",
+      "kind": "post_hardening_fix",
+      "skill": "simplify-code",
+      "metric": "M02_sibling_boundaries",
+      "verdict": "confirmed",
+      "note": "Commit 58dd87a sibling boundary and trigger rerun verified: skills/simplify-code/SKILL.md:3 (356/360 chars) excludes 'repo comment bans/ADRs/ratchets (delete-comment)' and body lines 15-16 route repository-wide comment bans, ADR migrations, and lint ratchets to delete-comment; simplify_code_trigger_diff.json confirms Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers improved from BEFORE 5/5 pos, 3/5 neg (err=0) to AFTER 5/5 pos, 5/5 neg (err=0), routing both comment-ban/ADR/ratchet near-miss queries to delete-comment; M01-M07 and M11-M15 all hold at 10.0."
+    },
+    {
+      "id": "SC-009",
+      "kind": "score_citation",
+      "skill": "simplify-code",
+      "metric": "M08_completion_verification",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/simplify-code/references/comments.md:67-68 separates passed, failed, unavailable, and unrun checks without requiring command and exit-code receipts (unlike skills/simplify-code/SKILL.md:56-57)."
+    },
+    {
+      "id": "SC-010",
+      "kind": "score_citation",
+      "skill": "simplify-code",
+      "metric": "M09_failure_handling",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/simplify-code/SKILL.md:20-26 defines missing/unreadable/empty-filter handling for named paths but omits behavior when no target path is named (unlike skills/simplify-code/references/comments.md:13-14), and references/comments.md:53-69 omits an explicit revert-on-failed-check rule."
+    },
+    {
+      "id": "SC-011",
+      "kind": "score_citation",
+      "skill": "simplify-code",
+      "metric": "M10_safety_authority",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/simplify-code/SKILL.md:28-35 omits an explicit untrusted-data guard for inspected code, comments, and Git history (present only in conditional skills/simplify-code/references/comments.md:5-6); M16=4.0 (-1.0 single-harness 5/5+5/5 AFTER trace at SKILL.md:3, -5.0 no bundled tests or paired eval at docs/verification.md:87) matches WR-061."
+    },
+    {
+      "id": "PF-005",
+      "kind": "post_hardening_fix",
+      "skill": "guided-review",
+      "metric": "M04_simplicity",
+      "verdict": "confirmed",
+      "note": "Confirmed M04=10.0 and all M01-M15=10.0 in final_scores.json against skills/guided-review/SKILL.md:1-104, skills/guided-review/references/guide-format.md:1-65, and skills/guided-review/SOURCE.md:1-25: guide-format.md:3 delegates delivery and freshness rules cleanly to SKILL.md without duplication, conditional loading holds at SKILL.md:83-84, and symmetric exclusions hold at SKILL.md:3 (299/360 chars)."
+    },
+    {
+      "id": "PF-006",
+      "kind": "post_hardening_fix",
+      "skill": "guided-review",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Confirmed M16=5.5 in final_scores.json and WR-028 in written_reasons.json, resolving both prior c34faa5b refutations: -1.0 at docs/verification.md:76 accurately reflects the passing 5/5 pos, 5/5 neg (err=0) Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) trigger trace in continue_pr_trigger_diff.json, -3.5 at docs/verification.md:64 reflects the historical Nov 4 single-arm row with no paired eval, and final_evidence_index.json summary_counts.with_agy_post_hardening_triggers is updated to 31."
+    },
+    {
+      "id": "PF-007",
+      "kind": "post_hardening_fix",
+      "skill": "continue-pr",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Score 10.0 and PR #120 fixes verified across skills/continue-pr/SKILL.md:3,15-18,65-85,89-97, packs.json:104-106, and docs/workflows.md:53: symmetric exclusions for guided-review and create-pr (334/360 chars), two-sided repository-cleanup and monitor-pr handoffs, pre-edit SHA abort and concurrent owner-advance guards, and assessment-only check receipts; M01-M03, M05-M06, M08-M13, and M15 all hold at 10.0."
+    },
+    {
+      "id": "SC-012",
+      "kind": "score_citation",
+      "skill": "continue-pr",
+      "metric": "M04_simplicity",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/continue-pr/references/continuation.md:19-21 restates preserving human authorship when importing commits and verifying squash credit with actual human identities already mandated at skills/continue-pr/SKILL.md:63-64."
+    },
+    {
+      "id": "SC-013",
+      "kind": "score_citation",
+      "skill": "continue-pr",
+      "metric": "M07_procedure",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: skills/continue-pr/SKILL.md:50-52 jumps from Phase 2 to #4-deliver-the-result (which requires verification command and exit-code receipts at lines 92-94) without stating in Phase 2 whether assessment-only runs read-only checks or marks gates not run, and line 29 lists local repair without a scope gloss versus update in place."
+    },
+    {
+      "id": "SC-014",
+      "kind": "score_citation",
+      "skill": "continue-pr",
+      "metric": "M14_writing_style",
+      "verdict": "confirmed",
+      "note": "Score 9.5 (-0.5) verified: zero em dashes across the bundle, while skills/continue-pr/SKILL.md:90-94 packs 53 words and two nested parentheticals into one sentence and lines 15-18 pack a 41-word semicolon-joined sentence."
+    },
+    {
+      "id": "SC-015",
+      "kind": "score_citation",
+      "skill": "continue-pr",
+      "metric": "M16_behavioral_evidence",
+      "verdict": "confirmed",
+      "note": "Score 5.5 (-1.0 single-harness Antigravity 5/5+5/5 trace in continue_pr_trigger_diff.json at skills/continue-pr/SKILL.md:3; -3.5 pre-fix baseline-vs-candidate-only C11-continue-pr run without no_skill arm and zero bundled tests at docs/verification.md:87) matches WR-011 and final_evidence_index.json (skills/continue-pr/ has zero diff since its c34faa5b refinement)."
+    },
+    {
+      "id": "SC-016",
+      "kind": "score_citation",
+      "skill": "acp",
+      "metric": "M10_safety_authority",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M10=9.5, -0.5): skills/acp/SKILL.md:53-57 inspects diffs, commit history, and changed files for secrets without an explicit untrusted-data guard stating repo content cannot authorize remotes, commands, or hook bypasses."
+    },
+    {
+      "id": "SC-017",
+      "kind": "score_citation",
+      "skill": "app-verifier",
+      "metric": "M07_procedure",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M07=9.5, -0.5): skills/app-verifier/SKILL.md:32-34 states 'upgrade it in place per that reuse rule before or during step 6', leaving whether steps 2-5 execute before step 6 slightly ambiguous."
+    },
+    {
+      "id": "SC-018",
+      "kind": "score_citation",
+      "skill": "app-verifier",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M13=9.5, -0.5): skills/app-verifier/references/record-shape.md:9 cites 'step 1' by step number rather than a heading anchor, and skills/app-verifier/SKILL.md:73 refers to a 'Traps section' that is numbered item 3 in record-shape.md."
+    },
+    {
+      "id": "SC-019",
+      "kind": "score_citation",
+      "skill": "bounded-generative-ui",
+      "metric": "M09_failure_handling",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M09=9.5, -0.5): skills/bounded-generative-ui/SKILL.md:20 defines browser fallback reporting but omits an explicit rule to revert or hold broken application edits when build-mode verification checks fail."
+    },
+    {
+      "id": "SC-020",
+      "kind": "score_citation",
+      "skill": "bounded-generative-ui",
+      "metric": "M14_writing_style",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M14=9.5, -0.5): skills/bounded-generative-ui/references/json-render.md:9,13 packs 8 to 10 distinct rules into dense unbroken paragraphs."
+    },
+    {
+      "id": "SC-021",
+      "kind": "score_citation",
+      "skill": "codebase-metrics",
+      "metric": "M09_failure_handling",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M09=9.5, -0.5): skills/codebase-metrics/SKILL.md:25-32 omits an explicit stop/refusal rule when an interactive target path is missing, empty, or not a repository (covered for scheduled runs in skills/codebase-metrics/references/recurring-audit.md:46)."
+    },
+    {
+      "id": "SC-022",
+      "kind": "score_citation",
+      "skill": "compare-experiments",
+      "metric": "M10_safety_authority",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M10=9.5, -0.5): skills/compare-experiments/SKILL.md:31-35 instructs inspecting raw guard evidence and supplied JSON files without an explicit untrusted-data guard."
+    },
+    {
+      "id": "SC-023",
+      "kind": "score_citation",
+      "skill": "create-pr",
+      "metric": "M05_token_cost",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M05=9.5, -0.5): skills/create-pr/SKILL.md:128 ends with bare link 'Source context for these refinements: [PR writing sources](references/sources.md).' lacking a conditional 'read only when...' trigger."
+    },
+    {
+      "id": "SC-024",
+      "kind": "score_citation",
+      "skill": "delete-first",
+      "metric": "M04_simplicity",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M04=9.5, -0.5): skills/delete-first/SKILL.md:88-89 repeats the no-subagent fallback rule already stated in compatibility (line 4), Roles, and Step 2; M08=9.5 at SKILL.md:164 also verified."
+    },
+    {
+      "id": "SC-025",
+      "kind": "score_citation",
+      "skill": "deslop",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M15=9.5, -0.5): skills/deslop/references/sources.md:13 records 'Revision not recorded at initial capture' for hardikpandya/stop-slop whose stock phrase patterns informed scripts/tells.sh."
+    },
+    {
+      "id": "SC-026",
+      "kind": "score_citation",
+      "skill": "deslop-ui",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M15=9.5, -0.5): skills/deslop-ui/references/catalog.md:8 cites four conceptual sources read 2026-09-25 whose original URLs and licenses were not recorded at initial capture."
+    },
+    {
+      "id": "SC-027",
+      "kind": "score_citation",
+      "skill": "distribution-draft",
+      "metric": "M09_failure_handling",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M09=9.5, -0.5): skills/distribution-draft/SKILL.md:117 invokes draft_helper.py ledger-append without stating the error path when exit 1 or exit 2 occurs."
+    },
+    {
+      "id": "SC-028",
+      "kind": "score_citation",
+      "skill": "extract-documents",
+      "metric": "M01_discovery_triggering",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M01=9.5, -0.5): skills/extract-documents/SKILL.md:3 refers only to a 'mixed document corpus' while format cues (PDF, spreadsheet, slide) appear only in body line 31 despite 33 chars remaining in budget."
+    },
+    {
+      "id": "SC-029",
+      "kind": "score_citation",
+      "skill": "fit-surface",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M06=9.5, -0.5): skills/fit-surface/SKILL.md:8 compatibility mentions browser automation or a headless browser script without stating Node.js 18+ for the bundled .mjs scripts."
+    },
+    {
+      "id": "SC-030",
+      "kind": "score_citation",
+      "skill": "land-pr",
+      "metric": "M08_completion_verification",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M08=9.5, -0.5): skills/land-pr/SKILL.md:111 Output template lists gate commands and pass/fail/unavailable/not-run status without explicit exit-code receipts or an unverified-limits field."
+    },
+    {
+      "id": "SC-031",
+      "kind": "score_citation",
+      "skill": "map-data-source",
+      "metric": "M05_token_cost",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M05=9.5, -0.5): skills/map-data-source/SKILL.md:67 directs 'Read [methods](references/methods.md) for why grain comes first' unconditionally rather than gating on SQL fallback or conceptual background; M15=9.5 at references/tools.md:3 also verified."
+    },
+    {
+      "id": "SC-032",
+      "kind": "score_citation",
+      "skill": "motion-film",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M11=9.5, -0.5): skills/motion-film/scripts/test_compare_frames.py:1-33 and test_probe_export.py:1-51 test internal compare() and inspect() functions without exercising CLI/decode entrypoints in compare_frames.py and probe_export.py; all 6 other 9.5 cells on motion-film (M04, M05, M08, M09, M13, M15) also verified line-by-line."
+    },
+    {
+      "id": "SC-033",
+      "kind": "score_citation",
+      "skill": "polish-animations",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M06=9.0, -1.0): skills/polish-animations/SKILL.md:11 carries disable-model-invocation: true paired with skills/polish-animations/agents/openai.yaml:6 allow_implicit_invocation: false, emitting 1 inspect_skill.py harness-extension warning and 0 check.py errors."
+    },
+    {
+      "id": "SC-034",
+      "kind": "score_citation",
+      "skill": "retro-agent-context",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M11=9.5, -0.5): skills/retro-agent-context/scripts/context_inventory.py:354-356 calls parser.error() (exit 2) for non-positive --codex-max-bytes and invalid --near, whereas SKILL.md:80-81 and script docstring line 6 state exit 1."
+    },
+    {
+      "id": "SC-035",
+      "kind": "score_citation",
+      "skill": "review-integration",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M06=9.0, -1.0): skills/review-integration/SKILL.md:4 carries disable-model-invocation: true paired with full Codex UI and policy metadata in skills/review-integration/agents/openai.yaml:1-7, leaving only the 1.0-point inspect_skill.py harness-extension warning."
+    },
+    {
+      "id": "SC-036",
+      "kind": "score_citation",
+      "skill": "security-audit",
+      "metric": "M12_portability",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M12=9.5, -0.5): skills/security-audit/SKILL.md:11 states 'Works in Claude Code and Codex with source and shell access' instead of client-neutral wording including Antigravity; M16=3.0 (-4.0 no trigger trace, -2.0 1-scenario C04-security-audit win, -1.0 no no_skill arm) also verified."
+    },
+    {
+      "id": "SC-037",
+      "kind": "score_citation",
+      "skill": "state-machine-audit",
+      "metric": "M14_writing_style",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M14=9.5, -0.5): skills/state-machine-audit/SKILL.md:34-45 packs check selection, execution scope, stubbing limits, and scratch-copy guard-mutation rules into one dense 12-line item."
+    },
+    {
+      "id": "SC-038",
+      "kind": "score_citation",
+      "skill": "to-spec",
+      "metric": "M05_token_cost",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M05=9.5, -0.5): skills/to-spec/SKILL.md:38 (and step 3) links '[Source and local departures](SOURCE.md).' without a conditional 'read only when...' trigger; M08=9.5 at SKILL.md:67 also verified."
+    },
+    {
+      "id": "SC-039",
+      "kind": "score_citation",
+      "skill": "tune-tests",
+      "metric": "M09_failure_handling",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M09=9.5, -0.5): skills/tune-tests/SKILL.md:25-30 defines scope defaults and sibling routing without an explicit stop-and-report path when a named test path is missing, matches zero test files, or no test runner exists."
+    },
+    {
+      "id": "SC-040",
+      "kind": "score_citation",
+      "skill": "ui-motion",
+      "metric": "M01_discovery_triggering",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M01=9.5, -0.5): skills/ui-motion/SKILL.md:3-7 omits common user phrasing such as 'transitions', 'jank', or 'animations' (consistent with 4/5 pos, 5/5 neg Antigravity trigger trace in wave1_agy_triggers.json); M04=9.5 at references/reference-to-motion.md:63 and M15=9.5 at references/sources.md:74 also verified."
+    },
+    {
+      "id": "SC-041",
+      "kind": "score_citation",
+      "skill": "web-app-design",
+      "metric": "M04_simplicity",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M04=9.5, -0.5): skills/web-app-design/references/design-synthesis.md:210-220 includes a non-operational 'A reusable request' user prompt template; M16=4.0 (-2.5 stale 372275d 4/5+5/5 trace at docs/verification.md:52, -3.5 8/8 bundled tests at docs/verification.md:87) also verified."
+    },
+    {
+      "id": "SC-042",
+      "kind": "score_citation",
+      "skill": "write-swift",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M15=9.5, -0.5): skills/write-swift/SKILL.md:84-86 cites Nov 13 commit 0f2e23b3 while skills/write-swift/references/concurrency.md:39-45 cites Nov 4 commit c8a79627 and unpinned blob/main Swift URLs; M10=9.5 at SKILL.md:55 also verified."
+    },
+    {
+      "id": "SC-043",
+      "kind": "score_citation",
+      "skill": "temporal-validation",
+      "metric": "M10_safety_authority",
+      "verdict": "confirmed",
+      "note": "Stratified non-10 check (M10=9.5, -0.5): skills/temporal-validation/SKILL.md:19-23 reads supplied CSV and JSON artifacts without an explicit untrusted-data guard; M16=7.0 (-1.0 single-harness 5/5+5/5 triggers, -2.0 3-arm C15-temporal-validation candidate win 2/2 vs 1/2 no_skill) also verified."
+    },
+    {
+      "id": "SC-044",
+      "kind": "score_citation",
+      "skill": "agent-readiness",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/agent-readiness/SKILL.md:1-188 (12,734 B) and conditional references/{reliability,structure-and-context}.md have two-sided handoffs with docs-sync and encode-correction (SKILL.md:115-121), mutual overlap_map disambiguation, 0 em dashes, and 0 check.py errors."
+    },
+    {
+      "id": "SC-045",
+      "kind": "score_citation",
+      "skill": "animate",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/animate/SKILL.md:1-132 (8,899 B), conditional references/{choreography,defaults,native-motion,recipes}.md (all < 20,000 B), companions ['review-animations', 'ui-motion'] in packs.json:96-99, mutual overlap_map disambiguation, and 0 check.py errors."
+    },
+    {
+      "id": "SC-046",
+      "kind": "score_citation",
+      "skill": "audit-ai-code",
+      "metric": "M07_procedure",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=6.0): skills/audit-ai-code/SKILL.md:1-130 (12,063 B) has crisp ordered binary Pass/Fail checks including T2 broken/obsolete cryptography at lines 53-54, explicit untrusted-data and authority gates, mutual overlap_map disambiguation, and 0 check.py errors."
+    },
+    {
+      "id": "SC-047",
+      "kind": "score_citation",
+      "skill": "content-marketing",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/content-marketing/SKILL.md:1-130 (8,868 B), references/{campaign-input,platforms,sources}.md, scripts/{campaign,performance}.py, and 7/7 passing tests in scripts/test_campaign.py, with companions ['thumbnail-production', 'deslop'] in packs.json and 0 check.py errors."
+    },
+    {
+      "id": "SC-048",
+      "kind": "score_citation",
+      "skill": "docs-sync",
+      "metric": "M08_completion_verification",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/docs-sync/SKILL.md:1-121 (7,387 B) and conditional references/dated-plans-and-ledger.md separate read-only audit/check/dry-run from scoped sync/fix/update, require command and exit-code receipts, disambiguate all overlap_map pairs, and pass check.py with 0 errors."
+    },
+    {
+      "id": "SC-049",
+      "kind": "score_citation",
+      "skill": "encode-correction",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=4.0): skills/encode-correction/SKILL.md:1-121 (7,590 B) and conditional references/provenance.md accept structured upstream handoffs from 7 retro/audit skills (SKILL.md:27-30), disambiguate all overlap_map pairs, and pass check.py with 0 errors."
+    },
+    {
+      "id": "SC-050",
+      "kind": "score_citation",
+      "skill": "find-docs",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=1.0): skills/find-docs/SKILL.md:1-43 (3,257 B) and conditional skills/find-docs/references/sources.md:1-32 record Nov 14, 2026 observation date, pinned commit e3c591afe426ea585e4c21799e5199d6d47cd1be, Apache-2.0 license, explicit local departures, and recheck triggers."
+    },
+    {
+      "id": "SC-051",
+      "kind": "score_citation",
+      "skill": "global-code-review",
+      "metric": "M08_completion_verification",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=6.0): skills/global-code-review/SKILL.md:1-171 (8,187 B) and conditional references/gates.md:1-25 provide explicit stop rules, untrusted-data guard (line 69), conditional ref loading (line 114), command/exit receipts (line 153), and mutual overlap_map disambiguation."
+    },
+    {
+      "id": "SC-052",
+      "kind": "score_citation",
+      "skill": "graph-engineering",
+      "metric": "M11_bundled_code",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/graph-engineering/SKILL.md:1-97 (5,803 B), conditional references/{evidence-graphs,sources}.md, and scripts/{evidence-graph,test_evidence_graph}.mjs (4/4 passing tests including path-traversal and stale-snapshot failure cases), all < 20,000 B with 0 check.py errors."
+    },
+    {
+      "id": "SC-053",
+      "kind": "score_citation",
+      "skill": "learn-taste",
+      "metric": "M15_freshness_provenance",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=7.0): skills/learn-taste/SKILL.md:1-86 (5,293 B) and skills/learn-taste/SOURCE.md:1-17 record Nov 12, 2026 observation date, pinned commit f7ce8c02d6e3c8f0d980a44c57bcc41a40254349, MIT license, local departures, and recheck triggers, with 0 check.py errors."
+    },
+    {
+      "id": "SC-054",
+      "kind": "score_citation",
+      "skill": "onboard-data",
+      "metric": "M06_structure_packaging",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=3.0): explicit-only skills/onboard-data/SKILL.md:1-123 (line 11 disable-model-invocation: true, 560/600 desc chars) and skills/onboard-data/agents/openai.yaml:6 (allow_implicit_invocation: false) align cleanly with companions ['learn-domain', 'map-data-source'] in packs.json and 0 check.py errors."
+    },
+    {
+      "id": "SC-055",
+      "kind": "score_citation",
+      "skill": "thumbnail-production",
+      "metric": "M13_consistency_composition",
+      "verdict": "confirmed",
+      "note": "Full-10 sample verified (all M01-M15=10.0, M16=4.0): skills/thumbnail-production/SKILL.md:1-119 (7,941 B) and conditional references/{platforms,sources}.md accept upstream handoffs from content-marketing, motion-film, and repurpose-long-video (lines 24-26), with 0 files > 20,000 B across all 70 skills, 0 check.py errors, 0 check_comments.py errors, and 0 validate_scores.py errors."
+    }
+  ]
+}

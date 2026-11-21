@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "combined_sha": "7e41c9d98ebda25e41cd37cc58ab7670409c7fca",
+  "base_main_sha": "e6314e904a7a3915322e40e0f1a5ddcc9d87a22c",
+  "total_cells_below_9_5": 72,
+  "breakdown": {
+    "M06_structure_packaging": 2,
+    "M16_behavioral_evidence": 70,
+    "external_limit": 2,
+    "cost_gt_benefit": 0,
+    "both": 70
+  },
+  "reasons": [
+    {
+      "skill": "acp",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Scope is codex-only in harnesses.json. Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/acp/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/acp/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "agent-readiness",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C13-agent-readiness) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/agent-readiness/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "analyze-agent-history",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated unit tests pass via verify.sh (2 test file(s): scripts/test_analyze_history.py and scripts/test_repo_discovery.py, 16 tests OK). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/analyze-agent-history/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/analyze-agent-history/scripts/test_analyze_history.py",
+        "skills/analyze-agent-history/scripts/test_repo_discovery.py"
+      ]
+    },
+    {
+      "skill": "animate",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C05-animate) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/animate/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "app-verifier",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/app-verifier/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "audit-ai-code",
+      "metric": "M16_behavioral_evidence",
+      "score": 6.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C01-audit-ai-code) ran with blind judge outcome: no_skill (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/audit-ai-code/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "bounded-generative-ui",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Paired Antigravity comparison (C06-bounded-generative-ui) ran with blind judge outcome: candidate (single scenario). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/bounded-generative-ui/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "codebase-metrics",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_score.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Wave 3 post-hardening Antigravity run also passed 5/5 pos, 5/5 neg (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/codebase-metrics/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/codebase-metrics/scripts/test_score.py"
+      ]
+    },
+    {
+      "skill": "compare-experiments",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_compare.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/compare-experiments/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/compare-experiments/scripts/test_compare.py",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "content-marketing",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_campaign.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C10-content-marketing) ran with blind judge outcome: tie (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/content-marketing/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/content-marketing/scripts/test_campaign.py"
+      ]
+    },
+    {
+      "skill": "continue-pr",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0) both before and after the symmetric description edit (continue_pr_trigger_diff.json). Paired Antigravity comparison (C11-continue-pr, single scenario) ran baseline vs candidate only (counts baseline=2, candidate=2, no no_skill arm, winner: baseline) prior to the assessment-only receipt, description, and repository-cleanup intake fixes at c34faa5b. Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; running fresh multi-scenario blinded with-vs-without LLM paired runs after the final SKILL.md refinement carries time/token cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/continue-pr/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "create-pr",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Scope is codex-only in harnesses.json. Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/create-pr/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/create-pr/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "delete-comment",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.5,
+      "category": "both",
+      "reason": "Bundled unit tests pass via verify.sh (2 test file(s): scripts/test_comment_audit.py and scripts/test_scanners.py, 19 tests OK). Explicit-only dual suppression metadata is valid and verified by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-invocation traces in Claude Code (/delete-comment, CLI 2.1.325 weekly limit) and Codex CLI ($delete-comment, CLI 0.165.0 usage limit) are blocked externally, Antigravity CLI 1.5.13 lacks explicit-only suppression enforcement, and a blinded with-vs-without-skill LLM paired run was omitted on cost vs benefit.",
+      "evidence": [
+        "skills/delete-comment/SKILL.md",
+        "skills/delete-comment/agents/openai.yaml",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/delete-comment/scripts/test_comment_audit.py",
+        "skills/delete-comment/scripts/test_scanners.py"
+      ]
+    },
+    {
+      "skill": "delete-first",
+      "metric": "M16_behavioral_evidence",
+      "score": 6.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C02-delete-first) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/delete-first/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "deslop",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_deslop.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/deslop/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/deslop/scripts/test_deslop.py"
+      ]
+    },
+    {
+      "skill": "deslop-ui",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_ui_tells.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/deslop-ui/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/deslop-ui/scripts/test_ui_tells.py"
+      ]
+    },
+    {
+      "skill": "diagram-design",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (2 test file(s): scripts/test-graph.mjs, scripts/test_diagram.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/diagram-design/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/diagram-design/scripts/test-graph.mjs",
+        "skills/diagram-design/scripts/test_diagram.py"
+      ]
+    },
+    {
+      "skill": "distribution-draft",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_draft_helper.py). Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/distribution-draft/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/distribution-draft/scripts/test_draft_helper.py",
+        "skills/distribution-draft/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "docs-sync",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C09-docs-sync) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/docs-sync/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "encode-correction",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/encode-correction/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "extract-documents",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_check_manifest.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/extract-documents/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/extract-documents/scripts/test_check_manifest.py"
+      ]
+    },
+    {
+      "skill": "find-animation-opportunities",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/find-animation-opportunities/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "find-bug-variants",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/find-bug-variants/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "find-docs",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/find-docs/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "fit-surface",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_fit_surface.mjs). Prior recorded run note exists in docs/verification.md (Mentioned in docs/verification.md lines [52, 59, 67] (historical Nov 4 52-skill snapshot or tool note; not rerun post-hardening)). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/fit-surface/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/fit-surface/scripts/test_fit_surface.mjs",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "global-code-review",
+      "metric": "M16_behavioral_evidence",
+      "score": 6.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C03-global-code-review) ran with blind judge outcome: tie (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/global-code-review/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "graph-engineering",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_evidence_graph.mjs). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C14-graph-engineering) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/graph-engineering/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/graph-engineering/scripts/test_evidence_graph.mjs"
+      ]
+    },
+    {
+      "skill": "guided-review",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0) in continue_pr_trigger_diff.json, alongside a historical Nov 4 single-arm row in docs/verification.md. Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally, and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/guided-review/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "harden-skill",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (4 test file(s): scripts/test_apply_bundle.py, scripts/test_apply_candidate.py, scripts/test_import_codex_receipt.py, scripts/test_inspect_skill.py). Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/harden-skill/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/harden-skill/scripts/test_apply_bundle.py",
+        "skills/harden-skill/scripts/test_apply_candidate.py",
+        "skills/harden-skill/scripts/test_import_codex_receipt.py",
+        "skills/harden-skill/scripts/test_inspect_skill.py",
+        "skills/harden-skill/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "land-pr",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/land-pr/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/land-pr/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "learn-domain",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_check_domain_notes.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/learn-domain/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/learn-domain/scripts/test_check_domain_notes.py"
+      ]
+    },
+    {
+      "skill": "learn-taste",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C07-learn-taste) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/learn-taste/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "loop-engineering",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/loop-engineering/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "map-data-source",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_map_data.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/map-data-source/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/map-data-source/scripts/test_map_data.py"
+      ]
+    },
+    {
+      "skill": "monitor-pr",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_watch_pr.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/monitor-pr/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/monitor-pr/scripts/test_watch_pr.py"
+      ]
+    },
+    {
+      "skill": "motion-film",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (5 test file(s): scripts/test_compare_frames.py, scripts/test_contact_sheet.py, scripts/test_inspect_glb.py, scripts/test_pair_event_frames.py, scripts/test_probe_export.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/motion-film/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/motion-film/scripts/test_compare_frames.py",
+        "skills/motion-film/scripts/test_contact_sheet.py",
+        "skills/motion-film/scripts/test_inspect_glb.py",
+        "skills/motion-film/scripts/test_pair_event_frames.py",
+        "skills/motion-film/scripts/test_probe_export.py"
+      ]
+    },
+    {
+      "skill": "onboard-data",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/onboard-data/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/onboard-data/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "plan-pr-stack",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_plan_stack.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/plan-pr-stack/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/plan-pr-stack/scripts/test_plan_stack.py"
+      ]
+    },
+    {
+      "skill": "polish-animations",
+      "metric": "M06_structure_packaging",
+      "score": 9.0,
+      "category": "external_limit",
+      "reason": "docs/maintainers/authoring.md requires disable-model-invocation: true on explicit-only skills for Claude Code suppression parity alongside allow_implicit_invocation: false in agents/openai.yaml. The Agent Skills specification defines no portable explicit-only frontmatter key, so inspect_skill.py always emits one harness-extension warning.",
+      "evidence": [
+        "skills/polish-animations/SKILL.md:11 (disable-model-invocation: true)",
+        "skills/polish-animations/agents/openai.yaml (allow_implicit_invocation: false)",
+        "docs/maintainers/authoring.md",
+        "scripts/check.py"
+      ]
+    },
+    {
+      "skill": "polish-animations",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/polish-animations/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/polish-animations/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "postgres-investigate",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/postgres-investigate/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "reconcile-metric",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/reconcile-metric/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "docs/verification.md"
+      ]
+    },
+    {
+      "skill": "refresh-worktrees",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_inventory.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/refresh-worktrees/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/refresh-worktrees/scripts/test_inventory.py"
+      ]
+    },
+    {
+      "skill": "repository-cleanup",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_inventory.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C12-repository-cleanup) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/repository-cleanup/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/repository-cleanup/scripts/test_inventory.py"
+      ]
+    },
+    {
+      "skill": "repurpose-long-video",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (2 test file(s): scripts/test_export_clips.py, scripts/test_select_clips.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/repurpose-long-video/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/repurpose-long-video/scripts/test_export_clips.py",
+        "skills/repurpose-long-video/scripts/test_select_clips.py"
+      ]
+    },
+    {
+      "skill": "retro",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/retro/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "retro-agent-context",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_context_inventory.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C08-retro-agent-context) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/retro-agent-context/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/retro-agent-context/scripts/test_context_inventory.py"
+      ]
+    },
+    {
+      "skill": "retro-agent-friction",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_friction_counts.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/retro-agent-friction/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/retro-agent-friction/scripts/test_friction_counts.py"
+      ]
+    },
+    {
+      "skill": "retro-guardrails",
+      "metric": "M16_behavioral_evidence",
+      "score": 5.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_retro_scripts.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/retro-guardrails/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/retro-guardrails/scripts/test_retro_scripts.py"
+      ]
+    },
+    {
+      "skill": "retro-verification",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_find_escapes.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/retro-verification/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/retro-verification/scripts/test_find_escapes.py"
+      ]
+    },
+    {
+      "skill": "review-animations",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/review-animations/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "review-integration",
+      "metric": "M06_structure_packaging",
+      "score": 9.0,
+      "category": "external_limit",
+      "reason": "docs/maintainers/authoring.md requires disable-model-invocation: true on explicit-only skills for Claude Code suppression parity alongside allow_implicit_invocation: false in agents/openai.yaml. The Agent Skills specification defines no portable explicit-only frontmatter key, so inspect_skill.py always emits one harness-extension warning.",
+      "evidence": [
+        "skills/review-integration/SKILL.md:4 (disable-model-invocation: true)",
+        "skills/review-integration/agents/openai.yaml (allow_implicit_invocation: false)",
+        "docs/maintainers/authoring.md",
+        "scripts/check.py"
+      ]
+    },
+    {
+      "skill": "review-integration",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/review-integration/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/review-integration/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "review-pending-changes",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Scope is codex-only in harnesses.json. Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/review-pending-changes/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/review-pending-changes/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "review-pr",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Scope is codex-only in harnesses.json. Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/review-pr/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/review-pr/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "review-recent-commits",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Scope is codex-only in harnesses.json. Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/review-recent-commits/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/review-recent-commits/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "review-source",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/review-source/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "security-audit",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_sarif_review.py). Paired Antigravity comparison (C04-security-audit) ran with blind judge outcome: candidate (single scenario). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/security-audit/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/security-audit/scripts/test_sarif_review.py"
+      ]
+    },
+    {
+      "skill": "simplify-code",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers improved from BEFORE 5/5 pos, 3/5 neg (err=0) to AFTER 5/5 pos, 5/5 neg (err=0) in simplify_code_trigger_diff.json after adding the delete-comment boundary. Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 weekly quota limit and Codex CLI 0.165.0 usage limit), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/simplify-code/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "skill-research",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_recover_x.py). Explicit-only suppression flags are verified aligned by check.py (disable-model-invocation: true in SKILL.md and allow_implicit_invocation: false in agents/openai.yaml). Live explicit-suppression trigger checks could not run in Claude Code (CLI 2.1.325 weekly quota limit) or Codex CLI (CLI 0.165.0 usage limit), and Antigravity CLI 1.5.13 has no explicit-only suppression mechanism; paired with-vs-without LLM runs were omitted on cost vs benefit.",
+      "evidence": [
+        "skills/skill-research/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/skill-research/scripts/test_recover_x.py",
+        "skills/skill-research/agents/openai.yaml"
+      ]
+    },
+    {
+      "skill": "social-research",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_lift.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/social-research/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/social-research/scripts/test_lift.py"
+      ]
+    },
+    {
+      "skill": "state-machine-audit",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/state-machine-audit/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "system-anatomy",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_slider_crank.mjs). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/system-anatomy/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/system-anatomy/scripts/test_slider_crank.mjs"
+      ]
+    },
+    {
+      "skill": "telemetry-anomalies",
+      "metric": "M16_behavioral_evidence",
+      "score": 3.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_telemetry.py). Paired Antigravity comparison (C16-telemetry-anomalies) ran with blind judge outcome: candidate (single scenario). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/telemetry-anomalies/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/telemetry-anomalies/scripts/test_telemetry.py"
+      ]
+    },
+    {
+      "skill": "telemetry-contract",
+      "metric": "M16_behavioral_evidence",
+      "score": 2.5,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_telemetry_contract.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/telemetry-contract/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/telemetry-contract/scripts/test_telemetry_contract.py"
+      ]
+    },
+    {
+      "skill": "temporal-validation",
+      "metric": "M16_behavioral_evidence",
+      "score": 7.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (1 test file(s): scripts/test_temporal.py). Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Paired Antigravity comparison (C15-temporal-validation) ran with blind judge outcome: candidate (single scenario). Second-harness trigger confirmation (Claude Code 2.1.325 weekly quota limit / Codex CLI 0.165.0 usage limit) is blocked externally; expanding blinded paired evaluations across multiple tasks carries token/time cost above marginal diagnostic gain.",
+      "evidence": [
+        "skills/temporal-validation/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/temporal-validation/scripts/test_temporal.py"
+      ]
+    },
+    {
+      "skill": "thumbnail-production",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/thumbnail-production/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "to-spec",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/to-spec/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "tune-tests",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 5/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/tune-tests/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "ui-motion",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Post-hardening Antigravity CLI 1.5.13 (gemini-4-hydrogen-low) triggers passed 4/5 should-trigger and 5/5 near-miss queries (err=0). Second-harness trigger confirmation is blocked by external CLI usage limits (Claude Code 2.1.325 and Codex 0.165.0), and blinded with-vs-without LLM paired runs were focused on the 16-skill paired set where cost justified the run.",
+      "evidence": [
+        "skills/ui-motion/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    },
+    {
+      "skill": "web-app-design",
+      "metric": "M16_behavioral_evidence",
+      "score": 4.0,
+      "category": "both",
+      "reason": "Bundled automated tests pass via verify.sh (2 test file(s): scripts/test_design_reference.py, scripts/test_variant_review.py). Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/web-app-design/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md",
+        "skills/web-app-design/scripts/test_design_reference.py",
+        "skills/web-app-design/scripts/test_variant_review.py"
+      ]
+    },
+    {
+      "skill": "write-swift",
+      "metric": "M16_behavioral_evidence",
+      "score": 1.0,
+      "category": "both",
+      "reason": "No bundled executable scripts or script tests exist in this guidance-only skill bundle. Claude Code 2.1.325 and Codex 0.165.0 are unavailable due to external usage limits; live Antigravity triggers focused on the 31-skill Antigravity trigger set and paired evals on 16 representative skills, while remaining automatic skills omit full live runs where execution cost exceeds expected diagnostic benefit.",
+      "evidence": [
+        "skills/write-swift/SKILL.md",
+        "docs/research/2026-11-20-skill-rubric-v2/rubric.md"
+      ]
+    }
+  ]
+}
