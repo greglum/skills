@@ -192,6 +192,86 @@ class AntigravityFrictionTests(unittest.TestCase):
             self.assertEqual((row['category'], row['events'], row['sessions']), ('command_failed', 1, 1))
             self.assertEqual(row['programs'], {'pytest': 1})
 
+    def test_module_and_typecheck_errors_do_not_misclassify_and_locate_skips_wrappers(self):
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home).resolve()
+            env = make_env(home)
+            repo = home / 'repo'
+            init_repo(repo, env)
+            ag = home / '.gemini' / 'antigravity'
+            (ag / 'brain').mkdir(parents=True)
+            db = ag / 'conversation_summaries.db'
+            conn = sqlite3.connect(db)
+            conn.execute(
+                'CREATE TABLE conversation_summaries ('
+                'conversation_id TEXT PRIMARY KEY, workspace_uris TEXT, '
+                'parent_conversation_id TEXT, nesting_depth INTEGER)'
+            )
+            conn.execute(
+                'INSERT INTO conversation_summaries VALUES (?, ?, ?, ?)',
+                ('cid-m', json.dumps([repo.as_uri()]), '', 0),
+            )
+            conn.commit()
+            conn.close()
+
+            now = iso_at(-15)
+            later = iso_at(-5)
+            write(ag / 'brain/cid-m/.system_generated/logs/transcript.jsonl', [
+                {'step_index': 0, 'source': 'USER_EXPLICIT', 'type': 'USER_INPUT', 'status': 'DONE',
+                 'created_at': now, 'content': '<USER_REQUEST>Run</USER_REQUEST>'},
+                {'step_index': 1, 'source': 'MODEL', 'type': 'PLANNER_RESPONSE', 'status': 'DONE',
+                 'created_at': now, 'tool_calls': [
+                     {'name': 'run_command', 'args': {'CommandLine': json.dumps('python3 -c "import boto3"')}},
+                     {'name': 'run_command', 'args': {'CommandLine': json.dumps('mypy app.py')}},
+                     {'name': 'run_command', 'args': {'CommandLine': json.dumps('make ci')}},
+                     {'name': 'run_command', 'args': {'CommandLine': json.dumps('curl -s https://example.com')}},
+                 ]},
+                {'step_index': 2, 'source': 'MODEL', 'type': 'GENERIC', 'status': 'DONE', 'created_at': now,
+                 'content': (
+                     f'Created At: {now}\nCompleted At: {now}\nCommand exited with code 1.\n\n'
+                     "Command output:\nModuleNotFoundError: No module named 'boto3'\n"
+                     'token=secretvalue\nfinished with result: trailing'
+                 )},
+                {'step_index': 3, 'source': 'MODEL', 'type': 'GENERIC', 'status': 'DONE', 'created_at': now,
+                 'content': (
+                     f'Created At: {now}\nCompleted At: {now}\n'
+                     "The tool's output was truncated due to being too long. You can find the full output in a file at file:///x.\n\n"
+                     'Here is a preview with the middle of the output truncated:\n'
+                     f'Created At: {now}\nCompleted At: {now}\nCommand exited with code 1.\n\n'
+                     'Command output:\nInstalled types-pyOpenSSL\nhandler.py:55: error: No overload variant'
+                 )},
+                {'step_index': 4, 'source': 'MODEL', 'type': 'GENERIC', 'status': 'RUNNING', 'created_at': now,
+                 'content': f'Created At: {now}\nTool is running as a background task with task id: cid-m/task-4'},
+                {'step_index': 5, 'source': 'MODEL', 'type': 'GENERIC', 'status': 'DONE', 'created_at': now,
+                 'content': (
+                     f'Created At: {now}\nCompleted At: {now}\nCommand exited with code 35.\n\n'
+                     'Command output:\ncurl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL'
+                 )},
+                {'step_index': 6, 'source': 'SYSTEM', 'type': 'SYSTEM_MESSAGE', 'status': 'DONE', 'created_at': later,
+                 'content': (
+                     'The following is a <SYSTEM_MESSAGE>\n<SYSTEM_MESSAGE>\n'
+                     '[Message] timestamp=2026-11-21T20:30:06Z sender=cid-m/task-4 priority=MESSAGE_PRIORITY_HIGH '
+                     'content=Task id "cid-m/task-4" finished with result:\nCommand exited with code 2.\n\nmake: *** [ci] Error 2'
+                 )},
+            ])
+
+            run = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
+                                 text=True, capture_output=True, check=False, env=env)
+            self.assertEqual((run.returncode, run.stderr), (0, ''))
+            report = json.loads(run.stdout)
+            events = {row['category']: row['events'] for row in report['categories']}
+            self.assertEqual(events.get('network_failure', 0), 0)
+            self.assertEqual(events.get('tls_failure', 0), 1)
+            self.assertEqual(events.get('command_failed', 0), 3)
+
+            cf_row = next(row for row in report['categories'] if row['category'] == 'command_failed')
+            for h in cf_row['top_hashes']:
+                loc = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1', '--locate', h['hash']],
+                                     text=True, capture_output=True, check=True, env=env)
+                self.assertIn('Command exited with code', loc.stdout)
+                self.assertNotIn('truncated due to being too long', loc.stdout)
+                self.assertNotIn('secretvalue', loc.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

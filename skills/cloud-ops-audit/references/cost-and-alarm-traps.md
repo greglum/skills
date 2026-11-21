@@ -41,7 +41,7 @@ Before recommending or executing a migration across cloud providers (for example
 
 - Check whether existing flat-rate or hard-capped layers (such as CloudFront flat-rate Free plans
   with zero overage charges or scale-to-zero Aurora Serverless v2) have true no-overage parity
-  in the destination cloud.
+  in the destination cloud, and record any shared-account free-tier quota limits.
 - Do not treat asynchronous billing alerts or billing-disable webhook functions (which can lag by
   hours) as equivalent to a hard edge or rate cap; design edge rate-limiting or hard caps before
   enabling destination billing.

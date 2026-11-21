@@ -30,9 +30,9 @@ DENIALS = {'automode-unavailable': 'classifier_no_verdict', 'automode-blocked': 
            'permission-rule': 'permission_rule_denied'}
 TEXT_RULES = [(name, re.compile(pattern, re.I)) for name, pattern in (
     ('hook_blocked', r'hook error|blocked by (?:a )?hook|(?:PreToolUse|PostToolUse):'),
-    ('tls_failure', r'x509|certificate verify|ssl|tls handshake|\btls:'),
+    ('tls_failure', r'\bx509\b|certificate verify|\bssl\b|ssl_connect|ssl_error|err_ssl|\btls handshake|\btls:'),
     ('sandbox_denied', r'operation not permitted|sandbox|read-only file system|\beperm\b'),
-    ('network_failure', r'could not resolve host|enotfound|getaddrinfo|connection refused|econnrefused'),
+    ('network_failure', r'could not resolve host|\benotfound\b|\bgetaddrinfo\b|connection refused|\beconnrefused\b'),
     ('shell_alias_or_syntax', r'command not found|aliased to|shell function|zsh:(?:\d+: )?(?:parse error|bad pattern|no matches|no such file or directory)|bad substitution'),
     ('timeout', r'timed out|timeout'),
     ('tool_input_error', r'inputvalidationerror|has not been read yet|string to replace not found|target content not found|<tool_use_error>|modified since'),

@@ -26,8 +26,8 @@ DEL_PROT_RE = re.compile(
 )
 DNS_TYPES = frozenset({'aws_route53_record', 'google_dns_record_set', 'cloudflare_record'})
 HIGH_DNS_RE = re.compile(
-    r'\b(?:MX|CAA|SPF|DMARC)\b|_dmarc|v=spf1|_domainkey|acm-validations|'
-    r'\bvalidation\b|\bdmarc\b|\bcaa\b|\bmx\b|site_apex|site_www',
+    r'(?:^|[^A-Za-z0-9])(?:MX|CAA|TXT|SPF|DKIM|DMARC|validation|site_apex|site_www)(?:$|[^A-Za-z0-9])'
+    r'|_dmarc|v=spf1|_domainkey|acm-validations',
     re.I,
 )
 STORE_NO_FORCE = {

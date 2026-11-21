@@ -151,6 +151,40 @@ class PreflightTfTests(unittest.TestCase):
             self.assertEqual(report['counts'].get('shared_dns_or_email_record'), 1)
             self.assertIsNone(report['counts'].get('unapplied_import_block'))
 
+    def test_snake_case_validation_and_txt_dns_records_are_high_severity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tf_dir = Path(tmp)
+            (tf_dir / 'dns.tf').write_text(
+                'resource "aws_route53_record" "apex_spf" {\n'
+                '  zone_id = "Z1"\n'
+                '  name    = var.domain_name\n'
+                '  type    = "TXT"\n'
+                '}\n'
+                'resource "aws_route53_record" "site_ownership" {\n'
+                '  zone_id = "Z1"\n'
+                '  name    = "example.com"\n'
+                '  type    = "TXT"\n'
+                '}\n'
+                'resource "aws_route53_record" "cert_demo_validation" {\n'
+                '  zone_id = "Z1"\n'
+                '  name    = local.cert_demo_validation_name\n'
+                '  type    = "CNAME"\n'
+                '}\n'
+                'resource "aws_route53_record" "candidate_a" {\n'
+                '  zone_id = "Z1"\n'
+                '  name    = "mw.example.com"\n'
+                '  type    = "A"\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            proc, report = self.run_cli(str(tf_dir))
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            by_addr = {f['address']: f['severity'] for f in report['findings']}
+            self.assertEqual(by_addr['aws_route53_record.apex_spf'], 'high')
+            self.assertEqual(by_addr['aws_route53_record.site_ownership'], 'high')
+            self.assertEqual(by_addr['aws_route53_record.cert_demo_validation'], 'high')
+            self.assertEqual(by_addr['aws_route53_record.candidate_a'], 'medium')
+
     def test_missing_path_exits_one(self):
         proc, _ = self.run_cli('/nonexistent/path/to/tf')
         self.assertEqual(proc.returncode, 1)

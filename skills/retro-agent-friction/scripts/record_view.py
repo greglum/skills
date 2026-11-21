@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from antigravity_records import parse_antigravity_step
+from antigravity_records import BG_DONE_RE, HEADER_SKIP_PREFIXES, parse_antigravity_step
 from session_records import MAX_FILE_BYTES, MAX_LINE_BYTES
 
 
@@ -93,8 +93,12 @@ def view(record, harness):
         labels += [b.get('name') for b in blocks if b.get('type') == 'tool_use']
     elif harness == 'antigravity':
         raw = str(record.get('content') or record.get('error') or '')
-        lines = [ln for ln in raw.splitlines()
-                 if not ln.startswith(('Created At:', 'Completed At:', 'The following is a <SYSTEM_MESSAGE>', '<SYSTEM_MESSAGE>'))]
+        if record.get('type') == 'SYSTEM_MESSAGE':
+            match = BG_DONE_RE.search(raw[:600])
+            if match:
+                raw = raw[match.end():]
+        skip = HEADER_SKIP_PREFIXES + ('The following is a <SYSTEM_MESSAGE>', '<SYSTEM_MESSAGE>')
+        lines = [ln for ln in raw.splitlines() if not ln.startswith(skip)]
         text = '\n'.join(lines).strip() or raw
         labels = [record.get('type'), record.get('status'), record.get('source')]
     else:
