@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import ast
 import io
 import tokenize
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +45,10 @@ class CommentHit:
     exempted: bool
 
 
+class ScanError(Exception):
+    """Raised when a source file cannot be read or parsed."""
+
+
 def is_directive(body: str) -> bool:
     """Return True when stripped comment body starts with a recognized tool directive."""
     lowered = body.lstrip().lower()
@@ -80,6 +86,9 @@ def scan_python(rel_path: str, text: str) -> list[CommentHit]:
     hits: list[CommentHit] = []
     lines = text.splitlines()
     try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", SyntaxWarning)
+            ast.parse(text, filename=rel_path)
         tokens = tokenize.generate_tokens(io.StringIO(text).readline)
         for tok in tokens:
             if tok.type != tokenize.COMMENT:
@@ -104,16 +113,98 @@ def scan_python(rel_path: str, text: str) -> list[CommentHit]:
                     exempted=exempted,
                 )
             )
-    except (tokenize.TokenError, IndentationError):
-        return hits
+    except (tokenize.TokenError, IndentationError, SyntaxError) as exc:
+        raise ScanError(f"{rel_path}: {exc}") from exc
     return hits
 
 
+def _parse_heredoc_delimiter(text: str, pos: int) -> tuple[str, bool, int] | None:
+    n = len(text)
+    strip_tabs = False
+    if pos < n and text[pos] == "-":
+        strip_tabs = True
+        pos += 1
+    while pos < n and text[pos] in " \t":
+        pos += 1
+    if pos >= n or text[pos] in "\r\n;|&()#<>":
+        return None
+    parts: list[str] = []
+    has_quote = False
+    while pos < n:
+        ch = text[pos]
+        if ch in " \t\r\n;|&()<>":
+            break
+        if ch == "'":
+            has_quote = True
+            pos += 1
+            while pos < n and text[pos] != "'":
+                if text[pos] == "\n":
+                    return None
+                parts.append(text[pos])
+                pos += 1
+            if pos >= n:
+                return None
+            pos += 1
+            continue
+        if ch == '"':
+            has_quote = True
+            pos += 1
+            while pos < n and text[pos] != '"':
+                if text[pos] == "\n":
+                    return None
+                if text[pos] == "\\" and pos + 1 < n and text[pos + 1] in ('"', "\\", "$", "`"):
+                    parts.append(text[pos + 1])
+                    pos += 2
+                else:
+                    parts.append(text[pos])
+                    pos += 1
+            if pos >= n:
+                return None
+            pos += 1
+            continue
+        if ch == "\\" and pos + 1 < n:
+            if text[pos + 1] != "\n":
+                parts.append(text[pos + 1])
+            pos += 2
+            continue
+        parts.append(ch)
+        pos += 1
+    if not parts and not has_quote:
+        return None
+    return "".join(parts), strip_tabs, pos
+
+
+def _consume_heredocs(
+    text: str, start: int, line: int, queue: list[tuple[str, bool]]
+) -> tuple[int, int, int]:
+    n, i, line_start = len(text), start, start
+    for delim, strip_tabs in queue:
+        while i < n:
+            end_idx = text.find("\n", i)
+            raw_line = text[i:] if end_idx == -1 else text[i:end_idx]
+            candidate = raw_line.rstrip("\r")
+            if strip_tabs:
+                candidate = candidate.lstrip("\t")
+            if end_idx == -1:
+                i = n
+                break
+            i = end_idx + 1
+            line += 1
+            line_start = i
+            if candidate == delim:
+                break
+        if i >= n:
+            break
+    return i, line, line_start
+
+
 def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
-    """Scan shell scripts for # comments outside quotes and parameter expansions."""
+    """Scan shell scripts for # comments outside quotes, heredocs, and parameter expansions."""
     hits: list[CommentHit] = []
     lines = text.splitlines()
     n, i, line, line_start, state = len(text), 0, 1, 0, "normal"
+    heredoc_queue: list[tuple[str, bool]] = []
+    scopes: list[str] = []
 
     while i < n:
         ch = text[i]
@@ -121,6 +212,9 @@ def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
             line += 1
             line_start = i + 1
             i += 1
+            if state == "normal" and heredoc_queue:
+                i, line, line_start = _consume_heredocs(text, i, line, heredoc_queue)
+                heredoc_queue.clear()
             continue
         if state == "single":
             if ch == "'":
@@ -144,6 +238,39 @@ def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
                 line_start = i + 2
             i += 2
             continue
+        if text[i : i + 3] == "$((":
+            scopes.append("arith")
+            i += 3
+            continue
+        if text[i : i + 2] == "$(":
+            scopes.append("cmd")
+            i += 2
+            continue
+        if text[i : i + 2] == "${":
+            scopes.append("param")
+            i += 2
+            continue
+        if ch == "{" and scopes and scopes[-1] in ("param", "param_b"):
+            scopes.append("param_b")
+            i += 1
+            continue
+        if ch == "}" and scopes and scopes[-1] in ("param", "param_b"):
+            scopes.pop()
+            i += 1
+            continue
+        if ch == "(" and scopes and scopes[-1] in ("arith", "arith_p", "cmd", "cmd_p"):
+            scopes.append("arith_p" if scopes[-1].startswith("arith") else "cmd_p")
+            i += 1
+            continue
+        if ch == ")" and scopes:
+            if scopes[-1] == "arith" and text[i : i + 2] == "))":
+                scopes.pop()
+                i += 2
+                continue
+            if scopes[-1] in ("arith_p", "cmd", "cmd_p"):
+                scopes.pop()
+                i += 1
+                continue
         if text[i : i + 2] == "$'":
             state = "ansi"
             i += 2
@@ -156,7 +283,19 @@ def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
             state = "double"
             i += 1
             continue
-        if ch == "#":
+        if text[i : i + 3] == "<<<":
+            i += 3
+            continue
+        if text[i : i + 2] == "<<" and not (scopes and scopes[-1] in ("param", "param_b", "arith", "arith_p")):
+            parsed = _parse_heredoc_delimiter(text, i + 2)
+            if parsed is not None:
+                delim, strip_tabs, next_i = parsed
+                heredoc_queue.append((delim, strip_tabs))
+                i = next_i
+                continue
+            i += 2
+            continue
+        if ch == "#" and not (scopes and scopes[-1] in ("param", "param_b", "arith", "arith_p")):
             prev = text[i - 1] if i > 0 else "\n"
             is_param = text[max(0, i - 1) : i + 1] == "$#" or text[max(0, i - 2) : i + 1] == "${#"
             if (i == 0 or prev in " \t\r\n;|&(){}") and not is_param:
@@ -408,8 +547,8 @@ def scan_file(path: Path, rel_path: str) -> list[CommentHit]:
     """Scan a supported source file and return all detected comment hits."""
     try:
         raw_bytes = path.read_bytes()
-    except OSError:
-        return []
+    except OSError as exc:
+        raise ScanError(f"{rel_path}: {exc}") from exc
     if b"\x00" in raw_bytes[:8192]:
         return []
     text = raw_bytes.decode("utf-8", errors="replace")

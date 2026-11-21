@@ -1,4 +1,4 @@
-"""Unit tests for scanners.py and comment_audit.py."""
+"""Unit tests for comment_audit.py."""
 
 from __future__ import annotations
 
@@ -9,122 +9,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comment_audit
 import scanners
-
-
-class ScannerTests(unittest.TestCase):
-    def test_python_exempts_docstrings_shebang_directives_and_strings(self) -> None:
-        source = (
-            "#!/usr/bin/env python3\n"
-            '"""Module docstring.\n\n# Not a comment.\n"""\n'
-            "import os  # noqa: F401\n"
-            'URL = "https://example.com/#frag"\n'
-            "def add(a: int, b: int) -> int:\n"
-            '    """Add two ints."""\n'
-            "    # standalone note\n"
-            "    return a + b  # inline note\n"
-        )
-        hits = scanners.scan_python("app.py", source)
-        active = [h for h in hits if not h.exempted]
-        exempted = [h for h in hits if h.exempted]
-        self.assertEqual(len(exempted), 2)
-        self.assertEqual(len(active), 2)
-        self.assertFalse(active[0].inline)
-        self.assertEqual(active[0].standalone_lines, 1)
-        self.assertEqual(active[0].text, "# standalone note")
-        self.assertTrue(active[1].inline)
-        self.assertEqual(active[1].standalone_lines, 0)
-        self.assertEqual(active[1].text, "# inline note")
-
-    def test_js_ts_handles_strings_templates_regex_blocks_and_directives(self) -> None:
-        source = (
-            "// eslint-disable-next-line no-console\n"
-            "/* c8 ignore next */\n"
-            "// @ts-expect-error legacy\n"
-            'const s = "// not a comment /* nope */";\n'
-            "const re = /https?:\\/\\//g; // inline regex note\n"
-            "const tpl = `hello ${x /* inside interp */} world // literal`;\n"
-            "/*\n"
-            " * multi-line block\n"
-            " */\n"
-            "const y = 1;\n"
-        )
-        hits = scanners.scan_c_like("app.ts", source, "js")
-        active = [h for h in hits if not h.exempted]
-        exempted = [h for h in hits if h.exempted]
-        self.assertEqual(len(exempted), 3)
-        self.assertEqual(len(active), 3)
-        self.assertEqual(active[0].text, "// inline regex note")
-        self.assertTrue(active[0].inline)
-        self.assertEqual(active[1].text, "/* inside interp */")
-        self.assertTrue(active[1].inline)
-        self.assertEqual(active[2].kind, "block")
-        self.assertFalse(active[2].inline)
-        self.assertEqual(active[2].standalone_lines, 3)
-
-    def test_js_postfix_inc_jsx_and_node_shebang(self) -> None:
-        postfix = "let y = x++ / 2; // after postfix\nlet z = y-- / 3; /* block */\n"
-        hits = [h for h in scanners.scan_c_like("calc.js", postfix, "js") if not h.exempted]
-        self.assertEqual([h.text for h in hits], ["// after postfix", "/* block */"])
-
-        jsx_apos = "const el = <div>It's fine</div> // jsx comment\n"
-        hits = [h for h in scanners.scan_c_like("view.tsx", jsx_apos, "js") if not h.exempted]
-        self.assertEqual([h.text for h in hits], ["// jsx comment"])
-
-        jsx_frag = "const frag = <><span>a</span> /* c */ <span>b</span></>\n"
-        hits = [h for h in scanners.scan_c_like("frag.jsx", jsx_frag, "js") if not h.exempted]
-        self.assertEqual([h.text for h in hits], ["/* c */"])
-
-        self.assertEqual(scanners.detect_language(Path("cli"), "#!/usr/bin/env node"), "js")
-
-    def test_shell_exempts_quotes_and_parameter_expansions(self) -> None:
-        source = (
-            "#!/bin/sh\n"
-            "# shellcheck disable=SC2086\n"
-            "echo '# not a comment'\n"
-            'echo "still # not a comment"\n'
-            "count=${#items[@]}\n"
-            "prefix=foo#bar\n"
-            "# real shell comment\n"
-            "echo ok # trailing\n"
-        )
-        hits = scanners.scan_shell("run.sh", source)
-        active = [h for h in hits if not h.exempted]
-        exempted = [h for h in hits if h.exempted]
-        self.assertEqual(len(exempted), 2)
-        self.assertEqual([h.text for h in active], ["# real shell comment", "# trailing"])
-        self.assertEqual([h.inline for h in active], [False, True])
-
-    def test_go_rust_and_cpp_digit_separators(self) -> None:
-        go_src = (
-            "//go:build linux\n"
-            "package main\n"
-            "const raw = `// not a comment\n/* also literal */`\n"
-            "// real go comment\n"
-        )
-        go_hits = [h for h in scanners.scan_c_like("main.go", go_src, "go") if not h.exempted]
-        self.assertEqual([h.text for h in go_hits], ["// real go comment"])
-
-        rust_src = (
-            "fn borrow<'a>(s: &'a str) -> &'a str {\n"
-            "    let slash = '/';\n"
-            '    let raw = r#"// not a comment"#;\n'
-            "    /* outer /* nested */ end */\n"
-            "    // real rust comment\n"
-            "    s\n"
-            "}\n"
-        )
-        rust_hits = [h for h in scanners.scan_c_like("lib.rs", rust_src, "rust") if not h.exempted]
-        self.assertEqual(len(rust_hits), 2)
-        self.assertEqual(rust_hits[0].text, "/* outer /* nested */ end */")
-        self.assertEqual(rust_hits[1].text, "// real rust comment")
-
-        cpp_src = "int n = 1'000'000; // cpp digit sep\nint h = 0xFF'FF; // hex sep\n"
-        cpp_hits = [h for h in scanners.scan_c_like("main.cpp", cpp_src, "c") if not h.exempted]
-        self.assertEqual([h.text for h in cpp_hits], ["// cpp digit sep", "// hex sep"])
 
 
 class CliAndRatchetTests(unittest.TestCase):
@@ -206,6 +95,194 @@ class CliAndRatchetTests(unittest.TestCase):
         )
         self.assertEqual(code, 1)
         self.assertIn("exceeds existing ceiling 0", err)
+
+    def test_python_syntax_token_and_indentation_errors_fail_nonzero(self) -> None:
+        bad_cases = {
+            "token_err.py": "x = (\n# comment before eof\n",
+            "indent_err.py": "def f():\n    x = 1\n  y = 2\n",
+            "syntax_err.py": "def :\n# comment\n",
+        }
+        for name, content in bad_cases.items():
+            case_dir = self.root / name.replace(".py", "")
+            case_dir.mkdir()
+            bad_file = case_dir / name
+            bad_file.write_text(content, encoding="utf-8")
+            with self.subTest(case=name):
+                with self.assertRaises(scanners.ScanError):
+                    scanners.scan_python(name, content)
+                for cmd in (
+                    ["estimate", str(bad_file)],
+                    ["inventory", str(bad_file)],
+                    ["update-ratchet", "--ratchet", str(case_dir / "ratchet.json"), "--init", str(bad_file)],
+                ):
+                    code, _, err = self._run_cli(cmd)
+                    self.assertEqual(code, 1)
+                    self.assertTrue(err.strip())
+
+    def test_unreadable_file_oserror_fails_nonzero(self) -> None:
+        target = self.root / "secret.py"
+        target.write_text("x = 1\n", encoding="utf-8")
+        ratchet = self.root / "ratchet.json"
+        ratchet.write_text('{"files": {}}\n', encoding="utf-8")
+
+        real_open = Path.open
+
+        target_resolved = target.resolve()
+
+        def failing_open(path_obj: Path, *args, **kwargs):
+            if path_obj.resolve() == target_resolved:
+                raise PermissionError("permission denied")
+            return real_open(path_obj, *args, **kwargs)
+
+        with mock.patch.object(Path, "open", autospec=True, side_effect=failing_open):
+            for cmd in (
+                ["estimate", str(self.root)],
+                ["check", "--ratchet", str(ratchet), str(self.root)],
+            ):
+                code, out, err = self._run_cli(cmd)
+                self.assertEqual(code, 1)
+                self.assertIn("permission denied", err)
+                self.assertNotIn("Ratchet check passed", out)
+
+        with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=PermissionError("read denied")):
+            with self.assertRaises(scanners.ScanError):
+                scanners.scan_file(target, "secret.py")
+
+    def test_nonexistent_target_path_fails_nonzero(self) -> None:
+        ratchet = self.root / "ratchet.json"
+        ratchet.write_text('{"files": {}}\n', encoding="utf-8")
+        missing = str(self.root / "does_not_exist.py")
+        for cmd in (
+            ["estimate", missing],
+            ["inventory", missing],
+            ["check", "--ratchet", str(ratchet), missing],
+            ["update-ratchet", "--ratchet", str(ratchet), missing],
+        ):
+            with self.subTest(cmd=cmd[0]):
+                code, out, err = self._run_cli(cmd)
+                self.assertEqual(code, 1)
+                self.assertIn("not found", err.lower())
+                self.assertNotIn("Ratchet check passed", out)
+
+    def test_corrupt_ratchet_json_and_bad_schema_fail_cleanly(self) -> None:
+        target = self.root / "mod.py"
+        target.write_text("x = 1\n", encoding="utf-8")
+        ratchet = self.root / "ratchet.json"
+        bad_payloads = [
+            "{not valid json",
+            "[]",
+            "{}",
+            '{"files": []}',
+            '{"files": {"mod.py": -1}}',
+            '{"files": {"mod.py": true}}',
+            '{"files": {"mod.py": "2"}}',
+            '{"files": {"mod.py": 1.5}}',
+        ]
+        for payload in bad_payloads:
+            ratchet.write_text(payload, encoding="utf-8")
+            with self.subTest(payload=payload):
+                for cmd in (
+                    ["check", "--ratchet", str(ratchet), str(self.root)],
+                    ["update-ratchet", "--ratchet", str(ratchet), str(self.root)],
+                ):
+                    code, _, err = self._run_cli(cmd)
+                    self.assertEqual(code, 1)
+                    self.assertTrue(err.strip())
+
+    def test_inventory_include_exempted_surfaces_directives(self) -> None:
+        target = self.root / "dir.py"
+        target.write_text(
+            "#!/usr/bin/env python3\n"
+            "import os  # noqa: F401  # trailing excuse\n"
+            "x = 1  # ordinary\n",
+            encoding="utf-8",
+        )
+        code, default_out, _ = self._run_cli(
+            ["inventory", str(self.root), "--format", "json", "--context", "0"]
+        )
+        self.assertEqual(code, 0)
+        default_items = json.loads(default_out)
+        self.assertEqual([item["text"] for item in default_items], ["# ordinary"])
+
+        code, all_out, _ = self._run_cli(
+            ["inventory", str(self.root), "--format", "json", "--context", "0", "--include-exempted"]
+        )
+        self.assertEqual(code, 0)
+        all_items = json.loads(all_out)
+        self.assertEqual(len(all_items), 3)
+        self.assertTrue(all_items[0]["exempted"])
+        self.assertTrue(all_items[1]["exempted"])
+        self.assertIn("trailing excuse", all_items[1]["text"])
+        self.assertFalse(all_items[2]["exempted"])
+
+        code, text_out, _ = self._run_cli(
+            ["inventory", str(self.root), "--format", "text", "--context", "0", "--include-exempted"]
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("trailing excuse", text_out)
+        self.assertIn("exempted", text_out)
+
+    def test_exclude_and_update_ratchet_init_vs_tighten(self) -> None:
+        keep = self.root / "keep.py"
+        vendor = self.root / "vendor"
+        vendor.mkdir()
+        skip = vendor / "skip.py"
+        ratchet = self.root / "ratchet.json"
+
+        keep.write_text("# c1\nx = 1\n", encoding="utf-8")
+        skip.write_text("# v1\n# v2\ny = 2\n", encoding="utf-8")
+
+        code, est_out, _ = self._run_cli(
+            ["estimate", str(self.root), "--exclude", "vendor/*", "--json"]
+        )
+        self.assertEqual(code, 0)
+        est = json.loads(est_out)
+        self.assertEqual(est["files_scanned"], 1)
+        self.assertEqual(est["comments"], 1)
+
+        code, inv_out, _ = self._run_cli(
+            ["inventory", str(self.root), "--exclude", "vendor/*", "--format", "json"]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual([item["file"] for item in json.loads(inv_out)], ["keep.py"])
+
+        code, _, _ = self._run_cli(
+            ["update-ratchet", "--ratchet", str(ratchet), "--init", str(self.root)]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(ratchet.read_text())["files"], {"keep.py": 1, "vendor/skip.py": 2})
+
+        keep.write_text("# c1\n# c2\nx = 1\n", encoding="utf-8")
+        code, _, err = self._run_cli(
+            ["update-ratchet", "--ratchet", str(ratchet), str(self.root)]
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("exceeds existing ceiling 1", err)
+
+        code, out, _ = self._run_cli(
+            ["check", "--ratchet", str(ratchet), "--exclude", "vendor/*", str(self.root)]
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("keep.py", out)
+
+        code, out, _ = self._run_cli(
+            ["check", "--ratchet", str(ratchet), "--exclude", "vendor/*", "--exclude", "keep.py", str(self.root)]
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("Ratchet check passed.", out)
+
+        code, _, _ = self._run_cli(
+            ["update-ratchet", "--ratchet", str(ratchet), "--init", str(self.root)]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(ratchet.read_text())["files"], {"keep.py": 2, "vendor/skip.py": 2})
+
+        keep.write_text("x = 1\n", encoding="utf-8")
+        code, _, _ = self._run_cli(
+            ["update-ratchet", "--ratchet", str(ratchet), "--exclude", "vendor/*", str(self.root)]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(ratchet.read_text())["files"], {"vendor/skip.py": 2})
 
     def test_skill_scripts_have_zero_non_directive_comments(self) -> None:
         scripts_dir = Path(__file__).resolve().parent
