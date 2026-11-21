@@ -121,6 +121,10 @@ def validate(contract):
     require(time.get("unit", "s") in [*TIME_SCALE, "iso8601"], "time.unit must be s, ms, us, ns or iso8601")
     for key in TIME_KEYS - {"sensor", "ingest", "unit"}:
         require(time.get(key) is None or num(time[key]), f"time.{key} must be a number or null")
+    if time.get("gap_factor") is not None:
+        require(time["gap_factor"] > 0, "time.gap_factor must be positive")
+    if time.get("rate_tolerance") is not None:
+        require(time["rate_tolerance"] >= 0, "time.rate_tolerance must be nonnegative")
     channels = contract.get("channels")
     require(isinstance(channels, list) and channels, "contract: channels must be a nonempty list")
     names = set()
@@ -135,6 +139,9 @@ def validate(contract):
         require(ch.get("unit") is None or isinstance(ch["unit"], str), label + ": unit must be text or null")
         for key in NUMERIC_KEYS:
             require(ch.get(key) is None or num(ch[key]), f"{label}: {key} must be a number or null")
+        frac = ch.get("max_missing_fraction")
+        if frac is not None:
+            require(0 <= frac <= 1, f"{label}: max_missing_fraction must be between 0 and 1")
         sat = ch.get("saturation") or []
         require(isinstance(sat, list) and all(num(v) for v in sat), label + ": saturation must list numbers")
     tokens = contract.get("missing_tokens", list(MISSING))
@@ -226,7 +233,8 @@ def check_time(contract, header, rows, findings, period):
         findings.append({"check": "time_duplicate", "severity": "medium", "count": dupes})
     step = period or (1 / observed if observed else None)
     if step:
-        threshold = round((time.get("gap_factor") or 3) * step, 6)
+        gap_factor = 3 if time.get("gap_factor") is None else time["gap_factor"]
+        threshold = round(gap_factor * step, 6)
         gaps = [{"start": a, "end": b, "seconds": round(b - a, 6)}
                 for a, b in zip(unique, unique[1:]) if b - a > threshold]
         summary["gap_threshold_s"] = threshold
@@ -238,15 +246,16 @@ def check_time(contract, header, rows, findings, period):
         lags, unparsed = [], 0
         for t, row in zip(stamps, rows):
             i = parse_time(row[i_idx], unit)
-            if t is None or i is None:
+            if i is None:
                 unparsed += 1
-            else:
+            elif t is not None:
                 lags.append(i - t)
         summary["lag_s"] = ({"min": round(min(lags), 6), "median": round(statistics.median(lags), 6),
                              "max": round(max(lags), 6)} if lags else None)
         if unparsed:
             findings.append({"check": "ingest_time_unparseable", "severity": "medium", "count": unparsed})
-        min_lag, max_lag = time.get("min_lag_s") or 0, time.get("max_lag_s")
+        min_lag = 0 if time.get("min_lag_s") is None else time["min_lag_s"]
+        max_lag = time.get("max_lag_s")
         early = [lag for lag in lags if lag < min_lag]
         late = [lag for lag in lags if max_lag is not None and lag > max_lag]
         if early:
@@ -361,7 +370,7 @@ def check(args):
         findings.append({"check": "no_data_rows", "severity": "high", "detail": "CSV has a header only"})
     rates = [c["expected_rate_hz"] for c in contract["channels"] if c.get("expected_rate_hz")]
     stamps, time_summary = check_time(contract, header, rows, findings, 1 / max(rates) if rates else None)
-    tolerance = contract["time"].get("rate_tolerance") or 0.05
+    tolerance = 0.05 if contract["time"].get("rate_tolerance") is None else contract["time"]["rate_tolerance"]
     channels = {c["name"]: check_channel(c, header, rows, stamps, tokens, metadata, tolerance, findings)
                 for c in contract["channels"]}
     used = {contract["time"]["sensor"], contract["time"].get("ingest")}

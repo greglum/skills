@@ -25,7 +25,10 @@ COLUMNS = {
     "questions": ("id", "rank", "question", "decision", "evidence", "answerer"),
 }
 ROLE_WORDS = {"lead", "manager", "analyst", "clerk", "supervisor", "engineer", "owner", "team", "officer",
-              "director", "head", "expert", "specialist", "steward", "admin", "operator", "auditor", "desk"}
+              "director", "head", "expert", "specialist", "steward", "admin", "operator", "auditor", "desk",
+              "architect", "scientist", "counsel", "planner", "coordinator", "controller", "superintendent",
+              "chief", "administrator", "advisor", "researcher", "developer", "designer", "inspector",
+              "accountant", "treasurer", "underwriter", "actuary", "broker"}
 H2 = re.compile(r"^ {0,3}#{1,2}\s+(.*?)\s*#*\s*$")
 H3 = re.compile(r"^ {0,3}###\s+(.*?)\s*#*\s*$")
 SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")

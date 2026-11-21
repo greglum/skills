@@ -151,15 +151,21 @@ def score(args):
                 for e in events), "events fall outside the data session; score the same session that was detected")
     hours = session["duration_s"] / 3600
     channels = params["channels"]
-    labeled = coverage([label for label in labels if label["channel"]], channels,
-                       session["duration_s"])["flagged_share_overall"]
+    expanded_labels = [
+        {**label, "channel": ch}
+        for label in labels
+        for ch in ([label["channel"]] if label["channel"] else channels)
+    ]
+    labeled = coverage(expanded_labels, channels, session["duration_s"])["flagged_share_overall"]
+    channelless = [{**label, "channel": "_all"} for label in labels if label["channel"] is None]
+    channelless_s = coverage(channelless, ["_all"], session["duration_s"])["total_flagged_s"] if channelless else 0.0
     notes = ["Single run on the supplied data; if this run was chosen from several, disclose best-of-N.",
              "Counts matter more than ratios at small label counts."]
     if not labels:
         notes.append("No labels: recall is undefined and every detection counts as false.")
     return {"tool": "telemetry-anomalies score", "evaluation": EVALUATION, "point_adjust": False,
             "tolerance_s": args.tolerance, "session": session, "labels": len(labels),
-            "labeled_share_overall": labeled,
+            "labeled_share_overall": labeled, "channelless_labeled_s": channelless_s,
             "detector": {**evaluate(events, labels, args.tolerance, hours),
                          "alarm_time": coverage(events, channels, session["duration_s"])},
             "baseline": {"method": "static robust threshold, whole-session median and MAD, modes ignored",

@@ -91,6 +91,7 @@
   },
   "companions": {
     "distribution-draft": ["deslop"],
+    "learn-domain": ["extract-documents"],
     "onboard-data": ["learn-domain", "map-data-source"],
     "polish-animations": ["find-animation-opportunities", "animate", "review-animations"],
     "retro": ["retro-guardrails", "retro-verification", "retro-agent-context", "retro-agent-friction"],

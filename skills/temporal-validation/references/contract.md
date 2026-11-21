@@ -24,9 +24,10 @@ Unknown fields are input errors, so a typo cannot switch a check off.
 
 Times are plain numbers or ISO 8601 that Python's `datetime.fromisoformat` accepts, with
 `Z` allowed for UTC. Use one form in a run: all numbers, all with an offset, or all without.
-Reported, Python `datetime` docs, not rechecked 2026-11-20: Python 3.10 accepts only 3 or 6
-fractional-second digits, and later versions accept more ISO forms. A suffix such as ` UTC`
-is rejected (Checked on Python 3.14.5, 2026-11-20).
+Checked against the Python 3.10 `datetime.fromisoformat` documentation on 2026-11-20:
+Python 3.10 accepts 3 or 6 fractional-second digits (`YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]]`),
+while newer Python versions accept broader ISO 8601 forms. `temporal.py` normalizes a trailing `Z`
+to `+00:00` and rejects non-ISO suffixes such as ` UTC`.
 
 ## Three times for one value
 

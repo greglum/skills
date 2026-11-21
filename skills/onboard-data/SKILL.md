@@ -2,10 +2,12 @@
 name: onboard-data
 description: >-
   Start a project that has unfamiliar data in an unfamiliar domain, in any industry. Invoked by
-  name only. Sequences learn-domain (sources and glossary first, then primer and SME questions)
-  and map-data-source (grain, keys, joins and a data dictionary), merges their open questions
-  into one ranked list, and writes an onboarding index. Does no analysis itself. Arguments: data
-  locations, documents, SMEs, and an optional artifact folder or time box.
+  name only (/onboard-data or $onboard-data). Sequences learn-domain (sources and glossary
+  first, then primer and SME questions) and map-data-source (grain, keys, joins and a data
+  dictionary), merges their open questions into one ranked list, and writes an onboarding
+  index. Does no analysis itself. For domain learning or data mapping alone, use learn-domain
+  or map-data-source. Arguments: data locations, documents, SMEs, and an optional artifact
+  folder or time box.
 disable-model-invocation: true
 compatibility: Needs read access to the data and documents. Requires the learn-domain and map-data-source skills for their steps; if one is missing, that step is reported as not run with the install command. telemetry-contract, temporal-validation and reconcile-metric are optional follow-ons. Writes only under the agreed artifact folder. Installs nothing.
 ---
@@ -34,6 +36,8 @@ Record, in the index draft:
 - Time box: default to one working session.
 
 Done when every item is filled or marked unknown, and the user has confirmed the data scope.
+If both data locations and readable documents are missing, or read-only scope is not
+confirmed, stop and ask the user before invoking any child skill.
 
 ## Before each child
 
@@ -49,31 +53,30 @@ returns against the same contract.
 
 ## First domain pass
 
-Invoke `learn-domain` for its Intake, Sources and Glossary sections only. Pass the
-goals, documents, privacy limits and the `domain/` folder. Stop it before the primer; the data
-has not been read yet.
+Invoke `learn-domain` for its Intake, Sources and Glossary sections only, passing the inputs
+defined in [the handoff contract](references/handoff.md). Stop it before the primer; the
+data has not been read yet.
 
 Done when a source map and glossary exist. Do not expect a clean domain notes check yet: the
 checker needs the primer and questions, which come in the second pass.
 
 ## Map the data
 
-Invoke `map-data-source` over each data location, in order: its Bind scope, Survey,
-Grain and keys, Joins, Dictionary, Open questions and Re-check sections. Pass the `data/`
-folder, privacy limits and the glossary path, so column meanings use the domain's terms. When
-any privacy limit applies, tell it to run its tool with `--no-values`.
+Invoke `map-data-source` over each data location, in order: Bind scope, Survey, Grain and
+keys, Joins, Dictionary, Open questions and Re-check, using the per-child inputs in
+[the handoff contract](references/handoff.md). The glossary path is optional when First domain
+pass did not run.
 
-Done when each location has a dictionary with a meaning status per column (documented,
-sme-confirmed, inferred or unknown), a claims file, open questions with evidence, and a
-recorded check-claims result.
+Done when each location has a dictionary with a meaning status per column, a claims file,
+open questions with evidence, and a recorded `check-claims` result.
 
 ## Second domain pass
 
-Invoke `learn-domain` again for its Primer, Questions, Check and Learn sections. Pass
-the open questions from the data map as prior open questions, so they become SME questions in
-the domain's terms. The primer may cite the dictionary, but it must label data-derived claims
-Analysis unless an SME or document confirms them. The dictionary keeps its own statuses
-(documented, sme-confirmed, inferred, unknown); do not mix the two vocabularies.
+Invoke `learn-domain` again for its Primer, Questions, Check and Learn sections, passing the
+second-pass inputs in [the handoff contract](references/handoff.md). The primer may cite the
+dictionary, but it must label data-derived claims `Analysis` unless an SME or document
+confirms them; keep the dictionary's own column status vocabulary separate from the primer's
+claim statuses.
 
 Done when the primer exists, the domain notes checker has run, and its exit code is recorded.
 
@@ -102,9 +105,8 @@ dictionary, each claims file and the ranked questions. It then gives:
 - What we inferred: inferred meanings and their evidence.
 - What we do not know yet: unknown meanings, open questions and visible conflicts.
 - Counts of documented, sme-confirmed, inferred and unknown column meanings, from the dictionaries.
-- The exact rerun commands each child used, verbatim. They take the form
-  `python3 <learn-domain>/scripts/check_domain_notes.py <notes>.md` and
-  `python3 <map-data-source>/scripts/map_data.py check-claims <claims.json> <path>`.
+- The exact rerun commands each child returned, recorded verbatim per
+  [the handoff contract](references/handoff.md).
 - Steps not run, and why.
 
 ## Finish

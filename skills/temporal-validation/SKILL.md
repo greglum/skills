@@ -1,6 +1,6 @@
 ---
 name: temporal-validation
-description: Plan and audit validation for models on time-ordered or grouped data (sessions, events) with rolling-origin folds, purge, embargo, lookahead, group and label-window leaks, naive baselines. Not for comparing models on shared folds (compare-experiments), disputed totals (reconcile-metric), sensor checks (telemetry-contract) or anomalies (telemetry-anomalies).
+description: Plan and audit time-series, backtest, or walk-forward validation on grouped/time-ordered data with rolling-origin folds, purge, embargo, lookahead and label leaks, and naive baselines. Not for paired comparisons (compare-experiments), disputed totals (reconcile-metric), sensor checks (telemetry-contract), or anomalies (telemetry-anomalies).
 compatibility: The planner, auditor and baseline scorer need Python 3.10+ and only its standard library. They read local CSV and JSON files and write JSON to stdout. No network, provider, database or installation is required. Model training and feature pipelines stay in the project's own tools.
 ---
 
@@ -16,21 +16,13 @@ model would not have had yet. Fix these before reading any metric.
 
 ## 1. Write the temporal contract first
 
-Before touching data, write the contract in the task's record. Use the
-[contract reference](references/contract.md) and the
-[example contract](assets/contract.json). Record:
-
-- the unit of observation and its hierarchy, for example reading within run within session within season;
-- the prediction time: the moment the model must answer;
-- for each feature, the time its value becomes available to the model, not the time it describes;
-- the label horizon: how far after prediction time the label is decided, as a number in
-  `label_horizon_time`, so the audit can check every label window;
-- the grouping key whose rows share conditions and must stay on one side of a split;
-- the embargo, in time units, around each test period;
-- known regime breaks, such as rule, tyre or car changes.
-
-Mark unknown availability as unknown. Do not guess it from a column name. If a feature's
-availability cannot be established, exclude the feature or report the result as provisional.
+Before touching data, write `contract.json` in the task's record using the
+[contract reference](references/contract.md) for all required fields and the
+[example contract](assets/contract.json). Mark unknown feature availability as unknown; do not
+guess it from a column name. If availability cannot be established, exclude the feature or
+report the result as provisional.
+Finish: `contract.json` defines the unit, prediction time, label horizon, group key,
+embargo, regime breaks and every feature availability rule.
 
 ## 2. Plan folds
 
@@ -38,9 +30,9 @@ Prepare a rows CSV with `row_id`, `group`, `prediction_time`, `label_end_time`, 
 `<feature>__available_at` column per feature. Times are numbers or ISO 8601, never mixed.
 If `label_end_time` is absent or empty, `plan` stops unless you pass `--label-horizon T`,
 which sets it to prediction time plus `T`. Write the full horizon even where the session ends first.
-Then run:
+Then run (if Python 3.10+ is unavailable, stop and report that scripted checks cannot run):
 
-```
+```sh
 python3 <skill>/scripts/temporal.py plan rows.csv --out folds.csv --folds 3 --test-groups 1
 ```
 
@@ -52,10 +44,11 @@ output keeps purged, embargoed and future rows with their split label so the aud
 
 Choose fold count and test size from the decision the model supports, such as one session or event ahead.
 Keep at least one full season cycle of history before the first test fold when seasonality matters.
+Finish: `plan` exits `0` and `folds.csv` has non-empty `train` and `test` rows per fold.
 
-## 3. Audit before any metric
+## 3. Audit before modeling or metrics
 
-```
+```sh
 python3 <skill>/scripts/temporal.py audit folds.csv contract.json
 ```
 
@@ -80,36 +73,51 @@ threshold, drop a declared feature, edit the contract or alter folds only to pas
 keep the finding, show the evidence of the design, and report the result as provisional. A
 `regime_notes` entry is not a failure. Report it, and check whether folds that span the break
 behave differently.
+Finish: `audit` exits `0` (or documented concurrent-design `shuffle_suspect` marked provisional).
 
-## 4. Fix the baseline and metrics before scoring
+## 4. Fix metrics, baseline, and fold-local preprocessing before training
 
-Score a naive forecast and, where the series is seasonal, a seasonal-naive forecast on the
-same folds. A model that does not beat the baseline on most folds has not shown value.
-Choose metrics by task type from the [metrics reference](references/metrics.md). For rare
-events such as failures or interventions, report precision, recall and PR-AUC, not accuracy.
+Choose the task metric and naive/seasonal-naive baseline from the
+[metrics reference](references/metrics.md) before seeing any test predictions.
+Fit scalers, encoders, imputers, feature selection and inner-split hyperparameter tuning
+strictly on each fold's `train` rows from `folds.csv`, refitting at every origin. Never
+refit on `test` or validation rows before reporting. Read [library splitters](references/tools.md)
+only when using an external library splitter, and export its assignments to `folds.csv` for
+Step 3 audit.
 
-For point and quantile forecasts, `scripts/baseline.py` reports per-fold MASE for the model and
-the baseline, pinball loss per quantile and interval coverage:
+Generate per-fold predictions on each fold's `test` rows and export `forecasts.json`
+matching [example forecasts](assets/forecasts.json) (`schema_version`, `season_length`,
+`quantiles`, and `folds` keyed by the same `fold` IDs from `folds.csv`, with each fold's
+`train` target series, `actual` test values, `point` predictions, and optional
+`quantile_forecasts`).
+Finish: models are trained per fold without test leakage and `forecasts.json` aligns with `folds.csv`.
 
-```
+## 5. Score forecasts against the naive baseline
+
+For point and quantile forecasts, run:
+
+```sh
 python3 <skill>/scripts/baseline.py forecasts.json
 ```
 
-Exit 1 means at least one fold failed, for example a constant training series. Report it.
-
-## 5. Fit preprocessing inside each fold
-
-Fit scalers, encoders, imputers, feature selection and tuning on the fold's train rows only.
-Refit at every origin. Nested tuning uses inner temporal splits inside the train rows.
-Never refit on test or validation rows before reporting. See [tools](references/tools.md)
-for library splitters and their gaps, such as splitters with no grouping.
+It reports per-fold MASE for the model and naive/seasonal-naive baseline, pinball loss per
+quantile, and interval coverage. Exit `0` means every fold was evaluated. Exit `1` means at
+least one fold failed (such as a constant training series or `len(train) <= season_length`);
+report failed folds without averaging them away. Exit `2` means invalid `forecasts.json`
+(schema mismatch, crossed quantiles, or length mismatch); fix export formatting without
+altering predictions and rerun. If Python 3.10+ is unavailable, report scoring as not run.
+Finish: `baseline.py` completes (exit `0` or accounted-for exit `1`) with per-fold metrics recorded.
 
 ## 6. Report
 
-Give, per fold: train and test groups, row counts, purged and embargoed counts, the metric,
-and the baseline metric. Then give the counts of evaluated, failed and skipped folds, the
-audit result, regime notes and limits. Spread across folds matters more than the mean.
-State what the audit cannot prove: it trusts the supplied availability times, and a
-synthetic fixture pass does not show that a real pipeline joins on availability time.
+Give, per fold: train and test groups, row counts, purged and embargoed counts, the model metric,
+and the baseline metric. Then give counts of evaluated, failed and skipped folds, exact commands
+and exit codes for `temporal.py plan`, `temporal.py audit`, and `baseline.py`, the audit result,
+`regime_notes`, and limits. Spread across folds matters more than the mean. State what the audit
+cannot prove: it trusts the supplied availability times, and a synthetic fixture pass does not
+show that a real pipeline joins on availability time.
+Done when: every fold is accounted for with clean audit evidence, per-fold baseline comparisons,
+and command/exit-code receipts.
 
-[Sources and departures](references/sources.md) record where these ideas came from.
+Read [sources and departures](references/sources.md) only when checking provenance or design
+departures.

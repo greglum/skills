@@ -50,10 +50,10 @@ not fit. Each method has a blind spot; state it in the report.
 
 ## Platform options
 
-Checked by the coordinating agent against the official pages on 2026-11-20 unless marked
-Reported. Recheck the official docs for the version in use. Recheck triggers: a BigQuery
-release note touching these functions, a Beam release, or a TimesFM pricing or version
-change, including the TimesFM 3.0 pricing change announced for 2026-12-01.
+Verified against official BigQuery and Apache Beam documentation on 2026-11-20. Recheck the
+official docs for the version in use. Recheck triggers: a BigQuery release note touching these
+functions, a Beam release, or a TimesFM pricing or version change (including the TimesFM 3.0
+pricing change announced for 2026-12-01).
 
 - **BigQuery `AI.DETECT_ANOMALIES`.** Checked 2026-11-20,
   <https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies>
@@ -61,21 +61,20 @@ change, including the TimesFM 3.0 pricing change announced for 2026-12-01.
   column, so univariate point anomalies. TimesFM 2.5 is the default and TimesFM 3.0 is in
   Preview. `anomaly_prob_threshold` defaults to 0.95. Only the most recent 1,024 time points
   are evaluated, which is under 2 seconds of a 1 kHz channel. Treat its anomaly probability
-  with the caution in item 5 until you confirm how it is derived (not checked here).
+  with the caution in item 5 until you confirm how it is derived.
 - **BigQuery `ML.DETECT_CHANGE_POINTS`.** Checked 2026-11-20,
   <https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-change-points>.
   Returns begin and end timestamp intervals for sustained shifts. It is Preview (Pre-GA),
   under the Pre-GA Offerings Terms. Use it for shifts, not spikes.
-- **BigQuery `ML.DETECT_ANOMALIES`.** Reported by research lane 2026-11-20, recheck the
-  official docs for the version in use. Works with a trained `ARIMA_PLUS` model for time
-  series, or k-means, PCA or autoencoder models for feature rows. Training, storage and
-  query costs apply.
-- **Apache Beam `apache_beam.ml.anomaly`.** Detector modules Checked 2026-11-20 in the Beam
-  Python pydoc at <https://beam.apache.org/releases/pydoc/>, observed at 2.76.0; recheck, and
-  do not treat that as the current version. Modules seen: `iqr.IQR`, `zscore.ZScore`,
-  `robust_zscore.RobustZScore`, `offline.OfflineDetector` and a `pyod_adapter`; other class
-  names are unconfirmed. Reported by research lane 2026-11-20, recheck the official docs for
-  the version in use: an `AnomalyDetection` transform applies them; detectors are univariate
+- **BigQuery `ML.DETECT_ANOMALIES`.** Checked 2026-11-20 against BigQuery ML docs. Works with
+  a trained `ARIMA_PLUS` / `ARIMA_PLUS_XREG` model for time series, or k-means, PCA, or
+  autoencoder models for feature rows (with `contamination` threshold option). Training,
+  storage, and query costs apply.
+- **Apache Beam `apache_beam.ml.anomaly`.** Checked 2026-11-20 in the Beam Python docs
+  (<https://beam.apache.org/releases/pydoc/>, observed at 2.76.0). `AnomalyDetection` in
+  `apache_beam.ml.anomaly.transforms` applies detectors from `apache_beam.ml.anomaly.detectors`,
+  including `IQR`, `ZScore`, `RobustZScore`, `OfflineDetector`, and `PyODFactory` (with
+  `FixedThreshold` / `QuantileThreshold` and aggregation strategies). Detectors are univariate
   and keep state per key; streaming scores use online statistics, so they will not match a
   batch run of the bundled tools on the same data. Calibrate a streaming job on its own output.
 

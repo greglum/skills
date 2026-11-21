@@ -107,5 +107,64 @@ class InferTests(unittest.TestCase):
         self.assertIn(("coolant_temp", "unit_undeclared"), found)
 
 
+class EdgeCaseTests(unittest.TestCase):
+    def test_zero_rate_tolerance_and_nonpositive_gap_factor(self):
+        contract = copy.deepcopy(CONTRACT)
+        contract["time"]["rate_tolerance"] = 0
+        csv_text = "t_sensor,t_ingest,brake_pressure_front,coolant_temp,wheel_speed_fl\n" + "".join(
+            f"{i * 0.102:.3f},{i * 0.102 + 0.1:.3f},1000,85,120\n" for i in range(10)
+        )
+        code, report = run_with(contract, csv_text=csv_text)
+        self.assertEqual(code, 1)
+        found = by_check(report)
+        self.assertIn(("brake_pressure_front", "rate_mismatch"), found)
+
+        for bad in ({"gap_factor": 0}, {"gap_factor": -1}, {"rate_tolerance": -0.1}):
+            c = copy.deepcopy(CONTRACT)
+            c["time"].update(bad)
+            code, err = run_with(c)
+            self.assertEqual(code, 2, (bad, err))
+
+    def test_unparseable_sensor_time_does_not_flag_valid_ingest_time(self):
+        csv_text = (
+            "t_sensor,t_ingest,brake_pressure_front,coolant_temp,wheel_speed_fl\n"
+            "0.0,0.1,1000,85,120\n"
+            "bad-ts,0.2,1000,85,120\n"
+            "0.2,0.3,1000,85,120\n"
+        )
+        code, report = run_with(CONTRACT, csv_text=csv_text)
+        self.assertEqual(code, 1)
+        found = by_check(report)
+        self.assertIn((None, "time_unparseable"), found)
+        self.assertNotIn((None, "ingest_time_unparseable"), found)
+
+    def test_units_metadata_flag_and_iso8601_timestamps(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            contract = copy.deepcopy(CONTRACT)
+            contract["time"]["unit"] = "iso8601"
+            contract["time"]["max_lag_s"] = 2.0
+            contract_path = root / "contract.json"
+            contract_path.write_text(json.dumps(contract))
+            data_path = root / "iso.csv"
+            data_path.write_text(
+                "t_sensor,t_ingest,brake_pressure_front,coolant_temp,wheel_speed_fl\n"
+                "2026-05-01T12:00:00.000Z,2026-05-01T12:00:00.500Z,1000,85,120\n"
+                "2026-05-01T12:00:00.100Z,2026-05-01T12:00:00.600Z,1000,85,120\n"
+                "2026-05-01T12:00:00.200,2026-05-01T12:00:00.700,1000,85,120\n"
+            )
+            units_ok = root / "units_ok.json"
+            units_ok.write_text(json.dumps({"brake_pressure_front": "kPa", "coolant_temp": "degC", "wheel_speed_fl": "km/h"}))
+            code, report = run("check_contract.py", contract_path, data_path, "--units", units_ok)
+            self.assertEqual(code, 0, report["findings"])
+            self.assertEqual(report["time"]["lag_s"]["median"], 0.5)
+
+            units_bad = root / "units_bad.json"
+            units_bad.write_text(json.dumps({"brake_pressure_front": "bar"}))
+            code, report_bad = run("check_contract.py", contract_path, data_path, "--units", units_bad)
+            self.assertEqual(code, 1)
+            self.assertIn(("brake_pressure_front", "unit_mismatch"), by_check(report_bad))
+
+
 if __name__ == "__main__":
     unittest.main()

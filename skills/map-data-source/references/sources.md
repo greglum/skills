@@ -1,10 +1,10 @@
 # Sources and departures
 
-Observed 2026-11-20. Citations, revisions, licenses and the ideas marked "lane" were pinned by
-research lane 2026-11-20, not rechecked. Ideas marked "local" are this bundle's own unverified
-restatement from the citation alone; check the source before relying on them. Ideas only are
-restated. No upstream text, code, prompt or fixture was copied; all prose, scripts and
-fixtures here are original.
+Observed 2026-11-20. Methods literature ideas marked "lane" were pinned by research lane
+2026-11-20, not rechecked; ideas marked "local" are this bundle's own unverified restatement
+from the citation alone. Agent skill commit SHAs and repository licenses below were verified
+against GitHub on 2026-11-20. Ideas only are restated. No upstream text, code, prompt or
+fixture was copied; all prose, scripts and fixtures here are original.
 Recheck trigger: a new revision of a listed skill, or a real source where the map missed a
 key, a join trap or drift.
 
@@ -26,10 +26,10 @@ key, a join trap or drift.
 
 | Source | Revision | License | Idea restated (lane) | Local departure |
 | --- | --- | --- | --- | --- |
-| [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin), curate-context | `716f429` | Apache-2.0 | Literal "no description in source" marker, open questions, approval gates | The marker is one of four meaning statuses, each with required evidence |
-| [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills), discovering-data | `b8facde` | Apache-2.0 | Count orphans when exploring joins | Orphans sit beside containment, parent uniqueness and fan-out |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), exploratory-data-analysis | `ec59a29` | MIT | Fix the unit of observation and the missing codes first | Grain is proven with exact counts; sentinel extremes are detected |
-| [openai/plugins](https://github.com/openai/plugins), create-data-context | `981b02c` | Marked proprietary | Idea only, no text: an evidence register and coverage labels | Evidence is a required field on every dictionary row and claim |
+| [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin), curate-context | `716f429da2671acbb1faaa3944948ff9e86c5cd4` | Apache-2.0 | Literal "no description in source" marker, open questions, approval gates | The marker is one of four meaning statuses, each with required evidence |
+| [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills), discovering-data | `b8facde20b7a92c40ce3e6b86b71c4b92aa44040` | Apache-2.0 | Count orphans when exploring joins | Orphans sit beside containment, parent uniqueness and fan-out |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), exploratory-data-analysis | `ec59a29a03d5c40f73ab40878df04860bc00e876` | MIT | Fix the unit of observation and the missing codes first | Grain is proven with exact counts; sentinel extremes are detected |
+| [openai/plugins](https://github.com/openai/plugins), create-data-context | `981b02c0c44058b595f3b4180002c3ae3c806d40` | No SPDX license (marked proprietary) | Idea only, no text: an evidence register and coverage labels | Evidence is a required field on every dictionary row and claim |
 
 Research found no existing skill that ships tools for grain and key inference, join
 discovery by value overlap, drift across multi-file drops, or re-checking dictionary claims.

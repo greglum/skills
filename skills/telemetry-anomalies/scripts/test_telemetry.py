@@ -182,6 +182,19 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(len(alarm_time["warnings"]), 3)
         self.assertLess(report["labeled_share_overall"], 0.05)
 
+    def test_channelless_labels_count_toward_labeled_share_overall(self):
+        code, real = run("detect.py", SESSION, "--channels", CHANNELS, "--threshold", 5)
+        self.assertEqual(code, 0, real)
+        events_path = self.root / "events.json"
+        events_path.write_text(json.dumps(real))
+        labels_path = self.root / "channelless_labels.json"
+        labels_path.write_text(json.dumps([{"start": 10.0, "end": 16.0, "kind": "fleet_fault"}]))
+        code, report = run("score.py", events_path, labels_path, "--data", SESSION)
+        self.assertEqual(code, 0, report)
+        expected_share = round(6.0 / report["session"]["duration_s"], 4)
+        self.assertAlmostEqual(report["labeled_share_overall"], expected_share, places=4)
+        self.assertAlmostEqual(report["channelless_labeled_s"], 6.0, places=6)
+
 
 if __name__ == "__main__":
     unittest.main()

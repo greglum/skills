@@ -320,7 +320,7 @@ def audit(args):
             if later:
                 findings.append(finding("forward_order", fold, later,
                                         "train rows at or after the test start in a forward-only contract"))
-        near = [r for r in train if start - embargo <= r["_pt"] <= end + embargo]
+        near = [r for r in train if start - embargo <= r["_pt"] <= end + embargo] if embargo > 0 else []
         if near:
             findings.append(finding("embargo", fold, near,
                                     "train rows inside the test period widened by embargo_time"))

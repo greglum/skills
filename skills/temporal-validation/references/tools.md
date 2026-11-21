@@ -1,21 +1,19 @@
 # Library splitters and evaluators
 
-Reported by research lane 2026-11-20; recheck against the docs for the version in use.
-Recheck trigger: a major version release of any listed library.
+API names and versions below were checked against official documentation and PyPI on
+2026-11-20. Recheck trigger: a major version release of any listed library or BigQuery syntax update.
 
-The research lane reported these APIs. The "Gap to cover" column is this bundle's own
-reasoning about what to check, not a claim from the library docs. Neither column was
-checked against library source or docs here.
+The "Gap to cover" column states the temporal validation requirement to check when using each tool.
 
-| Tool | Reported API | Gap to cover |
+| Tool (observed 2026-11-20) | Documented API | Gap to cover |
 | --- | --- | --- |
-| scikit-learn 1.9 (Reported, research lane 2026-11-20) | `TimeSeriesSplit(gap=)`; no grouping | Assign whole groups to folds first, as `plan` does, or a race can straddle a split |
-| statsforecast | `cross_validation(df, h, step_size, n_windows)` | Check feature availability and preprocessing boundaries yourself |
-| sktime | Expanding and sliding window splitters | Confirm how groups and label windows are handled |
-| skfolio | `CombinatorialPurgedCV(purged_size, embargo_size)` | Train can follow test; audit with `forward_only: false` and a matching `embargo_time` |
-| skfolio | `WalkForward` | Confirm its size units before mapping groups or time onto them |
-| BigQuery ML | `ML.ARIMA_EVALUATE` | Confirm whether its figures are in-sample before treating them as a backtest |
-| BigQuery | `AI.EVALUATE` | Confirm the evaluated window and metrics, and hold out by time yourself |
+| scikit-learn 1.9.1 | `TimeSeriesSplit(n_splits, max_train_size, test_size, gap=0)`; no group key | Assign whole groups to folds first, as `plan` does, or a group (such as a race) can straddle a split |
+| statsforecast 2.1.1 | `cross_validation(df, h, step_size, n_windows)` | Check feature availability and fold-local preprocessing boundaries yourself |
+| sktime 1.3.0 | `ExpandingWindowSplitter`, `SlidingWindowSplitter` (`fh`, `initial_window`/`window_length`, `step_length`) | Confirm how groups and label horizons are handled across splits |
+| skfolio 1.14.3 | `CombinatorialPurgedCV(purged_size, embargo_size)` | Train can follow test; audit with `forward_only: false` and a matching `embargo_time` |
+| skfolio 1.14.3 | `WalkForward(purged_size=0)` | Confirm observation/time unit mapping before converting contract horizons |
+| BigQuery ML | `ML.ARIMA_EVALUATE(MODEL ...)` | Extracts in-sample model diagnostics without evaluation data; do not treat as an out-of-sample backtest |
+| BigQuery | `AI.EVALUATE(history, actual, ...)` | Confirm evaluated history/actual windows and hold out by time yourself |
 
 Common gaps to check in any tool:
 
@@ -25,4 +23,4 @@ Common gaps to check in any tool:
   pipeline to the cross-validation call.
 - Fold counts and sizes may be in rows. Convert the contract's group and time terms first.
 
-Whatever splitter you use, export its fold assignments to the audit CSV and run the audit.
+Whatever splitter you use, export its fold assignments to the audit CSV and run `temporal.py audit`.

@@ -124,6 +124,43 @@ class TemporalTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("label_horizon_time", report["error"])
 
+    def test_embargo_zero_allows_train_at_test_end_when_not_forward_only(self):
+        rows = read(self.plan("laps.csv")[0])
+        fold0 = [r for r in rows if r["fold"] == "0"]
+        test_end = max(r["label_end_time"] for r in fold0 if r["split"] == "test")
+        template = next(r for r in fold0 if r["split"] == "train")
+        after = {**template, "row_id": "after-end", "group": "race_after",
+                 "prediction_time": test_end, "label_end_time": "2026-05-17T14:12:00Z"}
+        code, report = self.audit(write(self.root / "after.csv", fold0 + [after]),
+                                  forward_only=False, embargo_time=0)
+        self.assertEqual(code, 0, report)
+        self.assertEqual(report["findings"], [])
+
+    def test_availability_missing_fold_incomplete_and_regime_notes(self):
+        path = self.plan("laps.csv")[0]
+        rows = read(path)
+        no_col = [{k: v for k, v in r.items() if k != "tyre_age__available_at"} for r in rows]
+        code, report = self.audit(write(self.root / "no_col.csv", no_col))
+        self.assertEqual(code, 1)
+        self.assertIn("availability_missing", self.checks(report))
+
+        blank_cell = copy.deepcopy(rows)
+        blank_cell[0]["gap_ahead__available_at"] = ""
+        code, report = self.audit(write(self.root / "blank_cell.csv", blank_cell))
+        self.assertEqual(code, 1)
+        self.assertIn("availability_missing", self.checks(report))
+
+        no_train = [r for r in rows if not (r["fold"] == "0" and r["split"] == "train")]
+        code, report = self.audit(write(self.root / "no_train.csv", no_train))
+        self.assertEqual(code, 1)
+        self.assertIn("fold_incomplete", self.checks(report))
+
+        fold1 = [r for r in rows if r["fold"] == "1"]
+        code, report = self.audit(write(self.root / "regime.csv", fold1))
+        self.assertEqual(code, 0, report["findings"])
+        self.assertEqual(len(report["regime_notes"]), 1)
+        self.assertIn("hypothetical mid-season tyre compound change", report["regime_notes"][0]["breaks_in_span"])
+
 
 class BaselineTests(unittest.TestCase):
     def setUp(self):
@@ -169,6 +206,17 @@ class BaselineTests(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data["folds"][0]["train"] = [1e308, -1e308, 1e308]
         self.assertEqual(self.score(data)[0], 2)
+
+    def test_constant_train_and_short_train_fail_fold_with_exit_one(self):
+        data = copy.deepcopy(self.data)
+        data["folds"][0]["train"] = [80.0, 80.0, 80.0, 80.0]
+        data["folds"][1]["train"] = [80.0]
+        code, report = self.score(data)
+        self.assertEqual(code, 1, report)
+        self.assertEqual(report["summary"]["folds_failed"], 2)
+        self.assertEqual([f["status"] for f in report["folds"]], ["failed", "failed"])
+        self.assertIn("zero", report["folds"][0]["reason"])
+        self.assertIn("season_length", report["folds"][1]["reason"])
 
 
 if __name__ == "__main__":

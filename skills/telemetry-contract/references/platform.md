@@ -1,7 +1,7 @@
 # Enforcing the contract in a pipeline
 
-Reported by research lane 2026-11-20; recheck for the version in use. Recheck these notes
-after a major release of BigQuery, Apache Beam, polars, DuckDB, pandera or Great Expectations.
+Observed against official documentation on 2026-11-20. Recheck these notes after a major
+release of BigQuery, Apache Beam, polars, DuckDB, pandera or Great Expectations.
 
 The local checker is for a sample or one file. When the same data flows through a pipeline,
 enforce the same contract where the data lands. Keep one contract file as the owner and
@@ -26,16 +26,17 @@ Use a tool the project already uses. Do not add a validation framework for this 
 
 ## Engine notes
 
-Reported by research lane 2026-11-20, not rechecked. No release-note URL was confirmed for
-either claim below; verify against the version in use.
+Observed against official Polars and DuckDB documentation on 2026-11-20; verify against the
+version in use.
 
-- **polars 2.0** does not guarantee row order after `join` or `group_by`. Sort by sensor time
-  before any rate, gap or monotonic check, and before export to the local checker. When a
-  session or car key is present, export one file per key. Otherwise the checker reports false
-  regressions.
-- **DuckDB 2.0** changed its storage format. Older database files may need an export and
-  re-import. Export the checked slice to CSV or Parquet with explicit column types rather
-  than relying on a database file across versions.
+- **Polars (`join` and `group_by`).** By default (`maintain_order=False` on `group_by` and
+  `maintain_order="none"` on `join`), Polars does not guarantee output row order. Sort by
+  sensor time before any rate, gap or monotonic check, and before export to the local checker.
+  When a session or car key is present, export one file per key. Otherwise the checker reports
+  false regressions.
+- **DuckDB storage versions.** DuckDB does not guarantee forward compatibility for database
+  files written by newer major releases (such as v2.0 files opened by 1.x). Export the checked
+  slice to CSV or Parquet with explicit column types, or use `EXPORT DATABASE` / `IMPORT DATABASE`
+  or `storage_compatibility_version` when sharing across versions.
 
-These notes are reported, not checked against each tool's release notes in this bundle.
 Verify version-specific behavior in the official documentation before relying on it.

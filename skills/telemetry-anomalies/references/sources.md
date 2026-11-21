@@ -20,15 +20,21 @@ Papers are cited for ideas only; their text is under the publisher's terms.
   Idea: a variational autoencoder trained on normal race-car signals flags and replaces
   anomalous inputs before prediction; anomalies were simulated. Departure: cited as evidence
   the approach can work, not as a real-fault detection rate.
-- Kim et al., Towards a rigorous evaluation of time-series anomaly detection, AAAI 2022,
-  <https://arxiv.org/abs/2109.05257>. Idea: point adjustment lets random scores look strong.
-  Departure: `score.py` never computes it, and the test shows the gap on synthetic data.
-- Wu and Keogh, Current time series anomaly detection benchmarks are flawed, TKDE 2021,
-  <https://arxiv.org/abs/2009.13807>. Idea: trivial detectors solve many benchmark series,
-  and labels can be wrong. Departure: a trivial baseline is always scored next to the detector.
-- Liu and Paparrizos, TSB-AD benchmark, <https://github.com/TheDatumOrg/TSB-AD>, Apache-2.0
-  (GitHub metadata, observed 2026-11-20). Idea: curated datasets and VUS-PR as the more
-  reliable measure. Departure: not bundled; recommended for cross-dataset comparison.
+- Kim, Choi, Choi, Lee and Yoon, *Towards a Rigorous Evaluation of Time-series Anomaly
+  Detection*, AAAI 2022, <https://arxiv.org/abs/2109.05257v2> (published 2021-09-11, v2
+  2022-01-04, arXiv non-exclusive license). Idea: point adjustment lets random scores look
+  strong. Departure: `score.py` never computes it, and the test shows the gap on synthetic data.
+- Wu and Keogh, *Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating
+  the Illusion of Progress*, TKDE 2021, <https://arxiv.org/abs/2009.13807v5> (published
+  2020-09-29, v5 2022-09-03, arXiv non-exclusive distribution license). Idea: trivial detectors
+  solve many benchmark series, and labels can be wrong. Departure: a trivial baseline is always
+  scored next to the detector.
+- Qinghua Liu and John Paparrizos, *The Elephant in the Room: Towards A Reliable Time-Series
+  Anomaly Detection Benchmark* (NeurIPS 2024), TSB-AD benchmark,
+  <https://github.com/TheDatumOrg/TSB-AD>, revision
+  `303dffbfc11612995b17b06633f8c9d0ea0e38e5` (2026-10-20), Apache-2.0. Idea: curated
+  datasets and VUS-PR as the more reliable measure. Departure: not bundled; recommended for
+  cross-dataset comparison.
 
 ## Libraries
 
@@ -42,23 +48,21 @@ Papers are cited for ideas only; their text is under the publisher's terms.
 ## Platform documentation
 
 See the platform section of [methods](methods.md). BigQuery and Beam facts there were checked
-by the coordinating agent on 2026-11-20 or are marked Reported. Google documentation pages
-are living pages; no text was copied.
+against official documentation on 2026-11-20. Google documentation pages are living pages; no
+text was copied.
 
 ## Agent skills
 
 - google/skills, `bigquery-ai-ml` skill, <https://github.com/google/skills>, revision
-  `bf80eb9`, Apache-2.0. Idea: the function chooser separates point anomalies from sustained
-  shifts. Departure: the chooser here is by fault class and starts with physics residuals.
-  Its usage-attribution instructions are not carried over.
+  `bf80eb9187dc3479b27e6a14ec02eaa098045e12` (2026-11-20), Apache-2.0. Idea: the function
+  chooser separates point anomalies from sustained shifts. Departure: the chooser here is by
+  fault class and starts with physics residuals. Its usage-attribution instructions are not
+  carried over.
 - K-Dense-AI/scientific-agent-skills, `timesfm-forecasting` skill,
-  <https://github.com/K-Dense-AI/scientific-agent-skills>, revision `ec59a29`, MIT.
+  <https://github.com/K-Dense-AI/scientific-agent-skills>, revision
+  `ec59a29a03d5c40f73ab40878df04860bc00e876` (2026-11-16), MIT.
   Idea: a forecast interval miss is not an anomaly probability. Departure: stated in the
   chooser; no forecasting code ships here.
-
-Both skill repository URLs and revisions `bf80eb9` and `ec59a29`: pinned by research lane
-2026-11-20, not rechecked. The arXiv identifiers for Kim et al. and for Wu and Keogh, and the
-TSB-AD author names: pinned by research lane 2026-11-20, not rechecked.
 
 ## Recheck triggers
 

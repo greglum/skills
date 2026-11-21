@@ -20,7 +20,7 @@ To `map-data-source`, for each data location:
 - Scope: the folder or SQLite file, and confirmation that access is read-only.
 - Artifact folder: the `data/` subfolder, with one subfolder per location when there are several.
 - Privacy limits: as above. When any limit applies, the tool runs with `--no-values`.
-- Glossary path: from the first domain pass, so column meanings use the domain's terms.
+- Glossary path: optional from the first domain pass (omit when First domain pass did not run), so column meanings use the domain's terms.
 - Prior open questions: domain questions that the data might answer.
 
 ## What onboard-data expects back

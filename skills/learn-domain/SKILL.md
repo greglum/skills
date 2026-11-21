@@ -1,7 +1,7 @@
 ---
 name: learn-domain
-description: Get competent fast in an unfamiliar industry or subject at the start of a data project. Builds a cited primer, glossary, source map and ranked expert question list, each claim with a source and status. Not for a codebase's own terms or ADRs (domain-modeling), profiling the data (map-data-source) or converting files to text (extract-documents).
-compatibility: The checker needs Python 3.10+ and only its standard library; it reads local Markdown and writes JSON. Web search is optional; send only public, generic terms. Private documents stay local. Without web access, work from supplied documents and mark gaps Open. No package install or credentials.
+description: Build a cited primer, glossary, source map and ranked SME questions for any unfamiliar industry or subject. Not for codebase terms/ADRs, versioned API/CLI docs (find-docs), profiling data (map-data-source), extracting files (extract-documents), or combined data onboarding (onboard-data).
+compatibility: The checker needs Python 3.10+ and only its standard library; it reads local Markdown and writes JSON. Web search is optional; send only public, generic terms. Private documents stay local. Without web access, work from supplied documents and mark gaps Open. Optional companion extract-documents converts PDFs/slides/sheets; without it, read directly and record unread files as gaps.
 ---
 
 # Learn a domain
@@ -16,7 +16,8 @@ experts vague questions, and skip what newcomers usually get wrong.
 
 Write the artifacts in the formats in [formats](references/formats.md). Read it before
 [Sources](#2-sources). Put them where the project keeps docs, or in a `domain-notes/` folder
-if it has no place.
+if it has no place. Write only to task-authorized local paths; artifact writes never authorize
+commits, pushes, or publication.
 
 ## Inputs a caller may pass
 
@@ -37,10 +38,15 @@ Find out, from the user or the caller:
 - which documents exist: internal docs first, then public authoritative sources;
 - privacy limits: what may leave the machine and what may not.
 
+If the caller supplies only a domain name with no SMEs or documents, research public
+authoritative sources when web access is permitted and mark SME roles as inferred or open.
 Search queries carry only public, generic terms. Never put private names, client data,
 table or column names, internal codes or file contents in a query. If documents are PDFs,
-slides or sheets, use extract-documents when it is available and keep its verified locators.
-Without it, read what you can and record unread files as gaps.
+slides or sheets, use `extract-documents` when it is installed and keep its verified locators.
+Without `extract-documents`, read what you can directly, record unread binary or multi-sheet
+files as gaps, and report that extraction step as not run. If zero readable sources exist
+(neither supplied documents nor permitted web access), stop and report the gap instead of
+writing memory-filled notes.
 
 ## 2. Sources
 
@@ -115,17 +121,23 @@ rules.
 
 Hand over when the checker exits 0 on all four artifacts, the top-ranked questions each name
 a decision, and the summary states how many claims are `Checked`, `Reported`, `Analysis` and
-`Open`. Report any step not run, such as no web access or no data profile, and what it left
-uncovered.
+`Open`, along with the spot-checked `Checked` claim IDs/lines (or `not spot-checked` with
+reason). Report any step not run, such as no web access, missing `extract-documents`, or no
+data profile, and what it left uncovered.
 
 ## Boundaries
 
 This skill learns an outside subject. A codebase's own terminology, `CONTEXT.md` files and
-ADRs belong to domain-modeling. Profiling tables, keys and codes belongs to map-data-source;
+ADRs stay with the project's own codebase documentation. Version-specific API, CLI, or library
+docs belong to `find-docs`. Profiling tables, keys and codes belongs to `map-data-source`;
 this skill turns its unexplained findings into questions. Converting documents to text
-belongs to extract-documents.
+belongs to `extract-documents`. For combined domain learning and data mapping in one sequence,
+invoke `/onboard-data` or `$onboard-data`.
 
-[Methods](references/methods.md) explains why the steps are shaped this way.
-[Sources](references/sources.md) records the ideas adopted and where this skill departs.
-The `assets/` files are a synthetic, invented domain: one clean set and one file with planted
-defects.
+Read [methods](references/methods.md) only when explaining the design rationale or adapting
+interview practices.
+Read [sources](references/sources.md) only when checking provenance or updating adopted methods.
+Synthetic example and test fixtures for `check_domain_notes.py` live in
+[clean-sources](assets/clean-sources.md), [clean-glossary](assets/clean-glossary.md),
+[clean-primer](assets/clean-primer.md), [clean-questions](assets/clean-questions.md), and
+[defective-notes](assets/defective-notes.md) (planted defects).

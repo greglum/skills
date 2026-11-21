@@ -155,6 +155,14 @@ class DomainNotesTests(unittest.TestCase):
                 self.assertEqual(code, 2)
                 self.assertIn(message, error["error"])
 
+    def test_common_two_word_role_titles_pass(self):
+        for role in ("Data Architect", "Principal Scientist", "General Counsel", "Operations Coordinator"):
+            with self.subTest(role=role):
+                code, report = run_mutated("questions", "| Intake clerk |", f"| {role} |")
+                self.assertEqual(code, 0, report["findings"])
+        code, report = run_mutated("questions", "| Intake clerk |", "| Jane Doe |")
+        self.assertEqual((code, {f["check"] for f in report["findings"]}), (1, {"answerer_not_role"}))
+
 
 if __name__ == "__main__":
     unittest.main()

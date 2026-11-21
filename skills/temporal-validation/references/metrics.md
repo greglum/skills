@@ -40,9 +40,8 @@ than they look.
 
 ## Rare events
 
-Pit stops are rare among laps; the research lane reported about 3% (Reported, research lane
-2026-11-20, not rechecked). Analysis: at a 3% base rate, a model that never predicts a stop
-scores 97% accuracy. Report instead:
+Pit stops are irregular and rare among laps (Peng et al., arXiv:2010.01707v2). For example,
+at a 3% base rate, a model that never predicts a stop scores 97% accuracy. Report instead:
 
 - precision and recall at the operating threshold, chosen on train folds only;
 - PR-AUC (average precision) beside the base rate, which is its no-skill value;
@@ -51,6 +50,15 @@ scores 97% accuracy. Report instead:
 
 Keep the threshold fixed across test folds. Report the count of positive rows per fold.
 A fold with very few positives gives an unstable estimate; say so.
+
+## Forecast export contract
+
+When exporting fold results from `folds.csv` to `forecasts.json` for `scripts/baseline.py`
+(see [example forecasts](../assets/forecasts.json)):
+
+- Set `schema_version: 1`, `season_length` (`1` for naive, `m > 1` for seasonal naive), and `quantiles` (`[]` or distinct values in `(0, 1)`).
+- Emit one entry in `folds` per evaluated fold using the same `fold` identifier string from `folds.csv`.
+- Supply that fold's `train` target values, `actual` test target values, `point` forecasts (matching `actual` length), and optional `quantile_forecasts` keyed by stringified quantile.
 
 ## Across folds
 
