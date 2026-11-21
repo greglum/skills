@@ -59,6 +59,7 @@
     "design-and-motion": [
       "animate",
       "bounded-generative-ui",
+      "deslop",
       "deslop-ui",
       "find-animation-opportunities",
       "fit-surface",
@@ -90,12 +91,16 @@
     ]
   },
   "companions": {
+    "animate": ["review-animations", "ui-motion"],
     "delete-first": ["simplify-code"],
+    "deslop-ui": ["fit-surface", "deslop"],
     "distribution-draft": ["deslop"],
     "learn-domain": ["extract-documents"],
     "onboard-data": ["learn-domain", "map-data-source"],
-    "polish-animations": ["find-animation-opportunities", "animate", "review-animations"],
+    "polish-animations": ["find-animation-opportunities", "animate", "review-animations", "ui-motion"],
     "retro": ["retro-guardrails", "retro-verification", "retro-agent-context", "retro-agent-friction"],
-    "telemetry-anomalies": ["telemetry-contract"]
+    "review-animations": ["ui-motion", "animate"],
+    "telemetry-anomalies": ["telemetry-contract"],
+    "web-app-design": ["ui-motion", "deslop-ui", "fit-surface"]
   }
 }

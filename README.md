@@ -162,7 +162,7 @@ Developer Knowledge connection. The [security audit coverage guide](skills/secur
 records what a policy simulator evaluated and which cases need further checks.
 
 The [editing notes](skills/motion-film/references/sources-editing.md) credit the research on
-proposed speech cuts and saved revisions. The [21st.dev reference](skills/web-app-design/references/sites/19-21st-dev.md)
+proposed speech cuts and saved revisions. The [21st.dev reference](skills/web-app-design/references/resource-index.md#21stdev-magic-proxy-and-request-boundary)
 records the legacy Magic proxy and hosted request boundary.
 
 The [campaign source notes](skills/motion-film/references/sources.md#reusable-campaigns-november-14-2026)

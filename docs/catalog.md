@@ -17,7 +17,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
-| [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Build and verify model-selected layouts that preserve app-owned facts and evidence. | Automatic |
+| [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Measure codebase or task/harness quality against a fixed profile with source evidence. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan source-backed website, YouTube and LinkedIn content, then compare matched measurement windows. | Automatic |
@@ -78,8 +78,8 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |
-| [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix loading continuity, transitions, overlays, and gestures in a running app. | Automatic |
-| [`web-app-design`](../skills/web-app-design/SKILL.md) | Build or redesign a web app from researched references, or document its design language. | Automatic |
+| [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix existing loading continuity, transitions, overlays, gestures, and stutter in a running app. | Automatic |
+| [`web-app-design`](../skills/web-app-design/SKILL.md) | Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md. | Automatic |
 | [`write-swift`](../skills/write-swift/SKILL.md) | Implement Swift changes with explicit toolchain, isolation, cancellation and error contracts. | Automatic |
 
 See [name migrations](migrations.md) before updating an older install.

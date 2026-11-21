@@ -126,7 +126,7 @@ def build(manifest_path):
               "CONTEXT": html.escape(capture), "CARDS": "\n".join(cards),
               "IDENTITY": digest, "REVIEW_DATA": encoded}
     rendered = re.sub(r"__(TITLE|QUESTION|CONTEXT|CARDS|IDENTITY|REVIEW_DATA)__",
-                      lambda match: values[match.group(1)], template.read_text())
+                      lambda match: values[match.group(1)], template.read_text(encoding="utf-8"))
     return rendered, digest
 
 
