@@ -22,6 +22,7 @@ of his work. This repository holds the installable bundles and usage documentati
 | Check a web page across widths and states | [fit-surface](skills/fit-surface/SKILL.md) | A measured layout and accessibility check |
 | Understand a large change before reviewing it | [guided-review](skills/guided-review/SKILL.md) | A reading guide tied to the actual diff |
 | Investigate a disputed dashboard number | [reconcile-metric](skills/reconcile-metric/SKILL.md) | An independent calculation with the difference explained |
+| Plan, rehearse, or audit a data migration | [reconcile-migration](skills/reconcile-migration/SKILL.md) | Reconciled table, column, key-hash, and drop-rule proof |
 | Find and check an implicit state machine | [state-machine-audit](skills/state-machine-audit/SKILL.md) | Source-backed transitions, a bounded check, and a statechart |
 | Explain a system and explore its relationships | [diagram-design](skills/diagram-design/SKILL.md) | A diagram or standalone graph viewer |
 | Explore a system's parts and behavior | [system-anatomy](skills/system-anatomy/SKILL.md) | A source-grounded interactive anatomy or cutaway |

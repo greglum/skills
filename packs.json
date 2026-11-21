@@ -21,6 +21,7 @@
       "iac-teardown",
       "loop-engineering",
       "postgres-investigate",
+      "reconcile-migration",
       "review-integration",
       "review-pending-changes",
       "review-pr",
@@ -90,6 +91,7 @@
       "onboard-data",
       "postgres-investigate",
       "reconcile-metric",
+      "reconcile-migration",
       "telemetry-anomalies",
       "telemetry-contract",
       "temporal-validation"
