@@ -157,11 +157,11 @@ For a longer explanation with a runnable example, see [how the toolkit works](do
 
 ## Sources and credits
 
-[Documentation lookup](skills/find-docs/SKILL.md#sources) can use an existing Google
+[Documentation lookup](skills/find-docs/references/sources.md#google-developer-knowledge) can use an existing Google
 Developer Knowledge connection. The [security audit coverage guide](skills/security-audit/references/coverage.md)
 records what a policy simulator evaluated and which cases need further checks.
 
-The [editing notes](skills/motion-film/references/sources-editing.md) credit the research on
+The [editing notes](skills/motion-film/references/sources-earlier.md#speech-editing-and-frame-feedback-sources-october-25-to-november-6-2026) credit the research on
 proposed speech cuts and saved revisions. The [21st.dev reference](skills/web-app-design/references/resource-index.md#21stdev-magic-proxy-and-request-boundary)
 records the legacy Magic proxy and hosted request boundary.
 
@@ -230,7 +230,7 @@ checks other permitted browsers and rendered text when a reader or browser backe
 For generated 3D props, the [film mesh checks](skills/motion-film/references/material-3d.md#qualify-an-imported-mesh)
 cover coarse inputs, scene scale and exported geometry cost.
 
-For recorded footage, the [speech-editing notes](skills/motion-film/references/sources-editing.md#october-27-video-editor-review)
+For recorded footage, the [speech-editing notes](skills/motion-film/references/sources-earlier.md#october-27-video-editor-review)
 explain verbatim transcript checks and matched-frame correction review.
 
 For a film based on an existing format, [map the reference's story beats to the new subject](skills/motion-film/references/direction.md#adapt-a-references-story-structure)

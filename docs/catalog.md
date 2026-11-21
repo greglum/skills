@@ -20,7 +20,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Measure codebase or task/harness quality against a fixed profile with source evidence. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
-| [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan source-backed website, YouTube and LinkedIn content, then compare matched measurement windows. | Automatic |
+| [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive code comments, move decisions into ADRs, draft excuse issues, and set up a comment-ban ratchet. | By name |
@@ -75,7 +75,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
-| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
+| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create, revise, or review post-release tests for YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |
 | [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix existing loading continuity, transitions, overlays, gestures, and stutter in a running app. | Automatic |
