@@ -9,12 +9,16 @@ for dependency in grep find xargs sed perl; do
     exit 2
   fi
 done
+targets=()
 for target in "$@"; do
   if [ ! -f "$target" ] && [ ! -d "$target" ]; then
     printf 'ui-tells: target is not a file or directory: %s\n' "$target" >&2
     exit 2
   fi
+  # find has no end-of-options marker, and perl opens names magically: anchor relative paths.
+  case "$target" in /*) targets+=("$target") ;; *) targets+=("./$target") ;; esac
 done
+set -- "${targets[@]}"
 INCLUDE=(--include='*.tsx' --include='*.jsx' --include='*.ts' --include='*.js' --include='*.vue' --include='*.svelte' --include='*.html' --include='*.css' --include='*.scss' --include='*.mdx')
 EXCLUDE=(--exclude-dir=node_modules --exclude-dir=dist --exclude-dir=build --exclude-dir=coverage --exclude-dir=.git --exclude='*.test.*' --exclude='*.spec.*' --exclude='*.stories.*')
 strong=0

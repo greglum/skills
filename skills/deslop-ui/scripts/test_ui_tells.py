@@ -19,6 +19,18 @@ class ScannerContractTests(unittest.TestCase):
             check=False,
         )
 
+    def test_dash_named_target_is_a_path_not_a_find_expression(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "-delete"
+            target.mkdir()
+            source = target / "App.tsx"
+            source.write_text('<p>Ship it \U0001F680</p>\n')
+            result = self.scan(root, "-delete")
+            self.assertTrue(source.exists(), "the scan deleted a file under the target")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("V8 emoji", result.stdout)
+
     def test_invalid_target_is_failure_even_with_valid_matches(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
