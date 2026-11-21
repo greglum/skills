@@ -257,6 +257,13 @@ class BundleChecks(unittest.TestCase):
                 errors = check_reader_links(self.root)
                 self.assertEqual(len(errors), 1)
                 self.assertIn(message, errors[0])
+        guide.write_text("# Start\n")
+        maintainers = docs / "maintainers"
+        maintainers.mkdir()
+        (maintainers / "guide.md").write_text("[Gone](retired.md)\n")
+        errors = check_reader_links(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("broken relative link 'retired.md'", errors[0])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Agent toolkit
 
-Skills, command-line tools, and workflow guides for Claude Code and Codex,
+Skills, command-line tools, and workflow guides for Claude Code, Codex, and Antigravity,
 maintained by Greg Lum. They cover code review, debugging, web design, diagrams,
 films, and source-backed writing.
 
@@ -130,6 +130,9 @@ In Codex:
 $guided-review Explain the changes on this branch against main.
 Give me a reading order and describe the important behavior changes.
 ```
+
+In Antigravity, name the skill in your prompt or rely on automatic selection from its
+`description` (it uses no `/` or `$` prefix).
 
 [What was tested in each harness](docs/verification.md#tested-in-real-harnesses) records the
 revision, versions and limits, including a browser that would not start under Codex's

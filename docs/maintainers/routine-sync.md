@@ -73,4 +73,8 @@ row to the private [release ledger](releases.md) so each public head can be trac
 Close superseded private draft PRs only after their changes are integrated and checked.
 Leave original dirty worktrees, stashes and recovery branches intact unless cleanup is requested.
 Installed skill links and website catalogs are separate consumers; update them only within
-their authorized scope and gates.
+their authorized scope and gates. When updating GregLum.com (`/learn/skills`), sync from
+`greglum/agent-toolkit` via `scripts/learn/sync-skills.mjs` into
+`apps/portfolio/src/content/skills.json` in a separate authorized website worktree and UX
+check; keep private research, release records and agent reports out of site assets and
+metadata, and link only the `https://greglum.com/` homepage from public catalog docs.

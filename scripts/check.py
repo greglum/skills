@@ -142,6 +142,24 @@ def frontmatter(text: str) -> dict[str, Field] | None:
     return fields
 
 
+def check_links(path: Path, body: str, boundary: Path, scope: str) -> list[str]:
+    """Validate relative Markdown links and heading anchors against boundary."""
+    errors = []
+    resolved_boundary = boundary.resolve()
+    for raw_target in LINK_RE.findall(body):
+        target, _, fragment = unquote(link_target(raw_target)).partition("#")
+        if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("~"):
+            continue
+        resolved = (path.parent / target if target else path).resolve()
+        if not resolved.is_relative_to(resolved_boundary):
+            errors.append(f"{path}: link leaves {scope} '{target}'")
+        elif not resolved.exists():
+            errors.append(f"{path}: broken relative link '{target}'")
+        elif fragment and resolved.suffix == ".md" and resolved.is_file() and fragment not in heading_anchors(resolved):
+            errors.append(f"{path}: broken heading anchor '{target}#{fragment}'")
+    return errors
+
+
 def check_skill(skill: Path) -> list[str]:
     errors = []
     findings = []
@@ -196,37 +214,19 @@ def check_skill(skill: Path) -> list[str]:
                     fenced = not fenced
                 elif not fenced and EM_DASH in line:
                     errors.append(f"{f}:{n}: em dash in prose; use plain punctuation")
-            for raw_target in LINK_RE.findall(body):
-                target, _, fragment = unquote(link_target(raw_target)).partition("#")
-                if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("~"):
-                    continue
-                resolved = (f.parent / target if target else f).resolve()
-                if not resolved.is_relative_to(skill.resolve()):
-                    errors.append(f"{f}: link leaves its skill bundle '{target}'")
-                elif not resolved.exists():
-                    errors.append(f"{f}: broken relative link '{target}'")
-                elif fragment and resolved.suffix == ".md" and resolved.is_file() and fragment not in heading_anchors(resolved):
-                    errors.append(f"{f}: broken heading anchor '{target}#{fragment}'")
+            errors += check_links(f, body, skill, "its skill bundle")
     return errors
 
 
 def check_reader_links(root: Path = REPO) -> list[str]:
-    """Check the public entry points, including in an extracted source archive."""
+    """Check the public entry points, including in an extracted source archive, plus maintainer docs when present."""
     paths = sorted(root.glob("*.md")) + sorted((root / "docs").glob("*.md"))
     paths += sorted((root / "docs/examples").rglob("*.md"))
+    if (root / "docs/maintainers").is_dir():
+        paths += sorted((root / "docs/maintainers").rglob("*.md"))
     errors = []
     for path in paths:
-        for raw_target in LINK_RE.findall(path.read_text()):
-            target, _, fragment = unquote(link_target(raw_target)).partition("#")
-            if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("~"):
-                continue
-            resolved = (path.parent / target if target else path).resolve()
-            if not resolved.is_relative_to(root.resolve()):
-                errors.append(f"{path}: link leaves the repository '{target}'")
-            elif not resolved.exists():
-                errors.append(f"{path}: broken relative link '{target}'")
-            elif fragment and resolved.suffix == ".md" and resolved.is_file() and fragment not in heading_anchors(resolved):
-                errors.append(f"{path}: broken heading anchor '{target}#{fragment}'")
+        errors += check_links(path, path.read_text(errors="replace"), root, "the repository")
     return errors
 
 

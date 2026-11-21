@@ -65,12 +65,23 @@ def list_packs(packs: dict) -> int:
 
 def missing_companions(names: list[str], packs: dict, home: Path, harness: str, codex_only: set[str]) -> dict:
     """Companions of the selected skills that this run neither installs nor finds installed."""
-    root = {"claude": ".claude/skills", "antigravity": ".gemini/config/skills"}.get(harness, ".agents/skills")
+    roots = []
+    if harness in ("both", "codex", "all"):
+        roots.append(".agents/skills")
+    if harness in ("both", "claude", "all"):
+        roots.append(".claude/skills")
+    if harness in ("antigravity", "all"):
+        roots.append(".gemini/config/skills")
     selected, missing = set(names), {}
     for name in names:
-        needed = [c for c in packs.get("companions", {}).get(name, [])
-                  if c not in selected and not os.path.lexists(home / root / c)
-                  and not (harness in ("claude", "antigravity") and c in codex_only)]
+        needed = [
+            c for c in packs.get("companions", {}).get(name, [])
+            if c not in selected and any(
+                not os.path.lexists(home / root / c)
+                for root in roots
+                if not (root != ".agents/skills" and (name in codex_only or c in codex_only))
+            )
+        ]
         if needed:
             missing[name] = needed
     return missing

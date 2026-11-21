@@ -3,6 +3,9 @@
 A skill supplies working knowledge a capable agent would otherwise lack. Start with the
 [workflow map](../workflows.md) and extend an existing owner when it already handles the job.
 Use [curation](curation.md) to assess sources and [verification](../verification.md) to run checks.
+See [contributing](contributing.md) for private catalog submission rules, [local delivery](local-delivery.md)
+for `local-ci` and merge guards, and [routine sync](routine-sync.md) plus the
+[release ledger](releases.md) for public snapshots.
 For a full audit and behavioral comparison, explicitly invoke `/harden-skill <path>` in
 Claude Code or `$harden-skill <path>` in Codex.
 
@@ -55,7 +58,7 @@ for optional tools in `compatibility`, within its 500-character limit. Avoid hid
 credential setup, hooks or permission grants.
 
 Inherit the user's harness, model and effort settings. Global skills omit Claude Code's
-`model` and `effort` overrides. Keep trigger text in `description`; Codex does not use Claude's
+`model` and `effort` overrides. Keep trigger text in `description`; Codex and Antigravity do not use Claude's
 `when_to_use`. Describe required capabilities rather than named worker types or a second
 provider. Report what remains unverified when a capability is unavailable.
 
@@ -79,8 +82,10 @@ project owner. Treat renaming and removal as breaking changes; update callers, c
 and [migration guidance](../migrations.md) together. A consumer may require the old name before
 inference begins. Explicit-only workflows must remain explicitly invoked.
 
-This catalog targets Claude Code and Codex. Other upload formats may accept fewer frontmatter
-fields and may not preserve invocation controls. Validate a separately packaged copy against
+This catalog targets Claude Code, Codex, and Antigravity (via opt-in `install.py --harness antigravity`).
+Antigravity documents only `name` and `description` frontmatter and has no explicit-only suppression key,
+so keep Antigravity installs curated to skills you intend it to load. Other upload formats may accept fewer
+frontmatter fields and may not preserve invocation controls. Validate a separately packaged copy against
 its destination before distributing it; do not silently weaken an explicit-only contract.
 
 ## Compose skills
@@ -113,6 +118,7 @@ skill defects from fixture defects. Include the intended smaller model when appl
 authorized. A fixture that directly states the lesson cannot test whether the skill adds it.
 
 Record the source revision, model, harness, input, assertions, results and unrun dimensions.
+See [harness-trial-20261104.md](harness-trial-20261104.md) for the November 4 harness-trial record backing the verification doc.
 A static pass establishes structure. A supplied-skill run establishes behavior on that case.
 Automatic selection needs an invocation trace from the target harness. A good answer alone
 proves neither selection nor a general quality, speed or cost improvement. Preserve guards,

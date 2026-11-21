@@ -115,6 +115,18 @@ class InstallChecks(unittest.TestCase):
         again = self.run_install("--only", "retro")
         self.assertNotIn("warning:", again.stdout)
 
+    def test_missing_companions_checks_every_selected_harness(self):
+        codex_only_install = self.run_install(
+            "--harness", "codex", "--only", "retro-agent-context,retro-agent-friction,retro-verification"
+        )
+        self.assertEqual(codex_only_install.returncode, 0, codex_only_install.stderr)
+        for harness in ("both", "all"):
+            with self.subTest(harness=harness):
+                res = self.run_install("--harness", harness, "--only", "retro", "--dry-run")
+                self.assertEqual(res.returncode, 0, res.stderr)
+                self.assertIn("warning: retro works with", res.stdout)
+                self.assertIn("retro-verification", res.stdout)
+
     def test_prune_only_installs_nothing(self):
         agents = self.home / ".agents/skills"
         agents.mkdir(parents=True)
@@ -207,8 +219,6 @@ class InstallChecks(unittest.TestCase):
         self.assertTrue((claude / "personal").is_dir())
 
     def test_failed_link_restores_identical_installed_copy(self):
-        import shutil
-
         dest = self.home / ".agents/skills/find-docs"
         shutil.copytree(REPO / "skills/find-docs", dest)
         original = (dest / "SKILL.md").read_bytes()
