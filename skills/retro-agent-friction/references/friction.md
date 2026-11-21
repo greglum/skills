@@ -12,19 +12,20 @@ wins, and are leads until one record is verified.
 
 | Category | Basis | Meaning | Likely durable fix and owner |
 | --- | --- | --- | --- |
-| `classifier_no_verdict` | structural | Claude auto mode gave no verdict (`toolDenialKind`), often after a hook rewrote the input | Stop the rewrite for that command, or allow it: `update-config` |
-| `classifier_blocked` | structural | Auto mode refused the call | Usually correct; a recurring false block needs a permission rule: `update-config` |
-| `permission_rule_denied`, `permission_denied_other` | structural | A permission rule or the user denied the call | Read-only calls: `fewer-permission-prompts`; others: `update-config` |
-| `rewrite_then_failed` | structural | A PreToolUse hook rewrote the input and the call then failed | Fix or narrow the hook: `update-config` |
-| `hook_blocking_error`, `hook_non_blocking_error`, `hook_cancelled`, `slow_hook` | structural | A hook blocked, failed, was cancelled or took 10 s or more | Repair or scope the hook: `update-config` |
-| `rerun_without_sandbox` | structural | A call failed, then ran again with the sandbox disabled | A sandbox allowance (host, path) via `update-config`, or a wrapper |
+| `classifier_no_verdict` | structural | Claude auto mode gave no verdict (`toolDenialKind`), often after a hook rewrote the input | Stop the rewrite for that command, or allow it: `update-config` or harness settings |
+| `classifier_blocked` | structural | Auto mode refused the call | Usually correct; a recurring false block needs a permission rule: `update-config` or harness settings |
+| `permission_rule_denied`, `permission_denied_other` | structural | A permission rule or the user denied the call | Read-only calls: `fewer-permission-prompts` or harness permission rules; others: `update-config` or harness settings |
+| `rewrite_then_failed` | structural | A PreToolUse hook rewrote the input and the call then failed | Fix or narrow the hook: `update-config` or harness hook config |
+| `hook_blocking_error`, `hook_non_blocking_error`, `hook_cancelled`, `slow_hook` | structural | A hook blocked, failed, was cancelled or took 10 s or more | Repair or scope the hook: `update-config` or harness hook config |
+| `rerun_without_sandbox` | structural | A call failed, then ran again with the sandbox disabled | A sandbox allowance (host, path) via `update-config` or harness settings, or a wrapper |
 | `repeated_failing_call` | structural | The same call failed again in one session | Depends on the cause; read the paired category |
 | `slow_call` | structural | A tool call took 120 s or more; `slow_calls_by_family` splits gate, build, install, git, gh, other | A faster or scoped gate, or a wrapper: `encode-correction` |
 | `output_too_large` | structural | Output was persisted or refused as too large | A bounded command or wrapper, or one instruction line |
 | `compaction`, `api_error`, `interrupted` | structural | Context compacted, the API failed, or a turn was aborted | Compactions: smaller outputs and reads; others are usually environment noise |
 | `command_failed`, `tool_failed` | structural | A failed call that matched no text rule | Inspect the hash before acting |
-| `sandbox_denied` | heuristic | Operation not permitted, read-only file system, sandbox text | Sandbox write path or host rule: `update-config` |
-| `tls_failure` | heuristic | Certificate, x509 or TLS errors, for example `gh` under the sandbox | Sandbox network or keychain allowance: `update-config` |
+| `hook_blocked` | heuristic | Error text reports a hook error or block (for example `PreToolUse:` or `PostToolUse:`) | Inspect the hash; repair or scope the hook via `update-config` or harness hook config |
+| `sandbox_denied` | heuristic | Operation not permitted, read-only file system, sandbox text | Sandbox write path or host rule: `update-config` or harness settings (`~/.codex/config.toml`) |
+| `tls_failure` | heuristic | Certificate, x509 or TLS errors, for example `gh` under the sandbox | Sandbox network or keychain allowance: `update-config` or harness settings |
 | `network_failure` | heuristic | Name resolution or refused connections | Allowlist the host or accept as environment |
 | `shell_alias_or_syntax` | heuristic | Command not found, alias or shell function breakage, zsh parse errors | Shell alias change or a wrapper script |
 | `timeout` | heuristic | Timed-out commands | A bounded or backgrounded command; a gate fix |

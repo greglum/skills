@@ -39,7 +39,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and change impact, then verify affected consumers. | Automatic |
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
-| [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill across supported agent clients. | By name |
+| [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take committed branch work from ready to merged through review, fixes, gates, and squash-merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |
@@ -56,10 +56,10 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed branches and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`retro`](../skills/retro/SKILL.md) | Triage recent work across the retro focuses and run the two most useful. | Automatic |
-| [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near a limit, and report the fix for each. | Automatic |
+| [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near an instruction/context budget limit, and report the fix for each. | Automatic |
 | [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
 | [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find mistakes that recur in recent commits and reviews, check earlier controls, and report which lessons deserve a control. | Automatic |
-| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that got past tests, gates, self-scores or review, and report the layer that keeps missing them. | Automatic |
+| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that got past tests, gates, self-scores or review, and route the missing layer to the nearest suite owner or encode-correction. | Automatic |
 | [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |

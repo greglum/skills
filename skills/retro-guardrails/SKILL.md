@@ -1,6 +1,6 @@
 ---
 name: retro-guardrails
-description: "Guardrails retrospective on recent commits and pull request reviews. Use for recurring mistakes, what keeps breaking or simplicity debt. Checks whether earlier fixes held and reports which lessons deserve a guardrail. Report-only; encode-correction implements one; a general retro starts at retro."
+description: "Guardrails retro on commits and PR reviews for recurring mistakes or simplicity debt. Checks earlier fixes and reports needed controls. Report-only: encode-correction implements, learn-taste saves rules, retro runs general retros; escapes go to retro-verification, context to retro-agent-context, sessions to retro-agent-friction or analyze-agent-history."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. Subagents are optional. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 
@@ -9,8 +9,10 @@ compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authe
 Find the mistakes that keep coming back, check whether earlier controls held, and report which
 lessons deserve a control. A clean run with no recommendation is a good result.
 
-This skill owns windowed collection, the ledger and the report. `encode-correction` owns the evidence
-bar and the choice and proof of a control; use its steps 1 and 2 as the standard when it is installed.
+This skill owns windowed collection, the ledger, and the report. When `retro` invokes it for triage,
+run only `## 2. Collect evidence` as a one-off without writing state. Downstream implementation of
+accepted findings belongs to `encode-correction`, which receives the structured handoff packet as a
+separate user request.
 This skill does not edit the repository, commit, push, post, merge, schedule, change skills or
 instructions, or run the repository's gates, tests, hooks or scripts. The user starts any follow-up
 as a separate request.
@@ -35,6 +37,7 @@ Done when the target, window, tracking mode and state location are stated.
 
 ## 2. Collect evidence
 
+Create `<private-temp-file>` outside the repository with `mktemp` and remove it when the run ends.
 Run the collector from this skill's folder with one window option:
 
 ```sh
@@ -46,10 +49,12 @@ python3 scripts/collect_history.py --repo <repo> --days 30 --start-tracking --ou
 Use the first for a tracked run, the second for a requested window, and the third only for the first
 tracked run.
 
-Read `coverage` first and report `gaps` and `limits`. Exit 2 means an evidence gap. Keep "no reviews
-exist" apart from "reviews were unavailable". The local ref may be stale, so state how you checked
-freshness, or say you did not. Read later files from `coverage.head` with `git show`, because the
-checkout may differ.
+Read `coverage` first and report `gaps` and `limits`. Exit 1 from `collect_history.py` or
+`retro_state.py` is a hard failure (such as a non-git directory, invalid ref, or missing Python
+3.10+); stop the run and report the exact error without writing ledger or marker state. Exit 2 means
+an evidence gap. Keep "no reviews exist" apart from "reviews were unavailable". The local ref may be
+stale, so state how you checked freshness, or say you did not. Read later files from
+`coverage.head` with `git show`, because the checkout may differ.
 
 - An empty window is a result. Run step 3, skip to step 7 and report it.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
@@ -80,8 +85,10 @@ Then read at most 20 diffs, largest risk first, using `--stat` before a full dif
 unread. Look for reverts, fixes of recent work, paths with repeated fixes, fixes inside merged
 branches (`side_commits`), applied review findings, the same cleanup repeated, corrected doc drift, a
 check widened soon after it landed, rework inside one change, and simplicity debt: dead code, one-line
-forwarders and layers with one caller removed by hand more than once. Agent context and session
-friction belong to their own retro skills when installed.
+forwarders and layers with one caller removed by hand more than once. Agent context
+(`retro-agent-context`), session friction (`retro-agent-friction`), verification escapes
+(`retro-verification`), raw session feedback (`analyze-agent-history`), and distilling accepted
+lessons into guidance (`learn-taste`) belong to their own skills when installed.
 
 Group incidents by the same failed invariant. Commits that share copied text are one incident.
 Discard bot noise and preferences.
@@ -90,8 +97,8 @@ Done when each group lists its incidents with references.
 
 ## 5. Admit
 
-Apply encode-correction's bar: two distinct incidents of the same failed invariant, and a re-review
-of one incident is still one. Then cap each group by this run's evidence:
+Require at least two distinct incidents of the same failed invariant (a re-review of one incident is
+still one) or an explicit user rule. Then cap each group by this run's evidence:
 
 - `confirmed`: meets the bar with review evidence available, and still possible at `coverage.head`.
 - `candidate`: meets the bar on git evidence only, or is unproven at the head. Name what would confirm it.
@@ -108,20 +115,21 @@ Done when every group has a disposition and evidence.
 
 ## 6. Recommend
 
-Recommend at most three controls, only for `confirmed` groups, strongest evidence first. Choose the
-level with encode-correction's step 2 order when it is installed; otherwise prefer, in order, an
-owner that already holds the rule, architecture or types, an existing gate, a behavior test, then
-one line of guidance. Read [the ledger and report reference](references/ledger.md) for the fields
-each recommendation needs. A `candidate` may name a possible control, marked unproven.
+Recommend at most three controls, only for `confirmed` groups, strongest evidence first. Prefer in
+order an owner that already holds the rule, architecture or types, an existing gate, a behavior test,
+then one line of guidance. Read [the ledger and report reference](references/ledger.md) for the
+fields each recommendation needs. A `candidate` may name a possible control, marked unproven.
 
-Done when each recommendation can be handed to encode-correction without rereading the history.
+Done when each confirmed recommendation includes `source revision`, `finding ID`,
+`verified incidents`, `target owner`, and `unresolved limits` for downstream `encode-correction`
+without rereading history.
 
 ## 7. Report and record
 
 Keep the report under 150 lines:
 
 1. Anything needing attention, including recurrences and risks.
-2. Coverage, gaps and limits.
+2. Coverage, gaps, limits, and collector command/exit code (`0` vs `2`).
 3. Control outcomes.
 4. Findings with evidence, up to five.
 5. Recommended controls, up to three.

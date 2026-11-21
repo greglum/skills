@@ -43,7 +43,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    if args.ref and args.ref.startswith("-"):
+        raise SystemExit(f"invalid --ref: {args.ref}")
     repo = Path(git(args.repo, "rev-parse", "--show-toplevel").strip())
+    if args.output and args.output.resolve().is_relative_to(repo.resolve()):
+        raise SystemExit(f"--output must be outside the repository: {args.output}")
     remote = (try_git(repo, "remote", "get-url", "origin") or "").strip() or None
     key = repo_key(repo)
     ref = args.ref or default_ref(repo)
@@ -71,8 +75,11 @@ def main() -> int:
         prs = read_prs(slug, numbers[: args.max_prs])
         if prs["status"] == "unavailable":
             gaps.append(f"GitHub unavailable: {prs['reason']}")
-        elif prs["missing"]:
-            gaps.append(f"pull requests not returned: {prs['missing'][:20]}")
+        else:
+            if prs.get("errors"):
+                gaps.append(f"GitHub GraphQL errors: {'; '.join(prs['errors'][:5])}")
+            if prs["missing"]:
+                gaps.append(f"pull requests not returned: {prs['missing'][:20]}")
         truncated = [p["number"] for p in prs["items"] if p["review_count"] > 30 or p["comment_count"] > 30 or p["thread_count"] > 40]
         if truncated:
             gaps.append(f"review evidence truncated on pull requests: {truncated[:20]}")
@@ -120,6 +127,7 @@ def main() -> int:
         "pull_requests": items,
     }
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({"repo_key": key, "coverage": coverage}, indent=1))
     else:

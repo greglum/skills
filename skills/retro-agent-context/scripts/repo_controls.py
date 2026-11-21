@@ -45,7 +45,7 @@ def repo_controls(repo: Path, ref: str) -> dict[str, Any]:
     roots = {
         path.split("/skills/")[0] + "/skills"
         for path, _ in entries
-        if "/skills/" in path and path.startswith((".agents/", ".claude/"))
+        if "/skills/" in path and path.startswith((".agents/", ".claude/", ".gemini/"))
     }
     return {
         "instruction_files": instructions[:40],

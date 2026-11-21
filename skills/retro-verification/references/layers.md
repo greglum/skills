@@ -47,7 +47,7 @@ Read the fix diff with `--stat` first, then the hunks, before accepting an attri
 
 | Miss mode | Usual fix | Handoff |
 | --- | --- | --- |
-| `absent` at a test layer | A behavior or contract test at the nearest suite | `tune-tests`, which applies the repository's test-value policy |
+| `absent` at a test layer | A behavior or contract test at the nearest suite | The nearest test suite owner, or `encode-correction` (behavior test level) |
 | `absent` or `blind` at a gate | Extend or add a gate check | `encode-correction` |
 | `skipped` | Make the lane mandatory for the paths that need it, or make the default profile include it | `encode-correction`, at the gate owner |
 | `blind` at a rig or harness | Add the missing scenario, such as keyboard, toast or focus states | The rig's owner file |

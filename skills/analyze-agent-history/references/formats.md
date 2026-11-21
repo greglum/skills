@@ -18,7 +18,8 @@ cannot read is `unreadable_cwd`, and an unreadable store is listed under `blocke
 worktree resolves through its nearest existing parent and is counted separately. A cwd that
 resolves nowhere is `unresolved_cwd`. Folder names are never matched.
 
-Matched sessions are read whole, oldest first, up to 2000; more is a reported cap. In this mode a
+When more than 2000 sessions match, the newest 2000 are kept and read newest first; the excess
+count is reported in `discovery.sessions_capped`. In this mode a
 record over 1 MiB is skipped and counted instead of excluding the file. Claude subagent
 transcripts are skipped as delegated. Antigravity conversations are SQLite: recent files are
 counted under `uncovered_stores` and never opened. Copilot stores are not discovered.
@@ -96,3 +97,4 @@ multiple sessions can still describe the same incident.
 `complete_for_supported_messages` means this bounded parser accounted for the supplied
 recognized shapes. It does not establish full transcript completeness, native-schema validity,
 human authorship, correct semantic classification or review of actual behavior.
+Claude Code fields and newer Codex `UserMessage` shapes reflect local exports inspected on 2026-11-18 (harness versions unrecorded); see [sources and departures](sources.md) for recheck triggers.

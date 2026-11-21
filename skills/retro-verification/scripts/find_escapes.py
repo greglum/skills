@@ -265,7 +265,11 @@ def trace_fix(repo: Path, fix: dict[str, Any], parents: list[str], args: argpars
 
 def main() -> int:
     args = parse_args()
+    if args.ref and args.ref.startswith("-"):
+        raise SystemExit(f"invalid --ref: {args.ref}")
     repo = Path(git(args.repo, "rev-parse", "--show-toplevel").strip())
+    if args.output and args.output.resolve().is_relative_to(repo.resolve()):
+        raise SystemExit(f"--output must be outside the repository: {args.output}")
     ref = args.ref or default_ref(repo)
     head = git(repo, "rev-parse", f"{ref}^{{commit}}").strip()
     shas, remaining, window, gap_notes = select_commits(repo, ref, args.since_sha, args.days, args.max_commits)
@@ -361,6 +365,7 @@ def main() -> int:
         "escapes": escapes,
     }
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({"coverage": coverage}, indent=1))
     else:

@@ -32,11 +32,18 @@ another clone with the same origin URL (added after an Antigravity test found cl
 nothing, 2026-11-19); it never
 matches by folder-name slug. Antigravity's SQLite store is reported as uncovered, not parsed.
 Explicit-file mode is unchanged. The Claude Code adapter and the newer Codex `UserMessage` item
-shape come from field names and enum values inspected locally in current Claude Code desktop and
-Codex sessions on 2026-11-18; no session text was bundled and fixtures stay synthetic. The
-reader moved to `session_records.py` and is shared byte-for-byte with `retro-agent-friction`.
+shape come from schema field names and enum values inspected locally in `~/.claude/projects`
+(`type`, `sessionId`, `uuid`, `cwd`, `isSidechain`, `agentId`, `isMeta`, `isCompactSummary`,
+`toolUseResult`, `userType`, `promptSource`, `turnOrigin`, `origin`, and `message.content`
+text/`tool_result` blocks) and `~/.codex/sessions` (`session_meta.payload.cwd`, `event_msg`
+`item_completed` `UserMessage` item `id` and `content` text blocks) on 2026-11-18. Tool
+version numbers were not recorded during that inspection; no session text was bundled and
+fixtures stay synthetic. The reader moved to `session_records.py` and is shared byte-for-byte
+with `retro-agent-friction`.
 
-Recheck native fields and provenance when the exporting harness revision changes, when a
+Recheck native fields, provenance enums, and session store layouts against current local
+exports or upstream protocol definitions whenever the installed Claude Code or Codex release
+changes, when new fields appear in `unsupported_records` or `excluded_messages`, when a
 fixture reproduces misattribution, or before adding another format. Treat new metadata as
 unknown until inspected; do not silently count delegated context as a new human incident.
 

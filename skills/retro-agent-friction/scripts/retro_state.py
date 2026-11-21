@@ -17,7 +17,10 @@ STATE_ROOT = Path.home() / ".agents" / "state" / "retro"
 
 
 def _git(repo: Path, *args: str) -> str | None:
-    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False)
+    try:
+        result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False)
+    except OSError:
+        return None
     return result.stdout.strip() if result.returncode == 0 else None
 
 

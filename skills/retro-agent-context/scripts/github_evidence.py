@@ -107,16 +107,34 @@ def read_prs(slug: str, numbers: list[int]) -> dict[str, Any]:
     owner, name = slug.split("/", 1)
     items: list[dict[str, Any]] = []
     missing: list[int] = []
+    graphql_errors: list[str] = []
     for start in range(0, len(numbers), PR_BATCH):
         batch = numbers[start : start + PR_BATCH]
         fields = " ".join(f"p{n}: pullRequest(number: {n}) {{ {PR_FIELDS} }}" for n in batch)
         query = f"query($o: String!, $r: String!) {{ repository(owner: $o, name: $r) {{ {fields} }} }}"
         command = ["gh", "api", "graphql", "-f", f"query={query}", "-f", f"o={owner}", "-f", f"r={name}"]
+        code = 0
+        err = ""
         try:
             code, out, err = run(command, timeout=120)
-            if code != 0 and '"data"' not in out:
-                return {"status": "unavailable", "reason": short(err), "items": items}
-            found = (json.loads(out).get("data") or {}).get("repository") or {}
+            payload = json.loads(out) if out.strip() else {}
+            if not isinstance(payload, dict):
+                return {"status": "unavailable", "reason": short(err or out) or "invalid JSON", "items": items}
+            errors = payload.get("errors")
+            if isinstance(errors, list):
+                for entry in errors:
+                    msg = entry.get("message") if isinstance(entry, dict) else str(entry)
+                    if msg:
+                        graphql_errors.append(short(str(msg)))
+            data = payload.get("data")
+            found = data.get("repository") if isinstance(data, dict) else None
+            if (code != 0 and not isinstance(found, dict)) or (not isinstance(found, dict) and graphql_errors):
+                reason = "; ".join(graphql_errors[:5]) if graphql_errors else short(err)
+                result: dict[str, Any] = {"status": "unavailable", "reason": reason, "items": items}
+                if graphql_errors:
+                    result["errors"] = graphql_errors
+                return result
+            found = found if isinstance(found, dict) else {}
             for number in batch:
                 pr = found.get(f"p{number}")
                 if pr:
@@ -124,5 +142,9 @@ def read_prs(slug: str, numbers: list[int]) -> dict[str, Any]:
                 else:
                     missing.append(number)
         except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError, AttributeError) as error:
-            return {"status": "unavailable", "reason": type(error).__name__, "items": items}
-    return {"status": "ok", "matched": len(items), "missing": missing, "items": items}
+            reason = short(err) if isinstance(error, ValueError) and code != 0 and err.strip() else type(error).__name__
+            return {"status": "unavailable", "reason": reason, "items": items}
+    result = {"status": "ok", "matched": len(items), "missing": missing, "items": items}
+    if graphql_errors:
+        result["errors"] = graphql_errors
+    return result

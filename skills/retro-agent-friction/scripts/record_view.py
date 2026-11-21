@@ -99,26 +99,33 @@ def view(record, harness):
     return ' '.join(str(x) for x in labels if x not in (None, '')) + ' | ' + text[:200]
 
 
-def numbered_records(path):
+def numbered_records(path, issues=None):
     """Line-numbered records for --locate, with read_export's file and record limits."""
-    if Path(path).stat().st_size > MAX_FILE_BYTES:
+    try:
+        if Path(path).stat().st_size > MAX_FILE_BYTES:
+            if issues is not None:
+                issues['file_limit'] += 1
+            return
+        with Path(path).open('rb') as stream:
+            number = 0
+            while True:
+                line = stream.readline(MAX_LINE_BYTES + 1)
+                if not line:
+                    return
+                number += 1
+                if len(line) > MAX_LINE_BYTES:
+                    while line and not line.endswith(b'\n'):
+                        line = stream.readline(MAX_LINE_BYTES)
+                    continue
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                except (ValueError, UnicodeDecodeError, RecursionError):
+                    continue
+                if isinstance(record, dict):
+                    yield number, record
+    except OSError:
+        if issues is not None:
+            issues['unreadable_input'] += 1
         return
-    with Path(path).open('rb') as stream:
-        number = 0
-        while True:
-            line = stream.readline(MAX_LINE_BYTES + 1)
-            if not line:
-                return
-            number += 1
-            if len(line) > MAX_LINE_BYTES:
-                while line and not line.endswith(b'\n'):
-                    line = stream.readline(MAX_LINE_BYTES)
-                continue
-            if not line.strip():
-                continue
-            try:
-                record = json.loads(line)
-            except (ValueError, UnicodeDecodeError, RecursionError):
-                continue
-            if isinstance(record, dict):
-                yield number, record

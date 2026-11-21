@@ -245,7 +245,7 @@ def main():
     for number, info in enumerate(sessions, 1):
         session = Session(info['harness'], seen)
         if args.locate:
-            for line, record in numbered_records(info['path']):
+            for line, record in numbered_records(info['path'], issues=read_issues):
                 before = len(session.events)
                 session.feed(record, line)
                 for event in session.events[before:]:
@@ -279,7 +279,12 @@ def main():
             if event['category'] == 'slow_call':
                 slow_families[event['family']] += 1
     if args.locate:
-        return 0
+        read_issues.pop('file_limit', None)
+        if read_issues:
+            gaps.append(f'sessions unread: {dict(read_issues)}')
+        for gap in gaps:
+            print(gap, file=sys.stderr)
+        return 2 if gaps else 0
     too_large = read_issues.pop('file_limit', 0)
     if too_large:
         limits.append(f'session files over 64 MiB skipped: {too_large}')

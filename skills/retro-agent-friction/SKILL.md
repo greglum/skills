@@ -1,6 +1,6 @@
 ---
 name: retro-agent-friction
-description: "Run a retro on agent friction in this repository's Claude Code and Codex sessions. Use to find wasted turns and tokens: sandbox or permission denials, hook reruns, classifier retries, shell breakage, slow gates, repeated failures or compactions. Reports recurring friction and its durable fix. Report-only; human corrections go to analyze-agent-history."
+description: "Retro on session friction in repo Claude/Codex logs: sandbox denials, hook blocks, shell errors, slow gates, compactions. Report-only; code fixes go to encode-correction. Not for general retros (retro), human feedback (analyze-agent-history), context limits (retro-agent-context), commit defects (retro-guardrails), or test escapes (retro-verification)."
 compatibility: Needs Python 3.10+ and git. Reads ~/.claude/projects and ~/.codex/sessions; Antigravity's SQLite store is reported as a coverage gap, not parsed. Tracked runs need write access to the state folder; if it is denied, report that and leave the marker unchanged. Installs nothing and calls no model or network service.
 ---
 
@@ -10,6 +10,9 @@ Find the friction that keeps costing turns and tokens in this repository's agent
 whether earlier fixes held, and report which deserve a durable fix. A clean run with no
 recommendation is a good result.
 
+A general repository retrospective starts at `retro`; when `retro` invokes this skill for triage,
+run only `## 2. Count friction` as a one-off without writing state. Human correction counts belong
+to `analyze-agent-history`, and defects escaping passing checks belong to `retro-verification`.
 This skill owns session counting, the ledger and the report. It does not edit settings, hooks,
 aliases, scripts, instructions or skills, and it does not commit, push or post. The user starts any
 fix as a separate request with the owner this report names.
@@ -20,7 +23,8 @@ not authorized it.
 
 ## 1. Bind the run
 
-Identify the repository and the window.
+Identify the repository and the window. If the target path is not a Git repository (scripts exit 1),
+stop and report the error without creating state.
 
 - State folder: `python3 scripts/retro_state.py --repo <repo> --focus agent-friction` prints it. It
   holds `marker.json`, `ledger.jsonl` and `reports/`; use another folder only when the user names
@@ -31,14 +35,14 @@ Identify the repository and the window.
   `last_session_at`; a first tracked run uses 7 days with `--start-tracking`. A requested window
   never moves an existing marker.
 
-The marker is a time, not a commit. Where [the ledger reference](references/ledger.md) says
-`last_sha`, this skill stores `last_session_at`, an ISO 8601 timestamp, and an incident `ref` is a
-category, hash and date instead of a commit.
+The marker stores `last_session_at` (an ISO 8601 timestamp), and an incident `ref` uses category,
+hash and date instead of a commit; see [the ledger schema](references/ledger.md#ledger).
 
 Done when the repository, window, tracking mode and state location are stated.
 
 ## 2. Count friction
 
+Create `<private-temp-file>` outside the repository with `mktemp` and remove it when the run ends.
 Run from this skill's folder with one window option:
 
 ```sh
@@ -85,14 +89,15 @@ a `watch` item.
 
 Verify each candidate before you admit it. Run `friction_counts.py` with the same window and
 `--locate <hash> --limit 1`; it prints one record's native labels and a 200-character error
-prefix with paths and secret-like values redacted. Confirm the mechanism: which rule denied, which
-hook blocked, which alias broke the command. Open nothing else. Keep that text out of the report,
-and never quote a credential or secret that redaction missed.
+prefix with paths and secret-like values redacted, and exits 2 if any session store or matched
+file was blocked/unreadable. Confirm the mechanism: which rule denied, which
+hook blocked (`hook_blocked` or `hook_*`), which alias broke the command. Open nothing else. Keep
+that text out of the report, and never quote a credential or secret that redaction missed.
 
 Group by the same mechanism, not the same category: a TLS failure from `gh` under the sandbox and a
 TLS failure from a broken proxy are different groups. Map existing owners before proposing one:
-`.claude/settings*.json`, sandbox and permission rules, hooks, shell profiles and wrappers, the
-repository's instruction files and skills.
+harness settings (such as `.claude/settings*.json` or `~/.codex/config.toml`), sandbox and
+permission rules, hooks, shell profiles and wrappers, the repository's instruction files and skills.
 
 Done when each group lists its sessions, events, one verified locator and its existing owner.
 
@@ -115,10 +120,12 @@ the most durable level that removes the friction: a permission or sandbox rule, 
 script, a shell alias change, a hook, one instruction line, then a skill fix. Name the owner in
 plain text:
 
-- the built-in Claude Code `fewer-permission-prompts` skill for read-only allowlists;
-- `update-config` for other settings, sandbox rules and hooks;
-- `encode-correction` for code-level controls such as a wrapper, check or script;
-- the skill's own maintainer for a skill fix.
+- read-only allowlists or approval rules: `fewer-permission-prompts` in Claude Code, or harness
+  permission/sandbox settings (such as `~/.codex/config.toml` for Codex);
+- other harness settings, sandbox rules and hooks: `update-config` in Claude Code, or the target
+  harness's settings file;
+- code-level controls such as a wrapper, check or script: `encode-correction`;
+- skill fixes: the skill's own maintainer.
 
 Each recommendation needs the fields in [the ledger reference](references/ledger.md), with
 category and hash in place of commits, and the waste it removes, labeled measured or estimated.
@@ -130,7 +137,7 @@ Done when each recommendation can be handed to its owner without rereading the s
 Keep the report under 150 lines:
 
 1. Anything needing attention, including recurrences and risks.
-2. Coverage, gaps and uncovered stores.
+2. Coverage, gaps, uncovered stores, and the `friction_counts.py` command and exit code (`0` vs `2`).
 3. Fix outcomes.
 4. Findings with counts and evidence, up to five.
 5. Recommended fixes, up to three.
@@ -146,4 +153,5 @@ report and writes no state.
 Done when the report is delivered, and the ledger and marker were written, their failure is
 stated, or the run was a one-off.
 
-Sources and intentional departures: [sources](references/sources.md).
+Read [sources](references/sources.md) only when checking schema provenance or updating native field
+parsers.

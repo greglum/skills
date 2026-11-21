@@ -396,8 +396,14 @@ def discover(repo, since, include_subagents=True, roots=None):
     if state == 'denied':
         uncovered['antigravity_store_unreadable'] = True
     elif state == 'dir':
-        uncovered['antigravity_sqlite_not_parsed'] = sum(
-            1 for p in store.glob('*.db') if p.stat().st_mtime >= since)
+        db_count = 0
+        for p in store.glob('*.db'):
+            try:
+                if p.stat().st_mtime >= since:
+                    db_count += 1
+            except OSError:
+                continue
+        uncovered['antigravity_sqlite_not_parsed'] = db_count
     report = {name: dict(sorted(c.items())) for name, c in coverage.items()}
     return sessions, {'harnesses': report, 'uncovered_stores': uncovered, 'blocked': blocked,
                       'window_start': datetime.fromtimestamp(since, timezone.utc).isoformat()}

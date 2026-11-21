@@ -123,6 +123,68 @@ class FindEscapesTest(unittest.TestCase):
         self.assertEqual(escape["capped_paths"], ["big.py"])
         self.assertEqual([i["sha"] for i in escape["introducers"]], [intro])
 
+    def test_git_blame_ignore_revs_excludes_formatting_commit(self) -> None:
+        self.repo.write("app.py", "x = 1\n")
+        intro = self.repo.commit("feat: add value", 60)
+        self.repo.write("app.py", "x = 1  # formatted\n")
+        fmt_sha = self.repo.commit("style: format comment", 40)
+        full_fmt = self.repo.git("rev-parse", fmt_sha)
+        self.repo.write(".git-blame-ignore-revs", f"{full_fmt}\n")
+        self.repo.commit("chore: add blame ignore", 35)
+        self.repo.write("app.py", "x = 2  # fixed\n")
+        fix = self.repo.commit("fix: correct value", 10)
+
+        report = self.repo.escapes()
+        self.assertEqual(self.repo.exit_code, 0)
+        escape = next(e for e in report["escapes"] if e["fix"] == fix)
+        self.assertEqual([i["sha"] for i in escape["introducers"]], [intro])
+        self.assertTrue(
+            any(".git-blame-ignore-revs" in lim for lim in report["coverage"]["limits"]),
+            report["coverage"]["limits"],
+        )
+
+    def test_invalid_since_sha_returns_exit_2_with_gap(self) -> None:
+        self.repo.write("app.py", "x = 1\n")
+        self.repo.commit("feat: init", 20)
+        self.repo.write("app.py", "x = 2\n")
+        self.repo.commit("fix: patch", 10)
+
+        report = self.repo.escapes("--since-sha", "deadbeef" * 5)
+        self.assertEqual(self.repo.exit_code, 2)
+        self.assertTrue(
+            any("marker is missing or not an ancestor" in gap for gap in report["coverage"]["gaps"]),
+            report["coverage"]["gaps"],
+        )
+
+    def test_rejects_leading_dash_ref_and_in_repo_output(self) -> None:
+        self.repo.write("app.py", "x = 1\n")
+        self.repo.commit("feat: init", 10)
+        bad_ref = subprocess.run(
+            [sys.executable, str(SCRIPT), "--repo", str(self.repo.root), "--ref", "--all"],
+            capture_output=True, text=True, env=ENV, check=False,
+        )
+        self.assertNotEqual(bad_ref.returncode, 0)
+
+        inside = self.repo.root / "escapes.json"
+        bad_out = subprocess.run(
+            [sys.executable, str(SCRIPT), "--repo", str(self.repo.root), "--ref", "main", "--output", str(inside)],
+            capture_output=True, text=True, env=ENV, check=False,
+        )
+        self.assertNotEqual(bad_out.returncode, 0)
+        self.assertFalse(inside.exists())
+
+    def test_output_creates_missing_parent_directory(self) -> None:
+        self.repo.write("app.py", "x = 1\n")
+        self.repo.commit("feat: init", 10)
+        with tempfile.TemporaryDirectory() as out_dir:
+            out_path = Path(out_dir) / "nested" / "escapes.json"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--repo", str(self.repo.root), "--ref", "main", "--output", str(out_path)],
+                capture_output=True, text=True, env=ENV, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(out_path.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

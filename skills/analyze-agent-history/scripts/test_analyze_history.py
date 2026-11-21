@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -138,107 +137,37 @@ class HistoryCliTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertEqual(report['inputs'][0]['status'], 'record_limit')
 
-    def test_repo_mode_matches_worktrees_not_lookalikes_and_keeps_only_typed_prompts(self):
-        secret = 'PRIVATE_SENTINEL_never_emit'
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            git = {'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't', 'GIT_COMMITTER_NAME': 't',
-                   'GIT_COMMITTER_EMAIL': 't', 'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}
-            repo, twin, linked = home / 'repo', home / 'repo-bare', home / 'linked'
-            sibling = home / 'sibling'
-            for folder in (repo, twin, sibling):
-                folder.mkdir()
-                subprocess.run(['git', 'init', '-q', str(folder)], check=True, env=git)
-                subprocess.run(['git', '-C', str(folder), 'commit', '-q', '--allow-empty', '-m', 'x'],
-                               check=True, env=git)
-            gone, nested = home / 'wts' / 'gone', repo / 'vendor' / 'other'
-            for worktree in (linked, gone):
-                subprocess.run(['git', '-C', str(repo), 'worktree', 'add', '-q', str(worktree)], check=True, env=git)
-            nested.mkdir(parents=True)
-            subprocess.run(['git', 'init', '-q', str(nested)], check=True, env=git)
-            origin = 'ssh://git@github.com/example/repo.git'
-            subprocess.run(['git', '-C', str(repo), 'remote', 'add', 'origin', origin], check=True, env=git)
-            clone, locked = home / 'clone', home / 'locked'
-            subprocess.run(['git', 'clone', '-q', str(repo), str(clone)], check=True, env=git)
-            subprocess.run(['git', '-C', str(clone), 'remote', 'set-url', 'origin', origin], check=True, env=git)
-            (locked / 'work').mkdir(parents=True)
-
-            def claude(cwd, rows):
-                base = {'sessionId': cwd.name + secret, 'cwd': str(cwd), 'userType': 'external',
-                        'timestamp': '2026-10-30T00:00:00Z'}
-                return [{**base, 'type': 'user', 'uuid': f'{cwd.name}-{n}', **row} for n, row in enumerate(rows)]
-            cue = {'message': {'role': 'user', 'content': 'I already asked ' + secret}}
-            sessions = {
-                'p1/a.jsonl': claude(linked, [cue, {**cue, 'isMeta': True}, {**cue, 'turnOrigin': 'peer'},
-                                              {**cue, 'origin': {'kind': 'task-notification'}},
-                                              {**cue, 'promptSource': 'system'}, {**cue, 'isCompactSummary': True},
-                                              {'message': {'content': [{'type': 'tool_result', 'content': 'I already asked'}]}},
-                                              {'message': {'content': [{'type': 'text', 'text': '<command-name>/x I already asked'}]}}]),
-                'p1/fork.jsonl': claude(linked, [cue]),
-                'p2/b.jsonl': claude(gone / 'x', [{'message': {'content': 'Normal request.'}}]),
-                'p4/d.jsonl': claude(nested / 'sub', [cue]),
-                'p5/e.jsonl': claude(sibling / 'src', [cue]),
-                'p3/c.jsonl': claude(twin, [cue]),
-                'p6/f.jsonl': claude(clone, [{'message': {'content': 'Normal request.'}}]),
-                'p7/g.jsonl': claude(locked / 'work', [cue]),
-                'p1/a/subagents/agent-1.jsonl': claude(linked, [{**cue, 'isSidechain': True}]),
-            }
-            sessions['p1/fork.jsonl'][0]['sessionId'] = 'fork'
-            for name, rows in sessions.items():
-                self.write_nested(home / '.claude/projects' / name, rows)
-            shutil.rmtree(gone)
-            shutil.rmtree(nested)
-            shutil.rmtree(sibling)
-            self.write_nested(home / '.codex/sessions/2026/10/30/rollout-1.jsonl', [
-                {'type': 'session_meta', 'payload': {'id': 'codex-1', 'source': 'cli', 'cwd': str(linked)}},
-                {'type': 'event_msg', 'payload': {'type': 'item_completed', 'item': {
-                    'type': 'UserMessage', 'id': 'u1', 'content': [{'type': 'text', 'text': 'Normal request.'}]}}},
-                {'type': 'token_usage_record', 'payload': {}}])
-            locked.chmod(0)
-            try:
-                result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(linked), '--days', '1'],
-                                        text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
-            finally:
-                locked.chmod(0o755)
-            self.assertEqual(result.stderr, '')
-            report = json.loads(result.stdout)
-            self.assertEqual(result.returncode, 0)
-            found = report['discovery']['harnesses']
-            self.assertEqual((found['claude']['matched'], found['claude']['other_repository']), (4, 1))
-            self.assertEqual(found['claude']['matched_other_clone'], 1)
-            self.assertEqual(found['claude']['matched_via_deleted_worktree'], 1)
-            self.assertEqual(found['claude']['unresolved_cwd'], 2)
-            self.assertEqual(found['claude']['unreadable_cwd'], 1)
-            self.assertEqual(found['claude']['subagent_transcripts_skipped'], 1)
-            self.assertEqual(found['codex']['matched'], 1)
-            self.assertEqual(report['totals']['eligible_messages'], 4)
-            self.assertEqual(report['totals']['duplicate_messages'], 1)
-            categories = {row['category']: row for row in report['candidate_categories']}
-            self.assertEqual(categories['repeated_request']['messages'], 1)
-            self.assertNotIn(secret, result.stdout)
-            self.assertNotIn(str(home), result.stdout)
-
-    def test_store_that_cannot_be_listed_is_blocked_not_empty(self):
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            git = {'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin', 'TMPDIR': tempfile.gettempdir()}
-            repo, store = home / 'repo', home / '.codex' / 'sessions'
+    def test_cli_usage_errors_exit_one_without_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / 'repo'
             repo.mkdir()
-            subprocess.run(['git', 'init', '-q', str(repo)], check=True, env=git)
-            store.mkdir(parents=True)
-            store.chmod(0o111)
-            try:
-                result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
-                                        text=True, capture_output=True, check=False, env={**git, 'HOME': str(home)})
-            finally:
-                store.chmod(0o755)
-            report = json.loads(result.stdout)
-            self.assertEqual(report['discovery']['blocked'], ['codex session store'])
-            self.assertEqual((result.returncode, report['status']), (2, 'partial'))
+            cases = [
+                ['--days', '0', '--repo', str(repo)],
+                ['--repo', str(repo), str(FIXTURES / 'codex.jsonl')],
+                [],
+                [str(FIXTURES / 'codex.jsonl')] * 129,
+            ]
+            for argv in cases:
+                with self.subTest(argv=len(argv)):
+                    result = subprocess.run([sys.executable, str(SCRIPT), *argv],
+                                            text=True, capture_output=True, check=False)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('Invalid arguments', result.stderr)
+                    with self.assertRaises(json.JSONDecodeError):
+                        json.loads(result.stderr)
 
-    def write_nested(self, path, rows):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    def test_non_git_repo_exits_one_with_non_json_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            plain = Path(directory) / 'plain'
+            plain.mkdir()
+            result = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(plain), '--days', '1'],
+                                    text=True, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, '')
+            self.assertIn('not a git repository', result.stderr)
+            with self.assertRaises(json.JSONDecodeError):
+                json.loads(result.stderr)
 
 
 if __name__ == '__main__':

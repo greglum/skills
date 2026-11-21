@@ -29,7 +29,7 @@ ENVELOPES = ('# AGENTS.md instructions', '<environment_context>', '<INSTRUCTIONS
 
 class PrivateArgumentParser(argparse.ArgumentParser):
     def error(self, message):
-        self.exit(2, 'Invalid arguments. Use --help for the accepted form.\n')
+        self.exit(1, 'Invalid arguments. Use --help for the accepted form.\n')
 
 
 def aggregate(paths, skip_oversized=False):
@@ -123,7 +123,7 @@ def main():
         sessions, discovery = discover(args.repo, time.time() - args.days * 86400, include_subagents=False)
         discovery['sessions_found'] = len(sessions)
         discovery['sessions_capped'] = max(0, len(sessions) - MAX_REPO_INPUTS)
-        paths = [s['path'] for s in sessions[-MAX_REPO_INPUTS:]]
+        paths = [s['path'] for s in reversed(sessions[-MAX_REPO_INPUTS:])]
     elif len(args.exports) > MAX_EXPLICIT_INPUTS:
         parser.error('input_limit')
     else:
@@ -131,7 +131,13 @@ def main():
     report, incomplete = aggregate(paths, skip_oversized=bool(args.repo))
     if discovery is not None:
         report['discovery'] = discovery
-        incomplete = incomplete or discovery['sessions_capped'] > 0 or bool(discovery['blocked'])
+        incomplete = (
+            incomplete
+            or discovery['sessions_capped'] > 0
+            or bool(discovery['blocked'])
+            or any(h.get('unreadable', 0) > 0 for h in discovery['harnesses'].values())
+            or bool(discovery['uncovered_stores'].get('antigravity_store_unreadable'))
+        )
         report['status'] = 'partial' if incomplete else report['status']
     print(json.dumps(report, indent=2, sort_keys=True))
     return 2 if incomplete else 0

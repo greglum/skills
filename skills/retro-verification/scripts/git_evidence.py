@@ -46,12 +46,18 @@ def run(command: list[str], timeout: int = 60) -> tuple[int, str, str]:
 
 
 def try_git(repo: Path, *args: str) -> str | None:
-    code, out, _ = run(["git", "-C", str(repo), *args])
+    try:
+        code, out, _ = run(["git", "-C", str(repo), *args])
+    except OSError:
+        return None
     return out if code == 0 else None
 
 
 def git(repo: Path, *args: str) -> str:
-    code, out, err = run(["git", "-C", str(repo), *args])
+    try:
+        code, out, err = run(["git", "-C", str(repo), *args])
+    except OSError as error:
+        raise SystemExit(f"git {' '.join(args)} failed: {error}") from error
     if code != 0:
         raise SystemExit(f"git {' '.join(args)} failed: {err.strip() or 'unknown git error'}")
     return out
@@ -82,7 +88,11 @@ def select_commits(
     window: dict[str, Any] = {"kind": "days", "days": days}
     selector = [f"--since={days} days ago", ref]
     if since_sha:
-        known = (try_git(repo, "rev-parse", "--verify", "--quiet", f"{since_sha}^{{commit}}") or "").strip()
+        known = (
+            ""
+            if since_sha.startswith("-")
+            else (try_git(repo, "rev-parse", "--verify", "--quiet", f"{since_sha}^{{commit}}") or "").strip()
+        )
         ancestor = known and run(["git", "-C", str(repo), "merge-base", "--is-ancestor", known, ref])[0] == 0
         if ancestor:
             selector = [f"{known}..{ref}"]

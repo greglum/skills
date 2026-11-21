@@ -290,6 +290,9 @@ def missing_paths(tree: Tree, sources: list[str]) -> dict[str, Any]:
     if unique:
         proc = subprocess.run(["git", "-C", str(tree.repo), "check-ignore", "--no-index", "--stdin"],
                               input="\n".join(m["target"] for m in unique).encode(), capture_output=True, env=ENV)
+        if proc.returncode > 1:
+            err = proc.stderr.decode("utf-8", "replace").strip()
+            raise SystemExit(f"git check-ignore failed: {err or f'exit {proc.returncode}'}")
         ignored = set(proc.stdout.decode("utf-8", "replace").splitlines())
     for item in unique:
         item["gitignored"] = item["target"] in ignored
@@ -330,7 +333,7 @@ def index_state(repo: Path, ref: str) -> dict[str, Any]:
 
 
 def codex_limit(tree: Tree, override: int | None) -> tuple[int, str]:
-    if override:
+    if override is not None:
         return override, "argument"
     match = re.search(r"(?m)^\s*project_doc_max_bytes\s*=\s*(\d+)", tree.text(".codex/config.toml"))
     if match:
@@ -347,6 +350,10 @@ def main() -> int:
     parser.add_argument("--near", type=float, default=0.9, help="fraction of a limit reported as near")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.codex_max_bytes is not None and args.codex_max_bytes <= 0:
+        parser.error("--codex-max-bytes must be positive")
+    if not (0 < args.near <= 1):
+        parser.error("--near must be in (0, 1]")
     repo = Path(git(args.repo, "rev-parse", "--show-toplevel").strip())
     ref = args.ref or default_ref(repo)
     head = git(repo, "rev-parse", f"{ref}^{{commit}}").strip()
