@@ -124,6 +124,16 @@ Automatic selection needs an invocation trace from the target harness. A good an
 proves neither selection nor a general quality, speed or cost improvement. Preserve guards,
 scope words and quantifiers during a condensing edit, then recheck affected behavior.
 
+### Close the loop after real runs
+
+Real-repo runs across distinct stacks expose bundle edge cases (missing flags, path friction,
+framework assumptions) that static fixtures miss. Keep cross-skill extraction methodology in one
+owner ([learn-taste](../../skills/learn-taste/SKILL.md) and
+[skill refinement](../../skills/learn-taste/references/skill-refinement.md)) rather than copying
+capture checklists into every bundle. Complex multi-stack skills may add a one-line post-run
+handoff to `learn-taste`, encode any deterministic checker gap as a script fix plus planted-defect
+test, and require explicit authorization before editing installed catalog skills.
+
 ## Record sources
 
 For adopted material, record the upstream URL, observation date, verified immutable revision,

@@ -20,6 +20,7 @@ of his work. This repository holds the installable bundles and usage documentati
 | Audit cloud alerts, spend, and safe IaC teardowns | [cloud-ops-audit](skills/cloud-ops-audit/SKILL.md), [iac-teardown](skills/iac-teardown/SKILL.md) (by name) | Reconciled spend and alarm root causes, plus static IaC trap preflight |
 | Review selected agent-history exports | [analyze-agent-history](skills/analyze-agent-history/SKILL.md) | Text-free correction candidates and coverage limits |
 | Check a web page across widths and states | [fit-surface](skills/fit-surface/SKILL.md) | A measured layout and accessibility check |
+| Measure and speed up macOS app cold launch | [half-bounce-launch](skills/half-bounce-launch/SKILL.md) | LaunchServices/external timings, Mach-O/dyld hygiene checks, and startup PGO order-file steps |
 | Understand a large change before reviewing it | [guided-review](skills/guided-review/SKILL.md) | A reading guide tied to the actual diff |
 | Investigate a disputed dashboard number | [reconcile-metric](skills/reconcile-metric/SKILL.md) | An independent calculation with the difference explained |
 | Plan, rehearse, or audit a data migration | [reconcile-migration](skills/reconcile-migration/SKILL.md) | Reconciled table, column, key-hash, and drop-rule proof |
@@ -90,7 +91,8 @@ python3 scripts/install.py --dry-run --only fit-surface,guided-review
 ```
 
 Installed skills are links, so a pull updates their text. Preview using the names you
-installed. To add skills, rerun the installer with those names after reviewing its dry run;
+installed. To fold lessons from real-repo skill runs back into portable catalog bundles,
+use [learn-taste](skills/learn-taste/SKILL.md) (see [workflows](docs/workflows.md#self-improving-skill-loop)). To add skills, rerun the installer with those names after reviewing its dry run;
 leaving out `--only` selects the whole catalog.
 
 Stale links are reported and kept. If a name you installed has left the catalog, the run stops

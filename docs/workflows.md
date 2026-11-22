@@ -23,6 +23,7 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Build or improve a web surface | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md) | Layout, focus, accessibility and key user actions checked in the running app |
 | Let a model arrange trusted results | [bounded-generative-ui](../skills/bounded-generative-ui/SKILL.md) | Existing UI components and a fixed view | A validated layout with source, keyboard, and fallback checks |
 | Establish app verification | [app-verifier](../skills/app-verifier/SKILL.md) | The relevant design or behavior skill | Launch and feature checks rerun from the saved record |
+| Cut cold-launch time on a macOS desktop app | [half-bounce-launch](../skills/half-bounce-launch/SKILL.md) | [compare-experiments](../skills/compare-experiments/SKILL.md) for A/B sweeps; [write-swift](../skills/write-swift/SKILL.md) for AppKit/Swift work | Run 1 and warm median LaunchServices timings, passing Mach-O and dyld hygiene checks, and measured A/B deltas |
 | Choose and build interface motion | [find-animation-opportunities](../skills/find-animation-opportunities/SKILL.md), then [animate](../skills/animate/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Motion tested with real triggers, interruption and reduced motion, with its cost measured |
 | Fix existing interface motion | [ui-motion](../skills/ui-motion/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | States that stay continuous in the running app and end in the correct final state |
 | Make film thumbnails or social covers | [thumbnail-production](../skills/thumbnail-production/SKILL.md) | Existing image-generation or composition tools; film production only when requested | Exports checked for each platform, an editable source and a private record of where each asset came from |
@@ -93,6 +94,13 @@ and permission to delegate depend on the harness and task.
 
 See [verification](verification.md)
 for the catalog's automated checks.
+
+## Self-improving skill loop
+
+When real-repo runs surface repeatable friction or blind spots, fold portable fixes back via
+[learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)):
+strip repo-local details, update `SKILL.md`, `references/`, or `scripts/` with planted-defect
+tests, run `sh scripts/verify.sh`, and run `/harden-skill` or `$harden-skill` for major edits.
 
 ## PR lifecycle
 
