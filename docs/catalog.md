@@ -43,6 +43,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
+| [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |

@@ -42,6 +42,7 @@
       "continue-pr",
       "create-pr",
       "guided-review",
+      "land-dirty-work",
       "land-pr",
       "monitor-pr",
       "plan-pr-stack",
@@ -128,6 +129,11 @@
     ],
     "distribution-draft": [
       "deslop"
+    ],
+    "land-dirty-work": [
+      "land-pr",
+      "refresh-worktrees",
+      "repository-cleanup"
     ],
     "learn-domain": [
       "extract-documents"

@@ -72,6 +72,7 @@ Codex; respect the catalog's harness restrictions.
 | Clean out code comments, extract ADRs, draft excuse issues, and install a comment-ban ratchet | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Run the full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Take branch work (or authorized in-scope dirty branch paths) to merged | [land-pr](../skills/land-pr/SKILL.md) |
+| Review, revise in isolation, and land dirty worktrees or default-branch edits | [land-dirty-work](../skills/land-dirty-work/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md), with authority for the identified destination |
