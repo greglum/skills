@@ -2,6 +2,19 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-26: November 2026 agent-skills ecosystem survey
+
+[Assessment](2026-11-26-november-ecosystem-survey.md). Surveyed 13 active agent-skill
+repositories and platform standards in November 2026 (`vercel-labs/skills`,
+`obra/superpowers`, `mattpocock/skills`, `trailofbits/skills`, `mvanhorn/last30days-skill`,
+`cathrynlavery/diagram-design`, `agentskills/agentskills`, `addyosmani/agent-skills`,
+`anthropics/skills`, `affaan-m/ECC`, `garrytan/gstack`, `coreyhaines31/marketingskills`,
+`morluto/rea`). Fixed symlinked harness directory installs in `scripts/install.py`, added a
+20,000-character `SKILL.md` compaction guard in `scripts/check.py`, updated maintainer
+authoring/curation guidance with AAIF/LF and multi-harness packaging notes, and refined
+`security-audit` (ideas-only from CC-BY-SA-4.0 `trailofbits/skills`) and `learn-domain`.
+Behavioral evals remain unrun.
+
 ## 2026-11-25: Five anti-slop UI skills
 
 [Assessment](2026-11-25-dionis-five-anti-slop-skills.md). Recovered Dionis's X post (noting

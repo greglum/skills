@@ -17,11 +17,13 @@ verified against GitHub on 2026-11-20.
   `0e0fcacddcc892eb92a1b7873ff9d68159c47571`, Apache-2.0. Idea: a short fixed set of analyst
   interview questions. Departure: the standard prompts here are adapted to the domain and
   ranked with evidence-driven questions by decision impact.
-- mattpocock/skills, domain-modeling, <https://github.com/mattpocock/skills>, revision
-  `abeeaf95660ba9e8b7c753eb38f441ca707a8823`, MIT. Idea: choose one term per concept and
-  list the synonyms to avoid. Departure: applied to an outside subject rather than a
-  codebase, and the checker flags an avoided synonym wherever it appears; codebase terms and
-  ADRs stay with each project's own codebase documentation.
+- mattpocock/skills, domain-modeling, <https://github.com/mattpocock/skills>, revisions
+  `abeeaf95660ba9e8b7c753eb38f441ca707a8823` (2026-11-20) and `2b7ab8c9471f` (observed
+  2026-11-26), MIT. Ideas: choose one term per concept, list synonyms to avoid, and bold
+  other glossary terms referenced inside a definition to express relationships inline.
+  Departure: applied to an outside subject rather than a codebase, and the checker flags an
+  avoided synonym wherever it appears; codebase terms and ADRs stay with each project's own
+  codebase documentation.
 - openai/plugins, gather-business-context and create-data-context,
   <https://github.com/openai/plugins>, revision `981b02c0c44058b595f3b4180002c3ae3c806d40`,
   no SPDX license (marked proprietary in research). Idea only, no text: rank sources, keep

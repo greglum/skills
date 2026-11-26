@@ -317,5 +317,28 @@ class InstallChecks(unittest.TestCase):
                     self.assertIn("Stopped:", result.stderr)
                     self.assertNotIn("Traceback", result.stderr)
 
+    def test_symlinked_harness_skills_dir_creates_working_relative_link(self):
+        for root, dotfiles_sub in (
+            (".claude/skills", "dotfiles/deep/claude/skills"),
+            (".gemini/config/skills", "dotfiles/deep/gemini/skills"),
+        ):
+            with self.subTest(root=root), tempfile.TemporaryDirectory() as directory:
+                self.home = Path(directory)
+                real_dir = self.home / dotfiles_sub
+                real_dir.mkdir(parents=True)
+                mirror_root = self.home / root
+                mirror_root.parent.mkdir(parents=True, exist_ok=True)
+                mirror_root.symlink_to(real_dir)
+                first = self.run_install("--harness", "all", "--only", "find-docs")
+                self.assertEqual(first.returncode, 0, first.stderr)
+                link = mirror_root / "find-docs"
+                self.assertTrue(link.is_symlink())
+                self.assertFalse(link.readlink().is_absolute())
+                self.assertEqual(link.resolve(), REPO / "skills/find-docs")
+                second = self.run_install("--harness", "all", "--only", "find-docs")
+                self.assertEqual(second.returncode, 0, second.stderr)
+                self.assertEqual(link.resolve(), REPO / "skills/find-docs")
+
+
 if __name__ == "__main__":
     unittest.main()

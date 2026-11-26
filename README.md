@@ -230,8 +230,8 @@ cover saved edit targets as well as reopening and export.
 
 For threat-model updates, the [baseline-review procedure](skills/security-audit/references/baseline-review.md)
 preserves scenario IDs and separates resolved threats from retired ones. The
-[failure-state checks](skills/security-audit/references/coverage.md#response-contracts-under-failure)
-cover response guarantees and preserved failure detection.
+[failure-state and CI coverage checks](skills/security-audit/references/coverage.md#response-contracts-under-failure)
+cover response guarantees, preserved failure detection, agentic CI boundaries, and fail-open defaults.
 
 For skill evaluations, the [case and grading protocol](skills/harden-skill/references/evaluation.md)
 separates regression protection from capability probes and checks required behavior while

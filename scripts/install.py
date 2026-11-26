@@ -129,7 +129,7 @@ def link_agents(name: str, home: Path, archive: Path, dry: bool) -> str:
     return "linked"
 
 
-def link_mirror(name: str, home: Path, root: str, rel_agents: str, dry: bool, *, shared: bool = True) -> str:
+def link_mirror(name: str, home: Path, root: str, dry: bool, *, shared: bool = True) -> str:
     source = home / ".agents/skills" / name if shared else SKILLS / name
     dest = home / root / name
     if dest.is_symlink():
@@ -140,16 +140,20 @@ def link_mirror(name: str, home: Path, root: str, rel_agents: str, dry: bool, *,
         return f"conflict: {dest} is a real file or directory"
     if not dry:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.symlink_to(Path(rel_agents) / name if shared else source)
+        target = (
+            Path(os.path.relpath((home / ".agents/skills").resolve() / name, dest.parent.resolve()))
+            if shared else source
+        )
+        dest.symlink_to(target)
     return "linked"
 
 
 def link_claude(name: str, home: Path, dry: bool, *, shared: bool = True) -> str:
-    return link_mirror(name, home, ".claude/skills", "../../.agents/skills", dry, shared=shared)
+    return link_mirror(name, home, ".claude/skills", dry, shared=shared)
 
 
 def link_antigravity(name: str, home: Path, dry: bool, *, shared: bool = True) -> str:
-    return link_mirror(name, home, ".gemini/config/skills", "../../../.agents/skills", dry, shared=shared)
+    return link_mirror(name, home, ".gemini/config/skills", dry, shared=shared)
 
 
 def stale_links(home: Path, codex_only: set[str]) -> list[tuple[Path, str]]:

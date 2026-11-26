@@ -60,3 +60,10 @@ prompted the simulation coverage check. [Google's replay limits](https://docs.cl
 and [AWS's simulator limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)
 document distinct ways a simulation can miss live behavior. Recheck when a target's
 policy engine or simulator changes.
+
+Reviewed November 26, 2026. Re-checked [Trail of Bits skills](https://github.com/trailofbits/skills/tree/149d7b21f406)
+(root CC BY-SA 4.0). Ideas only, restated in original catalog prose with zero share-alike
+text copied: auditing agentic CI workflows where untrusted PR or issue inputs reach an AI
+coding agent with secrets or write permissions, and checking fail-open defaults when required
+environment variables or config keys are absent with an independent refutation pass. Recheck
+when CI agent runners or workflow threat models change.

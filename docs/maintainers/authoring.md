@@ -24,15 +24,20 @@ is not a measured speed, cost or selection improvement. Record the evidence and 
 
 ## Write the procedure
 
-- Put the job and its distinct use cases in `description`. Selection guidance hidden in the
-  body arrives too late. Spend the remaining characters on the closest confusable sibling:
-  say what the skill is not for and name that sibling. Wrong selection between near
-  neighbors costs more than a longer listing. Keep descriptions within the catalog's 360-character automatic or
-  600-character explicit-only budget; passing the budget does not prove native selection.
+- Put the job and its distinct use cases in `description`, front-loading the core job in the
+  opening ~60 characters so hosts that truncate long descriptions (such as Hermes) keep the
+  trigger identity intact. Selection guidance hidden in the body arrives too late. Spend the
+  remaining characters on the closest confusable sibling: say what the skill is not for and
+  name that sibling. Wrong selection between near neighbors costs more than a longer listing.
+  Keep descriptions within the catalog's 360-character automatic or 600-character
+  explicit-only budget; passing the budget does not prove native selection.
 - Use ordered steps, concrete decisions and a checkable finish. Preserve a material finding
   as soon as it is known; a staged output format must not delay its disclosure.
-- Keep the execution path in `SKILL.md`. Load long rubrics, variants and schemas from linked
-  `references/` only when needed. Put repeatable operations in `scripts/`.
+- Keep the execution path in `SKILL.md` and keep `SKILL.md` at or under 20,000 characters
+  (enforced by `scripts/check.py`, because Claude Code truncates re-attached `SKILL.md` files
+  at 20,000 characters after compaction). Load long rubrics, variants and schemas from linked
+  `references/` only when needed, and keep single-bundle file counts compact (Claude Desktop
+  enforces a 200-file ZIP upload cap). Put repeatable operations in `scripts/`.
 - Ship what a capable model cannot regenerate on demand: a checker, a simulator, a fixture
   that must fail on the defect, or a fixed evaluator. A tour of a library's API is usually a
   no-op. Prove each script with a planted-defect fixture its tests catch.
@@ -87,6 +92,14 @@ Antigravity documents only `name` and `description` frontmatter and has no expli
 so keep Antigravity installs curated to skills you intend it to load. Other upload formats may accept fewer
 frontmatter fields and may not preserve invocation controls. Validate a separately packaged copy against
 its destination before distributing it; do not silently weaken an explicit-only contract.
+
+Platform packaging notes (observed 2026-11-26; recheck before shipping marketplace or plugin manifests):
+the Agent Skills open specification moved to the Agentic AI Foundation under LF Projects, LLC on
+2026-11-04 (`agentskills/agentskills` `83021e2be457`); Codex reads `.claude-plugin/marketplace.json`
+when packaging multi-skill marketplaces; ChatGPT Workspace Marketplace requires `interface.display_name`
+and `interface.short_description` whenever `agents/openai.yaml` is present (if this catalog targets
+ChatGPT Workspace distribution, add those fields to explicit-only bundles); and Antigravity plugin
+distributions use `.antigravity-plugin/plugin.json` while loose skill folders still use `SKILL.md`.
 
 ## Compose skills
 

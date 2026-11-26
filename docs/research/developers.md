@@ -3,6 +3,16 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 26 agent-skills ecosystem survey](2026-11-26-november-ecosystem-survey.md#source-registry):
+`vercel-labs/skills` (`57217cf86ba3`, MIT), `obra/superpowers` (`22f0b463e7a5`, MIT),
+`mattpocock/skills` (`6f7f7831a625`, MIT), `trailofbits/skills` (`149d7b21f406`, CC-BY-SA-4.0,
+ideas only with zero text copied), `mvanhorn/last30days-skill` (`ed7ec6752b76`, MIT),
+`cathrynlavery/diagram-design` (`1164be7d2751`, MIT), `agentskills/agentskills`
+(`83021e2be457`, Apache-2.0/CC-BY-4.0), `addyosmani/agent-skills` (`e997ac5b9a74`, MIT),
+`anthropics/skills` (`e4bb5d960d87`), `affaan-m/ECC` (`4adeee6732a1`, MIT),
+`garrytan/gstack` (`be64b102975a`, MIT), `coreyhaines31/marketingskills` (`2bf95edb4ebd`,
+MIT), and `morluto/rea` (`548fc2c811ee`, MIT). Original code and prose only.
+
 [November 25 five anti-slop UI skills](2026-11-25-dionis-five-anti-slop-skills.md#source-registry).
 
 [November 25 UI and motion libraries](2026-11-25-neropursue-ui-libraries.md#sources-and-capability-comparison):

@@ -61,9 +61,10 @@ what one author did. Keep conflicting sources visible; do not pick a winner sile
 
 For each term give the meaning, what it does not mean, synonyms to avoid, units or typical
 values when relevant, the source and a status. Choose one term per concept and list the rest
-under Avoid. Status is `Checked` only when you read it at a cited place (section, page,
-table, rule, quoted heading). A summary you trust is `Reported`. Your own inference is
-`Analysis`. Unknown or disputed is `Open`.
+under Avoid. When a definition refers to another glossary term, bold that term and state the
+relationship directly in the definition. Status is `Checked` only when you read it at a cited
+place (section, page, table, rule, quoted heading). A summary you trust is `Reported`. Your
+own inference is `Analysis`. Unknown or disputed is `Open`.
 
 ## 4. Primer
 

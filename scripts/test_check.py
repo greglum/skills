@@ -35,6 +35,13 @@ class BundleChecks(unittest.TestCase):
         self.write_skill(extra="compatibility: " + "a" * 501 + "\n")
         self.assertTrue(any("500-character limit" in error for error in check_skill(self.skill)))
 
+    def test_skill_md_enforces_compaction_character_limit(self):
+        prefix = "---\nname: example\ndescription: Example\n---\n\n"
+        self.write_skill(body="a" * (20000 - len(prefix)))
+        self.assertEqual(check_skill(self.skill), [])
+        self.write_skill(body="a" * (20001 - len(prefix)))
+        self.assertTrue(any("limit is 20000" in error for error in check_skill(self.skill)))
+
     def test_description_budget_depends_on_invocation(self):
         self.write_skill(description="a" * 360)
         self.assertEqual(check_skill(self.skill), [])

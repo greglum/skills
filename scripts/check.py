@@ -8,6 +8,7 @@ Checks, per skills/<name>/SKILL.md:
 - `name` matches the folder and is lowercase hyphen-case, at most 64 characters;
 - `description` is at most 1024 characters, the Agent Skills limit, and within the
   catalog budget: 360 for a model-invoked skill, 600 for an explicit-only one;
+- `SKILL.md` is at most 20,000 characters so hosts do not truncate it on compaction;
 - no em dash in Markdown prose outside fenced code (catalog writing rule);
 - every relative Markdown link resolves inside its skill bundle, and a `#fragment` on a
   Markdown target matches a heading anchor there (GitHub slugs, fenced code ignored);
@@ -59,6 +60,7 @@ from inspect_skill import (
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 AUTO_BUDGET, EXPLICIT_BUDGET = 360, 600
+SKILL_CHAR_LIMIT = 20000
 EM_DASH = "\u2014"
 HEADING_RE = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -167,6 +169,8 @@ def check_skill(skill: Path) -> list[str]:
         return [f"{f.path}: {f.message}" for f in findings]
     md = skill / "SKILL.md"
     text = md.read_text()
+    if len(text) > SKILL_CHAR_LIMIT:
+        errors.append(f"{md}: {len(text)} characters; the limit is {SKILL_CHAR_LIMIT}")
     fields = frontmatter(text)
     if fields is None:
         return [f"{md}: invalid frontmatter; inspect with harden-skill/scripts/inspect_skill.py"]

@@ -60,6 +60,11 @@ use synthetic fixtures and an isolated target, with success and stop conditions.
 
 ## Maintain and retire
 
+Prefer skill edits grounded in an observed session failure, a verified capability gap, or a
+concrete platform contract change over hypothetical instruction tweaks. Record rejected and
+out-of-scope candidates with their reasoning in the research archive so the same proposal is
+not re-debated in later rounds.
+
 Refresh an assessment when a source, version, contract or observed failure changes. Recheck
 its affected conclusions instead of giving an old inspection a new date.
 

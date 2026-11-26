@@ -29,3 +29,4 @@ are report file and line at that date. "Owner" is where the rule now lives.
 | Read `check.py` pack-companion and `check_comments.py` zero-new-comment rules before authoring new skills | 2026-11-25-flxrnc-animation-stack.md | One round; kept in report and ledger |
 | Inspect repo `LICENSE` and `agent/` docs together for dual licenses and hosted-fix data transfers | 2026-11-25-neropursue-ui-libraries.md | One round; kept in report and ledger |
 | Hosted `.well-known/skills/index.json` bundles can be newer than the maintainer's GitHub repo HEAD; inspect both | 2026-11-25-dionis-five-anti-slop-skills.md | Open (one round; stays in report and ledger) |
+| Verify root and per-skill licenses before drafting refinements (CC-BY-SA-4.0 requires ideas-only restatement) and test upstream installer fixes against local symlink paths | 2026-11-26-november-ecosystem-survey.md | Open (one round; stays in report and ledger) |
