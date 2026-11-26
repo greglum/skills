@@ -2,6 +2,24 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-25: Seven UI and motion libraries (neropursue)
+
+[Assessment](2026-11-25-neropursue-ui-libraries.md). Recovered Nero's X post and inspected
+all 7 homepages plus 7 pinned GitHub repositories across 6 libraries (`transitions.dev`,
+`affectUI`, `BoardUI`, `beUI`, `Bencho`, `OriginKit`, plus commercial `HorizonX`). Refined
+`review-animations` (`SKILL.md`, `standards.md`), `ui-motion` (`sources.md`), and
+`web-app-design` (`design-synthesis.md`, `resource-index.md`) in original prose without
+importing upstream recipes, tokens, or hosted fix services. Behavioral evals remain unrun.
+
+## 2026-11-25: Animation, video, and design stack (flxrnc)
+
+[Assessment](2026-11-25-flxrnc-animation-stack.md). Recovered Florence's X post and quoted
+Fable 5.2 Motion Playbook Article and inspected all 15 linked GitHub repositories at pinned
+revisions. Added `svg-illustration` (with `lint_svg.py`), `blender-scene` (with AST
+`lint_bpy.py`), and the explicit-only `produce-film` orchestrator; added `check_motion.py`
+(freeze, loop-seam, and post-encode audio peak checks) to `motion-film`; and refined
+`motion-film`, `deslop-ui`, `web-app-design`, and `animate`. Behavioral evals remain unrun.
+
 ## 2026-11-20: Skill quality baselines
 
 [First baseline](2026-11-20-skill-baseline/README.md) and

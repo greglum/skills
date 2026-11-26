@@ -67,6 +67,7 @@
     ],
     "design-and-motion": [
       "animate",
+      "blender-scene",
       "bounded-generative-ui",
       "deslop",
       "deslop-ui",
@@ -74,16 +75,20 @@
       "fit-surface",
       "polish-animations",
       "review-animations",
+      "svg-illustration",
       "ui-motion",
       "web-app-design"
     ],
     "film-and-content": [
+      "blender-scene",
       "content-marketing",
       "deslop",
       "distribution-draft",
       "motion-film",
+      "produce-film",
       "repurpose-long-video",
       "social-research",
+      "svg-illustration",
       "thumbnail-production"
     ],
     "data": [
@@ -151,6 +156,13 @@
       "animate",
       "review-animations",
       "ui-motion"
+    ],
+    "produce-film": [
+      "blender-scene",
+      "svg-illustration",
+      "motion-film",
+      "repurpose-long-video",
+      "thumbnail-production"
     ],
     "repurpose-long-video": [
       "motion-film"

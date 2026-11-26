@@ -21,8 +21,10 @@ are report file and line at that date. "Owner" is where the rule now lives.
 | Promotion rarely ran because URL rounds skipped step 6 | Ledger seed scan, 2026-11-20 | `url-assessment.md` now applies step 6 |
 | Comparing a stale or dirty checkout with main misreads base drift as pending edits | 2026-11-04-greenfield-catalog.md:161, 2026-11-04-validated-implementation.md:119, 2026-10-25-ai-system-design.md:125 | `skill-research/SKILL.md`, step 1 |
 | Source-only comparison misses installed owners | 2026-11-04-skill-gaps-cleanup.md:107, 2026-10-30-teardown-implementation.md:111, 2026-10-29-x-source-recovery.md:114 | `skill-research/SKILL.md`, step 4 |
-| X embed shortlinks can point at the quoted post; reconcile embed and link ledgers | 2026-11-06-seven-web-development-tools.md:101, 2026-11-08-brucky-agent-skills.md:58, 2026-11-14-eigen-motion-library.md:82 | `skill-research/references/x-recovery.md`, Follow links |
+| X embed shortlinks can point at the quoted post; reconcile embed and link ledgers | 2026-11-06-seven-web-development-tools.md:101, 2026-11-08-brucky-agent-skills.md:58, 2026-11-14-eigen-motion-library.md:82, 2026-11-25-flxrnc-animation-stack.md | `skill-research/references/x-recovery.md`, Follow links |
 | Local advisory critiques are mostly wrong; treat as leads | 2026-10-25-ticket-tear-graphics.md:142, 2026-10-27-tobi-video-editor.md:142 | `SKILL.md`, step 3 (lane claims are leads) and the authoring guide's worker rules |
 | Research lanes overstate version tags and dates; recheck what you encode | 2026-11-20 (lane missed a Preview label and a new function) | `SKILL.md`, step 3 |
 | An orchestrator written before its children named steps that did not exist | 2026-11-20 hardening round | Open; reconcile names before landing |
 | Without an API key, eval arms cannot isolate user-level instructions | 2026-11-20 hardening round | `harden-skill` evaluation reference already says to record it |
+| Read `check.py` pack-companion and `check_comments.py` zero-new-comment rules before authoring new skills | 2026-11-25-flxrnc-animation-stack.md | One round; kept in report and ledger |
+| Inspect repo `LICENSE` and `agent/` docs together for dual licenses and hosted-fix data transfers | 2026-11-25-neropursue-ui-libraries.md | One round; kept in report and ledger |

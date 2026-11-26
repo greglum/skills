@@ -3,6 +3,25 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 25 UI and motion libraries](2026-11-25-neropursue-ui-libraries.md#sources-and-capability-comparison):
+Nero (`@neropursue`), `Jakubantalik/transitions.dev` (`ec4d48f5aa`, custom Transitions.dev
+license for recipes/skills + MIT tooling), `flohoeller/affectui` (`f5cced0134`, MIT free tier),
+`BoardUI/boardui` (`c87984b6bb`, MIT free tier), `starc007/ui-components` (`1d7fd24337`, MIT)
+and `starc007/beui-native` (`ab3e58aa75`, MIT), `cabralorenzo/bencho` (`84dfcee170`, MIT code),
+`vellum-ai/originkit` (`d27526a2e2`, MIT MCP), plus commercial `horizonx.so`. Original
+synthesis only; no upstream recipes, token tables, components, or prose copied.
+
+[November 25 animation, video, and design stack](2026-11-25-flxrnc-animation-stack.md#sources-and-capability-comparison):
+Florence (`@flxrnc`), `JDhruv14/line-art-animation` (`c43d698913`, MIT), `finktheartist/sakuga-vfx`
+(`c3dabb1739`, MIT), `rough-stuff/rough` (`56a2762171`, MIT), `Forward-Future/scarlet`
+(`fcb077e0ee`, MIT), `xinntao/Real-ESRGAN` (`a4abfb2979`, BSD-3-Clause),
+`ahujasid/mcp-for-blender` (`a5a8acf2c6`, MIT), `MengTo/Skills` (`a5b1d3d28b`, MIT),
+`pbakaus/impeccable` (`2fc5e1459e`, Apache-2.0), `Nutlope/hallmark` (`04977e15f3`, MIT),
+`heygen-com/hyperframes` (`c143250d6d`, Apache-2.0), `remotion-dev/remotion` (`c1de64d7e2`),
+`mrdoob/three.js` (`47b80abe3e`, MIT), `FFmpeg/FFmpeg` (`17de9f8597`), plus unchanged pins for
+`motion-canvas/motion-canvas` (`7b91435c30`) and `browser-use/video-use` (`43cfc56683`). Original
+implementations and synthesis only; no upstream text, prompts, or code copied.
+
 [November 20 hardening and data onboarding](2026-11-20-hardening-and-data-onboarding.md#data-onboarding-research).
 
 [November 20 racing data science](2026-11-20-racing-data-science.md#sources).
