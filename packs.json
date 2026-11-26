@@ -20,6 +20,7 @@
       "guided-review",
       "half-bounce-launch",
       "iac-teardown",
+      "ios-ui-check",
       "loop-engineering",
       "postgres-investigate",
       "reconcile-migration",
@@ -103,6 +104,16 @@
       "telemetry-anomalies",
       "telemetry-contract",
       "temporal-validation"
+    ],
+    "housekeeping": [
+      "encode-correction",
+      "learn-taste",
+      "repo-housekeeping",
+      "retro-guardrails",
+      "retro-verification",
+      "simplify-code",
+      "state-machine-audit",
+      "tune-tests"
     ]
   },
   "companions": {
@@ -166,6 +177,15 @@
     ],
     "repurpose-long-video": [
       "motion-film"
+    ],
+    "repo-housekeeping": [
+      "retro-guardrails",
+      "retro-verification",
+      "encode-correction",
+      "simplify-code",
+      "state-machine-audit",
+      "tune-tests",
+      "learn-taste"
     ],
     "retro": [
       "retro-guardrails",

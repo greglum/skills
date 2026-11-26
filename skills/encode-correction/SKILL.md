@@ -25,9 +25,9 @@ still need their own authority. Reuse authority already given.
 
 For a sweep, inspect recent commits, reverts, available review findings, and existing rule
 owners, or accept verified finding handoffs from `retro-guardrails`, `retro-verification`,
-`retro-agent-friction`, `retro-agent-context`, `analyze-agent-history`, `learn-taste`, or
-`agent-readiness` (supplying source revision, finding ID, verified incidents, target owner,
-and unresolved limits). When invoked outside a repository or with neither incident history nor an explicit
+`retro-agent-friction`, `retro-agent-context`, `analyze-agent-history`, `learn-taste`,
+`agent-readiness`, `delete-comment`, or `simplify-code` (supplying source revision, finding ID,
+verified incidents, target owner, and unresolved limits). When invoked outside a repository or with neither incident history nor an explicit
 user rule, stop without editing and report the missing evidence. Record the revision range
 and unavailable sources. Group concrete incidents by the same failed invariant, not by
 similar wording. A recurring class needs two distinct incidents; a re-review of one incident
@@ -71,9 +71,12 @@ evidence-backed reason to leave it alone.
 ## 3. Prove prevention and preservation
 
 For every new or changed mechanical check, run the real bad example in an isolated scratch
-copy. The check must fail for the intended reason. Run the corrected example and the current
-scoped tree; both must pass. Confirm it examined the affected files. A synthetic variant may
-extend proof but cannot be reported as a historical incident.
+copy. The check must fail for the intended reason. Parse with the target language's AST where
+available (or strip comments and string literals, anchor numeric delimiters and normalized blocks,
+and require negative drift tests alongside the historical bad example), and pin any child runtime
+invocation with an explicit timeout rather than relying on ambient PATH binaries. Run the corrected
+example and the current scoped tree; both must pass. Confirm it examined the affected files. A
+synthetic variant may extend proof but cannot be reported as a historical incident.
 
 For a behavior test, try the two edits separately: breaking the promised behavior must turn
 it red; a behavior-preserving internal change should leave it green. Keep probes isolated.

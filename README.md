@@ -182,7 +182,10 @@ credit the animation-stack and UI-library reviews behind `check_motion.py`, `ble
 explains the scope of the adaptation.
 
 The [browser support check](skills/web-app-design/references/design-synthesis.md#browser-support-check)
-credits the Modern Web Guidance research on browser targets and fallback behavior.
+credits Modern Web Guidance; the [product illustration guide](skills/web-app-design/references/resource-index.md#product-illustrations-and-staged-demos),
+[UI pattern catalog](skills/deslop-ui/references/catalog.md), and
+[rendered checks](skills/web-app-design/references/rendered-checks.md) record the Stageshow and
+anti-slop refinements.
 
 The [opening questions source note](skills/content-marketing/references/sources.md#opening-questions-november-8-2026)
 credits a reader check for question-led openings and records the limits of the studies.

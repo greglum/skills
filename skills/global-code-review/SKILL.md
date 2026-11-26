@@ -92,7 +92,9 @@ rather than silently suppressing the user's requirement or issuing approval.
 
 ### 5. Review the diff
 
-Pass 1: for each hunk, ask whether it breaches a loaded standard.
+Pass 1: for each hunk, ask whether it breaches a loaded standard. Where a file-size cap
+or size hook applies, check every touched file, edited tests included: growing a file
+already over the cap is a Violation.
 
 Pass 2: simplicity. Most rules read as "is this line wrong". Simplicity reads
 as "should this exist at all", which is easy to skip. Go through the diff again

@@ -98,6 +98,10 @@ Read only the sections of `references/design-synthesis.md` needed for the reques
 - [applying a design contract](references/design-synthesis.md#applying-a-design-contract) when
   implementing an existing `DESIGN.md` or brand spec.
 
+For a marketing hero or feature card that depicts the product, use the
+[product illustration guide](references/resource-index.md#product-illustrations-and-staged-demos)
+to choose a still, staged sequence, or real capture and plan the narrow crop.
+
 Where a requested effect does not fit, preserve its purpose with a fitting native or existing
 solution. Once the direction is settled, refine it rather than reopening exploration on every
 edit.

@@ -46,8 +46,9 @@ them. Preserve the repository's design system, primitives, and library choices.
    client size, and element edges with their container's edges. Check height against the
    budget. Quote the viewport with every number. Then drive the data states that apply. A
    narrow request still measures every box its fix can reach; a data state that cannot change
-   size may be skipped with that reason. Done when every matrix cell has a
-   measurement or a stated reason it has none.
+   size may be skipped with that reason. Count a cell only from output that names its
+   viewport and theme; a rig given several sizes may still have run only the first. Done
+   when every matrix cell has a measurement or a stated reason it has none.
 
 4. **Find each floor.** For every overflow, name what sets the minimum width and compare it
    with the box in pixels. A table's floor is the sum of its declared column widths, whatever

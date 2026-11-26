@@ -67,7 +67,10 @@ local 0-10 rubric supports local acceptance decisions within the assessed scope.
    the next item. Stop starting fixes early enough to run required final checks.
 6. Reassess the frozen obligations against final source and run required final gates.
    Reuse earlier evidence only when its source, dependencies, configuration, and runtime
-   inputs are unchanged; record that provenance. A failed dependent gate halts dependent
+   inputs are unchanged. Compare the covered inputs with the receipt's manifest. If they
+   differ or you cannot establish a match, record `NOT RUN`. Count skipped tests and
+   unrun opt-in suites rather than folding them into `PASS`, and report unique surfaces
+   beside any denominator that counts one surface twice. A failed dependent gate halts dependent
    work; continue safe diagnosis and independent checks. Preserve unknown weight and critical
    blockers. A time-boxed workshop ends at its recorded deadline with measured progress and
    remaining failures/unknowns, even when the target is unmet.

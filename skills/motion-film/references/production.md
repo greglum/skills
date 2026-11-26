@@ -167,7 +167,9 @@ before queuing, and freeze the head once queued.
 
 Use `references/production-record.md` when no project record exists. Include editable source,
 run instructions, input/asset identities and rights, master and variants, promised audio
-stems, captions, transcript, poster, and per-file checks, naming blockers and owners. Keep
+stems, captions, transcript, poster, and per-file checks, naming blockers and owners. Package
+checks read only paths inside the package, compare captions embedded in a standalone player
+with the sidecar file, and compare spliced scenes with their rendered review frames. Keep
 prior successful renders until staged replacements pass. For locales, keep semantic scene
 IDs, translate script/text, regenerate audio/timings (`references/narration.md`), reflow for
 target fonts/shaping/reading order, and keep a review record per locale.

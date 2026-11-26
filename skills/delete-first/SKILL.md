@@ -46,6 +46,9 @@ write, report the rest as not run, and keep the ledger outside the checkout.
    any ownership or "do not touch" rules. These are contracts, not candidates.
 3. Find what lives outside this tree's call graph: other repositories that copy these paths, a
    template it syncs with, published components, generated files and their generators.
+   Check what each scanner or file lister cannot see: an ignore rule that matches at any
+   depth (git's `data/`, or `data/*` in a tool that does not anchor it as git does) can hide
+   a live source directory and turn its consumers into false "unused" findings.
 4. Read recent history for earlier cleanup or audit work, so you do not redo it.
 5. Run the repository's standard checks before editing, and record each as passed, failed,
    unavailable (it cannot run here) or not run (withheld for an audit-only request). A failing baseline is a finding; it is not something the cuts may hide. A cut that
@@ -164,7 +167,9 @@ blocked, a split did not recover a finder's withheld candidates, or any candidat
 `idea` lacks a verdict; name the resume point.
 Then lead with what was removed and the net change, or with the proposed cuts if none were applied.
 Group Decide items by the question that settles them, so the user answers a few questions rather
-than dozens, with the largest first. Then give candidate, Cut, Decide and Drop counts, Drop totals
+than dozens, with the largest first. For a proposed retirement that needs approval, name the
+registry entries, tests and other consumers that would need edits if approved. Then give
+candidate, Cut, Decide and Drop counts, Drop totals
 by reason, optimization and automation ideas, checks that passed, failed, were unavailable or did
 not run, partition totals with their statuses, and whether refutation ran. If little survived refutation, say so;
 never pad the result.

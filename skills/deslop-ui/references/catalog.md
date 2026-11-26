@@ -7,6 +7,7 @@ Sources and provenance:
 - Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md) skill (`ca45fc496a3436251f191354091d557da31c15b5`), Apache-2.0, observed 2026-10-28 (earlier local read `41bbe19` on 2026-10-07).
 - Floor vs. Reflex gate tiering, heading italic-accent/fake-chrome/dead-form tells, and before/after wiring preservation informed by `Nutlope/hallmark` at `04977e15f3` (MIT, observed 2026-11-25) and stale-waiver auditing informed by `pbakaus/impeccable` at `2fc5e1459e` (Apache-2.0, observed 2026-11-25). No upstream prose or detector rules copied.
 - Conceptual framing and tell categories informed by the Fountain Institute's seven tells (Humble), SmoothUI's "AI design slop" notes, Agrawal's design-anti-slop three-layer catalog, and GenDesigns' fifteen mistakes (read 2026-09-25; original URLs and licenses were not recorded at initial capture, and no upstream text is bundled).
+- Source-scanner checks for inert controls, missing data-view state markers, and conflicting action labels were informed by UIZZE's `anti-ui-slop` v1.4.0 `count-finish.mjs` (Apache-2.0, observed 2026-11-25 at `https://uizze.com/.well-known/skills/anti-ui-slop/scripts/count-finish.mjs`); implemented in original Perl/shell inside `scripts/ui-tells.sh` with no upstream code copied.
 - Local departures: all pattern tables and acceptance checks are original catalog prose; preserves the target repository's design system and tokens, rejects universal aesthetic bans, and treats justified brand choices as kept.
 - Recheck trigger: recheck upstream `frontend-design` or re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
 
@@ -60,7 +61,7 @@ looks generated through decoration.
 | C3 | Generic sections: "Features", "Insights", "Overview" as headings over unrelated content | Structure without a subject | Headings that name the content ("Overdue projects") |
 | C4 | Fake specificity: numbers with no source, avatars with no people, quotes with no author | Placeholder shapes shipped as content | Real data, labelled fixtures, or nothing |
 | C5 | No point of view: every option equal weight, no default, no recommendation | The page refuses to decide | A default, a primary action, an order |
-| C6 | Missing functional states: no empty, loading, error, or permission state | The happy path is all the generator drew | Every state the journey has, with the next step in it |
+| C6 | Missing functional states or inert controls: no empty, loading, error, or permission state; dead `href="#"`, empty handlers, or "Coming soon" buttons | The happy path is all the generator drew | Every reachable state with its next step, and working or omitted controls |
 | C7 | Portability failure: the screen would work unchanged for any product | Sampled from the mean | Vocabulary, examples, and numbers that only this product has |
 | C8 | Exclamation marks, "Welcome back!", "Oops!", "Awesome!" | Chat register in a tool | Statements: "Welcome, Cara", "Saved", "Upload failed because…" |
 | C9 | Explaining the obvious ("Click the button below to continue") | Copy filling space | Remove |

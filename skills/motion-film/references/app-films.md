@@ -13,6 +13,9 @@ owner. Reuse the current brief and storyboard rather than making parallel record
 - Ground journeys in routes, UI labels, permissions, feature flags, and current behavior.
   Keep a consistent fictional cast when examples are permitted. A source-backed feature
   that the intended viewer cannot access does not establish a usable journey for them.
+- Check every command shown on screen or in captions against the tool's current `--help`.
+  Pin each source excerpt by a content hash and fail the build on drift; an in-range line
+  number does not prove the excerpt still shows the intended code.
 - Use a project-owned film template or installed renderer when it fits. With neither, build
   the smallest time-driven scene surface and capture/export path that meet the brief. Keep
   standalone film files separate from application runtime code. This skill bundles no engine;

@@ -40,6 +40,11 @@ run() {
     return 2
   fi
 }
+find_sources() {
+  find -H "$@" \
+    \( -type d \( -name node_modules -o -name dist -o -name build -o -name coverage -o -name .git \) -prune \) -o \
+    \( -type f \( -name '*.tsx' -o -name '*.jsx' -o -name '*.ts' -o -name '*.js' -o -name '*.vue' -o -name '*.svelte' -o -name '*.html' -o -name '*.css' -o -name '*.scss' -o -name '*.mdx' \) ! -name '*.test.*' ! -name '*.spec.*' ! -name '*.stories.*' -print0 \)
+}
 run_all() {
   run "V1 decorative gradient (purple/indigo/violet/fuchsia/pink families or via-)" \
       '(from|via|to)-(purple|indigo|violet|fuchsia|pink)-[0-9]{2,3}|bg-gradient-to-[a-z]{1,2}[^"'"'"'`]*(via-|from-(purple|indigo|violet|fuchsia|pink))' strong "$@"
@@ -49,7 +54,7 @@ run_all() {
   run "V6 uniform large radius" 'rounded-(2xl|3xl|\[[0-9]{2,}px\])' weak "$@"
   run "V7 heavy shadow on content" 'shadow-(xl|2xl)\b' weak "$@"
   # shellcheck disable=SC2016
-  if emoji_hits=$(find -H "$@" \( -type d \( -name node_modules -o -name dist -o -name build -o -name coverage -o -name .git \) -prune \) -o \( -type f \( -name '*.tsx' -o -name '*.jsx' -o -name '*.ts' -o -name '*.js' -o -name '*.vue' -o -name '*.svelte' -o -name '*.html' -o -name '*.css' -o -name '*.scss' -o -name '*.mdx' \) ! -name '*.test.*' ! -name '*.spec.*' ! -name '*.stories.*' -print0 \) | perl -CSD -e '
+  if emoji_hits=$(find_sources "$@" | perl -CSD -e '
     local $/ = "\0";
     my $status = 0;
     while (my $file = <STDIN>) {
@@ -87,6 +92,143 @@ run_all() {
   run "C2 verb slop in strings" '"[^"]*\b(Empower|Unlock|Supercharge|Elevate|Seamless(ly)?|Effortless(ly)?|Leverage|Robust|Delightful|Next-level|Game-chang)[^"]*"' strong "$@"
   run "C8 chat register" '"[^"]*(Welcome back!|Oops|Awesome|Great job|You.re all set!|Let.s get started!|Hooray|Yay)[^"]*"|>[^<]*![^<]*<' weak "$@"
   run "C1 aspirational headline" '"[^"]*\b(Work smarter|your potential|Take control|All in one place|Built for teams|Made simple|Reimagined?)\b[^"]*"' strong "$@"
+  # shellcheck disable=SC2016
+  if inert_hits=$(find_sources "$@" | perl -CSD -e '
+    local $/ = "\0";
+    my $status = 0;
+    while (my $file = <STDIN>) {
+      chomp $file;
+      next unless length $file;
+      next if $file =~ /\.(?:css|scss)$/i;
+      my $fh;
+      unless (open $fh, "<:encoding(UTF-8)", $file) {
+        warn "ui-tells: cannot read $file: $!\n";
+        $status = 2;
+        next;
+      }
+      local $/ = "\n";
+      my $ln = 0;
+      while (my $line = <$fh>) {
+        $ln++;
+        if (
+          $line =~ /\bhref\s*=\s*["\x27]#["\x27]/ ||
+          $line =~ /\b(?:onClick|onSubmit)\s*=\s*\{\s*(?:undefined|null|\(\s*\)\s*=>\s*(?:\{\s*\}|undefined|null))\s*\}/ ||
+          $line =~ /<(?:button|a)\b[^>]*>[^<]*(?:\bTODO\b|coming soon|not implemented)[^<]*<\/(?:button|a)>/i
+        ) {
+          print "$file:$ln:$line";
+        }
+      }
+      close $fh;
+    }
+    exit $status;
+  '); then
+    emit_hits "C6 inert or unfinished control" strong "$inert_hits"
+  else
+    echo 'ui-tells: inert control scan failed' >&2
+    return 2
+  fi
+  # shellcheck disable=SC2016
+  if state_hits=$(find_sources "$@" | perl -CSD -e '
+    local $/ = "\0";
+    my $status = 0;
+    while (my $file = <STDIN>) {
+      chomp $file;
+      next unless length $file;
+      next if $file =~ /\.(?:css|scss)$/i;
+      my $fh;
+      unless (open $fh, "<:encoding(UTF-8)", $file) {
+        warn "ui-tells: cannot read $file: $!\n";
+        $status = 2;
+        next;
+      }
+      local $/ = undef;
+      my $content = <$fh>;
+      close $fh;
+      next unless defined $content;
+      next unless $content =~ /\b(?:fetch\s*\(|useQuery\s*\(|useSWR\s*\(|useLoaderData\s*\(|axios\.(?:get|post)\s*\()/;
+      next unless $content =~ /<[A-Za-z]/ || $content =~ /\breturn\s*\(\s*</;
+      my $fetch_ln = 1;
+      if ($content =~ /\b(?:fetch\s*\(|useQuery\s*\(|useSWR\s*\(|useLoaderData\s*\(|axios\.(?:get|post)\s*\()/) {
+        my $prefix = substr($content, 0, $-[0]);
+        $fetch_ln = ($prefix =~ tr/\n//) + 1;
+      }
+      my @missing;
+      push @missing, "loading" unless $content =~ /\b(?:loading|isLoading|isPending|pending|skeleton|Suspense)\b/i;
+      push @missing, "empty" unless $content =~ /\b(?:empty|no results|no items|nothing here)\b|\.length\s*===?\s*0\b/i;
+      push @missing, "error" unless $content =~ /\b(?:error|isError|failed|failure|ErrorBoundary)\b|\bcatch\s*\(/i;
+      if (@missing) {
+        print "$file:$fetch_ln:data-driven UI missing " . join(", ", @missing) . " state marker(s)\n";
+      }
+    }
+    exit $status;
+  '); then
+    emit_hits "C6 data-driven view missing state markers" weak "$state_hits"
+  else
+    echo 'ui-tells: state marker scan failed' >&2
+    return 2
+  fi
+  # shellcheck disable=SC2016
+  if label_hits=$(find_sources "$@" | perl -CSD -e '
+    local $/ = "\0";
+    my $status = 0;
+    my @intents = (
+      ["sign-in",    qr/^(?:sign ?in|log ?in)$/],
+      ["sign-up",    qr/^(?:sign ?up|create (?:an )?account|register|join(?: now| free)?)$/],
+      ["start",      qr/^(?:get started|start(?: now| free)?|try (?:it|now|free))$/],
+      ["save",       qr/^(?:save|save changes|apply|update)$/],
+      ["cancel",     qr/^(?:cancel|dismiss|close)$/],
+      ["delete",     qr/^(?:delete|remove|trash)$/],
+      ["learn-more", qr/^(?:learn more|read more|see more|explore|discover)$/],
+    );
+    my %seen;
+    my %first;
+    while (my $file = <STDIN>) {
+      chomp $file;
+      next unless length $file;
+      next if $file =~ /\.(?:css|scss)$/i;
+      my $fh;
+      unless (open $fh, "<:encoding(UTF-8)", $file) {
+        warn "ui-tells: cannot read $file: $!\n";
+        $status = 2;
+        next;
+      }
+      local $/ = "\n";
+      my $ln = 0;
+      while (my $line = <$fh>) {
+        $ln++;
+        while ($line =~ /<(?:button|a|Button|Link)\b[^>]*>([^<{]{1,40})<\/(?:button|a|Button|Link)>/g) {
+          my $raw = $1;
+          $raw =~ s/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}\x{2705}]//g;
+          $raw =~ s/^\s+|\s+$//g;
+          $raw =~ s/\s+/ /g;
+          my $norm = lc($raw);
+          for my $pair (@intents) {
+            my ($name, $re) = @$pair;
+            if ($norm =~ $re) {
+              $seen{$name}{$norm} = 1;
+              $first{$name} ||= "$file:$ln";
+              last;
+            }
+          }
+        }
+      }
+      close $fh;
+    }
+    for my $pair (@intents) {
+      my $name = $pair->[0];
+      my @labels = sort keys %{ $seen{$name} || {} };
+      if (@labels > 1) {
+        my $quoted = join(", ", map { "\"$_\"" } @labels);
+        print "$first{$name}:conflicting labels for $name intent: $quoted\n";
+      }
+    }
+    exit $status;
+  '); then
+    emit_hits "C10 conflicting action labels for one intent" weak "$label_hits"
+  else
+    echo 'ui-tells: label drift scan failed' >&2
+    return 2
+  fi
 }
 run_all "${targets[@]}"
 if [ "$strong" -eq 1 ]; then echo; echo "ui-tells: strong hits found"; exit 1; fi

@@ -136,6 +136,31 @@ Check free vs. Pro boundaries, token secrets, and hosted endpoints before adopti
 | [OriginKit](https://github.com/vellum-ai/originkit/tree/d27526a2e2) | 50 free animated React/Framer components via MCP plugin | MIT MCP repo; fetching source needs a free `cmp_live_...` API key (10 fetches/day limit) |
 | [HorizonX](https://horizonx.so/) | Commercial UI kits, animated shaders, textures, Figma files, and MCP | Subscription ($24.99/mo); no public GitHub repo inspected; verify commercial terms before use |
 
+## Product illustrations and staged demos
+
+Choose the format from what the viewer needs to learn. Use a focused still for a feature
+they can understand in one frame. Use a staged sequence when the change itself explains
+the feature. Use a real capture when showing the exact interface or proving a working flow.
+Ground depicted controls and results in the current product. Label concepts and sample data
+when viewers could mistake them for shipped behavior or real records.
+
+Frame one action or result at the final placement size. Keep enough product chrome to orient
+the viewer, keep the labels and values that explain the action, and simplify surrounding
+content. Review the narrow placement separately. Recompose the crop if the focal content
+would shrink or disappear. For motion, watch the full sequence and check that the settled
+reduced-motion view communicates the same point. Give informative imagery an equivalent in
+accessible text. Keep purely decorative images out of the screen reader flow.
+
+Observed November 23, 2026. Benji Taylor's [Stageshow 1.1.1 source](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
+is an optional React kit with scripted cursor scenes and capture checks. Use the project's
+existing components and tooling when they fit. The kit is MIT and its
+[asset notices](https://github.com/benjitaylor/skills/blob/299140fafd08df55a9c234e610c3f64af3f45531/stageshow/NOTICE.md)
+limit reuse of third-party marks and icons. No code or assets were imported or run. Recheck
+stack fit, asset rights, and capture requirements before adoption. Independent references cover
+[product framing](https://design.morningstar.com/systems/marketing/product-illustration),
+[image alternatives](https://www.w3.org/WAI/tutorials/images/), and
+[actual app use in App Store submissions](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots/).
+
 ## 21st.dev Magic proxy and request boundary
 
 Checked **2026-11-06**. The [21st MCP guide](https://21st.dev/mcp) covers component search,

@@ -22,6 +22,10 @@ revision before writing or running mappings. Do not assume the latest migration 
 was deployed to production: read-only queries against live systems must tolerate missing newer
 columns or derive defaults safely.
 
+Gate compatibility on a read-only status check that can report the database ahead of the
+checkout, not on a plain apply: an older checkout's apply command can exit 0 ("up to date")
+against a newer ledger.
+
 Read [migration traps](references/migration-traps.md) before checking safety guards or schema
 contracts. Confirm that any local-only safety guard checks every driver connection alias and
 environment variable, not only a hostname field. Confirm that any target emptiness guard checks

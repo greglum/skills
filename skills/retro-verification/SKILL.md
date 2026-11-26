@@ -60,7 +60,11 @@ Read files from `coverage.head` with `git show`, because the checkout may differ
 - An empty window is a result. Run step 3, skip to step 8 and report it.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
   adding `--start-tracking` if the user wants that window to reseed tracking.
-- A long backlog arrives oldest first. Report `commits_remaining_after_batch`.
+- A long backlog arrives oldest first. Report `commits_remaining_after_batch`. On high-velocity
+  repositories, a one-off `--days` batch at the default cap can stop well before `HEAD`; when
+  `commits_remaining_after_batch > 0` in a one-off sweep targeting recent work, narrow `--days` or
+  raise `--max-commits` on `collect_history.py` and `find_escapes.py` so commits up to `HEAD` are
+  covered.
 - If the sandbox blocks `gh` or the network, finish and deliver the git-only report first. Ask for
   wider access only after that, because a denied request can end a non-interactive run.
 

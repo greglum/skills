@@ -47,6 +47,8 @@ edit and preserve all other comments.
    the closest meaningful existing checks plus repository gates. If a simplification edit fails
    behavior-preservation checks or repository gates, revert that edit (or isolate it if mixed
    with pre-existing work, stating exact file state) and report the failed check and exit code.
+   Apply file-size or hook limits to every edited file, tests updated for moved imports
+   included; split an already-oversized file that grew in a move-only pass.
    When no existing check exercises the changed behavior, a type check or lint pass does not
    prove preservation: compare old and new outputs with a throwaway script outside the
    repository that runs only pure or authorized local code paths without side effects, network

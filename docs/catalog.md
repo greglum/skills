@@ -44,6 +44,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
+| [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
@@ -61,6 +62,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
 | [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a database or legacy data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
+| [`repo-housekeeping`](../skills/repo-housekeeping/SKILL.md) | Coordinate a multi-wave, sub-agent-backed repository housekeeping sweep in verifiable PR steps. | By name |
 | [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed local or remote branches, PRs, and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`retro`](../skills/retro/SKILL.md) | Triage recent work across the retro focuses and run the two most useful. | Automatic |

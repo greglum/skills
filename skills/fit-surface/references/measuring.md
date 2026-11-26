@@ -57,6 +57,9 @@ source is a lead until it renders.
   Measure from the scroll container that owns the element.
 - **Console noise.** Errors from browser extensions are not application errors. Check the
   origin.
+- **First-entry runner.** Passing several widths or themes does not prove the rig used them;
+  a runner that reads only the first entry drops the rest and still exits 0. Find each
+  requested viewport and theme in its output before counting the cell.
 
 ## State matrix
 
@@ -85,7 +88,11 @@ maximum unverified; report a defect when a supported value causes an observed fa
   and retry; an action in flight; an optimistic update that fails.
 - **Permission:** each role that can reach the surface, including read-only. An unexplained
   disabled control is a finding.
-- **Reading conditions:** 200% zoom, and right-to-left text where the product supports it.
+- **Reading conditions:** 200% zoom; reduced motion, where a busy or saving state needs a cue
+  that does not move once spinners stop; and right-to-left text where the product supports it.
+- **Display modes:** when a surface has a new and a legacy mode, give each mode populated
+  fixtures. A fixture missing the mode field can fall back to legacy, leaving the new mode
+  seen only empty.
 
 Reach each state by changing data where the surface receives it: the seed data, an existing
 fixture harness, or a throwaway fixture that is removed before the work is handed back. Never

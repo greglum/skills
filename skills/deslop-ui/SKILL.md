@@ -103,8 +103,8 @@ evidence, and the proposed fix, and offers the edit.
 
 ## Scripts
 
-- `scripts/ui-tells.sh PATH...` greps source trees (tsx, jsx, ts, js, vue, svelte, html, css, scss, mdx) for the
-  class-name and markup tells and prints file:line hits grouped by tell. Exit 1 on a strong hit,
-  0 when scanning succeeds without a strong hit, and 2 on invalid targets, missing dependencies,
-  or scan failure. Each group displays at most 200 matches and reports when more were omitted.
-  Strong tells prioritize inspection.
+- `scripts/ui-tells.sh PATH...` scans source trees (tsx, jsx, ts, js, vue, svelte, html, css, scss, mdx) for
+  class-name, markup, inert-control, missing data-view state, and conflicting action-label tells,
+  printing file:line hits grouped by tell. Exit 1 on a strong hit, 0 when scanning succeeds without a
+  strong hit, and 2 on invalid targets, missing dependencies, or scan failure. Each group displays at
+  most 200 matches and reports when more were omitted. Strong tells prioritize inspection.

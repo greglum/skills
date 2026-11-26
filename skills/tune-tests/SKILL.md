@@ -59,7 +59,9 @@ reliability or maintenance cost, using the repository's threshold when it has on
 check that would catch the same regression if this test were gone.
 
 Never propose removing the only check for a reachable harmful failure. Removal needs named
-overlap evidence.
+overlap evidence. Flag spec-violating or duplicated test mocks (such as synchronous stubs that hide
+deferred browser events or real error states) as audit defects to replace with a faithful shared test
+harness or integration and end-to-end coverage.
 
 In speed mode the ledger covers the slow items you inspect, so a slow low-value test can be
 proposed for removal instead of tuned; there, the inspected items are the scope. Done when every
@@ -110,6 +112,8 @@ no item. New candidates and unresolved items stay unapproved. Ask when the selec
 ambiguous.
 
 Before applying, recheck HEAD and the evidence. Changed evidence needs a revised proposal.
+Prove that any proposed replacement check actually catches the target regression (for example via a
+mutation or historical failure replay) before proposing removal of an implementation-pinned unit test.
 Apply only approved IDs. Re-run the suite and coverage or mutation, and compare test discovery
 before and after. Revert any prune edit that breaks remaining assertions, drops test discovery
 counts beyond the approved IDs, or causes an unexpected coverage or mutation regression, and
@@ -121,7 +125,8 @@ and after evidence is recorded.
 ## Never
 
 Never weaken an assertion, broaden a mock, add a retry or sleep, skip, quarantine, disable,
-or update a snapshot to get green or fast. This skill authorizes no commit or push.
+or update a snapshot to get green or fast. Never remove or weaken unique coverage guarding security,
+privacy, legal compliance, accessibility, or cost-bound invariants. This skill authorizes no commit or push.
 
 ## Finish
 

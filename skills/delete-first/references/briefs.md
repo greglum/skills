@@ -23,7 +23,9 @@ Every finder gets this text plus its partition:
 - **Hidden consumers:** reference paths plain search misses in this stack, such as names built
   from strings or called from another language, and script, hook and check registries. A clean
   typecheck does not prove "no callers": also search dev harness pages, scripts, selectors held
-  in strings (tours, end-to-end tests) and documentation links.
+  in strings (tours, end-to-end tests), smoke and exemption registries, constants another
+  script reads by regex, generated maps and documentation links. Where an ignore rule matches
+  a source directory name, confirm the scanner saw one known live file there.
 - **Shared surfaces:** paths copied by other repositories or templates, published components and
   generated files. A candidate that touches one says so in `risk`.
 - **Size limit:** the repository's commit size limit and how its hook enforces it, from the

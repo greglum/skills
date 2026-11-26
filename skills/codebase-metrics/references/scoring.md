@@ -111,7 +111,9 @@ The top-level object contains `schema_version: 1`, the exact `assessment_id`,
 `criteria`. `source` contains nonempty `revision` and `diff_sha256`. Hash a retained
 working diff artifact, including an inventory/content hashes of relevant untracked
 files; SHA alone misses local edits. Observations must describe one assessed source
-state. The helper validates hash syntax, not correspondence to an actual checkout.
+state: each cited artifact post-dates the last edit to its covered paths, or shows those
+paths unchanged since capture. Record skipped tests and unrun opt-in suites in `raw`.
+The helper validates hash syntax, not correspondence to an actual checkout.
 
 Each observation contains:
 

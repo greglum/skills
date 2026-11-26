@@ -131,6 +131,82 @@ class ScannerContractTests(unittest.TestCase):
                     self.assertIn(group, result.stdout)
                     self.assertEqual(result.stderr, "")
 
+    def test_inert_controls_are_strong_and_real_controls_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "Controls.tsx"
+            for label, body in [
+                ("hash-href", '<a href="#">Billing</a>\n'),
+                ("empty-click", '<button onClick={() => {}}>Export</button>\n'),
+                ("null-submit", '<form onSubmit={null}><button>Save</button></form>\n'),
+                ("todo-button", '<button>Coming soon</button>\n'),
+            ]:
+                with self.subTest(case=label):
+                    source.write_text(body, encoding="utf-8")
+                    result = self.scan(root, source)
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertIn("C6 inert or unfinished control", result.stdout)
+            source.write_text(
+                '<a href="#pricing">Pricing</a>\n'
+                '<button onClick={() => openModal()}>Export</button>\n',
+                encoding="utf-8",
+            )
+            clean = self.scan(root, source)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            self.assertNotIn("C6 inert", clean.stdout)
+
+    def test_missing_data_view_states_flag_as_weak_and_skip_non_ui_modules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            view = root / "Invoices.tsx"
+            view.write_text(
+                "export function Invoices() {\n"
+                "  const { data } = useQuery({ queryKey: ['inv'], queryFn: fetchInv });\n"
+                "  return <ul>{data?.map(i => <li key={i.id}>{i.name}</li>)}</ul>;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            result = self.scan(root, view)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("C6 data-driven view missing state markers", result.stdout)
+            self.assertIn("loading, empty, error", result.stdout)
+
+            complete = root / "Complete.tsx"
+            complete.write_text(
+                "export function Complete() {\n"
+                "  const { data, isLoading, error } = useQuery({ queryKey: ['x'] });\n"
+                "  if (isLoading) return <p>Loading</p>;\n"
+                "  if (error) return <p>Failed</p>;\n"
+                "  if (!data?.length === 0) return <p>No items</p>;\n"
+                "  return <div>{data.length}</div>;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            clean = self.scan(root, complete)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            self.assertNotIn("C6 data-driven", clean.stdout)
+
+            api = root / "api.ts"
+            api.write_text("export const load = () => fetch('/api/items');\n", encoding="utf-8")
+            non_ui = self.scan(root, api)
+            self.assertEqual(non_ui.returncode, 0, non_ui.stdout + non_ui.stderr)
+            self.assertNotIn("C6 data-driven", non_ui.stdout)
+
+    def test_conflicting_action_labels_flag_as_weak_and_consistent_labels_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Header.tsx").write_text("<a href='/login'>Sign in</a>\n", encoding="utf-8")
+            (root / "Footer.tsx").write_text("<a href='/login'>Log in</a>\n", encoding="utf-8")
+            drift = self.scan(root, root)
+            self.assertEqual(drift.returncode, 0, drift.stdout + drift.stderr)
+            self.assertIn("C10 conflicting action labels for one intent", drift.stdout)
+            self.assertIn("sign-in", drift.stdout)
+
+            (root / "Footer.tsx").write_text("<a href='/login'>Sign in</a>\n", encoding="utf-8")
+            consistent = self.scan(root, root)
+            self.assertEqual(consistent.returncode, 0, consistent.stdout + consistent.stderr)
+            self.assertNotIn("C10 conflicting", consistent.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

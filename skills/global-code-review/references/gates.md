@@ -14,7 +14,9 @@ confirm these hold, and report each one that does not:
 - **Change-scoped lane.** It says what it selected and why, marks every other lane
   not run, and never certifies the whole.
 - **No vacuous pass.** A gate that matched nothing, found no engine, or checked
-  zero files fails or says so. It does not pass.
+  zero files fails or says so. It does not pass. A matrix runner (widths, themes,
+  platforms, opt-in suites) shows each requested entry in its output; one that reads
+  only the first entry, or skips suites under exit 0, passes vacuously.
 - **Hooks.** A hook rewrites only bytes it can prove it wrote.
 - **Dependency intake.** Apply the project's pinning and release-cooldown policy when
   one exists; do not invent a cooldown. With no policy, report the release age and

@@ -83,6 +83,13 @@ Keep comment cleanup separate from unrelated behavior refactors. Comment cleanup
 - **Tautology and Stale:** Delete the comment. Preserve string literals, regexes, and line breaks
   required by automatic semicolon insertion (JS/TS) or token separation (shell). Update shared-copy
   sets consistently from their canonical owner and rerun parity checks.
+- **Encode before ADR or issue (when code edits are authorized):** Before migrating a
+  `Decision Record` or `Excuse` to `docs/adr/` or a draft issue, check whether it describes a
+  mechanical constraint (duplicated constants, hand-synced configs or toolchains, a missing type or
+  lint rule, or a workaround for a fixable race) that `encode-correction` can enforce via
+  architecture, types, an actionable lint check, or a behavior test. Hand encodable constraints to
+  `encode-correction` first so the rule lives in executable code rather than prose; write an ADR
+  or excuse issue only for constraints that cannot yet be encoded cleanly.
 - **Decision Record:** Write or update a cohesive ADR under
   `docs/adr/` (or the repository's ADR folder) using [the lightweight ADR template](references/rubric.md#lightweight-adr-template),
   grouping closely related invariants across sibling files into one ADR, and link or index it

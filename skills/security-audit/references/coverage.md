@@ -6,8 +6,8 @@ all relevant layers; a browser restriction such as CORS is not server authorizat
 
 | Lane | Trace and challenge |
 |---|---|
-| Identity and isolation | Session/token creation, validation, expiry, revocation, object ownership on every read/write, administrator scope, cross-tenant IDs, cache keys and response leakage |
-| Inputs and outputs | Parser limits and content types, injection sources and sinks, path/URL allowlists, redirects and SSRF, output encoding, file upload/extraction bounds, Unicode/canonical forms |
+| Identity and isolation | Session/token creation, validation, expiry, revocation, object ownership on every read/write (sibling exports, audit-history reads and delegated grants included), exclusion predicates on nullable columns (`IS DISTINCT FROM 'x'` admits `NULL` rows), not-found answers given before the ownership check, administrator scope, cross-tenant IDs, cache keys and response leakage |
+| Inputs and outputs | Parser limits and content types, injection sources and sinks, path/URL allowlists (a name allowlist admitting `.` or `..` can resolve to the root), redirects and SSRF, output encoding, file upload/extraction bounds, Unicode/canonical forms |
 | State and concurrency | Atomic quotas and reservations, replay, idempotency, double-spend, expiration races, partial writes, cleanup, retry and rollback behavior |
 | Browser and public delivery | Script and markup sinks, CSP and headers on each serving path, external links, cache-sensitive responses, source maps and embedded secrets, privacy promises versus shipped assets |
 | APIs and availability | Server-enforced authorization and limits, bypass origins, request/body/token caps, timeouts, concurrency and backpressure, amplification, per-project worst-case cost and kill-switch behavior; cross-cloud cost-bound parity (hard spend or overage caps versus laggy billing alerts before migrating or enabling billing) |

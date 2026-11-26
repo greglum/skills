@@ -84,7 +84,11 @@ in the actual product before accepting a draft direction.
 
 ## Design-reference-library MCP
 
-Observed **2026-11-20**. When a local `design-reference-library` MCP server is available, use
-`get_preferences` for the confirmed project scope, `search_references` for the open design
-question, and `get_reference` to inspect relevant cards and previews. Recheck tool names
-and parameters when the MCP server schema changes.
+Observed **2026-11-20** (query guidance refined **2026-11-25**). When a local
+`design-reference-library` MCP server is available, use `get_preferences` for the confirmed
+project scope, `search_references` for the open design question, and `get_reference` to inspect
+relevant cards and previews. Frame each search around one concrete design decision in the
+product's own vocabulary rather than a generic style keyword, treat a no-match result honestly
+instead of retrying synonyms to force a hit, and separate study-only screenshots from
+redistributable assets before reusing any material. Recheck tool names and parameters when the
+MCP server schema changes.

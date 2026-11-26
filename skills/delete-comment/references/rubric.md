@@ -41,8 +41,9 @@ validation, or suppressed failure (`TODO`, `FIXME`, `HACK`, `XXX`, `WORKAROUND`)
 - `# Skip validation here because upstream sometimes sends strings`
 - `# TODO: handle pagination when results exceed 100`
 
-**Classification note:** Pair with the draft issue template below; do not reclassify a workaround as
-a `Decision Record` unless it documents an intentional, permanent constraint.
+**Classification note:** Pair with `encode-correction` when code edits are authorized and the race
+or defect can be fixed directly, or with the draft issue template below; do not reclassify a
+workaround as a `Decision Record` unless it documents an intentional, permanent constraint.
 
 ## 4. Decision Record
 
@@ -57,7 +58,9 @@ could accidentally break.
 
 **Classification note:** Check the enclosing module docstring, function docstring, and companion
 documentation first. If they already capture the invariant accurately, classify the inline comment
-as `Tautology` (or `Stale` if it drifted) instead of `Decision Record`.
+as `Tautology` (or `Stale` if it drifted) instead of `Decision Record`. When a mechanical invariant
+can be enforced in architecture, types, or an existing gate instead of prose, encode it via
+`encode-correction` before creating an ADR.
 
 ## Edge-case rules
 

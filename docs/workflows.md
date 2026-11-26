@@ -22,6 +22,7 @@ permission. Use the shortest path that resolves the task's uncertainty.
 | Find an offline design starting point or check a color pair | [web-app-design](../skills/web-app-design/SKILL.md) and its [reference tool](../skills/web-app-design/references/design-reference-tool.md) | Existing product design owners and rendered verification | A draft you can trace to its sources or a plain no-match, contrast calculated for the declared color pairs and accepted rules kept |
 | Build or improve a web surface | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md) | Layout, focus, accessibility and key user actions checked in the running app |
 | Let a model arrange trusted results | [bounded-generative-ui](../skills/bounded-generative-ui/SKILL.md) | Existing UI components and a fixed view | A validated layout with source, keyboard, and fallback checks |
+| Verify a native iOS interface | [ios-ui-check](../skills/ios-ui-check/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md) for approved fixes | Native actions, rendered accessibility states, and assistive use verified or reported separately |
 | Establish app verification | [app-verifier](../skills/app-verifier/SKILL.md) | The relevant design or behavior skill | Launch and feature checks rerun from the saved record |
 | Cut cold-launch time on a macOS desktop app | [half-bounce-launch](../skills/half-bounce-launch/SKILL.md) | [compare-experiments](../skills/compare-experiments/SKILL.md) for A/B sweeps; [write-swift](../skills/write-swift/SKILL.md) for AppKit/Swift work | Run 1 and warm median LaunchServices timings, passing Mach-O and dyld hygiene checks, and measured A/B deltas |
 | Choose and build interface motion | [find-animation-opportunities](../skills/find-animation-opportunities/SKILL.md), then [animate](../skills/animate/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Motion tested with real triggers, interruption and reduced motion, with its cost measured |
@@ -77,6 +78,7 @@ Codex; respect the catalog's harness restrictions.
 | Coordinate film production end to end | [produce-film](../skills/produce-film/SKILL.md) |
 | Take branch work (or authorized in-scope dirty branch paths) to merged | [land-pr](../skills/land-pr/SKILL.md) |
 | Review, revise in isolation, and land dirty worktrees or default-branch edits | [land-dirty-work](../skills/land-dirty-work/SKILL.md) |
+| Coordinate a multi-wave repository housekeeping sweep in verifiable PRs | [repo-housekeeping](../skills/repo-housekeeping/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review pending changes, commits, or a PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md), with authority for the identified destination |

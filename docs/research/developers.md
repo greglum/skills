@@ -3,6 +3,8 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+[November 25 five anti-slop UI skills](2026-11-25-dionis-five-anti-slop-skills.md#source-registry).
+
 [November 25 UI and motion libraries](2026-11-25-neropursue-ui-libraries.md#sources-and-capability-comparison):
 Nero (`@neropursue`), `Jakubantalik/transitions.dev` (`ec4d48f5aa`, custom Transitions.dev
 license for recipes/skills + MIT tooling), `flohoeller/affectui` (`f5cced0134`, MIT free tier),
@@ -21,6 +23,8 @@ Florence (`@flxrnc`), `JDhruv14/line-art-animation` (`c43d698913`, MIT), `finkth
 `mrdoob/three.js` (`47b80abe3e`, MIT), `FFmpeg/FFmpeg` (`17de9f8597`), plus unchanged pins for
 `motion-canvas/motion-canvas` (`7b91435c30`) and `browser-use/video-use` (`43cfc56683`). Original
 implementations and synthesis only; no upstream text, prompts, or code copied.
+
+[November 23 Stageshow and Limora source registry](2026-11-23-stageshow-limora.md#source-registry).
 
 [November 20 hardening and data onboarding](2026-11-20-hardening-and-data-onboarding.md#data-onboarding-research).
 

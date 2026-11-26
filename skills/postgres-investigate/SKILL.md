@@ -37,6 +37,12 @@ Choose the relevant branch and account for its missing evidence:
   statistics, record snapshot times, transaction boundaries and any available reset times.
   Refresh cached reads when needed. Compute deltas only across the same target and reset
   epoch, and account for reporting lag before assigning a change to the incident window.
+- **Advisory locks:** an advisory lock does not refresh a snapshot. Under `REPEATABLE READ`
+  or stricter, a check run after `pg_advisory_xact_lock` waits still reads the transaction
+  snapshot and can miss the prior holder's commit. Writers that take several keys (old and
+  new key on update, parent and child) must take them in one canonical order, with no early
+  return that skips the first lock. Session-level advisory locks survive `ROLLBACK`, and an
+  unlock sent on an aborted transaction fails, so cleanup must roll back before unlocking.
 - **Row security:** inspect grants, policies, function execution rights, table ownership,
   bypass privileges, and session identity as the actual caller. Check version-matched
   PostgreSQL documentation for policy combination and UPDATE new-row checks. When

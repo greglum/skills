@@ -2,6 +2,15 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-11-25: Five anti-slop UI skills
+
+[Assessment](2026-11-25-dionis-five-anti-slop-skills.md). Recovered Dionis's X post (noting
+undisclosed self-promotion of `@tryUizze`) and vetted ThinkUI, UIZZE `anti-ui-slop` v1.4.0,
+Taste Skill v2.5.1, Emil Kowalski's `/ask-emil`, and Vercel's bundled `web-design-guidelines`
+(PR #358). Extended `deslop-ui/scripts/ui-tells.sh` with inert-control, missing data-view state,
+and conflicting CTA-label checks; refined `web-app-design` MCP query craft, narrow-viewport
+emulation, and form validation recovery. Four capability gaps and untested behavioral runs remain.
+
 ## 2026-11-25: Seven UI and motion libraries (neropursue)
 
 [Assessment](2026-11-25-neropursue-ui-libraries.md). Recovered Nero's X post and inspected
@@ -19,6 +28,12 @@ revisions. Added `svg-illustration` (with `lint_svg.py`), `blender-scene` (with 
 `lint_bpy.py`), and the explicit-only `produce-film` orchestrator; added `check_motion.py`
 (freeze, loop-seam, and post-encode audio peak checks) to `motion-film`; and refined
 `motion-film`, `deslop-ui`, `web-app-design`, and `animate`. Behavioral evals remain unrun.
+
+## 2026-11-23: Stageshow and Limora Skills
+
+[Assessment](2026-11-23-stageshow-limora.md). Recovered Adrien Ninet's post, inspected
+Stageshow's React kit and Limora's hosted skill workflow, and added product illustration
+guidance to `web-app-design`.
 
 ## 2026-11-20: Skill quality baselines
 
