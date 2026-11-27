@@ -1,6 +1,6 @@
 ---
 name: delete-first
-description: Remove dead code or overbuilt layers via blind refutation in a requested module, PR, or repo; propose only unless edits are asked. Never run during normal feature/bug work. Not for refactors (simplify-code), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), tests (tune-tests), or git cleanup (repository-cleanup).
+description: Cut dead code or overbuilt layers via blind refutation in a module, PR, or repo; propose unless asked. Never run in feature/bug work. Not for refactors (simplify-code), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), comments (delete-comment), IaC (iac-teardown), tests (tune-tests), or cleanup (repository-cleanup).
 compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 
@@ -149,8 +149,8 @@ succeed. Do not commit, push or open a PR unless the user asked.
 
 ## 6. Simplify what remains
 
-Now that the cuts exist, look once more at the paths they touched for indirection, flags, branches
-and parameters that only served the deleted parts. Use `simplify-code` in dry-run mode when it is
+Now that the cuts exist, rescan the touched paths and newly orphaned callees for indirection,
+flags, branches, and parameters that only served the deleted parts. Use `simplify-code` in dry-run mode when it is
 available; otherwise do this pass by hand, preserving behavior. Each result is a new
 candidate: send it through step 4 before applying it. Then stop.
 

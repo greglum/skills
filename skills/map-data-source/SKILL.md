@@ -1,6 +1,6 @@
 ---
 name: map-data-source
-description: Map unfamiliar CSV, TSV, JSONL or SQLite data into a source map and evidence-backed data dictionary (grain, keys, joins, sentinels, drift, re-checkable claims). Not for domain learning (learn-domain), combined onboarding (onboard-data), disputed totals (reconcile-metric), sensor contracts (telemetry-contract), or documents (extract-documents).
+description: Map unfamiliar tabular or SQLite data into a source map and cited data dictionary (grain, keys, joins, sentinels, drift, checks). Not for domain learning (learn-domain), onboarding (onboard-data), disputed totals (reconcile-metric), migrations (reconcile-migration), sensor contracts (telemetry-contract), or documents (extract-documents).
 compatibility: Scripts need Python 3.10+ and only its standard library. They run offline, read sources read-only, stage file tables in a temporary SQLite file and write JSON to stdout. No network, install or credentials. DuckDB or warehouse access is optional and the user's choice; the same checks are written as SQL in the methods reference.
 ---
 

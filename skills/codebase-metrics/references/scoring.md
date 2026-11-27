@@ -21,12 +21,14 @@ Run from either Codex or Claude Code using the skill's installed path:
 python3 <skill>/scripts/score.py freeze plan.json --evidence-root assessment > freeze.json
 python3 <skill>/scripts/score.py score plan.json baseline.json --evidence-root assessment > baseline-score.json
 python3 <skill>/scripts/score.py score plan.json final.json --evidence-root assessment > final-score.json
+python3 <skill>/scripts/score.py compare baseline-score.json final-score.json > compare.json
 ```
 
-Exit codes: 0 means a valid freeze or all applicable dimensions met the target;
-1 means valid observations with an unmet target; 2 means invalid input or evidence.
-JSON score output on exit 1 is still the measurement result. Exit 2 writes an
-error JSON to stderr and emits no score. Do not treat these codes as project gate
+Exit codes: `0` means a valid freeze, all applicable dimensions met the target, or a
+comparable `compare` diff; `1` means valid observations with an unmet target or
+non-comparable reports (emitting reasons and no deltas); `2` means invalid input or
+evidence. JSON score output on exit `1` is still the measurement result. Exit `2` writes
+an error JSON to stderr and emits no score. Do not treat these codes as project gate
 results. Keep the freeze output in the original assessment record before editing.
 The helper cannot prevent somebody from deliberately replacing both plan and hash.
 
@@ -155,5 +157,7 @@ Each applicable dimension reports `score`, `possible_interval`, `total_weight`,
 and `status` (`MET`/`UNMET`). N/A has a reason, null score and null `target_met`.
 Top-level output retains assessment/hash/source identity and
 `all_applicable_dimensions_met`. Target comparisons use exact weighted arithmetic,
-not rounded displayed scores. The output deliberately has no average score.
+not rounded displayed scores. The output deliberately has no average score. `compare`
+enforces identical `plan_sha256` and `scope_sha256` and emits per-dimension `score` and
+`possible_interval` endpoint deltas (lower-bound delta and upper-bound delta) only (no average or pooled overall score).
 Present raw observations beside it, plus independently tracked mandatory gates.

@@ -17,5 +17,5 @@ Unmeasured stores never silently look clean, and large backlogs can be drained i
 
 ## Code References
 
-- `skills/retro-agent-friction/scripts/friction_counts.py:233`
-- `skills/retro-agent-friction/scripts/friction_counts.py:240`
+- `skills/retro-agent-friction/scripts/friction_counts.py:241`
+- `skills/retro-agent-friction/scripts/friction_counts.py:248`

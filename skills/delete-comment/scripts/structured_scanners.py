@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from scanners import CommentHit, _block_metrics, is_directive
+from scanners import CommentHit, _block_metrics, is_directive, split_lf_lines
 
 _YAML_BLOCK_RE = re.compile(r"^[|>](?:([+-])([1-9])?|([1-9])([+-])?)?$")
 _SQL_DOLLAR_RE = re.compile(r"\$(?:[A-Za-z_][A-Za-z0-9_]*)?\$")
@@ -170,8 +170,7 @@ def _yaml_classify_line(
 def scan_yaml(rel_path: str, text: str) -> list[CommentHit]:
     """Scan YAML files for # comments outside quoted and block scalars."""
     hits: list[CommentHit] = []
-    raw_lines = text.split("\n")
-    lines = [ln[:-1] if ln.endswith("\r") else ln for ln in raw_lines]
+    lines = split_lf_lines(text)
     quote_state: str | None = None
     block_active = False
     block_parent_indent = 0
@@ -319,7 +318,7 @@ def _consume_toml_multiline(text: str, start: int, delim: str, escapes: bool) ->
 def scan_toml(rel_path: str, text: str) -> list[CommentHit]:
     """Scan TOML files for # comments outside basic, literal, and multiline strings."""
     hits: list[CommentHit] = []
-    lines = text.splitlines()
+    lines = split_lf_lines(text)
     n, i, line, line_start = len(text), 0, 1, 0
 
     def advance(target: int) -> None:
@@ -397,7 +396,7 @@ def _consume_doubled_quote(
 def scan_sql(rel_path: str, text: str) -> list[CommentHit]:
     """Scan SQL files for -- line comments and /* */ block comments outside quoted forms."""
     hits: list[CommentHit] = []
-    lines = text.splitlines()
+    lines = split_lf_lines(text)
     n, i, line, line_start = len(text), 0, 1, 0
 
     def advance(target: int) -> None:
@@ -503,7 +502,7 @@ def _consume_hcl_heredoc(text: str, start: int, delim: str, indented: bool) -> i
 def scan_hcl(rel_path: str, text: str) -> list[CommentHit]:
     """Scan HCL and Terraform files for #, //, and /* */ comments outside strings and heredocs."""
     hits: list[CommentHit] = []
-    lines = text.splitlines()
+    lines = split_lf_lines(text)
     n, i, line, line_start = len(text), 0, 1, 0
     interp_stack: list[int] = []
 

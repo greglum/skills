@@ -1,7 +1,7 @@
 ---
 name: telemetry-anomalies
 description: Detect and evaluate anomalies in multichannel sensor telemetry, such as vehicle, machine or fleet temperatures, pressures and speeds. Use to pick a method, calibrate alarms to a session budget, and score events against labels. Not for data-contract checks (telemetry-contract), or validation splits (temporal-validation).
-compatibility: The bundled tools need Python 3.10+ and only its standard library. They read local CSV and JSON files, write JSON to stdout, and run offline. Optional libraries (ruptures, STUMPY, Beam) or BigQuery are the user's choice and their own install, cost and data-access decision; this skill installs nothing.
+compatibility: The bundled tools need Python 3.10+ and only its standard library. They read local CSV and JSON files, write JSON to stdout, and run offline. Optional companion telemetry-contract is not required; when absent, record unverified contract assumptions. Optional libraries (ruptures, STUMPY, Beam) or BigQuery are the user's choice; this skill installs nothing.
 ---
 
 # Telemetry anomalies

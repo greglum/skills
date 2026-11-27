@@ -18,7 +18,7 @@ Inventory stays safe and read-only on untrusted repositories while catching miss
 ## Code References
 
 - `skills/repository-cleanup/scripts/inventory.py:34`
-- `skills/repository-cleanup/scripts/inventory.py:35`
-- `skills/repository-cleanup/scripts/inventory.py:42`
-- `skills/repository-cleanup/scripts/inventory.py:63`
-- `skills/repository-cleanup/scripts/inventory.py:85`
+- `skills/repository-cleanup/scripts/inventory.py:40`
+- `skills/repository-cleanup/scripts/inventory.py:69`
+- `skills/repository-cleanup/scripts/inventory.py:79`
+- `skills/repository-cleanup/scripts/inventory.py:86`

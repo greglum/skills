@@ -1,6 +1,6 @@
 ---
 name: monitor-pr
-description: Watch or babysit an existing GitHub PR for CI, review, thread, head, and base events and assess readiness independently. Not for creating PRs (create-pr), resuming old PRs (continue-pr), ordering PR stacks (plan-pr-stack), or merging (land-pr).
+description: Watch or babysit an existing GitHub PR for CI, review, thread, head, and base events and assess readiness independently. Not for creating PRs (create-pr), performing PR reviews (review-pr), resuming old PRs (continue-pr), ordering PR stacks (plan-pr-stack), or merging (land-pr).
 compatibility: Requires authenticated GitHub CLI and Python 3.10+ on macOS or Linux for the bundled watcher. Without them, use an available read-only PR connector and report monitoring limits. No installation, provider setup, or durable background scheduling is automatic.
 ---
 

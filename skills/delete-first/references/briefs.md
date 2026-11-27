@@ -69,7 +69,9 @@ Give `id`, `rung`, `paths`, `claim` and `proof`. Withhold `evidence`, `assumptio
 Include step 4's proof rule and its always-Decide list, plus the untrusted-data boundary above. Give
 the upstream template location found in step 1.3. The refuter checks each candidate path and
 required edit there and lists a template it cannot read in `unverified`. Ask each refuter to find
-the strongest reason the change is unsafe, using the hidden-consumer and shared-surface lists and
+the strongest reason the change is unsafe, using the hidden-consumer and shared-surface lists,
+false-positive red lines (public exports and barrel re-exports, manifest/config entry points,
+glob-loaded fixtures and snapshots, conditional-compile branches, and live feature flags), and
 the closest tests, failure paths and state transitions. It stays read-only and marks anything it
 could not verify. It returns, for each candidate:
 

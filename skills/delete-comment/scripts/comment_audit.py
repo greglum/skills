@@ -7,46 +7,41 @@ import argparse
 import fnmatch
 import json
 import os
+import re
 import subprocess
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scanners import CommentHit, ScanError, detect_language, scan_file
+from audit_paths import (  # noqa: E402
+    _is_contained,
+    _open_source,
+    _ratchet_exists,
+    _ratchet_lock,
+    _write_ratchet,
+    load_ratchet,
+    resolve_root,
+    target_rel_under_root,
+    validate_targets,
+)
+from scanners import CommentHit, ScanError, detect_language, scan_file, split_lf_lines  # noqa: E402
 
 SKIP_DIRS = {
-    ".git",
-    "node_modules",
-    ".venv",
-    "venv",
-    "__pycache__",
-    "dist",
-    "build",
-    "target",
-    ".next",
-    ".mypy_cache",
-    ".pytest_cache",
-    ".ruff_cache",
+    ".git", "node_modules", ".venv", "venv", "__pycache__", "dist",
+    "build", "target", ".next", ".mypy_cache", ".pytest_cache", ".ruff_cache",
 }
 
 
-def resolve_root(targets: list[str]) -> Path:
-    """Resolve the git repository root or fall back to the target or working directory."""
-    probe = Path(targets[0]).resolve() if targets else Path.cwd().resolve()
-    probe_dir = probe if probe.is_dir() else probe.parent
-    try:
-        proc = subprocess.run(
-            ["git", "-C", str(probe_dir), "rev-parse", "--show-toplevel"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode == 0 and proc.stdout.strip():
-            return Path(proc.stdout.strip()).resolve()
-    except OSError:
-        pass
-    return probe_dir if targets else Path.cwd().resolve()
+@dataclass(frozen=True)
+class _Snapshot:
+    """Hand scan_file the bytes already read safely, so it never reopens the path."""
+
+    suffix: str
+    data: bytes
+
+    def read_bytes(self) -> bytes:
+        return self.data
 
 
 def _should_skip_dir(name: str) -> bool:
@@ -59,31 +54,22 @@ def discover_files(root: Path, targets: list[str], excludes: list[str]) -> list[
     """List candidate files under root, using git ls-files when inside a git repo."""
     rel_paths: list[str] = []
     used_git = False
+    target_rels = [target_rel_under_root(root, target) for target in targets]
     git_args = [
-        "git",
-        "-C",
-        str(root),
-        "ls-files",
-        "-z",
-        "--cached",
-        "--others",
-        "--exclude-standard",
+        "git", "--no-optional-locks", "-c", "core.fsmonitor=false", "--literal-pathspecs",
+        "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard",
     ]
-    if targets:
+    if target_rels:
         git_args.append("--")
-        for target in targets:
-            resolved = Path(target).resolve()
-            try:
-                rel_arg = resolved.relative_to(root).as_posix()
-            except ValueError:
-                rel_arg = target
-            git_args.append(rel_arg)
+        for rel_target in target_rels:
+            git_args.append(rel_target.as_posix())
     try:
         proc = subprocess.run(git_args, capture_output=True, check=False)
         if proc.returncode == 0:
             used_git = True
             seen: set[str] = set()
-            for entry in proc.stdout.decode("utf-8", errors="replace").split("\x00"):
+            for raw_entry in proc.stdout.split(b"\x00"):
+                entry = os.fsdecode(raw_entry)
                 if entry and entry not in seen:
                     seen.add(entry)
                     rel_paths.append(entry)
@@ -91,14 +77,13 @@ def discover_files(root: Path, targets: list[str], excludes: list[str]) -> list[
         used_git = False
 
     if not used_git:
-        search_roots = [Path(t).resolve() for t in targets] if targets else [root]
+        search_roots = [root if rel == Path(".") else root / rel for rel in target_rels] if target_rels else [root]
         collected: set[str] = set()
         for item in search_roots:
+            if item.is_symlink():
+                continue
             if item.is_file():
-                try:
-                    collected.add(item.relative_to(root).as_posix())
-                except ValueError:
-                    collected.add(item.as_posix())
+                collected.add(item.relative_to(root).as_posix())
             elif item.is_dir():
                 for walk_root, dirs, files in os.walk(item, followlinks=False):
                     dirs[:] = sorted(d for d in dirs if not _should_skip_dir(d))
@@ -106,18 +91,15 @@ def discover_files(root: Path, targets: list[str], excludes: list[str]) -> list[
                         fpath = Path(walk_root) / fname
                         if fpath.is_symlink():
                             continue
-                        try:
-                            collected.add(fpath.relative_to(root).as_posix())
-                        except ValueError:
-                            collected.add(fpath.as_posix())
+                        collected.add(fpath.relative_to(root).as_posix())
         rel_paths = sorted(collected)
 
     results: list[tuple[Path, str]] = []
     for rel in sorted(rel_paths):
         if any(fnmatch.fnmatch(rel, pat) for pat in excludes):
             continue
-        full = (root / rel) if not Path(rel).is_absolute() else Path(rel)
-        if not full.is_file() or full.is_symlink():
+        full = root / rel
+        if not _is_contained(root, rel) or not full.is_file():
             continue
         results.append((full, rel))
     return results
@@ -138,32 +120,35 @@ def count_comment_blocks(hits: list[CommentHit]) -> int:
     return blocks
 
 
-def validate_targets(targets: list[str]) -> None:
-    """Ensure every explicit target path exists before scanning."""
-    for target in targets:
-        if not Path(target).exists():
-            raise ScanError(f"Target path not found: {target}")
-
-
 def run_scan(
     root: Path, targets: list[str], excludes: list[str]
 ) -> tuple[list[str], list[CommentHit]]:
     validate_targets(targets)
+    for target in targets:
+        target_rel_under_root(root, target)
     files = discover_files(root, targets, excludes)
     all_hits: list[CommentHit] = []
     scanned_rels: list[str] = []
     for full, rel in files:
-        first_line = ""
-        try:
-            with full.open("rb") as handle:
-                first_line = handle.readline().decode("utf-8", errors="replace")
-        except OSError as exc:
-            raise ScanError(f"{rel}: {exc}") from exc
-        if detect_language(full, first_line) is None:
-            continue
+        with _open_source(root, rel) as handle:
+            try:
+                head = handle.readline()
+                if detect_language(full, head.decode("utf-8", errors="replace")) is None:
+                    continue
+                data = head + handle.read()
+            except OSError as exc:
+                raise ScanError(f"{rel}: {exc}") from exc
         scanned_rels.append(rel)
-        all_hits.extend(scan_file(full, rel))
+        all_hits.extend(scan_file(_Snapshot(full.suffix, data), rel))
     return scanned_rels, all_hits
+
+
+CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0a-\x1f\x7f-\x9f]")
+
+
+def _safe_text(text: str) -> str:
+    clean = text.encode("utf-8", "surrogateescape").decode("utf-8", "backslashreplace")
+    return CONTROL_CHAR_RE.sub(lambda m: f"\\x{ord(m.group(0)):02x}", clean)
 
 
 def cmd_estimate(args: argparse.Namespace) -> int:
@@ -198,7 +183,7 @@ def cmd_estimate(args: argparse.Namespace) -> int:
     if top_files:
         print("Top files:")
         for fname, count in top_files:
-            print(f"  {count:4d}  {fname}")
+            print(f"  {count:4d}  {_safe_text(fname)}")
     return 0
 
 
@@ -211,10 +196,11 @@ def cmd_inventory(args: argparse.Namespace) -> int:
 
     def get_context(rel: str, start_line: int, end_line: int) -> dict[str, list[str]]:
         if rel not in file_cache:
-            try:
-                file_cache[rel] = (root / rel).read_text(encoding="utf-8", errors="replace").splitlines()
-            except OSError as exc:
-                raise ScanError(f"{rel}: {exc}") from exc
+            with _open_source(root, rel) as handle:
+                try:
+                    file_cache[rel] = split_lf_lines(handle.read().decode("utf-8", errors="replace"))
+                except OSError as exc:
+                    raise ScanError(f"{rel}: {exc}") from exc
         lines = file_cache[rel]
         ctx = max(0, args.context)
         before_start = max(1, start_line - ctx)
@@ -237,46 +223,24 @@ def cmd_inventory(args: argparse.Namespace) -> int:
     for idx, hit in enumerate(selected):
         mode = "inline" if hit.inline else "standalone"
         status = ", exempted" if hit.exempted else ""
-        print(f"[{idx}] {hit.file}:{hit.line} ({hit.kind}, {mode}{status}): {hit.text}")
+        print(f"[{idx}] {_safe_text(hit.file)}:{hit.line} ({hit.kind}, {mode}{status}): {_safe_text(hit.text)}")
         if args.context > 0:
             ctx = get_context(hit.file, hit.line, hit.end_line)
             for line_text in ctx["before"]:
-                print(f"    | {line_text}")
+                print(f"    | {_safe_text(line_text)}")
             for line_text in ctx["after"]:
-                print(f"    > {line_text}")
+                print(f"    > {_safe_text(line_text)}")
     return 0
-
-
-def load_ratchet(path: Path) -> dict[str, int]:
-    """Load and validate per-file comment ceilings from a ratchet JSON file."""
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"{path}: invalid JSON: {exc}") from exc
-    if not isinstance(data, dict) or "files" not in data or not isinstance(data["files"], dict):
-        raise ValueError(f"{path}: expected JSON object with a 'files' map")
-    ceilings: dict[str, int] = {}
-    for rel, limit in data["files"].items():
-        if (
-            not isinstance(rel, str)
-            or not rel
-            or isinstance(limit, bool)
-            or not isinstance(limit, int)
-            or limit < 0
-        ):
-            raise ValueError(f"{path}: invalid ceiling entry for {rel!r}: {limit!r}")
-        ceilings[rel] = limit
-    return ceilings
 
 
 def cmd_check(args: argparse.Namespace) -> int:
     validate_targets(args.paths)
     root = resolve_root(args.paths)
     ratchet_path = Path(args.ratchet)
-    if not ratchet_path.is_file():
-        print(f"Ratchet file not found: {ratchet_path}", file=sys.stderr)
+    if not _ratchet_exists(root, ratchet_path):
+        print(f"Ratchet file not found: {_safe_text(str(ratchet_path))}", file=sys.stderr)
         return 1
-    ceilings = load_ratchet(ratchet_path)
+    ceilings = load_ratchet(ratchet_path, root)
     scanned_rels, hits = run_scan(root, args.paths, args.exclude)
     scanned_set = set(scanned_rels)
     active = [h for h in hits if not h.exempted]
@@ -289,9 +253,9 @@ def cmd_check(args: argparse.Namespace) -> int:
     for rel, file_hits in sorted(by_file.items()):
         ceiling = ceilings.get(rel, 0)
         if len(file_hits) > ceiling:
-            violations.append(f"{rel}: {len(file_hits)} non-directive comments (ceiling {ceiling})")
+            violations.append(f"{_safe_text(rel)}: {len(file_hits)} non-directive comments (ceiling {ceiling})")
             for hit in file_hits:
-                violations.append(f"  {hit.file}:{hit.line}: {hit.text}")
+                violations.append(f"  {_safe_text(hit.file)}:{hit.line}: {_safe_text(hit.text)}")
         elif len(file_hits) < ceiling:
             tighten_count += 1
     for rel, ceiling in sorted(ceilings.items()):
@@ -305,7 +269,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     if tighten_count:
         print(
             f"Ratchet check passed; {tighten_count} file(s) are below ceiling. "
-            f"Run update-ratchet --ratchet {ratchet_path} to tighten."
+            f"Run update-ratchet --ratchet {_safe_text(str(ratchet_path))} to tighten."
         )
     else:
         print("Ratchet check passed.")
@@ -316,10 +280,9 @@ def cmd_update_ratchet(args: argparse.Namespace) -> int:
     validate_targets(args.paths)
     root = resolve_root(args.paths)
     ratchet_path = Path(args.ratchet)
-    if ratchet_path.exists() and not ratchet_path.is_file():
-        raise ValueError(f"Ratchet path is not a file: {ratchet_path}")
-    has_existing = ratchet_path.is_file() and not args.init
-    existing = load_ratchet(ratchet_path) if has_existing else {}
+    pre_existing = _ratchet_exists(root, ratchet_path) and not args.init
+    if pre_existing:
+        load_ratchet(ratchet_path, root)
     scanned_rels, hits = run_scan(root, args.paths, args.exclude)
     scanned_set = set(scanned_rels)
     counts: dict[str, int] = {}
@@ -327,27 +290,29 @@ def cmd_update_ratchet(args: argparse.Namespace) -> int:
         if not hit.exempted:
             counts[hit.file] = counts.get(hit.file, 0) + 1
 
-    if has_existing:
-        regressions = [
-            f"{rel}: {count} exceeds existing ceiling {existing.get(rel, 0)}"
-            for rel, count in sorted(counts.items())
-            if count > existing.get(rel, 0)
-        ]
-        if regressions:
-            for msg in regressions:
-                print(msg, file=sys.stderr)
-            return 1
+    with _ratchet_lock(root, ratchet_path):
+        has_existing = _ratchet_exists(root, ratchet_path) and not args.init
+        existing = load_ratchet(ratchet_path, root) if has_existing else {}
+        if has_existing:
+            regressions = [
+                f"{_safe_text(rel)}: {count} exceeds existing ceiling {existing.get(rel, 0)}"
+                for rel, count in sorted(counts.items())
+                if count > existing.get(rel, 0)
+            ]
+            if regressions:
+                for msg in regressions:
+                    print(msg, file=sys.stderr)
+                return 1
 
-    merged = dict(existing) if (has_existing and (args.paths or args.exclude)) else {}
-    for rel in scanned_set:
-        merged.pop(rel, None)
-    for rel, count in counts.items():
-        if count > 0:
-            merged[rel] = count
-    new_files = {rel: count for rel, count in sorted(merged.items()) if count > 0}
-    ratchet_path.parent.mkdir(parents=True, exist_ok=True)
-    ratchet_path.write_text(json.dumps({"files": new_files}, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {ratchet_path} ({len(new_files)} file(s), {sum(new_files.values())} comment(s)).")
+        merged = dict(existing) if (has_existing and (args.paths or args.exclude)) else {}
+        for rel in scanned_set:
+            merged.pop(rel, None)
+        for rel, count in counts.items():
+            if count > 0:
+                merged[rel] = count
+        new_files = {rel: count for rel, count in sorted(merged.items()) if count > 0}
+        _write_ratchet(root, ratchet_path, json.dumps({"files": new_files}, indent=2) + "\n")
+    print(f"Wrote {_safe_text(str(ratchet_path))} ({len(new_files)} file(s), {sum(new_files.values())} comment(s)).")
     return 0
 
 
@@ -369,10 +334,9 @@ def build_parser() -> argparse.ArgumentParser:
                 action="store_true",
                 help="Include exempted directives and shebangs.",
             )
-        elif name == "check":
+        else:
             p.add_argument("--ratchet", required=True, help="Path to ratchet JSON file.")
-        elif name == "update-ratchet":
-            p.add_argument("--ratchet", required=True, help="Path to ratchet JSON file.")
+        if name == "update-ratchet":
             p.add_argument("--init", action="store_true", help="Initialize or reset ceilings.")
     return parser
 
@@ -380,19 +344,13 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    commands = {"estimate": cmd_estimate, "inventory": cmd_inventory,
+                "check": cmd_check, "update-ratchet": cmd_update_ratchet}
     try:
-        if args.command == "estimate":
-            return cmd_estimate(args)
-        if args.command == "inventory":
-            return cmd_inventory(args)
-        if args.command == "check":
-            return cmd_check(args)
-        if args.command == "update-ratchet":
-            return cmd_update_ratchet(args)
+        return commands[args.command](args)
     except (ScanError, ValueError, OSError) as exc:
-        print(str(exc), file=sys.stderr)
+        print(_safe_text(str(exc)), file=sys.stderr)
         return 1
-    return 1
 
 
 if __name__ == "__main__":

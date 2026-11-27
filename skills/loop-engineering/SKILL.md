@@ -55,7 +55,8 @@ and every check has an identified collector or explicit unavailable status.
 5. Review the actual artifact against the frozen conditions. Use fresh reviewers when
    required or authorized and useful. Give them original evidence and the current change,
    without the implementer's preferred verdict. Label self-review when that is all available.
-6. Record the diff identity, result, check exit statuses, reviewer findings and next decision
+6. Record the diff identity (the tree hash of a temporary index copy that holds HEAD, tracked
+   changes and non-ignored untracked files, built without touching the user's index), result, check exit statuses, reviewer findings and next decision
    in the existing task record. Feedback becomes evidence only after source or runtime
    verification. Store accepted corrections with their owner and recheck trigger; generated
    answers fed back into the loop or task record remain attributed claims until independently
@@ -67,7 +68,10 @@ and every check has an identified collector or explicit unavailable status.
 
 Stop when acceptance and required checks pass. Continue only for a verified unmet condition
 within the remaining bound. Rerun checks when changed content, dependencies or environment
-invalidate them. Repeating an unchanged pass is not progress.
+invalidate them. Repeating an unchanged pass is not progress. Reuse a prior pass only when the
+diff identity, the gate command and its configuration, and the scope all match; never match a
+dirty tree against a commit record. Mark a file that cannot be read as unmeasured, not as
+unchanged.
 
 At the bound, on repeated failure without a new hypothesis, on a material authority change,
 or when progress needs a user decision, stop dependent actions and return the exact blocker

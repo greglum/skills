@@ -108,7 +108,7 @@ Keep comment cleanup separate from unrelated behavior refactors. Comment cleanup
 Read [ratchet patterns](references/ratchet-patterns.md) only when installing a new ratchet, pairing
 with ESLint/Biome/Ruff, or wiring CI and pre-commit hooks.
 
-Copying `comment_audit.py`, `scanners.py`, `c_like_scanners.py`, and `structured_scanners.py` into
+Copying `comment_audit.py`, `audit_paths.py`, `scanners.py`, `c_like_scanners.py`, and `structured_scanners.py` into
 the target repository, adding CI steps, or editing Git hooks requires explicit user authorization. Before proposing or editing hooks, inspect
 existing hook owners (`git config core.hooksPath`, `.git/hooks/`, `.githooks/`,
 `.pre-commit-config.yaml`) and integrate with the active owner instead of overwriting it. Here

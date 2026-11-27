@@ -127,8 +127,9 @@ tools; wait for fonts before capture and inspect the exported file itself.
    HTML, a narrow viewport. Inspect DOM or SVG geometry for clipped labels, connector/label
    collisions, accidental node intersections, and page overflow. Measure text and essential
    graphical contrast against the project's accessibility standard (or WCAG AA), check
-   accessible names, and run the available accessibility rig (e.g., `check-browser.mjs` with
-   axe-core when installed). A screenshot alone does not verify these.
+   accessible names, and run the available accessibility rig against the delivered figure (for
+   example, Playwright with axe-core on the rendered output; the bundled `scripts/check-browser.mjs`
+   script checks only this skill's bundled examples). A screenshot alone does not verify these.
 4. **Visual composition:** inspect the actual render at presentation size and reduced
    overview size using [visual acceptance checks](references/composition.md#review-the-rendered-composition).
    Revise weak hierarchy, undifferentiated nodes, crowded copy, or ambiguous routing. When

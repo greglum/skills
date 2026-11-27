@@ -91,7 +91,7 @@ def _check_attr_drivers(
 
 
 def check_filter_and_submodule_safety(worktree_path: Path) -> str | None:
-    """Verify no filter/diff driver or submodule dirtiness hides state or executes hooks."""
+    """Verify no index flag, filter/diff driver or submodule dirtiness hides state or executes hooks."""
     rc_cfg, cfg_raw, cfg_err = run_git(worktree_path, "config", "--includes", "--name-only", "--null", "--list")
     if rc_cfg != 0:
         return f"git config inspection failed: {cfg_err or 'exit ' + str(rc_cfg)}"
@@ -100,6 +100,11 @@ def check_filter_and_submodule_safety(worktree_path: Path) -> str | None:
         return "worktree diff requires configured diff.external driver"
     if "extensions.partialclone" in keys or any(k.startswith("remote.") and k.endswith(".promisor") for k in keys):
         return "partial clone objects cannot be verified locally"
+    rc_idx, idx_raw, idx_err = run_git_bytes(worktree_path, "ls-files", "-v", "-z")
+    if rc_idx != 0:
+        return f"git ls-files -v failed: {idx_err or 'exit ' + str(rc_idx)}"
+    if any(item and not item.startswith((b"H ", b"M ")) for item in idx_raw.split(b"\0")):
+        return "worktree index marks files assume-unchanged or skip-worktree"
     filter_drivers = {
         k[len("filter.") : k.rindex(".")]
         for k in keys

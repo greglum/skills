@@ -1,7 +1,7 @@
 ---
 name: continue-pr
-description: Resume a PR, branch, or agent handoff, or reassess one old PR before rebasing. Recover intent, check current architecture fit, and keep contributor credit. Not for review/tours (review-pr, guided-review), watching CI (monitor-pr), stacks (plan-pr-stack), repo cleanup (repository-cleanup), or opening/merging PRs (create-pr, land-pr).
-compatibility: Requires Git and access to the selected source commits. GitHub metadata needs gh or an equivalent connector. Without remote access, assess local evidence only and mark current PR state unavailable. Rebase, push, publication and closure require authority for the identified target.
+description: Resume a PR, branch, or agent handoff, or reassess an old PR before rebasing. Recover intent, check architecture fit, and keep contributor credit. Not for reviews/tours (review-pr, guided-review), CI watching (monitor-pr), stacks (plan-pr-stack), cleanup (repository-cleanup), dirty worktrees (land-dirty-work), or PR ship (create-pr, land-pr).
+compatibility: Requires Git and access to the selected source commits. GitHub metadata needs gh or an equivalent connector. Without remote access, assess local evidence only and mark current PR state unavailable. Optional companion monitor-pr is skipped cleanly if absent. Rebase, push, publication and closure require authority for the identified target.
 ---
 
 # Continue existing work

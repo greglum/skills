@@ -161,12 +161,16 @@ def landed_via(repo: Path, sha: str, ref: str, mainline: set[str]) -> dict[str, 
     first = next(iter(out.split()), None)
     if not first:
         return None
-    subject = (try_git(repo, "show", "-s", "--format=%s", first) or "").strip()
+    subject = (try_git(repo, "show", "-s", "--no-show-signature", "--format=%s", first) or "").strip()
     return {"sha": first[:12], "subject": short(subject), "pr": pr_number(subject)}
 
 
+def _parse_iso(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp[:-1] + "+00:00" if stamp.endswith("Z") else stamp)
+
+
 def days_between(early: str, late: str) -> float:
-    return round((datetime.fromisoformat(late) - datetime.fromisoformat(early)).total_seconds() / 86400, 1)
+    return round((_parse_iso(late) - _parse_iso(early)).total_seconds() / 86400, 1)
 
 
 def parse_args() -> argparse.Namespace:
@@ -202,7 +206,7 @@ def trace_fix(repo: Path, fix: dict[str, Any], parents: list[str], args: argpars
         gaps["fix_diffs_unavailable"] += 1
         record["status"] = "diff_unavailable"
         return record, counts
-    since = (datetime.fromisoformat(fix["date"]) - timedelta(days=args.lookback_days)).isoformat()
+    since = (_parse_iso(fix["date"]) - timedelta(days=args.lookback_days)).isoformat()
     tests_added, tests_changed, unattributed, skipped, blamed_paths, capped = [], [], [], [], [], []
     budget, older, over_budget = args.max_lines, 0, 0
     blameable = []
@@ -272,25 +276,25 @@ def main() -> int:
         raise SystemExit(f"--output must be outside the repository: {args.output}")
     ref = args.ref or default_ref(repo)
     head = git(repo, "rev-parse", f"{ref}^{{commit}}").strip()
-    shas, remaining, window, gap_notes = select_commits(repo, ref, args.since_sha, args.days, args.max_commits)
+    shas, remaining, window, gap_notes = select_commits(repo, head, args.since_sha, args.days, args.max_commits)
     commits, _, issues = read_commits(repo, shas)
     gaps: Counter[str] = Counter({k: v for k, v in issues.items() if k in ("malformed_records", "commits_missing", "diffs_unavailable")})
     if try_git(repo, "rev-parse", "--is-shallow-repository") == "true\n":
         gap_notes.append("shallow clone; blame may stop early")
     parents_of = {
         line.split()[0]: line.split()[1:]
-        for line in (git(repo, "log", "--no-walk=unsorted", "--format=%H %P", *shas) if shas else "").splitlines()
+        for line in (git(repo, "log", "--no-show-signature", "--no-walk=unsorted", "--format=%H %P", *shas) if shas else "").splitlines()
         if line.strip()
     }
     fixes = [c for c in commits if is_fix(c)]
     traced, root_fixes = fixes[: args.max_fixes], 0
     span = args.days + args.lookback_days if window["kind"] == "days" else args.lookback_days + 365
-    mainline = set(git(repo, "rev-list", "--first-parent", f"--since={span} days ago", ref).split())
-    roots = set(git(repo, "rev-list", "--max-parents=0", ref).split())
+    mainline = set(git(repo, "rev-list", "--first-parent", f"--since={span} days ago", head).split())
+    roots = set(git(repo, "rev-list", "--max-parents=0", head).split())
     escapes: list[dict[str, Any]] = []
     introducer_fixes: dict[str, list[str]] = defaultdict(list)
     with tempfile.TemporaryDirectory() as folder:
-        ignore = ignore_revs_file(repo, ref, Path(folder))
+        ignore = ignore_revs_file(repo, head, Path(folder))
         for fix in traced:
             parents = parents_of.get(fix["sha"], [])
             if not parents:
@@ -322,7 +326,7 @@ def main() -> int:
                         "files": intro["files"],
                         "touched_tests": any(path_kind(p) == "test" for p in paths),
                         "pr": pr_number(intro["subject"]),
-                        "landed_via": landed_via(repo, sha, ref, mainline),
+                        "landed_via": landed_via(repo, sha, head, mainline),
                         "false_positive_hints": hints,
                     }
                 )

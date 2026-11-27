@@ -3,8 +3,8 @@ name: app-verifier
 description: >-
   Record how to launch an app, reach its features via a fixture harness or no-login entry
   without real credentials, and check end states, or refresh that record. Not for auditing or
-  fixing UI (deslop-ui, fit-surface), repo agent-readiness plans (agent-readiness), or
-  auditing/tuning test suites (tune-tests).
+  fixing UI (deslop-ui, fit-surface), macOS launch speed (half-bounce-launch), repo
+  agent-readiness plans (agent-readiness), or auditing/tuning test suites (tune-tests).
 compatibility: Needs a shell to run the repository's own setup and dev commands, and browser automation or a headless browser to drive the running app. Without a browser, launch and HTTP checks can still be recorded, and rendered end states are marked unverified. Installs nothing beyond the repository's documented setup.
 ---
 
@@ -45,10 +45,12 @@ one the stack supports, and build it only when the user asks for one.
    startup and the intended entry points send requests. Verify that relevant dependencies are
    local or fully stubbed, including fallback requests, without reading or printing secret
    values. If a destination is unresolved, mark the affected launch or journey blocked. For a
-   verified launch, run the command and read the address from its log. Never drive or stop a
-   server you did not start. Done when the app answers at the address it reported, from
-   commands run in this session, or the launch is recorded as blocked with the destination
-   gap or failing command and error.
+   verified launch, run the command and read the address from its log. On a shared or multi-agent
+   machine, confirm the listener on that port (`lsof -i :<port>` or `ss -ltnp` plus
+   `ps -p <pid> -o args=`) runs this checkout's server rather than another worktree's instance.
+   Never drive or stop a server you did not start. Done when the app answers at the address it
+   reported, from commands run in this session, or the launch is recorded as blocked with the
+   destination gap or failing command and error.
 
 3. **Find credential-free entry points.** An app with no sign-in needs only its routes.
    Otherwise look for fixture harness entries, mock service layers, story or specimen pages,

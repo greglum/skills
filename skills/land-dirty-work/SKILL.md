@@ -2,7 +2,7 @@
 name: land-dirty-work
 description: "Inspect uncommitted dirty work across checkouts and worktrees, prove actual intent from diffs, tests, and docs without guessing, revise defects to repository standards, verify gates and independent review in isolation, and land clean PRs to the default branch. Invoke explicitly with $land-dirty-work or /land-dirty-work. Not for read-only Codex pending review (review-pending-changes), already-branched PR merging (land-pr), stale committed branches or stashes (repository-cleanup), clean worktree updates (refresh-worktrees), or resuming an open PR (continue-pr)."
 disable-model-invocation: true
-compatibility: Requires Git 2.x, Python 3.10+, and repository verification tools. PR creation and merges require gh or an equivalent PR CLI; without remote access, prepares verified local topic branches and reports pending delivery steps.
+compatibility: Requires Git 2.x, Python 3.10+, and repository verification tools. PR creation and merges require gh or an equivalent PR CLI; without remote access, prepares verified local topic branches and reports pending delivery steps. Optional companion land-pr is not required; when absent, verify and merge using matching exact-head checks.
 ---
 
 # Land dirty work
@@ -22,7 +22,7 @@ Never speculate about unfinished intent, never run `git stash`, `git reset --har
    python3 scripts/scan_dirty.py --repos-root ~/repos --active-days 30 --min-stale-minutes 60 --max-paths 40 --dirty-only
    ```
 
-   Exit `0` means complete local inspection. Exit `2` means one or more targets had configured filter/diff drivers (`diff.external`, `filter.*.clean`/`.smudge`), partial-clone promisors, initialized or populated submodules, missing worktrees, or unreadable Git metadata; preserve those targets untouched and report the gap. Exit `1` is an operational or argument error; stop and report it.
+   Exit `0` means complete local inspection. Exit `2` with JSON output means one or more targets had configured filter/diff drivers (`diff.external`, `filter.*.clean`/`.smudge`), partial-clone promisors, initialized or populated submodules, `assume-unchanged` or `skip-worktree` index flags (including sparse checkouts), missing worktrees, or unreadable Git metadata; preserve those targets untouched and report the gap. Exit `1` (operational or value error such as a missing repository path or negative `--max-paths`) and CLI usage errors (`argparse` errors printing usage to stderr without JSON, also exit `2`) halt the step; stop and report the error.
 4. Disclose at once any `credential_or_env_candidates`, `ignored_credential_or_env_files`, `symlink_candidates`, `merge_conflicts`, or `active_git_op` (rebase, merge, cherry-pick, revert, bisect, `index.lock`). Refrain from importing or copying symlinks across worktree boundaries.
 5. Apply sweep guards before mutating or cloning:
    - Skip worktrees with `recently_modified: true` (`stale_minutes < min_stale_minutes`, falling back to `.git/index` mtime when dirty paths are missing or deleted) or matching live `pgrep`/`lsof`/session activity as `ACTIVE_SESSION_SKIP`.

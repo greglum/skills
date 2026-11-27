@@ -5,6 +5,9 @@ description: >-
   returning a ranked ledger with file:line evidence and rejections. Use for "what should
   animate?" or "make this feel alive". Build: animate; grade: review-animations; fix
   stutter: ui-motion; full loop: polish-animations; AI UI slop: deslop-ui.
+compatibility: >-
+  Needs read-only access to frontend source files; makes no edits and installs nothing. Motion
+  feel, reduced-motion behavior, and device gesture checks remain unverified from source alone.
 ---
 
 # Find animation opportunities

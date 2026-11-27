@@ -61,6 +61,13 @@ and [AWS's simulator limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/ac
 document distinct ways a simulation can miss live behavior. Recheck when a target's
 policy engine or simulator changes.
 
+Reviewed November 25, 2026. [`getsentry/skills`](https://github.com/getsentry/skills/tree/a582c51ee29d0f35e6ac321340796f77d43da733),
+Apache-2.0, informed [secret serialization](secret-serialization.md) (`secret-serialization`),
+[CI workflow exploitation](ci-workflows.md) (`gha-security-review`), and the enforcement vs.
+monitoring and `SECURITY_MODEL.md` vs. `SECURITY.md` distinctions (`security-model`). Original
+prose only; no upstream text or `resolve_security_model.py` script is bundled (the standalone
+stale-symbol CLI remains a gap). Recheck if workflow patterns or serialization wrappers change.
+
 Reviewed November 26, 2026. Re-checked [Trail of Bits skills](https://github.com/trailofbits/skills/tree/149d7b21f406)
 (root CC BY-SA 4.0). Ideas only, restated in original catalog prose with zero share-alike
 text copied: auditing agentic CI workflows where untrusted PR or issue inputs reach an AI

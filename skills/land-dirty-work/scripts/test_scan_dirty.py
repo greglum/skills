@@ -172,7 +172,7 @@ class ScanDirtyTests(unittest.TestCase):
 
             rc, data = run_cli("--repo", str(repo), "--max-paths", "2", "--min-stale-minutes", "60")
             self.assertEqual(rc, 0)
-            wt_main, wt_copy = data["repos"][0]["worktrees"]
+            wt_main, _ = data["repos"][0]["worktrees"]
             self.assertEqual(len(wt_main["untracked"]), 2)
             self.assertEqual(wt_main["untracked_count"], 5)
             self.assertEqual(wt_main["omitted_paths_count"], 3)
@@ -189,6 +189,17 @@ class ScanDirtyTests(unittest.TestCase):
             self.assertEqual(w0["dirty_fingerprint"], w1["dirty_fingerprint"])
             self.assertIsNone(w0["duplicate_of_worktree"])
             self.assertEqual(w1["duplicate_of_worktree"], w0["path"])
+
+    def test_hidden_index_flags_are_a_safety_gap(self) -> None:
+        for flag in ("--assume-unchanged", "--skip-worktree"):
+            with self.subTest(flag=flag), tempfile.TemporaryDirectory() as tmp:
+                repo = init_repo(Path(tmp))
+                git_cmd(repo, "update-index", flag, "keep.txt")
+                (repo / "keep.txt").write_text("hidden edit\n", encoding="utf-8")
+                rc, data = run_cli("--repo", str(repo))
+                self.assertEqual(rc, 2)
+                self.assertTrue(data["incomplete"])
+                self.assertIn("assume-unchanged or skip-worktree", data["repos"][0]["worktrees"][0]["safety_gap"])
 
     def test_clean_filter_returns_exit_2_without_executing_filter_script(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

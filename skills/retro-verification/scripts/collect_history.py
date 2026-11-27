@@ -52,7 +52,7 @@ def main() -> int:
     key = repo_key(repo)
     ref = args.ref or default_ref(repo)
     head = git(repo, "rev-parse", f"{ref}^{{commit}}").strip()
-    shas, remaining, window, gaps = select_commits(repo, ref, args.since_sha, args.days, args.max_commits)
+    shas, remaining, window, gaps = select_commits(repo, head, args.since_sha, args.days, args.max_commits)
     commits, renames, issues = read_commits(repo, shas)
     signals = summarize(commits, renames)
     for name in ("malformed_records", "commits_missing", "diffs_unavailable", "diffs_unparsed"):

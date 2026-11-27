@@ -60,6 +60,11 @@ class Inventory:
         config = self.git("config", "--includes", "--name-only", "--null", "--list", repo=path)
         if config is None:
             return None
+        index = self.git("ls-files", "-v", "-z", repo=path)
+        if index is None or any(item and not item.startswith(("H ", "M ")) for item in index.split("\0")):
+            self.errors.append({"repo": path,
+                                "error": "worktree index marks files assume-unchanged or skip-worktree"})
+            return None
         keys = config.split("\0")
         drivers = {key[len("filter.") : key.rindex(".")] for key in keys
                    if key.startswith("filter.") and key.endswith((".clean", ".process", ".required"))}

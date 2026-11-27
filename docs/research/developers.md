@@ -13,6 +13,44 @@ ideas only with zero text copied), `mvanhorn/last30days-skill` (`ed7ec6752b76`, 
 `garrytan/gstack` (`be64b102975a`, MIT), `coreyhaines31/marketingskills` (`2bf95edb4ebd`,
 MIT), and `morluto/rea` (`548fc2c811ee`, MIT). Original code and prose only.
 
+## Agent-ready catalogs and harnesses loop, November 25, 2026
+
+[Assessment](2026-11-25-agent-ready-catalogs-loop.md). Original wording and Python stdlib implementations only; no upstream text or code copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Agent Skills / AAIF (`agentskills/agentskills`) | Apache-2.0 pin `83021e2be457a9b6679148719c1f6074f0ad975e` (2026-11-04); field type rules, blank description rejection, Unicode/NFKC generic name rules | Spec updates under AAIF |
+| `google/skill-reach` & `wduqu001/skill-creator-evals` | Apache-2.0 pins `6568a121` (2026-11-20) and `5c87938d` (2026-10-05); probe `error`/`inconclusive` states, rival attribution, lexical overlap ranking | Trigger evaluation or routing runner changes |
+| `agent-sh/agnix`, `agent-ecosystem/skill-validator`, `himself65/skill-lint` | `8c680ad4` (MIT/Apache-2.0), `899dba96` (MIT), `eacd56e4` (MIT); expanded text hygiene suffixes, CommonMark fenced link extraction, absolute link checks | Skill linter or bundle hygiene changes |
+| GitHub `cli/cli`, Vercel `skills`, `numman-ali/openskills` | `b546819f` (MIT), `57217cf8` (MIT), `57d933a4` (Apache-2.0); symlink safety, physical mirror parent resolution, executable-bit tree parity, lockfile hash semantics | Installer or public sync updates |
+| `jyablonski/agentslint` & `YawLabs/ctxlint` | MIT pins `ae268a4c` (2026-07-29) and `59bca943` (2026-11-23); static Make/package command validation (`context_commands.py`); staleness/contradiction queued | Context-inventory command checks |
+| `nanzhi84/dead-code-cleanup`, `Yevanchen/reclaim-code-entropy`, `gitleaks` | MIT pins `96adafb9`, `9e6482e4`, `5f6ec56c`; refuter red-line list + callee rescan; distinct `--exit-code 2` scan signal | `delete-first` or `local-ci.py` changes |
+| Context & harness researchers (`arXiv:2606.15828v5`, `2607.27250v1`, `2610.30571`, `2605.10039`, `2608.13867v1`, `2610.14224v1`, `2611.30932v1`, `2605.11418v1`) | arXiv non-exclusive / CC BY 4.0; configuration smells, ablation limits, stale-rule override, session decay, shared artifact concurrency, Harness2 license, skill & indirect rule smuggling threats | Harness limit docs or paper revisions |
+| `emiquelito/agent-delivery-gates` (`9927851e`), `Codagent-AI/agent-validator` (`24e6f3e8`), `pavangupta352/stalegreen` (`9e4cbca4`), `Bentrex95/agent-guard-hook` (`5a8e1c6f`) | Apache-2.0 / MIT / MIT / MIT; diff test-weakening signals + base replay, temp-index tree identity (`commit-tree`), unreadable-input unmeasured gate | `audit-ai-code` or `loop-engineering` gate changes |
+| `alexei-led/architect` (`9fdf57fe`) & `GeneralR3d/skills-eval-sdk` (`87ad5c5e`) | MIT / Apache-2.0; strict report-comparability contract (`score.py compare`), per-assertion discrimination classes (`evaluation.md`) | `codebase-metrics` or `harden-skill` eval changes |
+| `NVIDIA/SkillSpector` (`96d91984`), `openai/codex` (`3d86e43b`), `gitleaks/gitleaks` (`83d9cd68`) | Apache-2.0 / Apache-2.0 / MIT; Unicode Tags + rule-file smuggling, `agents_md.rs` (`project_doc_max_bytes=0`) & full `openai.yaml` metadata validation, `--ignore-gitleaks-allow` + isolated config | Hygiene, Codex context/policy, or `local-ci.py` changes |
+| `YawLabs/ctxlint` (`59bca943` deep-inspected R2), `mjenkinsx9/skill-testing` (`84a1f9a5`), `89jobrien/agentlint` (`385c0c24`), `dzhng/skills` (`c363ed38`) | MIT / MIT / Cargo MIT OR Apache-2.0 / MIT; scoped superset contradictions adopted; staleness/masked status deferred; hook/executable/decision gaps retained | Context rules, hooks, or eval skills |
+| `Trapa-Eureka/AgentSkill-scan` (`ca581e1f`), SafeDep (`miasma` Nov 9 advisory), Anthropic (`GHSA-5xjx-9qx6-jcrv`) | MIT pin `ca581e1f` (2026-11-18) + vendor/security advisories (2026-11-09 / 2026-10-26); committed MCP launcher/credential checklist, `.gemini/settings.json` & `.vscode/tasks.json` control surfaces, descriptor-held mutations | Security audit, repo controls, or containment changes |
+| Claude Code (`context-window`, `sub-agents`), Git (`a0189536`), MCP (`GHSA-w766-5x43-whvw`) | Vendor docs (verified 2026-11-25) + GPL-2.0-only `gitattributes` ref + maintainer advisory (`ef9808f7`, MIT/Apache-2.0); compaction retention rules & `.claude/agents/**/*.md` control surface, `^{tree}` archive without `export-subst` interpolation | Harness limits, `repo_controls.py`, or `sync_public.py` changes |
+
+## Marek Kirejczyk and peer engineering skill repos, November 25, 2026
+
+[Assessment](2026-11-25-marek-and-peer-skills.md). Original wording and Python stdlib implementations only; no upstream text or code copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Marek Kirejczyk (`marekkirejczyk/skills`) | MIT pin `0d977fe33af334385d781767db0b1b5757ec3446` (2026-11-09); test push-down ladder, contract fakes, Run/File/Test budgets and 3x rerun median aggregation (`timing_budget.py`), semantic-equivalence dedup + high-stakes gate, vocabulary/dictionary sync + contract freeze, PR description-vs-diff mismatch check | Test-strategy or PR-walkthrough requests, or upstream deck/video changes |
+| Sentry (`getsentry/skills`) | Apache-2.0 pin `a582c51ee29d0f35e6ac321340796f77d43da733` (2026-11-14); two-sided secret serialization leaks, GitHub Actions exploitation checks, enforced-vs-monitored controls, `SECURITY_MODEL.md` vs. `SECURITY.md` separation | New security audit lanes or recurring `SECURITY_MODEL.md` CLI demand |
+| `amElnagdy/guard-skills` | MIT pin `95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee` (2026-11-24); MC/DC pairs, match-anything and DTO-mock bans, sacred incident regressions, simplicity floor, stubbed production returns, failure-path doc samples | Changes to code/test/docs guard rules |
+| Eoghan Henn and contributors (`one-skill-to-rule-them-all`) | CC-BY-4.0 pin `49d3c488af6311963e18e1a4fd9c309ff3c61b80` (2026-11-25); ideas only (second-violation deterministic escalation, sibling check, conflict/script hygiene checks); no text or code copied | Meta-skill or bundle-hygiene changes |
+| Michael Shimeles (`rstack`) | Pin `8ad39442fd64cf2b407249024c5310dda90f6283` (2026-11-24), no root license; port listener PID/command check and pre-fix failure capture ideas only (`before-and-after` PolyForm Shield and `greploop` rejected) | Shared-host server capture issues |
+| Matt Pocock (`mattpocock/skills`) | MIT commit `37209058e45b7c60b36218b7392df0ebcceb247a` (2026-11-19); plain YAML indicator scalar validation in `skill_frontmatter.py` | Frontmatter spec or installer parser updates |
+| `agent-sh/agnix` & `Berserk-hub150/skillhawk` | MIT OR Apache-2.0 `8c680ad4` (2026-11-24) and MIT `dc178666` (2026-11-25), Round 0 README-checked (`agnix` `portable.rs` inspected Round 1); LSP integration deferred | Harness linting or static scanner updates |
+| Trystan (`Trystan-SA/product-engineer-skills`) | MIT pin `5e0534c97f29b82a5e2077000eb1cb8732f03296` (2026-11-22); recorded as gaps for product A/B SRM/CI readout and Playwright UX click-budget auditing | Request for product experimentation or UX click-budget skills |
+| CodeRabbit (`coderabbitai/skills`) & Addy Osmani (`addyosmani/agent-skills`) | MIT `4baf5ada` (2026-11-23) and MIT `e997ac5b` (2026-11-24); retained existing catalog owners | Antigravity wrapper or eval runner changes |
+
+## Earlier source registries
+
 [November 25 five anti-slop UI skills](2026-11-25-dionis-five-anti-slop-skills.md#source-registry).
 
 [November 25 UI and motion libraries](2026-11-25-neropursue-ui-libraries.md#sources-and-capability-comparison):

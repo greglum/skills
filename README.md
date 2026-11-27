@@ -263,6 +263,15 @@ reported Codex usage and incomplete runs without inventing grades or acceptance.
 Source notes stay beside the skill they inform. Adapted text and values retain
 credit in [third-party notices](THIRD_PARTY_NOTICES.md).
 
+The reusable [trial procedure](skills/loop-engineering/references/harness-trials.md)
+compares candidates and their composition inside the task's selected execution boundary.
+
+For test layering and cost budgeting, [test layers](skills/tune-tests/references/test-layers.md)
+and [deduplication and naming](skills/simplify-code/references/dedup-and-naming.md) credit the
+reviewed cleanup practices, [security sources](skills/security-audit/references/sources.md)
+credits secret-serialization and CI exploitation patterns, and
+[Learn Taste](skills/learn-taste/SOURCE.md) records second-violation escalation provenance.
+
 Existing users can follow the [name migration guide](docs/migrations.md).
 Report problems and requests through [issues](CONTRIBUTING.md).
 
@@ -271,6 +280,3 @@ Report problems and requests through [issues](CONTRIBUTING.md).
 [MIT](LICENSE), with the third-party copyright and license notices listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Linked websites, model weights,
 media and services have their own terms.
-
-The reusable [trial procedure](skills/loop-engineering/references/harness-trials.md)
-compares candidates and their composition inside the task's selected execution boundary.

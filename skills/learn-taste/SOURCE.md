@@ -13,5 +13,11 @@ files changed agent behavior and often increased costs in their coding trials.
 That supports checking for duplicate instructions and routing to the existing
 owner. Those trials did not evaluate this skill or design correction workflows.
 
+Observed November 25, 2026: Eoghan Henn and contributors'
+[task-observer](https://github.com/rebelytics/one-skill-to-rule-them-all/blob/49d3c488af6311963e18e1a4fd9c309ff3c61b80/skills/task-observer/SKILL.md)
+(CC BY 4.0) informed the second-violation escalation to deterministic controls
+and the sibling-boundary check before changing reusable skills. Original wording
+only; no upstream text or log scripts were copied.
+
 Recheck after a missed correction, an unnecessary rule, or a selection failure
 in a supported harness.

@@ -1,6 +1,6 @@
 ---
 name: postgres-investigate
-description: Diagnose PostgreSQL query slowness, EXPLAIN estimate errors, lock or deadlock bottlenecks, connection saturation, and RLS surprises. Produce evidence and a bounded remedy; use the project's migration workflow for schema or policy edits. Not for disputed dashboard totals or metric definitions (reconcile-metric) or non-PostgreSQL engines.
+description: Diagnose PostgreSQL slowness, EXPLAIN estimate errors, locks or deadlocks, connection saturation, and RLS surprises. Give evidence and a bounded remedy; use the project migration workflow for schema edits. Not for disputed KPIs (reconcile-metric), data migrations (reconcile-migration), or non-PostgreSQL engines.
 compatibility: Use an existing authorized PostgreSQL connection or supplied plans and schema. Without database access, produce an evidence-based diagnosis with explicit missing checks. Requires version-matched PostgreSQL documentation for engine-specific conclusions; no installer or database changes are included.
 ---
 

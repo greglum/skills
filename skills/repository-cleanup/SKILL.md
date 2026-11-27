@@ -1,6 +1,6 @@
 ---
 name: repository-cleanup
-description: Audit local and remote branches, PRs, worktrees, and stashes; recover useful unfinished work and delete verified completed local or remote branches and worktrees. Use for stale-work sweeps, not for updating active worktrees in place (refresh-worktrees) or resuming one PR (continue-pr).
+description: Audit local and remote branches, PRs, worktrees, and stashes; recover useful unfinished work and delete verified completed local or remote branches and worktrees. Use for stale-work sweeps, not active updates (refresh-worktrees), resuming one PR (continue-pr), or dirty worktrees (land-dirty-work).
 compatibility: Requires Git and Python 3.10+. Current branch protection and PR evidence need remote access plus a forge connector or CLI. Delegated recovery needs authorized subagents; without them, preserve uncertain work and report that review as unavailable. Mutations follow task authority and repository gates.
 ---
 
@@ -49,8 +49,9 @@ incomplete/missing worktree paths.
      assets, and repository-owned hidden worktree directories (inspecting only those
      directories, never unrelated projects or sessions).
    - **Filters, submodules, and stashes:** `inventory.py` reports gitlinks without child
-     dirtiness and withholds status where a tracked path uses a configured Git filter.
-     Preserve affected worktrees until resolved via [Git edge cases](references/git-edge-cases.md).
+     dirtiness and withholds status where a tracked path uses a configured Git filter, or
+     where the index has `assume-unchanged` or `skip-worktree` flags (including sparse
+     checkouts); each exits `2`. Preserve affected worktrees until resolved via [Git edge cases](references/git-edge-cases.md).
    - **Object alternates and lenders:** Inspect `object_storage` from `inventory.py`; its
      evidence describes this repository's lenders, not outside borrowers. Treat unavailable
      remote, activity, or filesystem evidence as unknown, never absent.

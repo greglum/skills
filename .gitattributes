@@ -7,3 +7,4 @@ docs/maintainers/** export-ignore
 scripts/local-ci.py export-ignore
 scripts/merge-local-ci.py export-ignore
 scripts/test_local_ci.py export-ignore
+scripts/test_local_ci_worktree.py export-ignore

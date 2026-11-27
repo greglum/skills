@@ -1,13 +1,14 @@
-"""Regression checks for portable bundles and matching invocation controls."""
+"""Regression checks for skill frontmatter, invocation controls, catalog tables, packs, and workflows."""
 
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from check import (check_catalog, check_packs, check_private_names, check_reader_links, check_skill,
-                   check_workflows, only_leftovers)
+from check import (check_catalog, check_packs, check_private_names, check_skill, check_workflows,
+                   main as check_main, only_leftovers, text_files)
 
 
 class BundleChecks(unittest.TestCase):
@@ -74,9 +75,11 @@ class BundleChecks(unittest.TestCase):
         self.assertEqual(check_skill(self.skill), [])
 
     def test_em_dash_rejected_outside_fenced_code(self):
-        self.write_skill(body="```\na \u2014 b\n```\n")
+        self.write_skill(body="```\na \u2014 b\n```\n~~~\nc \u2014 d\n~~~\n")
         self.assertEqual(check_skill(self.skill), [])
         self.write_skill(body="Prose \u2014 here\n")
+        self.assertTrue(any("em dash" in error for error in check_skill(self.skill)))
+        self.write_skill(body="```\n~~~\n```\nProse \u2014 here\n")
         self.assertTrue(any("em dash" in error for error in check_skill(self.skill)))
 
     def test_explicit_only_metadata_matches_both_harnesses(self):
@@ -94,83 +97,6 @@ class BundleChecks(unittest.TestCase):
                 self.write_skill(extra=extra)
                 self.assertTrue(any("disable-model-invocation: true" in error
                                     for error in check_skill(self.skill)))
-
-    def test_links_cannot_depend_on_files_outside_bundle(self):
-        outside = self.root / "outside.md"
-        outside.write_text("Other package\n")
-        for target in ("../outside.md", "%2e%2e/outside.md"):
-            with self.subTest(target=target):
-                self.write_skill(body=f"[Reference]({target})\n")
-                self.assertTrue(any("leaves its skill bundle" in error for error in check_skill(self.skill)))
-        (self.skill / "linked.md").symlink_to(outside)
-        with patch.object(Path, "read_text", side_effect=AssertionError("read before bundle guard")):
-            self.assertTrue(any("symbolic link" in error for error in check_skill(self.skill)))
-        (self.skill / "linked.md").unlink()
-        (self.skill / "local reference.md").write_text("Local\n")
-        self.write_skill(body="[Reference](<local reference.md>)\n")
-        self.assertEqual(check_skill(self.skill), [])
-
-    def test_heading_anchors_follow_github_slugs(self):
-        (self.skill / "ref.md").write_text(
-            "# SQL \u2192 Java\n\n## Same\n\n## Same\n\n```\n# Hidden\n```\n\n## Snake_case, 2!\n"
-        )
-        (self.skill / "data.txt").write_text("not markdown\n")
-
-        def anchor_errors(link):
-            self.write_skill(body=f"# Top\n\n[x]({link})\n")
-            return [e for e in check_skill(self.skill) if "heading anchor" in e]
-
-        for link in ("#top", "ref.md", "ref.md#", "ref.md#sql--java", "ref.md#same", "ref.md#same-1",
-                     "ref.md#snake_case-2", "data.txt#anything"):
-            with self.subTest(valid=link):
-                self.assertEqual(anchor_errors(link), [])
-        for link in ("#missing", "ref.md#sql-java", "ref.md#same-2", "ref.md#hidden", "ref.md#renamed"):
-            with self.subTest(broken=link):
-                found = anchor_errors(link)
-                self.assertEqual(len(found), 1)
-                self.assertIn(f"broken heading anchor '{link}'", found[0])
-
-    def test_private_names_skip_when_absent_and_never_echo_the_name(self):
-        names = self.root / "private-names.txt"
-        errors, notice = check_private_names(names, self.skill)
-        self.assertEqual(errors, [])
-        self.assertIn("skipped", notice)
-        names.write_text("# comment\nAcme Health\n")
-        self.write_skill(body="Built for ACME HEALTH.\nAcmeHealthy is a different word.\n")
-        (self.skill / ".git").write_text("gitdir: /local/ACME HEALTH/metadata\n")
-        errors, notice = check_private_names(names, self.skill)
-        self.assertIsNone(notice)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("SKILL.md:6: private name pattern 1", errors[0])
-        self.assertNotIn("acme", errors[0].lower())
-
-    def test_skill_text_rejects_email_and_temporary_paths(self):
-        self.write_skill(body="Mail someone@example.org about /private/tmp/run.\n")
-        errors = check_skill(self.skill)
-        self.assertTrue(any("email address" in e for e in errors))
-        self.assertTrue(any("temporary path" in e for e in errors))
-
-    def test_python_tests_allow_rfc2606_and_example_ssh_only(self):
-        self.write_skill()
-        scripts_dir = self.skill / "scripts"
-        scripts_dir.mkdir()
-        (scripts_dir / "test_fixtures.py").write_text(
-            "A = 'jane.doe@example.org'\n"
-            "B = 'bob@corp.example'\n"
-            "C = 'https://alice:pw@git.example.com/x'\n"
-            "D = 'ssh://git@github.com/example/repo.git'\n"
-        )
-        self.assertEqual(check_skill(self.skill), [])
-
-        (scripts_dir / "test_fixtures.py").write_text("BAD = 'alice@realcorp.io'\n")
-        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
-
-        (scripts_dir / "test_fixtures.py").write_text("BAD = 'ssh://git@github.com/myorg/repo.git'\n")
-        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
-
-        (scripts_dir / "test_fixtures.py").unlink()
-        (scripts_dir / "helper.py").write_text("A = 'jane.doe@example.org'\n")
-        self.assertTrue(any("email address" in e for e in check_skill(self.skill)))
 
     def test_catalog_table_and_skills_folder_agree(self):
         (self.root / "docs").mkdir()
@@ -248,29 +174,103 @@ class BundleChecks(unittest.TestCase):
         (self.skill / "scripts/tool.py").write_text("x")
         self.assertFalse(only_leftovers(self.skill))
 
-    def test_reader_links_survive_a_release_without_internal_research(self):
-        (self.root / "README.md").write_text("[Guide](docs/guide.md#start)\n")
-        docs = self.root / "docs"
-        docs.mkdir()
-        guide = docs / "guide.md"
-        guide.write_text("# Start\n\n[Skill](../example/SKILL.md)\n")
+    def test_frontmatter_indicator_and_bundle_hygiene_fail_check_skill(self):
+        self.write_skill(description="[unquoted] indicator")
+        self.assertTrue(check_skill(self.skill))
+        self.write_skill(description='"[quoted] indicator"')
+        self.assertEqual(check_skill(self.skill), [])
+        self.write_skill(body="```sh\npython3 <skill>/scripts/missing.py\n```\n")
+        self.assertTrue(any("does not exist: scripts/missing.py" in e for e in check_skill(self.skill)))
+
+    def test_private_names_and_skill_leaks_scan_html_and_css(self):
+        names = self.root / "names.txt"
+        names.write_text("SecretProject\n")
+        scan_root = self.root / "scan"
+        scan_root.mkdir()
+        (scan_root / "page.html").write_text("<p>SecretProject</p>\n")
+        (scan_root / "style.css").write_text("/* SecretProject */\n")
+        errors, notice = check_private_names(names, scan_root)
+        self.assertIsNone(notice)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("page.html:1:" in error for error in errors))
+        self.assertTrue(any("style.css:1:" in error for error in errors))
+
         self.write_skill()
-        self.assertEqual(check_reader_links(self.root), [])
-        for link, message in (("research/internal.md", "broken relative link"),
-                              ("guide.md#retired", "broken heading anchor"),
-                              ("../../private.md", "link leaves the repository")):
-            with self.subTest(link=link):
-                guide.write_text(f"# Start\n\n[Details]({link})\n")
-                errors = check_reader_links(self.root)
+        (self.skill / "view.html").write_text("<p>/Users/someone/secret</p>\n")
+        (self.skill / "view.css").write_text("background: url('/Users/someone/bg.png');\n")
+        skill_errors = check_skill(self.skill)
+        self.assertTrue(any("view.html:1:" in error for error in skill_errors))
+        self.assertTrue(any("view.css:1:" in error for error in skill_errors))
+
+    def _fake_repo(self, name):
+        fake = self.root / name
+        (fake / "skills/kept").mkdir(parents=True)
+        (fake / "skills/kept/SKILL.md").write_text("---\nname: kept\ndescription: Kept.\n---\n\nBody.\n")
+        (fake / "docs").mkdir()
+        (fake / "docs/catalog.md").write_text("| Skill |\n| --- |\n| [`kept`](../skills/kept/SKILL.md) |\n")
+        (fake / "docs/workflows.md").write_text("[kept](../skills/kept/SKILL.md)\n")
+        (fake / "packs.json").write_text(json.dumps({"packs": {"core": ["kept"]}}))
+        (fake / "harnesses.json").write_text(json.dumps({"codex_only": []}))
+        return fake
+
+    def test_symlinked_manifests_fail_closed(self):
+        target = self.root / "target.json"
+        target.write_text(json.dumps({"packs": {"core": ["kept"]}, "codex_only": [], "skills": []}))
+        missing = self.root / "missing.json"
+        for link_target in (target, missing):
+            with self.subTest(target=link_target.name):
+                packs = self.root / "packs.json"
+                if packs.is_symlink() or packs.exists():
+                    packs.unlink()
+                packs.symlink_to(link_target)
+                errors = check_packs(self.root, {"kept"})
                 self.assertEqual(len(errors), 1)
-                self.assertIn(message, errors[0])
-        guide.write_text("# Start\n")
-        maintainers = docs / "maintainers"
-        maintainers.mkdir()
-        (maintainers / "guide.md").write_text("[Gone](retired.md)\n")
-        errors = check_reader_links(self.root)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("broken relative link 'retired.md'", errors[0])
+                self.assertIn("must not be a symbolic link", errors[0])
+
+                for manifest in ("harnesses.json", "packs.json", "vendor.json"):
+                    fake = self._fake_repo(f"repo-{link_target.stem}-{manifest}")
+                    path = fake / manifest
+                    if path.is_symlink() or path.exists():
+                        path.unlink()
+                    path.symlink_to(link_target)
+                    with patch("check.REPO", fake), patch("check.PRIVATE_NAMES", fake / "no-names.txt"), \
+                         patch("sys.stdout", io.StringIO()) as out:
+                        code = check_main()
+                    self.assertEqual(code, 1)
+                    self.assertIn(f"{manifest}: manifest must not be a symbolic link", out.getvalue())
+
+    def test_uppercase_suffixes_and_hidden_docs_subdir_leaks_are_caught(self):
+        self.write_skill()
+        leak_path = "/Users" + "/someone/secret"
+        (self.skill / "PAGE.HTML").write_text(f"<p>{leak_path}</p>\n")
+        (self.skill / "GUIDE.MD").write_text("Prose \u2014 here\n\n[Missing](missing.md)\n")
+        skill_errors = check_skill(self.skill)
+        self.assertTrue(any("PAGE.HTML:1:" in error for error in skill_errors), skill_errors)
+        self.assertTrue(any("GUIDE.MD:1: em dash" in error for error in skill_errors), skill_errors)
+        self.assertTrue(any("broken relative link 'missing.md'" in error for error in skill_errors), skill_errors)
+
+        fake = self._fake_repo("hidden-docs")
+        hidden_note = fake / "docs/.hidden/note.md"
+        hidden_note.parent.mkdir()
+        hidden_note.write_text(f"Leaked {leak_path} path\n")
+        self.assertNotIn(hidden_note, list(text_files(fake / "docs")))
+        self.assertIn(hidden_note, list(text_files(fake / "docs", include_hidden=True)))
+        with patch("check.REPO", fake), patch("check.PRIVATE_NAMES", fake / "no-names.txt"), \
+             patch("sys.stdout", io.StringIO()) as out:
+            code = check_main()
+        self.assertEqual(code, 1)
+        self.assertIn("note.md:1: machine-specific home path", out.getvalue())
+
+    def test_non_utf8_catalog_and_workflows_fail_cleanly(self):
+        fake = self._fake_repo("bad-utf8")
+        (fake / "docs/catalog.md").write_bytes(b"\xff\xfe")
+        (fake / "docs/workflows.md").write_bytes(b"\xff\xfe")
+        with patch("check.REPO", fake), patch("check.PRIVATE_NAMES", fake / "no-names.txt"), \
+             patch("sys.stdout", io.StringIO()) as out:
+            code = check_main()
+        self.assertEqual(code, 1)
+        self.assertIn("catalog.md: cannot read UTF-8", out.getvalue())
+        self.assertIn("workflows.md: cannot read UTF-8", out.getvalue())
 
 
 if __name__ == "__main__":

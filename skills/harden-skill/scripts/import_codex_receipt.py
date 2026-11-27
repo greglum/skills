@@ -16,15 +16,27 @@ from pathlib import Path
 TOKEN_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens")
 
 
+def _unique_object(pairs):
+    """Build one JSON object, rejecting a repeated key that would hide an earlier value."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
 def import_receipt(raw, exit_code, duration=None):
     events = []
-    for number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
+    for number, line in enumerate(raw.decode("utf-8").split("\n"), 1):
         if not line.strip():
             continue
         try:
-            event = json.loads(line)
-        except ValueError as error:
+            event = json.loads(line, object_pairs_hook=_unique_object)
+        except json.JSONDecodeError as error:
             raise ValueError(f"line {number}: invalid JSON event") from error
+        except ValueError as error:
+            raise ValueError(f"line {number}: {error}") from error
         if not isinstance(event, dict) or not isinstance(event.get("type"), str):
             raise ValueError(f"line {number}: expected an event object with a type")
         events.append(event)
@@ -106,7 +118,7 @@ def main():
                 stream.write(output)
         else:
             print(output, end="")
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         print(json.dumps({"status": "UNAVAILABLE", "error": str(error)}))
         return 2
     return 0

@@ -27,6 +27,8 @@ def main() -> int:
     latest = next((item for item in statuses if item["context"] == "local-ci"), None)
     if not latest or latest["state"] != "success" or latest["creator"]["login"] != "greglum":
         raise ValueError("Expected latest local-ci success from greglum on reviewed head")
+    if f"(base {base})" not in (latest.get("description") or ""):
+        raise ValueError("Latest local-ci success was not run against the reviewed main")
     current = json.loads(gh("api", f"repos/{REPO}/git/ref/heads/main"))["object"]["sha"]
     if current != base:
         raise ValueError("Main changed since review")

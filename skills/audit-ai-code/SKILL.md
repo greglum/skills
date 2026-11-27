@@ -50,24 +50,24 @@ Keep this pass scoped to changed-code triage. Hand off broad dead-code or whole-
 - **Fix:** Inline the concrete call and remove the seam; hand off multi-module layer cleanup to `delete-first`.
 
 ### T2: Hand-rolled security and platform primitives
-- **Confirmed when:** The diff introduces custom auth/crypto/token helpers instead of the repo's platform primitive, uses broken or obsolete cryptography (such as unsalted MD5 or SHA-1 for passwords or tokens), omits boundary validation on a new handler, concatenates caller input into a query, renders raw untrusted HTML, or embeds a placeholder/live secret in tracked files.
-- **Not this:** Repository-approved safe standard-library, framework, or middleware primitives already enforced on the caller path.
-- **Fix:** Delegate to the repository's auth, validation, or parameterized primitive; route architecture-wide threat or SARIF investigation to `security-audit`.
+- **Confirmed when:** The diff introduces custom auth/crypto/token helpers instead of the repo's platform primitive, uses broken or obsolete cryptography (such as unsalted MD5 or SHA-1 for passwords or tokens), omits boundary validation on a new handler, concatenates caller input into a query, renders raw untrusted HTML, stores credentials on auto-serializing models/objects or dumps unredacted objects into logs/tracing spans, or embeds a placeholder/live secret in tracked files.
+- **Not this:** Repository-approved safe standard-library, framework, or middleware primitives already enforced on the caller path, or fields excluded across every generated serialization path.
+- **Fix:** Delegate to the repository's auth, validation, redaction, or parameterized primitive; route architecture-wide threat, cross-repo holder/sink serialization tracing, or SARIF investigation to `security-audit`.
 
 ### T3: State kept that nothing needs
 - **Confirmed when:** The diff duplicates state already held elsewhere (props/server query mirrors, manual in-flight flags beside mutation state, derived state synced via effects, or single-read buffers).
 - **Not this:** An edit buffer or optimistic draft that must diverge from source state, or a cache backed by measured cost.
 - **Fix:** Derive the value at point of use and remove the mirror and sync effect.
 
-### T4: Swallowed failures and leaks on failure paths
-- **Confirmed when:** A newly added `catch` block returns a misleading normal result (such as empty defaults or `{ ok: false }`) that callers ignore as success, or a timer/subscription/handle acquired in the change is released only on the success path before an early throw.
-- **Not this:** Cleanup owned by the runtime or automated lint/lifecycle gates, or caller-inspected typed errors.
-- **Fix:** Release resources on every exit path (`finally`, `defer`, try-with-resources, or effect cleanup) and propagate real failures.
+### T4: Swallowed failures, stubbed success, and leaks on failure paths
+- **Confirmed when:** A newly added `catch` block returns a misleading normal result (such as empty defaults or `{ ok: false }`) that callers ignore as success, production code returns hardcoded success statuses or canned fixture payloads instead of implementing real work or failing explicitly, or a timer/subscription/handle acquired in the change is released only on the success path before an early throw.
+- **Not this:** Cleanup owned by the runtime or automated lint/lifecycle gates, caller-inspected typed errors, or explicit test fixtures.
+- **Fix:** Release resources on every exit path (`finally`, `defer`, try-with-resources, or effect cleanup), propagate real failures, and replace stubbed production returns with real logic or an explicit unsupported/unimplemented error.
 
 ### T5: Missing or weak failure-path tests
-- **Confirmed when:** The change adds a meaningful failure path (rollback, conflict mapping, validation rejection, error response) with only happy-path tests, or adds a test asserting mock call order, private internals, or broad snapshots instead of observable behavior.
-- **Not this:** Low-value coverage chasing, impossible states, or framework behavior. Follow the repository's test value standard.
-- **Fix:** Add or extend one focused test that triggers the failure and asserts the observable outcome, or state explicitly if no test clears the repository's value bar.
+- **Confirmed when:** The change adds a meaningful failure path (rollback, conflict mapping, validation rejection, error response) with only happy-path tests, mocks DTOs/value objects instead of building real instances, or adds assertions using match-anything matchers (`mock.ANY`, `expect.anything()`, bare call checks), mock call order, private internals, or broad snapshots instead of observable behavior. Also confirmed when the change weakens an existing test to get a pass: removes or loosens an assertion, widens a tolerance or timeout, adds `skip`, `xfail` or `only`, deletes or renames a test out of the runner's patterns, or edits CI to ignore a failure.
+- **Not this:** Low-value coverage chasing, impossible states, or framework behavior. Follow the repository's test value standard. A test deleted together with the production symbol it covered, or an expectation updated to match a changed spec, is not weakening.
+- **Fix:** Construct real value objects, assert concrete expected payloads and observable outcomes for the failure path, or state explicitly if no test clears the repository's value bar. For weakened tests, replay the base branch's tests over the change, and require each new regression test to fail on the base source. Report a base replay that cannot run as unmeasured, never as passed.
 
 ### T6: Dev-scale data and file handling
 - **Confirmed when:** New code loads an unbounded table or collection into memory to `.filter()`, `.sort()`, `.slice()`, or aggregate in application code, runs per-row queries inside a loop over newly fetched IDs (N+1), or buffers large files whole where the stack offers streaming.
@@ -103,7 +103,7 @@ Keep this pass scoped to changed-code triage. Hand off broad dead-code or whole-
 
 Reporting is the default and makes no edits. Surface any confirmed `T2` security or tracked-secret finding immediately as soon as it is confirmed, before applying other `--fix` edits or running gates.
 
-With explicit `--fix` on an authorized current-worktree target, apply only confirmed findings, smallest fix each, one tendency at a time. `--fix` does not authorize `git commit`, `git push`, merges, or deleting or weakening live-code tests. Never bundle unrelated cleanup, never edit generated files, and touch test files only for `T5` or to preserve contracts affected by a fix.
+With explicit `--fix` on an authorized current-worktree target, apply only confirmed findings, smallest fix each, one tendency at a time. `--fix` does not authorize `git commit`, `git push`, merges, or deleting or weakening live-code tests. Never strip trust-boundary validation, data-loss error handling, security controls, or explicitly requested behavior while simplifying `T1`, `T3`, or `T9`. Never bundle unrelated cleanup, never edit generated files, and touch test files only for `T5` or to preserve contracts affected by a fix.
 
 After applying fixes, run the repository gates required for the touched layers. If a `--fix` edit fails a repository gate or conflicts with unrelated local changes, halt further edits, revert the failing fix (or leave it isolated and explicitly reported if reverting would disturb pre-existing user edits), and report the failed gate and exit code. Record each gate's exact command, exit code, and status (`passed`, `failed`, `unavailable`, or `not run`), plus any files, callers, or gates that remained unverified. Never claim a pass you did not observe.
 
@@ -128,3 +128,7 @@ Omit tendencies with no confirmed findings. A clean result on a small diff is no
 ## Completion
 
 Report mode finishes when every changed and in-scope untracked file is checked, confirmed findings (with immediate `T2` disclosure if any) and coverage limits are reported, and no files were modified. `--fix` mode finishes when confirmed in-scope fixes are applied (or halted and reverted on failure), required repository gates pass with command and exit-code receipts, and any unverified limits are stated.
+
+## Source note
+
+T2 serialization checks draw on [`getsentry/skills` `secret-serialization`](https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/secret-serialization/SKILL.md) (Apache-2.0, 2026-11-14). T4 stubbed-success checks, T5 matcher/value-object rules, and the `--fix` simplicity floor draw on [`guard-skills` `clean-code-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/clean-code-guard/SKILL.md) and [`test-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/test-guard/SKILL.md) (MIT, 2026-11-24). Observed November 25, 2026; original wording only.

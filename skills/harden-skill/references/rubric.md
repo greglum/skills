@@ -8,7 +8,7 @@ existing workflow, not whether the author followed one preferred style.
 - [Precedence and evidence](#precedence-and-evidence)
 - [Dimensions](#dimensions)
 - [Whole-bundle trust intake](#whole-bundle-trust-intake)
-- [Harness boundaries (observed 2026-11-20)](#harness-boundaries-observed-2026-11-20)
+- [Harness boundaries (observed 2026-11-25)](#harness-boundaries-observed-2026-11-25)
 - [Common failure modes](#common-failure-modes)
 - [Audit output](#audit-output)
 
@@ -72,7 +72,7 @@ Static inspection and isolated evaluation do not prove sandbox security or preve
 filesystem changes. Report only the boundaries actually established, without reproducing
 secret values in findings.
 
-## Harness boundaries (observed 2026-11-20)
+## Harness boundaries (observed 2026-11-25)
 
 Client discovery paths, metadata budgets, and suppression controls are version-sensitive
 (Claude Code notes checked against 2.1.325 on 2026-11-20).
@@ -92,16 +92,20 @@ Codex discovers user skills at `$HOME/.agents/skills` and repository skills in
 `.agents/skills` from the working directory through the repo root. It follows symlinked
 skill directories. `agents/openai.yaml` owns UI metadata and
 `policy.allow_implicit_invocation`; `false` preserves explicit `$skill-name` use while
-preventing implicit invocation. Codex initially budgets at most 2% of context, or 8,000
+preventing implicit invocation. Codex defaults to at most 2% of context (overridable via `skills.max_context_tokens` up to 10,000 tokens), or 8,000
 characters when context size is unknown, for discovered skill metadata, so front-load the
 description's distinguishing intent.
 
 ### Claude Code
 
 Claude Code discovers `.claude/skills/<name>/SKILL.md` and invokes it as `/name`.
-`disable-model-invocation: true` makes a skill user-invoked. In cross-client repositories,
-keep this wrapper thin and its frontmatter consistent with the canonical body when local
-rules use `.agents/skills` as the source of truth.
+`disable-model-invocation: true` makes a skill user-invoked. Claude Code defaults to a 1%
+`skillListingBudgetFraction` context budget for skill listings and truncates each skill
+description at `skillListingMaxDescChars` (1,536 characters). During compaction, Claude
+Code retains invoked skill bodies up to 5,000 tokens each (25,000 tokens total, dropping oldest
+first and keeping the start), so place must-hold gates near the top of `SKILL.md`. In
+cross-client repositories, keep this wrapper thin and its frontmatter consistent with the
+canonical body when local rules use `.agents/skills` as the source of truth.
 
 ### GitHub Copilot
 
@@ -109,6 +113,13 @@ Compatible Copilot clients discover Agent Skills from `.github/skills`, `.claude
 or `.agents/skills`. No portable suppression key equivalent to Codex's policy or Claude's
 flag is assumed. Report that limitation instead of promising explicit-only behavior on a
 client that does not expose it.
+
+### Google Antigravity
+
+Antigravity discovers workspace skills in `.agents/skills` (plus legacy `.agent/skills`) and
+global skills in `~/.gemini/config/skills` and `~/.agents/skills` (CLI 1.5.16+). It reads `name` and `description` frontmatter and
+exposes no explicit-only invocation suppression key; report that limitation instead of
+promising explicit-only behavior on Antigravity.
 
 ## Common failure modes
 

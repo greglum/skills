@@ -178,7 +178,7 @@ def main():
         with open_regular(args.manifest) as stream:
             manifest = json.loads(stream.read().decode("utf-8"), object_pairs_hook=unique_fields)
         report = reconcile(manifest, args.input, (args.root or args.manifest.parent).resolve())
-    except (OSError, ValueError, TypeError) as error:
+    except (OSError, RuntimeError, ValueError, TypeError) as error:
         print(json.dumps({"status": "UNAVAILABLE", "error": str(error)}))
         return 2
     print(json.dumps(report, indent=2))

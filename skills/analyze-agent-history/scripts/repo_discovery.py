@@ -97,20 +97,76 @@ def recorded_cwd(path, harness):
                 if isinstance(cwd, str) and cwd.startswith('/'):
                     return cwd
     except OSError:
-        return None
+        return 'unreadable'
     return None
 
 
+def git_dir_value(common_dir, *args):
+    """One value git reads from a common git directory, or '' when it has none."""
+    result = subprocess.run(['git', '--git-dir', common_dir, *args], capture_output=True, text=True, check=False)
+    return result.stdout.strip() if result.returncode == 0 else ''
+
+
+def local_path(url):
+    """The filesystem path a remote names; None when it is empty, another URL scheme or SCP `host:path`."""
+    if url.startswith('file://'):
+        return url.removeprefix('file://localhost').removeprefix('file://')
+    if '://' in url or ':' in url.split('/', 1)[0]:
+        return None
+    return url or None
+
+
+def local_identity(common_dir, local):
+    """A resolved filesystem origin, or None when a relative one has no certain base folder."""
+    path = Path(local)
+    if not path.is_absolute():
+        if git_dir_value(common_dir, 'config', '--type=bool', '--get', 'core.bare') == 'true':
+            base = Path(common_dir)
+        elif worktree := git_dir_value(common_dir, 'config', '--get', 'core.worktree'):
+            base = (Path(common_dir) / worktree).resolve()
+        elif Path(common_dir).name == '.git':
+            base = Path(common_dir).parent
+        else:
+            return None
+        path = base / path
+    return f'local:{path.resolve().as_posix()}'
+
+
 def remote_identity(common_dir, cache):
-    """The normalized origin URL of a repository, so separate clones of one remote match."""
+    """The normalized origin of a repository, so separate clones of one remote match.
+
+    A filesystem origin is resolved first, so unrelated repositories that spell it alike stay apart.
+    """
     key = ('remote', common_dir)
     if key not in cache:
-        result = subprocess.run(['git', '--git-dir', common_dir, 'remote', 'get-url', 'origin'],
-                                capture_output=True, text=True, check=False)
-        url = result.stdout.strip() if result.returncode == 0 else ''
-        identity = re.sub(r'^(ssh://)?(git@|https?://)', '', url).replace(':', '/')
-        cache[key] = identity.removesuffix('.git').rstrip('/').lower() or None
+        url = git_dir_value(common_dir, 'remote', 'get-url', 'origin')
+        local = local_path(url)
+        if local is None:
+            identity = re.sub(r'^(ssh://)?(git@|https?://)', '', url).replace(':', '/')
+            cache[key] = identity.removesuffix('.git').rstrip('/').lower() or None
+        else:
+            cache[key] = local_identity(common_dir, local)
     return cache[key]
+
+
+def _walk_pattern(base, parts, blocked_dirs):
+    """Walk fixed-depth dir/*/.../file glob parts while recording unreadable subdirectories."""
+    head, *tail = parts
+    try:
+        with os.scandir(base) as entries:
+            items = sorted(entries, key=lambda e: e.name)
+    except OSError:
+        blocked_dirs.add(str(base))
+        return
+    if not tail:
+        suffix = head[1:] if head.startswith('*') else head
+        for entry in items:
+            if entry.name.endswith(suffix):
+                yield Path(entry.path)
+        return
+    for entry in items:
+        if (head == '*' or entry.name == head) and entry.is_dir(follow_symlinks=True):
+            yield from _walk_pattern(Path(entry.path), tail, blocked_dirs)
 
 
 def discover(repo, since, include_subagents=True, roots=None):
@@ -127,14 +183,17 @@ def discover(repo, since, include_subagents=True, roots=None):
     coverage = {name: Counter() for name in ('claude', 'codex')}
     blocked = []
     candidates = []
-    for name, patterns in (('claude', (('*/*.jsonl', False), ('*/*/subagents/*.jsonl', True))),
-                           ('codex', (('*/*/*/*.jsonl', False),))):
+    for name, patterns in (('claude', (('*', '*.jsonl', False), ('*', '*', 'subagents', '*.jsonl', True))),
+                           ('codex', (('*', '*', '*', '*.jsonl', False),))):
         state = folder_state(roots[name])
         if state == 'denied':
             blocked.append(f'{name} session store')
         elif state == 'dir':
-            for pattern, subagent in patterns:
-                candidates += [(name, p, subagent) for p in Path(roots[name]).glob(pattern)]
+            blocked_dirs = set()
+            for *parts, subagent in patterns:
+                candidates += [(name, p, subagent) for p in _walk_pattern(Path(roots[name]), parts, blocked_dirs)]
+            if blocked_dirs:
+                blocked.append(f'{name} session subdirectories ({len(blocked_dirs)} unreadable)')
     sessions = []
     for harness, path, subagent in candidates:
         counts = coverage[harness]
@@ -150,6 +209,9 @@ def discover(repo, since, include_subagents=True, roots=None):
             counts['subagent_transcripts_skipped'] += 1
             continue
         cwd = recorded_cwd(path, harness)
+        if cwd == 'unreadable':
+            counts['unreadable'] += 1
+            continue
         if cwd is None:
             counts['no_recorded_cwd'] += 1
             continue

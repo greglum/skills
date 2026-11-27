@@ -9,7 +9,7 @@ The private source repository exports snapshots to the public greglum/agent-tool
 
 ## Decision
 
-Keep PUBLIC_ONLY files (such as .github/workflows/check.yml) intact when syncing snapshots, build snapshots from a temporary bare shared clone with scrubbed GIT_* env and core.attributesFile=/dev/null, and preflight-check every target ancestor for symlinks and unmanaged/ignored collisions before performing any write or deletion.
+Keep PUBLIC_ONLY files (such as .github/workflows/check.yml) intact when syncing snapshots, build snapshots from a temporary bare shared clone with scrubbed GIT_* env and core.attributesFile=/dev/null, reject case- or Unicode-equivalent path collisions via check_case_collisions, and preflight-check every target ancestor via open_dir_nofollow for symlinks and unmanaged/ignored collisions before performing any write or deletion.
 
 ## Consequences
 
@@ -17,7 +17,8 @@ Local checkout attributes cannot alter exported trees, public-only CI workflows 
 
 ## Code References
 
-- `docs/maintainers/sync_public.py:21`
-- `docs/maintainers/sync_public.py:22`
-- `docs/maintainers/sync_public.py:31`
-- `docs/maintainers/sync_public.py:78`
+- `docs/maintainers/sync_public.py:27` (`PUBLIC_ONLY`)
+- `docs/maintainers/sync_public.py:94` (`check_case_collisions`, called at `367` and `395`)
+- `docs/maintainers/sync_public.py:112` (`open_dir_nofollow`)
+- `docs/maintainers/sync_public.py:336` (`snapshot`)
+- `docs/maintainers/sync_public.py:371` (`sync`)

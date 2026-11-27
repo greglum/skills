@@ -59,7 +59,7 @@ counts and short hashes only.
 Read `coverage` first. Report `gaps`, `limits`, `uncovered_stores` (any unparsed legacy `.db`
 files) and the `unresolved_cwd` counts as coverage limits. A `blocked` store or `unreadable_cwd` count means this
 run could not read it, not that nothing happened there; name the read access that would measure it.
-Exit 2 means a gap. An empty window is a result: run
+In count mode, exit 2 with JSON means a coverage or evidence gap; exit 2 without JSON means invalid CLI arguments. An empty window is a result: run
 step 3, skip to step 7 and report it.
 
 - Files over 64 MiB are skipped and listed under `limits`; they do not block the marker.
@@ -89,15 +89,16 @@ a `watch` item.
 
 Verify each candidate before you admit it. Run `friction_counts.py` with the same window and
 `--locate <hash> --limit 1`; it prints one record's native labels and a 200-character error
-prefix with paths and secret-like values redacted, and exits 2 if any session store or matched
-file was blocked/unreadable. Confirm the mechanism: which rule denied, which
+prefix with paths and secret-like values redacted. `--locate` mode prints no JSON: bounded
+redacted lines from readable files go to stdout, and it exits 2 after reporting any session store
+or file read gap on stderr. Confirm the mechanism: which rule denied, which
 hook blocked (`hook_blocked` or `hook_*`), which alias broke the command. Open nothing else. Keep
 that text out of the report, and never quote a credential or secret that redaction missed.
 
 Group by the same mechanism, not the same category: a TLS failure from `gh` under the sandbox and a
 TLS failure from a broken proxy are different groups. Map existing owners before proposing one:
 harness settings (such as `.claude/settings*.json` or `~/.codex/config.toml`), sandbox and
-permission rules, hooks, shell profiles and wrappers, the repository's instruction files and skills.
+permission rules, hooks, broken skill symlinks or missing enabled LSP server binaries, shell profiles and wrappers, the repository's instruction files and skills.
 
 Done when each group lists its sessions, events, one verified locator and its existing owner.
 

@@ -1,21 +1,59 @@
 #!/bin/sh
 set -eu
+export PYTHONDONTWRITEBYTECODE=1
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
 command -v python3 >/dev/null 2>&1 || { echo 'Python 3.10+ is required.' >&2; exit 1; }
 command -v node >/dev/null 2>&1 || { echo 'Node.js 18+ is required.' >&2; exit 1; }
 
-python3 "$repo_dir/scripts/check.py"
-python3 "$repo_dir/scripts/check_comments.py"
-python3 -m unittest discover -q -s "$repo_dir/scripts" -p 'test_*.py'
+for req_dir in "$repo_dir/scripts" "$repo_dir/skills" "$repo_dir/docs" "$repo_dir/docs/maintainers"; do
+  [ ! -L "$req_dir" ] || { echo "$req_dir: directory must not be a symbolic link" >&2; exit 1; }
+done
+for req_file in harnesses.json packs.json vendor.json README.md THIRD_PARTY_NOTICES.md; do
+  [ ! -L "$repo_dir/$req_file" ] || { echo "$repo_dir/$req_file: file must not be a symbolic link" >&2; exit 1; }
+done
+for skill_dir in "$repo_dir"/skills/*; do
+  [ ! -L "$skill_dir" ] || { echo "$skill_dir: skill directory must not be a symbolic link" >&2; exit 1; }
+  [ ! -L "$skill_dir/scripts" ] || { echo "$skill_dir/scripts: skill scripts directory must not be a symbolic link" >&2; exit 1; }
+done
+for check_root in "$repo_dir/scripts" "$repo_dir/skills" "$repo_dir/docs/maintainers"; do
+  [ -e "$check_root" ] || continue
+  symlinks=$(find "$check_root" -type l -print)
+  if [ -n "$symlinks" ]; then
+    printf '%s\n' "$symlinks" | sed 's/$/: symbolic link is not allowed/' >&2
+    exit 1
+  fi
+done
+if [ -e "$repo_dir/.git" ]; then
+  tracked_files=$(git -C "$repo_dir" ls-files)
+  status=0
+  printf '%s\n' "$tracked_files" | grep -iE '(^|/)__pycache__(/|$)|\.py[co]$' >&2 || status=$?
+  if [ "$status" -eq 0 ]; then
+    echo "Tracked Python bytecode is not allowed." >&2
+    exit 1
+  elif [ "$status" -gt 1 ]; then
+    exit "$status"
+  fi
+else
+  found_pyc=$(find "$repo_dir" \( -iname '__pycache__' -o -iname '*.pyc' -o -iname '*.pyo' \) -print)
+  if [ -n "$found_pyc" ]; then
+    printf '%s\n' "$found_pyc" >&2
+    echo "Python bytecode is not allowed." >&2
+    exit 1
+  fi
+fi
+
+python3 -B -I "$repo_dir/scripts/check.py"
+python3 -B -I "$repo_dir/scripts/check_comments.py"
+python3 -B -I -m unittest discover -q -s "$repo_dir/scripts" -p 'test_*.py'
 if [ -d "$repo_dir/docs/maintainers" ]; then
-  python3 -m unittest discover -q -s "$repo_dir/docs/maintainers" -p 'test_*.py'
+  python3 -B -I -m unittest discover -q -s "$repo_dir/docs/maintainers" -p 'test_*.py'
 fi
 for scripts_dir in "$repo_dir"/skills/*/scripts; do
   [ -d "$scripts_dir" ] || continue
   set -- "$scripts_dir"/test_*.py
   if [ -f "$1" ]; then
-    python3 -m unittest discover -q -s "$scripts_dir" -p 'test_*.py'
+    python3 -B -I -m unittest discover -q -s "$scripts_dir" -p 'test_*.py'
   fi
   for test_file in "$scripts_dir"/test*.mjs; do
     [ -f "$test_file" ] || continue

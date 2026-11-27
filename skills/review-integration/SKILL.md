@@ -1,6 +1,6 @@
 ---
 name: review-integration
-description: Review cross-boundary client-API feature integration for wire-contract mismatches, transformation costs, validation, and error handling. Audit a requested feature or integration scope; keep findings read-only unless fixes are authorized. Explicit-only (/review-integration or $review-integration); not for general source audits (review-source), PR diff verdicts (review-pr), or uncommitted change reviews (review-pending-changes).
+description: Review cross-boundary client-API feature integration for wire-contract mismatches, transformation costs, validation, and error handling. Audit a requested feature or integration scope; keep findings read-only unless fixes are authorized. Explicit-only (/review-integration or $review-integration); not for general source audits (review-source), standards diffs (global-code-review), AI tells (audit-ai-code), threat modeling (security-audit), PR diff verdicts (review-pr), or uncommitted reviews (review-pending-changes).
 disable-model-invocation: true
 compatibility: Requires source access. Discover the actual client, server and schema mechanisms; no particular language or framework is required. Supplied wire captures can support a contract check without a live API. Missing runtime or schema evidence remains unverified.
 ---

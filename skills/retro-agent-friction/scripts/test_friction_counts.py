@@ -29,6 +29,7 @@ def make_env(home):
         'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't',
         'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': '/usr/bin:/bin',
         'HOME': str(home), 'TMPDIR': tempfile.gettempdir(),
+        'PYTHONDONTWRITEBYTECODE': '1',
     }
 
 
@@ -42,12 +43,22 @@ def iso_at(offset_seconds=0):
 
 
 class FrictionCountsTests(unittest.TestCase):
+    def _setup(self, td):
+        home = Path(td).resolve()
+        env = make_env(home)
+        repo = home / 'repo'
+        init_repo(repo, env)
+        return home, env, repo
+
+    def _run(self, repo, env, *args, check=False):
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), '--repo', str(repo), *args],
+            text=True, capture_output=True, check=check, env=env,
+        )
+
     def test_native_failures_are_counted_without_text_commands_or_paths(self):
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            env = make_env(home)
-            repo = home / 'repo'
-            init_repo(repo, env)
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
             now = iso_at(0)
             base = {'sessionId': SECRET, 'cwd': str(repo), 'timestamp': now}
             command = f'gh api {SECRET}'
@@ -74,8 +85,7 @@ class FrictionCountsTests(unittest.TestCase):
                     'type': 'CommandExecution', 'id': 'e1', 'command': ['zsh', '-lc', SECRET], 'exit_code': 127,
                     'status': 'failed', 'duration': {'secs': 200, 'nanos': 0},
                     'aggregated_output': f'zsh: command not found: {SECRET}'}}}])
-            run = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
-                                 text=True, capture_output=True, check=False, env=env)
+            run = self._run(repo, env, '--days', '1')
             self.assertEqual(run.stderr, '')
             self.assertEqual(run.returncode, 0)
             self.assertNotIn(SECRET, run.stdout)
@@ -88,9 +98,7 @@ class FrictionCountsTests(unittest.TestCase):
                 self.assertGreaterEqual(events.get(name, 0), 1, name)
             self.assertEqual(report['totals']['output_tokens_source_reported'], 40)
             tls = next(row for row in report['categories'] if row['category'] == 'tls_failure')
-            located = subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1',
-                                      '--locate', tls['top_hashes'][0]['hash'], '--limit', '1'],
-                                     text=True, capture_output=True, check=False, env=env)
+            located = self._run(repo, env, '--days', '1', '--locate', tls['top_hashes'][0]['hash'], '--limit', '1')
             self.assertEqual(located.returncode, 0)
             self.assertIn('record 2\ttls_failure', located.stdout)
             self.assertIn('x509', located.stdout)
@@ -102,11 +110,8 @@ class FrictionCountsTests(unittest.TestCase):
         """Planted-defect regression: --locate must not exit 0 silently when a session store is blocked."""
         if os.geteuid() == 0:
             self.skipTest('root ignores directory chmod 000')
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            env = make_env(home)
-            repo = home / 'repo'
-            init_repo(repo, env)
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
             now = iso_at(0)
             base = {'sessionId': 's1', 'cwd': str(repo), 'timestamp': now}
             write(home / '.claude/projects/p/s.jsonl', [
@@ -120,31 +125,22 @@ class FrictionCountsTests(unittest.TestCase):
             blocked.mkdir(parents=True)
             blocked.chmod(0)
             try:
-                counts_run = subprocess.run(
-                    [sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1', '--start-tracking'],
-                    text=True, capture_output=True, check=False, env=env,
-                )
+                counts_run = self._run(repo, env, '--days', '1', '--start-tracking')
                 self.assertEqual(counts_run.returncode, 2)
                 report = json.loads(counts_run.stdout)
                 self.assertIsNone(report['coverage']['marker_advance'])
                 self.assertTrue(any('codex session store' in g for g in report['coverage']['gaps']))
 
                 sandbox_hash = report['categories'][0]['top_hashes'][0]['hash']
-                locate_run = subprocess.run(
-                    [sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1', '--locate', sandbox_hash],
-                    text=True, capture_output=True, check=False, env=env,
-                )
+                locate_run = self._run(repo, env, '--days', '1', '--locate', sandbox_hash)
                 self.assertEqual(locate_run.returncode, 2)
                 self.assertIn('codex session store', locate_run.stderr)
             finally:
                 blocked.chmod(0o700)
 
     def test_since_start_tracking_max_sessions_output_and_dedup(self):
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            env = make_env(home)
-            repo = home / 'repo'
-            init_repo(repo, env)
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
             t1, t2, t3 = iso_at(-300), iso_at(-200), iso_at(-100)
 
             def make_session(sid, ts, call_uuid, res_uuid, text):
@@ -167,21 +163,14 @@ class FrictionCountsTests(unittest.TestCase):
             os.utime(p2, (base_mtime - 150, base_mtime - 150))
             os.utime(p3, (base_mtime - 50, base_mtime - 50))
 
-            oneoff = subprocess.run(
-                [sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
-                text=True, capture_output=True, check=True, env=env,
-            )
+            oneoff = self._run(repo, env, '--days', '1', check=True)
             oneoff_data = json.loads(oneoff.stdout)
             self.assertIsNone(oneoff_data['coverage']['marker_advance'])
             self.assertEqual(oneoff_data['categories'][0]['events'], 3)
 
             out_file = home / 'out' / 'counts.json'
             out_file.parent.mkdir()
-            batch = subprocess.run(
-                [sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1',
-                 '--start-tracking', '--max-sessions', '2', '--output', str(out_file)],
-                text=True, capture_output=True, check=True, env=env,
-            )
+            batch = self._run(repo, env, '--days', '1', '--start-tracking', '--max-sessions', '2', '--output', str(out_file), check=True)
             cov_only = json.loads(batch.stdout)
             self.assertNotIn('categories', cov_only)
             self.assertEqual(cov_only['coverage']['sessions_remaining_after_batch'], 1)
@@ -189,13 +178,38 @@ class FrictionCountsTests(unittest.TestCase):
             full_out = json.loads(out_file.read_text(encoding='utf-8'))
             self.assertEqual(full_out['categories'][0]['events'], 2)
 
-            since_run = subprocess.run(
-                [sys.executable, str(SCRIPT), '--repo', str(repo), '--since', t1],
-                text=True, capture_output=True, check=True, env=env,
-            )
+            since_run = self._run(repo, env, '--since', t1, check=True)
             since_data = json.loads(since_run.stdout)
             self.assertEqual(since_data['categories'][0]['events'], 2)
             self.assertEqual(since_data['coverage']['marker_advance'], t3)
+
+    def test_relative_local_origins_merge_only_when_they_name_one_repository(self):
+        """Planted-defect regression: `../upstream.git` in unrelated folders must not merge sessions."""
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home).resolve()
+            env = make_env(home)
+            repo, stranger, ambiguous = home / 'a/repo', home / 'b/repo', home / 'a/split'
+            for folder in (repo, stranger):
+                init_repo(folder, env)
+            (home / 'meta').mkdir()
+            subprocess.run(['git', 'init', '-q', f'--separate-git-dir={home / "meta/store"}', str(ambiguous)],
+                           check=True, env=env)
+            for number, folder in enumerate((repo, stranger, ambiguous)):
+                subprocess.run(['git', '-C', str(folder), 'remote', 'add', 'origin', '../upstream.git'],
+                               check=True, env=env)
+                write(home / f'.claude/projects/p/s{number}.jsonl', [
+                    {'sessionId': f's{number}', 'cwd': str(folder), 'timestamp': iso_at(0), 'type': 'user',
+                     'uuid': f'u{number}', 'message': {'content': 'x'}}])
+
+            def coverage():
+                run = self._run(repo, env, '--days', '1', check=True)
+                found = json.loads(run.stdout)['coverage']['discovery']['harnesses']['claude']
+                return found.get('matched'), found.get('matched_other_clone', 0), found.get('other_repository')
+
+            self.assertEqual(coverage(), (1, 0, 2))
+            subprocess.run(['git', '-C', str(stranger), 'remote', 'set-url', 'origin',
+                            (home / 'a/upstream.git').as_uri()], check=True, env=env)
+            self.assertEqual(coverage(), (2, 1, 1))
 
     def test_numbered_records_handles_missing_file(self):
         sys.path.insert(0, str(SCRIPTS_DIR))
@@ -230,11 +244,8 @@ class FrictionCountsTests(unittest.TestCase):
         self.assertIn('Operation not permitted', redact('mkdir: Operation not permitted'))
 
     def test_stale_mtime_and_codex_external_import_do_not_inflate_friction_or_marker(self):
-        with tempfile.TemporaryDirectory() as home:
-            home = Path(home).resolve()
-            env = make_env(home)
-            repo = home / 'repo'
-            init_repo(repo, env)
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
             old_ts = iso_at(-3 * 86400)
             now_ts = iso_at(-10)
             write(home / '.claude/projects/p/stale.jsonl', [
@@ -256,10 +267,7 @@ class FrictionCountsTests(unittest.TestCase):
                      'type': 'CommandExecution', 'id': 'e1', 'command': ['git', 'status'],
                      'exit_code': 1, 'status': 'failed', 'aggregated_output': 'timed out'}}},
             ])
-            run = subprocess.run(
-                [sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1', '--start-tracking'],
-                text=True, capture_output=True, check=False, env=env,
-            )
+            run = self._run(repo, env, '--days', '1', '--start-tracking')
             self.assertEqual((run.returncode, run.stderr), (0, ''))
             report = json.loads(run.stdout)
             self.assertEqual(report['coverage']['sessions_read'], 0)
@@ -268,6 +276,60 @@ class FrictionCountsTests(unittest.TestCase):
             self.assertEqual(report['totals']['output_tokens_source_reported'], 0)
             self.assertEqual(report['categories'], [])
             self.assertNotEqual(report['coverage']['marker_advance'], now_ts)
+
+    def test_unreadable_in_window_session_file_exits_two_in_both_modes(self):
+        if os.geteuid() == 0:
+            self.skipTest('root ignores file chmod 000')
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
+            unreadable = home / '.claude/projects/p/secret.jsonl'
+            write(unreadable, [{'sessionId': 's1', 'cwd': str(repo), 'timestamp': iso_at(0), 'type': 'user',
+                                'uuid': 'u1', 'message': {'content': 'x'}}])
+            unreadable.chmod(0)
+            try:
+                counts_run = self._run(repo, env, '--days', '1', '--start-tracking')
+                self.assertEqual(counts_run.returncode, 2)
+                report = json.loads(counts_run.stdout)
+                self.assertIsNone(report['coverage']['marker_advance'])
+                self.assertTrue(any('session file(s) unreadable' in g for g in report['coverage']['gaps']))
+
+                locate_run = self._run(repo, env, '--days', '1', '--locate', 'deadbeef00')
+                self.assertEqual(locate_run.returncode, 2)
+                self.assertIn('session file(s) unreadable', locate_run.stderr)
+            finally:
+                unreadable.chmod(0o600)
+
+    def test_unreadable_session_subdirectory_exits_two_without_advancing_marker(self):
+        if os.geteuid() == 0:
+            self.skipTest('root ignores directory chmod 000')
+        with tempfile.TemporaryDirectory() as td:
+            home, env, repo = self._setup(td)
+            write(home / '.claude/projects/ok/s1.jsonl', [
+                {'sessionId': 's1', 'cwd': str(repo), 'timestamp': iso_at(0), 'type': 'user',
+                 'uuid': 'u1', 'message': {'content': 'x'}},
+            ])
+            denied_claude = home / '.claude/projects/denied'
+            write(denied_claude / 'hidden.jsonl', [
+                {'sessionId': 's2', 'cwd': str(repo), 'timestamp': iso_at(0), 'type': 'user',
+                 'uuid': 'u2', 'message': {'content': 'x'}},
+            ])
+            denied_codex = home / '.codex/sessions/2026/11'
+            write(denied_codex / '10/rollout.jsonl', [
+                {'type': 'session_meta', 'timestamp': iso_at(0), 'payload': {'id': 'c1', 'cwd': str(repo)}},
+            ])
+            denied_claude.chmod(0)
+            denied_codex.chmod(0)
+            try:
+                run = self._run(repo, env, '--days', '1', '--start-tracking')
+                self.assertEqual(run.returncode, 2)
+                report = json.loads(run.stdout)
+                self.assertIsNone(report['coverage']['marker_advance'])
+                gaps = ' '.join(report['coverage']['gaps'])
+                self.assertIn('claude session subdirectories', gaps)
+                self.assertIn('codex session subdirectories', gaps)
+            finally:
+                denied_claude.chmod(0o755)
+                denied_codex.chmod(0o755)
 
 
 if __name__ == '__main__':

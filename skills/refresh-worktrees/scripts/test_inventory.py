@@ -139,6 +139,18 @@ class InventoryTests(unittest.TestCase):
         self.assertFalse(invalid["complete"])
         self.assertTrue(invalid["errors"])
 
+    def test_hidden_index_flags_never_report_a_clean_worktree(self):
+        for flag in ("assume-unchanged", "skip-worktree"):
+            with self.subTest(flag=flag):
+                self.git("update-index", f"--{flag}", "tracked")
+                (self.repo / "tracked").write_text(f"{flag} edit\n")
+                result = Inventory(str(self.repo)).collect("main")
+                self.assertFalse(result["complete"])
+                self.assertIsNone(result["worktrees"][0]["changes"])
+                self.assertTrue(any("assume-unchanged or skip-worktree" in error["error"]
+                                    for error in result["errors"]))
+                self.git("update-index", f"--no-{flag}", "tracked")
+
     def test_inventory_skips_filter_backed_status_without_running_filter(self):
         marker = self.root / "filter-ran"
         self.git("config", "filter.marker.clean", f"touch '{marker}' && cat")

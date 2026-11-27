@@ -15,6 +15,23 @@ authoring/curation guidance with AAIF/LF and multi-harness packaging notes, and 
 `security-audit` (ideas-only from CC-BY-SA-4.0 `trailofbits/skills`) and `learn-domain`.
 Behavioral evals remain unrun.
 
+## 2026-11-25: Agent-ready catalogs, harnesses, and evaluators
+
+[Loop record](2026-11-25-agent-ready-catalogs-loop.md). Multi-model research and audit loop
+verifying Agent Skills specs, linters (`agnix`, `skill-validator`, `skill-lint`, `SkillSpector`),
+installers (`gh skill`, `vercel-labs/skills`, `openskills`), `google/skill-reach`, `agentslint`,
+`ctxlint`, `agent-delivery-gates`, `agent-validator`, `architect`, `skills-eval-sdk`,
+`AgentSkill-scan`, canonical harness docs (`learn.chatgpt.com`, `code.claude.com`,
+`antigravity.google`), and catalog verification, containment, routing, and headroom hardening.
+
+## 2026-11-25: Marek Kirejczyk and peer skill repos
+
+[Assessment](2026-11-25-marek-and-peer-skills.md). Vetted `marekkirejczyk/skills` and peer
+repositories at pinned revisions. Extended `tune-tests` (including `timing_budget.py`),
+`simplify-code`, `guided-review`, `security-audit`, `audit-ai-code`, `app-verifier`,
+`docs-sync`, `learn-taste`, `harden-skill` validators, and `scripts/check.py`. Deferred slide/video
+deck builders, product A/B readout, and UX flow-budget skills as documented gaps.
+
 ## 2026-11-25: Five anti-slop UI skills
 
 [Assessment](2026-11-25-dionis-five-anti-slop-skills.md). Recovered Dionis's X post (noting

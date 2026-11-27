@@ -9,7 +9,7 @@ scripts/check.py validates every skill bundle's YAML frontmatter while keeping t
 
 ## Decision
 
-Import the existing dependency-free frontmatter and bundle-inspection helpers directly from skills/harden-skill/scripts/inspect_skill.py rather than duplicating parser logic or requiring PyYAML.
+Import the existing dependency-free frontmatter and bundle-inspection helpers directly from skills/harden-skill/scripts/inspect_skill.py rather than duplicating parser logic or requiring PyYAML. Enforced YAML frontmatter accepts top-level scalar/block-scalar fields and single-line `metadata` key-value or nested block-scalar fields without wrapped plain continuation lines.
 
 ## Consequences
 
@@ -17,4 +17,4 @@ Catalog validation and harden-skill enforce identical frontmatter semantics with
 
 ## Code References
 
-- `scripts/check.py:47`
+- `scripts/check.py:73` (`_load_verified_helpers`, `inspect_skill` loaded at `85` and bound at `124`)

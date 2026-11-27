@@ -35,7 +35,8 @@ one schema rather than a separate rubric. Separate facts from judgment.
 1. Run the profile's documented checks at the declared scope. Bound output and retain the
    evidence needed to verify each rating. Use the profile's unavailable and unrun states
    when evidence is missing. Compare with the prior run only where scope and measurement
-   match. Reuse earlier evidence only if the profile allows it and its inputs still match.
+   match (`scripts/score.py compare` enforces equal `plan_sha256` and `scope_sha256` before
+   reporting per-dimension deltas). Reuse earlier evidence only if the profile allows it and its inputs still match.
 2. Record the revision, profile version, applicable scores, prior values and changes,
    evidence links, and open findings. Separate changes to the rubric or environment from
    changes in the code. Report a short summary for recurring runs and retain the complete

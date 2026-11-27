@@ -12,6 +12,9 @@ import tempfile
 import time
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import repo_discovery  # noqa: E402
+
 SCRIPT = Path(__file__).with_name('analyze_history.py')
 
 
@@ -29,6 +32,7 @@ class RepoDiscoveryTests(unittest.TestCase):
             'GIT_CONFIG_GLOBAL': '/dev/null',
             'PATH': '/usr/bin:/bin',
             'TMPDIR': tempfile.gettempdir(),
+            'PYTHONDONTWRITEBYTECODE': '1',
         }
 
     def init_repo(self, path, commit=False):
@@ -330,6 +334,19 @@ class RepoDiscoveryTests(unittest.TestCase):
             self.assertEqual(report['distinct_eligible_sessions'], 0)
             statuses = {item['status'] for item in report['inputs']}
             self.assertEqual(statuses, {'stale_mtime_session', 'external_import_session'})
+
+    def test_core_worktree_wins_over_a_separate_git_dir_named_dot_git(self):
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home).resolve()
+            work, git_dir = home / 'nested' / 'deeper' / 'work', home / 'meta' / '.git'
+            work.parent.mkdir(parents=True)
+            git_dir.parent.mkdir()
+            env = self.git_env()
+            subprocess.run(['git', 'init', '-q', f'--separate-git-dir={git_dir}', str(work)], check=True, env=env)
+            for args in (['config', 'core.worktree', str(work)], ['remote', 'add', 'origin', '../upstream.git']):
+                subprocess.run(['git', '-C', str(work), *args], check=True, env=env)
+            self.assertEqual(repo_discovery.remote_identity(str(git_dir), {}),
+                             f"local:{(work.parent / 'upstream.git').as_posix()}")
 
 
 if __name__ == '__main__':

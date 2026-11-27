@@ -4,29 +4,204 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
+import tempfile
+import types
+from typing import BinaryIO
 
 if sys.version_info < (3, 10):
     sys.exit(f"Python 3.10 or later is required; this python3 is {sys.version.split()[0]}.")
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+_SCRIPT_PATH = Path(os.path.abspath(__file__))
+_RAW_SCRIPT_DIR = _SCRIPT_PATH.parent
+_RAW_REPO = _RAW_SCRIPT_DIR.parent
+if _SCRIPT_PATH.is_symlink() or _RAW_SCRIPT_DIR.is_symlink() or _RAW_REPO.is_symlink():
+    sys.exit(f"{_RAW_SCRIPT_DIR}: script path must not be a symbolic link")
+try:
+    SCRIPT_DIR = _RAW_SCRIPT_DIR.resolve(strict=True)
+    REPO = _RAW_REPO.resolve(strict=True)
+except (OSError, RuntimeError) as error:
+    sys.exit(f"{_RAW_SCRIPT_DIR}: cannot verify script directory: {error}")
+if not SCRIPT_DIR.is_dir() or not REPO.is_dir() or SCRIPT_DIR.parent != REPO:
+    sys.exit(f"{_RAW_SCRIPT_DIR}: script directory must live directly under repository root")
 
-from comment_scanners import CommentFinding, file_kind, scan_text
 
-REPO = SCRIPT_DIR.parent
-DEFAULT_RATCHET = SCRIPT_DIR / "comment-ratchet.json"
+def _load_comment_scanners() -> types.ModuleType:
+    """Load comment_scanners.py from a pinned O_NOFOLLOW directory descriptor."""
+    dir_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    file_flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0)
+    target = SCRIPT_DIR / "comment_scanners.py"
+    dir_fd = -1
+    file_fd = -1
+    try:
+        try:
+            dir_fd = os.open(_RAW_SCRIPT_DIR, dir_flags)
+            dst = os.fstat(dir_fd)
+            if not stat.S_ISDIR(dst.st_mode) or not os.path.samestat(dst, os.stat(SCRIPT_DIR)):
+                sys.exit(f"{_RAW_SCRIPT_DIR}: expected verified scripts directory")
+            file_fd = os.open("comment_scanners.py", file_flags, dir_fd=dir_fd)
+            fst = os.fstat(file_fd)
+            if not stat.S_ISREG(fst.st_mode):
+                sys.exit(f"{target}: expected regular file")
+            resolved_target = target.resolve(strict=True)
+            if resolved_target.parent != SCRIPT_DIR or not os.path.samestat(fst, os.stat(resolved_target)):
+                sys.exit(f"{target}: scanner path resolves outside scripts directory")
+            existing = sys.modules.get("comment_scanners")
+            ef = getattr(existing, "__file__", None)
+            if isinstance(ef, str):
+                try:
+                    if Path(ef).resolve(strict=True) == resolved_target:
+                        return existing
+                except (OSError, RuntimeError):
+                    pass
+            handle = os.fdopen(file_fd, encoding="utf-8")
+            file_fd = -1
+            with handle:
+                source = handle.read()
+        except (OSError, RuntimeError, UnicodeDecodeError) as error:
+            sys.exit(f"{target}: cannot load comment_scanners: {error}")
+    finally:
+        if file_fd >= 0:
+            os.close(file_fd)
+        if dir_fd >= 0:
+            os.close(dir_fd)
+    module = types.ModuleType("comment_scanners")
+    module.__file__ = str(resolved_target)
+    sys.modules["comment_scanners"] = module
+    exec(compile(source, str(resolved_target), "exec"), module.__dict__)
+    return module
+
+
+comment_scanners = _load_comment_scanners()
+CommentFinding = comment_scanners.CommentFinding
+file_kind = comment_scanners.file_kind
+scan_text = comment_scanners.scan_text
+
 SKIP_DIRS = {"__pycache__", "node_modules"}
+NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | NOFOLLOW
 
 
 def _is_skipped_dir_part(part: str) -> bool:
     if part in SKIP_DIRS:
         return True
     return part.startswith(".") and part not in (".github", ".githooks")
+
+
+def _has_symlink_component(base: Path, rel: Path) -> bool:
+    """Return True if base, any component along rel, or rel itself is unsafe or a symlink."""
+    if rel.is_absolute() or ".." in rel.parts:
+        return True
+    current = base
+    if current.is_symlink():
+        return True
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+
+def _open_dir_chain(base: Path, parts: tuple[str, ...], create: bool = False) -> int:
+    """Open base, then each directory below it, refusing symlinks below base."""
+    fd = os.open(base, DIR_FLAGS)
+    try:
+        for part in parts:
+            if create:
+                with contextlib.suppress(FileExistsError):
+                    os.mkdir(part, dir_fd=fd)
+            child = os.open(part, DIR_FLAGS, dir_fd=fd)
+            os.close(fd)
+            fd = child
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
+def _open_regular(base: Path, parts: tuple[str, ...]) -> BinaryIO:
+    """Open a regular file below base without following symlinks."""
+    if not parts:
+        raise ValueError(f"Expected file path below {base}")
+    parent = _open_dir_chain(base, parts[:-1])
+    try:
+        fd = os.open(parts[-1], os.O_RDONLY | NOFOLLOW | getattr(os, "O_NONBLOCK", 0), dir_fd=parent)
+    finally:
+        os.close(parent)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError(f"Not a regular file: {base.joinpath(*parts)}")
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def _trusted_anchors(root: Path | None) -> list[tuple[Path, Path]]:
+    anchors: list[tuple[Path, Path]] = []
+    if root is not None:
+        real_root = root.resolve()
+        anchors.append((real_root, real_root))
+    for candidate in (Path(tempfile.gettempdir()), Path("/tmp")):
+        if candidate.exists():
+            real = candidate.resolve()
+            anchors.extend(((candidate, real), (real, real)))
+    cwd = Path.cwd().resolve()
+    if cwd != Path(cwd.anchor):
+        anchors.append((cwd, cwd))
+    return anchors
+
+
+def _ratchet_location(root: Path | None, ratchet_path: Path) -> tuple[Path, tuple[str, ...]]:
+    """Split a ratchet path into a trusted base and parts that must not be symlinks."""
+    refusal = f"Ratchet path must not use '..' or traverse a symlink: {ratchet_path}"
+    if ".." in ratchet_path.parts:
+        raise ValueError(refusal)
+    full = Path(os.path.abspath(ratchet_path))
+    if ratchet_path.is_symlink() or full.is_symlink():
+        raise ValueError(refusal)
+    if not ratchet_path.is_absolute():
+        cwd = Path.cwd().resolve()
+        if not ratchet_path.parts or _has_symlink_component(cwd, ratchet_path):
+            raise ValueError(refusal)
+        return cwd, ratchet_path.parts
+    for anchor, base in _trusted_anchors(root):
+        if full.is_relative_to(anchor):
+            rel = full.relative_to(anchor)
+            if not rel.parts:
+                raise ValueError(f"Ratchet path must name a file: {ratchet_path}")
+            if _has_symlink_component(base, rel):
+                raise ValueError(refusal)
+            return base, rel.parts
+    base = Path(full.anchor)
+    rel = full.relative_to(base)
+    if not rel.parts:
+        raise ValueError(f"Ratchet path must name a file: {ratchet_path}")
+    if _has_symlink_component(base, rel):
+        raise ValueError(refusal)
+    return base, rel.parts
+
+
+def _ratchet_exists(root: Path | None, ratchet_path: Path) -> bool:
+    """Stat the ratchet through the no-follow chain; refuse a non-regular file."""
+    base, parts = _ratchet_location(root, ratchet_path)
+    try:
+        parent = _open_dir_chain(base, parts[:-1])
+        try:
+            mode = os.stat(parts[-1], dir_fd=parent, follow_symlinks=False).st_mode
+        finally:
+            os.close(parent)
+    except FileNotFoundError:
+        return False
+    if not stat.S_ISREG(mode):
+        raise ValueError(f"Ratchet path is not a regular file: {ratchet_path}")
+    return True
 
 
 def discover_code_files(root: Path) -> list[str]:
@@ -40,15 +215,21 @@ def discover_code_files(root: Path) -> list[str]:
             if not entry:
                 continue
             rel = entry.decode("utf-8", errors="surrogateescape")
-            path = root / rel
-            if file_kind(rel) is not None and path.is_file() and not path.is_symlink():
+            rel_path = Path(rel)
+            if _has_symlink_component(root, rel_path):
+                continue
+            path = root / rel_path
+            if file_kind(rel) is not None and path.is_file():
                 candidates.append(rel)
     else:
         for path in root.rglob("*"):
             if not path.is_file() or path.is_symlink():
                 continue
             rel = path.relative_to(root).as_posix()
-            if any(_is_skipped_dir_part(part) for part in Path(rel).parts[:-1]):
+            rel_path = Path(rel)
+            if any(_is_skipped_dir_part(part) for part in rel_path.parts[:-1]):
+                continue
+            if _has_symlink_component(root, rel_path):
                 continue
             if file_kind(rel) is not None:
                 candidates.append(rel)
@@ -62,14 +243,17 @@ def scan_repo(root: Path) -> dict[str, list[CommentFinding]]:
         kind = file_kind(rel)
         if kind is None:
             continue
-        text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        with _open_regular(root, Path(rel).parts) as handle:
+            text = handle.read().decode("utf-8", errors="replace")
         results[rel] = scan_text(text, kind)
     return results
 
 
-def load_ratchet(path: Path) -> dict[str, int]:
+def load_ratchet(path: Path, root: Path | None = None) -> dict[str, int]:
     """Load per-file comment ceilings from a ratchet JSON file."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    base, parts = _ratchet_location(root, path)
+    with _open_regular(base, parts) as handle:
+        data = json.loads(handle.read().decode("utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("files"), dict):
         raise ValueError(f"{path}: expected JSON object with a 'files' map")
     ceilings: dict[str, int] = {}
@@ -80,11 +264,33 @@ def load_ratchet(path: Path) -> dict[str, int]:
     return ceilings
 
 
-def save_ratchet(path: Path, files: dict[str, int]) -> None:
-    """Write sorted non-zero per-file ceilings to the ratchet JSON file."""
+def save_ratchet(path: Path, files: dict[str, int], root: Path | None = None) -> None:
+    """Write sorted non-zero per-file ceilings atomically to the ratchet JSON file."""
     cleaned = {rel: count for rel, count in sorted(files.items()) if count > 0}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"files": cleaned}, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps({"files": cleaned}, indent=2) + "\n"
+    base, parts = _ratchet_location(root, path)
+    parent = _open_dir_chain(base, parts[:-1], create=True)
+    temp = f".ratchet-{os.urandom(8).hex()}.tmp"
+    pending = False
+    try:
+        try:
+            existing_mode = os.stat(parts[-1], dir_fd=parent, follow_symlinks=False).st_mode
+        except FileNotFoundError:
+            existing_mode = None
+        if existing_mode is not None and not stat.S_ISREG(existing_mode):
+            raise ValueError(f"Ratchet path is not a regular file: {path}")
+        fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | NOFOLLOW, 0o644, dir_fd=parent)
+        pending = True
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.replace(temp, parts[-1], src_dir_fd=parent, dst_dir_fd=parent)
+        pending = False
+    finally:
+        try:
+            if pending:
+                os.unlink(temp, dir_fd=parent)
+        finally:
+            os.close(parent)
 
 
 def format_comment_preview(text: str) -> str:
@@ -127,10 +333,11 @@ def run_update_ratchet(
     results: dict[str, list[CommentFinding]],
     ratchet_path: Path,
     allow_increase: bool,
+    root: Path | None = None,
 ) -> int:
     """Create or tighten the ratchet baseline without raising ceilings unless allowed."""
-    initializing = not ratchet_path.is_file()
-    existing = {} if initializing else load_ratchet(ratchet_path)
+    initializing = not _ratchet_exists(root, ratchet_path)
+    existing = {} if initializing else load_ratchet(ratchet_path, root)
     updated: dict[str, int] = {}
     blocked: list[tuple[str, int, int]] = []
 
@@ -148,7 +355,7 @@ def run_update_ratchet(
         elif count > 0:
             updated[rel] = count
 
-    save_ratchet(ratchet_path, updated)
+    save_ratchet(ratchet_path, updated, root)
     if blocked:
         for rel, count, ceiling in blocked:
             print(
@@ -166,9 +373,10 @@ def run_check(
     results: dict[str, list[CommentFinding]],
     ratchet_path: Path,
     strict_ratchet: bool,
+    root: Path | None = None,
 ) -> int:
     """Verify no file exceeds its ratchet ceiling and report tightenable entries."""
-    if not ratchet_path.is_file():
+    if not _ratchet_exists(root, ratchet_path):
         print(
             f"Missing ratchet baseline at {ratchet_path}. "
             "Run: python3 scripts/check_comments.py --update-ratchet",
@@ -176,7 +384,7 @@ def run_check(
         )
         return 1
 
-    ceilings = load_ratchet(ratchet_path)
+    ceilings = load_ratchet(ratchet_path, root)
     violations: list[str] = []
     tightenable: list[tuple[str, int, int]] = []
 
@@ -225,15 +433,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--estimate", action="store_true", help="Print comment counts and line-shedding estimates.")
     args = parser.parse_args(argv)
 
-    root = args.root.resolve()
+    try:
+        root = args.root.resolve()
+    except (OSError, RuntimeError) as error:
+        parser.error(f"cannot resolve --root {args.root} (symlink loop?): {error}")
     ratchet_path = args.ratchet if args.ratchet is not None else (root / "scripts" / "comment-ratchet.json")
-    results = scan_repo(root)
-
-    if args.estimate:
-        return run_estimate(results)
-    if args.update_ratchet:
-        return run_update_ratchet(results, ratchet_path, args.allow_increase)
-    return run_check(results, ratchet_path, args.strict_ratchet)
+    try:
+        if not args.estimate:
+            _ratchet_location(root, ratchet_path)
+        results = scan_repo(root)
+        if args.estimate:
+            return run_estimate(results)
+        if args.update_ratchet:
+            return run_update_ratchet(results, ratchet_path, args.allow_increase, root)
+        return run_check(results, ratchet_path, args.strict_ratchet, root)
+    except (OSError, ValueError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

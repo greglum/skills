@@ -52,8 +52,10 @@ run add `--start-tracking` to the collector only. `find_escapes.py` also takes `
 
 Read both `coverage` blocks first. Exit 1 from either script or `retro_state.py` is a fatal
 failure (such as a non-git repository, invalid `--ref`, or missing Python 3.10+); stop the run and
-report the blocker without creating or advancing tracking state. Exit 2 means an evidence gap;
-report every `gaps` and `limits` entry. Keep "no reviews exist" apart from "reviews were
+report the blocker without creating or advancing tracking state. Exit 2 means either a CLI usage
+error (invalid flags or bounds, printed to stderr without a JSON `coverage` payload, which halts as a
+failure) or an evidence gap (JSON output with `coverage.gaps` and `limits`). Report every `gaps`
+and `limits` entry. Keep "no reviews exist" apart from "reviews were
 unavailable". The local ref may be stale, so state how you checked freshness, or say you did not.
 Read files from `coverage.head` with `git show`, because the checkout may differ.
 
@@ -142,7 +144,9 @@ test goes to the nearest test suite owner or `encode-correction` ("Remove the op
 owner", behavior test level; `tune-tests` audits, speeds, or prunes existing suites rather than
 authoring new tests), a gate, lane or mechanical rule goes to `encode-correction`, and a review
 rubric item, rig scenario or independent-review requirement names its owner file. Each
-recommendation needs the fields in [the ledger and report reference](references/ledger.md); for this
+`encode-correction` handoff needs `source revision`, `finding ID`, `verified incidents`,
+`target owner`, and `unresolved limits`; all recommendations also need the fields in
+[the ledger and report reference](references/ledger.md); for this
 skill the invariant is "<layer> catches <defect class>". A `candidate` may name a possible fix,
 marked unproven.
 

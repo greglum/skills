@@ -1,7 +1,7 @@
 ---
 name: content-marketing
 description: Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. Not for post drafts (distribution-draft), films (motion-film), thumbnails (thumbnail-production), clip cuts (repurpose-long-video), or peer research (social-research).
-compatibility: The bundled offline builder needs Python 3.10 or newer and no third-party packages. Public-source checks need browsing; analytics need authorized exports. Thumbnails use optional thumbnail-production; without it, mark cover art unrun. Missing evidence or destinations stay blocked. No account or paid API is required.
+compatibility: The bundled offline builder needs Python 3.10 or newer and no third-party packages. Public-source checks need browsing; analytics need authorized exports. Optional companions thumbnail-production (mark cover art unrun if absent) and deslop (manual plain-language review if absent) are not required. Missing evidence or destinations stay blocked. No account or paid API is required.
 ---
 
 # Content marketing

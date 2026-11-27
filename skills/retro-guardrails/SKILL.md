@@ -52,7 +52,9 @@ tracked run.
 Read `coverage` first and report `gaps` and `limits`. Exit 1 from `collect_history.py` or
 `retro_state.py` is a hard failure (such as a non-git directory, invalid ref, or missing Python
 3.10+); stop the run and report the exact error without writing ledger or marker state. Exit 2 means
-an evidence gap. Keep "no reviews exist" apart from "reviews were unavailable". The local ref may be
+either a CLI usage error (invalid flags or bounds, printed to stderr without a JSON `coverage`
+payload, which stops the run as a failure) or an evidence gap (JSON output with `coverage.gaps`).
+Keep "no reviews exist" apart from "reviews were unavailable". The local ref may be
 stale, so state how you checked freshness, or say you did not. Read later files from
 `coverage.head` with `git show`, because the checkout may differ.
 

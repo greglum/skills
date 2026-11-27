@@ -1,6 +1,6 @@
 interface:
   display_name: "Retro: Guardrails"
-  short_description: "Turn recent repository history into proven, durable controls"
+  short_description: "Report recurring repo mistakes and needed controls without editing"
   default_prompt: "Use $retro-guardrails on this repository in report mode, using the last processed commit or the last 30 days."
 policy:
   allow_implicit_invocation: true

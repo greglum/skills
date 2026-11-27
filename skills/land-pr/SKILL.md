@@ -1,6 +1,6 @@
 ---
 name: land-pr
-description: "Take branch work (or authorized in-scope dirty branch paths) to merged: resolve or open its PR, review against standards and spec, apply revisions, re-review, run gates, and merge per repo policy. Requires explicit ship/merge authority. Not for commit/push only (acp), PR creation only (create-pr), read-only PR review (review-pr), reassessing old PRs (continue-pr), CI/review watching (monitor-pr), or stack ordering (plan-pr-stack)."
+description: "Take branch work (or authorized in-scope dirty branch paths) to merged: resolve or open its PR, review against standards and spec, apply revisions, re-review, run gates, and merge per repo policy. Invoke explicitly with /land-pr or $land-pr; requires explicit ship/merge authority. Not for commit/push only (acp), PR creation only (create-pr), read-only PR review (review-pr), cross-worktree dirty-work recovery (land-dirty-work), reassessing old PRs (continue-pr), CI/review watching (monitor-pr), or stack ordering (plan-pr-stack)."
 compatibility: Requires Git, source access, the repository's verification gates, and the GitHub CLI (gh) or an equivalent PR client for remote PR operations. Independent subagents are preferred for fresh re-review; without them, run a fresh self-review from the revised diff. Pushing, creating PRs, and merging require explicit user authorization.
 disable-model-invocation: true
 ---
@@ -32,7 +32,7 @@ Handle a dirty worktree by scope, never by `git stash` (stash is shared across w
 - If the branch already has commits (`git rev-list --count <base>..HEAD > 0`), dirty paths inside `<base>...HEAD` belong to this branch; when authorized, stage them explicitly (never `git add -A`) and commit cleanly. Stop and ask about dirty paths outside the branch surface.
 - If the branch has no commits yet, verify the dirty paths form one coherent change before committing when authorized; stop and ask if they span unrelated work.
 
-Resolve the PR with `gh pr list --head <branch> --state all --json number,title,baseRefName,headRefName,state,isDraft,url,body`:
+Resolve the PR after re-verifying both remote base and head revisions against local state with `gh pr list --head <branch> --state all --json number,title,baseRefName,baseRefOid,headRefName,headRefOid,state,isDraft,url,body`:
 - One open, non-draft PR: adopt it and, when authorized, push with a plain `git push` so remote and local heads match.
 - Empty list (`[]`): when authorized, push and open the PR with `gh pr create` using a clear title and summary linked to the issue or spec. In read-only mode, review `<base>...HEAD` and return the `gh pr create` command.
 - Draft PR, multiple open PRs, closed/merged PR, or any `gh` error: stop and report the exact state or error.

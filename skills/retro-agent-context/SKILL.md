@@ -51,8 +51,10 @@ python3 -B scripts/collect_history.py --repo <repo> --days 30 --start-tracking -
 Use the first for a tracked run, the second for a requested window, and the third only for the first
 tracked run. Exit 1 from `retro_state.py` or `collect_history.py` (such as a non-git repository,
 invalid `--ref`, or missing Python 3.10+) halts the dependent step; report the failure and unrun
-checks without writing ledger or marker state. Exit 2 means an evidence gap, not a failure. Report
-`coverage.gaps` and `limits`, and say whether you checked that the local ref is fresh. Keep "no
+checks without writing ledger or marker state. Exit 2 means either a CLI usage error (invalid flags
+or bounds, printed to stderr without a JSON `coverage` payload, which halts as a failure) or an
+evidence gap (JSON output with `coverage.gaps` and `limits`, not a failure). Report `coverage.gaps`
+and `limits`, and say whether you checked that the local ref is fresh. Keep "no
 reviews exist" apart from "reviews were unavailable". If the sandbox blocks `gh`, say so; findings
 then cap at `candidate`. Deliver the git-only report before asking for wider access, because a
 denied request can end a non-interactive run. The same holds for harness configuration outside the
@@ -77,20 +79,24 @@ Done when coverage is recorded and each context correction has a reference and a
 python3 -B scripts/context_inventory.py --repo <repo> --ref <coverage.head> --output <temp-file>
 ```
 
-The script reads blobs at the ref, never the working tree, and prints counts and paths only. Exit 1
-from `context_inventory.py` (such as an invalid `--ref`, non-positive `--codex-max-bytes`, or
-`git check-ignore` error) halts this step; report the failure and unrun checks without writing
-tracking state. Pass `--codex-max-bytes` when the user's Codex configuration sets
+The script reads blobs at the ref, never the working tree, and prints counts and paths only.
+Runtime failures (`Exit 1`, such as an invalid `--ref` or `git check-ignore` error) and CLI usage
+errors (`Exit 2` from `argparse`, such as negative `--codex-max-bytes` or out-of-range `--near`)
+both halt this step; report the failure and unrun checks without writing tracking state. Pass
+`--codex-max-bytes` when the user's Codex configuration sets
 `project_doc_max_bytes`, and `--fallback <name>` for each `project_doc_fallback_filenames` entry;
-otherwise it uses the repository's `.codex/config.toml` or the documented default. Then look for a
+otherwise it reads both from the repository's `.codex/config.toml` (unconfirmed until the user
+confirms trust) or uses the documented default. It also reports `missing_commands` (make targets and
+`npm|pnpm|yarn run` scripts that instruction files name but the Makefile or package.json at the ref
+lacks) and `antigravity_rules` (workspace rule files measured after include expansion); both are
+static checks that run nothing. Then look for a
 repository-owned budget: a context or size check among `controls.control_files`, its limits and any
 exemption list. Read it at the head with `git show`; do not run it.
 
 Read [signals](references/signals.md) for how to read each field, its false positives and the
 cited harness limits.
 
-Done when every chain near or over a limit, every missing path, the skill size spread, any budget
-exemptions and the code index state are listed, each labeled measured or unconfirmed.
+Done when every chain near or over a limit, every missing path, broken repo skill link (`skills.broken_links`), or missing command, the skill size spread, any budget exemptions and the code index state are listed, each labeled measured or unconfirmed.
 
 ## 4. Reconcile earlier findings
 
@@ -129,10 +135,13 @@ that fits:
 1. Delete or shorten a line the code, a manifest or a gate already states.
 2. Move area-only or rarely needed detail behind a pointer or into a nested file the harness loads
    there.
-3. Turn a prose rule that keeps being broken into a check: hand it to encode-correction, or to
-   retro-guardrails when the evidence is still a defect pattern rather than a decided rule.
-4. Fix stale claims, commands or paths: hand them to docs-sync with the files and claims.
-5. Restructure the instruction layout or skill set: hand it to agent-readiness with the measures.
+3. Turn a prose rule that keeps being broken into a check: hand it to `encode-correction` (with
+   `source revision`, `finding ID`, `verified incidents`, `target owner`, and `unresolved limits`),
+   or to `retro-guardrails` when the evidence is still a defect pattern rather than a decided rule.
+4. Fix stale claims, commands or paths: hand them to `docs-sync` (with `files`, `stale claim
+   class`, `coverage.head`, and `unresolved items`).
+5. Restructure the instruction layout or skill set: hand it to `agent-readiness` (with `files`,
+   `stale claim class`, `coverage.head`, instruction budgets and measures, and `candidate owners`).
 
 Each recommendation names the owner, the incidents or measure, the expected size change, one good
 line or file to protect, and how the next run will judge it. This step owns these

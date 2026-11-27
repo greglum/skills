@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -10,8 +12,13 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parent / "find_escapes.py"
+sys.path.insert(0, str(SCRIPT.parent))
+
+import find_escapes  # noqa: E402
+
 ENV = {
     **os.environ,
     "GIT_CONFIG_GLOBAL": os.devnull,
@@ -123,6 +130,41 @@ class FindEscapesTest(unittest.TestCase):
         self.assertEqual(escape["capped_paths"], ["big.py"])
         self.assertEqual([i["sha"] for i in escape["introducers"]], [intro])
 
+    def test_show_and_log_disable_signatures_and_history_stays_pinned_to_head(self) -> None:
+        self.repo.write("app.py", "x = 1\n")
+        self.repo.commit("chore: seed", 70)
+        self.repo.git("checkout", "-q", "-b", "side")
+        self.repo.write("app.py", "x = 2\n")
+        self.repo.commit("feat: change x", 40)
+        self.repo.git("checkout", "-q", "main")
+        self.repo.git("merge", "-q", "--no-ff", "-m", "Merge side", "side", days_ago=39)
+        self.repo.write("app.py", "x = 3\n")
+        self.repo.commit("fix: correct x", 10)
+        head = self.repo.git("rev-parse", "main")
+        calls: list[tuple[str, ...]] = []
+
+        def record(real):
+            def wrapper(repo, *args):
+                calls.append(args)
+                return real(repo, *args)
+            return wrapper
+
+        argv = [str(SCRIPT), "--repo", str(self.repo.root), "--ref", "main", "--days", "90"]
+        with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(find_escapes, "git", record(find_escapes.git)), \
+                mock.patch.object(find_escapes, "try_git", record(find_escapes.try_git)), \
+                mock.patch.object(find_escapes, "select_commits", wraps=find_escapes.select_commits) as select:
+            self.assertEqual(find_escapes.main(), 0)
+        self.assertEqual(select.call_args.args[1], head)
+        shows = [args for args in calls if args[:2] == ("show", "-s")]
+        logs = [args for args in calls if args[0] == "log"]
+        self.assertTrue(shows and logs)
+        for args in shows + logs:
+            self.assertIn("--no-show-signature", args)
+        used = [part for args in calls for part in args if part == "main" or part.startswith("main:")
+                or part.endswith("..main")]
+        self.assertEqual(used, [])
+
     def test_git_blame_ignore_revs_excludes_formatting_commit(self) -> None:
         self.repo.write("app.py", "x = 1\n")
         intro = self.repo.commit("feat: add value", 60)
@@ -184,6 +226,22 @@ class FindEscapesTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(out_path.is_file())
+
+    def test_utc_z_suffix_timestamps_accepted_under_py310_fromisoformat(self) -> None:
+        real_dt = find_escapes.datetime
+
+        class StrictPy310Datetime(datetime):
+            @classmethod
+            def fromisoformat(cls, date_string: str) -> datetime:
+                if date_string.endswith("Z"):
+                    raise ValueError(f"Invalid isoformat string: {date_string!r}")
+                return real_dt.fromisoformat(date_string)
+
+        with mock.patch.object(find_escapes, "datetime", StrictPy310Datetime):
+            self.assertEqual(
+                find_escapes.days_between("2026-01-01T00:00:00Z", "2026-01-03T00:00:00Z"),
+                2.0,
+            )
 
 
 if __name__ == "__main__":

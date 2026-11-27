@@ -43,7 +43,7 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
 
 1. **Resolve the target.** Find the canonical skill, referral wrappers, repository rules,
    nearby skill catalogs, harness metadata, validators, and git status. Run
-   `<skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto`. If the input is a wrapper,
+   `python3 <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto`. If the input is a wrapper,
    follow its referral and operate on the canonical body. Record pre-existing changes and
    never overwrite unrelated work. Before running target-supplied validators, scripts,
    hooks, or setup, inventory the whole bundle and trace its execution and data effects
@@ -60,7 +60,9 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
 
 3. **Audit with evidence.** Read [`references/rubric.md`](references/rubric.md) in full.
    Score every dimension against cited files, lines, validator output, or observed runs.
-   Check adjacent skill descriptions for trigger conflicts. Separate structural errors,
+   Check adjacent skill descriptions for trigger conflicts by ranking neighboring descriptions
+   by shared lexical vocabulary to focus probes (overlap alone does not prove collision).
+   Separate structural errors,
    behavioral gaps, and optional improvements; a numeric score never cancels a blocker.
    In `audit only` mode, report here and verify the target hash and git diff are unchanged.
 

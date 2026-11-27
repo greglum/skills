@@ -19,6 +19,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
+| [`client-parity`](../skills/client-parity/SKILL.md) | Audit and align dual client surfaces on search ranking, feature gates, shortcuts, async races, and refresh state. | Automatic |
 | [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit recurring cloud alerts, reconcile live spend and free-tier cliffs against IaC and docs, and check cross-cloud cost-bound parity. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
@@ -43,12 +44,14 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
 | [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
+| [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |
+| [`local-offload`](../skills/local-offload/SKILL.md) | Offload logs, multi-file reads, diffs, PR dumps, and UI captures to disk-first local model MCP tools cleanly. | Automatic |
 | [`loop-engineering`](../skills/loop-engineering/SKILL.md) | Run bounded improve, review, and verify iterations against fixed acceptance conditions. | Automatic |
 | [`map-data-source`](../skills/map-data-source/SKILL.md) | Survey unfamiliar files or a SQLite database, prove grain and keys, score joins, and write an evidence-backed data dictionary. | Automatic |
 | [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch PR events and independently assess CI, reviews, and readiness. | Automatic |

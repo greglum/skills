@@ -1,6 +1,6 @@
 ---
 name: guided-review
-description: Create a human reading guide or code tour for a PR or large agent-generated diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews (review-pr, review-pending-changes), or recovering inherited PRs (continue-pr).
+description: Create a human reading guide or code tour for a PR or large agent-generated diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews (review-pr, review-pending-changes, review-recent-commits), unchanged source (review-source), or recovering PRs (continue-pr).
 compatibility: Git and access to the selected source snapshots, or a supplied patch with its context. GitHub CLI or equivalent APIs are optional. Produces Markdown with source links; requires no package installation, app connection, or new model provider.
 ---
 
@@ -53,8 +53,10 @@ only a short report. A supplied patch without its source context yields a partia
 
 Inventory the entire diff with change status, rename detection, and file modes. Read the
 complete patch in bounded batches. Trace each behavior through the responsible owners,
-unchanged callers, contracts, tests, and documentation needed to explain it. A PR summary
-or syntax-aware diff is a lead, not the source of truth.
+unchanged callers, callees, contracts, tests, and documentation needed to explain it. A PR
+summary or syntax-aware diff is a lead, not the source of truth. Compare the PR description
+and linked issues against the actual diff and observed check results: list claims the diff
+does not deliver and material changes omitted from the description in a separate mismatch note.
 
 Assign every changed path and hunk to a conceptual chapter or an explicit unresolved
 entry. Include deletions, old/new rename paths, binary files, generated outputs,

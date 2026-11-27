@@ -88,7 +88,7 @@ def main():
         inputs = [identity(path) for path in media]
         output = args.output.resolve()
         output.mkdir(parents=True, exist_ok=False)
-    except (OSError, ValueError, OverflowError) as error:
+    except (OSError, RuntimeError, ValueError, OverflowError) as error:
         print(json.dumps(dict(status="UNAVAILABLE", error=str(error))))
         return 2
 

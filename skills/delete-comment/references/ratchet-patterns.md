@@ -13,7 +13,7 @@ reaches zero.
 
 ## 1. Universal multi-language ratchet (bundled script)
 
-Once the bundled `comment_audit.py`, `scanners.py`, `c_like_scanners.py`, and
+Once the bundled `comment_audit.py`, `audit_paths.py`, `scanners.py`, `c_like_scanners.py`, and
 `structured_scanners.py` runner and `.comment-ratchet.json` are authorized and initialized per the
 ratchet section in `SKILL.md`, run the check in CI or locally:
 

@@ -49,6 +49,15 @@ class ScanError(Exception):
     """Raised when a source file cannot be read or parsed."""
 
 
+def split_lf_lines(text: str) -> list[str]:
+    """Split on LF only, so line indexes match the scanners' newline counting."""
+    if not text:
+        return []
+    if text.endswith("\n"):
+        text = text[:-1]
+    return [line[:-1] if line.endswith("\r") else line for line in text.split("\n")]
+
+
 def is_directive(body: str) -> bool:
     """Return True when stripped comment body starts with a recognized tool directive."""
     lowered = body.lstrip().lower()
@@ -102,7 +111,7 @@ def detect_language(path: Path, first_line: str) -> str | None:
 def scan_python(rel_path: str, text: str) -> list[CommentHit]:
     """Extract Python comments with tokenize so docstrings and strings stay exempt."""
     hits: list[CommentHit] = []
-    lines = text.splitlines()
+    lines = split_lf_lines(text)
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", SyntaxWarning)
@@ -216,21 +225,52 @@ def _consume_heredocs(
     return i, line, line_start
 
 
+SH_BOUNDARY_CHARS = " \t\r\n;|&()<>"
+SH_LITERAL_HASH_SCOPES = ("param", "arith", "arith_p")
+SH_EXPANSION_SCOPES = (*SH_LITERAL_HASH_SCOPES, "arith_d")
+SH_CASE_SCOPES = ("cmd", "cmd_p", "case")
+SH_KEYWORD_LEADS = ("then", "do", "else", "!", "{")
+
+
+def _sh_keyword(text: str, i: int) -> str:
+    """Return case or esac when that reserved word starts a command at i, else an empty string."""
+    word = text[i : i + 4]
+    if word not in ("case", "esac") or (i + 4 < len(text) and text[i + 4] not in SH_BOUNDARY_CHARS):
+        return ""
+    j = i
+    while j > 0 and (text[j - 1] in " \t" or text[max(j - 2, 0) : j] == "\\\n"):
+        j -= 2 if text[j - 1] == "\n" else 1
+    if j == 0 or text[j - 1] in "(;|&\n":
+        return word
+    k = j
+    while k > 0 and text[k - 1] not in SH_BOUNDARY_CHARS:
+        k -= 1
+    return word if text[k:j] in SH_KEYWORD_LEADS else ""
+
+
 def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
-    """Scan shell scripts for # comments outside quotes, heredocs, and parameter expansions."""
+    """Scan shell scripts for # comments outside quotes, heredocs, and expansions.
+
+    Double quotes live on the scope stack so ${...} and $(...) nest inside them.
+    A bare (( stays arithmetic until a lone ) or a word-boundary # shows it was a
+    nested subshell. A # right after the ) of $(...) or $((...)) stays in the word,
+    as does a # after an escaped character or a continuation that joins a word.
+    Inside $(...), case ... esac is a scope so pattern ) does not close the command.
+    """
     hits: list[CommentHit] = []
-    lines = text.splitlines()
-    n, i, line, line_start, state = len(text), 0, 1, 0, "normal"
+    lines = split_lf_lines(text)
+    n, i, line, line_start, state, closed_at = len(text), 0, 1, 0, "normal", -1
     heredoc_queue: list[tuple[str, bool]] = []
     scopes: list[str] = []
 
     while i < n:
         ch = text[i]
+        top = scopes[-1] if scopes else ""
         if ch == "\n":
             line += 1
             line_start = i + 1
             i += 1
-            if state == "normal" and heredoc_queue:
+            if state == "normal" and top != "dq" and heredoc_queue:
                 i, line, line_start = _consume_heredocs(text, i, line, heredoc_queue)
                 heredoc_queue.clear()
             continue
@@ -239,111 +279,126 @@ def scan_shell(rel_path: str, text: str) -> list[CommentHit]:
                 state = "normal"
             i += 1
             continue
-        if state in ("ansi", "double"):
-            if ch == "\\" and i + 1 < n:
-                if text[i + 1] == "\n":
-                    line += 1
-                    line_start = i + 2
-                i += 2
-                continue
-            if (state == "ansi" and ch == "'") or (state == "double" and ch == '"'):
-                state = "normal"
-            i += 1
-            continue
         if ch == "\\" and i + 1 < n:
+            glued = text[i + 1] != "\n" or closed_at == i or (i > 0 and text[i - 1] not in SH_BOUNDARY_CHARS)
             if text[i + 1] == "\n":
                 line += 1
                 line_start = i + 2
             i += 2
+            closed_at = i if glued else -1
             continue
-        if text[i : i + 3] == "$((":
-            scopes.append("arith")
-            i += 3
-            continue
-        if text[i : i + 2] == "$(":
-            scopes.append("cmd")
-            i += 2
-            continue
-        if text[i : i + 2] == "${":
-            scopes.append("param")
-            i += 2
-            continue
-        if ch == "{" and scopes and scopes[-1] in ("param", "param_b"):
-            scopes.append("param_b")
+        if state == "ansi":
+            if ch == "'":
+                state = "normal"
             i += 1
             continue
-        if ch == "}" and scopes and scopes[-1] in ("param", "param_b"):
+        if text[i : i + 3] == "$((" or (text[i : i + 2] == "((" and top != "dq" and not top.startswith("arith")):
+            scopes.append("arith" if ch == "$" else "arith_d")
+            i += 3 if ch == "$" else 2
+            continue
+        if text[i : i + 2] in ("$(", "${"):
+            scopes.append("cmd" if text[i + 1] == "(" else "param")
+            i += 2
+            continue
+        if top == "dq":
+            if ch == '"':
+                scopes.pop()
+            i += 1
+            continue
+        if ch == "}" and top == "param":
             scopes.pop()
             i += 1
             continue
-        if ch == "(" and scopes and scopes[-1] in ("arith", "arith_p", "cmd", "cmd_p"):
-            scopes.append("arith_p" if scopes[-1].startswith("arith") else "cmd_p")
+        keyword = _sh_keyword(text, i) if top in SH_CASE_SCOPES and ch in "ce" else ""
+        if keyword == "case":
+            scopes.append("case")
+            i += 4
+            continue
+        if keyword == "esac" and top == "case":
+            scopes.pop()
+            i += 4
+            continue
+        if ch == "(" and top in ("arith", "arith_d", "arith_p", "cmd", "cmd_p"):
+            scopes.append("arith_p" if top.startswith("arith") else "cmd_p")
             i += 1
             continue
-        if ch == ")" and scopes:
-            if scopes[-1] == "arith" and text[i : i + 2] == "))":
+        if ch == ")" and top in ("arith", "arith_d"):
+            if text[i : i + 2] == "))":
                 scopes.pop()
                 i += 2
+                closed_at = i if top == "arith" else -1
                 continue
-            if scopes[-1] in ("arith_p", "cmd", "cmd_p"):
+            if top == "arith":
+                scopes[-1] = "cmd"
+            else:
                 scopes.pop()
+            i += 1
+            continue
+        if ch == ")" and top in ("arith_p", "cmd", "cmd_p"):
+            scopes.pop()
+            i += 1
+            closed_at = i if top == "cmd" else -1
+            continue
+        if text[i : i + 2] == "$'" or ch in ("'", '"'):
+            if ch != '"' and top == "param" and [s for s in scopes if s != "param"][-1:] == ["dq"]:
                 i += 1
-                continue
-        if text[i : i + 2] == "$'":
-            state = "ansi"
-            i += 2
-            continue
-        if ch == "'":
-            state = "single"
-            i += 1
-            continue
-        if ch == '"':
-            state = "double"
-            i += 1
+            elif ch == '"':
+                scopes.append("dq")
+                i += 1
+            else:
+                state = "ansi" if ch == "$" else "single"
+                i += 2 if ch == "$" else 1
             continue
         if text[i : i + 3] == "<<<":
             i += 3
             continue
-        if text[i : i + 2] == "<<" and not (scopes and scopes[-1] in ("param", "param_b", "arith", "arith_p")):
+        if text[i : i + 2] == "<<" and top not in SH_EXPANSION_SCOPES:
             parsed = _parse_heredoc_delimiter(text, i + 2)
             if parsed is not None:
                 delim, strip_tabs, next_i = parsed
                 heredoc_queue.append((delim, strip_tabs))
+                joined = text.count("\n", i, next_i)
+                if joined:
+                    line += joined
+                    line_start = text.rfind("\n", i, next_i) + 1
                 i = next_i
                 continue
             i += 2
             continue
-        if ch == "#" and not (scopes and scopes[-1] in ("param", "param_b", "arith", "arith_p")):
-            prev = text[i - 1] if i > 0 else "\n"
-            is_param = text[max(0, i - 1) : i + 1] == "$#" or text[max(0, i - 2) : i + 1] == "${#"
-            if (i == 0 or prev in " \t\r\n;|&(){}") and not is_param:
-                col = i - line_start
-                end_idx = text.find("\n", i)
-                end_idx = n if end_idx == -1 else end_idx
-                raw = text[i:end_idx]
-                shebang = line == 1 and col == 0 and raw.startswith("#!")
-                before = lines[line - 1][:col] if line - 1 < len(lines) else ""
-                inline = bool(before.strip())
-                hits.append(
-                    CommentHit(
-                        file=rel_path,
-                        line=line,
-                        end_line=line,
-                        col=col,
-                        kind="line",
-                        inline=inline,
-                        standalone_lines=0 if inline else 1,
-                        text=raw,
-                        exempted=shebang or is_directive(raw[1:]),
-                    )
+        prev = text[i - 1] if i > 0 else "\n"
+        if ch == "#" and top not in SH_LITERAL_HASH_SCOPES and prev in SH_BOUNDARY_CHARS and closed_at != i:
+            if top == "arith_d":
+                scopes.pop()
+            col = i - line_start
+            end_idx = text.find("\n", i)
+            end_idx = n if end_idx == -1 else end_idx
+            raw = text[i:end_idx]
+            shebang = line == 1 and col == 0 and raw.startswith("#!")
+            before = lines[line - 1][:col] if line - 1 < len(lines) else ""
+            inline = bool(before.strip())
+            hits.append(
+                CommentHit(
+                    file=rel_path,
+                    line=line,
+                    end_line=line,
+                    col=col,
+                    kind="line",
+                    inline=inline,
+                    standalone_lines=0 if inline else 1,
+                    text=raw,
+                    exempted=shebang or is_directive(raw[1:]),
                 )
-                i = end_idx
-                continue
+            )
+            i = end_idx
+            continue
         i += 1
     return hits
 
 
 def _block_metrics(lines: list[str], sl: int, sc: int, el: int, ec: int) -> tuple[bool, int]:
+    if el > len(lines):
+        el = len(lines)
+        ec = len(lines[-1]) if lines else 0
     before = bool((lines[sl - 1][:sc] if sl - 1 < len(lines) else "").strip())
     after = bool((lines[el - 1][ec:] if el - 1 < len(lines) else "").strip())
     inline = before or after
@@ -396,7 +451,8 @@ def scan_file(path: Path, rel_path: str) -> list[CommentHit]:
     if b"\x00" in raw_bytes[:8192]:
         return []
     text = raw_bytes.decode("utf-8", errors="replace")
-    first_line = text.splitlines()[0] if text else ""
+    lines = split_lf_lines(text)
+    first_line = lines[0] if lines else ""
     lang = detect_language(path, first_line)
     if lang is None:
         return []

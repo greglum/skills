@@ -14,6 +14,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comment_audit
 import scanners
 
+SHELL_VECTORS = (
+    ("nested dq default", 'x="${y:-"a # b"}" # c\n', ["# c"]),
+    ("nested dq alternate", 'x="${y:+" # z"}" # c\n', ["# c"]),
+    ("nested dq command", 'x="$(echo "a # b")" # c\n', ["# c"]),
+    ("apostrophe in dq param", "x=\"${1:?can't be empty}\" # c\n# d\n", ["# c", "# d"]),
+    ("apostrophe in nested dq param", "x=\"${a:-${b:-can't}}\" # c\n# d\n", ["# c", "# d"]),
+    ("hash after param", "u=${base}#anchor # c\n", ["# c"]),
+    ("hash after command", "y=$(date)#tag # c\n", ["# c"]),
+    ("hash after arithmetic", "z=$((1 + 2))#n # c\n", ["# c"]),
+    ("hash after brace", "echo {#d # c\n", ["# c"]),
+    ("hash after subshell", "(echo a)# c\n", ["# c"]),
+    ("nested subshell comment", "((echo ok # real comment\n))\n# d\n", ["# real comment", "# d"]),
+    ("arithmetic shift", "(( w <<= 1 )) # c\n", ["# c"]),
+    ("multi-line arithmetic shift", "(( x = 1 <<\n 2 )) # c\n", ["# c"]),
+    ("bare subshell pipe", "((echo a) | cat) # c\n", ["# c"]),
+    ("command subshell pipe", "x=$((echo a) | cat) # c\n# d\n", ["# c", "# d"]),
+    ("brace in pattern", "v=${var%%{*} # c\n# d\n", ["# c", "# d"]),
+    ("heredoc in dq command", 'x="$(cat <<EOF\n# body\nEOF\n)" # c\n', ["# c"]),
+    ("brace before shift", "val=${x:-{<<FAKE}}\n# c\n", ["# c"]),
+    ("escaped dq heredoc delimiter", 'cat <<"E\\"F"\n# body it\'s\nE"F\n# c\n', ["# c"]),
+    ("case pattern in command", "y=$(case $x in a) echo hi;; esac)#tag # c\n", ["# c"]),
+    ("case pattern in dq command", 'x="$(case $y in a) echo \'"\';; esac)"\n# real\n', ["# real"]),
+    ("case as argument", 'x="$(echo case)" # c\n# d\n', ["# c", "# d"]),
+    ("case as continued argument", 'x="$(echo \\\ncase)" # c\n# d\n', ["# c", "# d"]),
+    ("escaped space before hash", "echo a\\ #no\n", []),
+    ("continuation before hash", "echo a\\\n#no\n", []),
+)
+
 
 class ScannerTests(unittest.TestCase):
     def test_python_exempts_docstrings_shebang_directives_and_strings(self) -> None:
@@ -180,6 +208,16 @@ class ScannerTests(unittest.TestCase):
         multi = "cmd <<EOF1 <<EOF2\n# in 1\nEOF1\n# in 2\nEOF2\n# after\n"
         multi_active = [h for h in scanners.scan_shell("multi.sh", multi) if not h.exempted]
         self.assertEqual([(h.line, h.inline, h.text) for h in multi_active], [(6, False, "# after")])
+
+        joined = "cat <<E\\\nOF\nbody\nEOF\n  # after\n"
+        joined_active = [h for h in scanners.scan_shell("joined.sh", joined) if not h.exempted]
+        self.assertEqual([(h.line, h.col, h.text) for h in joined_active], [(5, 2, "# after")])
+
+    def test_shell_expansion_boundary_and_subshell_vectors(self) -> None:
+        for label, source, expected in SHELL_VECTORS:
+            with self.subTest(label=label):
+                hits = scanners.scan_shell("vector.sh", source)
+                self.assertEqual([h.text for h in hits if not h.exempted], expected)
 
     def test_shell_heredoc_comment_audit_integration(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

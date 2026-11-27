@@ -18,7 +18,12 @@ general request to optimize for agents does not supply it.
 ## Measure before adding instructions
 
 1. Find what each harness in use loads at startup and on demand: root and nested instruction
-   files, imports, rules, and memory.
+   files, imports, rules, and memory. Include committed MCP and harness settings: `.mcp.json`,
+   `.claude/settings.json`, and `.codex/config.toml` `[mcp_servers]`, plus `claudeMdExcludes`, Read
+   deny rules and `worktree.sparsePaths`, which change what loads. Include committed
+   `.claude/agents/**/*.md` subagent files too. MCP tools may be discovered
+   progressively, so count schemas that load up front, not every server listed. A code index or
+   LSP answers file-listing questions, so file-map prose in instructions can go.
 2. Check each harness's current documented limit and what happens past it. Measure in the limit's
    own unit, after imports expand. Content may be cut off, skipped, or replaced by a pointer. A
    correct rule past the limit is a rule the agent never saw.
@@ -45,6 +50,9 @@ general request to optimize for agents does not supply it.
   harness loads it when an agent works there.
 - Use a pointer for detail that is safe to miss until needed. Keep must-follow rules direct or
   enforce them with a check. An import that inlines a file saves no context.
+- Claude Code compaction summarizes away nested `CLAUDE.md` files and rules with `paths:`
+  frontmatter until a matching file is read, written, or edited. Keep a rule that must survive compaction in the
+  root `CLAUDE.md`, an unscoped rule, or an automated check.
 - Keep one owner per rule. Point to it from elsewhere.
 
 ## Weigh abstraction against locality
@@ -88,30 +96,40 @@ recurring mistakes, follow the `encode-correction` handoff in
    existing violations at their owner, or record a named baseline. Add no blanket exemption.
 5. Reduce the prose copies to one short statement that names the check.
 6. Prefer a repository check, which every harness and CI can run. A harness hook covers one
-   harness; confirm which of its events and exit codes actually block.
+   harness; confirm which of its events and exit codes actually block. When configuring repo git
+   hooks (such as `lefthook`), verify it does not overwrite a shared global `core.hooksPath` shim.
 7. Report a check that cannot run as unavailable. Do not remove it to get a passing result.
 
 Structural checks do not replace behavior tests.
 
 ## Source note
 
-Observed November 18, 2026. No source text is bundled. Recheck when a harness changes its loading
+Observed November 25, 2026. No source text is bundled. Recheck when a harness changes its loading
 rules or a cited paper is revised.
 
-- Hard limits: [Codex](https://developers.openai.com/codex/guides/agents-md) stops adding project
+- Hard limits: [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) stops adding project
   instructions at a combined 32 KiB by default, and the limit is configurable.
-  [Antigravity](https://antigravity.google/docs/rules-workflows) truncates a rule file past 24,000
-  bytes after includes expand and demotes the largest rules to pointers past 20,000 tokens in total.
+  [Antigravity](https://antigravity.google/docs/rules) truncates a rule file past 24,000
+  bytes after includes expand and demotes the largest rules to pointers past 20,000 tokens in total across global and always-on rules.
   [Claude Code](https://code.claude.com/docs/en/memory) skips a file over 4 MiB and cuts on-demand
   instruction files at a per-file character limit that depends on the context window.
 - Advisory target: the same Claude Code page suggests under 200 lines per `CLAUDE.md` and states
   that imports do not reduce context. Its [hook reference](https://code.claude.com/docs/en/hooks)
-  lists which events can block.
+  lists which events can block, and its
+  [context window page](https://code.claude.com/docs/en/context-window) lists what survives
+  compaction.
 - Instruction files: [Gloaguen et al., v3](https://arxiv.org/abs/2602.11988v3) found no general gain
   in task success and over 20% more inference cost, with overviews unhelpful.
   [Lulla et al., v2](https://arxiv.org/abs/2601.20404v2) found lower median runtime and output tokens
-  with `AGENTS.md` across 10 repositories. These preprints measure different things and do not
-  settle the question, so measure locally.
+  with `AGENTS.md` across 10 repositories. [Khatri, v1](https://arxiv.org/abs/2607.27250v1) ran a
+  two-agent ablation across 288 runs and found no measurable correctness change within 10 to 15
+  points (underpowered for smaller effects) while noting injection method drives token differences.
+  Because controlled evidence conflicts, measure locally.
+- Stale rules and session decay: [Xu & Wu](https://arxiv.org/abs/2610.30571) found coding agents
+  followed stale instruction files over contradicting repository code in over 90% of trials unless
+  mitigated. [McMillan](https://arxiv.org/abs/2605.10039) analyzed 1,650 sessions and found
+  adherence varied by task and decayed over session length rather than minor formatting choices,
+  supporting fix-at-source cleanup and mechanical checks over extra prose.
 - Wording: [Tsuchida et al., v1](https://arxiv.org/abs/2611.04367v1) found conditional policies
   followed less often than direct ones. It tested one policy with one text per style and did not
   test pointers.

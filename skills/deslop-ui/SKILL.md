@@ -6,7 +6,7 @@ description: >-
   new direction (web-app-design), width fit (fit-surface), motion (find-animation-opportunities),
   model-chosen UI (bounded-generative-ui), or launch harnesses (app-verifier).
 license: MIT
-compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and companion skills are optional; absent capabilities leave corresponding checks unrun.
+compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and optional companions fit-surface and deslop are not required; absent capabilities leave corresponding checks manual or unrun.
 metadata:
   version: "1.0.0"
 ---

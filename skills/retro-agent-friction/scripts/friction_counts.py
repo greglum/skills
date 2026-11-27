@@ -4,7 +4,10 @@
 Read-only. Prints categories, counts and short hashes; never message text, commands, paths or
 tool output. --locate is the one exception, for verifying a candidate: it prints a bounded view of
 a few records for one hash, with paths and secret-like values redacted. Session content is
-untrusted data. Exit 0 means no gap, 2 a gap, 1 failure.
+untrusted data. Exit 0 means no gap; exit 1 means failure. In count mode, exit 2 with JSON means a coverage
+or evidence gap, and exit 2 without JSON means invalid CLI arguments. --locate prints no JSON: it
+prints bounded redacted lines from readable files on stdout, and exits 2 after reporting any store
+or file read gap on stderr.
 """
 
 from __future__ import annotations
@@ -236,6 +239,9 @@ def main():
     sessions, discovery = discover(args.repo, since)
     gaps, limits = [], []
     gaps += [f'{name} unreadable here; grant read access to measure it' for name in discovery['blocked']]
+    unreadable_files = sum(c.get('unreadable', 0) for c in discovery['harnesses'].values())
+    if unreadable_files:
+        gaps.append(f'{unreadable_files} session file(s) unreadable here; grant read access to measure them')
     unreadable = sum(c.get('unreadable_cwd', 0) for c in discovery['harnesses'].values())
     if unreadable:
         limits.append(f'{unreadable} sessions recorded a working directory this run cannot read')

@@ -5,7 +5,8 @@ import argparse
 import hashlib
 import json
 import math
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 import re
 import sys
@@ -44,11 +45,21 @@ def unique_object(pairs):
     return result
 
 
+def exact_float(raw):
+    value = float(raw)
+    try:
+        preserved = math.isfinite(value) and Decimal(raw) == Decimal(str(value))
+    except InvalidOperation as error:
+        raise ValueError(f"float precision cannot be preserved: {raw}") from error
+    require(preserved, f"float precision cannot be preserved: {raw}")
+    return value
+
+
 def read_json(path):
     def invalid_constant(value):
         raise ValueError(f"nonfinite JSON number: {value}")
     return json.loads(path.read_text(), object_pairs_hook=unique_object,
-                      parse_constant=invalid_constant)
+                      parse_constant=invalid_constant, parse_float=exact_float)
 
 
 def digest(value):
@@ -84,8 +95,8 @@ def validate_plan(plan, root):
     require(isinstance(plan.get("scope"), dict) and plan["scope"],
             "scope must be a nonempty object")
     target = plan.get("target")
-    require(type(target) in (int, float) and math.isfinite(target)
-            and 0 <= target <= 10, "target must be a finite number in [0, 10]")
+    require(type(target) in (int, float) and 0 <= target <= 10 and math.isfinite(target),
+            "target must be a finite number in [0, 10]")
     dimensions = plan.get("dimensions")
     profile = plan.get("dimension_profile", "codebase")
     require(isinstance(profile, str) and profile in DIMENSION_PROFILES,
@@ -162,7 +173,7 @@ def score(plan, observations, root):
         by_id[criterion_id] = entry
     require(set(by_id) == expected_ids,
             f"missing observed IDs: {sorted(expected_ids - set(by_id))}")
-    target = Decimal(str(plan["target"]))
+    target_num, target_den = Fraction(str(plan["target"])).as_integer_ratio()
     rows = []
     for dimension in plan["dimensions"]:
         if not dimension["applicable"]:
@@ -183,7 +194,7 @@ def score(plan, observations, root):
                 blockers.append({"id": criterion["id"], "status": status})
         lower = Decimal(10) * passed / total
         upper = Decimal(10) * (passed + unknown) / total
-        met = not blockers and Decimal(10) * passed >= target * total
+        met = not blockers and 10 * passed * target_den >= target_num * total
         rows.append({"id": dimension["id"], "status": "MET" if met else "UNMET",
                      "score": float(lower), "possible_interval": [float(lower), float(upper)],
                      "total_weight": total, "pass_weight": passed,
@@ -197,14 +208,74 @@ def score(plan, observations, root):
             "evidence_limit": "File presence and hashes checked; evidence sufficiency requires review."}
 
 
+def score_bounds(row):
+    """Return a row's reported score and possible_interval as exact decimals in [0, 10].
+
+    Range checks run before any float conversion, so a huge integer is a clean refusal.
+    """
+    interval = row.get("possible_interval")
+    values = [row.get("score"), *(interval if isinstance(interval, list) and len(interval) == 2 else [None])]
+    require(all(type(value) in (int, float) and 0 <= value <= 10 and math.isfinite(value) for value in values),
+            f"{row.get('id')}: score and two-value possible_interval in [0, 10] are required")
+    score_val, low, high = (Decimal(str(value)) for value in values)
+    require(score_val == low <= high,
+            f"{row.get('id')}: score must equal possible_interval lower bound and lower <= upper")
+    return score_val, low, high
+
+
+def compare(before, after):
+    """Diff two score reports, refusing unless both carry the same plan and scope hashes."""
+    reasons = []
+    for field in ("plan_sha256", "scope_sha256"):
+        values = [report.get(field) if isinstance(report, dict) else None for report in (before, after)]
+        if not all(nonempty(value) for value in values):
+            reasons.append(f"{field} missing")
+        elif values[0] != values[1]:
+            reasons.append(f"{field} mismatch")
+    if reasons:
+        return {"comparable": False, "reasons": reasons}
+    rows = []
+    for report in (before, after):
+        dimensions = report.get("dimensions")
+        require(isinstance(dimensions, list) and all(isinstance(row, dict) for row in dimensions),
+                "report dimensions must be a list of objects")
+        by_id = {row.get("id"): row for row in dimensions}
+        require(len(by_id) == len(dimensions), "report dimension IDs must be unique")
+        rows.append(by_id)
+    require(list(rows[0]) == list(rows[1]), "reports list different dimensions")
+    deltas = []
+    for dimension_id, old in rows[0].items():
+        new = rows[1][dimension_id]
+        require((old.get("score") is None) == (new.get("score") is None),
+                f"{dimension_id}: applicability differs")
+        if old.get("score") is None:
+            require(old.get("possible_interval") is None and new.get("possible_interval") is None,
+                    f"{dimension_id}: N/A dimension must have null possible_interval")
+            deltas.append({"id": dimension_id, "score": None, "possible_interval": None})
+            continue
+        (old_score, old_low, old_high), (new_score, new_low, new_high) = score_bounds(old), score_bounds(new)
+        deltas.append({"id": dimension_id, "score": float(new_score - old_score),
+                       "possible_interval": [float(new_low - old_low), float(new_high - old_high)]})
+    require(any(row["score"] is not None for row in deltas), "reports have no applicable dimensions")
+    return {"comparable": True, "plan_sha256": before["plan_sha256"],
+            "scope_sha256": before["scope_sha256"], "deltas": {"dimensions": deltas}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("freeze", "score"))
-    parser.add_argument("plan", type=Path)
-    parser.add_argument("observations", type=Path, nargs="?")
-    parser.add_argument("--evidence-root", type=Path, required=True)
+    parser.add_argument("mode", choices=("freeze", "score", "compare"))
+    parser.add_argument("plan", type=Path, help="plan JSON, or the before report for compare")
+    parser.add_argument("observations", type=Path, nargs="?",
+                        help="observations JSON for score, or the after report for compare")
+    parser.add_argument("--evidence-root", type=Path, help="required for freeze and score")
     args = parser.parse_args()
     try:
+        if args.mode == "compare":
+            require(args.observations is not None, "compare requires before and after reports")
+            output = compare(read_json(args.plan), read_json(args.observations))
+            print(json.dumps(output, indent=2, allow_nan=False))
+            return 0 if output["comparable"] else 1
+        require(args.evidence_root is not None, "--evidence-root is required")
         root = args.evidence_root.resolve(strict=True)
         require(root.is_dir(), "evidence root must be a directory")
         plan = read_json(args.plan)
@@ -218,7 +289,8 @@ def main():
             output = score(plan, read_json(args.observations), root)
         print(json.dumps(output, indent=2, allow_nan=False))
         return 0 if args.mode == "freeze" or output["all_applicable_dimensions_met"] else 1
-    except (ValueError, OSError, TypeError, KeyError) as error:
+    except (ValueError, InvalidOperation, OSError, TypeError, KeyError, OverflowError, RecursionError,
+            MemoryError, RuntimeError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 2
 

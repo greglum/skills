@@ -23,7 +23,7 @@ trees plus a disposition ledger. Snapshot every scoped canonical skill, referral
 sidecar, catalog, routing manifest, registry, contract test, and documentation path that a
 passing revision could change. Hash shared files before any candidate work.
 
-Run `<skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto` for every scoped skill and use
+Run `python3 <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto` for every scoped skill and use
 the parent workflow's bundle manifests and `<skill-dir>/scripts/apply_candidate.py` protections
 ([`apply.md`](apply.md)). Never let
 parallel workers edit live repository paths. When agent coordination is available, give each

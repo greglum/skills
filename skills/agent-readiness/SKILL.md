@@ -76,7 +76,7 @@ use a small bounded swarm rather than recursive delegation. Inherit model and ef
 
 Useful lanes, combined when small:
 
-- **Entry and feedback:** cold setup, local fixture access, focused checks, full gates,
+- **Entry and feedback:** cold setup, local fixture access (including CI-isolated git identity flags `-c user.name=... -c user.email=...` in temp-repo tests), native compact or agent test reporters keeping exit codes and raw logs, global `core.hooksPath` hook-chaining safety when installing hook managers (e.g., `lefthook install`), focused checks, full gates,
   diagnostics, reproducibility, and documentation that disagrees with executable commands.
 - **Ownership and invariants:** trace important flows, boundary validation, representable
   states, shared owners, generated artifacts, and dangerous operations. Use the
@@ -112,10 +112,12 @@ Choose the first fitting option:
 5. Refactor coherently when existing ownership prevents the correct change.
 
 Keep commands and feature recipes with the project. Route specialized deliverables with a
-concrete handoff payload (`target revision`, `evidence locations`, `candidate owner`,
-`unresolved items`; add `finding ID` and `verified incidents` when routing to
-`encode-correction`) when the sibling skill is available; otherwise note it as unavailable and
-perform the narrow work directly or stop at the boundary:
+concrete handoff payload matching the receiver's contract (`target revision`, `evidence locations`,
+`candidate owner`, `unresolved items`; include `scope inventory` and `candidate owners` for
+`codebase-metrics`, `source revision`, `finding ID`, `verified incidents`, `target owner`, and
+`unresolved limits` for `encode-correction`, and `files`, `stale claim class`, `coverage.head`, and
+`unresolved items` for `docs-sync`) when the sibling skill is available;
+otherwise note it as unavailable and perform the narrow work directly or stop at the boundary:
 
 - `app-verifier`: repeatable app launch and feature verification records.
 - `encode-correction`: a known recurring mistake needing root-cause guardrail encoding.
@@ -135,9 +137,11 @@ Done when every selected item has an owner, bounded scope, acceptance, and proof
 
 - **Assign disjoint scope:** Give builders non-overlapping files or isolated worktrees, the
   original requirement, accepted item IDs, invariants, and proof. Do not let workers edit a
-  shared file concurrently or overwrite another lane's output. The parent owns integration,
-  shared manifests, instruction indexes, and the task record. Workers return changed paths,
-  exact checks and statuses, unresolved decisions, and the revision or baseline they read.
+  shared file concurrently or overwrite another lane's output. Generated outputs, shared
+  fixtures, schemas, lockfiles, and caches count as shared even across disjoint source files;
+  the parent owns them alongside shared manifests, instruction indexes, and the task record.
+  Workers return changed paths, exact checks and statuses, unresolved decisions, and the
+  revision or baseline they read.
 - **Extend existing owners:** Trace callers and trust boundaries before changing behavior.
   Keep valid examples close to the owner so the next agent can copy the right pattern. Extend
   existing checks before adding a second checker, hook, policy table, verification framework,

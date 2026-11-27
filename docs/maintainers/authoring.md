@@ -154,8 +154,9 @@ license, adopted idea, local departure and recheck trigger. Preserve copyright a
 notices when adapting text or code. Public access alone does not permit redistribution.
 Keep linked media, models and services under their own terms.
 
-A skill installer's `skillFolderHash` is a folder's Git tree hash, not a commit. If exact
-provenance matters, find the commit whose `git rev-parse <commit>:<folder>` matches it.
+GitHub CLI and Vercel's global skill lock use `skillFolderHash`, the skill folder's Git tree
+SHA. Several commits can share that tree. Vercel's project lock records `computedHash` for
+the installed files and may also record the source commit.
 Use the explicitly invoked `skill-research` workflow for a source assessment; it creates or
 updates dated reports and indices in the development catalog. Keep reusable source notes
 inside the affected bundle so a public install does not depend on that research archive.

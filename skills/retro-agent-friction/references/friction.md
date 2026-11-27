@@ -12,10 +12,10 @@ wins, and are leads until one record is verified.
 
 | Category | Basis | Meaning | Likely durable fix and owner |
 | --- | --- | --- | --- |
-| `classifier_no_verdict` | structural | Claude auto mode gave no verdict (`toolDenialKind`), often after a hook rewrote the input | Stop the rewrite for that command, or allow it: `update-config` or harness settings |
+| `classifier_no_verdict` | structural | Claude auto mode gave no verdict (`toolDenialKind`), often after a hook rewrote the input or rewrote a companion call in the same response batch | Stop or narrow the hook rewrite for those commands, or keep compound calls separate: `update-config` or harness settings |
 | `classifier_blocked` | structural | Auto mode refused the call | Usually correct; a recurring false block needs a permission rule: `update-config` or harness settings |
 | `permission_rule_denied`, `permission_denied_other` | structural | A permission rule or the user denied the call | Read-only calls: `fewer-permission-prompts` or harness permission rules; others: `update-config` or harness settings |
-| `rewrite_then_failed` | structural | A PreToolUse hook rewrote the input and the call then failed | Fix or narrow the hook: `update-config` or harness hook config |
+| `rewrite_then_failed` | structural | A PreToolUse hook rewrote the input and that call then failed | Fix or narrow the hook allowlist: `update-config` or harness hook config |
 | `hook_blocking_error`, `hook_non_blocking_error`, `hook_cancelled`, `slow_hook` | structural | A hook blocked, failed, was cancelled or took 10 s or more | Repair or scope the hook: `update-config` or harness hook config |
 | `rerun_without_sandbox` | structural | A call failed, then ran again with the sandbox disabled | A sandbox allowance (host, path) via `update-config` or harness settings, or a wrapper |
 | `repeated_failing_call` | structural | The same call failed again in one session | Depends on the cause; read the paired category |

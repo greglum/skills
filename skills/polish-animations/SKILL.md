@@ -3,9 +3,10 @@ name: polish-animations
 description: >-
   Run the whole animation loop on a web app with subagents: find opportunities, build each
   with animate, then review and fix in bounded rounds until no Block findings remain, and
-  verify in the running app. Explicit only. Edits code in the current workspace; never
-  commits. Arguments: scope path, max=N rows, rounds=N, or plan-only. Not for fixing one
-  broken transition or stutter (ui-motion), building a single request (animate),
+  verify in the running app. Explicit only (/polish-animations or $polish-animations). Edits
+  code in the current workspace; never commits. Arguments: scope path, max=N rows, rounds=N,
+  or plan-only. Not for fixing one broken transition or stutter (ui-motion), building a
+  single request (animate),
   discovery-only sweeps (find-animation-opportunities), or read-only audits
   (review-animations).
 disable-model-invocation: true

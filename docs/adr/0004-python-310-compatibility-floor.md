@@ -17,5 +17,5 @@ All scripts run identically on Python 3.10 through current Python 3.x releases w
 
 ## Code References
 
-- `scripts/install.py:92`
+- `scripts/install.py:161` (`same_link` at `164`; `scripts/install_links.py:54`)
 - `skills/map-data-source/scripts/column_profile.py:52`

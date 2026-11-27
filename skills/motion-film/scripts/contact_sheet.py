@@ -35,7 +35,7 @@ def main():
             raise FileNotFoundError("ffmpeg is not installed")
         output = args.output.resolve()
         output.mkdir(parents=True, exist_ok=False)
-    except (OSError, ValueError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         print(json.dumps(dict(status="UNAVAILABLE", error=str(error))))
         return 2
 

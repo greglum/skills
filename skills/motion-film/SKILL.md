@@ -1,7 +1,7 @@
 ---
 name: motion-film
 description: "Create, edit, audit, or render timeline films: live action, shorts, demos, explainers, motion graphics, or web-embedded films. Verify renders and exports. Not UI motion (animate, ui-motion, review-animations), spatial explainers (system-anatomy), clip cuts (repurpose-long-video), thumbnails (thumbnail-production), or campaigns (content-marketing)."
-compatibility: Needs the project's existing renderer and capture surface, plus ffprobe/ffmpeg for export inspection. Optional bundled helpers (contact_sheet.py, compare_frames.py, pair_event_frames.py, probe_export.py, check_motion.py, inspect_glb.py) need Python 3 and installed ffmpeg/ffprobe (except inspect_glb.py). Without them, do a source-only review and report rendered, motion, encoded, and playback acceptance as unverified.
+compatibility: Needs the project's existing renderer and capture surface, plus ffprobe/ffmpeg for export inspection. Optional helpers (contact_sheet.py, compare_frames.py, pair_event_frames.py, probe_export.py, check_motion.py, inspect_glb.py) need Python 3 and ffmpeg/ffprobe (except inspect_glb.py). Optional companion deslop can be replaced manually. Without them, run a source-only review and report rendered, motion, encoded, and playback acceptance as unverified.
 ---
 
 # Motion film

@@ -5,38 +5,45 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-import stat
+import os  # noqa: F401
 import sys
-import tempfile
+import tempfile  # noqa: F401
 from pathlib import Path
 from typing import Any
 
-from bundle_manifest import (  # noqa: F401  Re-exported for callers and tests.
+from bundle_apply import (  # noqa: F401
+    apply_bundle_plan,
+    apply_plan,
+    copy_candidate_file,
+)
+from bundle_manifest import (  # noqa: F401
     ApplyError,
-    file_hash,
+    bundle_entries,
     file_state,
-    tree_files,
+    flatten_bundle_files,
     guard_output_path,
     normalize_bundle_paths,
-    bundle_path,
-    bundle_entries,
-    validate_file_state,
-    flatten_bundle_files,
-    normalize_deletion_paths,
-    write_bundle_manifest,
     read_bundle_manifest,
-    write_manifest,
+    read_bundle_with_bytes,
     read_manifest,
+    read_tree_with_bytes,
+    tree_files,
+    write_bundle_manifest,
+    write_manifest,
 )
 
 
 def build_plan(
-    target: Path, candidate: Path, baseline: dict[str, dict[str, Any]]
+    target: Path,
+    candidate: Path,
+    baseline: dict[str, dict[str, Any]],
+    candidate_manifest: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Validate live drift and return the exact candidate synchronization plan."""
     current = tree_files(target)
-    staged = tree_files(candidate)
+    staged, candidate_bytes = read_tree_with_bytes(candidate)
+    if candidate_manifest is not None and staged != candidate_manifest:
+        raise ApplyError("candidate differs from its validated manifest")
 
     drifted = sorted(path for path, state in baseline.items() if current.get(path) != state)
     if drifted:
@@ -53,6 +60,7 @@ def build_plan(
         "preserve": post_snapshot,
         "_target_files": current,
         "_candidate_files": staged,
+        "_candidate_bytes": candidate_bytes,
     }
 
 
@@ -66,7 +74,7 @@ def build_bundle_plan(
     paths = baseline["paths"]
     baseline_entries = baseline["entries"]
     current_entries = bundle_entries(target_root, paths)
-    staged_entries = bundle_entries(candidate_root, paths)
+    staged_entries, candidate_bytes = read_bundle_with_bytes(candidate_root, paths)
     candidate_deletions: set[str] = set()
     if candidate_manifest is not None:
         if candidate_manifest["paths"] != paths:
@@ -114,212 +122,32 @@ def build_bundle_plan(
         ),
         "delete": sorted(set(baseline_files) - set(staged_files)),
         "preserve": post_snapshot,
+        "_create_dirs": sorted(
+            rel
+            for rel in paths
+            if baseline_entries[rel]["kind"] == "absent"
+            and staged_entries[rel]["kind"] == "directory"
+            and not staged_entries[rel]["files"]
+        ),
+        "_delete_dirs": sorted(
+            rel
+            for rel in paths
+            if baseline_entries[rel]["kind"] == "directory" and staged_entries[rel]["kind"] == "absent"
+        ),
         "_paths": paths,
         "_target_entries": current_entries,
         "_candidate_entries": staged_entries,
+        "_candidate_bytes": candidate_bytes,
     }
 
 
 def public_plan(plan: dict[str, object]) -> dict[str, object]:
     """Return the stable user-facing portion of an internal synchronization plan."""
-    return {key: plan[key] for key in ("write", "delete", "preserve")}
-
-
-def restore_tree(target: Path, snapshot: Path) -> None:
-    """Restore the exact pre-apply target tree after an application failure."""
-    shutil.rmtree(target)
-    shutil.copytree(snapshot, target)
-
-
-def remove_path(path: Path) -> None:
-    """Remove one existing non-symlink file or directory."""
-    if path.is_symlink():
-        raise ApplyError(f"refusing to remove symbolic link: {path}")
-    if path.is_dir():
-        shutil.rmtree(path)
-    elif path.exists():
-        path.unlink()
-
-
-def copy_candidate_file(source: Path, destination: Path, candidate_state: dict[str, Any]) -> None:
-    """Copy content while changing only the Git-relevant executable mode."""
-    shutil.copyfile(source, destination)
-    current_mode = stat.S_IMODE(destination.stat().st_mode)
-    current_executable = bool(current_mode & 0o111)
-    if current_executable == candidate_state["executable"]:
-        executable_mode = current_mode
-    elif candidate_state["executable"]:
-        executable_mode = current_mode | stat.S_IXUSR
-    else:
-        executable_mode = current_mode & ~0o111
-    destination.chmod(executable_mode)
-
-
-def snapshot_bundle_paths(root: Path, paths: list[str], snapshot: Path) -> None:
-    """Copy the selected live state, including post-snapshot additions, for rollback."""
-    snapshot.mkdir(parents=True, exist_ok=False)
-    for relative in paths:
-        source = bundle_path(root, relative)
-        destination = snapshot / relative
-        if source.is_dir():
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(source, destination)
-        elif source.is_file():
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
-
-
-def restore_bundle_paths(root: Path, paths: list[str], snapshot: Path) -> None:
-    """Restore every selected path to its pre-apply state."""
-    for relative in sorted(paths, key=lambda value: len(Path(value).parts), reverse=True):
-        remove_path(bundle_path(root, relative))
-    for relative in paths:
-        source = snapshot / relative
-        destination = root / relative
-        if source.is_dir():
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(source, destination)
-        elif source.is_file():
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
-
-
-def apply_plan(
-    target: Path,
-    candidate: Path,
-    plan: dict[str, object],
-    rollback_root: Path | None,
-) -> Path:
-    """Apply a validated plan and return the retained rollback snapshot path."""
-    expected_target = plan.get("_target_files")
-    expected_candidate = plan.get("_candidate_files")
-    if tree_files(target) != expected_target:
-        raise ApplyError("live target changed after the synchronization plan was built")
-    if tree_files(candidate) != expected_candidate:
-        raise ApplyError("candidate changed after the synchronization plan was built")
-
-    protected_paths = [target, candidate]
-    protected_files = [target / relative for relative in expected_target] + [
-        candidate / relative for relative in expected_candidate
-    ]
-    if rollback_root is None:
-        temporary_parent = guard_output_path(Path(tempfile.gettempdir()), protected_paths, [])
-        root = Path(tempfile.mkdtemp(prefix="harden-skill-rollback-", dir=temporary_parent))
-    else:
-        root = rollback_root
-    snapshot = guard_output_path(root / target.name, protected_paths, protected_files)
-    snapshot.parent.mkdir(parents=True, exist_ok=True)
-    if snapshot.exists():
-        raise ApplyError(f"rollback snapshot already exists: {snapshot}")
-    shutil.copytree(target, snapshot)
-    if tree_files(target) != expected_target:
-        raise ApplyError("live target changed while the rollback snapshot was created")
-    if tree_files(candidate) != expected_candidate:
-        raise ApplyError("candidate changed while the rollback snapshot was created")
-    try:
-        for relative in plan["write"]:  # type: ignore[union-attr]
-            source = candidate / relative
-            destination = target / relative
-            expected_state = expected_target.get(relative)  # type: ignore[union-attr]
-            candidate_state = expected_candidate[relative]  # type: ignore[index]
-            if file_state(source) != candidate_state:
-                raise ApplyError(f"candidate changed before write: {relative}")
-            if destination.is_symlink():
-                raise ApplyError(f"live target changed before write: {relative}")
-            if destination.exists():
-                if file_state(destination) != expected_state:
-                    raise ApplyError(f"live target changed before write: {relative}")
-            elif expected_state is not None:
-                raise ApplyError(f"live target file disappeared before write: {relative}")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            copy_candidate_file(source, destination, candidate_state)
-            if file_state(destination) != candidate_state:
-                raise ApplyError(f"candidate state was not preserved while writing: {relative}")
-        for relative in plan["delete"]:  # type: ignore[union-attr]
-            path = target / relative
-            if path.is_symlink() or file_state(path) != expected_target[relative]:  # type: ignore[index]
-                raise ApplyError(f"live target changed before delete: {relative}")
-            path.unlink()
-            parent = path.parent
-            while parent != target and not any(parent.iterdir()):
-                parent.rmdir()
-                parent = parent.parent
-    except Exception:
-        restore_tree(target, snapshot)
-        raise
-    return snapshot
-
-
-def apply_bundle_plan(
-    target_root: Path,
-    candidate_root: Path,
-    plan: dict[str, Any],
-    rollback_root: Path | None,
-) -> Path:
-    """Apply one selected-path transaction and roll back every path on failure."""
-    paths = plan["_paths"]
-    expected_target = plan["_target_entries"]
-    expected_candidate = plan["_candidate_entries"]
-    if bundle_entries(target_root, paths) != expected_target:
-        raise ApplyError("live bundle changed after the synchronization plan was built")
-    if bundle_entries(candidate_root, paths) != expected_candidate:
-        raise ApplyError("candidate bundle changed after the synchronization plan was built")
-
-    protected_paths = [
-        bundle_path(protected_root, relative)
-        for protected_root in (target_root, candidate_root)
-        for relative in paths
-    ]
-    protected_files = [target_root / relative for relative in flatten_bundle_files(expected_target)] + [
-        candidate_root / relative for relative in flatten_bundle_files(expected_candidate)
-    ]
-    if rollback_root is None:
-        temporary_parent = guard_output_path(Path(tempfile.gettempdir()), protected_paths, [])
-        root = Path(tempfile.mkdtemp(prefix="harden-skill-bundle-rollback-", dir=temporary_parent))
-    else:
-        root = rollback_root
-    snapshot = guard_output_path(root / "bundle", protected_paths, protected_files)
-    snapshot.parent.mkdir(parents=True, exist_ok=True)
-    if snapshot.exists():
-        raise ApplyError(f"rollback snapshot already exists: {snapshot}")
-    snapshot_bundle_paths(target_root, paths, snapshot)
-    if bundle_entries(target_root, paths) != expected_target:
-        raise ApplyError("live bundle changed while the rollback snapshot was created")
-    if bundle_entries(candidate_root, paths) != expected_candidate:
-        raise ApplyError("candidate bundle changed while the rollback snapshot was created")
-
-    target_files = flatten_bundle_files(expected_target)
-    candidate_files = flatten_bundle_files(expected_candidate)
-    try:
-        for relative in plan["write"]:
-            source = bundle_path(candidate_root, relative)
-            destination = bundle_path(target_root, relative)
-            expected_state = target_files.get(relative)
-            candidate_state = candidate_files[relative]
-            if file_state(source) != candidate_state:
-                raise ApplyError(f"candidate bundle changed before write: {relative}")
-            if destination.exists():
-                if file_state(destination) != expected_state:
-                    raise ApplyError(f"live bundle changed before write: {relative}")
-            elif expected_state is not None:
-                raise ApplyError(f"live bundle file disappeared before write: {relative}")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            copy_candidate_file(source, destination, candidate_state)
-            if file_state(destination) != candidate_state:
-                raise ApplyError(f"candidate state was not preserved while writing: {relative}")
-        for relative in plan["delete"]:
-            path = bundle_path(target_root, relative)
-            if file_state(path) != target_files[relative]:
-                raise ApplyError(f"live bundle changed before delete: {relative}")
-            path.unlink()
-            parent = path.parent
-            while parent != target_root and not any(parent.iterdir()):
-                parent.rmdir()
-                parent = parent.parent
-    except Exception:
-        restore_bundle_paths(target_root, paths, snapshot)
-        raise
-    return snapshot
+    out = {key: plan[key] for key in ("write", "delete", "preserve")}
+    for pub, priv in (("create_dirs", "_create_dirs"), ("delete_dirs", "_delete_dirs")):
+        if priv in plan:
+            out[pub] = plan[priv]
+    return out
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -423,11 +251,12 @@ def main(argv: list[str] | None = None) -> int:
         baseline = read_manifest(args.manifest, args.target)
         if args.apply and args.candidate_manifest is None:
             raise ApplyError("--candidate-manifest is required with --apply")
-        if args.candidate_manifest is not None:
-            expected_candidate = read_manifest(args.candidate_manifest, args.candidate)
-            if tree_files(args.candidate) != expected_candidate:
-                raise ApplyError("candidate differs from its validated manifest")
-        plan = build_plan(args.target, args.candidate, baseline)
+        expected_candidate = (
+            read_manifest(args.candidate_manifest, args.candidate)
+            if args.candidate_manifest is not None
+            else None
+        )
+        plan = build_plan(args.target, args.candidate, baseline, expected_candidate)
         if not args.apply:
             print(json.dumps({"mode": "dry-run", **public_plan(plan)}, indent=2))
             return 0

@@ -7,7 +7,6 @@ import io
 from pathlib import Path
 import tokenize
 
-CODE_SUFFIXES = {".py", ".sh", ".js", ".ts", ".mjs", ".cjs"}
 SPECIAL_FILES = {".githooks/pre-commit"}
 JS_SUFFIXES = {".js", ".ts", ".mjs", ".cjs"}
 
@@ -23,7 +22,11 @@ REGEX_PREFIX_KEYWORDS = {
     "in", "instanceof", "new", "of", "return", "throw", "typeof", "void", "yield",
 }
 REGEX_PREFIX_OPS = set("([{:;,?=!~&|^+-*/%<>")
-SH_BOUNDARY_CHARS = set(" \t\r\n;|&(){}<>")
+SH_BOUNDARY_CHARS = set(" \t\r\n;|&()<>")
+SH_LITERAL_HASH_SCOPES = ("param", "arith", "arith_p")
+SH_EXPANSION_SCOPES = (*SH_LITERAL_HASH_SCOPES, "arith_d")
+SH_CASE_SCOPES = ("cmd", "cmd_p", "case")
+SH_KEYWORD_LEADS = ("then", "do", "else", "!", "{")
 
 
 @dataclass(frozen=True)
@@ -37,6 +40,15 @@ class CommentFinding:
     standalone_lines: int
     is_inline: bool
     exempt: bool
+
+
+def _split_lf_lines(text: str) -> list[str]:
+    """Split on LF only, so line indexes match the scanners' newline counting."""
+    if not text:
+        return []
+    if text.endswith("\n"):
+        text = text[:-1]
+    return [line[:-1] if line.endswith("\r") else line for line in text.split("\n")]
 
 
 def file_kind(rel_path: str) -> str | None:
@@ -121,7 +133,7 @@ def _block_layout(lines: list[str], start_line: int, start_col: int, end_line: i
 
 def scan_python(text: str) -> list[CommentFinding]:
     """Extract Python comments using tokenize so docstrings and strings are ignored."""
-    lines = text.splitlines()
+    lines = _split_lf_lines(text)
     findings: list[CommentFinding] = []
     for tok in tokenize.generate_tokens(io.StringIO(text).readline):
         if tok.type != tokenize.COMMENT:
@@ -134,86 +146,207 @@ def scan_python(text: str) -> list[CommentFinding]:
     return findings
 
 
+def _parse_heredoc_delimiter(text: str, pos: int) -> tuple[str, bool, int] | None:
+    """Parse the delimiter after <<, returning (word, strips tabs, end index) or None."""
+    n = len(text)
+    strip_tabs = pos < n and text[pos] == "-"
+    pos += int(strip_tabs)
+    while pos < n and text[pos] in " \t":
+        pos += 1
+    if pos >= n or text[pos] in "\r\n;|&()#<>":
+        return None
+    parts: list[str] = []
+    has_quote = False
+    while pos < n and text[pos] not in " \t\r\n;|&()<>":
+        ch = text[pos]
+        if ch == "'":
+            has_quote = True
+            close = text.find(ch, pos + 1)
+            if close == -1 or "\n" in text[pos + 1:close]:
+                return None
+            parts.append(text[pos + 1:close])
+            pos = close + 1
+        elif ch == '"':
+            has_quote = True
+            pos += 1
+            while pos < n and text[pos] != '"':
+                if text[pos] == "\n":
+                    return None
+                if text[pos] == "\\" and pos + 1 < n and text[pos + 1] in ('"', "\\", "$", "`"):
+                    parts.append(text[pos + 1])
+                    pos += 2
+                else:
+                    parts.append(text[pos])
+                    pos += 1
+            if pos >= n:
+                return None
+            pos += 1
+        elif ch == "\\" and pos + 1 < n:
+            if text[pos + 1] != "\n":
+                parts.append(text[pos + 1])
+            pos += 2
+        else:
+            parts.append(ch)
+            pos += 1
+    if not parts and not has_quote:
+        return None
+    return "".join(parts), strip_tabs, pos
+
+
+def _skip_heredoc_bodies(text: str, start: int, queue: list[tuple[str, bool]]) -> int:
+    """Return the index just past every queued heredoc body that begins at start."""
+    n, i = len(text), start
+    for delimiter, strip_tabs in queue:
+        while i < n:
+            end = text.find("\n", i)
+            if end == -1:
+                return n
+            candidate = text[i:end].rstrip("\r")
+            i = end + 1
+            if (candidate.lstrip("\t") if strip_tabs else candidate) == delimiter:
+                break
+    return i
+
+
+def _sh_keyword(text: str, i: int) -> str:
+    """Return case or esac when that reserved word starts a command at i, else an empty string."""
+    word = text[i:i + 4]
+    if word not in ("case", "esac") or (i + 4 < len(text) and text[i + 4] not in SH_BOUNDARY_CHARS):
+        return ""
+    j = i
+    while j > 0 and (text[j - 1] in " \t" or text[max(j - 2, 0):j] == "\\\n"):
+        j -= 2 if text[j - 1] == "\n" else 1
+    if j == 0 or text[j - 1] in "(;|&\n":
+        return word
+    k = j
+    while k > 0 and text[k - 1] not in SH_BOUNDARY_CHARS:
+        k -= 1
+    return word if text[k:j] in SH_KEYWORD_LEADS else ""
+
+
 def scan_shell(text: str) -> list[CommentFinding]:
-    """Extract POSIX/Bash comments outside quotes and parameter expansions."""
-    lines = text.splitlines()
+    """Extract POSIX/Bash comments outside quotes, heredoc bodies, and expansions.
+
+    Double quotes live on the scope stack so ${...} and $(...) nest inside them.
+    A bare (( stays arithmetic until a lone ) or a word-boundary # shows it was a
+    nested subshell. A # right after the ) of $(...) or $((...)) stays in the word,
+    as does a # after an escaped character or a continuation that joins a word.
+    Inside $(...), case ... esac is a scope so pattern ) does not close the command.
+    """
+    lines = _split_lf_lines(text)
     offsets = _line_offsets(text)
     findings: list[CommentFinding] = []
-    n = len(text)
-    i = 0
-    state = "normal"
-    param_depth = 0
-    param_quote_stack: list[str] = []
+    n, i, state, closed_at = len(text), 0, "normal", -1
+    heredocs: list[tuple[str, bool]] = []
+    scopes: list[str] = []
 
     while i < n:
         ch = text[i]
         if state == "single":
-            if ch == "'":
-                state = param_quote_stack.pop() if param_quote_stack else "normal"
+            state = "normal" if ch == "'" else state
             i += 1
             continue
-        if state == "ansi_single":
+        if state == "ansi":
             if ch == "\\" and i + 1 < n:
                 i += 2
                 continue
-            if ch == "'":
-                state = param_quote_stack.pop() if param_quote_stack else "normal"
+            state = "normal" if ch == "'" else state
             i += 1
             continue
-        if state == "double":
-            if ch == "\\" and i + 1 < n:
-                i += 2
-                continue
-            if text.startswith("${", i):
-                param_depth += 1
-                param_quote_stack.append("double")
-                state = "normal"
-                i += 2
-                continue
-            if ch == '"':
-                state = param_quote_stack.pop() if param_quote_stack else "normal"
-            i += 1
-            continue
-
+        top = scopes[-1] if scopes else ""
         if ch == "\\" and i + 1 < n:
+            glued = text[i + 1] != "\n" or closed_at == i or (i > 0 and text[i - 1] not in SH_BOUNDARY_CHARS)
+            i += 2
+            closed_at = i if glued else -1
+            continue
+        if ch == "\n" and heredocs and top != "dq":
+            i = _skip_heredoc_bodies(text, i + 1, heredocs)
+            heredocs.clear()
+            continue
+        if text.startswith("$((", i) or (
+            text.startswith("((", i) and top != "dq" and not top.startswith("arith")
+        ):
+            scopes.append("arith" if ch == "$" else "arith_d")
+            i += 3 if ch == "$" else 2
+            continue
+        if text.startswith("$(", i) or text.startswith("${", i):
+            scopes.append("cmd" if text[i + 1] == "(" else "param")
             i += 2
             continue
-        if text.startswith("$'", i):
-            if param_depth > 0:
-                param_quote_stack.append("normal")
-            state = "ansi_single"
-            i += 2
-            continue
-        if text.startswith("${", i):
-            param_depth += 1
-            param_quote_stack.append("normal")
-            i += 2
-            continue
-        if param_depth > 0 and ch == "}":
-            param_depth -= 1
-            state = param_quote_stack.pop() if param_quote_stack else "normal"
+        if top == "dq":
+            if ch == '"':
+                scopes.pop()
             i += 1
             continue
-        if ch in ("'", '"'):
-            if param_depth > 0:
-                param_quote_stack.append("normal")
-            state = "single" if ch == "'" else "double"
+        if ch == "}" and top == "param":
+            scopes.pop()
             i += 1
             continue
-        if ch == "#" and param_depth == 0:
-            prev = text[i - 1] if i > 0 else "\n"
-            if prev in SH_BOUNDARY_CHARS:
-                end = text.find("\n", i)
-                if end == -1:
-                    end = n
-                comment_text = text[i:end]
-                line, col = _pos_to_line_col(offsets, i)
-                standalone_lines, is_inline = _single_line_layout(lines, line, col)
-                findings.append(CommentFinding(
-                    line, line, col, comment_text, standalone_lines, is_inline, is_exempt_comment(comment_text, line, "sh"),
-                ))
-                i = end
+        keyword = _sh_keyword(text, i) if top in SH_CASE_SCOPES and ch in "ce" else ""
+        if keyword == "case":
+            scopes.append("case")
+            i += 4
+            continue
+        if keyword == "esac" and top == "case":
+            scopes.pop()
+            i += 4
+            continue
+        if ch == "(" and top in ("arith", "arith_d", "arith_p", "cmd", "cmd_p"):
+            scopes.append("arith_p" if top.startswith("arith") else "cmd_p")
+            i += 1
+            continue
+        if ch == ")" and top in ("arith", "arith_d"):
+            if text.startswith("))", i):
+                scopes.pop()
+                i += 2
+                closed_at = i if top == "arith" else -1
                 continue
+            if top == "arith":
+                scopes[-1] = "cmd"
+            else:
+                scopes.pop()
+            i += 1
+            continue
+        if ch == ")" and top in ("arith_p", "cmd", "cmd_p"):
+            scopes.pop()
+            i += 1
+            closed_at = i if top == "cmd" else -1
+            continue
+        if text.startswith("$'", i) or ch in ("'", '"'):
+            if ch != '"' and top == "param" and [s for s in scopes if s != "param"][-1:] == ["dq"]:
+                i += 1
+            elif ch == '"':
+                scopes.append("dq")
+                i += 1
+            else:
+                state = "ansi" if ch == "$" else "single"
+                i += 2 if ch == "$" else 1
+            continue
+        if text.startswith("<<<", i):
+            i += 3
+            continue
+        if text.startswith("<<", i) and top not in SH_EXPANSION_SCOPES:
+            parsed = _parse_heredoc_delimiter(text, i + 2)
+            if parsed is None:
+                i += 2
+                continue
+            delimiter, strip_tabs, i = parsed
+            heredocs.append((delimiter, strip_tabs))
+            continue
+        prev = text[i - 1] if i > 0 else "\n"
+        if ch == "#" and top not in SH_LITERAL_HASH_SCOPES and prev in SH_BOUNDARY_CHARS and closed_at != i:
+            if top == "arith_d":
+                scopes.pop()
+            end = text.find("\n", i)
+            end = n if end == -1 else end
+            comment_text = text[i:end]
+            line, col = _pos_to_line_col(offsets, i)
+            standalone_lines, is_inline = _single_line_layout(lines, line, col)
+            findings.append(CommentFinding(
+                line, line, col, comment_text, standalone_lines, is_inline, is_exempt_comment(comment_text, line, "sh"),
+            ))
+            i = end
+            continue
         i += 1
     return findings
 
@@ -260,7 +393,7 @@ def _try_scan_js_regex(text: str, start: int) -> int | None:
 
 def scan_js(text: str) -> list[CommentFinding]:
     """Extract // and /* */ comments outside strings, template literals, and regex literals."""
-    lines = text.splitlines()
+    lines = _split_lf_lines(text)
     offsets = _line_offsets(text)
     findings: list[CommentFinding] = []
     n = len(text)

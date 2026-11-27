@@ -265,10 +265,9 @@ def _decode_arg(value):
 def _content_duration(text):
     stamps = {}
     for label, iso_str in TIMESTAMP_LINE_RE.findall(text[:500]):
-        try:
-            stamps[label] = datetime.fromisoformat(iso_str).timestamp()
-        except ValueError:
-            continue
+        ts = _parse_iso_time(iso_str)
+        if ts is not None:
+            stamps[label] = ts
     if 'Created At' in stamps and 'Completed At' in stamps:
         delta = stamps['Completed At'] - stamps['Created At']
         return delta if delta >= 0 else None

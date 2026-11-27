@@ -134,7 +134,7 @@ def side_commits(repo: Path, parents: list[str], sha: str) -> tuple[list[dict[st
     selector = f"{parents[0]}..{sha}"
     total = int((try_git(repo, "rev-list", "--count", "--no-merges", selector) or "0").strip() or 0)
     raw = try_git(
-        repo, "log", "--no-merges", f"--max-count={SIDE_COMMIT_LIMIT}", "--format=%H%x00%s%x00", selector
+        repo, "log", "--no-show-signature", "--no-merges", f"--max-count={SIDE_COMMIT_LIMIT}", "--format=%H%x00%s%x00", selector
     ) or ""
     fields = raw.split("\0")
     items = [
@@ -152,7 +152,7 @@ def read_commits(repo: Path, shas: list[str]) -> tuple[list[dict[str, Any]], dic
     if not shas:
         return commits, renames, issues
     fmt = "tformat:%H%x00%P%x00%cI%x00%s%x00%b%x00"
-    fields = git(repo, "log", "--no-walk=unsorted", f"--format={fmt}", *shas).split("\0")
+    fields = git(repo, "log", "--no-show-signature", "--no-walk=unsorted", f"--format={fmt}", *shas).split("\0")
     for index in range(0, len(fields) - 1, 5):
         record = fields[index : index + 5]
         sha = record[0].strip()

@@ -38,10 +38,15 @@ edit and preserve all other comments.
    Confirm that separate changes had to update the same rule in multiple places, then check
    that the rule still applies in the current code before consolidating it.
 3. **Simplify at the owner.** Reuse an existing helper or standard API where it fits. Prefer clear
-   control flow, useful names, and one owner for an invariant. A cross-file change within the
-   scope is appropriate when it fixes ownership. Keep abstractions that protect a real boundary,
-   and do not extract one just to shorten files. Judge complexity by what a maintainer must
-   understand, not line count or a global style preference.
+   control flow, useful names, and one owner for an invariant. Never strip trust-boundary
+   validation, data-loss error handling, security controls, or explicitly requested behavior
+   for simplicity. When consolidating duplicate logic or running a vocabulary-wide renaming
+   pass, read [deduplication and naming](references/dedup-and-naming.md) for the semantic
+   equivalence check, high-stakes ask-gate, external-contract freeze, and rename-before-comments
+   ordering. A cross-file change within the scope is appropriate when it fixes ownership. Keep
+   abstractions that protect a real boundary, and do not extract one just to shorten files.
+   Judge complexity by what a maintainer must understand, not line count or a global style
+   preference.
 4. **Prove preservation.** A check that selected zero tests, was skipped or cached, or masked
    its exit code did not run. Inspect the complete diff, account for affected callers, and run
    the closest meaningful existing checks plus repository gates. If a simplification edit fails
@@ -70,5 +75,9 @@ The Git history check draws on the Tips section of Maze's
 ([MIT](https://github.com/caldoai/skills/blob/f3cf47774975a7d9fca45730babf4ff7ad765ada/LICENSE),
 observed November 5, 2026) and the
 [ROSE study](https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf).
+The deduplication, naming, and simplicity-floor reference draws on
+[marekkirejczyk/skills](https://github.com/marekkirejczyk/skills/tree/0d977fe33af334385d781767db0b1b5757ec3446)
+(MIT) and [guard-skills](https://github.com/amElnagdy/guard-skills/tree/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee)
+(MIT), observed November 25, 2026 (details in [deduplication and naming](references/dedup-and-naming.md)).
 The check uses existing Git history and current source, with no bundled analyzer. Recheck if
 a tool replaces manual patch inspection or a trial finds the step leads to false ownership moves.

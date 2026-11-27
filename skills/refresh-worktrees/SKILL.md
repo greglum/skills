@@ -1,6 +1,6 @@
 ---
 name: refresh-worktrees
-description: Assess Git worktrees against a current base and update authorized active worktrees in place while keeping them. Use after merges to sync local worktrees without losing dirty or unmerged work. Not for unmerged-work recovery or deleting finished local/remote branches, PRs, and worktrees (repository-cleanup).
+description: Assess Git worktrees against a current base and update authorized active worktrees in place while keeping them. Use after merges to sync worktrees without losing dirty work. Not for branch/stash sweeps (repository-cleanup) or landing dirty worktrees (land-dirty-work).
 compatibility: Requires Git 2.x with worktree support and Python 3.10+ for the bundled read-only inventory helper. Updating bases needs remote access when authorized; without it, assess locally cached bases and label stale evidence. PR-state checks need a PR connector (such as gh) or remain unverified; full PR and branch cleanup hands off to repository-cleanup.
 ---
 
@@ -33,10 +33,13 @@ unmerged recovery, completed-PR checks, and remote branch deletions to `reposito
 
    The script runs with `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=""`, and
    `core.fsmonitor=false`. It handles bare repositories, linked worktrees, detached HEADs,
-   and locks without requiring the user to switch directories, and it withholds status when
-   partial-clone filters, active clean/process filters, or initialized submodules would hide
-   dirtiness or run configured programs. Exit `2` means incomplete inventory; preserve the
-   affected worktree unless separate trusted inspection resolves that gap.
+   and locks without requiring the user to switch directories. It withholds status when
+   partial-clone filters or active clean/process filters would hide dirtiness or run configured
+   programs, or when `assume-unchanged` or `skip-worktree` index flags (including sparse
+   checkouts) can hide changes. It returns incomplete parent-only status flagged with
+   `initialized submodule dirtiness requires separate inventory` when initialized submodules are present. Exit `2` means
+   incomplete inventory; preserve the affected worktree unless separate trusted inspection
+   resolves that gap.
 4. Fetch or update the base only when the refresh request authorizes it. If updating a base
    checkout, require it to be clean and use fast-forward-only update (`merge --ff-only`).
    Preserve a dirty or divergent base and continue assessing from the available committed

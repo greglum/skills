@@ -20,15 +20,19 @@ check that catches the same regression) or the test has no observable assertion.
 low-value test with unique detection NEEDS INPUT and state the tradeoff.
 
 Suspect, then prove: the expected value comes from the code under test; a mock produces the
-value or call order being asserted; the test restates types, constants, styles, or copy; it
-reruns a gate the repository already runs; it only exercises a seam that exists for tests.
-For a test with positive assertions, ask whether it would still pass if every function it
-imports returned nothing; if so, mark it REPAIR or NEEDS INPUT. Absence and denial checks are
-exempt, and REMOVE still needs named overlap evidence.
+value or call order being asserted; a stub or assertion relies on match-anything matchers
+(`mock.ANY`, `expect.anything()`, bare call checks) or mocks a DTO/value object instead of
+constructing a real instance; compound conditions (`a and b`, `a or b`) lack independent
+MC/DC flip pairs so switching `and`/`or` stays green; the test restates types, constants,
+styles, or copy; it reruns a gate the repository already runs; it only exercises a seam that
+exists for tests. For a test with positive assertions, ask whether it would still pass if every
+function it imports returned nothing; if so, mark it `REPAIR` or `NEEDS INPUT`. Absence and
+denial checks are exempt, and `REMOVE` still needs named overlap evidence plus break-code proof.
 
-Keep regardless of rarity when the test is the only check of authorization, security,
-destructive operations, data integrity, a public contract, accessibility, concurrency, or a
-prior defect. If its threat or unique detection is unresolved, mark it NEEDS INPUT.
+Keep regardless of rarity when the test is an incident-linked production regression test (while
+the behavior stays live) or is the only check of authorization, security, destructive operations,
+data integrity, a public contract, accessibility, concurrency, or a prior defect. If its threat
+or unique detection is unresolved, mark it `NEEDS INPUT`.
 
 ## When mutation evidence informs a decision
 

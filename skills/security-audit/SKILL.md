@@ -41,8 +41,13 @@ system coverage explicitly. A prior-model update uses its existing stable IDs an
 Trace entry points through validation, identity, permissions, transformations, storage,
 external effects, and responses. Identify assets, attacker capabilities, trust boundaries,
 and the invariants each owner enforces. Read the narrow applicable lanes in
-[coverage](references/coverage.md). Include deployed artifacts and control-plane paths
-when they affect the requested system; source configuration alone is not live-state proof.
+[coverage](references/coverage.md), loading specialized guides only when triggered
+([secret serialization](references/secret-serialization.md) for credential-bearing models or
+wholesale log/span sinks; [CI workflows](references/ci-workflows.md) for `.github/workflows/`
+and action reviews). Distinguish enforced controls (code that blocks, rejects, or raises)
+from monitoring-only controls (logging or alerts). Include deployed artifacts and
+control-plane paths when they affect the requested system; source configuration alone is not
+live-state proof.
 
 Build a coverage ledger: surface, invariant, source anchors, method, observation, and gap.
 Use current source and lockfiles. Scope implementation discovery to current owners; label

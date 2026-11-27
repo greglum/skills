@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# ruff: noqa: D102
 """Regression coverage for bundle snapshots, entry guards, and bundle application."""
 
 from __future__ import annotations
@@ -25,7 +24,7 @@ class ApplyBundleTests(CandidateTrees, unittest.TestCase):
             root = Path(temp)
             os.mkfifo(root / "unrepresented-entry")
             (root / "SKILL.md").write_text("baseline\n", encoding="utf-8")
-            with mock.patch.object(MANIFEST, "file_hash", side_effect=AssertionError("content read")):
+            with mock.patch.object(MANIFEST, "read_file_with_bytes", side_effect=AssertionError("content read")):
                 with self.assertRaisesRegex(APPLY.ApplyError, "nonregular entry"):
                     APPLY.tree_files(root)
 
@@ -209,15 +208,14 @@ class ApplyBundleTests(CandidateTrees, unittest.TestCase):
             baseline = APPLY.read_bundle_manifest(baseline_path, target)
             candidate_manifest = APPLY.read_bundle_manifest(candidate_path, candidate)
             plan = APPLY.build_bundle_plan(target, candidate, baseline, candidate_manifest)
-            original_unlink = Path.unlink
-            blocked = target / ".agents/skills/demo/obsolete.txt"
+            original_unlink = APPLY.os.unlink
 
-            def fail_one_delete(path: Path, *args: object, **kwargs: object) -> None:
-                if path == blocked:
+            def fail_one_delete(path: object, *args: object, **kwargs: object) -> None:
+                if os.fspath(path) == "obsolete.txt" and kwargs.get("dir_fd") is not None:
                     raise OSError("forced shared transaction failure")
                 original_unlink(path, *args, **kwargs)
 
-            with mock.patch.object(Path, "unlink", fail_one_delete):
+            with mock.patch.object(APPLY.os, "unlink", fail_one_delete):
                 with self.assertRaisesRegex(OSError, "forced shared transaction failure"):
                     APPLY.apply_bundle_plan(target, candidate, plan, root / "rollback")
 
@@ -271,12 +269,84 @@ class ApplyBundleTests(CandidateTrees, unittest.TestCase):
                 }
             )
 
+    @unittest.skipIf(sys.platform == "win32", "POSIX permission modes unavailable")
+    def test_created_files_take_validated_mode_and_never_clobber_a_concurrent_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            target, candidate, manifest = self.make_trees(Path(temp))
+            (candidate / "added.txt").chmod(0o666)
+            (candidate / "tool.sh").write_text("echo\n", encoding="utf-8")
+            (candidate / "tool.sh").chmod(0o777)
+            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+            APPLY.apply_plan(target, candidate, plan, Path(temp) / "rb")
+            modes = [(target / name).stat().st_mode & 0o777 for name in ("added.txt", "tool.sh")]
+            self.assertEqual(modes, [0o644, 0o755])
+
+        with tempfile.TemporaryDirectory() as temp:
+            target, candidate, manifest = self.make_trees(Path(temp))
+            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+            orig_write = MANIFEST._write_all
+
+            def rival_first(fd: int, data: bytes) -> None:
+                if data == b"add\n":
+                    (target / "added.txt").write_text("rival\n", encoding="utf-8")
+                orig_write(fd, data)
+
+            with (
+                mock.patch.object(MANIFEST, "_write_all", rival_first),
+                self.assertRaisesRegex(APPLY.ApplyError, "appeared concurrently before write"),
+            ):
+                APPLY.apply_plan(target, candidate, plan, Path(temp) / "rb")
+            self.assertEqual((target / "added.txt").read_text(encoding="utf-8"), "rival\n")
+            self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), "baseline\n")
+            self.assertEqual(sorted(p.name for p in target.iterdir() if p.name.startswith(".tmp-")), [])
+
+        with tempfile.TemporaryDirectory() as temp:
+            target, candidate, manifest = self.make_trees(Path(temp))
+            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+            orig_unlink, failed = APPLY.os.unlink, []
+
+            def fail_first_temp_unlink(path: object, *args: object, **kwargs: object) -> None:
+                if os.fspath(path).startswith(".tmp-") and not failed:
+                    failed.append(path)
+                    raise OSError("temp unlink failed")
+                orig_unlink(path, *args, **kwargs)
+
+            with (
+                mock.patch.object(APPLY.os, "unlink", fail_first_temp_unlink),
+                self.assertRaisesRegex(OSError, "^temp unlink failed$"),
+            ):
+                APPLY.apply_plan(target, candidate, plan, Path(temp) / "rb")
+            self.assertEqual(sorted(p.name for p in target.iterdir()), ["SKILL.md", "obsolete.txt"])
+            self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), "baseline\n")
+
+    def test_rollback_restores_unlinked_file_and_spares_concurrent_edit(self) -> None:
+        orig_write = MANIFEST._write_all
+
+        def rival(fd: int, data: bytes) -> None:
+            if data == b"baseline\n":
+                (target / "SKILL.md").write_text("rival\n", encoding="utf-8")
+            orig_write(fd, data)
+
+        for write, kept in ((orig_write, "baseline\n"), (rival, "rival\n")):
+            with tempfile.TemporaryDirectory() as temp:
+                target, candidate, manifest = self.make_trees(Path(temp))
+                plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+                with (
+                    mock.patch.object(sys.modules["bundle_apply"], "_ensure_absent", side_effect=APPLY.ApplyError("gone")),
+                    mock.patch.object(MANIFEST, "_write_all", write),
+                    self.assertRaisesRegex(APPLY.ApplyError, "changed after apply" if write is rival else "^gone$"),
+                ):
+                    APPLY.apply_plan(target, candidate, plan, Path(temp) / "rb")
+                self.assertEqual(sorted(p.name for p in target.iterdir()), ["SKILL.md", "obsolete.txt"])
+                self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), kept)
+
     def test_bundle_cli_dry_run_and_apply_use_both_manifests(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             target, candidate, baseline_path, candidate_path, _paths = self.make_bundle_trees(root)
             command = [
                 sys.executable,
+                "-B",
                 str(SCRIPT),
                 "apply-bundle",
                 str(target),
@@ -302,7 +372,6 @@ class ApplyBundleTests(CandidateTrees, unittest.TestCase):
                 (target / "setup/repo/skill_evals.json").read_text(encoding="utf-8"),
                 "candidate\n",
             )
-
 
 
 if __name__ == "__main__":

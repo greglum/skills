@@ -17,35 +17,70 @@ link for a Codex-only skill, is reported as stale. Nothing is deleted unless --p
 is given, which remove only those links; --prune-only also installs nothing.
 
 --pack names groups from packs.json and combines with --only; --list-packs shows them. When a
-selected skill has companions (packs.json) that are neither selected nor installed, the run
-warns and names them. It never installs a companion on its own.
+selected skill has companions (packs.json) missing from a selected harness, the run warns
+and names them. It never installs a companion on its own.
 """
 
 import argparse
-import filecmp
-import json
+import errno
 import os
 import shutil
+import stat
 import sys
 import time
 from pathlib import Path
+from typing import Callable
+
+import install_links
+from install_links import DIR_FD_SUPPORTED, PRUNE_UNAVAILABLE_ERROR, StaleLink, resolve_path
+from manifests import load_manifest, validate_harnesses_data, validate_packs_data
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
 PACKS = REPO / "packs.json"
+AGENTS = ".agents/skills"
+CLAUDE = ".claude/skills"
+ANTIGRAVITY = ".gemini/config/skills"
+HARNESS_ROOTS = {
+    "both": (AGENTS, CLAUDE),
+    "codex": (AGENTS,),
+    "claude": (CLAUDE,),
+    "antigravity": (ANTIGRAVITY,),
+    "all": (AGENTS, CLAUDE, ANTIGRAVITY),
+}
 
 
-def load_packs() -> dict:
-    """packs.json as a dict; an empty one when the file is absent. Raises ValueError when unreadable."""
-    if not PACKS.is_file():
-        return {}
+def _dir_fd_supported() -> bool:
+    return DIR_FD_SUPPORTED and install_links.DIR_FD_SUPPORTED
+
+
+def read_manifest(path: Path, validate, names: set[str] | None) -> dict:
+    return load_manifest(path, validate, names)
+
+
+def load_packs(names: set[str] | None = None) -> dict:
+    """Return pack data or an empty dict when packs.json is absent."""
+    return read_manifest(PACKS, validate_packs_data, names) if os.path.lexists(PACKS) else {}
+
+
+def regular_file(path: Path) -> bool:
     try:
-        data = json.loads(PACKS.read_text())
-    except json.JSONDecodeError as error:
-        raise ValueError(f"packs.json is not valid JSON: {error}") from error
-    if not isinstance(data, dict) or not all(isinstance(data.get(k, {}), dict) for k in ("packs", "companions")):
-        raise ValueError("packs.json needs 'packs' and 'companions' objects; run scripts/check.py")
-    return data
+        return stat.S_ISREG(path.lstat().st_mode)
+    except OSError:
+        return False
+
+
+def validate_skill(source: Path) -> None:
+    if not stat.S_ISDIR(source.lstat().st_mode) or not regular_file(source / "SKILL.md"):
+        raise ValueError(f"{source} must be a real directory with a regular SKILL.md")
+    pending = [source]
+    while pending:
+        for entry in pending.pop().iterdir():
+            mode = entry.lstat().st_mode
+            if stat.S_ISDIR(mode):
+                pending.append(entry)
+            elif not stat.S_ISREG(mode):
+                raise ValueError(f"{entry} is a symlink or special file")
 
 
 def split_names(value: str) -> list[str] | None:
@@ -63,38 +98,64 @@ def list_packs(packs: dict) -> int:
     return 0
 
 
-def missing_companions(names: list[str], packs: dict, home: Path, harness: str, codex_only: set[str]) -> dict:
-    """Companions of the selected skills that this run neither installs nor finds installed."""
-    roots = []
-    if harness in ("both", "codex", "all"):
-        roots.append(".agents/skills")
-    if harness in ("both", "claude", "all"):
-        roots.append(".claude/skills")
-    if harness in ("antigravity", "all"):
-        roots.append(".gemini/config/skills")
-    selected, missing = set(names), {}
-    for name in names:
-        needed = [
-            c for c in packs.get("companions", {}).get(name, [])
-            if c not in selected and any(
-                not os.path.lexists(home / root / c)
-                for root in roots
-                if not (root != ".agents/skills" and (name in codex_only or c in codex_only))
-            )
-        ]
-        if needed:
-            missing[name] = needed
+def missing_companions(
+    outcomes: dict[str, dict[str, str]], packs: dict, home: Path, codex_only: set[str], dry: bool,
+) -> dict:
+    """Check each harness where the selected skill and its companion can be installed."""
+    missing = {}
+    for name, results in outcomes.items():
+        for companion in packs.get("companions", {}).get(name, []):
+            for root in results:
+                if root != AGENTS and (name in codex_only or companion in codex_only):
+                    continue
+                outcome = outcomes.get(companion, {}).get(root)
+                if outcome is not None:
+                    if outcome.startswith("conflict") or outcome == "skipped":
+                        missing.setdefault(name, []).append(companion)
+                        break
+                    if dry:
+                        continue
+                if not regular_file(home / root / companion / "SKILL.md"):
+                    missing.setdefault(name, []).append(companion)
+                    break
     return missing
 
 
+def _read_reg_entry(path: Path) -> tuple[bool, bytes] | None:
+    try:
+        fd = os.open(path, install_links._FILE_FLAGS)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            return None
+        chunks: list[bytes] = []
+        while chunk := os.read(fd, 65536):
+            chunks.append(chunk)
+        return bool(st.st_mode & 0o111), b"".join(chunks)
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+
+
 def same_tree(a: Path, b: Path) -> bool:
-    cmp = filecmp.dircmp(a, b, ignore=[".DS_Store", "__pycache__"])
-    if cmp.left_only or cmp.right_only or cmp.common_funny or cmp.funny_files:
+    left, right = a.lstat().st_mode, b.lstat().st_mode
+    if stat.S_IFMT(left) != stat.S_IFMT(right):
         return False
-    _, mismatch, errors = filecmp.cmpfiles(a, b, cmp.common_files, shallow=False)
-    if mismatch or errors:
+    if stat.S_ISLNK(left):
+        return a.readlink() == b.readlink()
+    if stat.S_ISREG(left):
+        ea, eb = _read_reg_entry(a), _read_reg_entry(b)
+        return ea is not None and ea == eb
+    if not stat.S_ISDIR(left):
         return False
-    return all(same_tree(a / d, b / d) for d in cmp.common_dirs)
+    ignored = {".DS_Store", "__pycache__"}
+    entries = {p.name for p in a.iterdir()} - ignored
+    return entries == {p.name for p in b.iterdir()} - ignored and all(
+        same_tree(a / name, b / name) for name in entries
+    )
 
 
 def same_link(dest: Path, source: Path) -> bool:
@@ -104,48 +165,73 @@ def same_link(dest: Path, source: Path) -> bool:
         return False
 
 
+_restore_archived_dir = install_links.restore_archived_dir
+
+
 def link_agents(name: str, home: Path, archive: Path, dry: bool) -> str:
     source = SKILLS / name
-    dest = home / ".agents/skills" / name
-    if dest.is_symlink():
-        if same_link(dest, source):
-            return "ok"
-        return f"conflict: {dest} links to {dest.readlink()}"
-    if dest.exists():
-        if not dest.is_dir() or not same_tree(dest, source):
-            return f"conflict: {dest} differs from the catalog; copy its edits into {source} first"
-        if not dry:
-            archive.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(dest), str(archive / name))
-            try:
-                dest.symlink_to(source)
-            except OSError:
-                shutil.move(str(archive / name), str(dest))
-                raise
-        return f"linked (archived the identical copy to {archive / name})"
-    if not dry:
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.symlink_to(source)
-    return "linked"
+    dest = home / AGENTS / name
+    if dry:
+        if dest.is_symlink():
+            if same_link(dest, source):
+                return "ok"
+            return f"conflict: {dest} links to {dest.readlink()}"
+        if dest.exists():
+            if not dest.is_dir() or not same_tree(dest, source):
+                return f"conflict: {dest} differs from the catalog; copy its edits into {source} first"
+            return f"linked (archived the identical copy to {archive / name})"
+        return "linked"
+    return install_links.link_agents_locked(
+        name, source, dest, archive, dir_fd_supported=_dir_fd_supported(), same_tree_fn=same_tree
+    )
 
 
 def link_mirror(name: str, home: Path, root: str, dry: bool, *, shared: bool = True) -> str:
-    source = home / ".agents/skills" / name if shared else SKILLS / name
     dest = home / root / name
-    if dest.is_symlink():
-        if same_link(dest, source) or (dry and shared and same_link(dest, SKILLS / name)):
-            return "ok"
-        return f"conflict: {dest} links to {dest.readlink()}"
-    if dest.exists():
-        return f"conflict: {dest} is a real file or directory"
-    if not dry:
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        target = (
-            Path(os.path.relpath((home / ".agents/skills").resolve() / name, dest.parent.resolve()))
-            if shared else source
-        )
-        dest.symlink_to(target)
-    return "linked"
+    parent = resolve_path(dest.parent)
+    source = resolve_path(home / AGENTS) / name if shared else SKILLS / name
+    if dry:
+        if dest.is_symlink():
+            if same_link(dest, source) or (shared and same_link(dest, SKILLS / name)):
+                return "ok"
+            return f"conflict: {dest} links to {dest.readlink()}"
+        if dest.exists():
+            return f"conflict: {dest} is a real file or directory"
+        return "linked"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    pinned_parent = resolve_path(dest.parent)
+    pinned_dest = pinned_parent / name
+    target = Path(os.path.relpath(source, pinned_parent)) if shared else source
+    parent_fd = install_links.open_pinned_dir(pinned_parent)
+    fd_arg = parent_fd if (_dir_fd_supported() and install_links.DIR_FD_OPS_SUPPORTED) else None
+    try:
+        if install_links.fcntl is not None:
+            install_links.fcntl.flock(parent_fd, install_links.fcntl.LOCK_EX)
+        st = install_links._lstat_entry(fd_arg, pinned_dest, name)
+        if st is not None:
+            if stat.S_ISLNK(st.st_mode):
+                raw = install_links._readlink_entry(fd_arg, pinned_dest, name)
+                if install_links.same_link_raw(pinned_parent, raw, source):
+                    return "ok"
+                return f"conflict: {dest} links to {raw}"
+            return f"conflict: {dest} is a real file or directory"
+        if not os.path.samestat(os.fstat(parent_fd), os.stat(pinned_parent)):
+            raise OSError(errno.ENOTDIR, "destination directory changed under lock", str(dest.parent))
+        install_links._symlink_entry(target, fd_arg, pinned_dest, name)
+        return "linked"
+    except OSError as error:
+        if getattr(error, "filename", None) == name:
+            error.filename = str(dest)
+        if getattr(error, "filename2", None) == name:
+            error.filename2 = str(dest)
+        raise
+    finally:
+        if install_links.fcntl is not None:
+            try:
+                install_links.fcntl.flock(parent_fd, install_links.fcntl.LOCK_UN)
+            except OSError:
+                pass
+        os.close(parent_fd)
 
 
 def link_claude(name: str, home: Path, dry: bool, *, shared: bool = True) -> str:
@@ -156,36 +242,53 @@ def link_antigravity(name: str, home: Path, dry: bool, *, shared: bool = True) -
     return link_mirror(name, home, ".gemini/config/skills", dry, shared=shared)
 
 
-def stale_links(home: Path, codex_only: set[str]) -> list[tuple[Path, str]]:
-    """Find links into this catalog that it no longer installs. Never other links or folders."""
-    found, seen = [], set()
-    for root in (".agents/skills", ".claude/skills", ".gemini/config/skills"):
-        directory = home / root
-        if not directory.is_dir() or directory.resolve() in seen:
-            continue
-        seen.add(directory.resolve())
-        for link in sorted(directory.iterdir()):
-            if not link.is_symlink():
-                continue
-            try:
-                target = link.resolve()
-            except (OSError, RuntimeError):
-                continue
-            if target.parent != SKILLS:
-                continue
-            if not (target / "SKILL.md").is_file():
-                found.append((link, "no longer in the catalog"))
-            elif root != ".agents/skills" and target.name in codex_only:
-                found.append((link, "Codex-only in harnesses.json"))
-    return found
+def stale_links(home: Path, codex_only: set[str]) -> list[StaleLink]:
+    return install_links.stale_links(
+        home,
+        codex_only,
+        skills=SKILLS,
+        roots=HARNESS_ROOTS["all"],
+        agents_root=AGENTS,
+        dir_fd_supported=_dir_fd_supported(),
+    )
 
 
-def report_unknown(unknown: list[str], stale: list[tuple[Path, str]]) -> int:
+def prune_stale_link(
+    entry: StaleLink,
+    codex_only: set[str] | None = None,
+    *,
+    codex_only_loader: Callable[[], set[str]] | None = None,
+) -> bool:
+    return install_links.prune_stale_link(
+        entry,
+        dir_fd_supported=_dir_fd_supported(),
+        codex_only=codex_only,
+        codex_only_loader=codex_only_loader,
+        skills=SKILLS,
+        agents_root=AGENTS,
+    )
+
+
+def _catalog_names() -> list[str]:
+    if SKILLS.is_symlink():
+        raise ValueError(f"{SKILLS} must be a real directory")
+    return sorted(
+        p.name for p in SKILLS.iterdir()
+        if not p.is_symlink() and p.is_dir() and any(entry.name == "SKILL.md" for entry in p.iterdir())
+    )
+
+
+def _load_codex_only() -> set[str]:
+    catalog = set(_catalog_names())
+    return set(read_manifest(REPO / "harnesses.json", validate_harnesses_data, catalog)["codex_only"])
+
+
+def report_unknown(unknown: list[str], stale: list[StaleLink]) -> int:
     """Refuse the selection and change nothing, but still show the links a pull left stale."""
-    for link, reason in stale:
-        print(f"stale: {link} links to {link.readlink()} ({reason}); kept")
+    for entry in stale:
+        print(f"stale: {entry.link} links to {entry.raw_target} ({entry.reason}); kept")
     sys.stdout.flush()
-    removed = sorted({link.name for link, _ in stale} & set(unknown))
+    removed = sorted({entry.name for entry in stale} & set(unknown))
     print(f"unknown skills: {', '.join(unknown)}. docs/catalog.md lists every current name.", file=sys.stderr)
     if removed:
         print(f"{', '.join(removed)} left the catalog: drop it from --only. To remove only the stale "
@@ -193,35 +296,47 @@ def report_unknown(unknown: list[str], stale: list[tuple[Path, str]]) -> int:
     return 2
 
 
-def blocked_path(home: Path, harness: str, names: list[str], codex_only: set[str]):
-    """Something other than a folder where these names need one, which a dry run would otherwise miss."""
-    roots = []
-    if harness in ("both", "codex", "all"):
-        roots.append(".agents/skills")
-    if harness in ("both", "claude", "all") and set(names) - codex_only:
-        roots.append(".claude/skills")
-    if harness in ("antigravity", "all") and set(names) - codex_only:
-        roots.append(".gemini/config/skills")
-    for root in roots:
+def check_destination_roots(home: Path, roots: tuple[str, ...], names: list[str], codex_only: set[str]) -> None:
+    resolve_path(home)
+    selected = set(names)
+    active = [root for root in roots if root == AGENTS or selected - codex_only]
+    for root in active:
         path = home / root
         while path != home:
-            if os.path.lexists(path) and not path.is_dir():
-                return path
+            if os.path.lexists(path):
+                try:
+                    is_dir = stat.S_ISDIR(path.stat().st_mode)
+                except OSError as error:
+                    if error.errno == errno.ELOOP:
+                        raise ValueError(f"symlink loop at {path}") from error
+                    is_dir = False
+                if not is_dir:
+                    raise ValueError(f"{path} is not a folder, and a skills folder belongs there. Move it and rerun.")
             path = path.parent
-    return None
+    agents = resolve_path(home / AGENTS) if AGENTS in active or (home / AGENTS).is_dir() else None
+    if agents is None:
+        return
+    writing_codex_only = AGENTS in active and bool(selected & codex_only)
+    if not writing_codex_only and not any(os.path.lexists(agents / name) for name in codex_only):
+        return
+    for root in (CLAUDE, ANTIGRAVITY):
+        if AGENTS not in active and root not in active:
+            continue
+        try:
+            mirror = resolve_path(home / root)
+        except ValueError:
+            continue
+        if mirror == agents:
+            raise ValueError(f"{home / root} shares {home / AGENTS} and exposes Codex-only skills")
 
 
 def run(a: argparse.Namespace) -> int:
     home = Path(a.home)
-    names = sorted(p.name for p in SKILLS.iterdir() if (p / "SKILL.md").is_file())
-    codex_only = set(json.loads((REPO / "harnesses.json").read_text())["codex_only"])
-    try:
-        packs = load_packs()
-    except ValueError as error:
-        if a.pack is not None or a.list_packs:
-            print(f"Stopped: {error}", file=sys.stderr)
-            return 2
-        packs = {}
+    resolve_path(home)
+    names = _catalog_names()
+    catalog = set(names)
+    codex_only = set(read_manifest(REPO / "harnesses.json", validate_harnesses_data, catalog)["codex_only"])
+    packs = {} if (a.prune_only and not a.list_packs) else load_packs(catalog)
     if a.list_packs:
         return list_packs(packs)
     if a.prune_only:
@@ -249,62 +364,52 @@ def run(a: argparse.Namespace) -> int:
         if unknown:
             return report_unknown(unknown, stale_links(home, codex_only))
         names = [n for n in names if n in wanted]
-    blocked = blocked_path(home, a.harness, names, codex_only) if names else None
-    if blocked:
-        print(f"Stopped: {blocked} is not a folder, and a skills folder belongs there. Move it and rerun; nothing changed.",
-              file=sys.stderr)
-        return 2
-    archive = home / ".agents/skills-archive" / f"pre-catalog-{time.strftime('%Y%m%dT%H%M%S')}-{time.time_ns()}"
-    conflicts = 0
+    roots = HARNESS_ROOTS[a.harness]
     for name in names:
-        if a.harness == "claude":
-            agents = "not selected"
-            claude = "codex only" if name in codex_only else link_claude(name, home, a.dry_run, shared=False)
-            antigravity = "not selected"
-        elif a.harness == "antigravity":
-            agents = "not selected"
-            claude = "not selected"
-            antigravity = "codex only" if name in codex_only else link_antigravity(name, home, a.dry_run, shared=False)
-        else:
-            agents = link_agents(name, home, archive, a.dry_run)
-            if a.harness == "codex":
-                claude = "not selected"
-                antigravity = "not selected"
-            else:
-                if agents.startswith("conflict"):
-                    claude = "skipped"
-                elif name in codex_only:
-                    claude = "codex only"
-                else:
-                    claude = link_claude(name, home, a.dry_run)
-                if a.harness == "all":
-                    if agents.startswith("conflict"):
-                        antigravity = "skipped"
-                    elif name in codex_only:
-                        antigravity = "codex only"
-                    else:
-                        antigravity = link_antigravity(name, home, a.dry_run)
-                else:
-                    antigravity = "not selected"
-        conflicts += agents.startswith("conflict") + claude.startswith("conflict") + antigravity.startswith("conflict")
-        if a.harness in ("antigravity", "all"):
-            print(f"{name:<26} agents: {agents}; claude: {claude}; antigravity: {antigravity}")
-        else:
-            print(f"{name:<26} agents: {agents}; claude: {claude}")
-    stale = stale_links(home, codex_only)
+        validate_skill(SKILLS / name)
+    if names:
+        check_destination_roots(home, roots, names, codex_only)
     pruning = a.prune_stale or a.prune_only
     prune = pruning and not a.dry_run
-    for link, reason in stale:
-        target = link.readlink()
-        if prune:
-            link.unlink()
-        action = "removed" if prune else "would remove" if pruning else "kept; --prune-stale removes it"
-        print(f"stale: {link} links to {target} ({reason}); {action}")
+    if prune and not _dir_fd_supported():
+        raise ValueError(PRUNE_UNAVAILABLE_ERROR)
+    archive = home / ".agents/skills-archive" / f"pre-catalog-{time.strftime('%Y%m%dT%H%M%S')}-{time.time_ns()}"
+    outcomes = {}
+    conflicts = 0
+    shared = AGENTS in roots
+    for name in names:
+        results = {}
+        for root in roots:
+            if root == AGENTS:
+                result = link_agents(name, home, archive, a.dry_run)
+            elif results.get(AGENTS, "").startswith("conflict"):
+                result = "skipped"
+            elif name in codex_only:
+                result = "codex only"
+            else:
+                result = link_mirror(name, home, root, a.dry_run, shared=shared)
+            results[root] = result
+            conflicts += result.startswith("conflict")
+        outcomes[name] = results
+        agents, claude, antigravity = (results.get(root, "not selected") for root in HARNESS_ROOTS["all"])
+        line = f"{name:<26} agents: {agents}; claude: {claude}"
+        if ANTIGRAVITY in roots:
+            line += f"; antigravity: {antigravity}"
+        print(line)
+    stale = stale_links(home, codex_only)
+    actions = {}
+    if prune:
+        for index, entry in sorted(enumerate(stale), key=lambda pair: pair[1].root == AGENTS):
+            removed = prune_stale_link(entry, codex_only=codex_only, codex_only_loader=_load_codex_only)
+            actions[index] = "removed" if removed else "skipped (changed before removal)"
+    for index, entry in enumerate(stale):
+        action = actions[index] if prune else ("would remove" if pruning else "kept; --prune-stale removes it")
+        print(f"stale: {entry.link} links to {entry.raw_target} ({entry.reason}); {action}")
     print(f"\n{len(names)} skills, {conflicts} conflicts, {len(stale)} stale links"
           f"{' (dry run, nothing changed)' if a.dry_run else ''}")
-    missing = missing_companions(names, packs, home, a.harness, codex_only)
+    missing = missing_companions(outcomes, packs, home, codex_only, a.dry_run)
     for name, needed in missing.items():
-        print(f"warning: {name} works with {', '.join(needed)}; not selected and not installed.")
+        print(f"warning: {name} works with {', '.join(needed)}; missing from a selected harness.")
     if missing:
         extra = sorted({c for needed in missing.values() for c in needed})
         harness = f" --harness {a.harness}" if a.harness != "both" else ""
@@ -330,9 +435,13 @@ def main() -> int:
         ap.error("--prune-only takes no --only, --pack or --prune-stale")
     try:
         return run(a)
-    except OSError as error:
-        print(f"Stopped: {error.strerror or error}: {error.filename2 or error.filename}. Fix that path and rerun; "
-              "any links already made stay in place.", file=sys.stderr)
+    except ValueError as error:
+        print(f"Stopped: {error}", file=sys.stderr)
+        return 2
+    except (OSError, shutil.Error) as error:
+        path = getattr(error, "filename2", None) or getattr(error, "filename", None)
+        detail = f"{getattr(error, 'strerror', None) or error}{f': {path}' if path else ''}"
+        print(f"Stopped: {detail}. Fix that path and rerun; any links already made stay in place.", file=sys.stderr)
         return 2
 
 

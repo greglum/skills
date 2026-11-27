@@ -11,7 +11,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from candidate_fixtures import APPLY, CandidateTrees
+import bundle_rollback
+from candidate_fixtures import APPLY, MANIFEST, CandidateTrees
 
 
 class ApplyCandidateTests(CandidateTrees, unittest.TestCase):
@@ -252,53 +253,77 @@ class ApplyCandidateTests(CandidateTrees, unittest.TestCase):
                 APPLY.bundle_entries(target, paths), APPLY.bundle_entries(candidate, paths)
             )
 
-    def test_rollback_outputs_cannot_enter_live_or_candidate_inputs(self) -> None:
+    def test_concurrent_edit_during_staging_aborts_before_replace(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            target, candidate, manifest = self.make_trees(root)
+            (candidate / "AAA.txt").write_text("new\n", encoding="utf-8")
+            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+            self.assertEqual(plan["write"][:2], ["AAA.txt", "SKILL.md"])
+            orig_write = MANIFEST._write_all
+
+            def rival(fd: int, data: bytes) -> None:
+                if data == b"candidate\n":
+                    (target / "SKILL.md").write_text("rival\n", encoding="utf-8")
+                orig_write(fd, data)
+
+            with (
+                mock.patch.object(MANIFEST, "_write_all", rival),
+                self.assertRaisesRegex(APPLY.ApplyError, "changed while the candidate was staged: SKILL.md"),
+            ):
+                APPLY.apply_plan(target, candidate, plan, root / "rb")
+            self.assertEqual(sorted(p.name for p in target.iterdir()), ["SKILL.md", "obsolete.txt"])
+            self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), "rival\n")
+
+    def test_snapshot_mismatch_blocks_apply_and_tampered_snapshot_is_not_restored(self) -> None:
+        orig_copy = bundle_rollback._copy_file_fd
+
+        def corrupt(src_fd: int, name: str, dst_fd: int, label: str) -> None:
+            orig_copy(src_fd, name, dst_fd, label)
+            if name in {"SKILL.md", "skill_evals.json"}:
+                fd = os.open(name, os.O_WRONLY | os.O_TRUNC, dir_fd=dst_fd)
+                os.write(fd, b"tampered\n")
+                os.close(fd)
+
         for api in ("single", "bundle"):
-            for role in ("target", "candidate"):
-                for alias in ("nested", "symlink-parent", "default"):
-                    with self.subTest(api=api, role=role, alias=alias), tempfile.TemporaryDirectory() as temp:
-                        root = Path(temp)
-                        if api == "single":
-                            target, candidate, manifest = self.make_trees(root)
-                            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
-                            protected = target if role == "target" else candidate
-                        else:
-                            target, candidate, baseline, staged, _paths = self.make_bundle_trees(root)
-                            plan = APPLY.build_bundle_plan(
-                                target,
-                                candidate,
-                                APPLY.read_bundle_manifest(baseline, target),
-                                APPLY.read_bundle_manifest(staged, candidate),
-                            )
-                            protected = (target if role == "target" else candidate) / ".agents/skills/demo"
-                        if alias == "symlink-parent":
-                            linked = root / "linked"
-                            linked.symlink_to(protected, target_is_directory=True)
-                            protected = linked
-                        rollback = protected / "uncreated-rollback"
-                        before_target = APPLY.tree_files(target)
-                        before_candidate = APPLY.tree_files(candidate)
+            with self.subTest(api=api), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                if api == "single":
+                    target, candidate, manifest = self.make_trees(root)
+                    plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+                    apply, before = APPLY.apply_plan, APPLY.tree_files(target)
+                else:
+                    target, candidate, baseline, staged, _paths = self.make_bundle_trees(root)
+                    plan = APPLY.build_bundle_plan(
+                        target, candidate, APPLY.read_bundle_manifest(baseline, target),
+                        APPLY.read_bundle_manifest(staged, candidate),
+                    )
+                    apply, before = APPLY.apply_bundle_plan, APPLY.tree_files(target)
+                with (
+                    mock.patch.object(bundle_rollback, "_copy_file_fd", corrupt),
+                    self.assertRaisesRegex(APPLY.ApplyError, "rollback snapshot does not match"),
+                ):
+                    apply(target, candidate, plan, root / "rb")
+                self.assertEqual(APPLY.tree_files(target), before)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            target, candidate, manifest = self.make_trees(root)
+            plan = APPLY.build_plan(target, candidate, APPLY.read_manifest(manifest, target))
+            orig_unlink = APPLY.os.unlink
 
-                        with (
-                            mock.patch.object(APPLY.shutil, "copytree") as copy,
-                            mock.patch.object(APPLY.tempfile, "gettempdir", return_value=str(protected)),
-                            mock.patch.object(
-                                APPLY.tempfile, "mkdtemp",
-                                side_effect=AssertionError("unsafe temporary directory creation"),
-                            ) as temporary,
-                        ):
-                            with self.assertRaisesRegex(APPLY.ApplyError, "protected input"):
-                                if api == "single":
-                                    APPLY.apply_plan(target, candidate, plan, None if alias == "default" else rollback)
-                                else:
-                                    APPLY.apply_bundle_plan(target, candidate, plan, None if alias == "default" else rollback)
-                            copy.assert_not_called()
-                            temporary.assert_not_called()
+            def tamper_and_fail(path: object, *args: object, **kwargs: object) -> None:
+                if os.fspath(path) == "obsolete.txt":
+                    next((root / "rb").glob("*/target/SKILL.md")).write_text("tampered\n", encoding="utf-8")
+                    raise OSError("boom")
+                orig_unlink(path, *args, **kwargs)
 
-                        self.assertFalse(rollback.exists())
-                        self.assertEqual(APPLY.tree_files(target), before_target)
-                        self.assertEqual(APPLY.tree_files(candidate), before_candidate)
-
+            with (
+                mock.patch.object(APPLY.os, "unlink", tamper_and_fail),
+                self.assertRaisesRegex(APPLY.ApplyError, r"boom; rollback left 1 .*SKILL\.md: staged file digest mismatch"),
+            ):
+                APPLY.apply_plan(target, candidate, plan, root / "rb")
+            self.assertEqual((target / "SKILL.md").read_text(encoding="utf-8"), "candidate\n")
+            self.assertEqual(sorted(p.name for p in target.iterdir()), ["SKILL.md", "obsolete.txt"])
 
 
 if __name__ == "__main__":

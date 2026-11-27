@@ -49,7 +49,7 @@ implementation copied.
   contrasts, composition, experiment identity and evidence-supported lessons.
 - [Harness2 paper](https://arxiv.org/html/2610.14224v1), Xu and colleagues, October 2026,
   sections 2-4. Its benchmark and ablation findings support trials, not a promise of
-  gains for another repository. Paper reuse rights unassessed; original paraphrase only.
+  gains for another repository. CC BY 4.0; original paraphrase only.
 - [Harness-Delta Attribution](https://arxiv.org/html/2610.22466v1), Ding and colleagues,
   October 15, 2026, sections 3-5, CC BY 4.0. Compute matching, shortcut inspection and
   held-out transfer inform limits on benefit claims. The study tests other frameworks;

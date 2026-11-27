@@ -7,7 +7,8 @@ description: >-
 compatibility: >-
   Works with repository source and read-only cloud CLI access (aws, gcloud). Without cloud CLI
   credentials, audits IaC and docs statically and reports live billing, metrics, and account
-  checks unavailable. Never mutates cloud state.
+  checks unavailable. Never mutates cloud state. Optional companions iac-teardown,
+  security-audit, and docs-sync can be skipped when unavailable, marking those handoffs unrun.
 ---
 
 # Cloud operations and cost audit

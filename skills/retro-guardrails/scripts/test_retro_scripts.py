@@ -327,6 +327,20 @@ class RetroScriptsTests(unittest.TestCase):
         )
         self.assertNotEqual(proc_no_git.returncode, 0)
 
+    def test_core_worktree_wins_over_a_separate_git_dir_named_dot_git(self) -> None:
+        root = self.root.resolve()
+        work, git_dir = root / "nested" / "deeper" / "work", root / "meta" / ".git"
+        work.parent.mkdir(parents=True)
+        git_dir.parent.mkdir()
+        subprocess.run(
+            ["git", "init", "-q", f"--separate-git-dir={git_dir}", str(work)],
+            env=BASE_ENV, check=True, capture_output=True,
+        )
+        for args in (["config", "core.worktree", str(work)], ["remote", "add", "origin", "../upstream.git"]):
+            subprocess.run(["git", "-C", str(work), *args], env=BASE_ENV, check=True, capture_output=True)
+        expected = TempGitRepo(root / "reference", remote=str(work.parent / "upstream.git"))
+        self.assertEqual(retro_state.repo_key(work), retro_state.repo_key(expected.root))
+
     def test_github_helpers(self) -> None:
         ssh_remote = "git" + "@" + "github.com:org/repo.git"
         self.assertEqual(github_evidence.github_slug(ssh_remote), "org/repo")

@@ -50,19 +50,22 @@ propose a candidate owner and wording without creating unasked files.
 
 If the rule exists, find whether the problem was discovery, wording, a misleading example,
 or an unenforced invariant. If existing guidance is partly right, replace the stale or
-ambiguous wording in place. Keep qualitative judgment, style, and design tradeoffs in the
-relevant design, writing, engineering, or skill guide. Hand off deterministic invariants
-expressible as types, schema, lint, or gates to `encode-correction` (supplying source
-revision, evidence, scope, and target owner). Keep a short pointer where readers start only
-if they would otherwise miss the owner.
+ambiguous wording in place. When a rule encodes a deterministic invariant (code, type, schema,
+lint, or hook check) or when the same prose rule has already failed twice without an intervening
+deterministic guard, stop rewording prose and hand off to `encode-correction` (supplying source
+revision, finding ID, verified incidents, scope, target owner, and unresolved limits). Keep qualitative judgment, style, and design
+tradeoffs in the relevant design, writing, engineering, or skill guide. Keep a short pointer where readers start
+only if they would otherwise miss the owner.
 
 State the expected behavior, when it applies, and the verified reason when that reason
 changes future decisions. Link stable evidence when useful. Keep raw transcripts, private
 details, and unverified motivations out of shared guidance. Preserve intentional exceptions.
 A project decision belongs in the project. Change a reusable skill only when the lesson
-also applies outside that project or corrects the skill's general procedure; for catalog
-bundles, follow [skill refinement](references/skill-refinement.md) to pick `SKILL.md`,
-dated `references/`, or bundled `scripts/` plus a planted-defect test.
+also applies outside that project or corrects the skill's general procedure; before editing
+a reusable skill, check its confusable siblings (and any shared catalog descriptions) so
+boundaries and defaults remain consistent without contradictions, and for catalog bundles
+follow [skill refinement](references/skill-refinement.md) to pick `SKILL.md`, dated
+`references/`, or bundled `scripts/` plus a planted-defect test.
 
 Apply supported edits when documentation or skill maintenance is within the request. When a
 candidate falls outside authorized edit scope, surface it with these fields instead of

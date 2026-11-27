@@ -18,6 +18,6 @@ The analyzers stay small, fast, deterministic, and dependency-free while making 
 ## Code References
 
 - `skills/analyze-agent-history/scripts/analyze_history.py:16`
-- `skills/retro-agent-friction/scripts/friction_counts.py:31`
-- `skills/retro-agent-friction/scripts/record_view.py:20`
-- `skills/retro-agent-friction/scripts/record_view.py:62`
+- `skills/retro-agent-friction/scripts/friction_counts.py:34`
+- `skills/retro-agent-friction/scripts/record_view.py:21`
+- `skills/retro-agent-friction/scripts/record_view.py:59`

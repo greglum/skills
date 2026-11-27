@@ -24,11 +24,48 @@ def _git(repo: Path, *args: str) -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
+def _local_path(remote: str) -> str | None:
+    """The filesystem path a remote names; None when it is empty, another URL scheme or SCP `host:path`."""
+    if remote.startswith("file://"):
+        return remote.removeprefix("file://localhost").removeprefix("file://")
+    if "://" in remote or ":" in remote.split("/", 1)[0]:
+        return None
+    return remote or None
+
+
+def _local_base(repo: Path) -> Path | None:
+    """Base folder for resolving a relative origin URL, or None when ambiguous."""
+    is_bare = (_git(repo, "rev-parse", "--is-bare-repository") == "true"
+               or _git(repo, "config", "--type=bool", "--get", "core.bare") == "true")
+    common = _git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not common:
+        return repo
+    common_path = Path(common)
+    if is_bare:
+        return common_path
+    if worktree := _git(repo, "config", "--get", "core.worktree"):
+        return (common_path / worktree).resolve()
+    if common_path.name == ".git":
+        return common_path.parent
+    return None
+
+
 def repo_key(repo: Path) -> str:
-    """Key by the origin URL so worktrees and clones share state; fall back to the git common dir."""
+    """Key by the origin URL so worktrees and clones share state; fall back to the git common dir.
+
+    A filesystem origin is resolved first, so unrelated repositories that spell it alike stay apart.
+    """
     remote = _git(repo, "remote", "get-url", "origin") or ""
-    identity = re.sub(r"^(ssh://)?(git@|https?://)", "", remote).replace(":", "/")
-    identity = identity.removesuffix(".git").rstrip("/").lower()
+    local = _local_path(remote)
+    if local is None:
+        identity = re.sub(r"^(ssh://)?(git@|https?://)", "", remote).replace(":", "/")
+        identity = identity.removesuffix(".git").rstrip("/").lower()
+    elif Path(local).is_absolute():
+        identity = f"local:{Path(local).resolve().as_posix()}"
+    elif (base := _local_base(repo)) is not None:
+        identity = f"local:{(base / local).resolve().as_posix()}"
+    else:
+        identity = ""
     if not identity:
         identity = _git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir") or ""
     if not identity:

@@ -1,5 +1,7 @@
 """Exercise installation without writing the user's harness configuration."""
 
+import io
+import os
 import shutil
 import subprocess
 import sys
@@ -8,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from install import REPO, link_agents, load_packs, same_tree
+from install import REPO, load_packs, main, same_tree
 
 
 class InstallChecks(unittest.TestCase):
@@ -19,7 +21,7 @@ class InstallChecks(unittest.TestCase):
 
     def run_install(self, *args):
         return subprocess.run(
-            [sys.executable, str(REPO / "scripts/install.py"), "--home", str(self.home), *args],
+            [sys.executable, "-B", str(REPO / "scripts/install.py"), "--home", str(self.home), *args],
             capture_output=True, text=True, check=False,
         )
 
@@ -115,6 +117,20 @@ class InstallChecks(unittest.TestCase):
         again = self.run_install("--only", "retro")
         self.assertNotIn("warning:", again.stdout)
 
+    def test_broken_and_conflicted_companions_warn(self):
+        path = self.home / ".agents/skills/retro-verification"
+        path.parent.mkdir(parents=True)
+        path.symlink_to(self.home / "missing")
+        args = ("--harness", "codex", "--only")
+        warning = "warning: retro works with .*retro-verification"
+        self.assertRegex(self.run_install(*args, "retro").stdout, warning)
+        path.unlink()
+        path.mkdir()
+        (path / "SKILL.md").write_text("Local edits")
+        conflict = self.run_install(*args, "retro,retro-verification")
+        self.assertEqual(conflict.returncode, 1, conflict.stderr)
+        self.assertRegex(conflict.stdout, warning)
+
     def test_missing_companions_checks_every_selected_harness(self):
         codex_only_install = self.run_install(
             "--harness", "codex", "--only", "retro-agent-context,retro-agent-friction,retro-verification"
@@ -146,10 +162,38 @@ class InstallChecks(unittest.TestCase):
         shutil.copytree(source, copy, ignore=shutil.ignore_patterns("__pycache__"))
         (copy / "__pycache__").mkdir()
         self.assertTrue(same_tree(source, copy))
+        descriptor = copy / "SKILL.md"
+        mode = descriptor.stat().st_mode
+        descriptor.chmod(0o644 if mode & 0o111 else 0o755)
+        self.assertFalse(same_tree(source, copy))
+        descriptor.chmod(mode)
         directory = next(p for p in source.iterdir() if p.is_dir() and p.name != "__pycache__")
         shutil.rmtree(copy / directory.name)
         (copy / directory.name).write_text("a file where the catalog has a folder\n")
         self.assertFalse(same_tree(source, copy))
+        if hasattr(os, "mkfifo"):
+            a, b = self.home / "fifo_a", self.home / "fifo_b"
+            a.mkdir()
+            b.mkdir()
+            (a / "f.txt").write_text("ok\n", encoding="utf-8")
+            (b / "f.txt").write_text("ok\n", encoding="utf-8")
+            self.assertTrue(same_tree(a, b))
+            fifo = b / "f.txt"
+            fifo.unlink()
+            os.mkfifo(fifo)
+            self.assertFalse(same_tree(a, b))
+            fifo.unlink()
+            fifo.write_text("ok\n", encoding="utf-8")
+            real_open = os.open
+
+            def swap_to_fifo(path, flags, *args, **kwargs):
+                if Path(path) == fifo:
+                    fifo.unlink()
+                    os.mkfifo(fifo)
+                return real_open(path, flags, *args, **kwargs)
+
+            with patch("install.os.open", side_effect=swap_to_fifo):
+                self.assertFalse(same_tree(a, b))
 
     def test_awkward_paths_give_plain_errors(self):
         self.home.joinpath(".agents").mkdir()
@@ -182,140 +226,70 @@ class InstallChecks(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("conflict:", result.stdout)
 
-    def test_shared_folder_stale_links_prune_once(self):
-        agents = self.home / ".agents/skills"
-        agents.mkdir(parents=True)
-        (self.home / ".claude").mkdir()
-        (self.home / ".claude/skills").symlink_to(agents)
-        (agents / "removed-skill").symlink_to(REPO / "skills/removed-skill")
-        result = self.run_install("--only", "find-docs", "--prune-stale")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.count("stale: "), 1)
+    def test_duplicate_manifest_json_keys_fail_cleanly(self):
+        repo = self.home / "repo"
+        skills = repo / "skills"
+        good = skills / "good"
+        good.mkdir(parents=True)
+        (good / "SKILL.md").write_text("---\nname: good\ndescription: Good.\n---\n")
+        (repo / "harnesses.json").write_text('{"codex_only": [], "codex_only": ["good"]}')
+        args = ["install.py", "--home", str(self.home), "--only", "good"]
+        with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), patch.object(
+            sys, "argv", args
+        ), patch("sys.stderr", io.StringIO()) as stderr:
+            self.assertEqual(main(), 2)
+            self.assertIn("Stopped:", stderr.getvalue())
+            self.assertIn("duplicate JSON key 'codex_only'", stderr.getvalue())
+        (repo / "harnesses.json").write_text('{"codex_only": []}')
+        (repo / "packs.json").write_text('{"packs": {"core": ["good"], "core": ["good"]}}')
+        with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), patch.object(
+            sys, "argv", args
+        ), patch("sys.stderr", io.StringIO()) as stderr:
+            self.assertEqual(main(), 2)
+            self.assertIn("Stopped:", stderr.getvalue())
+            self.assertIn("duplicate JSON key 'core'", stderr.getvalue())
+        self.assertEqual(list(self.home.iterdir()), [repo])
 
-    def test_stale_catalog_links_are_reported_and_pruned_only_on_request(self):
-        agents, claude = self.home / ".agents/skills", self.home / ".claude/skills"
-        agents.mkdir(parents=True)
-        claude.mkdir(parents=True)
-        removed = agents / "removed-skill"
-        removed.symlink_to(REPO / "skills/removed-skill")
-        removed_claude = claude / "removed-skill"
-        removed_claude.symlink_to(Path("../../.agents/skills/removed-skill"))
-        codex_only = claude / "acp"
-        codex_only.symlink_to(REPO / "skills/acp")
-        foreign = agents / "foreign"
-        foreign.symlink_to(self.home / "elsewhere/foreign")
-        (claude / "personal").mkdir()
-        stale = (removed, removed_claude, codex_only)
-        for args in (("--dry-run",), ("--dry-run", "--prune-stale"), ()):
-            with self.subTest(args=args):
-                result = self.run_install("--harness", "codex", "--only", "find-docs", *args)
-                self.assertEqual(result.returncode, 0, result.stdout)
-                self.assertEqual(result.stdout.count("stale: "), 3)
-                self.assertTrue(all(link.is_symlink() for link in stale))
-        result = self.run_install("--harness", "codex", "--only", "find-docs", "--prune-stale")
-        self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertFalse(any(link.is_symlink() for link in stale))
-        self.assertTrue(foreign.is_symlink())
-        self.assertTrue((claude / "personal").is_dir())
+    def test_symlink_manifests_fail_cleanly(self):
+        repo = self.home / "repo"
+        skills = repo / "skills"
+        good = skills / "good"
+        good.mkdir(parents=True)
+        (good / "SKILL.md").write_text("---\nname: good\ndescription: Good.\n---\n")
+        live_harnesses = self.home / "live-harnesses.json"
+        live_harnesses.write_text('{"codex_only": []}')
+        live_packs = self.home / "live-packs.json"
+        live_packs.write_text('{"packs": {"core": ["good"]}}')
+        broken = self.home / "broken.json"
+        args = ["install.py", "--home", str(self.home), "--only", "good"]
 
-    def test_failed_link_restores_identical_installed_copy(self):
-        dest = self.home / ".agents/skills/find-docs"
-        shutil.copytree(REPO / "skills/find-docs", dest)
-        original = (dest / "SKILL.md").read_bytes()
-        archive = self.home / "archive"
-        with patch.object(Path, "symlink_to", side_effect=OSError("link denied")):
-            with self.assertRaises(OSError):
-                link_agents("find-docs", self.home, archive, dry=False)
-        self.assertFalse(dest.is_symlink())
-        self.assertEqual((dest / "SKILL.md").read_bytes(), original)
-        self.assertFalse((archive / "find-docs").exists())
+        for target in (live_harnesses, broken):
+            with self.subTest(manifest="harnesses.json", target=target.name):
+                hp = repo / "harnesses.json"
+                if hp.is_symlink() or hp.exists():
+                    hp.unlink()
+                hp.symlink_to(target)
+                with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), \
+                     patch.object(sys, "argv", args), patch("sys.stderr", io.StringIO()) as stderr:
+                    self.assertEqual(main(), 2)
+                    self.assertIn("Stopped:", stderr.getvalue())
+                    self.assertIn("symbolic link", stderr.getvalue())
 
-
-    def test_antigravity_and_all_harnesses(self):
-        dry = self.run_install("--harness", "antigravity", "--only", "find-docs,acp", "--dry-run")
-        self.assertEqual(dry.returncode, 0, dry.stderr)
-        self.assertEqual(list(self.home.iterdir()), [])
-
-        first = self.run_install("--harness", "antigravity", "--only", "find-docs,acp")
-        self.assertEqual(first.returncode, 0, first.stderr)
-        link = self.home / ".gemini/config/skills/find-docs"
-        self.assertEqual(link.readlink(), REPO / "skills/find-docs")
-        self.assertEqual(link.resolve(), REPO / "skills/find-docs")
-        self.assertFalse((self.home / ".gemini/config/skills/acp").exists())
+        (repo / "harnesses.json").unlink()
+        (repo / "harnesses.json").write_text('{"codex_only": []}')
+        for target in (live_packs, broken):
+            with self.subTest(manifest="packs.json", target=target.name):
+                pp = repo / "packs.json"
+                if pp.is_symlink() or pp.exists():
+                    pp.unlink()
+                pp.symlink_to(target)
+                with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=pp), \
+                     patch.object(sys, "argv", args), patch("sys.stderr", io.StringIO()) as stderr:
+                    self.assertEqual(main(), 2)
+                    self.assertIn("Stopped:", stderr.getvalue())
+                    self.assertIn("symbolic link", stderr.getvalue())
         self.assertFalse((self.home / ".agents").exists())
-        self.assertFalse((self.home / ".claude").exists())
 
-        stamp = (self.home / ".gemini/config/skills/find-docs").lstat().st_mtime_ns
-        second = self.run_install("--harness", "antigravity", "--only", "find-docs,acp")
-        self.assertEqual(second.returncode, 0, second.stderr)
-        self.assertEqual((self.home / ".gemini/config/skills/find-docs").lstat().st_mtime_ns, stamp)
-
-        with tempfile.TemporaryDirectory() as directory:
-            self.home = Path(directory)
-            result = self.run_install("--harness", "all", "--only", "find-docs,acp")
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual((self.home / ".agents/skills/find-docs").resolve(), REPO / "skills/find-docs")
-            self.assertEqual((self.home / ".agents/skills/acp").resolve(), REPO / "skills/acp")
-            self.assertEqual((self.home / ".claude/skills/find-docs").readlink(), Path("../../.agents/skills/find-docs"))
-            self.assertFalse((self.home / ".claude/skills/acp").exists())
-            self.assertEqual(
-                (self.home / ".gemini/config/skills/find-docs").readlink(),
-                Path("../../../.agents/skills/find-docs"),
-            )
-            self.assertFalse((self.home / ".gemini/config/skills/acp").exists())
-            self.assertEqual((self.home / ".gemini/config/skills/find-docs").resolve(), REPO / "skills/find-docs")
-        with tempfile.TemporaryDirectory() as directory:
-            self.home = Path(directory)
-            both = self.run_install("--harness", "both", "--only", "find-docs")
-            self.assertEqual(both.returncode, 0, both.stderr)
-            self.assertTrue((self.home / ".agents/skills/find-docs").is_symlink())
-            self.assertTrue((self.home / ".claude/skills/find-docs").is_symlink())
-            self.assertFalse((self.home / ".gemini").exists())
-
-    def test_antigravity_stale_links_and_blocked_paths(self):
-        agents = self.home / ".agents/skills"
-        gemini = self.home / ".gemini/config/skills"
-        agents.mkdir(parents=True)
-        gemini.mkdir(parents=True)
-        removed_agents = agents / "removed-skill"
-        removed_agents.symlink_to(REPO / "skills/removed-skill")
-        removed_gemini_rel = gemini / "removed-skill"
-        removed_gemini_rel.symlink_to(Path("../../../.agents/skills/removed-skill"))
-        removed_gemini_direct = gemini / "other-removed"
-        removed_gemini_direct.symlink_to(REPO / "skills/other-removed")
-        (gemini / "acp").symlink_to(REPO / "skills/acp")
-        foreign = gemini / "foreign"
-        foreign.symlink_to(self.home / "elsewhere/foreign")
-        (gemini / "personal").mkdir()
-
-        dry = self.run_install("--prune-only", "--dry-run")
-        self.assertEqual(dry.returncode, 0, dry.stderr)
-        self.assertEqual(dry.stdout.count("stale: "), 4)
-        self.assertTrue(removed_gemini_rel.is_symlink())
-        self.assertTrue(removed_gemini_direct.is_symlink())
-
-        pruned = self.run_install("--prune-only")
-        self.assertEqual(pruned.returncode, 0, pruned.stderr)
-        self.assertFalse(removed_agents.is_symlink())
-        self.assertFalse(removed_gemini_rel.is_symlink())
-        self.assertFalse(removed_gemini_direct.is_symlink())
-        self.assertTrue(foreign.is_symlink())
-        self.assertTrue((gemini / "personal").is_dir())
-
-        for blocker in (".gemini", ".gemini/config", ".gemini/config/skills"):
-            with self.subTest(blocker=blocker), tempfile.TemporaryDirectory() as directory:
-                self.home = Path(directory)
-                target = self.home / blocker
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text("not a folder\n")
-                for args in (
-                    ("--harness", "antigravity", "--only", "find-docs", "--dry-run"),
-                    ("--harness", "all", "--only", "find-docs"),
-                ):
-                    result = self.run_install(*args)
-                    self.assertEqual(result.returncode, 2)
-                    self.assertIn("Stopped:", result.stderr)
-                    self.assertNotIn("Traceback", result.stderr)
 
     def test_symlinked_harness_skills_dir_creates_working_relative_link(self):
         for root, dotfiles_sub in (

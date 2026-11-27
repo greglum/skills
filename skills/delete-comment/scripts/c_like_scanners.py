@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from scanners import CommentHit, _block_metrics, is_directive
+from scanners import CommentHit, _block_metrics, is_directive, split_lf_lines
 
 REGEX_PRECEDING_KEYWORDS = {
     "return", "case", "throw", "typeof", "void", "delete", "await", "yield",
@@ -55,7 +55,7 @@ def _scan_template_tail(text: str, start: int, stack: list[int]) -> int:
 def scan_c_like(rel_path: str, text: str, lang: str) -> list[CommentHit]:
     """Scan JS/TS, Go, Rust, or C/C++/Java code for // and /* */ comments."""
     hits: list[CommentHit] = []
-    lines = text.splitlines()
+    lines = split_lf_lines(text)
     n, i, line, line_start = len(text), 0, 1, 0
     can_start_regex = True
     tpl_stack: list[int] = []

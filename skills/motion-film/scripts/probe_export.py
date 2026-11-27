@@ -118,7 +118,7 @@ def main():
                              video_codec=args.video_codec, pixel_format=args.pixel_format,
                              tolerance=tolerance)
         report["media"] = str(media)
-    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         report = dict(status="UNAVAILABLE", scope="probe", error=str(error))
     print(json.dumps(report, indent=2, allow_nan=False))
     return {"PASS": 0, "FAIL": 1, "UNAVAILABLE": 2}[report["status"]]

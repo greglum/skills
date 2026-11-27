@@ -22,11 +22,12 @@ name only user paths, stable handles, required state, commands, and observable r
    its URL pattern, its scenario or seed parameters, and the data states it reaches. Say what
    still needs credentials without printing secret values (per the no-secrets rule in `SKILL.md`).
 3. **Traps.** Each trap you met, with its symptom and how to tell it from a defect: the port
-   moved, a setup or configuration page, a sign-in page, in-page tabs a route sweep misses,
-   a slow first compile, or a sandboxed browser crashing by signal (`SIGTRAP` with null exit
-   code) where a tool could hang waiting for a debug port instead of failing fast. Prefer a
-   dedicated headless browser binary (`CHROME_PATH` or bundled Playwright Chromium) over an
-   installed desktop browser to avoid keychain stalls.
+   moved, another worktree or agent already bound the same port (check the listener PID and
+   command with `lsof -i :<port>` or `ss -ltnp` and `ps`), a setup or configuration page, a
+   sign-in page, in-page tabs a route sweep misses, a slow first compile, or a sandboxed browser
+   crashing by signal (`SIGTRAP` with null exit code) where a tool could hang waiting for a
+   debug port instead of failing fast. Prefer a dedicated headless browser binary (`CHROME_PATH`
+   or bundled Playwright Chromium) over an installed desktop browser to avoid keychain stalls.
 4. **Features.** One entry per feature, in the format below. Past about ten features, use an
    index plus one file per feature in a sibling folder.
 5. **Cleanup.** Stop what the run started, including making the process exit handler remove
@@ -60,7 +61,9 @@ entry points and observations.
 
 An end state is something a user could check: "the row reads Saved and still does after a
 reload", not "the page loaded" or "no console errors". A status message alone is weak proof
-when a second view of the changed value exists.
+when a second view of the changed value exists. When proving a bug fix, record the observable
+failing state (or reproduction reference) before the fix alongside the verified post-fix end
+state.
 
 Readiness is distinct from the server listening and from the final feature result. Record
 the actual visible content or actionable control and how the browser waits for it. Prefer
@@ -96,3 +99,8 @@ observed November 4, 2026, sections Run and verify your app and Run your checks 
 commit. Living-page reuse rights were not established; original guidance only. Native feature
 availability is host/version-specific and was not trialed here. Recheck the installed host and
 project recipe before reuse; this branch adds no launcher or automatic recipe conversion.
+
+Observed November 25, 2026: port-listener PID/command verification and before/after fix capture
+ideas draw on [`rstack` `evidence-driven-testing`](https://github.com/michaelshimeles/rstack/blob/8ad39442fd64cf2b407249024c5310dda90f6283/evidence-driven-testing/SKILL.md)
+(no root license file; original wording only, no upstream code or scripts imported). Recheck
+if capture hygiene practices change.

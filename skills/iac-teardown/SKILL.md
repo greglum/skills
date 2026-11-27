@@ -3,9 +3,11 @@ name: iac-teardown
 disable-model-invocation: true
 description: >-
   Preflight and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state
-  migrations without breaking live sibling services. Catches unapplied import blocks, shared
-  DNS or email records, deletion locks, versioned storage, and unexpected plan drift before
-  destroy. Not for code-tree dead code (delete-first) or cloud billing triage (cloud-ops-audit).
+  migrations without breaking live sibling services. Invoke explicitly with /iac-teardown or
+  $iac-teardown. Catches unapplied import blocks, shared DNS or email records, deletion locks,
+  versioned storage, and unexpected plan drift before destroy. Not for code-tree dead code
+  (delete-first), cloud billing triage (cloud-ops-audit), or data migrations
+  (reconcile-migration).
 compatibility: >-
   Needs Python 3.10+ for the bundled static preflight script. Live state checks, saved plans,
   and applies require Terraform or OpenTofu CLI and explicit user authorization; without them,
@@ -44,8 +46,9 @@ remote state:
 python3 scripts/preflight_tf.py /path/to/tf-dir
 ```
 
-`preflight_tf.py` emits JSON and exits `0` when clean, `2` when teardown hazards are found, or
-`1` on invalid arguments or unreadable inputs. If `preflight_tf.py` exits `1`, stop and resolve
+`preflight_tf.py` scans `.tf` and `.tofu` HCL files, emits JSON, and exits `0` when clean, `2`
+when teardown hazards are found, or `1` on invalid arguments, unreadable/empty inputs, or
+unsupported `.tf.json`/`.tofu.json` files. If `preflight_tf.py` exits `1`, stop and resolve
 the input error before continuing. When live read-only inspection is authorized, capture `terraform state list` to a private temp
 file outside the repo and pass `--state-list <file>`. If `terraform` or `tofu` or cloud
 credentials are unavailable, run static preflight only, mark live state and plan checks

@@ -144,6 +144,8 @@ claim. For planted-defect cases on real source, an additional finding is pending
 adjudication until checked, not automatically a false positive or a new ground-truth success.
 Keep that adjudication outside the fixed score until the expected set is resolved.
 
+Classify each assertion by comparing with-skill runs against the no-skill control. Assertions that always pass in both arms are non-discriminating and show baseline capability rather than skill value. Assertions that always fail in both arms point to a broken grader or a task outside the model's reach. Assertions that fail with the skill but pass without it show the skill is hurting performance. Assertions with high run-to-run variance are flaky and need sharper grading or repeated trials before judging a change.
+
 Store each assertion as:
 
 ```json
@@ -198,12 +200,17 @@ Create ten realistic queries:
   skill or ordinary agent behavior.
 
 Install the user's other skills, or present their names and descriptions, alongside the target;
-a lone skill saturates because nothing competes for the query. Run every query once. A positive
-passes when the trace proves this skill's `SKILL.md` was loaded; a negative passes when it was
-not loaded. Rerun only first-pass failures twice. After three total runs, treat a positive as
-passing with at least two observed loads and a negative as passing with at most one observed
-load. Report raw counts, client, model, and the trace mechanism. This adaptive default spends
-repeated runs where variance is visible.
+a lone skill saturates because nothing competes for the query. Record each probe run in one of
+four outcome states (adapted in original prose from `google/skill-reach`, commit `6568a121`):
+`fired` when the trace proves this skill's `SKILL.md` was loaded, `not fired` when a valid run
+completed without loading it, `error` for a timeout, crash, or empty trace (never count an error
+as a `not fired` miss), and `inconclusive` when too few valid non-error runs remain to score.
+On failed probes, also record any rival skill that loaded instead so description collisions can
+be fixed at the boundary. Run every query once: a positive passes on `fired`, and a negative
+passes on `not fired`. Rerun only first-pass failures twice. After three valid runs, treat a
+positive as passing with at least two observed loads and a negative as passing with at most one
+observed load. Report raw counts, outcome states, rival loads, client, model, and the trace
+mechanism. This adaptive default spends repeated runs where variance is visible.
 
 Observed 2026-11-20: Claude Code 2.1.325 traces are Skill tool calls in
 `claude -p --output-format json`, and Codex 0.161.0 and later emit `codex.skill_invocation` events marked explicit or implicit;

@@ -53,6 +53,15 @@ class CodexReceiptEvidence(unittest.TestCase):
                 self.assertTrue(all(value is None for value in report["token_usage"].values()))
                 self.assertNotIn("Private", json.dumps(report))
 
+    def test_raw_unicode_line_separators_inside_json_strings_do_not_split_events(self):
+        message = {"type": "item.completed", "item": {"type": "agent_message", "text": "a\u2028b\u2029c"}}
+        events = [{"type": "turn.started"}, message, {"type": "turn.completed", "usage": {
+            "input_tokens": 3, "output_tokens": 1}}]
+        raw = "\r\n".join(json.dumps(event, ensure_ascii=False) for event in events).encode()
+        report = import_receipt(raw, 0)
+        self.assertEqual((report["run_status"], report["total_tokens"]), ("completed", 4))
+        self.assertTrue(report["agent_message_observed"])
+
     def test_invalid_native_usage_and_broken_json_are_rejected_at_the_boundary(self):
         for raw in [b"", b"not-json\n", b"[]\n",
                     completed({"input_tokens": True}),
@@ -66,7 +75,7 @@ class CodexReceiptEvidence(unittest.TestCase):
             root = Path(directory)
             receipt, output = root / "events.jsonl", root / "timing.json"
             receipt.write_bytes(completed({"input_tokens": 10, "output_tokens": 4}))
-            command = [sys.executable, str(Path(__file__).with_name("import_codex_receipt.py")),
+            command = [sys.executable, "-B", str(Path(__file__).with_name("import_codex_receipt.py")),
                        str(receipt), "--exit-code", "0", "--output", str(output)]
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -75,6 +84,19 @@ class CodexReceiptEvidence(unittest.TestCase):
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 2)
             self.assertEqual(output.read_bytes(), before)
+            for name, line in (("top", '{"type": "turn.started", "type": "turn.completed"}'),
+                               ("usage", '{"type": "turn.completed", "usage": {"input_tokens": 1, "input_tokens": 9}}')):
+                with self.subTest(name=name):
+                    receipt.write_text('{"type": "turn.started"}\n' + line + "\n", encoding="utf-8")
+                    result = subprocess.run([*command[:-1], str(root / f"dup-{name}.json")],
+                                            capture_output=True, text=True, check=False)
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertIn("duplicate JSON key", result.stdout)
+                    self.assertFalse((root / f"dup-{name}.json").exists())
+            receipt.write_text('{"a":' * 1500 + "1" + "}" * 1500 + "\n", encoding="utf-8")
+            result = subprocess.run([*command[:-2]], capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"], "UNAVAILABLE")
 
 
 if __name__ == "__main__":

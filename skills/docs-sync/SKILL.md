@@ -54,8 +54,15 @@ dated plan, or evidence) and check current claims against owning source. Trace i
 behavior rather than copying source comments. Verify:
 
 - paths, section index registration, relative links, and heading anchors;
-- commands, prerequisites, and version constraints (CI workflows show real commands; lockfiles
-  and manifests own package-manager and version claims);
+- commands, prerequisites, and version constraints (CI workflows show real commands, lockfiles
+  and manifests own package-manager and version claims, and `retro-agent-context`'s
+  `missing_commands` check flags candidate stale Make/package scripts; deterministic doc checks
+  should name the failed claim and the repair path);
+- runnable code samples and docstrings (imports, signatures, defaults, failure-path examples
+  with real error types, and no hardcoded local paths or credentials; flag unverifiable
+  performance/compatibility claims lacking a repo-verifiable source, and flag docstrings that
+  only restate a signature without adding contracts such as units, ranges, errors, or side
+  effects);
 - loading (flag agent instruction files that no project harness loads per current harness docs);
 - ownership and duplication (competing canonical homes, template examples shown as shipped
   behavior, moved owners, instructions duplicated across rules, skills, and guides);
@@ -119,3 +126,7 @@ and checks separated into **passed**, **failed**, **unavailable**, and **unrun**
 command and exit-code receipts for every gate executed. Include per-file or named-group
 coverage and any proposed directory map for full-tree audits, and stay within the Section 1
 scope rules. Never claim a command works because its spelling matches source.
+
+Failure-path sample checks, source-backed claim discipline, and docstring-contract checks
+draw on [`guard-skills` `docs-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/docs-guard/SKILL.md)
+(MIT, observed November 25, 2026; original wording only).

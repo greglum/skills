@@ -3,8 +3,9 @@ name: web-app-design
 description: >-
   Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md.
   Audits edit nothing. Not for model-selected UI (bounded-generative-ui), AI-slop audits
-  (deslop-ui), width/state fit (fit-surface), or interaction motion (ui-motion, animate).
-compatibility: Reference search, draft briefs, and variant-board HTML use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified.
+  (deslop-ui), width/state fit (fit-surface), diagrams/cutaways (diagram-design,
+  system-anatomy), or interaction motion (ui-motion, animate).
+compatibility: Reference search, draft briefs, and variant-board HTML use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 
 # Web app design

@@ -24,6 +24,11 @@ it. It extends the audit's evidence ledger; it does not require a particular JSO
 5. Deliver the baseline identity, change scope, affected threat/control records, assumptions,
    residual risks and verification results or plans. List inaccessible evidence and unreviewed
    paths. Preserve the original model and follow the audit's report-location boundary.
+   Keep threat-model or scanner policy documents (`SECURITY_MODEL.md`) separate from GitHub's
+   vulnerability disclosure file (`SECURITY.md`) so scanner context never overwrites disclosure
+   instructions. In public repositories, keep open questions that hint at unfixed weaknesses out
+   of committed policy files and PR descriptions; track them privately or mark affected rules
+   unresolved until confirmed.
 
 Done when every examined baseline scenario affected by the change has a disposition and
 new scenarios have source evidence or explicit design premises. A design-level threat is

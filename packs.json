@@ -4,6 +4,7 @@
     "engineering": [
       "app-verifier",
       "audit-ai-code",
+      "client-parity",
       "cloud-ops-audit",
       "codebase-metrics",
       "delete-comment",
@@ -21,6 +22,7 @@
       "half-bounce-launch",
       "iac-teardown",
       "ios-ui-check",
+      "local-offload",
       "loop-engineering",
       "postgres-investigate",
       "reconcile-migration",
@@ -57,7 +59,9 @@
       "app-verifier",
       "encode-correction",
       "harden-skill",
+      "harness-health",
       "learn-taste",
+      "local-offload",
       "orchestrate-agents",
       "retro",
       "retro-agent-context",
@@ -70,6 +74,7 @@
       "animate",
       "blender-scene",
       "bounded-generative-ui",
+      "client-parity",
       "deslop",
       "deslop-ui",
       "find-animation-opportunities",
@@ -121,6 +126,9 @@
       "review-animations",
       "ui-motion"
     ],
+    "client-parity": [
+      "fit-surface"
+    ],
     "cloud-ops-audit": [
       "iac-teardown",
       "security-audit",
@@ -147,10 +155,12 @@
     "distribution-draft": [
       "deslop"
     ],
+    "harness-health": [
+      "retro-agent-context",
+      "retro-agent-friction"
+    ],
     "land-dirty-work": [
-      "land-pr",
-      "refresh-worktrees",
-      "repository-cleanup"
+      "land-pr"
     ],
     "learn-domain": [
       "extract-documents"

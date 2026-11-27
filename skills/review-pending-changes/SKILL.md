@@ -1,6 +1,6 @@
 ---
 name: review-pending-changes
-description: Assess requested uncommitted changes (staged, unstaged, untracked, deleted, and renamed paths; optional path filter in prompt) for defects and over-engineering before committing. Read-only APPROVE/REVISE/REJECT verdict; Codex explicit-only ($review-pending-changes). Use review-recent-commits for committed history, review-pr for a PR diff, acp to stage/commit, guided-review for reading guides, and review-source, audit-ai-code, or global-code-review for current-source, AI-code, or standards audits.
+description: Assess requested uncommitted changes (staged, unstaged, untracked, deleted, and renamed paths; optional path filter in prompt) for defects and over-engineering before committing. Read-only APPROVE/REVISE/REJECT verdict; Codex explicit-only ($review-pending-changes). Use land-dirty-work to revise/land dirty worktrees, review-recent-commits for commits, review-pr for PRs, acp to commit, guided-review for tours, and review-source, audit-ai-code, or global-code-review for source/AI/standards audits.
 disable-model-invocation: true
 compatibility: Requires read-only Git and file access. Does not execute target code unless separately authorized, or change the index or working tree.
 ---

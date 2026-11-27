@@ -48,7 +48,7 @@ report that and finish without creating a PR; commits alone do not prove a usefu
 
 ## 2. Verify gates and prepare content
 
-- **Gates and evidence:** Run required repository gates within the authorized scope or record
+- **Gates and evidence:** Run required repository gates against the exact selected head SHA within the authorized scope before drafting the PR title or body, or record
   why they are unavailable, and honor gates that must pass before publication. Separate
   passed, failed, unrun, and planned checks; never mark a planned test as passed or infer CI
   success from local output. Distinguish fresh execution from reused evidence: reuse a cached

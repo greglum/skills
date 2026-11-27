@@ -4,26 +4,32 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import os
 import re
 import stat
+import unicodedata
 from dataclasses import asdict
 from pathlib import Path
+from typing import Iterator
 from urllib.parse import unquote
 
+from bundle_hygiene import _strip_inline_code  # noqa: F401
+from bundle_hygiene import check_bundle_hygiene, markdown_lines, strip_markdown_inline_code
+from codex_policy import check_invocation_extensions, openai_policy  # noqa: F401
 from skill_frontmatter import (
     Field,
     Finding,
     add,
+    markdown_transition,
     parse_frontmatter,
     split_frontmatter,
-    strip_inline_comment,
-    unquote_scalar,
+    validate_field_types,
 )
 
 NAME_RE = re.compile(r"^(?!-)(?!.*--)[a-z0-9-]{1,64}(?<!-)$")
-LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+LINK_RE = re.compile(r"!?\[[^\[\]\n]*\]\(([^)\n]+)\)")
 SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 XML_TAG_RE = re.compile(r"<[^>]+>")
 
@@ -96,6 +102,15 @@ def check_bundle_entries(directory: Path, findings: list[Finding]) -> bool:
     return valid
 
 
+def is_valid_unicode_name(value: str) -> bool:
+    """Validate lowercase Unicode alphanumeric hyphen-case per Agent Skills spec."""
+    if not (1 <= len(value) <= 64) or value.startswith("-") or value.endswith("-") or "--" in value:
+        return False
+    return all(
+        ch == "-" or (ch.isalnum() and not ch.isupper() and not ch.istitle() and ch == ch.lower())
+        for ch in value
+    )
+
 
 def validate_fields(
     fields: dict[str, Field],
@@ -105,99 +120,39 @@ def validate_fields(
     findings: list[Finding],
 ) -> None:
     """Validate specification fields and identify portable harness extensions."""
+    validate_field_types(fields, skill_path, findings, profile=profile)
+
     for required in ("name", "description"):
         if required not in fields:
-            add(
-                findings,
-                "error",
-                "field-missing",
-                f"missing required field {required!r}",
-                skill_path,
-            )
+            add(findings, "error", "field-missing", f"missing required field {required!r}", skill_path)
 
     for key, field in fields.items():
         if key in CLAUDE_FIELDS:
             note = CLAUDE_FIELD_NOTES.get(key, "it is not portable Agent Skills metadata")
-            add(
-                findings,
-                "warning",
-                "harness-extension",
-                f"{key!r} is a Claude Code extension; {note}",
-                skill_path,
-                field.line,
-            )
+            add(findings, "warning", "harness-extension", f"{key!r} is a Claude Code extension; {note}", skill_path, field.line)
         elif key not in STANDARD_FIELDS:
-            add(
-                findings,
-                "error",
-                "field-unknown",
-                f"unknown frontmatter field {key!r} for profile {profile}",
-                skill_path,
-                field.line,
-            )
+            add(findings, "error", "field-unknown", f"unknown frontmatter field {key!r} for profile {profile}", skill_path, field.line)
 
     name = fields.get("name")
-    if name:
-        if not NAME_RE.fullmatch(name.value):
-            add(
-                findings,
-                "error",
-                "name-invalid",
-                "name must be 1-64 lowercase letters, digits, or hyphens with no edge "
-                "or consecutive hyphens",
-                skill_path,
-                name.line,
-            )
-        if name.value != directory.name:
-            add(
-                findings,
-                "error",
-                "directory-parity",
-                f"name {name.value!r} does not match directory {directory.name!r}",
-                skill_path,
-                name.line,
-            )
+    if name and name.style != "mapping":
+        if profile == "catalog":
+            valid_name = bool(NAME_RE.fullmatch(name.value))
+            same_dir = name.value == directory.name
+        else:
+            norm_name = unicodedata.normalize("NFKC", name.value)
+            valid_name = is_valid_unicode_name(norm_name)
+            same_dir = norm_name == unicodedata.normalize("NFKC", directory.name)
+        if not valid_name:
+            add(findings, "error", "name-invalid", "name must be 1-64 lowercase letters, digits, or hyphens with no edge or consecutive hyphens", skill_path, name.line)
+        if not same_dir:
+            add(findings, "error", "directory-parity", f"name {name.value!r} does not match directory {directory.name!r}", skill_path, name.line)
 
     description = fields.get("description")
-    if description:
-        if not description.value.strip():
-            add(
-                findings,
-                "error",
-                "description-empty",
-                "description must not be empty",
-                skill_path,
-                description.line,
-            )
+    if description and description.style != "mapping":
         if len(description.value) > 1024:
-            add(
-                findings,
-                "error",
-                "description-long",
-                f"description is {len(description.value)} characters; maximum is 1024",
-                skill_path,
-                description.line,
-            )
+            add(findings, "error", "description-long", f"description is {len(description.value)} characters; maximum is 1024", skill_path, description.line)
         if XML_TAG_RE.search(description.value):
-            add(
-                findings,
-                "error",
-                "description-tag",
-                "description must not contain XML/HTML tags",
-                skill_path,
-                description.line,
-            )
-
-    compatibility = fields.get("compatibility")
-    if compatibility and len(compatibility.value) > 500:
-        add(
-            findings,
-            "error",
-            "compatibility-long",
-            f"compatibility is {len(compatibility.value)} characters; maximum is 500",
-            skill_path,
-            compatibility.line,
-        )
+            add(findings, "error", "description-tag", "description must not contain XML/HTML tags", skill_path, description.line)
 
     check_booleans(fields, skill_path, findings)
 
@@ -207,14 +162,7 @@ def check_booleans(fields: dict[str, Field], skill_path: Path, findings: list[Fi
     for key in sorted(BOOLEAN_FIELDS & fields.keys()):
         field = fields[key]
         if field.style != "plain" or field.value not in {"true", "false"}:
-            add(
-                findings,
-                "error",
-                "extension-boolean",
-                f"{key!r} must be a bare true or false; write true or false unquoted",
-                skill_path,
-                field.line,
-            )
+            add(findings, "error", "extension-boolean", f"{key!r} must be a bare true or false; write true or false unquoted", skill_path, field.line)
 
 
 def link_target(raw_target: str) -> str:
@@ -227,66 +175,148 @@ def link_target(raw_target: str) -> str:
     return target
 
 
+def _build_paren_matches(line: str) -> dict[int, int]:
+    stack: list[int] = []
+    matches: dict[int, int] = {}
+    i = 0
+    length = len(line)
+    while i < length:
+        char = line[i]
+        if char == "\\" and i + 1 < length:
+            i += 2
+            continue
+        if char == "(":
+            stack.append(i)
+        elif char == ")" and stack:
+            matches[stack.pop()] = i
+        i += 1
+    return matches
+
+
+def _scan_line_links(line: str) -> Iterator[str]:
+    """Extract inline Markdown link destinations in linear time without regex backtracking."""
+    if "](" not in line:
+        return
+    length = len(line)
+    match_paren: dict[int, int] | None = None
+    cached_gt = -2
+    cached_rparen = -2
+    index = 0
+    bracket_start: int | None = None
+    while index < length:
+        char = line[index]
+        if char == "\\" and index + 1 < length:
+            index += 2
+            continue
+        if char == "[":
+            bracket_start = index
+            index += 1
+            continue
+        if char == "]" and bracket_start is not None:
+            if index + 1 < length and line[index + 1] == "(":
+                cursor = index + 2
+                while cursor < length and line[cursor].isspace():
+                    cursor += 1
+                if cursor < length and line[cursor] == "<":
+                    if cached_gt != -1 and cursor + 1 > cached_gt:
+                        cached_gt = line.find(">", cursor + 1)
+                    if cached_gt != -1:
+                        if cached_rparen != -1 and cached_gt + 1 > cached_rparen:
+                            cached_rparen = line.find(")", cached_gt + 1)
+                        if cached_rparen != -1:
+                            yield link_target(line[index + 2 : cached_rparen])
+                            bracket_start = None
+                            index = cached_rparen + 1
+                            continue
+                if match_paren is None:
+                    match_paren = _build_paren_matches(line)
+                close = match_paren.get(index + 1)
+                if close is not None and close > index + 2:
+                    yield link_target(line[index + 2 : close])
+                    bracket_start = None
+                    index = close + 1
+                    continue
+            bracket_start = None
+        index += 1
+
+
+def _iter_markdown_links(body: str) -> Iterator[tuple[int, str]]:
+    fence: tuple[str, int] | None = None
+    html_block = False
+    rows: list[tuple[int, str, bool]] = []
+    for line_number, line in enumerate(markdown_lines(body), 1):
+        fence, html_block, inside = markdown_transition(line, fence, html_block)
+        rows.append((line_number, line, inside))
+    for line_number, text in strip_markdown_inline_code(rows):
+        for target in _scan_line_links(text):
+            yield line_number, target
+
+
+def extract_markdown_links(body: str) -> list[str]:
+    """Return inline Markdown link targets outside CommonMark fenced code blocks."""
+    return [target for _, target in _iter_markdown_links(body)]
+
+
+def _resolve_link_path(path: Path) -> Path:
+    try:
+        return path.resolve(strict=True)
+    except FileNotFoundError:
+        return path.resolve()
+
+
 def check_links(directory: Path, findings: list[Finding]) -> None:
-    """Report broken or escaping relative Markdown links throughout the skill."""
-    bundle_root = directory.resolve()
-    for source in sorted(directory.rglob("*.md")):
-        if not source.is_file():
+    """Report broken, escaping, or absolute Markdown links throughout the skill."""
+    try:
+        bundle_root = _resolve_link_path(directory)
+    except RuntimeError:
+        add(findings, "error", "link-loop", f"symlink loop resolving skill directory: {directory}", directory)
+        return
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            add(findings, "error", "link-loop", f"symlink loop resolving skill directory: {directory}", directory)
+            return
+        raise
+    for source in sorted(directory.rglob("*")):
+        if not source.is_file() or source.suffix.lower() != ".md":
             continue
         try:
             text = source.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             add(findings, "error", "encoding", "Markdown file is not valid UTF-8", source)
             continue
-        fenced = False
-        for line_number, line in enumerate(text.splitlines(), 1):
-            if line.lstrip().startswith(("```", "~~~")):
-                fenced = not fenced
+        for line_number, raw_target in _iter_markdown_links(text):
+            target = unquote(raw_target)
+            path_part = target.split("#", 1)[0]
+            if not path_part or path_part.startswith(("~", "$")) or SCHEME_RE.match(path_part):
                 continue
-            if fenced:
+            if path_part.startswith("/"):
+                add(findings, "error", "link-absolute", f"absolute filesystem link target is not portable: {target}", source, line_number)
                 continue
-            for match in LINK_RE.finditer(line):
-                target = unquote(link_target(match.group(1)))
-                path_part = target.split("#", 1)[0]
-                if (
-                    not path_part
-                    or path_part.startswith(("/", "~", "$"))
-                    or SCHEME_RE.match(path_part)
-                ):
+            try:
+                resolved = _resolve_link_path(source.parent / path_part)
+            except RuntimeError:
+                add(findings, "error", "link-loop", f"symlink loop in link target: {target}", source, line_number)
+                continue
+            except OSError as exc:
+                if exc.errno == errno.ELOOP:
+                    add(findings, "error", "link-loop", f"symlink loop in link target: {target}", source, line_number)
                     continue
-                resolved = (source.parent / path_part).resolve()
-                if not resolved.is_relative_to(bundle_root):
-                    add(
-                        findings,
-                        "error",
-                        "link-escape",
-                        f"relative link target leaves skill bundle: {target}",
-                        source,
-                        line_number,
-                    )
-                elif not resolved.exists():
-                    add(
-                        findings,
-                        "error",
-                        "link-broken",
-                        f"relative link target does not exist: {target}",
-                        source,
-                        line_number,
-                    )
+                raise
+            if not resolved.is_relative_to(bundle_root):
+                add(findings, "error", "link-escape", f"relative link target leaves skill bundle: {target}", source, line_number)
+            elif not resolved.exists():
+                add(findings, "error", "link-broken", f"relative link target does not exist: {target}", source, line_number)
 
 
 def read_frontmatter(path: Path) -> str | None:
     """Read raw frontmatter for parity comparison without emitting duplicate findings."""
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return None
-    if not lines or lines[0].strip() != "---":
-        return None
-    for index in range(1, len(lines)):
-        if lines[index].strip() == "---":
-            return "\n".join(lines[1:index])
-    return None
+    ignored: list[Finding] = []
+    raw, _ = split_frontmatter(text, path, ignored)
+    return None if ignored else raw
 
 
 def harness_location(directory: Path) -> tuple[Path, str, str] | None:
@@ -320,90 +350,6 @@ def check_wrapper_parity(directory: Path, raw_frontmatter: str, findings: list[F
         )
 
 
-def openai_policy(path: Path, findings: list[Finding], *, required: bool = False) -> bool | None:
-    """Read Codex invocation policy from the supported sidecar shape."""
-    if not path.is_file():
-        return None
-    try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        add(findings, "error", "encoding", "agents/openai.yaml is not valid UTF-8", path)
-        return None
-    value: str | None = None
-    in_policy = False
-    for line in text.splitlines():
-        content = line.split("#", 1)[0].rstrip()
-        if line and not line[0].isspace():
-            in_policy = content == "policy:"
-            continue
-        if in_policy:
-            match = re.match(r"^  allow_implicit_invocation:\s*([^#\s]+)", line)
-            if match:
-                value = match.group(1).lower()
-
-    if value is None:
-        add(
-            findings,
-            "error" if required else "warning",
-            "codex-policy-missing",
-            "agents/openai.yaml has no policy.allow_implicit_invocation value",
-            path,
-        )
-        return None
-    if value not in {"true", "false"}:
-        add(
-            findings,
-            "error",
-            "codex-policy-boolean",
-            "policy.allow_implicit_invocation must be a bare true or false",
-            path,
-        )
-        return None
-    return value == "true"
-
-
-def check_invocation_extensions(
-    directory: Path,
-    fields: dict[str, Field],
-    profile: str,
-    findings: list[Finding],
-) -> None:
-    """Detect contradictory or incomplete cross-harness invocation wiring."""
-    sidecar = directory / "agents" / "openai.yaml"
-    disable_field = fields.get("disable-model-invocation")
-    claude_disabled = bool(disable_field and disable_field.value.lower() == "true")
-    implicit = openai_policy(
-        sidecar,
-        findings,
-        required=claude_disabled and profile == "codex",
-    )
-    if claude_disabled and implicit is True:
-        add(
-            findings,
-            "error",
-            "invocation-conflict",
-            "Claude disables model invocation but Codex explicitly allows implicit invocation",
-            sidecar,
-        )
-    if claude_disabled and not sidecar.is_file():
-        severity = "error" if profile == "codex" else "warning"
-        add(
-            findings,
-            severity,
-            "codex-policy-absent",
-            "Claude explicit-only metadata has no Codex agents/openai.yaml counterpart",
-            sidecar,
-        )
-    if implicit is False and not claude_disabled:
-        add(
-            findings,
-            "warning",
-            "invocation-asymmetry",
-            "Codex is explicit-only while Claude Code metadata does not suppress model invocation",
-            sidecar,
-        )
-
-
 def inspect(directory: Path, profile: str = "auto") -> dict[str, object]:
     """Inspect one skill directory and return a serializable report."""
     findings: list[Finding] = []
@@ -427,14 +373,9 @@ def inspect(directory: Path, profile: str = "auto") -> dict[str, object]:
         add(findings, "error", "body-empty", "SKILL.md body must not be empty", skill_path)
     line_count = len(text.splitlines())
     if line_count > 500:
-        add(
-            findings,
-            "warning",
-            "skill-size",
-            f"SKILL.md has {line_count} lines; move detail into linked references",
-            skill_path,
-        )
+        add(findings, "warning", "skill-size", f"SKILL.md has {line_count} lines; move detail into linked references", skill_path)
     check_links(directory, findings)
+    check_bundle_hygiene(directory, findings)
     check_wrapper_parity(directory, raw_frontmatter, findings)
     check_invocation_extensions(directory, fields, profile, findings)
     findings.sort(key=lambda item: (item.severity != "error", item.path, item.line or 0, item.code))
@@ -460,14 +401,14 @@ def text_report(report: dict[str, object]) -> str:
     findings = report["findings"]
     assert isinstance(findings, list)
     if not findings:
-        lines.append("OK — no structural findings.")
+        lines.append("OK: no structural findings.")
     for item in findings:
         assert isinstance(item, dict)
         location = str(item["path"])
         if item.get("line"):
             location += f":{item['line']}"
         lines.append(
-            f"{str(item['severity']).upper()} [{item['code']}] {location} — {item['message']}"
+            f"{str(item['severity']).upper()} [{item['code']}] {location}: {item['message']}"
         )
     return "\n".join(lines)
 
@@ -478,7 +419,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("skill_directory", help="skill directory or its SKILL.md")
     parser.add_argument(
         "--profile",
-        choices=("auto", "agent-skills", "codex", "claude"),
+        choices=("auto", "agent-skills", "catalog", "codex", "claude"),
         default="auto",
     )
     parser.add_argument("--format", choices=("text", "json"), default="text")

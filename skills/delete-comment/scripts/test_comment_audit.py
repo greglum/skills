@@ -5,6 +5,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -125,16 +127,14 @@ class CliAndRatchetTests(unittest.TestCase):
         ratchet = self.root / "ratchet.json"
         ratchet.write_text('{"files": {}}\n', encoding="utf-8")
 
-        real_open = Path.open
+        real_open = os.open
 
-        target_resolved = target.resolve()
-
-        def failing_open(path_obj: Path, *args, **kwargs):
-            if path_obj.resolve() == target_resolved:
+        def failing_open(path, *args, **kwargs):
+            if Path(path).name == target.name:
                 raise PermissionError("permission denied")
-            return real_open(path_obj, *args, **kwargs)
+            return real_open(path, *args, **kwargs)
 
-        with mock.patch.object(Path, "open", autospec=True, side_effect=failing_open):
+        with mock.patch.object(comment_audit.os, "open", side_effect=failing_open):
             for cmd in (
                 ["estimate", str(self.root)],
                 ["check", "--ratchet", str(ratchet), str(self.root)],
@@ -283,6 +283,133 @@ class CliAndRatchetTests(unittest.TestCase):
         )
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(ratchet.read_text())["files"], {"vendor/skip.py": 2})
+
+    def test_symlinked_ratchet_is_refused_without_touching_targets(self) -> None:
+        repo, outside = self.root / "repo", self.root / "outside"
+        repo.mkdir()
+        outside.mkdir()
+        (repo / "mod.py").write_text("x = 1\n", encoding="utf-8")
+        victim = outside / "victim.json"
+        original = '{"files": {}}\n'
+        victim.write_text(original, encoding="utf-8")
+        (repo / "live.json").symlink_to(victim)
+        (repo / "dangling.json").symlink_to(outside / "missing.json")
+        (repo / "linked").symlink_to(outside, target_is_directory=True)
+        for name in ("live.json", "dangling.json", "linked/victim.json", "linked/new/r.json"):
+            ratchet = ["--ratchet", str(repo / name)]
+            for cmd in (["check"], ["update-ratchet"], ["update-ratchet", "--init"]):
+                with self.subTest(name=name, cmd=cmd):
+                    code, _, err = self._run_cli([*cmd, *ratchet, str(repo)])
+                    self.assertEqual(code, 1)
+                    if cmd[0] == "update-ratchet" or name != "linked/new/r.json":
+                        self.assertIn("symlink", err)
+        self.assertEqual(victim.read_text(encoding="utf-8"), original)
+        self.assertEqual(sorted(p.name for p in outside.iterdir()), ["victim.json"])
+        self.assertTrue((repo / "live.json").is_symlink() and (repo / "dangling.json").is_symlink())
+
+        nested = repo / "new" / "dir" / "r.json"
+        code, _, err = self._run_cli(["update-ratchet", "--ratchet", str(nested), str(repo)])
+        self.assertEqual(code, 0, err)
+        self.assertEqual([p.name for p in nested.parent.iterdir()], ["r.json"])
+
+    def test_dotdot_ratchet_through_symlink_is_refused_without_writing(self) -> None:
+        repo, outside = self.root / "repo", self.root / "outside"
+        repo.mkdir()
+        (outside / "deep").mkdir(parents=True)
+        (repo / "mod.py").write_text("x = 1\n", encoding="utf-8")
+        (repo / "link").symlink_to(outside / "deep", target_is_directory=True)
+        ratchet = ["--ratchet", f"{repo}/link/../target.json"]
+        targets = (repo / "target.json", outside / "target.json")
+        for original in (None, '{"files": {}}\n'):
+            if original:
+                for target in targets:
+                    target.write_text(original, encoding="utf-8")
+            for cmd in (["check"], ["update-ratchet"], ["update-ratchet", "--init"]):
+                with self.subTest(existing=bool(original), cmd=cmd):
+                    code, _, err = self._run_cli([*cmd, *ratchet, str(repo)])
+                    self.assertEqual(code, 1)
+                    self.assertIn("symlink", err)
+            found = [t.read_text(encoding="utf-8") if t.exists() else None for t in targets]
+            self.assertEqual(found, [original, original])
+
+    def test_external_ratchet_behind_symlinked_parent_is_refused(self) -> None:
+        repo, outside, holder = (self.root / name for name in ("repo", "outside", "holder"))
+        for directory in (repo, outside / "sub", holder):
+            directory.mkdir(parents=True)
+        (repo / "mod.py").write_text("x = 1\n", encoding="utf-8")
+        (outside / "sub" / "victim.json").write_text('{"files": {}}\n', encoding="utf-8")
+        (holder / "linked").symlink_to(outside, target_is_directory=True)
+
+        def snapshot() -> dict[str, bytes | None]:
+            return {str(p): p.read_bytes() if p.is_file() else None for p in outside.rglob("*")}
+
+        before = snapshot()
+        (holder / "alias").symlink_to(repo, target_is_directory=True)
+        for cmd in (["check"], ["update-ratchet"]):
+            code, _, err = self._run_cli([*cmd, "--ratchet", str(holder / "alias" / "r.json"), str(repo)])
+            self.assertEqual(code, 1)
+            self.assertIn("symlink", err)
+        self.assertFalse((repo / "r.json").exists())
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(holder)
+        for prefix in (f"{holder}/", ""):
+            for name in ("linked/sub/victim.json", "linked/new/nested/r.json"):
+                for cmd in (["check"], ["update-ratchet"], ["update-ratchet", "--init"]):
+                    with self.subTest(ratchet=prefix + name, cmd=cmd):
+                        code, _, err = self._run_cli([*cmd, "--ratchet", prefix + name, str(repo)])
+                        self.assertEqual(code, 1)
+                        self.assertIn("symlink", err)
+        self.assertEqual(snapshot(), before)
+
+        for plain in (str(self.root / "plain" / "r.json"), "relative/r.json"):
+            code, _, err = self._run_cli(["update-ratchet", "--ratchet", plain, str(repo)])
+            self.assertEqual(code, 0, err)
+            self.assertEqual(self._run_cli(["check", "--ratchet", plain, str(repo)])[0], 0)
+
+    def test_tracked_file_behind_symlinked_parent_is_skipped_and_refused(self) -> None:
+        repo, outside = self.root / "repo", self.root / "outside"
+        (repo / "pkg").mkdir(parents=True)
+        outside.mkdir()
+        (repo / "pkg" / "a.py").write_text("x = 1\n", encoding="utf-8")
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        for args in (["init", "-q"], ["add", "."]):
+            subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
+        (repo / "pkg" / "a.py").unlink()
+        (repo / "pkg").rmdir()
+        (outside / "a.py").write_text("# external secret\n", encoding="utf-8")
+        (repo / "pkg").symlink_to(outside, target_is_directory=True)
+
+        code, out, err = self._run_cli(["estimate", str(repo), "--json"])
+        self.assertEqual(code, 0, err)
+        data = json.loads(out)
+        self.assertEqual((data["files_scanned"], data["comments"]), (0, 0))
+
+        hit = scanners.CommentHit("pkg/a.py", 1, 1, 0, "line", False, 1, "# x", False)
+        with mock.patch.object(comment_audit, "run_scan", return_value=(["pkg/a.py"], [hit])):
+            code, out, err = self._run_cli(["inventory", str(repo), "--format", "json"])
+        self.assertEqual(code, 1)
+        self.assertIn("symlink", err)
+        self.assertNotIn("external secret", out + err)
+
+    def test_non_lf_separators_keep_line_indexes(self) -> None:
+        for suffix, mark in (("py", "#"), ("c", "//"), ("sh", "#"), ("toml", "#"), ("sql", "--"), ("tf", "#")):
+            for sep in ("\x0c", "\u2028"):
+                with self.subTest(suffix=suffix, sep=sep):
+                    path = self.root / f"a.{suffix}"
+                    path.write_text(f"{mark} a{sep}\ny = 1;  {mark} c\n", encoding="utf-8")
+                    self.assertTrue(scanners.scan_file(path, path.name)[-1].inline)
+        path = self.root / "ctx.py"
+        path.write_text("# a\u2028\nx = 1\ny = 2  # c\n", encoding="utf-8")
+        out = self._run_cli(["inventory", str(path), "--format", "json", "--context", "1"])[1]
+        self.assertEqual(json.loads(out)[-1]["context"], {"before": ["x = 1"], "after": []})
+
+    def test_bracket_target_is_a_literal_pathspec(self) -> None:
+        root = self.root.resolve()
+        subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
+        for name in ("a[0].py", "a0.py"):
+            (root / name).write_text("x = 1\n", encoding="utf-8")
+        found = comment_audit.discover_files(root, [str(root / "a[0].py")], [])
+        self.assertEqual([rel for _, rel in found], ["a[0].py"])
 
     def test_skill_scripts_have_zero_non_directive_comments(self) -> None:
         scripts_dir = Path(__file__).resolve().parent
