@@ -35,8 +35,9 @@ neighbors instantly with no entrance so scanning a toolbar stays fast.
 
 ## Dialog
 
-Fade the backdrop. Enter the panel from `scale(0.96)` and opacity, centered. Exit faster
-than the entrance. Focus moves on open, not when the animation ends.
+Fade the backdrop. Enter the panel from `scale(0.98)` and opacity, centered. Exit faster
+than the entrance (with a smaller scale shift such as `0.99`). Focus moves on open, not when
+the animation ends.
 
 ## Sheet or drawer
 
@@ -175,3 +176,50 @@ else document.startViewTransition(update);
 
 Name only the elements whose identity should carry across. The update itself must work
 with no transition at all.
+
+## Theme switch transition suppression
+
+Switching themes fires every color, background, and border CSS transition simultaneously, causing
+panels and controls to smear unevenly across frames. Disable transitions for the swap, flush
+computed styles synchronously, and restore transitions on the next animation frame (or enable the
+theme provider's built-in flag such as `disableTransitionOnChange` when present).
+
+```js
+function applyThemeWithoutSmear(applyTheme) {
+  const sheet = document.createElement("style");
+  sheet.textContent = "*, *::before, *::after { transition: none !important; }";
+  document.head.appendChild(sheet);
+  applyTheme();
+  void window.getComputedStyle(document.documentElement).opacity;
+  requestAnimationFrame(() => sheet.remove());
+}
+```
+
+## Motion runtime traps
+
+When the project uses Motion (`motion/react`), avoid these runtime pitfalls:
+
+- **Skip state-swap mount entrances:** Set `initial={false}` on `AnimatePresence` around state
+  swaps (tabs, toggles, mode switches) so initial render does not animate in. Omit
+  `initial={false}` on intentional page-load entrances, and pass changing `key` props when
+  children swap (`sync`, `wait`, or `popLayout` as layout requires).
+- **Guard Motion JS props under reduced motion:** Global stylesheet `@media (prefers-reduced-motion: reduce)`
+  resets do not stop Motion's inline JS animations. Wrap the surface in
+  `<MotionConfig reducedMotion="user">` and branch explicitly with `useReducedMotion()` whenever
+  animating `filter` or custom JS properties so reduced-motion users get a clean opacity crossfade.
+- **Keep `layoutId` unique and free of conflicting mount props:** Scope every shared `layoutId`
+  per item or pair (never reuse one ID across unrelated rows or tab groups). Omit `initial` and
+  `exit` on `layoutId` elements so enter/exit transitions do not clash with layout projection,
+  wrap the destination in `AnimatePresence` when the origin stays mounted, and pass differing
+  visual values such as `borderRadius` via `animate` rather than CSS classes.
+- **Measure inner content with `ResizeObserver`:** Put the `ResizeObserver` `ref` on an inner
+  wrapper rather than the outer height-animated container. Provide an explicit initial height
+  before mount (when measurement starts at `0`), and skip height interpolation when content
+  mutates on every keystroke.
+- **Match `LazyMotion` features to component capabilities:** With `<LazyMotion>` and `m.*`
+  elements, `domAnimation` silently omits `drag` and shared `layoutId` behavior; load `domMax`
+  whenever a tree uses gestures or shared-layout projection.
+
+Runtime checks synthesized in original prose from `jakubkrehel/skills` `better-motion`
+(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026). No
+upstream recipe code copied.

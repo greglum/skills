@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import install
+import install_links
 from install import REPO, load_packs, main, same_tree
 
 
@@ -226,68 +228,65 @@ class InstallChecks(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("conflict:", result.stdout)
 
-    def test_duplicate_manifest_json_keys_fail_cleanly(self):
+    def _seed_repo(self):
         repo = self.home / "repo"
         skills = repo / "skills"
         good = skills / "good"
         good.mkdir(parents=True)
         (good / "SKILL.md").write_text("---\nname: good\ndescription: Good.\n---\n")
-        (repo / "harnesses.json").write_text('{"codex_only": [], "codex_only": ["good"]}')
-        args = ["install.py", "--home", str(self.home), "--only", "good"]
-        with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), patch.object(
+        return repo, skills
+
+    def _run_repo(self, repo, skills, *cli_args, packs=None):
+        args = ["install.py", "--home", str(self.home), *cli_args]
+        with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=packs or (repo / "packs.json")), patch.object(
             sys, "argv", args
         ), patch("sys.stderr", io.StringIO()) as stderr:
-            self.assertEqual(main(), 2)
-            self.assertIn("Stopped:", stderr.getvalue())
-            self.assertIn("duplicate JSON key 'codex_only'", stderr.getvalue())
+            return main(), stderr.getvalue()
+
+    def test_duplicate_manifest_json_keys_fail_cleanly(self):
+        repo, skills = self._seed_repo()
+        (repo / "harnesses.json").write_text('{"codex_only": [], "codex_only": ["good"]}')
+        code, err = self._run_repo(repo, skills, "--only", "good")
+        self.assertEqual(code, 2)
+        self.assertIn("Stopped:", err)
+        self.assertIn("duplicate JSON key 'codex_only'", err)
         (repo / "harnesses.json").write_text('{"codex_only": []}')
         (repo / "packs.json").write_text('{"packs": {"core": ["good"], "core": ["good"]}}')
-        with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), patch.object(
-            sys, "argv", args
-        ), patch("sys.stderr", io.StringIO()) as stderr:
-            self.assertEqual(main(), 2)
-            self.assertIn("Stopped:", stderr.getvalue())
-            self.assertIn("duplicate JSON key 'core'", stderr.getvalue())
+        code, err = self._run_repo(repo, skills, "--only", "good")
+        self.assertEqual(code, 2)
+        self.assertIn("Stopped:", err)
+        self.assertIn("duplicate JSON key 'core'", err)
         self.assertEqual(list(self.home.iterdir()), [repo])
 
     def test_symlink_manifests_fail_cleanly(self):
-        repo = self.home / "repo"
-        skills = repo / "skills"
-        good = skills / "good"
-        good.mkdir(parents=True)
-        (good / "SKILL.md").write_text("---\nname: good\ndescription: Good.\n---\n")
-        live_harnesses = self.home / "live-harnesses.json"
-        live_harnesses.write_text('{"codex_only": []}')
-        live_packs = self.home / "live-packs.json"
-        live_packs.write_text('{"packs": {"core": ["good"]}}')
+        repo, skills = self._seed_repo()
+        live_h = self.home / "live-harnesses.json"
+        live_h.write_text('{"codex_only": []}')
+        live_p = self.home / "live-packs.json"
+        live_p.write_text('{"packs": {"core": ["good"]}}')
         broken = self.home / "broken.json"
-        args = ["install.py", "--home", str(self.home), "--only", "good"]
-
-        for target in (live_harnesses, broken):
+        for target in (live_h, broken):
             with self.subTest(manifest="harnesses.json", target=target.name):
                 hp = repo / "harnesses.json"
                 if hp.is_symlink() or hp.exists():
                     hp.unlink()
                 hp.symlink_to(target)
-                with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=repo / "packs.json"), \
-                     patch.object(sys, "argv", args), patch("sys.stderr", io.StringIO()) as stderr:
-                    self.assertEqual(main(), 2)
-                    self.assertIn("Stopped:", stderr.getvalue())
-                    self.assertIn("symbolic link", stderr.getvalue())
-
+                code, err = self._run_repo(repo, skills, "--only", "good")
+                self.assertEqual(code, 2)
+                self.assertIn("Stopped:", err)
+                self.assertIn("symbolic link", err)
         (repo / "harnesses.json").unlink()
         (repo / "harnesses.json").write_text('{"codex_only": []}')
-        for target in (live_packs, broken):
+        for target in (live_p, broken):
             with self.subTest(manifest="packs.json", target=target.name):
                 pp = repo / "packs.json"
                 if pp.is_symlink() or pp.exists():
                     pp.unlink()
                 pp.symlink_to(target)
-                with patch.multiple("install", REPO=repo, SKILLS=skills, PACKS=pp), \
-                     patch.object(sys, "argv", args), patch("sys.stderr", io.StringIO()) as stderr:
-                    self.assertEqual(main(), 2)
-                    self.assertIn("Stopped:", stderr.getvalue())
-                    self.assertIn("symbolic link", stderr.getvalue())
+                code, err = self._run_repo(repo, skills, "--only", "good", packs=pp)
+                self.assertEqual(code, 2)
+                self.assertIn("Stopped:", err)
+                self.assertIn("symbolic link", err)
         self.assertFalse((self.home / ".agents").exists())
 
 
@@ -312,6 +311,64 @@ class InstallChecks(unittest.TestCase):
                 second = self.run_install("--harness", "all", "--only", "find-docs")
                 self.assertEqual(second.returncode, 0, second.stderr)
                 self.assertEqual(link.resolve(), REPO / "skills/find-docs")
+
+    def test_symlinked_antigravity_root_keeps_codex_only_in_agents(self):
+        agents = self.home / ".agents/skills"
+        agents.mkdir(parents=True)
+        acp = agents / "acp"
+        acp.symlink_to(REPO / "skills/acp")
+        removed = agents / "removed-skill"
+        removed.symlink_to(REPO / "skills/removed-skill")
+        gemini = self.home / ".gemini/config/skills"
+        gemini.parent.mkdir(parents=True)
+        gemini.symlink_to(agents)
+        for fd_ok in (True, False):
+            for roots in ((install.ANTIGRAVITY, install.AGENTS), (install.ANTIGRAVITY,)):
+                with self.subTest(fd_ok=fd_ok, roots=roots):
+                    found = install_links.stale_links(self.home, {"acp"}, roots=roots, dir_fd_supported=fd_ok)
+                    self.assertEqual([(e.name, e.root) for e in found], [("removed-skill", install.AGENTS)])
+        pruned = self.run_install("--prune-only")
+        self.assertEqual(pruned.returncode, 0, pruned.stderr)
+        self.assertEqual(pruned.stdout.count("stale: "), 1)
+        self.assertTrue(acp.is_symlink() and acp.resolve() == REPO / "skills/acp")
+        self.assertFalse(removed.is_symlink())
+        with tempfile.TemporaryDirectory() as other:
+            oh = Path(other)
+            og = oh / ".gemini/config/skills"
+            og.mkdir(parents=True)
+            (og / "acp").symlink_to(REPO / "skills/acp")
+            self.assertEqual(
+                [(e.name, e.root) for e in install_links.stale_links(oh, {"acp"}, roots=(install.ANTIGRAVITY,))],
+                [("acp", install.ANTIGRAVITY)],
+            )
+            (oh / ".agents").mkdir()
+            (oh / ".agents/skills").symlink_to(oh / "missing")
+            self.assertEqual(
+                [(e.name, e.root) for e in install_links.stale_links(oh, {"acp"}, roots=(install.ANTIGRAVITY,))],
+                [("acp", install.ANTIGRAVITY)],
+            )
+
+    def test_malformed_manifest_json_fails_closed(self):
+        repo, skills = self._seed_repo()
+        for target, payload in (("harnesses.json", '{"codex_only": ['), ("harnesses.json", "[]"),
+                                ("packs.json", '{"packs": {'), ("packs.json", "[]")):
+            with self.subTest(target=target, payload=payload):
+                (repo / "harnesses.json").write_text('{"codex_only": []}')
+                (repo / "packs.json").write_text('{"packs": {"core": ["good"]}}')
+                (repo / target).write_text(payload)
+                code, err = self._run_repo(repo, skills, "--only", "good")
+                self.assertEqual(code, 2)
+                self.assertIn("Stopped:", err)
+                self.assertFalse((self.home / ".agents").exists())
+        agents = self.home / ".agents/skills"
+        agents.mkdir(parents=True)
+        stale = agents / "removed-skill"
+        stale.symlink_to(skills / "removed-skill")
+        (repo / "harnesses.json").write_text("{broken")
+        code, err = self._run_repo(repo, skills, "--prune-only")
+        self.assertEqual(code, 2)
+        self.assertIn("Stopped:", err)
+        self.assertTrue(stale.is_symlink())
 
 
 if __name__ == "__main__":

@@ -27,6 +27,19 @@ or implementation mode.
    CSS and WAAPI can use the compositor for eligible animations; they do not guarantee it.
    Check installed-version behavior before replacing library shorthands with a transform
    string. Preserve every existing transform and percentage-based geometry.
+
+   - **`will-change` discipline:** Add `will-change` with the exact animated properties (such as
+     `will-change: transform, opacity` or `will-change: scale`) only after capturing first-frame
+     stutter or observing a 1px to 2px start or settle jump (common in Safari on iOS). Never use
+     `will-change: all`, never place it on static elements, and remove unused hints.
+   - **Runtime weight and feature mismatches:** When Motion uses `<LazyMotion>` with `m.*`,
+     verify the loaded feature bundle matches the interaction: `domAnimation` trims bundle cost
+     for basic transitions, while `drag` and shared `layoutId` silently fail unless `domMax` is
+     loaded. Avoid loading `domMax` or full `motion.*` where unused.
+   - **Reduced-motion runtime coverage:** A CSS `@media (prefers-reduced-motion: reduce)` reset
+     does not reach Motion's JS-driven inline styles. Verify `<MotionConfig reducedMotion="user">`
+     plus an explicit `useReducedMotion()` branch whenever `filter` or custom JS properties are
+     animated.
 3. **Preserve meaning when reducing cost.** Scaling changes the visual size of children,
    not document flow. It cannot replace an expanding panel when siblings must move.
    Opacity alone leaves invisible controls available to interaction; preserve the owning
@@ -39,9 +52,14 @@ or implementation mode.
    underlying operation or prevent its authoritative completion. Unsupported rendering or
    a disabled effect must leave the meaningful content and actions usable.
 4. **Prove the remedy.** Change the responsible layer, then repeat the same action, load,
-   content size, and recording conditions. Keep hints such as `will-change` scoped and
-   remove ones that do not help. Recheck interruption, reversal, reduced motion, and the
-   semantic final state through [rendered review](rendered-review.md). Report the measured
-   difference and remaining device coverage, not a universal frame-rate claim.
+   content size, and recording conditions. Keep `will-change` hints scoped strictly to measured
+   animated properties (`transform, opacity`), verify any added hint removed the stutter or 1px
+   to 2px settle jump, and delete hints that do not help. Recheck interruption, reversal,
+   reduced motion, and the semantic final state through [rendered review](rendered-review.md).
+   Report the measured difference and remaining device coverage, not a universal frame-rate claim.
 
-For attribution and browser/library references, see [sources](sources.md).
+For attribution and browser/library references, see [sources](sources.md). Runtime `will-change`,
+`LazyMotion`, and reduced-motion JS boundary notes also draw on original synthesis from Jakub Krehel's
+[jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
+(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026). Recheck if
+Motion runtime APIs or browser compositor behavior changes.

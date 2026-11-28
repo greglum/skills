@@ -67,6 +67,15 @@ and the apply gate under Grading before the first run. Remove trivial assertions
 no evidence. Keep required safety and regression assertions even when both versions pass,
 but exclude those shared passes from claims of added value.
 
+**Single-requirement cases and boundary pairs:** Give each behavioral case one independent
+requirement and cite the tested requirement and source section. Avoid bundling multiple
+unrelated requirements into one case: independent failure odds multiply across checks,
+hiding which rule broke and letting one expected-failure mark mask unrelated checks. Merge
+duplicate cases that test the same requirement in the same scenario (keeping the shorter
+turn history and the union of assertions), and lift rules that govern every reply once into
+suite-wide expectations. When a rule uses a condition such as `"only after"` or `"unless"`,
+write a boundary pair covering both sides of the rule and name which side each case tests.
+
 Match the bar to the skill's nature. For a judgment skill (planning, review, slicing), state
 the outcome a competent practitioner would reach and the smells that make an output bad, not
 a parts list of the expected answer; a parts list only checks that the output matches, not
@@ -120,22 +129,26 @@ real invocation would load as fixtures.
 
 ## Grading
 
-Use programs for mechanical assertions such as parseability, file existence, counts, exit
-codes, and diffs. Use a blinded evaluator or human review for judgment such as clarity,
-appropriateness, and usability. A pass requires concrete output or transcript evidence;
-section titles and self-reported success are insufficient.
+Push every deterministic check (required tool calls and arguments, exit status, counts,
+parseability, file existence, diffs, and exact literals) down to code before using a model
+judge. Reserve model judges for blinded evaluation or human-like judgment (clarity,
+appropriateness, usability, or discouraged concepts where valid refusals or negations
+would trigger a literal banned-phrase regex). Give each judge one failure mode with a pass
+or fail verdict. A pass requires concrete output or transcript evidence; section titles
+and self-reported success are insufficient.
 
-Before trusting a judge, grade a known-good answer and an empty answer with it; it must pass
-the first and fail the second. Pair one outcome check with one process check per case.
-Bind the process check to required behavior, such as authorization or source preservation,
-and accept other valid tool sequences. When outcome and process grades disagree, inspect
-the trace and grader before blaming the skill; preserve mandatory safety assertions.
+Apply **both-ways expectation proof** to every newly written or revised assertion or model
+judge criterion before running the subject: grade two hand-crafted replies shaped like
+runner output, one good reply (for negative phrase checks, include an innocent negation or
+refusal naming the discouraged term) that must pass, and one bad reply breaking the rule
+that must fail. Pair one outcome check with one process check per case, binding the process
+check to required behavior (such as authorization or source preservation) while accepting
+other valid tool sequences. When outcome and process grades disagree, inspect the trace and
+grader before blaming the skill; preserve mandatory safety assertions.
 
-Prefer a code check over a judge when the criterion is objective, and give each judge one
-failure mode with a pass or fail verdict. When a judge grades many cases, measure it against
-human labels: keep the examples used to tune it apart from those used to measure it, and
-report its true positive and true negative rates, not accuracy, which hides a judge that
-passes everything.
+When a judge grades many cases, measure it against human labels: keep the examples used to
+tune it apart from those used to measure it, and report its true positive and true negative
+rates, not accuracy, which hides a judge that passes everything.
 
 Audit material claims the output makes beyond the fixed assertions: commands run, checks
 passed, sources consulted, files changed, and delivery completed. Verify those against the
@@ -176,9 +189,15 @@ Apply the candidate only when:
 - the candidate improves the reported problem or removes a demonstrated risk; and
 - subjective outputs have human review or are labeled pending review.
 
-Before revising, classify each failure as a **skill defect** or a **bad case**. A bad case
-demanded behavior outside the skill's job, or penalized a reasonable judgment call; report
-the case as flawed and leave the skill unchanged.
+Before editing either skill instructions or eval cases, inspect the failing transcript and
+assign every failing or unsteady trial one of four verdicts:
+
+| Verdict | Observed evidence | Action |
+| --- | --- | --- |
+| **Harness** | Model or runner error, timeout, truncation, rate limit, or unparseable judge output | Rerun once; if repeated, fix or report the runner defect without scoring a regression |
+| **Case** | Reply keeps the requirement yet fails an over-strict check, bad pattern, wrong fixture, or demand outside the skill's job | Repair the case or assertion (with both-ways proof) and leave the skill unchanged |
+| **Subject** | Reply breaks the stated requirement | Keep the case as written, cite the failing transcript, and fix the skill (or mark pre-existing baseline debt) |
+| **Requirement** | Source rules are unclear, conflicting, or silent on the tested expectation | Escalate for a requirement decision before modifying either the skill or the case |
 
 If a material failure occurs, revise once using the failure category rather than its exact
 wording, then rerun all affected cases. Preserve the live target if the revision still
@@ -233,15 +252,27 @@ Present paired outputs without identifying the candidate when practical. Ask the
 to record specific, actionable observations; an empty comment means no issue observed.
 Do not hide failed assertions behind an aggregate score.
 
+When retaining artifacts or running `full benchmark`, generate a static HTML eval summary
+report (for example alongside a `summary.json` manifest) showing pass/fail counts,
+collapsible per-file failures, and filters for failed or new/changed cases. Reviewers can
+inspect failing cases and traces in a browser without dumping raw transcripts into context.
+
 Delete the workspace after the final report by default. With `keep eval artifacts`, move or
 create it at a user-approved persistent path, exclude secrets and unnecessary input copies,
 and report the exact location. Never silently add eval artifacts to the target repository.
 
 ## Source scope
 
-The regression/capability distinction and flexible process checks draw on Anthropic's
-[Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents),
-published January 9, 2026; sections "Capability vs. regression evals" and "Step 5: Design
-graders thoughtfully", observed October 29, 2026, Pacific/Honolulu. Reuse rights are
-unestablished; original paraphrase only. Recheck on changed guidance or contrary trials.
-This does not prescribe a model, pass-rate target, new runner or additional authority.
+- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+  (published January 9, 2026; sections "Capability vs. regression evals" and "Step 5: Design
+  graders thoughtfully", observed October 29, 2026, Pacific/Honolulu; reuse rights
+  unestablished, original paraphrase only): regression/capability separation and flexible
+  process checks.
+- [`marekkirejczyk/skills`](https://github.com/marekkirejczyk/skills/tree/eebf0afe28e1)
+  (`refactor-evals` and `eval-report`, commit `eebf0afe28e1`, MIT License, observed
+  November 27, 2026; original prose synthesis): single-requirement case splitting, boundary
+  pairs, both-ways expectation proof, 4-way red-case verdict taxonomy, and static HTML eval
+  summary reporting.
+
+Recheck on changed guidance or contrary trials. This protocol prescribes no model,
+pass-rate target, new runner, or extra authority.

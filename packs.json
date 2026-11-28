@@ -2,17 +2,24 @@
   "note": "Install groups for scripts/install.py --pack. A skill may sit in several packs; every catalog skill sits in at least one. companions lists the skills a skill needs or works best with; the installer warns when they are missing and installs nothing extra. scripts/check.py validates this file.",
   "packs": {
     "engineering": [
+      "api-and-interface-design",
       "app-verifier",
+      "architect-modules",
       "audit-ai-code",
+      "break-ui",
       "client-parity",
       "cloud-ops-audit",
       "codebase-metrics",
       "delete-comment",
       "delete-first",
+      "deprecation-and-migration",
+      "design-interview",
       "deslop",
       "deslop-ui",
+      "diagnosing-bugs",
       "diagram-design",
       "docs-sync",
+      "domain-modeling",
       "find-bug-variants",
       "find-docs",
       "fit-surface",
@@ -24,8 +31,13 @@
       "ios-ui-check",
       "local-offload",
       "loop-engineering",
+      "migrate-to-rust",
+      "observability-and-instrumentation",
       "postgres-investigate",
+      "property-testing",
+      "prototype",
       "reconcile-migration",
+      "reframe",
       "review-integration",
       "review-pending-changes",
       "review-pr",
@@ -35,7 +47,9 @@
       "simplify-code",
       "state-machine-audit",
       "system-anatomy",
+      "tdd",
       "to-spec",
+      "to-tickets",
       "tune-tests",
       "ui-motion",
       "write-swift"
@@ -44,6 +58,7 @@
       "acp",
       "continue-pr",
       "create-pr",
+      "diagnose-ci-failures",
       "guided-review",
       "land-dirty-work",
       "land-pr",
@@ -51,6 +66,7 @@
       "plan-pr-stack",
       "refresh-worktrees",
       "repository-cleanup",
+      "resolve-merge-conflicts",
       "review-pr"
     ],
     "agent-meta": [
@@ -58,6 +74,7 @@
       "analyze-agent-history",
       "app-verifier",
       "encode-correction",
+      "handoff",
       "harden-skill",
       "harness-health",
       "learn-taste",
@@ -74,6 +91,7 @@
       "animate",
       "blender-scene",
       "bounded-generative-ui",
+      "break-ui",
       "client-parity",
       "creative-direction",
       "deslop",
@@ -81,6 +99,7 @@
       "find-animation-opportunities",
       "fit-surface",
       "polish-animations",
+      "prototype",
       "review-animations",
       "svg-illustration",
       "text-overlay",
@@ -131,6 +150,18 @@
       "review-animations",
       "ui-motion"
     ],
+    "api-and-interface-design": [
+      "deprecation-and-migration",
+      "domain-modeling"
+    ],
+    "architect-modules": [
+      "graph-engineering",
+      "domain-modeling"
+    ],
+    "break-ui": [
+      "fit-surface",
+      "deslop-ui"
+    ],
     "client-parity": [
       "fit-surface"
     ],
@@ -152,6 +183,12 @@
     "deslop-ui": [
       "fit-surface",
       "deslop"
+    ],
+    "diagnose-ci-failures": [
+      "monitor-pr"
+    ],
+    "diagnosing-bugs": [
+      "find-bug-variants"
     ],
     "diagram-design": [
       "deslop",
@@ -190,8 +227,11 @@
       "repurpose-long-video",
       "thumbnail-production"
     ],
-    "repurpose-long-video": [
-      "motion-film"
+    "property-testing": [
+      "tdd"
+    ],
+    "prototype": [
+      "break-ui"
     ],
     "repo-housekeeping": [
       "retro-guardrails",
@@ -201,6 +241,12 @@
       "state-machine-audit",
       "tune-tests",
       "learn-taste"
+    ],
+    "repurpose-long-video": [
+      "motion-film"
+    ],
+    "resolve-merge-conflicts": [
+      "refresh-worktrees"
     ],
     "retro": [
       "retro-guardrails",
@@ -219,6 +265,9 @@
     ],
     "telemetry-anomalies": [
       "telemetry-contract"
+    ],
+    "to-tickets": [
+      "to-spec"
     ],
     "video-color-grade": [
       "motion-film"

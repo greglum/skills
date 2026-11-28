@@ -1,0 +1,6 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Write a compact session handoff to temp dir"
+  default_prompt: "Use $handoff to compact current session state, verified receipts, dirty-file ownership, and next steps into an OS temporary-directory handoff document."
+policy:
+  allow_implicit_invocation: false

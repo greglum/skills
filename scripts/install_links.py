@@ -1,4 +1,4 @@
-"""Directory-descriptor-pinned stale-link discovery, pruning, and path resolution helpers."""
+"""Dir-fd stale-link and install helpers."""
 
 import contextlib
 import errno
@@ -22,8 +22,10 @@ AGENTS = ".agents/skills"
 CLAUDE = ".claude/skills"
 ANTIGRAVITY = ".gemini/config/skills"
 ALL_ROOTS = (AGENTS, CLAUDE, ANTIGRAVITY)
-_DIR_FLAGS = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0)
-_FILE_FLAGS = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0)
+_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+_CLOEXEC = getattr(os, "O_CLOEXEC", 0)
+_DIR_FLAGS = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | _NOFOLLOW | _CLOEXEC
+_FILE_FLAGS = os.O_RDONLY | _NOFOLLOW | getattr(os, "O_NONBLOCK", 0) | _CLOEXEC
 DIR_FD_SUPPORTED = (
     os.open in os.supports_dir_fd
     and os.stat in os.supports_dir_fd
@@ -52,7 +54,7 @@ class StaleLink(NamedTuple):
 
 
 def resolve_path(path: Path) -> Path:
-    """Resolve path, turning symlink loops into a clean ValueError on Python 3.10+."""
+    """Resolve path; raise ValueError on symlink loops."""
     try:
         return path.resolve()
     except RuntimeError as error:
@@ -64,16 +66,29 @@ def resolve_path(path: Path) -> Path:
 
 
 def open_pinned_dir(path: Path) -> int:
-    """Open a resolved directory without following symlinks on the leaf."""
+    """Open dir without following leaf symlinks."""
     return os.open(path, _DIR_FLAGS)
 
 
 def same_link_raw(pinned_parent: Path, raw: str, source: Path) -> bool:
-    """Return True when raw symlink target in pinned_parent resolves to source."""
+    """True if raw link target resolves to source."""
     try:
         return (pinned_parent / raw).resolve() == source.resolve()
     except (OSError, RuntimeError):
         return False
+
+
+def _resolve_dir(path: Path) -> Path | None:
+    if not os.path.lexists(path):
+        return None
+    try:
+        if not stat.S_ISDIR(path.stat().st_mode):
+            return None
+    except OSError as error:
+        if error.errno == errno.ELOOP:
+            raise ValueError(f"symlink loop at {path}") from error
+        return None
+    return resolve_path(path)
 
 
 def _stale_reason(
@@ -101,52 +116,40 @@ def stale_links(
     agents_root: str = AGENTS,
     dir_fd_supported: bool | None = None,
 ) -> list[StaleLink]:
-    """Find links into this catalog that it no longer installs. Never other links or folders."""
-    use_dir_fd = DIR_FD_SUPPORTED and (dir_fd_supported is None or dir_fd_supported)
+    """Find stale links into this catalog."""
     skills = resolve_path(skills)
+    resolved_agents = _resolve_dir(home / agents_root)
     found, seen = [], set()
     for root in roots:
         directory = home / root
-        if not os.path.lexists(directory):
-            continue
-        try:
-            if not stat.S_ISDIR(directory.stat().st_mode):
-                continue
-        except OSError as error:
-            if error.errno == errno.ELOOP:
-                raise ValueError(f"symlink loop at {directory}") from error
-            continue
-        resolved = resolve_path(directory)
-        if resolved in seen:
+        resolved = _resolve_dir(directory)
+        if resolved is None or resolved in seen:
             continue
         seen.add(resolved)
+        effective_root = agents_root if (resolved_agents is not None and resolved == resolved_agents) else root
         fd = None
-        if use_dir_fd:
+        if DIR_FD_SUPPORTED and (dir_fd_supported is None or dir_fd_supported):
             try:
                 fd = open_pinned_dir(resolved)
             except OSError:
                 continue
         try:
             pstat = os.fstat(fd) if fd is not None else os.stat(resolved)
-            entries = sorted(os.listdir(fd)) if fd is not None else sorted(p.name for p in resolved.iterdir())
+            entries = sorted(os.listdir(fd) if fd is not None else (p.name for p in resolved.iterdir()))
             for name in entries:
                 try:
                     st = _lstat_entry(fd, resolved / name, name)
-                except OSError:
-                    continue
-                if st is None or not stat.S_ISLNK(st.st_mode):
-                    continue
-                try:
+                    if st is None or not stat.S_ISLNK(st.st_mode):
+                        continue
                     raw = _readlink_entry(fd, resolved / name, name)
                     target = (resolved / raw).resolve()
                 except (OSError, RuntimeError):
                     continue
-                reason = _stale_reason(target, root, codex_only, skills=skills, agents_root=agents_root)
+                reason = _stale_reason(target, effective_root, codex_only, skills, agents_root)
                 if reason is not None:
                     found.append(StaleLink(
                         directory / name, reason, resolved, name, raw,
-                        pstat.st_dev, pstat.st_ino, st.st_dev, st.st_ino, root,
-                    ))
+                        pstat.st_dev, pstat.st_ino, st.st_dev, st.st_ino, effective_root))
         finally:
             if fd is not None:
                 os.close(fd)
@@ -169,9 +172,8 @@ def prune_stale_link(
     skills: Path = SKILLS,
     agents_root: str = AGENTS,
 ) -> bool:
-    """Revalidate parent dir, link identity, and staleness via dir_fd under flock before removing; fail closed without dir_fd."""
-    use_dir_fd = DIR_FD_SUPPORTED and (dir_fd_supported is None or dir_fd_supported)
-    if not use_dir_fd:
+    """Revalidate parent, identity, and staleness under flock."""
+    if not (DIR_FD_SUPPORTED and (dir_fd_supported is None or dir_fd_supported)):
         raise ValueError(PRUNE_UNAVAILABLE_ERROR)
     fd = None
     try:
@@ -191,7 +193,7 @@ def prune_stale_link(
                 active = codex_only_loader() if codex_only_loader is not None else codex_only
             except (OSError, ValueError):
                 return False
-            if active is None or _stale_reason(target, entry.root, active, skills=resolved_skills, agents_root=agents_root) is None:
+            if active is None or _stale_reason(target, entry.root, active, resolved_skills, agents_root) is None:
                 return False
         elif entry.reason == "no longer in the catalog":
             if target.parent != resolved_skills or (target / "SKILL.md").is_file():
@@ -269,7 +271,7 @@ def _rmtree_at(parent_fd: int | None, parent: Path, name: str, *, ignore_errors:
 
 
 def _copytree_fds(src_fd: int, dst_fd: int) -> None:
-    wflags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0)
+    wflags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | _NOFOLLOW | _CLOEXEC
     for entry in sorted(os.listdir(src_fd)):
         st = os.lstat(entry, dir_fd=src_fd)
         if stat.S_ISLNK(st.st_mode):
@@ -409,7 +411,7 @@ def _copytree_to_fd(src_dir: Path, dst_parent_fd: int | None, dst_path: Path, ds
 def restore_archived_dir(
     archived: Path, dest: Path, *, parent_fd: int | None = None, name: str | None = None
 ) -> None:
-    """Restore an archived skill directory atomically inside parent_fd, copying on EXDEV."""
+    """Restore an archived directory inside parent_fd, copying on EXDEV."""
     if name is None:
         parent_fd = None
     target = name or dest.name
@@ -456,7 +458,7 @@ def link_agents_locked(
     dir_fd_supported: bool,
     same_tree_fn: Callable[[Path, Path], bool],
 ) -> str:
-    """Pin parent_fd under flock, archive identical dir safely, and symlink source."""
+    """Archive identical dir under pinned flock and symlink source."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     pdir = resolve_path(dest.parent)
     pdst = pdir / name

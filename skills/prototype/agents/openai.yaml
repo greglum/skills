@@ -1,0 +1,6 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Build divergent UI variants or logic sandboxes"
+  default_prompt: "Use $prototype to build divergent UI variants behind a neutral instant switcher or a single-file HTML logic and state-model sandbox."
+policy:
+  allow_implicit_invocation: false

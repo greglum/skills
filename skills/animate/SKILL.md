@@ -94,8 +94,10 @@ animating the right thing with the wrong ingredients.
    Use project tokens first; when the project has none, follow [defaults](references/defaults.md)
    for duration bands, curve selection, and spring behavior. Make deliberate user phases slow
    and system responses fast (hold to confirm fills slowly; release snaps back).
-   For a draggable surface, use the [drag recipe](references/recipes.md#drag-release)
-   to keep linked effects aligned from tracking through release and reversal.
+   For a draggable surface, use [fluid gesture physics](references/fluid-gestures.md) and the
+   [drag recipe](references/recipes.md#drag-release) to keep pointer-down responsiveness, grab
+   offsets, velocity handoff, momentum projection, and linked effects aligned from tracking
+   through release and reversal.
 6. **Handle interruption, exit, and lifecycle.** Rapid triggers retarget from the displayed
    value: transitions or springs, not keyframes that restart. Exit along the entry path. The
    semantic action commits immediately and never waits for an animation. Cancel animations,
@@ -109,10 +111,11 @@ animating the right thing with the wrong ingredients.
    alongside other content. [Criterion and examples](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html).
 8. **Verify, then get it graded.** Run the project's required gates. Run the app through its
    own verification workflow (or follow `ui-motion`'s rendered review when it is installed) and
-   exercise the change at normal speed, on rapid repeat and reversal, with reduced motion, and
-   by keyboard. If the target browser or native runtime cannot launch in this environment,
-   report rendered behavior as `unavailable` / unverified and treat the implementation as
-   incomplete until exercised.
+   exercise the change at normal speed, in slow motion (0.1x to 0.25x playback or frame stepping
+   to catch origin slips, flicker, and velocity breaks), on rapid repeat and reversal, with
+   reduced motion, and by keyboard. If the target browser or native runtime cannot launch in this
+   environment, report rendered behavior as `unavailable` / unverified and treat the
+   implementation as incomplete until exercised.
    If `review-animations` is available, review the diff and fix every Block finding. Otherwise
    inspect the diff against steps 1-7, label that self-review, and record `review-animations`
    as `unavailable`. Done when required gates and rendered checks pass and no verified blocker

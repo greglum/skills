@@ -15,9 +15,19 @@ token file over hard-coding it in a component.
 | Toast | 200 to 400 ms |
 | Explanatory or marketing sequence | Longer when the sequence is the content |
 
-Interface responses stay under about 300 ms. A shorter dropdown feels faster at the same
-work. After the first tooltip in a group opens, open its neighbors with no delay and no
-entrance.
+Interface responses stay under about 300 ms. Exits run shorter and travel less than enters
+(for example, a dropdown opening in 200 to 250 ms closes around 150 ms, with modest exit travel
+such as 12px rather than full container height unless sliding off-screen conveys spatial direction).
+A shorter dropdown feels faster at the same work. After the first tooltip in a group opens, open
+its neighbors with no delay and no entrance.
+
+## Scale and origin
+
+- Small surfaces (tooltips, popovers, dropdowns) enter from `scale(0.96)` to `0.97`.
+- Large surfaces (modals, dialogs, drawers, panels) enter from `scale(0.98)` to `0.99` so scaling
+  does not sweep across too much of the viewport, and exit with an even smaller scale shift (such
+  as `0.99`). Never animate from `scale(0)`.
+- Anchor popovers and menus to their trigger with `transform-origin`; center dialogs on screen.
 
 ## Easing
 
@@ -36,10 +46,17 @@ inventing control points.
 
 ## Springs
 
-- Perceptual form: `{ type: "spring", duration: 0.5, bounce: 0.2 }`. Keep bounce between 0.1
-  and 0.3, and use bounce only for gestures and playful moments.
+- **Critically damped default (`bounce: 0` / damping ratio `1.0`):** Start non-flick UI swaps,
+  tab indicators, modals, and layout moves without overshoot (for example,
+  `{ type: "spring", duration: 0.3, bounce: 0 }` for small swaps, `0.4` for indicators, and
+  `0.45` for drawers).
+- **Momentum or playful bounce:** Reserve non-zero `bounce` (`0.1` to `0.3`, damping ratio near
+  `0.8`) for drag releases, physical flicks, and rare-tier playful moments where kinetic momentum
+  preceded the settle.
 - Physical form, for finer control: stiffness, damping, and mass.
-- Springs keep velocity through an interruption, which is why gestures use them.
+- Springs keep velocity through an interruption, which is why gestures use them. Avoid springs
+  on color-only or opacity-only transitions where a standard easing curve communicates the change
+  cleanly.
 
 ## Groups and gestures
 
@@ -53,9 +70,14 @@ inventing control points.
 ## Provenance
 
 Curve values, duration bands, and spring forms adapt Emil Kowalski's published animation
-guidance ([emilkowalski/skills](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202),
-MIT License, Copyright 2026 Emil Kowalski; observed October 11, 2026, verified against the
-catalog notice on November 20, 2026) and the iOS-style drawer curve it cites.
+guidance ([emilkowalski/skills](https://github.com/emilkowalski/skills/tree/64eb3deb9a5f)
+`64eb3deb9a5f` and earlier `2d228630ba1446365f614a108cb8252f1feda202`, MIT License, Copyright
+2026 Emil Kowalski; observed October 11, 2026, updated November 27, 2026) and the iOS-style
+drawer curve it cites. Size-scaled entrance scales (`0.96-0.97` vs `0.98-0.99`), exit asymmetry,
+and critically damped `bounce: 0` defaults are informed in original prose by Jakub Krehel's
+[jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
+(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026) and
+Emil Kowalski's `apple-design` (`64eb3deb9a5f`).
 Local departures: the bands are ranges, the project's own tokens outrank every fallback,
 scale cannot replace layout, opacity cannot replace hiding semantics, and no universal
 spring mandate is imported. Recheck when the project's motion tokens, target runtimes, or
