@@ -1,7 +1,7 @@
 ---
 name: motion-film
 description: "Create, edit, audit, or render timeline films: live action, shorts, demos, explainers, motion graphics, or web-embedded films. Verify renders and exports. Not UI motion (animate, ui-motion, review-animations), spatial explainers (system-anatomy), clip cuts (repurpose-long-video), thumbnails (thumbnail-production), or campaigns (content-marketing)."
-compatibility: Needs the project's existing renderer and capture surface, plus ffprobe/ffmpeg for export inspection. Optional helpers (contact_sheet.py, compare_frames.py, pair_event_frames.py, probe_export.py, check_motion.py, inspect_glb.py) need Python 3 and ffmpeg/ffprobe (except inspect_glb.py). Optional companion deslop can be replaced manually. Without them, run a source-only review and report rendered, motion, encoded, and playback acceptance as unverified.
+compatibility: "Needs the project's renderer/capture surface plus ffmpeg/ffprobe for export inspection. Helpers (contact_sheet.py, compare_frames.py, pair_event_frames.py, probe_export.py, check_motion.py, check_dynamism.py, inspect_glb.py, render_loop.mjs) need Python 3 + ffmpeg/ffprobe (Node + Playwright for loop renders). Companion deslop is optional. Otherwise audit source only."
 ---
 
 # Motion film
@@ -111,6 +111,7 @@ Done when every scene claim and asset has a source, and real-work claims have a 
   - Live browser playback: enforce [one clock](references/live-browser.md#drive-everything-from-one-clock)
     and [compositor rules](references/live-browser.md#keep-playback-on-the-compositor).
   - Cached frames or resumed renders: follow [reproducible revisions](references/production.md#preserve-reproducible-revisions).
+  - Seamless Canvas 2D brand loops: start from [loop-template.html](assets/loop-template.html), follow [seamless Canvas 2D loops](references/seamless-loops.md), and check/encode with `render_loop.mjs`.
 
 ## 5. Review the rendered film
 
@@ -118,8 +119,8 @@ Done when every scene claim and asset has a source, and real-work claims have a 
   handoffs following [capture and export review](references/render-review.md). When the project
   lacks review tools, use the bundled [review and export helpers](references/review-helpers.md)
   (`contact_sheet.py`, `compare_frames.py`, `pair_event_frames.py`, `probe_export.py`,
-  `check_motion.py`). Stills alone can pass frozen motion; run automated freeze/seam checks on
-  encoded drafts as well as watching playback.
+  `check_motion.py`, `check_dynamism.py`, `render_loop.mjs`). Stills alone can pass frozen motion;
+  run automated freeze, dynamism, BT.709 color, and seam checks on encoded drafts as well as watching playback.
 - Verify out-of-order seek determinism, watch ordinary playback, check muted and audio-only
   comprehension, and keep readable captions, unclipped subjects, and deliberate backgrounds.
 - For live browser films, run [real-time checks](references/live-browser.md#verify-in-real-time).

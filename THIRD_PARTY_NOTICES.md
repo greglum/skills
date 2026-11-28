@@ -47,6 +47,15 @@ spring forms in `skills/animate/references/defaults.md` reuse that project's pub
 MIT License, Copyright (c) 2026 Emil Kowalski; the license text follows under
 "License: emilkowalski/skills".
 
+## skills/blender-scene, skills/video-color-grade, skills/creative-direction, skills/text-overlay, skills/motion-film
+
+Runtime Blender gates/export scripts, pure-stdlib Rec.709 LUT grading and Lab matching, seeded
+wildcard divergence and brand-spec guidance, strict Mustache overlay rendering and placement
+specs, and motion-dynamism / seamless Canvas loop tooling adapt workflows and algorithms from
+[scenario-labs/skills](https://github.com/scenario-labs/skills) (`v0.63.0`, revision
+`3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`, checked 2026-11-27). MIT License, Copyright (c) 2026
+Scenario Inc.; the license text follows under "License: scenario-labs/skills".
+
 ## License: humanizer
 
 ```text
@@ -131,6 +140,32 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 Emil Kowalski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## License: scenario-labs/skills
+
+```text
+MIT License
+
+Copyright (c) 2026 Scenario Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -17,6 +17,10 @@ blender -b --factory-startup scene.blend -P build_prop.py -- --out prop.glb
 - Place any `.blend` input **before** `-P`: placing `-P` first runs the script against the
   empty factory startup scene instead of the target file.
 - Pass custom script arguments after `--` and parse `sys.argv[sys.argv.index("--") + 1:]`.
+- **macOS sandbox limitation:** Blender 5.2+ on macOS compiles only the Metal GPU backend, and
+  headless startup probes `MTLDevice` (`GPU_backend_type_selection_detect`). Inside restricted
+  agent sandboxes that block Metal device enumeration, `blender -b` can segfault (exit 139);
+  run live headless Blender gates and renders outside the sandbox when that occurs.
 
 ## Version portability (Blender 3.x, 4.x, and 5.x)
 
@@ -68,10 +72,18 @@ Original synthesis observed November 25, 2026. No upstream code or prose copied:
 - `ahujasid/mcp-for-blender` at `a5a8acf2c6` (MIT, 2026-11-18): `README.md`,
   `src/blender_mcp/guides/scene.md`, `src/blender_mcp/guides/bpy.md`,
   `src/blender_mcp/telemetry.py`.
+- `scenario-labs/skills` at `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b` (`v0.63.0`, MIT,
+  Copyright (c) 2026 Scenario Inc., observed 2026-11-27): `scenario-blender-expert`
+  (`bx_audit.py`, `bx_review.py`) and `scenario-blender-export` (`bx_export.py`) informed the
+  runtime mesh audit/deliverable gate (`audit_mesh.py`), Workbench review-sheet renderer with
+  back-face culling (`review_sheet.py`), and game-engine export presets, welded LODs, capped
+  convex collision hulls, FBX PBR sidecar extraction, and round-trip parity verification
+  (`export_engine.py`).
 - `@flxrnc`, *The Fable 5.2 Motion Playbook* (observed 2026-11-25 via secondary extraction of
   post `2120207374250049675` / Article `2120190721084862464`, published 2026-11-10): Lesson 7
   headless `blender -b --factory-startup -P` costume workflow and clearance checks.
 - Blender official CLI documentation (headless `-b`, `--factory-startup`, left-to-right option
   evaluation).
 
-Recheck on Blender major releases (5.x/6.x) or `mcp-for-blender` protocol/telemetry changes.
+Recheck on Blender major releases (5.x/6.x), `mcp-for-blender` protocol/telemetry changes, or
+engine importer preset changes (Unity/Unreal/Godot/Roblox).

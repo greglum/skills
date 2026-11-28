@@ -75,6 +75,7 @@
       "blender-scene",
       "bounded-generative-ui",
       "client-parity",
+      "creative-direction",
       "deslop",
       "deslop-ui",
       "find-animation-opportunities",
@@ -82,12 +83,14 @@
       "polish-animations",
       "review-animations",
       "svg-illustration",
+      "text-overlay",
       "ui-motion",
       "web-app-design"
     ],
     "film-and-content": [
       "blender-scene",
       "content-marketing",
+      "creative-direction",
       "deslop",
       "distribution-draft",
       "motion-film",
@@ -95,7 +98,9 @@
       "repurpose-long-video",
       "social-research",
       "svg-illustration",
-      "thumbnail-production"
+      "text-overlay",
+      "thumbnail-production",
+      "video-color-grade"
     ],
     "data": [
       "compare-experiments",
@@ -214,6 +219,9 @@
     ],
     "telemetry-anomalies": [
       "telemetry-contract"
+    ],
+    "video-color-grade": [
+      "motion-film"
     ],
     "web-app-design": [
       "ui-motion",

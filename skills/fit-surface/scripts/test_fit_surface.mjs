@@ -23,11 +23,17 @@ function makeNode(tag, opts = {}) {
     whiteSpace: 'normal',
     textOverflow: 'clip',
     direction: 'ltr',
+    position: 'static',
+    backgroundImage: 'none',
+    fontFamily: 'system-ui',
     ...opts.style,
   };
   const node = {
     localName: tag,
     id: opts.id || '',
+    complete: opts.complete,
+    naturalWidth: opts.naturalWidth,
+    naturalHeight: opts.naturalHeight,
     parentElement: null,
     children: [],
     childNodes: opts.text ? [{ nodeType: 3, textContent: opts.text }] : [],
@@ -71,7 +77,8 @@ function withDom(setup, fn) {
     innerWidth: globalThis.innerWidth,
     innerHeight: globalThis.innerHeight,
   };
-  const { body, docEl, rootMap } = setup();
+  const setupResult = setup();
+  const { body, docEl, rootMap } = setupResult;
   const allNodes = [];
   const walk = n => { allNodes.push(n); n.children.forEach(walk); };
   walk(body);
@@ -86,6 +93,7 @@ function withDom(setup, fn) {
   globalThis.document = {
     documentElement: docEl,
     body,
+    fonts: setupResult.fonts,
     querySelectorAll(sel) {
       if (rootMap && sel in rootMap) return rootMap[sel];
       if (sel.startsWith('#')) {
@@ -282,4 +290,51 @@ test('check-browser writes evidence on fresh directory and refuses to overwrite 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('collectSurface detects flow collisions, font failures, broken images, and empty regions', () => {
+  const flowA = makeNode('button', { id: 'flow-a', rect: { left: 10, top: 20, right: 130, bottom: 60, width: 120, height: 40 }, style: { fontFamily: '"Inter Tight", sans-serif' } });
+  const flowB = makeNode('button', { id: 'flow-b', rect: { left: 90, top: 30, right: 210, bottom: 70, width: 120, height: 40 } });
+  const nestedSpan = makeNode('a', { id: 'child-link', rect: { left: 12, top: 22, right: 80, bottom: 50, width: 68, height: 28 } });
+  flowA.children.push(nestedSpan);
+  nestedSpan.parentElement = flowA;
+
+  const badge = makeNode('button', { id: 'abs-badge', rect: { left: 95, top: 32, right: 145, bottom: 62, width: 50, height: 30 }, style: { position: 'absolute' } });
+  const brokenImg = makeNode('img', { id: 'broken-img', complete: true, naturalWidth: 0, naturalHeight: 0, rect: { left: 10, top: 90, right: 110, bottom: 170, width: 100, height: 80 } });
+  const goodImg = makeNode('img', { id: 'good-img', complete: true, naturalWidth: 160, naturalHeight: 90, rect: { left: 130, top: 90, right: 290, bottom: 180, width: 160, height: 90 } });
+  const emptySec = makeNode('section', { id: 'empty-sec', rect: { left: 0, top: 200, right: 220, bottom: 340, width: 220, height: 140 } });
+  const bgSec = makeNode('section', { id: 'bg-sec', rect: { left: 0, top: 350, right: 220, bottom: 490, width: 220, height: 140 }, style: { backgroundImage: 'linear-gradient(#111, #222)' } });
+  const emptySvg = makeNode('svg', { id: 'empty-svg', rect: { left: 0, top: 500, right: 150, bottom: 600, width: 150, height: 100 } });
+
+  const body = makeNode('body', {
+    rect: { width: 390, height: 700, right: 390, bottom: 700 },
+    children: [flowA, flowB, badge, brokenImg, goodImg, emptySec, bgSec, emptySvg],
+  });
+  const docEl = makeNode('html', { rect: { width: 390, height: 700 }, clientWidth: 390, clientHeight: 700, scrollWidth: 390, scrollHeight: 700 });
+  const fonts = [
+    { family: 'Inter Tight', weight: '600', style: 'normal', status: 'unloaded' },
+    { family: 'Unused Display', weight: '700', style: 'normal', status: 'unloaded' },
+    { family: 'Broken Mono', weight: '400', style: 'normal', status: 'error' },
+    { family: 'system-ui', weight: '400', style: 'normal', status: 'loaded' },
+  ];
+
+  const report = withDom(() => ({ body, docEl, fonts }), () => collectSurface({ state: 'gaps fixture' }));
+  const has = (kind, sel) => report.observations.some(o => o.kind === kind && o.selector === sel);
+
+  const hit = report.observations.find(o => o.kind === 'element-collision' && ((o.selector === '#flow-a' && o.withSelector === '#flow-b') || (o.selector === '#flow-b' && o.withSelector === '#flow-a')));
+  assert.ok(hit, 'expected sibling flow collision between #flow-a and #flow-b');
+  assert.ok(!report.observations.some(o => o.kind === 'element-collision' && (o.selector === '#abs-badge' || o.withSelector === '#abs-badge')));
+  assert.ok(!report.observations.some(o => o.kind === 'element-collision' && ((o.selector === '#flow-a' && o.withSelector === '#child-link') || (o.selector === '#child-link' && o.withSelector === '#flow-a'))));
+
+  assert.ok(has('broken-media', '#broken-img'));
+  assert.ok(!has('broken-media', '#good-img'));
+  assert.ok(has('empty-region', '#empty-sec'));
+  assert.ok(has('empty-region', '#empty-svg'));
+  assert.ok(!has('empty-region', '#bg-sec'));
+
+  const fontFailures = report.observations.filter(o => o.kind === 'font-load-failure').map(o => o.family);
+  assert.ok(fontFailures.includes('Inter Tight'));
+  assert.ok(fontFailures.includes('Broken Mono'));
+  assert.ok(!fontFailures.includes('Unused Display'));
+  assert.ok(!fontFailures.includes('system-ui'));
 });

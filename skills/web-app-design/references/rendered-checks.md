@@ -16,10 +16,14 @@ kind of surface needs beyond a tidy screenshot.
   `--window-size` alone, which can clamp layout near 500px and crop instead of triggering mobile
   breakpoints; verify measured `innerWidth` matches the target width.
 - **Accessibility.** Measure the composited contrast of each surface and text pair in use
-  (including translucent tinted badges and banners) across both light and dark themes, and report
-  any pair under 4.5:1 for body text, even one the design contract specifies. Check visible focus. Run axe-core through the existing UI test setup or available
+  (including translucent tinted badges and banners, muted/tertiary labels, and input placeholders)
+  across both light and dark themes, and report any pair under 4.5:1 for body text, even one the
+  design contract specifies. Check visible focus. Run axe-core through the existing UI test setup or available
   browser tooling. Exercise keyboard navigation, overlay dismissal and focus return, forms, and
   primary actions; automated accessibility checks do not prove usability.
+- **Visual-evidence receipts.** When recording before/after screenshot bundles against changed
+  source files, verify SHA-256 source freshness, real PNG/JPEG/WebP dimensions, platform/tool
+  coherence, and non-reused after captures using `scripts/verify_visual_evidence.py`.
 - **Form recovery.** On forms, exercise invalid input, correction, and blur or submit, then leave
   and revisit the step when supported. Verify visible error text, error styling, and `aria-invalid`
   clear together on correction, and that navigation does not hide a message while leaving its
@@ -39,8 +43,10 @@ kind of surface needs beyond a tidy screenshot.
 - **Performance.** Measure relevant performance when the change affects it, including any
   costly effect; a screenshot or use of transform/opacity does not prove smoothness or speed.
 
-Source notes observed **2026-11-25**: narrow-viewport emulation guidance verified against
-Chromium DevTools Protocol `Emulation.setDeviceMetricsOverride` and Playwright viewport
-documentation; form recovery cycle informed by UIZZE's `anti-ui-slop` v1.4.0
-`uizze-visual-verification.md` (Apache-2.0, restated in original words). Recheck when target
-browser automation behavior changes.
+Source notes observed **2026-11-25** and **2026-11-27**: narrow-viewport emulation guidance
+verified against Chromium DevTools Protocol `Emulation.setDeviceMetricsOverride` and Playwright
+viewport documentation; form recovery cycle and visual-evidence receipt verification
+(`scripts/verify_visual_evidence.py`, original stdlib Python) informed by UIZZE's `anti-ui-slop`
+v1.4.0 (`uizze-visual-verification.md` and `verify-visual-evidence.mjs`, Apache-2.0); muted/tertiary
+and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT). Recheck
+when target browser automation behavior changes.

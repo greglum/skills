@@ -81,7 +81,9 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    `scripts/ui-tells.sh` for the after list, and confirm contrast and focus on any element whose
    color or shape changed (the repository's accessibility checks, or measured computed colors).
    Then get unprimed eyes: first prove each fix reached the render (a computed-style or pixel
-   difference on the changed element; a fix that changed nothing passes every static check),
+   difference on the changed element; a fix that changed nothing passes every static check; when
+   recording receipt bundles, verify source hashes and capture uniqueness via
+   `web-app-design/scripts/verify_visual_evidence.py`),
    then give every after capture, plus 2-4x crops of the changed areas, to a fresh subagent with
    a neutral prompt that names no expected defect, when available. Parent-verify every candidate
    against the design owner and observed behavior; record it as accepted, rejected, or

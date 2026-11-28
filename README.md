@@ -29,6 +29,7 @@ of his work. This repository holds the installable bundles and usage documentati
 | Explore a system's parts and behavior | [system-anatomy](skills/system-anatomy/SKILL.md) | A source-grounded interactive anatomy or cutaway |
 | Check a rendered film | [motion-film](skills/motion-film/SKILL.md), [produce-film](skills/produce-film/SKILL.md) (by name) | Source, freeze/seam, playback, and export checks, or full asset-to-cover orchestration |
 | Build 3D Blender assets or hand-drawn SVG art | [blender-scene](skills/blender-scene/SKILL.md), [svg-illustration](skills/svg-illustration/SKILL.md) | Linted portable bpy scripts and GLB exports, or contract-checked animated SVG art |
+| Direct concepts, grade video, or overlay text | [creative-direction](skills/creative-direction/SKILL.md), [video-color-grade](skills/video-color-grade/SKILL.md), [text-overlay](skills/text-overlay/SKILL.md) | Wildcard specs, LUTs, PNG overlays |
 | Export selected short clips | [repurpose-long-video](skills/repurpose-long-video/SKILL.md) | Local MP4s, caption sidecars and an edit list from supplied timings and crops |
 | Reconcile an extracted corpus | [extract-documents](skills/extract-documents/SKILL.md) | Requested-input coverage, file identities and explicit conversion failures |
 | Get up to speed on unfamiliar data and a new domain | [onboard-data](skills/onboard-data/SKILL.md) (by name), [learn-domain](skills/learn-domain/SKILL.md), [map-data-source](skills/map-data-source/SKILL.md) | A cited primer and glossary, an evidence-backed data dictionary and one ranked question list |
@@ -176,7 +177,7 @@ credit the review of reusable motion campaigns and parameterized rendering. The
 [Blender portability guide](skills/blender-scene/references/portability-and-safety.md#sources-and-recheck-triggers),
 and [motion-polish source note](skills/ui-motion/references/sources.md#november-25-motion-polish-and-scanner-review)
 credit the animation-stack and UI-library reviews behind `check_motion.py`, `blender-scene`,
-`svg-illustration`, `produce-film`, and the `review-animations` and `web-app-design` updates.
+`svg-illustration`, `produce-film`, and the `review-animations` and `web-app-design` updates. Scenario MIT notes: [creative-direction](skills/creative-direction/references/sources.md), [video-color-grade](skills/video-color-grade/references/sources.md), [text-overlay](skills/text-overlay/references/sources.md).
 
 [Learn Taste](skills/learn-taste/SOURCE.md) credits the correction-to-guidance workflow and
 explains the scope of the adaptation.

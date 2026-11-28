@@ -68,7 +68,8 @@ into a new output directory. For trimmed edits, map output times back to source 
 ```sh
 python3 <motion-film>/scripts/probe_export.py film.mp4 \
   --width 1920 --height 1080 --fps 30 --duration 30 \
-  --require-audio --video-codec h264 --pixel-format yuv420p
+  --require-audio --video-codec h264 --pixel-format yuv420p \
+  --require-bt709 --color-range tv
 ```
 
 [`probe_export.py`](../scripts/probe_export.py) checks a local media file against the
@@ -78,6 +79,7 @@ copied from the output being inspected. Exit 0 is `PASS`, 1 is `FAIL`, 2 is `UNA
 - FPS accepts rationals such as `30000/1001` (0.001 rounding). Duration and start tolerance
   default to 0.1 s (`--tolerance`). Omit `--require-audio` when audio is optional, or
   codec/pixel constraints when unspecified.
+- `--require-bt709` asserts `color_space`, `color_primaries`, and `color_transfer` all equal `bt709`; `--color-range tv` verifies studio limited range.
 - Requires one primary video stream (excluding attached cover art). Intentionally silent
   deliverables or multi-angle/delayed-audio tracks need the project's verifier.
 - Uses `duration_ts * time_base` for stream lengths and never substitutes container length for
@@ -108,3 +110,17 @@ that still frames and container probes miss. Exit 0 is `PASS`, 1 is `FAIL`, 2 is
 - **Post-encode audio true peak (`--check-audio-peak`):** runs `ebur128=peak=true` on the
   final encoded file and fails when true peak exceeds `--max-true-peak` (default `-1.0` dBTP),
   catching AAC intersample peak clipping introduced after mixing.
+
+## Check motion dynamism and seamless loop QA
+
+```sh
+python3 <motion-film>/scripts/check_dynamism.py film.mp4 --max-still-share 0.40 --max-hold 0.60
+node <motion-film>/scripts/render_loop.mjs --qa loop.mp4
+```
+
+- [`check_dynamism.py`](../scripts/check_dynamism.py) samples decoded luma frames at 24 fps
+  (160x90) in pure Python stdlib via `ffmpeg` and fails if unallowed still-frame share exceeds
+  `--max-still-share` (default `0.40`) or any unallowed hold exceeds `--max-hold` (default `0.60` s).
+  Pass `--allow-hold START:END` (repeatable) for deliberate editorial pauses.
+- [`render_loop.mjs`](../scripts/render_loop.mjs) (`--qa`) verifies loop seam continuity across frame
+  N-1 -> 0 -> 1, detects duplicated end-frames (`frame N == frame 0`), and checks BT.709 color tags.

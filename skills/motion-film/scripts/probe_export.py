@@ -38,7 +38,8 @@ def stream_duration(stream):
 
 
 def inspect(probe, *, width, height, fps, duration, require_audio=False,
-            video_codec=None, pixel_format=None, tolerance=0.1):
+            video_codec=None, pixel_format=None, require_bt709=False,
+            color_range=None, tolerance=0.1):
     """Return checks without substituting container duration for missing streams."""
     checks = []
 
@@ -77,6 +78,11 @@ def inspect(probe, *, width, height, fps, duration, require_audio=False,
             check(f"{label}.codec", stream.get("codec_name"), video_codec)
         if pixel_format:
             check(f"{label}.pixel_format", stream.get("pix_fmt"), pixel_format)
+        if require_bt709:
+            for field in ("color_space", "color_primaries", "color_transfer"):
+                check(f"{label}.{field}", stream.get(field), "bt709")
+        if color_range:
+            check(f"{label}.color_range", stream.get("color_range"), color_range)
     status = "FAIL" if any(c["status"] == "FAIL" for c in checks) else (
         "UNAVAILABLE" if any(c["status"] == "UNAVAILABLE" for c in checks) else "PASS")
     return dict(status=status, scope="metadata only", checks=checks)
@@ -92,6 +98,8 @@ def main():
     parser.add_argument("--require-audio", action="store_true")
     parser.add_argument("--video-codec")
     parser.add_argument("--pixel-format")
+    parser.add_argument("--require-bt709", action="store_true")
+    parser.add_argument("--color-range", choices=("tv", "pc", "mpeg", "jpeg"))
     parser.add_argument("--tolerance", default="0.1", help="duration/start tolerance in seconds")
     args = parser.parse_args()
     try:
@@ -116,6 +124,7 @@ def main():
             report = inspect(json.loads(result.stdout), width=args.width, height=args.height,
                              fps=fps, duration=duration, require_audio=args.require_audio,
                              video_codec=args.video_codec, pixel_format=args.pixel_format,
+                             require_bt709=args.require_bt709, color_range=args.color_range,
                              tolerance=tolerance)
         report["media"] = str(media)
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:

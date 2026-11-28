@@ -43,6 +43,15 @@ operation; use an explicit evidence path and preserve existing artifacts.
 - `small-target` reports enabled semantic control dimensions under 24 CSS pixels. It does
   not check WCAG's spacing, inline, equivalent, user-agent or essential exceptions and is
   never a conformance verdict. Custom clickable elements without semantics need manual review.
+- `element-collision` reports normal-flow leaf or interactive elements whose bounding boxes
+  overlap significantly (>= 10% of the smaller box), excluding ancestor-descendant pairs and
+  `absolute`, `fixed`, or `sticky` overlays.
+- `broken-media` reports rendered `<img>` elements where loading finished (`complete === true`)
+  with `naturalWidth === 0`.
+- `empty-region` reports large rendered containers (`main`, `section`, `article`, `figure`, `svg`
+  >= 120x80 CSS pixels) that contain no rendered descendants, direct text, or CSS background image.
+- `font-load-failure` inspects `document.fonts` for `error` font faces and `unloaded` font faces
+  referenced by rendered nodes' computed `fontFamily`.
 - Every observation is `needs-review`. Selectors locate current DOM nodes; they are not
   source-file mappings or stable component identities across arbitrary app updates.
 

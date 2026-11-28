@@ -5,7 +5,7 @@ description: >-
   Audits edit nothing. Not for model-selected UI (bounded-generative-ui), AI-slop audits
   (deslop-ui), width/state fit (fit-surface), diagrams/cutaways (diagram-design,
   system-anatomy), or interaction motion (ui-motion, animate).
-compatibility: Reference search, draft briefs, and variant-board HTML use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
+compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 
 # Web app design
@@ -157,6 +157,7 @@ affected journey and conditions.
 
 Compare the render with the brief and chosen references, and read [rendered
 checks](references/rendered-checks.md) when running visual, geometry, or accessibility checks.
+When packaging before/after captures with source hashes, check them with `scripts/verify_visual_evidence.py`.
 Use installed `web-design-guidelines` for source review, `deslop-ui` for generic UI tells,
 `ui-motion` for interaction motion review, or `fit-surface` for a broad width and data-state
 pass when available; otherwise verify directly. In implementation mode, fix the largest

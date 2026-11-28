@@ -46,6 +46,17 @@ class DeliveryContractTests(unittest.TestCase):
                 probe["streams"][index][field] = value
                 self.assertEqual(inspect(probe, **self.contract)["status"], "FAIL")
 
+    def test_require_bt709_and_color_range(self):
+        probe = deepcopy(self.probe)
+        self.assertEqual(inspect(probe, require_bt709=True, **self.contract)["status"], "UNAVAILABLE")
+        probe["streams"][0].update(
+            color_space="smpte170m", color_primaries="bt709", color_transfer="bt709", color_range="tv"
+        )
+        self.assertEqual(inspect(probe, require_bt709=True, color_range="tv", **self.contract)["status"], "FAIL")
+        probe["streams"][0]["color_space"] = "bt709"
+        self.assertEqual(inspect(probe, require_bt709=True, color_range="tv", **self.contract)["status"], "PASS")
+        self.assertEqual(inspect(probe, require_bt709=True, color_range="pc", **self.contract)["status"], "FAIL")
+
 
 if __name__ == "__main__":
     unittest.main()

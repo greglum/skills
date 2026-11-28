@@ -25,6 +25,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
+| [`creative-direction`](../skills/creative-direction/SKILL.md) | Diverge with seeded wildcard cards, lock mutually exclusive concepts, assemble moodboards, and write a brand identity spec. | Automatic |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive code and config comments, move decisions into ADRs, draft excuse issues, and set up a comment-ban ratchet. | By name |
 | [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
@@ -89,10 +90,12 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
+| [`text-overlay`](../skills/text-overlay/SKILL.md) | Render strict HTML/CSS or boxed type overlays to transparent PNGs with embedded payload metadata and composite via ffmpeg. | Automatic |
 | [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create, revise, or review post-release tests for YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |
 | [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix existing loading continuity, transitions, overlays, gestures, and stutter in a running app. | Automatic |
+| [`video-color-grade`](../skills/video-color-grade/SKILL.md) | Build pure-stdlib Rec.709 color looks and .cube LUTs, match CIE Lab reference frames, and render comparison showreels. | Automatic |
 | [`web-app-design`](../skills/web-app-design/SKILL.md) | Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md. | Automatic |
 | [`write-swift`](../skills/write-swift/SKILL.md) | Implement Swift changes with explicit toolchain, isolation, cancellation and error contracts. | Automatic |
 

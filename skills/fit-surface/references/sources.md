@@ -57,3 +57,11 @@ Departures: use an existing harness first, retain DOM measurements and affected-
 and follow the requested audit or edit scope. No mandatory scratch route, full suite import,
 fixed 320px product floor, or one-look limit. Recheck if fixture plumbing hides failures or
 upstream changes the scenario method.
+
+## November 27, 2026 collision, font, broken-media, and empty-region checks
+
+Added original browser geometry checks (`element-collision`, `font-load-failure`, `broken-media`,
+and `empty-region`) to `scripts/collect-surface.mjs` and unit tests in `scripts/test_fit_surface.mjs`
+after reviewing [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/d1a2bb41d927)
+(`d1a2bb41d927` / `v2.5.4` notes, MIT, observed 2026-11-25 to 2026-11-27). Original
+implementation only; excludes positioned overlays, unreferenced unloaded fonts, and small decorative blocks. Recheck when DOM coverage contracts change.

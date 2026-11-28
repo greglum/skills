@@ -61,6 +61,20 @@ export function collectSurface(options = {}) {
     }
     return null;
   };
+  const isPositioned = node => {
+    for (let n = node; n && n !== doc; n = n.parentElement) {
+      const pos = style(n).position;
+      if (pos === 'absolute' || pos === 'fixed' || pos === 'sticky') return true;
+      if (n === scope) break;
+    }
+    return false;
+  };
+  const isAncestor = (anc, node) => {
+    for (let p = node.parentElement; p; p = p.parentElement) {
+      if (p === anc) return true;
+    }
+    return false;
+  };
   const add = (kind, node, evidence) => observations.push({
     kind, disposition: 'needs-review', selector: locator(node), bounds: box(node), ...evidence
   });
@@ -70,12 +84,28 @@ export function collectSurface(options = {}) {
   while (current && nodes.length < maxElements) { nodes.push(current); current = walker.nextNode(); }
   if (current) omissions.push({ kind: 'element-limit', limit: maxElements, remaining: 'not-counted' });
   let skipped = 0;
+  const parentsWithRenderedChild = new Set();
+  const emptyCandidates = [];
+  const collisionCandidates = [];
+  const referencedFamilies = new Set();
+  const collisionTags = new Set(['img', 'svg', 'button', 'a', 'input', 'select', 'textarea']);
+  const regionTags = new Set(['main', 'section', 'article', 'figure', 'svg']);
   for (const node of nodes) {
     if (node.shadowRoot) omissions.push({ kind: 'shadow-root', selector: locator(node) });
     if (node.localName === 'iframe') omissions.push({ kind: 'frame-document', selector: locator(node) });
     if (!isRendered(node)) { skipped++; continue; }
+    for (let p = node.parentElement; p && p !== doc; p = p.parentElement) {
+      parentsWithRenderedChild.add(p);
+      if (p === scope) break;
+    }
     const s = style(node);
     const b = node.getBoundingClientRect();
+    if (s.fontFamily) {
+      for (const fam of String(s.fontFamily).split(',')) {
+        const clean = fam.trim().replace(/^["']|["']$/g, '').toLowerCase();
+        if (clean) referencedFamilies.add(clean);
+      }
+    }
     const excessX = node.scrollWidth - node.clientWidth;
     const excessY = node.scrollHeight - node.clientHeight;
     const directText = [...node.childNodes].some(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
@@ -104,6 +134,65 @@ export function collectSurface(options = {}) {
         !node.matches(':disabled,[aria-disabled="true"]') && !node.closest('[inert]') && (b.width < 24 || b.height < 24)) {
       add('small-target', node, { threshold: 24, note: 'Dimensions only; spacing, inline, equivalent and other exceptions need review' });
     }
+    if (node.localName === 'img' && node.complete === true && typeof node.naturalWidth === 'number' && node.naturalWidth === 0) {
+      add('broken-media', node, { naturalWidth: 0, naturalHeight: node.naturalHeight ?? 0 });
+    }
+    if (regionTags.has(node.localName) && b.width >= 120 && b.height >= 80) {
+      emptyCandidates.push({ node, b, s, directText });
+    }
+    if (node !== scope && node !== doc && (directText || collisionTags.has(node.localName)) && !isPositioned(node)) {
+      collisionCandidates.push({ node, rect: b });
+    }
+  }
+  for (const cand of emptyCandidates) {
+    const isEmptySvg = cand.node.localName === 'svg' && cand.node.children.length === 0 && !cand.directText;
+    const isEmptyRegion = cand.node.localName !== 'svg' && !parentsWithRenderedChild.has(cand.node) && !cand.directText && (!cand.s.backgroundImage || cand.s.backgroundImage === 'none');
+    if (isEmptySvg || isEmptyRegion) {
+      add('empty-region', cand.node, { tag: cand.node.localName, area: round(cand.b.width * cand.b.height) });
+    }
+  }
+  const COLLISION_NODE_CAP = 400;
+  const COLLISION_OUT_CAP = 50;
+  if (collisionCandidates.length > COLLISION_NODE_CAP) {
+    omissions.push({ kind: 'collision-node-limit', limit: COLLISION_NODE_CAP, remaining: collisionCandidates.length - COLLISION_NODE_CAP });
+  }
+  const flowItems = collisionCandidates.slice(0, COLLISION_NODE_CAP).sort((a, b) => a.rect.top - b.rect.top);
+  let collisionCount = 0;
+  let collisionCapped = false;
+  for (let i = 0; i < flowItems.length && !collisionCapped; i++) {
+    const a = flowItems[i];
+    for (let j = i + 1; j < flowItems.length; j++) {
+      const bItem = flowItems[j];
+      if (bItem.rect.top >= a.rect.bottom - 2) break;
+      if (isAncestor(a.node, bItem.node) || isAncestor(bItem.node, a.node)) continue;
+      const ow = Math.min(a.rect.right, bItem.rect.right) - Math.max(a.rect.left, bItem.rect.left);
+      const oh = Math.min(a.rect.bottom, bItem.rect.bottom) - Math.max(a.rect.top, bItem.rect.top);
+      if (ow <= 2 || oh <= 2) continue;
+      const minArea = Math.min(a.rect.width * a.rect.height, bItem.rect.width * bItem.rect.height);
+      const overlapPct = minArea > 0 ? (ow * oh) / minArea : 0;
+      if (overlapPct < 0.1) continue;
+      if (collisionCount >= COLLISION_OUT_CAP) {
+        collisionCapped = true;
+        omissions.push({ kind: 'collision-limit', limit: COLLISION_OUT_CAP });
+        break;
+      }
+      collisionCount++;
+      add('element-collision', a.node, { withSelector: locator(bItem.node), overlapArea: round(ow * oh), overlapPct: round(overlapPct * 100) });
+    }
+  }
+  if (document.fonts && typeof document.fonts[Symbol.iterator] === 'function') {
+    const seenFonts = new Set();
+    for (const face of document.fonts) {
+      const fam = String(face.family || '').trim().replace(/^["']|["']$/g, '').toLowerCase();
+      if (face.status !== 'error' && !(face.status === 'unloaded' && fam && referencedFamilies.has(fam))) continue;
+      const key = `${fam}|${face.weight || 'normal'}|${face.style || 'normal'}|${face.status}`;
+      if (seenFonts.has(key)) continue;
+      seenFonts.add(key);
+      add('font-load-failure', scope, {
+        family: String(face.family || ''), weight: String(face.weight || 'normal'),
+        style: String(face.style || 'normal'), status: face.status
+      });
+    }
   }
   const viewport = window.visualViewport;
   return {
@@ -111,7 +200,7 @@ export function collectSurface(options = {}) {
     coverage: {
       status: omissions.length ? 'partial' : 'complete-light-dom',
       inspected: nodes.length, rendered: nodes.length - skipped, skipped, omissions,
-      limitations: ['Closed shadow roots cannot be detected', 'No occlusion, clip-path, mask, pseudo-element, accessibility, contrast or source mapping audit',
+      limitations: ['Closed shadow roots cannot be detected', 'No paint-order occlusion, clip-path, mask, pseudo-element, accessibility, contrast or source mapping audit',
         'Observations need product and state review; zero observations is not acceptance']
     },
     environment: {

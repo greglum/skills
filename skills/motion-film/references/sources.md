@@ -141,3 +141,10 @@ eigen's [roundup](https://x.com/e1genqq/status/2121340063254556890) and linked
 [Passing props](https://github.com/remotion-dev/remotion/blob/596c2ed0cd3b274065bc1ef76eb82241bd6dbf19/packages/docs/docs/passing-props.mdx)
 motivated approved variant inputs, transition copy checks, and per-format layouts in
 `references/production.md`. Recheck when campaign inputs, layout, fonts, or renderer change.
+
+## Motion dynamism, BT.709 color tags, and seamless Canvas loops (November 27, 2026)
+
+Adapted from MIT-licensed `scenario-labs/skills` (`v0.63.0`, commit `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`, checked 2026-11-27):
+- `scripts/check_dynamism.py` translates `scenario-kinetic-film` `dyn.py` and `holds.py` into pure Python stdlib + `ffmpeg` (adding `--allow-hold` exemptions without OpenCV/NumPy).
+- `assets/loop-template.html`, `scripts/render_loop.mjs`, and `references/seamless-loops.md` adapt `scenario-motion-loops`, adding explicit macOS Google Chrome rejection (Chromium issue 577651758) and standalone `--qa` BT.709 / duplicate-frame / seam regression tests.
+- `scripts/probe_export.py` adds `--require-bt709` and `--color-range` metadata enforcement.

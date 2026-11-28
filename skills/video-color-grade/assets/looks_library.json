@@ -1,0 +1,125 @@
+{
+  "_readme": "Starter look library for video-color-grade. Keys sort outputs; _ keys are notes.",
+  "00_ungraded": {
+    "name": "Ungraded",
+    "settings": "original footage",
+    "ops": []
+  },
+  "01_sunset_glow": {
+    "name": "Sunset Glow",
+    "settings": "warmth +30, contrast +55",
+    "ops": [
+      { "op": "white_balance", "temp": 0.3, "tint": 0.03 },
+      { "op": "cdl", "offset": [-0.035, -0.035, -0.035] },
+      { "op": "contrast", "amount": 0.55 },
+      { "op": "saturation", "amount": 1.25 },
+      { "op": "split_tone", "shadows": [0.02, 0.0, 0.03], "highlights": [0.12, 0.035, -0.075] },
+      { "op": "highlight_rolloff", "knee": 0.85 }
+    ],
+    "vignette": "PI/5",
+    "halation": { "threshold": 0.62, "color": [1.0, 0.55, 0.2], "sigma": 24, "opacity": 0.35 }
+  },
+  "02_duotone": {
+    "name": "Duotone",
+    "settings": "navy shadows to peach highlights",
+    "ops": [
+      { "op": "levels", "black": -0.12, "white": 1.35 },
+      { "op": "duotone", "shadows": [0.04, 0.07, 0.3], "highlights": [1.0, 0.72, 0.42], "contrast": 0.5 }
+    ]
+  },
+  "03_teal_orange": {
+    "name": "Teal & Orange",
+    "settings": "warm skin separation, teal shadows",
+    "ops": [
+      { "op": "cdl", "offset": [-0.02, -0.01, 0.0] },
+      { "op": "contrast", "amount": 0.45 },
+      { "op": "hue_shift", "center": 25, "width": 50, "shift": 4, "sat": 1.8, "val": 1.03 },
+      { "op": "hue_shift", "center": 190, "width": 60, "shift": -8, "sat": 2.2 },
+      { "op": "saturation", "amount": 1.15 },
+      { "op": "split_tone", "shadows": [-0.07, 0.02, 0.08], "highlights": [0.08, 0.03, -0.06], "balance": 0.5 },
+      { "op": "highlight_rolloff", "knee": 0.86 }
+    ],
+    "vignette": "PI/6"
+  },
+  "04_scorched_desert": {
+    "name": "Scorched Desert",
+    "settings": "warm midtones, crisp shadows",
+    "ops": [
+      { "op": "cdl", "slope": [1.04, 1.04, 1.04], "offset": [-0.02, -0.02, -0.02] },
+      { "op": "white_balance", "temp": 0.22, "tint": 0.02 },
+      { "op": "contrast", "amount": 0.45 },
+      { "op": "saturation", "amount": 0.92 },
+      { "op": "split_tone", "shadows": [0.03, 0.01, -0.02], "highlights": [0.09, 0.04, -0.05] }
+    ]
+  },
+  "05_vintage_slide": {
+    "name": "Vintage Slide",
+    "settings": "lifted blacks, soft contrast, warm cast",
+    "ops": [
+      { "op": "levels", "black": 0.04, "white": 0.96 },
+      { "op": "contrast", "amount": 0.25, "pivot": 0.48 },
+      { "op": "split_tone", "shadows": [-0.02, 0.02, 0.03], "highlights": [0.06, 0.04, -0.03] },
+      { "op": "vibrance", "amount": 0.2 }
+    ],
+    "grain": 4
+  },
+  "06_bleach_bypass": {
+    "name": "Bleach Bypass",
+    "settings": "desaturated, high contrast",
+    "ops": [
+      { "op": "contrast", "amount": 0.7 },
+      { "op": "saturation", "amount": 0.42 },
+      { "op": "highlight_rolloff", "knee": 0.78 }
+    ]
+  },
+  "07_high_contrast_noir": {
+    "name": "High Contrast Noir",
+    "settings": "red-filtered monochrome",
+    "ops": [
+      { "op": "mono", "weights": [0.55, 0.35, 0.1] },
+      { "op": "contrast", "amount": 0.85, "pivot": 0.42 },
+      { "op": "levels", "black": -0.04, "white": 1.04 }
+    ],
+    "vignette": "PI/4",
+    "grain": 6
+  },
+  "08_blue_hour": {
+    "name": "Blue Hour",
+    "settings": "cool ambient shadows, soft rolloff",
+    "ops": [
+      { "op": "white_balance", "temp": -0.24, "tint": 0.02 },
+      { "op": "exposure", "stops": -0.35 },
+      { "op": "contrast", "amount": 0.3 },
+      { "op": "split_tone", "shadows": [-0.04, 0.01, 0.08], "highlights": [0.02, 0.01, -0.02] },
+      { "op": "highlight_rolloff", "knee": 0.82 }
+    ]
+  },
+  "09_golden_hour": {
+    "name": "Golden Hour",
+    "settings": "warm highlights, lifted vibrance",
+    "ops": [
+      { "op": "white_balance", "temp": 0.26, "tint": 0.01 },
+      { "op": "exposure", "stops": 0.15 },
+      { "op": "vibrance", "amount": 0.35 },
+      { "op": "split_tone", "shadows": [0.01, 0.0, -0.01], "highlights": [0.1, 0.05, -0.06] },
+      { "op": "highlight_rolloff", "knee": 0.88 }
+    ]
+  },
+  "10_clean_brand_pop": {
+    "name": "Clean Brand Pop",
+    "settings": "neutral whites, clean contrast, gentle vibrance",
+    "ops": [
+      { "op": "contrast", "amount": 0.25, "pivot": 0.46 },
+      { "op": "vibrance", "amount": 0.28 },
+      { "op": "highlight_rolloff", "knee": 0.9 }
+    ]
+  },
+  "11_slog3_rec709": {
+    "name": "S-Log3 to Rec.709",
+    "settings": "S-Gamut3.Cine technical transform",
+    "ops": [
+      { "op": "decode_log", "curve": "slog3", "exposure": 0.0, "knee": 0.82 },
+      { "op": "contrast", "amount": 0.2, "pivot": 0.45 }
+    ]
+  }
+}

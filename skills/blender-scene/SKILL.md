@@ -1,15 +1,16 @@
 ---
 name: blender-scene
 description: >-
-  Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender
-  using headless Python (bpy) or an existing Blender MCP connection. Delivers portable scripts,
-  multi-angle renders, and verified GLB/USD exports. Not for film editing (motion-film), web
-  3D UI (web-app-design), or interactive spatial cutaways (system-anatomy).
+  Build, audit, render, and export 3D props, costumes, and scenes in Blender via headless bpy or
+  a live MCP bridge. Delivers linted scripts, mesh delivery gates, multi-angle review sheets, and
+  engine-checked GLB/FBX/USDZ exports. Not for film editing (motion-film), web 3D UI
+  (web-app-design), or spatial cutaways (system-anatomy).
 compatibility: >-
-  Static bpy portability linting needs Python 3.10+ (standard library only, no network).
-  Headless execution and renders need installed Blender on PATH; live editing requires an
-  already configured Blender MCP connection. Without Blender, deliver linted scripts and mark
-  renders and exports unverified.
+  lint_bpy.py and pure-Python checks need Python 3.10+ (stdlib only). audit_mesh.py,
+  review_sheet.py, and export_engine.py execute in headless Blender 4.x/5.x (with optional
+  ffmpeg for sheet tiling; on macOS, headless Metal requires non-sandboxed execution). Live
+  editing needs an existing Blender MCP connection. Without Blender, deliver linted scripts
+  and mark runtime checks unverified.
 ---
 
 # Blender scene
@@ -104,18 +105,43 @@ Done when imported assets are normalized, grounded, non-intersecting, and licens
   `blender -b --factory-startup [existing.blend] -P script.py -- [script args]` (opening a
   `.blend` after `-P` runs the script against the empty startup scene).
 - Render a turnaround sheet and hero camera frame at delivery resolution (plus phone-width
-  check when the target is social/mobile) and inspect for floating objects, clipping, inverted
-  normals, blown highlights, or unreadable silhouettes.
+  check when the target is social/mobile), or run the bundled multi-angle Workbench review sheet
+  with back-face culling enabled (`--culling` exposes inward-facing holes in magenta):
+
+```sh
+blender -b --factory-startup scene.blend -P <blender-scene>/scripts/review_sheet.py -- \
+  --objects HeroProp --out review/hero --views front,right,threequarter,low \
+  --modes silhouette,matcap,wire --culling
+```
 
 Done when rendered views confirm geometry, lighting, contact, and readability at delivery size,
 or missing Blender execution is reported as `unavailable`.
 
-## 6. Export and hand off
+## 6. Gate, export, and hand off
 
-- Apply transforms, pack or account for external textures, and export the requested format
-  (`.blend`, `.glb`, or `.usdz`) to a new path without overwriting an approved prior export.
-- Report script paths, `lint_bpy.py` exit status, Blender version and command run, render
-  paths, export paths, asset licenses/attributions, and any unverified checks.
+Read [engine exports and mesh gates](references/engine-export-and-gates.md) when exporting for game
+engines, 3D printing, or web viewers.
+
+- Gate every asset before export with `audit_mesh.py` (`--profile game|render|print|roblox`,
+  passing `--ground 0.0` for multi-piece floor props) so floating parts, z-fighting, unapplied
+  scale, or inverted normals fail early:
+
+```sh
+blender -b --factory-startup scene.blend -P <blender-scene>/scripts/audit_mesh.py -- \
+  --deliverable --objects HeroProp --profile game --ground 0.0
+```
+
+- Ground, add welded LODs or collision hulls when requested, export with `export_engine.py`, and
+  verify parity via `--round-trip` to a new path without overwriting an approved prior export:
+
+```sh
+blender -b --factory-startup scene.blend -P <blender-scene>/scripts/export_engine.py -- \
+  --preset godot --objects HeroProp --out exports/hero.glb --ground-height 1.0 --round-trip
+```
+
+- Report script paths, `lint_bpy.py`, `audit_mesh.py`, and `export_engine.py` exit statuses,
+  Blender version and command run, render/sheet paths, export paths, asset licenses/attributions,
+  and any unverified checks.
 - **Film handoff (`motion-film`):** pass the `.glb`, scale/pivot notes, render stills, and
   asset licenses to `motion-film` (which runs its `inspect_glb.py` and moving-shot checks).
 - **Web 3D handoff (`web-app-design`):** pass the `.glb`, triangle/texture budget, coordinate
