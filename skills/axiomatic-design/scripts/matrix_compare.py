@@ -25,6 +25,13 @@ def _scc_node_count(report: dict[str, Any]) -> int:
     return sum(len(block["frs"]) for block in report["verified"]["coupled_blocks"])
 
 
+def _effective_rank(classification: str, reduced: str | None) -> int:
+    rank = _CLASSIFICATION_RANK.get(classification, -1)
+    if classification == "redundant_dps" and reduced:
+        return min(rank, _CLASSIFICATION_RANK.get(reduced, rank))
+    return rank
+
+
 def compare_matrices(
     before_doc: dict[str, Any],
     before_report: dict[str, Any],
@@ -84,6 +91,7 @@ def compare_matrices(
                 downgraded_to_uncertain.append(entry)
 
     before_class = before_report["canonical_classification"]
+    before_reduced = before_report["verified"]["reduced_classification"]
     after_class = after_report["canonical_classification"]
     after_reduced = after_report["verified"]["reduced_classification"]
     after_still_coupled = after_class.startswith("coupled") or (
@@ -120,10 +128,8 @@ def compare_matrices(
             "message": f"After matrix remains {detail} ({block_count} SCC block(s))",
         })
 
-    before_rank = _CLASSIFICATION_RANK.get(before_class, -1)
-    after_rank = _CLASSIFICATION_RANK.get(after_class, -1)
-    if after_class == "redundant_dps" and after_reduced:
-        after_rank = min(after_rank, _CLASSIFICATION_RANK.get(after_reduced, after_rank))
+    before_rank = _effective_rank(before_class, before_reduced)
+    after_rank = _effective_rank(after_class, after_reduced)
     no_cheats_or_regressions = (
         not removed_frs and not introduced and uncertain_delta <= 0 and not downgraded_to_uncertain and not newly_uncertain
     )

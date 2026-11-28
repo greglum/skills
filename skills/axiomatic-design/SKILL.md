@@ -6,10 +6,10 @@ description: >-
   suggest refactors to lower-triangular or diagonal form. Read-only by default. Not for
   call tracing (graph-engineering), statecharts (state-machine-audit), or cleanup (simplify-code).
 compatibility: >-
-  Requires repository source-read access. The bundled matrix analyzer requires Python 3.10+
-  and its standard library; without Python, classify the matrix manually and report
-  automated reordering and cycle checks as unavailable. Running target tests or applying
-  refactors needs explicit task authority.
+  Requires repository source-read access. The bundled dependency scanner and matrix analyzer
+  require Python 3.10+ and its standard library; without Python, classify the matrix manually
+  and report automated reordering and cycle checks as unavailable. Running target tests or
+  applying refactors needs explicit task authority.
 ---
 
 # Axiomatic design
@@ -73,13 +73,22 @@ Write the JSON payload to a temporary path outside the repository (unless saving
 repo was explicitly requested) and run:
 
 ```bash
+python3 <skill-dir>/scripts/scan_dependencies.py <target-src> --emit-matrix /tmp/matrix-skeleton.json
+```
+
+Fill in `observable_effect` entries and any remaining runtime/state cells, save as `/tmp/matrix.json`, and run:
+
+```bash
 python3 <skill-dir>/scripts/analyze_matrix.py /tmp/matrix.json
 python3 <skill-dir>/scripts/analyze_matrix.py /tmp/matrix.json --format markdown
 ```
 
-Record exact commands and exit codes (`0` clean, `1` findings/incomplete, `2` invalid input).
-If Python 3.10+ is unavailable, compute the matrix shape, degree-1 ordering, and cycle ledger
-manually and report automated `analyze_matrix.py` checks as `UNAVAILABLE`.
+Use `scan_dependencies.py` (with `--layers` when grouping modules) to gather exact `path:line`
+import edges across TS/JS, Rust, and Python before supplying `observable_effect` entries and
+running `analyze_matrix.py`. Record exact commands and exit codes (`0` clean, `1`
+findings/incomplete, `2` invalid input). If Python 3.10+ is unavailable, compute the matrix
+shape, degree-1 ordering, and cycle ledger manually and report automated script checks as
+`UNAVAILABLE`.
 
 **Ready:** Matrix analyzed with exact command/exit code, verified vs worst-case shapes (if `?`
 cells exist), and zero missing `observable_effect` entries on above-diagonal or coupled cells.

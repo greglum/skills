@@ -265,6 +265,11 @@ class AnalyzeMatrixTests(unittest.TestCase):
         self.assertEqual(report["verified"]["canonical_classification"], "lower_triangular")
         self.assertEqual(report["worst_case"]["canonical_classification"], "coupled")
         self.assertEqual(report["submitted_above_diagonal"][0]["kind"], "uncertain")
+        code_md, md, _ = self._run_doc(doc, "--format", "markdown")
+        self.assertEqual(code_md, 1)
+        self.assertIn("**Worst-Case Classification (including '?' cells):** `coupled`", md)
+        self.assertIn("`uncertain`", md)
+        self.assertIn("`(FR2, DP1)`", md)
 
     def test_invalid_inputs_and_fifo_return_exit_2_json(self) -> None:
         bad_payloads = [
@@ -318,6 +323,17 @@ class AnalyzeMatrixTests(unittest.TestCase):
                 )
                 self.assertEqual(proc_link.returncode, 2)
                 self.assertIn("error", json.loads(proc_link.stdout))
+        with tempfile.TemporaryDirectory() as tmp:
+            big = Path(tmp) / "oversized.json"
+            big.write_bytes(b" " * (4 * 1024 * 1024 + 16))
+            proc_big = subprocess.run(
+                [sys.executable, "-B", "-I", str(SCRIPT), str(big)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_big.returncode, 2)
+            self.assertIn("error", json.loads(proc_big.stdout))
 
 
 if __name__ == "__main__":

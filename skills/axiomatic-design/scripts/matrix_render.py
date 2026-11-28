@@ -109,19 +109,22 @@ def render_markdown(doc: dict[str, Any], report: dict[str, Any]) -> str:
     sub_fr_rank = {fr_id: idx for idx, fr_id in enumerate(doc["fr_ids"])}
     sub_dp_rank = {dp_id: idx for idx, dp_id in enumerate(doc["dp_ids"])}
     seen_extra: set[tuple[str, str]] = set(ledger_rows)
-    for block in v["coupled_blocks"]:
-        b_frs, b_dps = set(block["frs"]), set(block["dps"])
-        pair_set = set(zip(block["frs"], block["dps"]))
-        for key, cell in doc["cell_map"].items():
-            if key[0] in b_frs and key[1] in b_dps and key not in pair_set and key not in seen_extra:
-                seen_extra.add(key)
-                extra_coupled_rows.append((key[0], key[1], cell))
-    if v["hall_witness"]:
-        h_frs = set(v["hall_witness"]["frs"])
-        for key, cell in doc["cell_map"].items():
-            if key[0] in h_frs and sub_fr_rank[key[0]] != sub_dp_rank[key[1]] and key not in seen_extra:
-                seen_extra.add(key)
-                extra_coupled_rows.append((key[0], key[1], cell))
+    for pass_data in (v, report.get("worst_case")):
+        if not pass_data:
+            continue
+        for block in pass_data["coupled_blocks"]:
+            b_frs, b_dps = set(block["frs"]), set(block["dps"])
+            pair_set = set(zip(block["frs"], block["dps"]))
+            for key, cell in doc["cell_map"].items():
+                if key[0] in b_frs and key[1] in b_dps and key not in pair_set and key not in seen_extra:
+                    seen_extra.add(key)
+                    extra_coupled_rows.append((key[0], key[1], cell))
+        if pass_data["hall_witness"]:
+            h_frs = set(pass_data["hall_witness"]["frs"])
+            for key, cell in doc["cell_map"].items():
+                if key[0] in h_frs and sub_fr_rank[key[0]] != sub_dp_rank[key[1]] and key not in seen_extra:
+                    seen_extra.add(key)
+                    extra_coupled_rows.append((key[0], key[1], cell))
     if extra_coupled_rows:
         extra_coupled_rows.sort(key=lambda row: (sub_fr_rank[row[0]], sub_dp_rank[row[1]]))
         out.extend(["", "**Coupled Off-Diagonal & Bottleneck Evidence:**"])

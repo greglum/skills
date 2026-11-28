@@ -95,7 +95,11 @@ class CompareMatrixTests(unittest.TestCase):
         code_r, out_r, _ = self._run_compare(b_coup, a_red, "--format", "markdown")
         self.assertEqual(code_r, 1)
         self.assertIn("### Before vs After Comparison", out_r)
+        self.assertIn("**Improved Without Regression:** no", out_r)
         self.assertIn("still_coupled", out_r)
+        code_j, out_j, _ = self._run_compare(b_coup, a_red)
+        self.assertEqual(code_j, 1)
+        self.assertFalse(json.loads(out_j)["comparison"]["improved"])
 
 
 if __name__ == "__main__":
