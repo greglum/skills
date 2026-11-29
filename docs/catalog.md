@@ -46,6 +46,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Prepare source-backed LinkedIn and X drafts for human review; never posts them. | By name |
 | [`docs-sync`](../skills/docs-sync/SKILL.md) | Audit or update project documentation against current source, commands, plans, and ownership. | Automatic |
 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Define codebase ubiquitous language, domain types, and selective ADRs. | Automatic |
+| [`dream-queue`](../skills/dream-queue/SKILL.md) | Turn live Git, worktree, and GitHub state into at most three evidence-backed priorities in .dreams/ for tomorrow, or verify them next morning. | Automatic |
 | [`encode-correction`](../skills/encode-correction/SKILL.md) | Turn repeated mistakes into constraints at the source of the problem. | Automatic |
 | [`extract-documents`](../skills/extract-documents/SKILL.md) | Extract document collections and reconcile input coverage, provenance and content-loss records. | Automatic |
 | [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |

@@ -75,6 +75,7 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Watch CI and PR reviews | [monitor-pr](../skills/monitor-pr/SKILL.md) | Authorized fixes and gates | Resumable events, independent readiness, stopped |
 | Triage failing PR CI checks | [diagnose-ci-failures](../skills/diagnose-ci-failures/SKILL.md) | [monitor-pr](../skills/monitor-pr/SKILL.md), [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | Categorized logs, file:line causes, ordered fix plan |
 | Resolve Git merge conflicts | [resolve-merge-conflicts](../skills/resolve-merge-conflicts/SKILL.md) | Target tests and linters | Summary, compact hunks/stages, zero markers remaining |
+| Plan tomorrow or resume the day | [dream-queue](../skills/dream-queue/SKILL.md) | [continue-pr](../skills/continue-pr/SKILL.md), [resolve-merge-conflicts](../skills/resolve-merge-conflicts/SKILL.md) | Evidence-backed .dreams plan, risks, max 3 priorities |
 | Clean stale branches/worktrees | [repository-cleanup](../skills/repository-cleanup/SKILL.md) | Delegated recovery and cleanup | Work landed, cleanup and recovery proof |
 | Refresh active worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repo setup and checks | Local work kept, base and revision confirmed |
 | Write or revise Swift code | [write-swift](../skills/write-swift/SKILL.md) | Target build/tests and UI guide | Toolchain, isolation, errors kept, device separate |
