@@ -40,6 +40,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`design-interview`](../skills/design-interview/SKILL.md) | Interview the user through underspecified ideas or design trees before specs. | By name |
 | [`deslop`](../skills/deslop/SKILL.md) | Edit prose and interface copy for AI writing patterns while preserving meaning. | Automatic |
 | [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
+| [`design-system-craft`](../skills/design-system-craft/SKILL.md) | Design System Craft by Greg Lum. Make shareable palettes, fonts, and theme files. | Automatic |
 | [`diagnose-ci-failures`](../skills/diagnose-ci-failures/SKILL.md) | Triage failing PR CI checks from provider tools or gh logs into an ordered fix plan before edits. | Automatic |
 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Isolate hard bugs via red repro loops and falsifiable hypotheses before edits. | Automatic |
 | [`diagram-design`](../skills/diagram-design/SKILL.md) | Create or redraw static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |

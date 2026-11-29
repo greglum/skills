@@ -102,6 +102,7 @@
       "creative-direction",
       "deslop",
       "deslop-ui",
+      "design-system-craft",
       "find-animation-opportunities",
       "fit-surface",
       "polish-animations",
@@ -306,6 +307,10 @@
     ],
     "video-color-grade": [
       "motion-film"
+    ],
+    "design-system-craft": [
+      "web-app-design",
+      "fit-surface"
     ],
     "web-app-design": [
       "ui-motion",
