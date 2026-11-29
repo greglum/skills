@@ -2,9 +2,8 @@
 name: encode-correction
 description: >-
   Prevent repeated mistakes by changing owning code, types, or checks. Use to add a
-  guardrail or fix recurring defects. Not for retros (retro-guardrails,
-  retro-agent-context, retro-verification, retro-agent-friction), log counts
-  (analyze-agent-history), taste guides (learn-taste), repo setup (agent-readiness), or
+  guardrail or fix recurring defects. Not for retros (retro, retro-*), log counts
+  (analyze-agent-history), taste guides (learn-taste), agent setup (agent-readiness), or
   diff review (global-code-review).
 compatibility: Needs repository read access and incident evidence or an explicit user rule. Prevention proof uses the repository's native checks. Without history or check execution, report the evidence gap and leave recurrence or prevention unverified. Installs no tools or hooks.
 ---

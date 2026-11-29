@@ -7,7 +7,7 @@ compatibility: "Requires a live, responsive interactive conversation and read-on
 
 # Design interview
 
-Run this workflow only when explicitly invoked via `/design-interview` or `$design-interview`. If selected implicitly without an explicit user invocation, stop without taking action and ask the user to confirm running `/design-interview` or `$design-interview`.
+Run this workflow only when explicitly invoked via `/design-interview`, `$design-interview`, or `design-interview`. If selected implicitly without an explicit user invocation, stop without taking action and ask the user to invoke `design-interview` by name.
 
 Keep the workspace strictly read-only throughout the interview: make no file edits, spec writes, or side-effecting calls until the user explicitly confirms the final summary, and even then stop the turn before downstream work begins.
 
@@ -56,7 +56,7 @@ Use Mode A when the request lacks key intent anchors (who benefits, why now, con
    > *"If you didn't have to justify this to anyone, what behavior or outcome would you actually need?"*
 
 4. **Check the stopping test after each reply:** Update your read and confidence score after each user turn. Stop clarifying intent once you can truthfully answer **yes** to this check: can you predict the user's answer to the next three follow-up questions?
-5. **Catch stalled loops early:** If 3 or more rounds pass without confidence clearly rising toward predictability, stop grinding. Tell the user what foundational framing still feels missing and suggest stepping back to re-examine the problem framing (recommend `/reframe` if available, or reset assumptions together).
+5. **Catch stalled loops early:** If 3 or more rounds pass without confidence clearly rising toward predictability, stop grinding. Tell the user what foundational framing still feels missing and suggest stepping back to re-examine the problem framing (recommend `reframe` via `/reframe`, `$reframe`, or plain name if available, or reset assumptions together).
 
 Once intent passes the 3-question predictability test, move to Mode B if technical or structural design choices remain open; otherwise proceed straight to the Statement of Intent.
 
@@ -110,7 +110,7 @@ Once the user confirms the Statement of Intent with an explicit `"yes"`:
 2. Offer clear optional next steps without starting any of them:
    - turn the confirmed conversation into a formal implementation spec (`to-spec` if available, or draft a spec in a following turn),
    - persist an intent note (such as `docs/intent/<topic>.md` or a scratch note) only if the user explicitly asks to write one,
-   - break down a finalized spec into tickets (suggest `/to-tickets` if available) once a spec exists.
+   - break down a finalized spec into tickets (suggest `to-tickets` via `/to-tickets`, `$to-tickets`, or plain name if available) once a spec exists.
 3. **STOP THE TURN IMMEDIATELY.** Do not edit repository files, write intent or spec documents, run side-effecting commands, or start implementation in this turn. Hand control back to the user to choose the next step.
 
 ## Provenance

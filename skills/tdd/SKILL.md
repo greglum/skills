@@ -92,7 +92,7 @@ Re-run the targeted test and the closest adjacent test file. Confirm green.
 ## 4. Refactor separately and repeat
 
 Keep structural cleanup, deduplication, and module deepening outside red-green cycles. Only
-after green, tidy names or duplication (using `simplify-code`), or suggest `/architect-modules`
+after green, tidy names or duplication (using `simplify-code`), or suggest `architect-modules` (`/architect-modules`, `$architect-modules`, or plain name)
 to the user when deeper module boundaries need redesign while keeping every test green without mocking internals.
 
 Advance to the next vertical tracer-bullet slice and repeat Steps 2 through 4 until every

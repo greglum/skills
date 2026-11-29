@@ -1,2 +1,6 @@
+interface:
+  display_name: "Land Dirty Work"
+  short_description: "Prove intent, revise in isolation, and land dirty worktrees"
+  default_prompt: "Use $land-dirty-work to inspect uncommitted work across checkouts, prove intent, revise in isolation, and prepare clean PRs."
 policy:
   allow_implicit_invocation: false

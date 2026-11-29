@@ -1,6 +1,6 @@
 ---
 name: loop-engineering
-description: Run a bounded improve-review-verify loop for iterative code, benchmark, or prompt/tool harness optimization with fixed acceptance and stop rules. Not for scored codebase quality baselines (codebase-metrics) or auditing and behavior-testing skills (harden-skill).
+description: Run a bounded improve-review-verify loop for iterative code, benchmark, or prompt/tool harness optimization with fixed acceptance and stop rules. Not for architecture convergence (converge-architecture), paired stats (compare-experiments), scored baselines (codebase-metrics), or skill audits (harden-skill).
 compatibility: Uses the repository's existing measurement and check tools. Independent reviewers are optional unless the repository requires them. Without execution access, return the loop contract and mark iterations and measured acceptance unrun. Installs no scheduler, framework or service.
 ---
 

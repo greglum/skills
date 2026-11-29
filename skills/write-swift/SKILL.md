@@ -1,10 +1,10 @@
 ---
 name: write-swift
 description: >-
-  Write or revise Swift code using the target toolchain, platform, and language mode. Use
-  for Swift implementation, actor isolation, async task ownership, cancellation, and error
-  handling. Not for state-machine audits (state-machine-audit), macOS launch profiling
-  (half-bounce-launch), language migrations, or visual UI design.
+  Write or revise Swift code using the target toolchain, platform, and language mode
+  (actor isolation, async task ownership, cancellation, error handling). Not for
+  state-machine audits (state-machine-audit), iOS UI checks (ios-ui-check), macOS cold
+  launch (half-bounce-launch), or language migrations.
 compatibility: Requires the project's Swift toolchain and build environment for compilation. Package checks can run without Apple UI tools; platform builds and device behavior require their own SDK and runner. Without them, report source-only findings and unrun checks.
 ---
 

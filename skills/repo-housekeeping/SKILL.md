@@ -17,7 +17,7 @@ compatibility: >-
 # Repo housekeeping
 
 Explicit-only orchestrator (`/repo-housekeeping` in Claude Code, `$repo-housekeeping` in Codex,
-or direct invocation in Antigravity). Drives an evidence-backed, fleet-executed sweep from git
+or `repo-housekeeping` by name in Antigravity). Drives an evidence-backed, fleet-executed sweep from git
 preflight to cleanly separated pull requests. Coordinates companion owners and subagents, owns
 disjoint path locking, proof standards, and serial delivery, and never duplicates companion rubrics.
 
@@ -93,7 +93,7 @@ and `simplify-code` (`references/comments.md`: `## Bind and inspect`, `## Decide
   (single source of truth) -> native types/schema -> actionable AST/anchored check naming the fix ->
   behavior test. Keep prose only when mechanical enforcement cannot fit (`learn-taste` or existing rule).
 - Delete comments that restate code or went stale after edits while preserving true constraint
-  rationales. Leave repo-wide comment bans/ratchets to explicit `/delete-comment`.
+  rationales. Leave repo-wide comment bans/ratchets to explicit `delete-comment` (`/delete-comment`, `$delete-comment`, or plain name).
 - Prefer target-language AST parsing over ad-hoc text regexes; strip comments and string literals,
   anchor numeric delimiters, match normalized expressions by equality rather than substring, pin
   child runtimes with explicit timeouts, and avoid crossing line/byte pre-commit caps (`near_cap_files`)
@@ -145,7 +145,7 @@ One parent coordinator owns branch management, local CI locks, PR creation, and 
    re-review only the new delta tied to exact base and final head SHAs.
 3. **Deliver only with authority:** Push, open PRs (matching any PR template and release fragment
    rules), or run the repository's authorized merge gate only within explicit user authorization
-   (or tell the user to run `/land-pr` / `$land-pr`). Keep serial or stacked waves clean (`Wave 1 ->
+   (or tell the user to run `/land-pr`, `$land-pr`, or `land-pr`). Keep serial or stacked waves clean (`Wave 1 ->
    merge -> rebase Wave 2 -> merge -> git rebase --onto origin/<default> <wave2-base-sha-under-wave3> Wave 3 -> merge`),
    and never chain destructive cleanup (`git branch -D`, `git worktree remove --force`, `git clean`).
 
@@ -160,6 +160,6 @@ Finish with a concise summary covering:
   hosted, and live results separate).
 - Remaining read-only proposals (`tune-tests` consolidations, near-cap split plans, optional skill
   refinement handoffs to `learn-taste` `references/skill-refinement.md`), explicit-only targets
-  (`/delete-comment`, `/land-pr`), and optional dead-code targets (`delete-first`).
+  (`delete-comment`, `land-pr`), and optional dead-code targets (`delete-first`).
 
 If another repository cannot install this bundle yet, supply [the portable cross-harness prompt](references/portable-prompt.md).

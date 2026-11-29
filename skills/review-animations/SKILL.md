@@ -3,8 +3,8 @@ name: review-animations
 description: >-
   Audit web motion in a diff or surface for purpose, frequency, timing, origin, interruption,
   cost, and reduced motion. Read-only; returns file:line Block/Approve findings. Build:
-  animate; sweep: find-animation-opportunities; fix stutter: ui-motion; full loop:
-  polish-animations; layout fit: fit-surface; timeline videos: motion-film.
+  animate; sweep: find-animation-opportunities; fix stutter: ui-motion; layout fit:
+  fit-surface; video: motion-film.
 compatibility: >-
   Requires source access; optionally exercises a running web app and browser to verify live
   motion. ui-motion and animate are optional companions: if ui-motion is absent, check normal,

@@ -1,6 +1,6 @@
 ---
 name: delete-first
-description: Cut dead code or overbuilt layers via blind refutation in a module, PR, or repo; propose unless asked. Never run in feature/bug work. Not for refactors (simplify-code), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), comments (delete-comment), IaC (iac-teardown), tests (tune-tests), or cleanup (repository-cleanup).
+description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never run in feature/bug work. Not for premise audits (first-principles-audit), refactors (simplify-code), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), comments, IaC, tests (tune-tests), or branch cleanup (repository-cleanup).
 compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 

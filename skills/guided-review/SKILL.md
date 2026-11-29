@@ -1,6 +1,6 @@
 ---
 name: guided-review
-description: Create a human reading guide or code tour for a PR or large agent-generated diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews (review-pr, review-pending-changes, review-recent-commits), unchanged source (review-source), or recovering PRs (continue-pr).
+description: Create a human reading guide or code tour for a PR or large diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews, unchanged source (review-source), or recovering PRs (continue-pr).
 compatibility: Git and access to the selected source snapshots, or a supplied patch with its context. GitHub CLI or equivalent APIs are optional. Produces Markdown with source links; requires no package installation, app connection, or new model provider.
 ---
 
@@ -104,3 +104,5 @@ action. Chapter completion means guide preparation only. Leave human review chec
 unset unless the human supplied completion evidence for this exact snapshot. Revisions
 invalidate prior completion for affected chapters and dependent contracts. A requested
 approval, comment, fix, or merge still follows the owning workflow and existing authority.
+
+Provenance and upstream inspiration: see [sources](SOURCE.md).

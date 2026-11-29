@@ -1,2 +1,6 @@
+interface:
+  display_name: "Land PR"
+  short_description: "Review, revise, gate, and merge branch work per repo policy"
+  default_prompt: "Use $land-pr to resolve the PR, review and revise defects, run required gates, and merge within explicit authority."
 policy:
   allow_implicit_invocation: false

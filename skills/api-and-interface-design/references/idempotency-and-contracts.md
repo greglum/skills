@@ -231,3 +231,35 @@ function parsePayoutId(raw: string): PayoutId {
 - **GraphQL**: Return typed payload unions (`CreatePayoutSuccess | ValidationError | ConflictError`) instead of nullable fields with vague top-level errors; use Relay-style `edges` and `pageInfo` cursors for collections.
 - **RPC / Protobuf**: Never reuse or renumber field tags; add new fields as `optional`, map failures to canonical RPC status codes, and carry idempotency keys in request metadata or message fields.
 - **CLI / SDK**: Keep exit codes stable (`0` success, `1` unexpected failure, `2` invalid invocation/arguments), support a stable `--json` output envelope for machine callers, and emit structured `APIError`-like errors to stderr.
+
+## 4. Common rationalizations and red flags
+
+| Excuse | Reality |
+|---|---|
+| "Schema later after it works" | The contract is the design spec; coding first leaks DB shape and breaks callers. |
+| "List is small, skip pagination" | Unbounded lists break memory and timeouts as data grows. Paginate from day one. |
+| "PUT is simpler than PATCH" | `PUT` risks lost updates by forcing full resends; `PATCH` isolates changes. |
+| "Version later when needed" | Unplanned breaking changes break callers now. Keep one version via additive changes. |
+| "Nobody uses undocumented quirks" | Hyrum's Law turns every observable quirk into a dependency. |
+| "Internal APIs skip contracts" | Internal callers are still consumers; contracts stop coupling and speed parallel work. |
+| "Queue gives exactly-once delivery" | Broker acks and side effects rarely share one transaction. Design for at-least-once. |
+| "Duplicates are rare" | Retries spike together during outages, causing correlated double-charges. |
+
+Watch for these red flags in reviews:
+- Endpoints returning different shapes per branch or inconsistent error envelopes.
+- Internal validation repeated across helpers, or unvalidated third-party API responses.
+- Action verbs in REST paths (`/api/createPayout`), unpaginated lists, or breaking field edits.
+- Idempotency check-then-insert (`SELECT` then `INSERT`), per-attempt UUID/timestamp keys, silent replay on payload mismatch, or TTL shorter than DLQ/dispute windows.
+
+## 5. Verification checklist and provenance
+
+- [ ] Input/output schemas and types are defined contract-first and committed with code.
+- [ ] All errors use one `APIError` shape and consistent status mapping.
+- [ ] Validation happens strictly at trust boundaries (including third-party responses).
+- [ ] List endpoints enforce pagination, deterministic sort order, and bounded limits.
+- [ ] Changes stay additive under the One-Version Rule.
+- [ ] Naming, unions, input/output split, and branded IDs are consistent.
+- [ ] Mutating endpoints enforce atomic idempotency (intent key, payload guard, explicit in-flight policy, 3-outcome tracking, full-chain TTL) or document non-retryability.
+- [ ] Available linters, typecheckers, or tests pass; report unrun checks explicitly.
+
+Provenance: adapted from `addyosmani/agent-skills` (`https://github.com/addyosmani/agent-skills`, `api-and-interface-design`, commit `e997ac5b9a74`, MIT, observed `2026-11-27`) with original prose, user-suggested explicit `architect-modules` handoff, and non-HTTP parity. Recheck when upstream updates or sibling boundaries shift.

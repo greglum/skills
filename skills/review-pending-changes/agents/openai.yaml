@@ -1,2 +1,6 @@
+interface:
+  display_name: "Review Pending Changes"
+  short_description: "Read-only pre-commit review of uncommitted Git changes"
+  default_prompt: "Use $review-pending-changes to review staged, unstaged, untracked, renamed, and deleted work before committing."
 policy:
   allow_implicit_invocation: false

@@ -2,9 +2,9 @@
 name: fit-surface
 description: >-
   Audit or fix one web surface across viewport widths, chrome, themes, and states in the
-  running app (overflow, clipping, worst-case text). Audits edit nothing. Not for new
-  design (web-app-design), AI-slop UI (deslop-ui), motion (ui-motion, review-animations),
-  model-chosen UI (bounded-generative-ui), or launch harnesses (app-verifier).
+  running app (overflow, clipping). Audits edit nothing. Not for fixture stress toggles
+  (break-ui), dual clients (client-parity), new design (web-app-design), AI-slop UI
+  (deslop-ui), motion (ui-motion, review-animations), or app recipes (app-verifier).
 compatibility: Needs a way to load the running app at chosen viewport sizes and read DOM measurements, such as browser automation or a headless browser script. Without it, source fixes can proceed but rendered fit is reported unverified.
 ---
 

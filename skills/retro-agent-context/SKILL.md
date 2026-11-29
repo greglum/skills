@@ -1,6 +1,6 @@
 ---
 name: retro-agent-context
-description: "Retro on repo agent context: instruction files, skills, docs, and indexes that mislead agents, near budget limits, or go stale. Report-only; routes fixes to docs-sync, agent-readiness, retro-guardrails, or encode-correction. Not for general retros (retro), session transcripts/tokens (retro-agent-friction), or auditing one skill (harden-skill)."
+description: "Retro on repo agent context: instructions, skills, docs, and indexes that mislead agents, near budget limits, or go stale. Report-only; routes fixes to docs-sync, agent-readiness, retro-guardrails, or encode-correction. Not for general retros (retro), session logs (retro-agent-friction), or skill audits."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. The state folder needs write access only on a tracked run; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 

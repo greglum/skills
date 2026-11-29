@@ -1,2 +1,6 @@
+interface:
+  display_name: "Architect Modules"
+  short_description: "Design deep modules or audit shallow seams before coding"
+  default_prompt: "Use $architect-modules to design deep modules or audit shallow seams before coding or refactoring."
 policy:
   allow_implicit_invocation: false

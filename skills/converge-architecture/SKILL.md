@@ -1,6 +1,6 @@
 ---
 name: converge-architecture
-description: "Converge a codebase toward its day-one target architecture across closed-loop refactoring rounds in an isolated Git worktree. Explicit only (/converge-architecture, $converge-architecture, or /goal converge-architecture). Tracks progress, ADRs, task pool, and anti-regression checks until convergence or budget stop. Not for read-only module audits (architect-modules), FR/DP matrices (axiomatic-design), agent setup (agent-readiness), housekeeping waves (repo-housekeeping), scoped cleanup (simplify-code), dead-code cuts (delete-first), or generic loops (loop-engineering)."
+description: "Converge a codebase toward its day-one target architecture across closed-loop refactoring rounds in an isolated Git worktree. Explicit-only (/converge-architecture or $converge-architecture). Tracks progress, ADRs, task pool, and anti-regression checks until convergence or budget stop. Not for read-only premise audits (first-principles-audit), module depth audits (architect-modules), FR/DP matrices (axiomatic-design), agent setup (agent-readiness), housekeeping waves (repo-housekeeping), scoped cleanup (simplify-code), dead-code cuts (delete-first), or generic loops (loop-engineering)."
 disable-model-invocation: true
 compatibility: "Requires Git, Python 3.10+ stdlib (for scripts/preflight_scan.py and scripts/convergence_state.py), and the target repository's native build, type, lint, and test checks. Fresh read-only subagents enable parallel discovery and independent review; without them, work sequentially and record self_review_disclosed. Installs no external tools, dependencies, or hooks without authorization."
 ---
@@ -62,19 +62,7 @@ Resolve `<skill-dir>` from this `SKILL.md` path so script calls work from any re
 Skip full remapping when resuming an already populated `state.json`; refresh only entries invalidated by newer commits.
 
 1. Read [domains and rubric](references/domains-and-rubric.md) for all 12 architectural domains, Ousterhout red flags, 4-tier dependency categories, and the value-floor priority rubric.
-2. Inspect all 12 domains using bounded parallel read-only scouts when native subagents exist (otherwise sequentially), combining source reading with `preflight_scan.py` telemetry (`near_cap_files`, `cochange_hotspots`, `detected_tooling`).
-   - UI components and design system
-   - Business logic and domain model
-   - API interfaces and data contracts
-   - State management and data flow
-   - Data access and caching
-   - Configuration and environment variables
-   - Error handling and retry mechanisms
-   - Logging and observability
-   - Permissions and authentication
-   - Naming, directory structure, and module boundaries
-   - Utility functions and shared infrastructure
-   - Testing, build, and development toolchain
+2. Inspect all 12 domains listed in [domains and rubric](references/domains-and-rubric.md#1-twelve-inspection-domains) using bounded parallel read-only scouts when native subagents exist (otherwise sequentially), combining source reading with `preflight_scan.py` telemetry (`near_cap_files`, `cochange_hotspots`, `detected_tooling`).
 3. Write `<worktree>/.convergence/architecture-map.md` covering: current vs. day-one target shape, dependency graph and cycles, state ownership map, duplicate implementations, coexisting technical solutions, standards deviations, and co-change hotspots.
 4. Populate `tasks` in `.convergence/state.json` ranked by structural leverage over blast radius; discard cosmetic-only churn. Immediately park items needing product decisions, breaking public/wire/DB/CLI contract changes, high-stakes consolidation ambiguities (billing, auth/authz, migrations, locking), or new external dependencies into `.convergence/pending-confirmations.md` with status `pending_confirmation`, then continue independent tasks.
 5. In `audit-only` or `map-only` mode, stop here and deliver the map, prioritized backlog, and pending-confirmation items.
@@ -116,6 +104,6 @@ Deliver a concise report covering:
 - Status (`verified`, `failed`, `not_applicable`) and exact evidence for all 8 acceptance criteria.
 - Before/after structural summary, deleted legacy systems, ADRs created, and new anti-regression checks with bad-form proof receipts.
 - Exact `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` receipts for baseline gates, round checks, independent reviews, and final gates.
-- Grouped `pending-confirmations.md` items needing user product/contract decisions, plus next authorized action (such as reviewing the branch or running `/land-pr`). When real-repo runs expose portable lessons for this bundle, record a one-line handoff to `learn-taste`.
+- Grouped `pending-confirmations.md` items needing user product/contract decisions, plus next authorized action (such as reviewing the branch or running `land-pr` via `/land-pr` or `$land-pr`). When real-repo runs expose portable lessons for this bundle, record a one-line handoff to `learn-taste`.
 
 See [provenance and research notes](references/sources.md) for source scope and design departures.

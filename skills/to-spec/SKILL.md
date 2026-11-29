@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Synthesize the current conversation into an implementation spec without another interview, then publish to the authorized issue tracker or deliver a local draft. Not for auditing or updating existing repo docs and plans (use docs-sync) or running an open-ended requirements interview.
+description: Synthesize the current conversation into an implementation spec without another interview, then publish to an authorized tracker or deliver a local draft. Not for auditing repo docs/plans (docs-sync), open-ended requirements interviews (design-interview), or ticket slicing (to-tickets).
 license: MIT
 compatibility: Uses the current conversation and available repository source. A tracker connector or CLI is optional and used only for an authorized publication. Without one, deliver the complete local draft and identify any missing source or tracker evidence.
 ---

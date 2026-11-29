@@ -1,0 +1,6 @@
+interface:
+  display_name: "First Principles Audit"
+  short_description: "Reconstruct contracts and falsify minimal redesigns"
+  default_prompt: "Use $first-principles-audit to reconstruct observable contracts, build a source-backed semantic model, apply selective formal lenses in parallel, and blindly falsify minimal redesign options."
+policy:
+  allow_implicit_invocation: false

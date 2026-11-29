@@ -5,7 +5,8 @@ From the clone's root, preview an individual install with
 `python3 scripts/install.py --dry-run --only name`. Remove `--dry-run` after reviewing it.
 
 “Automatic” means the agent can select a skill from its description. “By name” requires
-`/name` in Claude Code or `$name` in Codex. Codex-only skills have names that could shadow a project's own skills; the installer skips their Claude Code and Antigravity links.
+`/name` in Claude Code, `$name` in Codex, or naming the skill in Antigravity (which uses plain
+skill names and has no automatic suppression key, so keep its installed set curated). Codex-only skills have names that could shadow a project's own skills; the installer skips their Claude Code and Antigravity links.
 [harnesses.json](../harnesses.json) records those names. Each bundle includes the
 references and tools it needs. Extra runtime tools are listed in its `compatibility` field.
 
@@ -50,6 +51,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
 | [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find and verify other instances of an already confirmed defect. | Automatic |
 | [`find-docs`](../skills/find-docs/SKILL.md) | Resolve uncertain technical behavior against exact-version primary documentation. | Automatic |
+| [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct observable contracts, build a source-backed semantic model, apply selective formal lenses, and blindly falsify minimal redesign options. | By name |
 | [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
 | [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and blast radius for read-only impact questions or verified edits. | Automatic |

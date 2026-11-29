@@ -1,6 +1,6 @@
 ---
 name: learn-domain
-description: Build a cited primer, glossary, source map and ranked SME questions for any unfamiliar industry or subject. Not for codebase terms/ADRs, versioned API/CLI docs (find-docs), profiling data (map-data-source), extracting files (extract-documents), or combined data onboarding (onboard-data).
+description: Build a cited primer, glossary, source map and ranked SME questions for an unfamiliar industry or subject. Not for codebase terms/ADRs (domain-modeling), general surveys (deep-research), versioned API/CLI docs (find-docs), profiling data (map-data-source), extracting files (extract-documents), or data onboarding.
 compatibility: The checker needs Python 3.10+ and only its standard library; it reads local Markdown and writes JSON. Web search is optional; send only public, generic terms. Private documents stay local. Without web access, work from supplied documents and mark gaps Open. Optional companion extract-documents converts PDFs/slides/sheets; without it, read directly and record unread files as gaps.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: retro-agent-friction
-description: "Retro on session friction in repo Claude, Codex, or Antigravity logs: sandbox denials, hook blocks, shell errors, slow gates, compactions. Report-only; code fixes go to encode-correction. Not for retros (retro), human feedback (analyze-agent-history), context limits (retro-agent-context), commit defects (retro-guardrails), or escapes (retro-verification)."
+description: "Retro on session friction in repo Claude, Codex, or Antigravity logs: sandbox denials, hook blocks, shell errors, slow gates, compactions. Report-only; fixes go to encode-correction. Not for retros (retro), feedback counts (analyze-agent-history), context limits (retro-agent-context), commit debt (retro-guardrails), or escapes (retro-verification)."
 compatibility: Needs Python 3.10+ and git. Reads ~/.claude/projects, ~/.codex/sessions, and ~/.gemini/antigravity/brain JSONL via read-only conversation_summaries.db; unparsed legacy conversations/*.db stay in uncovered_stores. Tracked runs need write access to the state folder. Installs nothing and calls no model or network service.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: reconcile-migration
-description: "Plan, rehearse, or audit a database or legacy data migration and reconcile source vs target tables, columns, multiset key hashes, and drop rules without leaking row values. Not for disputed KPIs (reconcile-metric), schema profiling (map-data-source), or DB tuning/locks (postgres-investigate)."
+description: "Plan, rehearse, or audit a database or legacy data migration and reconcile source vs target tables, columns, multiset key hashes, and drop rules without leaking row values. Not for API/schema rollouts (deprecation-and-migration), disputed KPIs (reconcile-metric), profiling (map-data-source), or DB tuning (postgres-investigate)."
 compatibility: "Bundled reconciliation checker uses Python 3.10+ stdlib with no network or database dependency. Rehearsal runs use the project's existing database client against an authorized disposable target; without live access, inspect mappings and supplied extracts and report live rehearsal unrun."
 ---
 

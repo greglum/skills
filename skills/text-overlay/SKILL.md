@@ -1,7 +1,7 @@
 ---
 name: text-overlay
-description: "Render crisp typography, lower thirds, badges, and UI cards onto clean visual masters using strict HTML/CSS templates, safe headless Chromium transparent PNG export with embedded payload metadata, ffmpeg compositing, and multi-platform safe-zone placement specs. Not for UI layout design (web-app-design) or thumbnail concepting (thumbnail-production)."
-compatibility: "Requires Python 3 (stdlib only) for templating, payload validation, and PNG tEXt metadata; Chromium or Playwright chrome-headless-shell for PNG capture; ffmpeg and ffprobe for still/video compositing."
+description: "Render crisp typography, lower thirds, badges, and UI cards onto visual masters via HTML/CSS templates, transparent PNG export with metadata, ffmpeg compositing, and safe-zone specs. Not for UI layout (web-app-design) or thumbnails (thumbnail-production)."
+compatibility: "Requires Python 3.10+ (stdlib only) for templating, payload validation, and PNG tEXt metadata; Chromium or Playwright chrome-headless-shell for PNG capture; ffmpeg and ffprobe for still/video compositing."
 ---
 
 # Text Overlay and Multi-Format Compositing

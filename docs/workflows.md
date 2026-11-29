@@ -44,7 +44,6 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Create or animate SVG art | [svg-illustration](../skills/svg-illustration/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | SVG/palette lint, scoped IDs, zoom and reduced motion |
 | Make a film | [motion-film](../skills/motion-film/SKILL.md) | Production and export refs | Full render, freeze/seam checks, audio, checked exports |
 | Trace change blast radius | [graph-engineering](../skills/graph-engineering/SKILL.md) | Source checks; [diagram-design](../skills/diagram-design/SKILL.md) | Source-tied dependency paths, gaps, graph synced |
-| Onboard onto domain data | [onboard-data](../skills/onboard-data/SKILL.md), by name | [learn-domain](../skills/learn-domain/SKILL.md), [map-data-source](../skills/map-data-source/SKILL.md) | Primer/glossary, typed dictionary, ranked questions |
 | Learn an unfamiliar industry | [learn-domain](../skills/learn-domain/SKILL.md) | [extract-documents](../skills/extract-documents/SKILL.md) | Cited primer and glossary, evidenced SME questions |
 | Profile dataset or database | [map-data-source](../skills/map-data-source/SKILL.md) | [telemetry-contract](../skills/telemetry-contract/SKILL.md) | Exact-count grain, scored joins, grounded dictionary |
 | Reconcile a data migration | [reconcile-migration](../skills/reconcile-migration/SKILL.md) | Migration runner, [postgres-investigate](../skills/postgres-investigate/SKILL.md) | Tables, columns, drop rules, cutoff, key hashes checked |
@@ -80,8 +79,8 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Refresh active worktrees | [refresh-worktrees](../skills/refresh-worktrees/SKILL.md) | Repo setup and checks | Local work kept, base and revision confirmed |
 | Write or revise Swift code | [write-swift](../skills/write-swift/SKILL.md) | Target build/tests and UI guide | Toolchain, isolation, errors kept, device separate |
 
-Explicit workflows require a named invocation (`/name` in Claude Code or `$name` in Codex)
-and respect harness restrictions.
+Explicit workflows require a named invocation (`/name` in Claude Code, `$name` in Codex,
+or naming the skill in Antigravity) and respect harness restrictions.
 
 | Explicit request | Skill |
 | --- | --- |
@@ -89,6 +88,7 @@ and respect harness restrictions.
 | Frame vague build ideas in expert terms | [reframe](../skills/reframe/SKILL.md) |
 | Run pre-spec requirements or design-tree interview | [design-interview](../skills/design-interview/SKILL.md) |
 | Design deep modules or audit shallow seams | [architect-modules](../skills/architect-modules/SKILL.md) |
+| Run a first-principles semantic and minimal-redesign audit | [first-principles-audit](../skills/first-principles-audit/SKILL.md) |
 | Build throwaway UI variants or logic sandbox | [prototype](../skills/prototype/SKILL.md) |
 | Break a spec into vertical-slice tickets | [to-tickets](../skills/to-tickets/SKILL.md) |
 | Write portable session handoff notes | [handoff](../skills/handoff/SKILL.md) |

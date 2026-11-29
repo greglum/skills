@@ -37,7 +37,7 @@ you introduce back to specific phrases in the prompt or observed symbols and fil
 the workspace.
 
 If the user gives neither workspace context nor enough detail to tell what they want to build
-(for example, invoking `/reframe` alone), ask one short clarifying question about what system
+(for example, invoking `reframe` alone), ask one short clarifying question about what system
 or behavior they have in mind before running Steps 1 through 4.
 
 ## Workflow
@@ -113,11 +113,11 @@ files.
 
 ## Boundaries and next steps
 
-- Stay strictly read-only. Do not edit project glossaries, code, specs, or docs during `/reframe`.
+- Stay strictly read-only. Do not edit project glossaries, code, specs, or docs during `reframe`.
 - Hand off explicitly when the user wants follow-on work:
   - Outside-industry, regulatory, or business-subject research from primary sources: `learn-domain`.
   - Updating project glossaries, ADRs, or domain types in the codebase: `domain-modeling`.
-  - Interactive multi-turn requirements discovery: `/design-interview`.
+  - Interactive multi-turn requirements discovery: `design-interview` (`/design-interview`, `$design-interview`, or plain name).
   - Turning the rewritten brief and conversation into an implementation spec: `to-spec`.
 
 ## Provenance

@@ -70,7 +70,7 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 
 An unknown pack name stops the run, changes nothing, and lists the valid packs. Some skills
 need companions: for example, `polish-animations` needs `find-animation-opportunities`,
-`animate` and `review-animations`. When a selected skill's companions are neither selected
+`animate`, `review-animations`, and `ui-motion`. When a selected skill's companions are neither selected
 nor installed, the run warns, names them, and prints the `--only` line that adds them. It
 never installs a companion on its own.
 

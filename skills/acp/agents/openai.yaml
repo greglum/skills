@@ -1,2 +1,6 @@
+interface:
+  display_name: "ACP"
+  short_description: "Stage, commit in cohesive groups, and push task-owned changes"
+  default_prompt: "Use $acp to review task-owned changes, stage and commit them in cohesive groups, and push to the authorized destination."
 policy:
   allow_implicit_invocation: false

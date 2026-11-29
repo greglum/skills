@@ -1,6 +1,6 @@
 ---
 name: resolve-merge-conflicts
-description: Resolve Git merge conflicts by inspecting unresolved paths, compact conflict hunks, and index-stage diffs without loading whole files. Use during merge, rebase, cherry-pick, or stash-pop conflicts. Not for syncing worktrees (refresh-worktrees), dirty recovery (land-dirty-work), PR stacking (plan-pr-stack), or CI failures (diagnose-ci-failures).
+description: Resolve Git merge, rebase, cherry-pick, or stash-pop conflicts using compact conflict hunks and index-stage diffs without loading whole files. Not for worktree sync (refresh-worktrees), dirty recovery, PR stacking (plan-pr-stack), or CI failures (diagnose-ci-failures).
 license: MIT
 compatibility: Requires Git 2.x and Python 3.10+ standard library for the bundled conflict-context helper. Operates read-only during inspection; staging, checkouts, and resolution edits follow user and repository authority.
 ---

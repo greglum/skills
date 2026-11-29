@@ -1,6 +1,6 @@
 ---
 name: global-code-review
-description: "Review a diff against user-named and repo coding standards for global code review and over-engineering, even without repo rules. Not for spec conformance, refactors (simplify-code), AI tells (audit-ai-code), unchanged code (review-source), deletion (delete-first), tours (guided-review), or Codex-only review-pr, review-pending-changes, review-recent-commits."
+description: "Review a diff against user-named and repo coding standards and check for over-engineering, even without repo rules. Not for spec fit, refactors (simplify-code), AI tells (audit-ai-code), unchanged source (review-source), deletion (delete-first), tours (guided-review), or branch/PR defect reviews."
 compatibility: Requires Git. Reads the user's standards file when one is named; without one, says so and continues with the repository's documented standards only, without inventing rules.
 ---
 

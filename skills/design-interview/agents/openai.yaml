@@ -1,2 +1,6 @@
+interface:
+  display_name: "Design Interview"
+  short_description: "Interview through underspecified ideas or design trees"
+  default_prompt: "Use $design-interview to clarify requirements or walk an open design decision tree before writing a spec."
 policy:
   allow_implicit_invocation: false

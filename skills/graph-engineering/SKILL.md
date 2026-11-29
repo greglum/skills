@@ -1,10 +1,10 @@
 ---
 name: graph-engineering
 description: >-
-  Trace cross-file dependencies, callers, and blast radius before changing or rebuilding code,
-  or answer read-only architecture-impact questions. Graph visualization belongs to
-  diagram-design; repo-wide agent readiness, instruction-cost, and architecture-check planning
-  belong to agent-readiness.
+  Trace cross-file dependencies, callers, and blast radius before changing code, or answer
+  read-only impact questions. Not for module depth (architect-modules), FR/DP coupling
+  matrices (axiomatic-design), diagram rendering (diagram-design), or agent-readiness
+  planning (agent-readiness).
 compatibility: Use an existing authorized graph index when available, or scoped source reads. The optional evidence snapshot and impact tool needs Node.js 18+ and Git; it neither extracts code nor installs a graph backend.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: retro-verification
-description: "Retro on verification escapes: bugs that passed tests, gates, self-scores, or review and needed fixes. Traces fixes to origin and names the missing layer. Report-only; not for general retros (retro), recurring mistakes (retro-guardrails), session friction (retro-agent-friction), test tuning (tune-tests), or building gates (encode-correction)."
+description: "Retro on verification escapes: bugs that passed tests, gates, self-scores, or review and needed fixes. Traces origin and names the missing layer. Report-only; not for general retros (retro), recurring mistakes (retro-guardrails), session friction (retro-agent-friction), test tuning (tune-tests), or gates (encode-correction)."
 compatibility: Needs Python 3.10+ and git. Pull request bodies and reviews need an authenticated gh; without it the run stays git-only, cannot see escapes squashed inside a pull request, and caps findings at candidate. The state folder needs write access; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 

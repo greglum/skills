@@ -3,7 +3,7 @@
 Copy and paste the prompt inside the block below into Antigravity, Codex, or Claude Code in any
 repository workspace. It works both when this skills catalog is installed (routing to
 `repo-housekeeping`, `preflight_housekeeping.py`, `retro-*`, `encode-correction`, `simplify-code`,
-`state-machine-audit`, `tune-tests`, and explicit `/delete-comment` or `/land-pr`) and standalone
+`state-machine-audit`, `tune-tests`, and explicit `delete-comment` or `land-pr`) and standalone
 in a fresh repository.
 
 ```text
@@ -12,7 +12,7 @@ Perform thorough, evidence-backed housekeeping on this repository in verifiable 
 If the installed skills catalog is available, orchestrate with repo-housekeeping (or coordinate
 retro-guardrails, retro-verification, encode-correction, simplify-code, state-machine-audit,
 tune-tests, and learn-taste); only invoke explicit-only or confirmation-gated skills
-(/delete-comment, /land-pr, /land-dirty-work, or dead-code removal via delete-first) if I ask,
+(delete-comment, land-pr, land-dirty-work via /name, $name, or plain name, or dead-code removal via delete-first) if I ask,
 or name their exact target for me to run. Never weaken or remove security, privacy, legal,
 accessibility, or cost-bound checks, and never use --no-verify or AI Co-Authored-By trailers.
 
@@ -34,7 +34,7 @@ Wave 1: Encode static constraints & clean comments (PR 1)
   numeric delimiters, match expressions completely, pin child runtimes with explicit timeouts, and
   split independent checks before hitting pre-commit byte/token caps.
 - Delete tautological or stale comments while preserving unencoded constraint rationales (or stop and
-  recommend /delete-comment if a repo-wide comment ratchet is wanted).
+  recommend delete-comment via /delete-comment, $delete-comment, or plain name if a repo-wide comment ratchet is wanted).
 - Prove every new check rejects a real historical bad example and negative drift cases in isolation.
 
 Wave 2: Model & fix concurrency, retry, and state-machine bugs (PR 2)

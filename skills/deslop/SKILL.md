@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove AI tells from prose in docs, READMEs, and i18n or UI copy strings (de-slop, humanize, plain-language, de-AI), keeping facts intact. Audits report without editing. Not for visual or layout UI audits (deslop-ui), factual doc drift (docs-sync), social drafting (distribution-draft), or code refactoring (simplify-code).
+description: Remove AI tells from prose in docs, READMEs, and i18n or UI copy strings (plain-language, de-AI), keeping facts intact. Audits report without editing. Not for UI layouts (deslop-ui), doc drift (docs-sync), social drafting, or code refactoring (simplify-code).
 license: MIT
 compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). Vale, optional prose-rewrite or prose-rubric skills, and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
 metadata:

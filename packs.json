@@ -25,6 +25,7 @@
       "domain-modeling",
       "find-bug-variants",
       "find-docs",
+      "first-principles-audit",
       "fit-surface",
       "global-code-review",
       "graph-engineering",
@@ -160,8 +161,14 @@
       "domain-modeling"
     ],
     "architect-modules": [
+      "design-interview",
+      "domain-modeling",
+      "graph-engineering"
+    ],
+    "axiomatic-design": [
+      "diagram-design",
       "graph-engineering",
-      "domain-modeling"
+      "simplify-code"
     ],
     "break-ui": [
       "fit-surface",
@@ -182,8 +189,14 @@
     "continue-pr": [
       "monitor-pr"
     ],
+    "create-pr": [
+      "monitor-pr"
+    ],
     "delete-first": [
       "simplify-code"
+    ],
+    "deprecation-and-migration": [
+      "reconcile-migration"
     ],
     "deslop-ui": [
       "fit-surface",
@@ -202,6 +215,11 @@
     "distribution-draft": [
       "deslop"
     ],
+    "first-principles-audit": [
+      "axiomatic-design",
+      "delete-first",
+      "graph-engineering"
+    ],
     "harness-health": [
       "retro-agent-context",
       "retro-agent-friction"
@@ -218,6 +236,9 @@
     "onboard-data": [
       "learn-domain",
       "map-data-source"
+    ],
+    "plan-pr-stack": [
+      "monitor-pr"
     ],
     "polish-animations": [
       "find-animation-opportunities",
@@ -238,6 +259,9 @@
     "prototype": [
       "break-ui"
     ],
+    "refresh-worktrees": [
+      "repository-cleanup"
+    ],
     "repo-housekeeping": [
       "retro-guardrails",
       "retro-verification",
@@ -246,6 +270,10 @@
       "state-machine-audit",
       "tune-tests",
       "learn-taste"
+    ],
+    "repository-cleanup": [
+      "continue-pr",
+      "refresh-worktrees"
     ],
     "repurpose-long-video": [
       "motion-film"

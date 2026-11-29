@@ -1,2 +1,6 @@
+interface:
+  display_name: "Create PR"
+  short_description: "Create a pull request from committed branch changes"
+  default_prompt: "Use $create-pr to verify base and head, run gates, and open a pull request from committed branch changes."
 policy:
   allow_implicit_invocation: false

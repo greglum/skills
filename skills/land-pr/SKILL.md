@@ -75,8 +75,7 @@ If new findings appear, return to step 3. Cap the loop at **two** revision cycle
 Read the repository's `AGENTS.md`, build scripts, and test configuration to determine every required gate for the repository and touched layers, and run them on the current head.
 
 - A gate that cannot run (missing toolchain, credentials, or environment) is `unavailable`, never `passed`.
-- A database gate that fails only because the local database is behind the committed schema is `failed`. Report the repository's documented update command. Run it only after the user authorizes that database, and back the database up first. Then rerun the gate.
-- If the base moves before merge, fetch it and recheck step 7, condition 7. When branch protection does not require up-to-date branches, GitHub can report `mergeStateStatus == "CLEAN"` while new commits on `<remote>/<base>` modified a path the PR also touches. After fetching `<remote>/<base>`, compare `git diff --name-only <merge-base>..<remote>/<base>` against the PR's changed paths; if any path overlaps, treat the branch as `BEHIND`. Update the branch only when the PR is not mergeable, branch protection requires an up-to-date branch, or a moved base overlaps a PR-changed path, and only under the user's request to ship, merge or land (see Invocation and authority). Record `git diff <remote>/<base>...HEAD | git patch-id --stable`, then run `git merge <remote>/<base>`. On any conflict, run `git merge --abort` and stop for the user. Push with a plain `git push` and recompute the patch-id against the same fetched ref. If it is unchanged, the latest verdict applies to the new head SHA. If it changed, review the new diff from step 2 and count it as a revision cycle. Rerun every gate on the new head.
+- Handle a [lagging local database](references/merge-edge-cases.md#database-gate-behind-committed-schema) or [moved-base path overlap](references/merge-edge-cases.md#moved-base-overlap-check-and-patch-id-fast-path) (even when GitHub reports `mergeStateStatus == "CLEAN"`): fetch `<remote>/<base>`, check `git diff --name-only <merge-base>..<remote>/<base>` for PR path overlap (treating overlaps as `BEHIND`), merge only with ship authority, and rerun gates on the new head.
 - A pre-commit hook failure on any commit made in step 1 or step 4 is a blocking gate failure.
 - Never downgrade a failing or unavailable gate to a warning.
 
@@ -89,7 +88,7 @@ Merge only when every condition holds (state each explicitly):
 4. Every required gate in step 6 ran and passed.
 5. No `NEEDS_INPUT` item remains open.
 6. The PR is open, not a draft, and its remote `headRefOid` matches the exact head SHA reviewed and tested.
-7. The PR is mergeable against the current base (`gh pr view <n> --json mergeable,mergeStateStatus,headRefOid,baseRefName,headRefName,state,isDraft` or equivalent client). Require `mergeable == "MERGEABLE"` and `mergeStateStatus == "CLEAN"` (or the repository's queue-ready state when using a merge queue), and verify after fetching `<remote>/<base>` that `git diff --name-only <merge-base>..<remote>/<base>` does not overlap any path changed by the PR (if it overlaps, treat it as `BEHIND` per step 6); stop on `BLOCKED`, `DIRTY`, `BEHIND`, `UNSTABLE`, `HAS_HOOKS` (unless cleared via queue/hook policy), or `DRAFT`. If `mergeable` is `UNKNOWN`, re-check briefly or verify locally with `git merge-tree`.
+7. The PR is mergeable against the current base (`gh pr view <n> --json mergeable,mergeStateStatus,headRefOid,baseRefName,headRefName,state,isDraft` or equivalent client). Require `mergeable == "MERGEABLE"`, `mergeStateStatus == "CLEAN"` (or queue-ready state), and zero moved-base path overlap per step 6; stop on `BLOCKED`, `DIRTY`, `BEHIND`, `UNSTABLE`, `HAS_HOOKS` (unless cleared via queue/hook policy), or `DRAFT`. If `mergeable` is `UNKNOWN`, re-check briefly or verify locally with `git merge-tree`.
 
 Immediately before merging, confirm `headRefName != baseRefName`. Check the repository's allowed merge methods (`squashMergeAllowed`, `mergeCommitAllowed`, `rebaseMergeAllowed`) and merge-queue/branch-protection settings, then use the repository's allowed or requested method (`--squash`, `--merge`, or `--rebase`, or enqueue when a merge queue is required):
 
@@ -97,18 +96,10 @@ Immediately before merging, confirm `headRefName != baseRefName`. Check the repo
 gh pr merge <number> <--squash|--merge|--rebase> --delete-branch --match-head-commit <head-sha>
 ```
 
-When using a non-`gh` PR client, preserve the exact head-SHA precondition, allowed merge method, and queue rules. After the merge command (even if it exits non-zero), verify the remote PR state (`gh pr view <n> --json state,mergeCommit,mergedAt` or equivalent) to confirm `MERGED` (or queued) and check whether remote and local topic branches were removed. If remote status verification fails, report the merge as unverified rather than landed. Never force-delete a local branch, remove a worktree, or touch another branch owned by another worktree; report incomplete local cleanup accurately.
+Verify post-merge remote status and handle non-`gh` clients or branch cleanup limits per [merge edge cases](references/merge-edge-cases.md#non-gh-pr-clients-and-post-merge-verification). Never force-delete a local branch, remove a worktree, or touch another branch owned by another worktree.
 
 If any condition fails, do not merge. Report the exact failed condition and the next safe command for the user.
 
 ## Output
 
-```markdown
-## Land PR (<merged | paused | blocked | read-only>): PR #<n> (<head> -> <base>)
-- **Review verdict:** <initial> -> <final after N revision cycles> (<independent | same-agent>)
-- **Revisions applied:** <count and themes, pushed as <sha> | none>
-- **Reported, not applied:** <count outside permitted surface | none>
-- **Gates:** <command: pass | fail | unavailable | not run, one per item>
-- **Merge:** merged as <sha> | queued | paused: <condition and next action> | blocked: <condition> | read-only: not attempted
-- **Branch cleanup:** remote and local deleted | incomplete: <ref and safe next action> | not attempted
-```
+Format the final response using [the output template](references/merge-edge-cases.md#output-template).

@@ -1,7 +1,7 @@
 ---
 name: creative-direction
 description: "Run structured creative direction: diverge beyond obvious AI defaults using seeded wildcard cards, lock mutually exclusive concept directions, assemble role-tagged moodboards, and write a concrete brand identity spec. Not for web app layout UI (web-app-design), film pacing (motion-film), or SVG path coding (svg-illustration)."
-compatibility: "Requires Python 3 for scripts/wildcard.py (standard library only, no network or external dependencies)."
+compatibility: "Requires Python 3.10+ for scripts/wildcard.py (standard library only, no network or external dependencies)."
 ---
 
 # Creative Direction

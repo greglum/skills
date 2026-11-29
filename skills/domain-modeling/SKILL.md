@@ -64,9 +64,9 @@ If any criterion fails (an easily reversible local choice, a single viable path,
 ## Sibling boundaries
 
 - `learn-domain`: builds a cited primer, source map, and SME question list for an unfamiliar outside industry or data onboarding; `domain-modeling` owns the codebase's internal domain vocabulary, types, and selective ADRs.
-- `/reframe`: suggest to the user when an open-ended build ask needs problem framing and options before design.
+- `reframe`: suggest to the user (`/reframe`, `$reframe`, or plain name) when an open-ended build ask needs problem framing and options before design.
 - `api-and-interface-design`: designs external HTTP, RPC, CLI, or SDK wire contracts and compatibility rules.
-- `/delete-comment`: suggest to the user to audit non-directive inline code comments and enforce a comment-ban ratchet after moving surviving rationale into `docs/adr/`.
+- `delete-comment`: suggest to the user (`/delete-comment`, `$delete-comment`, or plain name) to audit non-directive inline code comments and enforce a comment-ban ratchet after moving surviving rationale into `docs/adr/`.
 - `state-machine-audit`: audits existing async callbacks, retry loops, and event ordering for concurrency counterexamples.
 - `encode-correction`: turns repeated historical mistakes into single-owner code, lint gates, or regression checks.
 

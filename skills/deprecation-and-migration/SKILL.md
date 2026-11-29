@@ -75,55 +75,6 @@ Use Lane 2 only when zero external callers, public SDKs, persisted payloads, or 
 
 Use [internal same-wave migration checklist](references/expand-contract.md#internal-same-wave-migration-checklist) to verify completion.
 
-## Red flags
+## Completion, red flags, and provenance
 
-- Deprecating before a production-proven replacement exists
-- Posting a removal date without migration docs, tooling, or owner support
-- Letting advisory notices sit idle while still adding features to the legacy path
-- Leaving active zombie code unowned or deleting code without checking live usage
-- Renaming/dropping an active column in place, or coupling drops to read switches
-- Merging schema DDL without a tested `down` path or running unthrottled backfills
-- Keeping pass-through shims for internal-only APIs instead of migrating in one wave
-
-## Common rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| It works, so leave it alone | Unmaintained code builds security, dependency, and onboarding debt. |
-| Keep it just in case | Git keeps history; carrying unused paths costs more than rebuilding. |
-| Callers will migrate on their own | Callers stall without friction removal; own migration under the Churn Rule. |
-| Maintain both versions long-term | Two implementations double bug surface, test load, docs, and patches. |
-| Column rename is a safe one-liner | Rolling deploys overlap old and new code; use expand/contract. |
-| Add new and drop old column together | Drops need their own later deploy after zero code reads or writes the old column. |
-| Write rollback only during an outage | Untested `down` scripts fail under stress; test rollback before merge. |
-| Keep an internal shim for now | Shims split idioms and linger forever; migrate internal callers and delete now. |
-
-## Verification
-
-### Deprecation completion
-
-- [ ] Replacement is production-proven across required workflows
-- [ ] Notice and migration guide (plus tooling if compulsory) exist
-- [ ] Zero active usage verified across code and telemetry (or telemetry noted unverified)
-- [ ] Legacy code, adapters, flags, tests, configs, docs, and notices removed
-
-### Schema migration completion
-
-- [ ] Rollout uses expand, dual-write, throttled backfill, read switch, and separate-deploy contract
-- [ ] Old and new app releases stay schema-compatible at every deploy boundary
-- [ ] Tested `down` path verified (or static check done with live rehearsal marked unverified)
-- [ ] Backfills are chunked and large indexes build concurrently without blocking writes
-- [ ] Destructive drops ship alone after zero active references remain
-
-### Internal same-wave migration completion
-
-- [ ] Zero external compatibility obligations or deploy skew verified
-- [ ] All internal callers updated directly with zero compatibility shims left
-- [ ] Tests match the new contract and pre-refactor-only tests are deleted
-- [ ] Legacy internal API deleted and repository checks pass
-
-## Provenance
-
-- **addyosmani/agent-skills** (`https://github.com/addyosmani/agent-skills`, `deprecation-and-migration`, commit `e997ac5b9a74`, MIT, observed `2026-11-27`): adopted code-as-liability framing, Hyrum's Law reminder, decision gate, advisory/compulsory modes with Churn Rule, strangler/adapter/flag patterns, expand/contract phases, zombie triage, and checklists. Departures: added Lane 2 same-wave migration, dropped missing `incremental-implementation` reference, moved SQL/templates to `references/expand-contract.md`, and rewrote all prose and examples.
-- **Lauren Tan, cursor/plugins** (`https://github.com/cursor/plugins`, `pstack/skills/principle-migrate-callers-then-delete-legacy-apis`, commit `9e278fe4d4ec`, MIT, observed `2026-11-27`): adopted same-wave internal caller migration, deleting legacy APIs without shims, and dropping pre-refactor-only tests. Departures: bounded as Lane 2 with an explicit check against deploy skew and external consumers.
-- **Recheck trigger:** Review upstream commits when updating schema rules, codemod automation, or deprecation gates.
+Verify the completion criteria, red-flag checks, and common rationalizations in [the migration checklists](references/expand-contract.md#red-flags-and-common-rationalizations) before finishing (keeping unverified telemetry or live `down` rehearsals explicit). See [provenance](references/expand-contract.md#provenance) for upstream source notes.

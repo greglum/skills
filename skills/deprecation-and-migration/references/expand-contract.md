@@ -163,3 +163,42 @@ Use this checklist for Lane 2 changes where no external compatibility guarantee 
 - [ ] Delete tests whose sole purpose was checking pre-refactor internals or legacy adapter plumbing.
 - [ ] Delete the legacy symbols, helper modules, and dead config keys before merging.
 - [ ] Run the repository test suite, typechecker, and linter after the final deletion.
+
+## Red flags and common rationalizations
+
+Watch for these red flags:
+- Deprecating before a production-proven replacement exists or posting a removal date without migration docs, tooling, or owner support
+- Letting advisory notices sit idle while adding features to the legacy path, or deleting code without verifying zero live usage
+- Renaming/dropping an active column in place, coupling drops to read switches, skipping a tested `down` path, or running unthrottled backfills
+- Keeping pass-through shims for internal-only APIs instead of migrating all callers in one wave
+
+| Rationalization | Reality |
+|---|---|
+| It works, so leave it alone | Unmaintained code builds security, dependency, and onboarding debt. |
+| Keep it just in case | Git keeps history; carrying unused paths costs more than rebuilding. |
+| Callers will migrate on their own | Callers stall without friction removal; own migration under the Churn Rule. |
+| Maintain both versions long-term | Two implementations double bug surface, test load, docs, and patches. |
+| Column rename is a safe one-liner | Rolling deploys overlap old and new code; use expand/contract. |
+| Add new and drop old column together | Drops need their own later deploy after zero code reads or writes the old column. |
+| Write rollback only during an outage | Untested `down` scripts fail under stress; test rollback before merge. |
+| Keep an internal shim for now | Shims split idioms and linger forever; migrate internal callers and delete now. |
+
+## Verification checklists
+
+### Deprecation completion
+- [ ] Replacement is production-proven across required workflows; notice and migration guide (plus tooling if compulsory) exist
+- [ ] Zero active usage verified across code and telemetry (or telemetry noted unverified); legacy code, adapters, flags, tests, configs, docs, and notices removed
+
+### Schema migration completion
+- [ ] Rollout uses expand, dual-write, throttled backfill, read switch, and separate-deploy contract, keeping schema compatibility across deploy boundaries
+- [ ] Tested `down` path verified (or live rehearsal marked unverified), backfills chunked, concurrent indexes non-blocking, and destructive drops shipped alone last
+
+### Internal same-wave migration completion
+- [ ] Zero external compatibility obligations or deploy skew verified; all internal callers migrated directly with zero shims
+- [ ] Tests match the new contract, pre-refactor-only tests removed, legacy internal API deleted, and repository checks pass
+
+## Provenance
+
+- **addyosmani/agent-skills** (`https://github.com/addyosmani/agent-skills`, `deprecation-and-migration`, commit `e997ac5b9a74`, MIT, observed `2026-11-27`): adopted code-as-liability framing, Hyrum's Law reminder, decision gate, advisory/compulsory modes with Churn Rule, strangler/adapter/flag patterns, expand/contract phases, zombie triage, and checklists. Departures: added Lane 2 same-wave migration, moved SQL/templates to `references/expand-contract.md`, and rewrote all prose and examples.
+- **Lauren Tan, cursor/plugins** (`https://github.com/cursor/plugins`, `pstack/skills/principle-migrate-callers-then-delete-legacy-apis`, commit `9e278fe4d4ec`, MIT, observed `2026-11-27`): adopted same-wave internal caller migration, deleting legacy APIs without shims, and dropping pre-refactor-only tests. Departures: bounded as Lane 2 with an explicit check against deploy skew and external consumers.
+- **Recheck trigger:** Review upstream commits when updating schema rules, codemod automation, or deprecation gates.

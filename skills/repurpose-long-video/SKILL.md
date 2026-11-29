@@ -1,6 +1,6 @@
 ---
 name: repurpose-long-video
-description: "Cut short vertical clips (Shorts, Reels, podcast/talk highlights) from licensed long video using sentence snapping, context checks, reframing, captions, and edit lists; film/export rules: motion-film. Not new films (motion-film), thumbnails (thumbnail-production), campaigns (content-marketing), or social drafts (distribution-draft)."
+description: "Cut short vertical clips (Shorts, Reels, talk highlights) from licensed long video using sentence snapping, context checks, reframing, captions, and edit lists. Not for full films (motion-film), thumbnails (thumbnail-production), campaigns (content-marketing), or social drafts."
 compatibility: The offline selector needs Python 3.10+. Local clip export also needs FFmpeg/ffprobe with libx264/AAC and a supplied timed transcript/manual crop. Other paths use existing transcription/tracking tools. Missing motion-film guidance leaves final caption/export acceptance blocked; selection remains usable. No installs, paid APIs or hosted providers without user authority.
 ---
 

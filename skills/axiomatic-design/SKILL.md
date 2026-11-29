@@ -1,10 +1,11 @@
 ---
 name: axiomatic-design
 description: >-
-  Run MIT Axiomatic Design analysis: map functional requirements to design parameters,
-  print the matrix, diagnose above-diagonal coupling and observable effects, then
-  suggest refactors to lower-triangular or diagonal form. Read-only by default. Not for
-  call tracing (graph-engineering), statecharts (state-machine-audit), or cleanup (simplify-code).
+  Run MIT Axiomatic Design analysis: map FRs to DPs, print matrix, diagnose
+  above-diagonal coupling and observable effects, then suggest decoupling refactors.
+  Read-only by default. Not for premise audits (first-principles-audit), deep seams
+  (architect-modules), call tracing (graph-engineering), statecharts (state-machine-audit),
+  or cleanup (simplify-code).
 compatibility: >-
   Requires repository source-read access. The bundled dependency scanner and matrix analyzer
   require Python 3.10+ and its standard library; without Python, classify the matrix manually

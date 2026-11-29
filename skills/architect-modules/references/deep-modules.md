@@ -78,7 +78,7 @@ Compare candidates using a fixed matrix before picking a winner:
 | Criterion | Candidate A | Candidate B |
 | --- | --- | --- |
 | Interface facts caller must learn | ... | ... |
-| Single owner per state piece | ... | ... |
+| Single owner per state piece and canonical path per task | ... | ... |
 | Locality for likely next change | ... | ... |
 | Deletion test and leverage | ... | ... |
 | Testability at external seam | ... | ... |
@@ -167,3 +167,17 @@ Build a self-contained HTML5 document using:
   commit messages interpolated into the HTML or SVG.
 - **Top recommendation summary:** Close the HTML page with a highlighted summary panel naming the
   single highest-leverage candidate to review first and why.
+
+## Source note
+
+Original synthesis drawing conceptual ideas from:
+
+- `mattpocock/skills` (`https://github.com/mattpocock/skills`, `improve-codebase-architecture` and `codebase-design`, commit
+  `bbadaa631c37`, MIT License) and `cursor/plugins` (`https://github.com/cursor/plugins`, `pstack/skills/architect`, commit
+  `9e278fe4d4ec`, MIT License), observed 2026-11-27. Recheck when upstream module-design or architecture guidance updates.
+
+Local departures: unifies design-before-code sketching and deepening audits under one explicit-only
+skill, adds explicit read-only gating before user selection, includes direct fallbacks when companion
+skills (`graph-engineering`, `design-interview`, `domain-modeling`) are absent, and removes all
+external CDN dependencies from optional HTML deepening reports in favor of self-contained inline CSS
+and inline SVG diagrams for offline safety.

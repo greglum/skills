@@ -2,7 +2,7 @@
 name: harden-skill
 description: >-
   Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio
-  across Codex, Claude Code, GitHub Copilot, and compatible clients. Invoke explicitly
+  across Codex, Claude Code, Antigravity, GitHub Copilot, and compatible clients. Invoke explicitly
   with $harden-skill or /harden-skill (PATH or portfolio). Do not use to create a new skill
   from scratch, research outside sources for the catalog (use skill-research), capture style
   or project taste updates (learn-taste), run generic eval loops (loop-engineering), or audit
@@ -13,8 +13,8 @@ compatibility: Bundled inspection and candidate-apply tools require Python 3.10+
 
 # Harden skill
 
-Invocation guard: Run this workflow only when the user explicitly names `$harden-skill` or
-`/harden-skill`. If selected implicitly, stop without taking action and tell the user to invoke it
+Invocation guard: Run this workflow only when the user explicitly names `$harden-skill`,
+`/harden-skill`, or `harden-skill`. If selected implicitly, stop without taking action and tell the user to invoke it
 by name.
 
 Improve existing skills in place only after staged candidates beat or match their current

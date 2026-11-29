@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: Simplify code in named files or directories, even unchanged code, preserving behavior and conventions, or do lightweight comment-only cleanup/audit. Recursive, filtered, shallow, or dry-run passes. Not for dead code (delete-first), repo comment bans/ADRs/ratchets (delete-comment), AI defects (audit-ai-code), standards (global-code-review), or prose (deslop).
+description: Simplify code in named files or directories, even unchanged code, preserving behavior, or do lightweight comment cleanup/audit. Recursive, filtered, shallow, or dry-run passes. Not for dead code (delete-first), comment bans/ADRs, AI defects (audit-ai-code), standards (global-code-review), or prose (deslop).
 compatibility: Uses source access and the destination repository's existing checks. No specific language, framework or additional analyzer is required. If equivalent old/new behavior cannot be checked with available tools, report preservation unverified rather than substituting a lint pass.
 ---
 

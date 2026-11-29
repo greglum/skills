@@ -1,6 +1,6 @@
 ---
 name: tune-tests
-description: "Audit, speed up, or prune an existing test suite while keeping failure detection (defaults to read-only audit; live-code pruning needs approval). Not for recording app verification recipes (app-verifier), removing dead production code (delete-first), or tracing escaped defects (retro-verification)."
+description: "Audit, speed up, or prune an existing test suite while keeping failure detection (read-only audit by default; live pruning needs approval). Not for test-first slices (tdd), invariant fuzzing (property-testing), app recipes (app-verifier), dead code (delete-first), or escaped defects (retro-verification)."
 compatibility: Uses the destination repository's existing test runner and measurement tools. Optional bundled timing_budget.py needs Python 3.10+ stdlib only. Read runner setup and side effects before execution; no dependency or service installation is implied. Missing timing, coverage or mutation evidence remains unavailable or unrun, rather than an inferred pass.
 ---
 
