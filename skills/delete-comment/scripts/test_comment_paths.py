@@ -100,6 +100,34 @@ class CommentPathTests(unittest.TestCase):
             self.assertEqual(proc_rat.returncode, 1)
             self.assertIn("symlink", proc_rat.stderr.lower())
 
+            sub = repo / "sub"
+            sub.mkdir()
+            env_sub_symlink = {**os.environ, "TMPDIR": str(alias / "sub")}
+            proc_sub = subprocess.run(
+                [sys.executable, "-B", str(Path(__file__).resolve().with_name("comment_audit.py")),
+                 "update-ratchet", str(ok), "--ratchet", str(alias / "sub" / "rat.json")],
+                capture_output=True, text=True, check=False, env=env_sub_symlink,
+            )
+            self.assertEqual(proc_sub.returncode, 1)
+            self.assertIn("symlink", proc_sub.stderr.lower())
+
+            real_tmp = root / "custom-tmp"
+            real_tmp.mkdir()
+            env_real_tmp = {**os.environ, "TMPDIR": str(real_tmp)}
+            proc_good = subprocess.run(
+                [sys.executable, "-B", str(Path(__file__).resolve().with_name("comment_audit.py")),
+                 "update-ratchet", str(ok), "--ratchet", str(real_tmp / "sub" / "rat.json")],
+                capture_output=True, text=True, check=False, env=env_real_tmp,
+            )
+            self.assertEqual(proc_good.returncode, 0, proc_good.stderr)
+            proc_bad_alias = subprocess.run(
+                [sys.executable, "-B", str(Path(__file__).resolve().with_name("comment_audit.py")),
+                 "update-ratchet", str(ok), "--ratchet", str(alias / "rat.json")],
+                capture_output=True, text=True, check=False, env=env_real_tmp,
+            )
+            self.assertEqual(proc_bad_alias.returncode, 1)
+            self.assertIn("symlink", proc_bad_alias.stderr.lower())
+
             unclosed = repo / "unclosed.c"
             unclosed.write_text("/* a\nb\n", encoding="utf-8")
             hits = scanners.scan_file(unclosed, "unclosed.c")

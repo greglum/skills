@@ -29,8 +29,10 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
+| [`converge-architecture`](../skills/converge-architecture/SKILL.md) | Converge a codebase toward its day-one target architecture across closed-loop refactoring rounds in an isolated worktree. | By name |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`creative-direction`](../skills/creative-direction/SKILL.md) | Diverge with seeded wildcard cards, lock mutually exclusive concepts, assemble moodboards, and write a brand identity spec. | Automatic |
+| [`deep-research`](../skills/deep-research/SKILL.md) | Run bounded multi-agent deep research across non-overlapping angles against primary sources and synthesize a cited report with explicit gaps. | Automatic |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive code and config comments, move decisions into ADRs, draft excuse issues, and set up a comment-ban ratchet. | By name |
 | [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
 | [`deprecation-and-migration`](../skills/deprecation-and-migration/SKILL.md) | Retire legacy APIs or features, run expand/contract schema rollouts, or migrate internal callers cleanly. | Automatic |

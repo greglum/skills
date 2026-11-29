@@ -30,7 +30,7 @@ class RepoDiscoveryTests(unittest.TestCase):
             'GIT_COMMITTER_NAME': 't',
             'GIT_COMMITTER_EMAIL': 't',
             'GIT_CONFIG_GLOBAL': '/dev/null',
-            'PATH': '/usr/bin:/bin',
+            'PATH': os.environ.get('PATH', '/usr/bin:/bin'),
             'TMPDIR': tempfile.gettempdir(),
             'PYTHONDONTWRITEBYTECODE': '1',
         }

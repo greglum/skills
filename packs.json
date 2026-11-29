@@ -11,6 +11,8 @@
       "client-parity",
       "cloud-ops-audit",
       "codebase-metrics",
+      "converge-architecture",
+      "deep-research",
       "delete-comment",
       "delete-first",
       "deprecation-and-migration",
@@ -124,6 +126,7 @@
     ],
     "data": [
       "compare-experiments",
+      "deep-research",
       "extract-documents",
       "learn-domain",
       "map-data-source",
@@ -136,6 +139,7 @@
       "temporal-validation"
     ],
     "housekeeping": [
+      "converge-architecture",
       "encode-correction",
       "learn-taste",
       "repo-housekeeping",

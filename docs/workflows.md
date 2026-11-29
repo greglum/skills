@@ -70,6 +70,7 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Research peer social posts | [social-research](../skills/social-research/SKILL.md) | [content-marketing](../skills/content-marketing/SKILL.md) | Peer lift with raw numbers and quoted questions |
 | Cut short clips from video | [repurpose-long-video](../skills/repurpose-long-video/SKILL.md) | [Local export](../skills/repurpose-long-video/references/clip-export.md), [motion-film](../skills/motion-film/SKILL.md) | Confirmed rights, context, frame check, edit list |
 | Look up exact docs | [find-docs](../skills/find-docs/SKILL.md) | Current repo implementation | Primary docs matching exact version in use |
+| Research a broad topic across primary sources | [deep-research](../skills/deep-research/SKILL.md) | [find-docs](../skills/find-docs/SKILL.md) or [learn-domain](../skills/learn-domain/SKILL.md) if narrower scope fits | 2-sentence summary, cited primary-source report, conflicts and unresolved gaps |
 | Resume or reassess a PR | [continue-pr](../skills/continue-pr/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Intent, architecture fit, credit, verification |
 | Plan PR stack merge order | [plan-pr-stack](../skills/plan-pr-stack/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Snapshot waves, open deps, overlap decisions |
 | Watch CI and PR reviews | [monitor-pr](../skills/monitor-pr/SKILL.md) | Authorized fixes and gates | Resumable events, independent readiness, stopped |
@@ -101,6 +102,7 @@ and respect harness restrictions.
 | Take branch work or dirty paths to merged | [land-pr](../skills/land-pr/SKILL.md) |
 | Recover and land dirty work across worktrees | [land-dirty-work](../skills/land-dirty-work/SKILL.md) |
 | Coordinate multi-wave housekeeping PRs | [repo-housekeeping](../skills/repo-housekeeping/SKILL.md) |
+| Run continuous day-one architectural convergence rounds in a worktree | [converge-architecture](../skills/converge-architecture/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review changes, commits, or PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md) |

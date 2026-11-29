@@ -11,7 +11,7 @@ spec.loader.exec_module(module)
 
 
 def git(root, *args):
-    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.STDOUT)
+    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE)
 
 
 def commit(root):

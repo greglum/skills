@@ -8,6 +8,7 @@ import json
 import os
 import stat
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import BinaryIO
 
@@ -78,14 +79,26 @@ def _open_source(root: Path, rel: str) -> BinaryIO:
         raise ScanError(f"{rel}: {exc}") from exc
 
 
+def _safe_temp_anchors() -> list[tuple[Path, Path]]:
+    """Return trusted temp directory anchors only when the configured temp path has no symlinks."""
+    anchors: list[tuple[Path, Path]] = []
+    for temp in (Path("/tmp"), Path("/var")):
+        if temp.exists():
+            real = temp.resolve()
+            anchors.extend(((temp, real), (real, real)))
+    env_tmp = Path(tempfile.gettempdir())
+    if env_tmp.is_absolute() and env_tmp.is_dir() and not env_tmp.is_symlink():
+        abs_tmp = Path(os.path.abspath(env_tmp))
+        real_tmp = env_tmp.resolve()
+        if abs_tmp == real_tmp and real_tmp != Path(real_tmp.anchor):
+            anchors.append((real_tmp, real_tmp))
+    return anchors
+
+
 def _trusted_base_for(raw: Path) -> tuple[Path, Path]:
     """Return the longest known system or working base prefix matching ``raw``."""
     cwd = Path.cwd()
-    candidates: list[Path] = [cwd, cwd.resolve()]
-    for temp in (Path("/tmp"), Path("/var")):
-        if temp.exists():
-            candidates.extend([temp, temp.resolve()])
-    candidates.append(Path(raw.anchor))
+    candidates: list[Path] = [cwd, cwd.resolve(), *(pair[0] for pair in _safe_temp_anchors()), Path(raw.anchor)]
     matching = [base for base in candidates if raw.is_relative_to(base)]
     best = max(matching, key=lambda base: len(base.parts))
     return best, best.resolve()
@@ -184,18 +197,17 @@ def _ratchet_location(root: Path, ratchet_path: Path) -> tuple[Path, tuple[str, 
     if ratchet_path.is_symlink() or full.is_symlink():
         raise ValueError(refusal)
     cwd = Path.cwd().resolve()
-    bases = [(cwd, cwd)]
     if ratchet_path.is_absolute():
         top = root.resolve()
-        temps: list[tuple[Path, Path]] = []
-        for temp in (Path("/tmp"), Path("/var")):
-            if temp.exists():
-                real = temp.resolve()
-                temps += [(temp, real), (real, real)]
-        bases = [(top, top), *temps, *((cwd, cwd),) * (cwd != Path(cwd.anchor)), (Path(full.anchor),) * 2]
+        bases = [(top, top), *_safe_temp_anchors(), *((cwd, cwd),) * (cwd != Path(cwd.anchor)), (Path(full.anchor),) * 2]
+        raw_base, base = max(
+            (pair for pair in bases if full.is_relative_to(pair[0])),
+            key=lambda pair: len(pair[0].parts),
+        )
+        rel = full.relative_to(raw_base)
     else:
         full = cwd / ratchet_path
-    base, rel = next((to, full.relative_to(raw)) for raw, to in bases if full.is_relative_to(raw))
+        base, rel = cwd, full.relative_to(cwd)
     if not rel.parts or _has_symlink_component(base, rel):
         raise ValueError(refusal)
     return base, rel.parts

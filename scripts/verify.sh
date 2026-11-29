@@ -3,7 +3,21 @@ set -eu
 export PYTHONDONTWRITEBYTECODE=1
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
-command -v python3 >/dev/null 2>&1 || { echo 'Python 3.10+ is required.' >&2; exit 1; }
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1; then
+  for py_dir in /opt/homebrew/bin /usr/local/bin /usr/bin; do
+    if [ -x "$py_dir/python3" ] && "$py_dir/python3" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1; then
+      PATH="$py_dir:$PATH"
+      export PATH
+      break
+    fi
+  done
+fi
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1 || { echo 'Python 3.10+ is required.' >&2; exit 1; }
+py_bin_dir=$(dirname -- "$(command -v python3)")
+if [ "$(command -v git 2>/dev/null || true)" = "/usr/bin/git" ] && [ -x /Library/Developer/CommandLineTools/usr/bin/git ] && [ "$py_bin_dir" != "/usr/bin" ]; then
+  PATH="$py_bin_dir:/Library/Developer/CommandLineTools/usr/bin:$PATH"
+  export PATH
+fi
 command -v node >/dev/null 2>&1 || { echo 'Node.js 18+ is required.' >&2; exit 1; }
 
 for req_dir in "$repo_dir/scripts" "$repo_dir/skills" "$repo_dir/docs" "$repo_dir/docs/maintainers"; do

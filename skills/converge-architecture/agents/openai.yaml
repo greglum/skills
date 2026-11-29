@@ -1,0 +1,6 @@
+interface:
+  display_name: "Converge Architecture"
+  short_description: "Systematically reduce codebase entropy in verified rounds"
+  default_prompt: "Use $converge-architecture to map architectural entropy, run closed-loop refactoring rounds in an isolated Git worktree, delete replaced legacy paths, add anti-regression checks, and maintain durable progress and ADR records until convergence."
+policy:
+  allow_implicit_invocation: false
