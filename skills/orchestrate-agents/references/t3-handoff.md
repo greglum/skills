@@ -6,6 +6,8 @@ Follow the host's orchestration instructions and the live tool schema. If a requ
 
 Include the outcome, exact base or artifact, owned paths, dependencies, permitted actions, and the checks the child must return. T3 app-owned children receive the brief without the parent conversation. Put necessary facts in the brief and verify that referenced files are readable on the child's environment. A managed worktree starts from the committed base. For a lane that depends on local edits, confirm its input can actually include them before launch.
 
+Before choosing a base for pending local work, run `git status --porcelain=v2 --branch --untracked-files=all` in each source checkout, including detached ones. Record staged, unstaged, and untracked edits separately from the commit. Leave dirty work whose owner is unknown in place and report it.
+
 Request the designated provider instance and live model options. Inherit the parent's permission ceiling. When read-only behavior is required, use a reader mode the provider actually supports or preserve the lane as unrun. A role label alone does not enforce file access.
 
 ## Collect the result
