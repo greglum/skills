@@ -10,6 +10,14 @@ current behavior. Range-diff aids human inspection; it is not a semantic equival
 Reconsider the disposition when conflicts expose product or architectural disagreement.
 Preserve newer base invariants and avoid resurrecting behavior already removed deliberately.
 
+Ancestry and patch equivalence can report unique commits after an amended, squashed, or
+consolidated landing. Before treating them as unlanded work, compare the pinned endpoint trees:
+`git rev-parse '<head>^{tree}' '<base>^{tree}'`. Equal IDs prove that the committed content
+matches at those two commits; record both SHAs and the tree ID. If the IDs differ, inspect the
+series' paths and current behavior on the base; a difference alone does not prove missing work.
+Tree equality says nothing about staged, unstaged, untracked, or stashed work, and grants no
+authority to act.
+
 Publish a rewritten branch only with authority for that target and a lease tied to the remote
 head observed before the rewrite: `--force-with-lease=refs/heads/<branch>:<observed-head>`.
 A lease rejection means another writer advanced it; fetch and reconcile rather than replacing

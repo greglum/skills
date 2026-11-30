@@ -8,7 +8,8 @@ compatibility: Requires Git and access to the selected source commits. GitHub me
 
 Finish the requested goal from verified current work. A handoff is context, not proof.
 Read [source and continuation checks](references/continuation.md) only when inspecting a
-fork or non-default base, updating history, rebasing, or changing where work will be delivered.
+fork or non-default base, checking whether work already landed, updating history, rebasing, or
+changing where work will be delivered.
 
 ## 1. Recover intent and ownership
 
