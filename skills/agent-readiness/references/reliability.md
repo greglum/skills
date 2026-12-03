@@ -62,6 +62,15 @@ Measure only what the task needs: a reproduced failure, acceptance of valid inpu
 invalid states, an actual focused-check duration, or a cold setup result. Preserve the tested
 revision and recheck trigger. Do not translate these into invented agent-readiness scores.
 
+## Keep an incremental review ledger for hot domains
+
+- When high-churn surfaces keep breaking subtle invariants (ARIA bindings, focus restoration,
+  scroll pinning, compiler bailouts), maintain a focused per-domain `decisions.md` ledger with
+  three short sections: `Last reviewed` (commit/date), `Settled` (with invalidation triggers), and
+  `Known and open`. Keep it out of root instructions.
+- Link to that ledger only from the affected subsystem's instructions or audit checklist, and tie
+  each entry to a live file path and test or check.
+
 ## Source
 
 This procedure restates ideas from Ron Minsky's
@@ -74,3 +83,7 @@ readable examples 18:38, deterministic seams 23:52, review 33:44 and formal meth
 swarm procedure is a local design choice. No source text, code or media is bundled;
 public access alone establishes no redistribution license. Recheck when the source
 or the destination repository's contracts change.
+
+Incremental review ledger and package-shipped documentation patterns were additionally informed by
+[vercel-labs/ui](https://github.com/vercel-labs/ui) (`aba5a0ef85cc`, Apache-2.0, observed
+December 2, 2026).

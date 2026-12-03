@@ -26,3 +26,11 @@ a build or interchange contract.
 - [Google Labs DESIGN.md](https://github.com/google-labs-code/design.md) is a draft interchange
   format. Pin a revision before claiming conformance, run its linter, and compare its exported
   values against the runtime. An internal file with the same name can have a different schema.
+- **Showcase coverage and design-system linting:** Observed December 2, 2026. When shipping a
+  shadcn-compatible component kit, check that every installed UI primitive appears in the showcase
+  or catalog (for example via the upstream `shadcn` skill's `showcase-coverage.mjs` check,
+  pinned in [`shadcn-ui/ui`](https://github.com/shadcn-ui/ui/tree/4233ed1caded/skills/shadcn), MIT)
+  without copying vendor scripts into this bundle. Pair token exports with an agent-first
+  design-system linter such as [`@shadcn/lint`](https://github.com/shadcn-ui/lint/tree/529de36e1852)
+  (MIT) where Tailwind rules can enforce semantic tokens and primitive restyle boundaries.
+  Recheck when upgrading shadcn CLI, `@shadcn/lint`, or Tailwind major versions.

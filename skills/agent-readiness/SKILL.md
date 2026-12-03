@@ -1,7 +1,7 @@
 ---
 name: agent-readiness
 description: "Prepare a repo for agents: plan or implement instruction-cost, module-boundary, and architecture-check fixes (assessment-only skips edits). Not for doc drift (docs-sync), dependency tracing (graph-engineering), baselines (codebase-metrics), app recipes (app-verifier), context retros (retro-agent-context), or recurring fixes (encode-correction)."
-compatibility: Needs repository read access and a shell for its native checks. Native subagents enable parallel discovery, disjoint implementation, and independent review; without them, work sequentially and mark independent review unavailable. Use the current harness, model, and settings. Installs no agent framework or external service.
+compatibility: Needs repository read access and a shell for its native checks; scripts/check_package_docs.py uses Python 3.10+. Native subagents enable parallel discovery, disjoint implementation, and independent review; without them, work sequentially and mark independent review unavailable. Use the current harness, model, and settings. Installs no agent framework or external service.
 ---
 
 # Agent readiness
@@ -82,7 +82,8 @@ Useful lanes, combined when small:
   states, shared owners, generated artifacts, and dangerous operations. Use the
   [reliability reference](references/reliability.md) for this lane.
 - **Structure and context:** instruction bytes against harness limits, stale or contradicted
-  rules, one-caller abstractions, oversized files, and rules that only prose enforces. Use the
+  rules, unrouted package docs (`python3 -B <skill-dir>/scripts/check_package_docs.py <repo-root> [--json]`, exits `0` routed, `1` unrouted, `2` error), one-caller abstractions,
+  oversized files, and rules that only prose enforces. Use the
   [structure and context reference](references/structure-and-context.md) for this lane.
 - **Coordination:** instruction routing across the requested harnesses, stale workflows,
   safe parallel edits, review independence, and evidence tied to the tested source.

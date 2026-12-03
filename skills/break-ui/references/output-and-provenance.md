@@ -53,7 +53,7 @@ Close with the toggle URL or file path, its available states, and:
 
 ## Provenance
 
-- **Source**: `emilkowalski/skills` (`https://github.com/emilkowalski/skills`, `break-ui`, commit `64eb3deb9a5f`, MIT, observed `2026-11-27`).
-- **Adopted ideas**: adversarial worst-case fixture testing behind a dev-only switcher, edge states (`Empty`, `One`, `Huge`), severity tiers (`Broken`, `Ugly`, `Fragile`), and CSS/JS failure-signature triage.
-- **Local departures**: original prose and examples, `untrusted-data` rule, schema vs UI `maxLength` drift audit, explicit exclusions for `fit-surface` / `deslop-ui` / `review-animations`, and suggesting `prototype` to the user rather than calling it.
-- **Recheck trigger**: re-inspect upstream `emilkowalski/skills` before catalog updates if upstream `break-ui` adds new stress axes, toggle behavior, or failure signatures.
+- **Source**: `emilkowalski/skills` (`https://github.com/emilkowalski/skills`, `break-ui`, commit `64eb3deb9a5f`, MIT, observed `2026-11-27`) and `vercel-labs/ui` (`https://github.com/vercel-labs/ui`, `packages/core/skills/ui-sdk`, commit `e60608700278`, Apache-2.0, observed `2026-12-02`).
+- **Adopted ideas**: adversarial worst-case fixture testing behind a dev-only switcher, edge states (`Empty`, `One`, `Huge`), severity tiers (`Broken`, `Ugly`, `Fragile`), and CSS/JS failure-signature triage (`emilkowalski/skills`), plus revert-to-prove mutation confirmation and jsdom popover verification limits (`vercel-labs/ui`).
+- **Local departures**: original prose and examples, `untrusted-data` rule, schema vs UI `maxLength` drift audit, explicit exclusions for `fit-surface` / `deslop-ui` / `review-animations`, nested grid/overlay interaction stress, and suggesting `prototype` to the user rather than calling it.
+- **Recheck trigger**: re-inspect upstream `emilkowalski/skills` or `vercel-labs/ui` before catalog updates if upstream adds new stress axes, toggle behavior, testing bounds, or failure signatures.

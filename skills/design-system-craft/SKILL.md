@@ -32,7 +32,9 @@ screens in the same content, viewport, and theme.
    choices, handling of states, type use, and one concrete example. Publish a deliberate public
    document if the internal spec contains names or plans a visitor should never see.
 4. **Review use.** Compare a live sample in both themes. Exercise keyboard focus, readable text,
-   320px reflow, reduced motion when present, and one downstream import or download. Use agents
+   320px reflow, reduced motion when present, and one downstream import or download. When shipping a
+   component kit or Tailwind tokens, verify showcase coverage and token lint contracts as listed
+   in [type and export checks](references/checks.md). Use agents
    for independent variants and critique. Keep machine measurements, rendered judgments, and
    licensing evidence distinct. State the supported scope and any untested behavior.
 

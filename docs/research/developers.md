@@ -3,6 +3,15 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Vercel UI SDK and shadcn, December 2, 2026
+
+[Assessment](2026-12-02-vercel-ui-sdk-and-shadcn.md). Original wording and Python/shell implementations only; no upstream text or code copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Vercel Labs UI SDK (`vercel-labs/ui`) | Apache-2.0 repo pin `aba5a0ef85cc`, skill subpath `e60608700278` (2026-12-02); WAI-ARIA `checkPattern`, revert-to-prove fixture discipline, bundled package `llms.txt`/`skills/` routing, per-domain `decisions.md` review ledgers, agent action safety boundaries (`data-agent-confirm`), `data-starting-style`/`data-ending-style` mount-until-exit semantics, and style-layer isolation (`@layer ui-sdk`) | Watchlist subpath drift, stable WebMCP rollout, or `0.1.0-beta.x` graduation to `1.0` |
+| shadcn/ui (`shadcn-ui/ui`) & `@shadcn/lint` (`shadcn-ui/lint`) | MIT skill subpath `4233ed1caded` (`c1ead5c92572`) and MIT lint pin `529de36e1852` (2026-12-02); vendor `Trace`/`CodeBlock`/`MessageScroller` (`base`, `radix`, `aria`), `showcase-coverage.mjs`, and agent-first Tailwind token/primitive lint contract guidance | Vendor skill refresh, `@shadcn/lint` 1.0 release, or new `shadcn` CLI preset/registry schema changes |
+
 [November 26 agent-skills ecosystem survey](2026-11-26-november-ecosystem-survey.md#source-registry):
 `vercel-labs/skills` (`57217cf86ba3`, MIT), `obra/superpowers` (`22f0b463e7a5`, MIT),
 `mattpocock/skills` (`6f7f7831a625`, MIT), `trailofbits/skills` (`149d7b21f406`, CC-BY-SA-4.0,

@@ -57,12 +57,13 @@ All rows below observed **2026-10-05**.
 
 ## 19-26: Components and blocks
 
-All rows below observed **2026-10-05** (item 19 MCP/proxy rechecked **2026-11-06**).
+All rows below observed **2026-10-05** (item 19 MCP/proxy rechecked **2026-11-06**; items 20 and 20b refreshed **2026-12-02**).
 
 | # | Resource | Best use, rights, and material limit |
 |---|---|---|
 | 19 | [21st.dev](https://21st.dev/) | Authorized React component discovery; check individual component licenses separately from proprietary previews/terms (`docs.21st.dev/terms`). See boundary below. |
-| 20 | [shadcn/ui](https://ui.shadcn.com/docs) | Owned, composable React source (`MIT`); verify installed Tailwind/primitive version and third-party registry licenses separately. |
+| 20 | [shadcn/ui](https://ui.shadcn.com/docs) | Owned, composable React source (`MIT`, repo pin `c1ead5c92572`, skill subpath `4233ed1caded`, rechecked 2026-12-02); Base UI default alongside Radix (with React Aria `aria-nova` in `apps/v4` at `c1ead5c92572`), CLI v4 presets and `MessageScroller`/`Trace`/`CodeBlock` chat blocks in `skills/shadcn` (`4233ed1caded`), plus [`@shadcn/lint`](https://github.com/shadcn-ui/lint/tree/529de36e1852) (`MIT`); verify installed Tailwind and third-party registry licenses separately. |
+| 20b | [UI SDK (`vercel-labs/ui`)](https://github.com/vercel-labs/ui/tree/aba5a0ef85cc) | Headless cross-framework UI behaviors and primitives (`Apache-2.0`, observed 2026-12-02 at `0.1.0-beta.23`, `aba5a0ef85cc`) for React, Vue, Svelte, Solid, Angular, and Web Components, plus `@ui-sdk/core/testing` (`checkPattern`) and `@ui-sdk/*/agent` / WebMCP bridge; verify beta stability and `foundation/*` exports (`createSpans`, `createInlineEdit`, `createTreeReorder`, `createVirtualizer`) before adoption. |
 | 21 | [Aceternity UI](https://ui.aceternity.com/) | Selective animated blocks; separates free components from paid team/lifetime blocks; check license and bundle cost. |
 | 22 | [Magic UI](https://magicui.design/) | Bounded effects and marketing blocks; free `MIT` core and commercial Pro (`magicui.design/license`) are separate. |
 | 23 | [Motion Primitives](https://github.com/ibelick/motion-primitives/blob/main/README.md) | Layout continuity details (`MIT` in repo `LICENCE.md`); README labels it beta; inspect source and dependencies. |

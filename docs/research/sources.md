@@ -2,6 +2,10 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-12-02: Vercel UI SDK, shadcn skills, and @shadcn/lint
+
+[Assessment](2026-12-02-vercel-ui-sdk-and-shadcn.md) and [watchlist](upstream-watchlist.json). Added `vercel-labs/ui` (`aba5a0ef85cc` / subpath `e60608700278`, Apache-2.0), `shadcn-ui/ui` (`c1ead5c92572` / subpath `4233ed1caded`, MIT), and `shadcn-ui/lint` (`529de36e1852`, MIT) to the Tier 1-2 watchlist. Refined `deslop-ui` (added `S12` hand-rolled widget role and `S13` custom chat scroll-follow tells plus planted tests), `audit-ai-code` (`T2` reinvented UI primitives), `break-ui` (nested interaction stress and revert-to-prove check), `agent-readiness` (incremental domain `decisions.md` ledgers and `scripts/check_package_docs.py` for bundled `llms.txt` / `skills/` routing), `bounded-generative-ui` (`references/agent-actions.md`), `design-system-craft` (showcase coverage and Tailwind lint links), `ui-motion`, and `web-app-design`. Kept vendor `ui-sdk` and `shadcn` outside the owned catalog, deferred `prove-widget` for a two-stack product pilot, and left behavioral A/B evals via `/harden-skill` unrun.
+
 ## 2026-11-27: Upstream gaps campaign (Rounds 1-3)
 
 [Implementation report](2026-11-27-upstream-gaps-implementation.md) and [watchlist](upstream-watchlist.json). Implemented Priority 3 refinements (Round 1, `97f76ab`), 8 Priority 1 core engineering skills (Round 2, `d1d545c`), and 9 Priority 2 specialist and workflow skills (Round 3), bringing the catalog to 104 skills across `docs/catalog.md`, `docs/workflows.md`, and `packs.json`. Refreshed reviewed pins across 12 inspected watchlist repositories (`google/skills`, `mattpocock/skills`, `cursor/plugins`, `emilkowalski/skills`, `obra/superpowers`, `vercel-labs/skills`, `addyosmani/agent-skills`, `marekkirejczyk/skills`, `trailofbits/skills`, `warpdotdev/common-skills`, `ibelick/ui-skills`, and `jakubkrehel/skills`), preserving strict `ideas-only` clean-room boundaries on `trailofbits/skills` (CC-BY-SA-4.0). Behavioral A/B evaluations via `/harden-skill` remain unrun.

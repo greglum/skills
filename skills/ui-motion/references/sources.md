@@ -1,5 +1,9 @@
 # Sources and adaptation
 
+## December 2, 2026 attribute-driven overlay exit review
+
+Reviewed [`vercel-labs/ui` `ui-sdk` `build-interface.md`](https://github.com/vercel-labs/ui/blob/e60608700278/packages/core/skills/ui-sdk/references/build-interface.md#L94) (`Apache-2.0`, repo pin `aba5a0ef85cc`), observed December 2, 2026. Adopted in original prose the CSS attribute-driven overlay lifecycle concept: keeping exiting popups mounted until exit transitions finish and pairing initial entry (`data-starting-style`) and exit (`data-ending-style`) state attributes with explicit reduced-motion handling, without adopting library-specific stylesheet layers or CSS tokens. Recheck when target overlay primitives or CSS `@starting-style` / transition baselines change.
+
 ## November 25 motion-polish and scanner review
 
 Reviewed [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev/tree/ec4d48f5aa)

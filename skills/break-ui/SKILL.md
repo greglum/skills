@@ -106,7 +106,8 @@ Inspect the worst-case, Empty, One, and Huge states across every applicable cond
 - the component's real embedded container width (a sidebar panel or modal, not only a full
   page), then `320px` mobile width, then the widest supported desktop layout;
 - browser zoom at `200%` (or doubled root font size), where text grows inside fixed tracks;
-- dark mode and RTL (`dir="rtl"` wrapper) when supported by the product.
+- dark mode and RTL (`dir="rtl"` wrapper) when supported by the product;
+- nested interaction boundaries when the surface embeds editable cells inside a grid or overlays inside a dialog or popover: verify arrow and Escape ownership, focus return, and zero mutations on cancel (check top-layer overlays in a real browser, because jsdom stubs popovers).
 
 If browser tooling is available, capture and compare rendered screenshots and DOM measurements
 across Demo and Worst case at each width. If browser tooling is unavailable, inspect CSS,
@@ -127,6 +128,6 @@ Present findings using [the output format](references/output-and-provenance.md#o
 
 Run this step only when invoked with `<component> + fix` (applying fixes outside `Decisions for you`) or after the user replies `fix all` or specifies items such as `fix 1, 3`.
 
-Apply fixes inside the owning component or formatting helper using the repository's existing tokens, primitives, and conventions. Then cycle the toggle through every state (`Demo`, `Worst case`, `Empty`, `One`, `1,000 rows`) at the checked widths to confirm every targeted break is resolved and `Demo` has zero regressions. Keep the worst-case fixture and dev-only toggle in place as a regression check unless the user asks to remove them.
+Apply fixes inside the owning component or formatting helper using the repository's existing tokens, primitives, and conventions. Then cycle the toggle through every state (`Demo`, `Worst case`, `Empty`, `One`, `1,000 rows`) at the checked widths to confirm every targeted break is resolved and `Demo` has zero regressions. For each behavioral fix covered by a test, temporarily revert the fix (or replay the defect in a scratch copy), confirm the test fails, restore the fix, and report caught versus attempted checks. Keep the worst-case fixture and dev-only toggle in place as a regression check unless the user asks to remove them.
 
 See [provenance](references/output-and-provenance.md#provenance) for upstream source notes.

@@ -49,10 +49,10 @@ Keep this pass scoped to changed-code triage. Hand off broad dead-code or whole-
 - **Not this:** Required framework extension points, shared helpers with three or more real callers, or repository-sanctioned boundaries.
 - **Fix:** Inline the concrete call and remove the seam; hand off multi-module layer cleanup to `delete-first`.
 
-### T2: Hand-rolled security and platform primitives
-- **Confirmed when:** The diff introduces custom auth/crypto/token helpers instead of the repo's platform primitive, uses broken or obsolete cryptography (such as unsalted MD5 or SHA-1 for passwords or tokens), omits boundary validation on a new handler, concatenates caller input into a query, renders raw untrusted HTML, stores credentials on auto-serializing models/objects or dumps unredacted objects into logs/tracing spans, or embeds a placeholder/live secret in tracked files.
-- **Not this:** Repository-approved safe standard-library, framework, or middleware primitives already enforced on the caller path, or fields excluded across every generated serialization path.
-- **Fix:** Delegate to the repository's auth, validation, redaction, or parameterized primitive; route architecture-wide threat, cross-repo holder/sink serialization tracing, or SARIF investigation to `security-audit`.
+### T2: Hand-rolled security, platform, and UI behavior primitives
+- **Confirmed when:** The diff introduces custom auth/crypto/token helpers instead of the repo's platform primitive, uses broken or obsolete cryptography (such as unsalted MD5 or SHA-1 for passwords or tokens), omits boundary validation on a new handler, concatenates caller input into a query, renders raw untrusted HTML, stores credentials on auto-serializing models/objects or dumps unredacted objects into logs/tracing spans, embeds a placeholder/live secret in tracked files, or hand-rolls UI behavior primitives (focus traps, overlay dismiss stacks, roving focus, or chat scroll-follow hooks) when an installed UI library's verified docs already ship that behavior.
+- **Not this:** Repository-approved safe standard-library, framework, or middleware primitives already enforced on the caller path, fields excluded across every generated serialization path, or documented limitations and verified workarounds of the installed UI library.
+- **Fix:** Delegate to the repository's auth, validation, redaction, parameterized, or verified UI behavior primitive (citing its docs page when replacing UI plumbing); route architecture-wide threat, cross-repo holder/sink serialization tracing, or SARIF investigation to `security-audit`.
 
 ### T3: State kept that nothing needs
 - **Confirmed when:** The diff duplicates state already held elsewhere (props/server query mirrors, manual in-flight flags beside mutation state, derived state synced via effects, or single-read buffers).

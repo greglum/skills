@@ -207,6 +207,94 @@ class ScannerContractTests(unittest.TestCase):
             self.assertEqual(consistent.returncode, 0, consistent.stdout + consistent.stderr)
             self.assertNotIn("C10 conflicting", consistent.stdout)
 
+    def test_hand_rolled_widget_roles_flag_outside_primitives_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pages = root / "src" / "pages"
+            ui_dir = root / "src" / "components" / "ui"
+            pages.mkdir(parents=True)
+            ui_dir.mkdir(parents=True)
+
+            bad = pages / "Filter.tsx"
+            bad.write_text('<div role="listbox" aria-label="Filters"></div>\n', encoding="utf-8")
+            bad_multi = pages / "Panel.tsx"
+            bad_multi.write_text(
+                '<div\n  className="p-2"\n  onClick={() => close()}\n  role="dialog"\n/>\n',
+                encoding="utf-8",
+            )
+            bad_switch = pages / "Toggle.tsx"
+            bad_switch.write_text('<button type="button" role="switch">Toggle</button>\n', encoding="utf-8")
+            flagged = self.scan(root, bad, bad_multi, bad_switch)
+            self.assertEqual(flagged.returncode, 0, flagged.stdout + flagged.stderr)
+            self.assertIn("S12 hand-rolled ARIA widget role", flagged.stdout)
+            self.assertIn("Filter.tsx:1:", flagged.stdout)
+            self.assertIn("Panel.tsx:1:", flagged.stdout)
+            self.assertIn("Toggle.tsx:1:", flagged.stdout)
+
+            prim = ui_dir / "listbox.tsx"
+            prim.write_text('<div role="listbox">{children}</div>\n', encoding="utf-8")
+            selector = pages / "App.tsx"
+            selector.write_text(
+                "const dlg = target.closest('[role=\"dialog\"]');\n"
+                "export const el = <div data-role=\"dialog\" test-role=\"menu\" />;\n",
+                encoding="utf-8",
+            )
+            clean = self.scan(root, prim, selector)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            self.assertNotIn("S12 hand-rolled", clean.stdout)
+
+    def test_hand_rolled_chat_scroll_follow_flags_only_custom_scroll_hooks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pages = root / "src" / "pages"
+            ui_dir = root / "src" / "components" / "ui"
+            pages.mkdir(parents=True)
+            ui_dir.mkdir(parents=True)
+
+            custom = pages / "ChatTranscript.tsx"
+            custom.write_text(
+                "export const useStickToBottom = () => {\n"
+                "  return null;\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            observer = pages / "ConversationPane.tsx"
+            observer.write_text(
+                "import type { ResizeObserverEntry } from 'lib';\n"
+                "export function ConversationPane(el: HTMLElement) {\n"
+                "  const ro = new ResizeObserver(() => {\n"
+                "    el.scrollTop = el.scrollHeight;\n"
+                "  });\n"
+                "  return ro;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            flagged = self.scan(root, custom, observer)
+            self.assertEqual(flagged.returncode, 0, flagged.stdout + flagged.stderr)
+            self.assertIn("S13 hand-rolled chat scroll-follow", flagged.stdout)
+            self.assertIn("ChatTranscript.tsx:1:", flagged.stdout)
+            self.assertIn("ConversationPane.tsx:3:", flagged.stdout)
+
+            prim = ui_dir / "message-scroller.tsx"
+            prim.write_text(
+                "export function MessageScroller(el: HTMLElement) {\n"
+                "  return new ResizeObserver(() => { el.scrollTop = el.scrollHeight; });\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            clean_chat = pages / "AssistantFeed.tsx"
+            clean_chat.write_text(
+                "import { useStickToBottom } from 'use-stick-to-bottom';\n"
+                "export function AssistantFeed() {\n"
+                "  useStickToBottom();\n"
+                "  return <MessageScroller><MessageScrollerContent /></MessageScroller>;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            clean = self.scan(root, prim, clean_chat)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            self.assertNotIn("S13 hand-rolled", clean.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

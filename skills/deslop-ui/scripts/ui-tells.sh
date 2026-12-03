@@ -93,6 +93,83 @@ run_all() {
   run "C8 chat register" '"[^"]*(Welcome back!|Oops|Awesome|Great job|You.re all set!|Let.s get started!|Hooray|Yay)[^"]*"|>[^<]*![^<]*<' weak "$@"
   run "C1 aspirational headline" '"[^"]*\b(Work smarter|your potential|Take control|All in one place|Built for teams|Made simple|Reimagined?)\b[^"]*"' strong "$@"
   # shellcheck disable=SC2016
+  if role_hits=$(find_sources "$@" | perl -CSD -e '
+    local $/ = "\0";
+    my $status = 0;
+    while (my $file = <STDIN>) {
+      chomp $file;
+      next unless length $file;
+      next if $file =~ /\.(?:css|scss)$/i;
+      next if $file =~ /(?:^|\/)(?:components\/ui|primitives)\//i;
+      my $fh;
+      unless (open $fh, "<:encoding(UTF-8)", $file) {
+        warn "ui-tells: cannot read $file: $!\n";
+        $status = 2;
+        next;
+      }
+      local $/ = undef;
+      my $content = <$fh>;
+      close $fh;
+      next unless defined $content;
+      while ($content =~ /<(?:div|span|ul|ol|nav|section|button)\b(?:[^>"\x27=]|=>|=(?!>)|"[^"]*"|\x27[^\x27]*\x27)*?(?<![A-Za-z0-9_-])role\s*=\s*["\x27](?:listbox|menu|menubar|dialog|alertdialog|tablist|tree|treegrid|toolbar|switch|slider|combobox|radiogroup)["\x27]/g) {
+        my $prefix = substr($content, 0, $-[0]);
+        my $ln = ($prefix =~ tr/\n//) + 1;
+        my $snippet = substr($content, $-[0], $+[0] - $-[0]);
+        $snippet =~ s/\s+/ /g;
+        print "$file:$ln:$snippet\n";
+      }
+    }
+    exit $status;
+  '); then
+    emit_hits "S12 hand-rolled ARIA widget role outside primitives" weak "$role_hits"
+  else
+    echo 'ui-tells: widget role scan failed' >&2
+    return 2
+  fi
+  # shellcheck disable=SC2016
+  if chat_scroll_hits=$(find_sources "$@" | perl -CSD -e '
+    local $/ = "\0";
+    my $status = 0;
+    while (my $file = <STDIN>) {
+      chomp $file;
+      next unless length $file;
+      next if $file =~ /\.(?:css|scss)$/i;
+      next if $file =~ /(?:^|\/)(?:components\/ui|primitives)\//i;
+      my $fh;
+      unless (open $fh, "<:encoding(UTF-8)", $file) {
+        warn "ui-tells: cannot read $file: $!\n";
+        $status = 2;
+        next;
+      }
+      local $/ = undef;
+      my $content = <$fh>;
+      close $fh;
+      next unless defined $content;
+      next unless ($file =~ /chat|message|transcript|assistant|conversation/i || $content =~ /\b(?:Message|Bubble|Transcript|Chat)\b/);
+      my $hit_pos;
+      if ($content =~ /(?:\bfunction\s+useStickToBottom\b|\b(?:const|let)\s+useStickToBottom\b)/) {
+        $hit_pos = $-[0];
+      } elsif ($content =~ /\bResizeObserver\b/) {
+        my $pos = $-[0];
+        if ($content =~ /\bnew\s+ResizeObserver\b/) {
+          $pos = $-[0];
+        }
+        $hit_pos = $pos if ($content =~ /\bscrollHeight\b/ && $content =~ /\bscrollTop\b/);
+      }
+      if (defined $hit_pos) {
+        my $prefix = substr($content, 0, $hit_pos);
+        my $hit_ln = ($prefix =~ tr/\n//) + 1;
+        print "$file:$hit_ln:custom chat scroll-follow hook or ResizeObserver scrollHeight/scrollTop loop\n";
+      }
+    }
+    exit $status;
+  '); then
+    emit_hits "S13 hand-rolled chat scroll-follow" weak "$chat_scroll_hits"
+  else
+    echo 'ui-tells: chat scroll scan failed' >&2
+    return 2
+  fi
+  # shellcheck disable=SC2016
   if inert_hits=$(find_sources "$@" | perl -CSD -e '
     local $/ = "\0";
     my $status = 0;
