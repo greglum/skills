@@ -172,21 +172,23 @@ proposed speech cuts and saved revisions. The [21st.dev reference](skills/web-ap
 records the legacy Magic proxy and hosted request boundary.
 
 The [campaign source notes](skills/motion-film/references/sources.md#reusable-campaigns-november-14-2026)
-credit the review of reusable motion campaigns and parameterized rendering. The
-[motion QA notes](skills/motion-film/references/sources.md#november-25-animation-stack-and-motion-qa),
+credit reusable motion campaigns. The
+[motion QA notes](skills/motion-film/references/sources.md#software-product-film-capture-and-cut-blink-checks-december-6-2026),
 [Blender portability guide](skills/blender-scene/references/portability-and-safety.md#sources-and-recheck-triggers),
-and [motion-polish source note](skills/ui-motion/references/sources.md#november-25-motion-polish-and-scanner-review)
-credit the animation-stack and UI-library reviews behind `check_motion.py`, `blender-scene`,
-`svg-illustration`, `produce-film`, and the `review-animations` and `web-app-design` updates. Scenario MIT notes: [creative-direction](skills/creative-direction/references/sources.md), [video-color-grade](skills/video-color-grade/references/sources.md), [text-overlay](skills/text-overlay/references/sources.md).
+and [motion-performance notes](skills/ui-motion/references/performance.md)
+credit the animation-stack, UI-library, and `ibelick/skills` reviews behind `check_motion.py`
+(cut-blink checks), `blender-scene`, `svg-illustration`, `produce-film`, `review-animations`,
+`ui-motion`, `design-system-craft`, and `web-app-design`. Scenario MIT notes: [creative-direction](skills/creative-direction/references/sources.md), [video-color-grade](skills/video-color-grade/references/sources.md), [text-overlay](skills/text-overlay/references/sources.md).
 
 [Learn Taste](skills/learn-taste/SOURCE.md) credits the correction-to-guidance workflow and
 explains the scope of the adaptation.
 
 The [browser support check](skills/web-app-design/references/design-synthesis.md#browser-support-check)
-credits Modern Web Guidance; the [product illustration guide](skills/web-app-design/references/resource-index.md#product-illustrations-and-staged-demos),
-[UI pattern catalog](skills/deslop-ui/references/catalog.md), and
-[rendered checks](skills/web-app-design/references/rendered-checks.md) record the Stageshow and
-anti-slop refinements.
+credits Modern Web Guidance; [product illustrations](skills/web-app-design/references/resource-index.md#product-illustrations-and-staged-demos),
+[UI pattern catalog](skills/deslop-ui/references/catalog.md),
+[rendered checks](skills/web-app-design/references/rendered-checks.md), and
+[layout-shift sources](skills/fit-surface/references/sources.md#december-6-2026-cold-cache-and-post-interaction-layout-shift-rules) record Stageshow,
+anti-slop, and cold-cache layout-shift refinements.
 
 The [opening questions source note](skills/content-marketing/references/sources.md#opening-questions-november-8-2026)
 credits a reader check for question-led openings and records the limits of the studies.

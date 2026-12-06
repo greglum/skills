@@ -150,6 +150,155 @@ class CheckMotionUnitTests(unittest.TestCase):
             self.assertEqual(payload_d["checks"]["loop_seam"]["status"], "FAIL")
             self.assertTrue(payload_d["checks"]["loop_seam"]["duplicate_endpoints"])
 
+    def test_detect_cut_blinks_distinguishes_clean_cuts_from_transient_blinks(self):
+        yavgs = [
+            30, 30, 30, 30,
+            210, 210, 210, 20, 210, 210, 210,
+            10,
+            40, 40, 40, 235, 235, 40, 40, 40,
+        ]
+        raw = "".join(
+            f"frame:{idx} pts:{idx} pts_time:{idx * 0.1:.1f}\nlavfi.signalstats.YAVG={val}\n"
+            for idx, val in enumerate(yavgs)
+        )
+        samples = check_motion.parse_signalstats_yavg(raw)
+        self.assertEqual(len(samples), len(yavgs))
+        blinks = check_motion.detect_cut_blinks(samples, threshold=20.0, max_blink_frames=2)
+        self.assertEqual(len(blinks), 3)
+        self.assertEqual((blinks[0]["start_frame"], blinks[0]["frame_count"], blinks[0]["kind"]), (7, 1, "dark_dip"))
+        self.assertEqual((blinks[1]["start_frame"], blinks[1]["frame_count"], blinks[1]["kind"]), (11, 1, "dark_dip"))
+        self.assertEqual((blinks[2]["start_frame"], blinks[2]["end_frame"], blinks[2]["frame_count"], blinks[2]["kind"]), (15, 16, 2, "bright_flash"))
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for live cut-blink check")
+    def test_live_ffmpeg_catches_cut_blink_and_passes_clean_hard_cut(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clean_cut = Path(tmp) / "clean_cut.mp4"
+            blink_cut = Path(tmp) / "blink_cut.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=0x202020:s=64x64:d=0.5:r=10",
+                    "-f", "lavfi", "-i", "color=c=0xd0d0d0:s=64x64:d=0.5:r=10",
+                    "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]",
+                    "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(clean_cut),
+                ],
+                check=True,
+            )
+            res_clean = subprocess.run(
+                [sys.executable, str(SCRIPT), str(clean_cut), "--skip-freezes", "--check-cut-blinks"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_clean.returncode, 0, res_clean.stdout + res_clean.stderr)
+            self.assertEqual(json.loads(res_clean.stdout)["checks"]["cut_blinks"]["status"], "PASS")
+
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=0x505050:s=64x64:d=0.5:r=10",
+                    "-f", "lavfi", "-i", "color=c=0x000000:s=64x64:d=0.1:r=10",
+                    "-f", "lavfi", "-i", "color=c=0xd0d0d0:s=64x64:d=0.5:r=10",
+                    "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0[v]",
+                    "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(blink_cut),
+                ],
+                check=True,
+            )
+            res_blink = subprocess.run(
+                [sys.executable, str(SCRIPT), str(blink_cut), "--skip-freezes", "--check-cut-blinks"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_blink.returncode, 1, res_blink.stdout + res_blink.stderr)
+            payload_b = json.loads(res_blink.stdout)
+            self.assertEqual(payload_b["checks"]["cut_blinks"]["status"], "FAIL")
+            self.assertEqual(payload_b["checks"]["cut_blinks"]["blinks"][0]["kind"], "dark_dip")
+
+    def test_cut_blink_edge_cases_and_cli_validation(self):
+        neg_nopts = (
+            "frame:0 pts:-2 pts_time:-0.2\nlavfi.signalstats.YAVG=100\n"
+            "frame:1 pts:NOPTS pts_time:NOPTS\nlavfi.signalstats.YAVG=10\n"
+            "frame:2 pts:2 pts_time:0.2\nlavfi.signalstats.YAVG=100\n"
+        )
+        parsed = check_motion.parse_signalstats_yavg(neg_nopts)
+        self.assertEqual(len(parsed), 3)
+        self.assertEqual(parsed[0]["time"], -0.2)
+        self.assertIsNone(parsed[1]["time"])
+        blinks_neg = check_motion.detect_cut_blinks(parsed)
+        self.assertEqual(len(blinks_neg), 1)
+        self.assertEqual(blinks_neg[0]["kind"], "dark_dip")
+
+        spaced = [{"frame": i, "time": i * 0.1, "yavg": v} for i, v in enumerate([100, 10, 100, 10, 100])]
+        blinks_spaced = check_motion.detect_cut_blinks(spaced)
+        self.assertEqual([(b["start_frame"], b["kind"]) for b in blinks_spaced], [(1, "dark_dip"), (3, "dark_dip")])
+
+        asym_a = [{"frame": i, "time": i * 0.1, "yavg": v} for i, v in enumerate([100, 10, 45, 100])]
+        asym_b = [{"frame": i, "time": i * 0.1, "yavg": v} for i, v in enumerate([100, 45, 10, 100])]
+        res_a = check_motion.detect_cut_blinks(asym_a)
+        res_b = check_motion.detect_cut_blinks(asym_b)
+        self.assertEqual((len(res_a), res_a[0]["frame_count"]), (1, 2))
+        self.assertEqual((len(res_b), res_b[0]["frame_count"]), (1, 2))
+
+        three_frame_shot = [{"frame": i, "time": i * 0.1, "yavg": v} for i, v in enumerate([100, 10, 10, 10, 100])]
+        self.assertEqual(check_motion.detect_cut_blinks(three_frame_shot, max_blink_frames=2), [])
+
+        for bad_args in (
+            ["--skip-freezes", "--check-cut-blinks", "--blink-threshold", "0"],
+            ["--skip-freezes", "--check-cut-blinks", "--blink-threshold", "nan"],
+            ["--skip-freezes", "--check-cut-blinks", "--blink-threshold", "inf"],
+            ["--skip-freezes", "--check-cut-blinks", "--blink-max-frames", "0"],
+            ["--min-freeze", "nan"],
+        ):
+            res = subprocess.run(
+                [sys.executable, str(SCRIPT), str(SCRIPT), *bad_args],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 2, bad_args)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for live 10-bit and short-clip checks")
+    def test_live_ffmpeg_10bit_normalization_and_short_clip_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ten_bit = Path(tmp) / "ten_bit.mp4"
+            short_clip = Path(tmp) / "short.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=0x505050:s=64x64:d=0.4:r=10",
+                    "-f", "lavfi", "-i", "color=c=0x585858:s=64x64:d=0.1:r=10",
+                    "-f", "lavfi", "-i", "color=c=0x505050:s=64x64:d=0.4:r=10",
+                    "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0,format=yuv420p10le[v]",
+                    "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p10le", str(ten_bit),
+                ],
+                check=True,
+            )
+            res_10 = subprocess.run(
+                [sys.executable, str(SCRIPT), str(ten_bit), "--skip-freezes", "--check-cut-blinks"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_10.returncode, 0, res_10.stdout + res_10.stderr)
+
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=0x505050:s=64x64:d=0.2:r=10",
+                    "-frames:v", "2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(short_clip),
+                ],
+                check=True,
+            )
+            res_short = subprocess.run(
+                [sys.executable, str(SCRIPT), str(short_clip), "--skip-freezes", "--check-cut-blinks"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_short.returncode, 2, res_short.stdout + res_short.stderr)
+            self.assertEqual(json.loads(res_short.stdout)["checks"]["cut_blinks"]["status"], "UNAVAILABLE")
+
 
 if __name__ == "__main__":
     unittest.main()

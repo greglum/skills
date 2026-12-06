@@ -68,7 +68,7 @@ class WatchlistValidationTests(unittest.TestCase):
         combined, files = module.load_watchlist_bundle(module.DEFAULT_WATCHLIST)
         self.assertEqual(module.validate_bundle(files), [])
         self.assertEqual(len(files), 2)
-        self.assertEqual(len(combined["repos"]), 66)
+        self.assertEqual(len(combined["repos"]), 70)
         for file_path, _ in files:
             self.assertLess(file_path.stat().st_size, 16000)
         names = {r["repo"] for r in combined["repos"]}

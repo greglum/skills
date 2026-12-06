@@ -40,6 +40,13 @@ or implementation mode.
      does not reach Motion's JS-driven inline styles. Verify `<MotionConfig reducedMotion="user">`
      plus an explicit `useReducedMotion()` branch whenever `filter` or custom JS properties are
      animated.
+   - **Blur, scroll drivers, and View Transitions:** Keep animated `blur()` small (`<= 8px`,
+     short one-shot effects only) and avoid continuous animation of large `backdrop-filter`
+     surfaces. Prefer CSS Scroll/View Timelines (`animation-timeline: view()`) or
+     `IntersectionObserver` visibility pausing over JS `scroll` event polling (`scrollY`/`scrollTop`).
+     Reserve View Transitions for navigation-level swaps rather than rapid, interruptible UI
+     controls where cancellation and retargeting matter, and treat element size changes as
+     potentially layout-triggering.
 3. **Preserve meaning when reducing cost.** Scaling changes the visual size of children,
    not document flow. It cannot replace an expanding panel when siblings must move.
    Opacity alone leaves invisible controls available to interaction; preserve the owning
@@ -61,5 +68,8 @@ or implementation mode.
 For attribution and browser/library references, see [sources](sources.md). Runtime `will-change`,
 `LazyMotion`, and reduced-motion JS boundary notes also draw on original synthesis from Jakub Krehel's
 [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
-(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026). Recheck if
-Motion runtime APIs or browser compositor behavior changes.
+(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026); blur ceiling,
+scroll-timeline, and View Transitions interruption boundaries draw on Julien Thibeaut's
+[`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
+`fixing-motion-performance` (`aa3806d98178`, MIT, observed December 6, 2026). Recheck if Motion
+runtime APIs or browser compositor behavior changes.

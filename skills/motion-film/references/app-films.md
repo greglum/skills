@@ -40,6 +40,12 @@ owner. Reuse the current brief and storyboard rather than making parallel record
   parsing, including dates represented as strings.
 - Demonstrate editing in a local copy, visibly marked as an unsaved preview when it could be
   mistaken for a real change. Keep saved records intact; the film does not submit mutations.
+- When capturing scrolling web pages for a product film, scroll once through the target height
+  first so lazy images and reveal transitions settle, and hide only fixed or sticky bars under
+  about 30% of viewport height (hiding taller sticky blocks deletes pinned content bands). Seek
+  embedded screen-recording textures deterministically to frame time rather than letting playback
+  free-run, and keep camera motion gliding through hard cuts instead of easing to zero before a
+  cut.
 
 Reference imagery can guide composition and hierarchy. Moving evidence with source timestamps
 is needed to support claims about pacing, easing, or sound timing. Apply only the mechanisms

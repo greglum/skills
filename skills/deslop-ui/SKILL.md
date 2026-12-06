@@ -47,8 +47,11 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    inspect its existing identity and implementation before judging.
 3. **Mechanical pass.** Run `scripts/ui-tells.sh PATHS` over the source and keep the output as
    the before list. If unavailable or failed, continue manual source review and report that
-   status. Verify every hit against the design owner, content, and user task; record justified
-   brand choices and false positives separately from confirmed defects.
+   status. Treat scanner hits and repeated literals as candidates, not findings: trace each
+   candidate through the audited surface's actual render, import, and style path to confirm the
+   governing rule or token reaches that surface, and re-open cited design owners before reporting
+   to falsify false positives and preserve documented exceptions. Separate single-correction
+   defects from ambiguous choices that need an owner decision.
 4. **Rendered pass.** Open every cell of the matrix and read it against
    [references/catalog.md](references/catalog.md), three layers in order: visual, structural,
    conceptual. For each finding record file:line, the evidence (a screenshot path, a measured

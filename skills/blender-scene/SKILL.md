@@ -100,7 +100,12 @@ Done when imported assets are normalized, grounded, non-intersecting, and licens
 ## 5. Light, render, and inspect at delivery size
 
 - Establish base ambient light (HDRI or sky) first, then key/fill/rim or practical lights; fix
-  light power before compensating with exposure.
+  light power before compensating with exposure. When rendering software or UI screens on a 3D
+  device, shade the display as emissive (not diffuse-lit) with subtle grazing Fresnel reflection,
+  use a color-preserving view transform (such as Khronos PBR Neutral or linear-to-knee rolloff)
+  rather than a high-contrast filmic S-curve that washes out light-grey UI on white, keep
+  bloom/glow near zero on light UIs, and set camera pitch to `atan(tan(tilt) * cos(yaw))` to keep
+  a tilted laptop lid's vertical edges parallel without keystoning.
 - For headless execution, keep Blender's strict argument order:
   `blender -b --factory-startup [existing.blend] -P script.py -- [script args]` (opening a
   `.blend` after `-P` runs the script against the empty startup scene).

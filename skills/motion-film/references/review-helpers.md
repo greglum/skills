@@ -95,10 +95,10 @@ copied from the output being inspected. Exit 0 is `PASS`, 1 is `FAIL`, 2 is `UNA
 
 ```sh
 python3 <motion-film>/scripts/check_motion.py film.mp4 \
-  --min-freeze 0.5 --allow-hold 4.0:5.5 --check-loop-seam --check-audio-peak --max-true-peak -1.0
+  --min-freeze 0.5 --allow-hold 4.0:5.5 --check-loop-seam --check-cut-blinks --check-audio-peak --max-true-peak -1.0
 ```
 
-[`check_motion.py`](../scripts/check_motion.py) uses installed `ffmpeg` to catch three defects
+[`check_motion.py`](../scripts/check_motion.py) uses installed `ffmpeg` to catch four defects
 that still frames and container probes miss. Exit 0 is `PASS`, 1 is `FAIL`, 2 is `UNAVAILABLE`.
 
 - **Unplanned freezes:** runs `freezedetect` across the primary video stream and fails on any
@@ -107,6 +107,10 @@ that still frames and container probes miss. Exit 0 is `PASS`, 1 is `FAIL`, 2 is
   last frame and fails if they are identical or within `--loop-max-mean-delta` (default `2.0`
   mean RGB channel delta, catching lossy-encoded frame-N loop stutter). Larger difference still
   needs visual velocity/pose review across the seam.
+- **Cut-frame blinks (`--check-cut-blinks`):** reads per-frame luma (`signalstats` `YAVG`) and
+  flags 1 to `--blink-max-frames` (default `2`) transient dips or flashes exceeding both
+  neighboring frames by `--blink-threshold` (default `20.0`), catching unready frames around hard
+  cuts without flagging clean brightness step-changes.
 - **Post-encode audio true peak (`--check-audio-peak`):** runs `ebur128=peak=true` on the
   final encoded file and fails when true peak exceeds `--max-true-peak` (default `-1.0` dBTP),
   catching AAC intersample peak clipping introduced after mixing.

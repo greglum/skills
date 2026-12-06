@@ -148,3 +148,14 @@ Adapted from MIT-licensed `scenario-labs/skills` (`v0.63.0`, commit `3c4d18cd0be
 - `scripts/check_dynamism.py` translates `scenario-kinetic-film` `dyn.py` and `holds.py` into pure Python stdlib + `ffmpeg` (adding `--allow-hold` exemptions without OpenCV/NumPy).
 - `assets/loop-template.html`, `scripts/render_loop.mjs`, and `references/seamless-loops.md` adapt `scenario-motion-loops`, adding explicit macOS Google Chrome rejection (Chromium issue 577651758) and standalone `--qa` BT.709 / duplicate-frame / seam regression tests.
 - `scripts/probe_export.py` adds `--require-bt709` and `--color-range` metadata enforcement.
+
+## Software product-film capture and cut-blink checks (December 6, 2026)
+
+Original implementation and synthesis informed by Julien Thibeaut's MIT-licensed
+[`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
+`filming-software` (`aa3806d98178`, observed December 6, 2026; no upstream prose or code copied):
+- `scripts/check_motion.py` (`--check-cut-blinks`) adds pure-Python `ffmpeg signalstats` transient
+  1-2 frame luma blink detection that ignores clean hard-cut brightness steps.
+- `references/app-films.md` and `references/render-review.md` add pre-scroll capture settling,
+  sticky-bar height filtering (<30% viewport), deterministic recording-texture seeking, and
+  gliding camera motion across hard cuts. Recheck if FFmpeg `signalstats` metadata output changes.

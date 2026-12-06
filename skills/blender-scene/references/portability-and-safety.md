@@ -84,6 +84,10 @@ Original synthesis observed November 25, 2026. No upstream code or prose copied:
   headless `blender -b --factory-startup -P` costume workflow and clearance checks.
 - Blender official CLI documentation (headless `-b`, `--factory-startup`, left-to-right option
   evaluation).
+- Julien Thibeaut's MIT-licensed `ibelick/skills` (`aa3806d98178`, observed 2026-12-06,
+  `photographing-software`), corroborated by Khronos PBR Neutral tone-mapping docs: emissive
+  display shading with Fresnel reflection, neutral/linear-to-knee tone mapping over filmic
+  S-curves for UI legibility, low bloom on light UIs, and keystone-free tilted-lid camera pitch.
 
 Recheck on Blender major releases (5.x/6.x), `mcp-for-blender` protocol/telemetry changes, or
 engine importer preset changes (Unity/Unreal/Godot/Roblox).

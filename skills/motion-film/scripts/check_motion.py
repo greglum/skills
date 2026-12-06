@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an encoded local film for unintended freezes, loop-seam duplication, and post-encode audio true peak.
+"""Check an encoded local film for unintended freezes, loop-seam duplication, cut-frame blinks, and post-encode audio true peak.
 
 Uses installed ffmpeg/ffprobe without modifying media.
 Exit 0: PASS, 1: FAIL, 2: invalid invocation or UNAVAILABLE.
@@ -15,6 +15,13 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
+
+SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from cut_blinks import detect_cut_blinks, parse_signalstats_yavg, run_cut_blinks
 
 FREEZE_START_RE = re.compile(r"freeze_start:\s*([0-9]+(?:\.[0-9]+)?)")
 FREEZE_END_RE = re.compile(r"freeze_end:\s*([0-9]+(?:\.[0-9]+)?)")
@@ -333,15 +340,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--loop-max-mean-delta", type=float, default=2.0, help="mean RGB delta threshold treating lossy endpoints as duplicate (default 2.0)")
     parser.add_argument("--check-audio-peak", action="store_true", help="measure post-encode integrated loudness and true peak via ebur128")
     parser.add_argument("--max-true-peak", type=float, default=-1.0, help="maximum allowed true peak in dBTP (default -1.0)")
+    parser.add_argument("--check-cut-blinks", action="store_true", help="detect 1-2 frame transient luma dips or flashes via signalstats")
+    parser.add_argument("--blink-threshold", type=float, default=20.0, help="minimum YAVG excursion beyond both neighbors to flag a blink (default 20.0)")
+    parser.add_argument("--blink-max-frames", type=int, default=2, help="maximum consecutive frames treated as a transient blink (default 2)")
     args = parser.parse_args(argv)
 
     try:
         if not NOISE_RE.fullmatch(args.noise):
             raise ValueError(f"invalid --noise value {args.noise!r}; expected number with optional dB suffix")
-        if args.min_freeze <= 0:
-            raise ValueError("--min-freeze must be positive")
-        if args.loop_max_mean_delta < 0:
-            raise ValueError("--loop-max-mean-delta must be non-negative")
+        if not math.isfinite(args.min_freeze) or args.min_freeze <= 0:
+            raise ValueError("--min-freeze must be a finite positive number")
+        if not math.isfinite(args.loop_max_mean_delta) or args.loop_max_mean_delta < 0:
+            raise ValueError("--loop-max-mean-delta must be finite and non-negative")
+        if not math.isfinite(args.max_true_peak):
+            raise ValueError("--max-true-peak must be finite")
+        if not math.isfinite(args.blink_threshold) or args.blink_threshold <= 0:
+            raise ValueError("--blink-threshold must be a finite positive number")
+        if args.blink_max_frames < 1:
+            raise ValueError("--blink-max-frames must be at least 1")
         allowed_holds = parse_hold_windows(args.allow_hold)
         media = args.media.resolve(strict=True)
         if not media.is_file():
@@ -359,6 +375,12 @@ def main(argv: list[str] | None = None) -> int:
         checks["loop_seam"] = run_loop_seam(media, max_mean_delta=args.loop_max_mean_delta)
     if args.check_audio_peak:
         checks["audio_peak"] = run_audio_peak(media, args.max_true_peak)
+    if args.check_cut_blinks:
+        checks["cut_blinks"] = run_cut_blinks(
+            media,
+            threshold=args.blink_threshold,
+            max_blink_frames=args.blink_max_frames,
+        )
 
     if not checks:
         print(json.dumps({"status": "UNAVAILABLE", "error": "no checks selected"}, indent=2))
@@ -368,7 +390,7 @@ def main(argv: list[str] | None = None) -> int:
     overall = "FAIL" if "FAIL" in statuses else ("UNAVAILABLE" if "UNAVAILABLE" in statuses else "PASS")
     report = {
         "status": overall,
-        "scope": "automated motion, seam, and post-encode audio checks; does not replace human playback review",
+        "scope": "automated motion, cut-blink, seam, and post-encode audio checks; does not replace human playback review",
         "media": str(media),
         "checks": checks,
     }

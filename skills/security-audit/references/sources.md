@@ -74,3 +74,12 @@ text copied: auditing agentic CI workflows where untrusted PR or issue inputs re
 coding agent with secrets or write permissions, and checking fail-open defaults when required
 environment variables or config keys are absent with an independent refutation pass. Recheck
 when CI agent runners or workflow threat models change.
+
+Reviewed December 6, 2026. Inspected Julien Thibeaut's MIT-licensed
+[`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
+`session-reels` (`serve.ts`, `redact.ts`, `review.ts`, `test/security.mjs`, pin `aa3806d98178`).
+Original prose only; no upstream text or code copied: private localhost UI server checks
+(strict `Host` header against DNS rebinding, `Sec-Fetch-Site` + custom header on mutations,
+one-time CLI launch ticket over reusable command-line secrets), pre-truncation secret redaction
+after ReDoS input caps, and content-addressed human review gates for unredacted media/exports.
+Recheck if browser Fetch Metadata or local-server threat models change.

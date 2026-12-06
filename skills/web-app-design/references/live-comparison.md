@@ -23,6 +23,15 @@ This fallback is self-contained and does not require another installed bundle.
    the production build exposes neither the variants nor the comparison controls. Preserve
    the prototype until its recovery value is settled; implementing or publishing a preferred
    variant still follows the task's authority and production gates.
+6. When building a pan-and-zoom comparison canvas, wrap production components without modifying
+   their source, styles, or portal roots: keep portals in their native roots at screen-space
+   size, keep active camera coordinates outside framework state (at most one transform write per
+   animation frame) so pan/zoom never rerenders previews, apply `overscroll-behavior-x: none` on
+   the document viewport and canvas boundary (restored on teardown) to block horizontal history
+   swipes without `pushState` traps, route nested scroll areas before canvas panning, register
+   `@font-face` in the main document `<head>` when mounting Shadow DOM previews, and persist
+   only versioned, bounded camera or position metadata keyed by stable source IDs (never code,
+   secrets, or user drafts).
 
 Done when the question has an evidence-backed answer or an explicit unresolved observation,
 with repeatable replay and no production exposure. This is a procedural recipe, not a
@@ -30,8 +39,12 @@ bundled live-app generator or proof of skill effectiveness.
 
 ## Provenance
 
-Original synthesis, observed November 4, 2026. Compared with [Emil Kowalski's prototype](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/prototype/SKILL.md)
-(MIT, copyright 2026 Emil Kowalski) and the available prototype skill's project-native UI
-workflow. No picker code copied. Departure: no global arrow listeners, unbounded URL index,
-mandatory variant count or production experimental route. Recheck on changes to the target
-router, state owner, build gating or replay lifecycle; app/browser evidence remains task-specific.
+Original synthesis, observed November 4, 2026 (pan/zoom canvas contracts added December 6, 2026).
+Compared with [Emil Kowalski's prototype](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/prototype/SKILL.md)
+(MIT, copyright 2026 Emil Kowalski), Julien Thibeaut's [`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
+`create-canvas` and `component-canvas` (`aa3806d98178`, MIT, observed December 6, 2026;
+corroborated by MDN `overscroll-behavior-x` and W3C CSS Scoping `@font-face` Shadow DOM notes),
+and the available prototype skill's project-native UI workflow. No picker or canvas code copied.
+Departure: no global arrow listeners, unbounded URL index, mandatory variant count or production
+experimental route. Recheck on changes to the target router, state owner, build gating or replay
+lifecycle; app/browser evidence remains task-specific.

@@ -19,8 +19,18 @@ source is a lead until it renders.
   against its container's right edge less padding.
 - Vertical fit: the surface's height against the height budget, and each bounded region's
   `scrollHeight` against `clientHeight`.
-- Stability: record the position of content below a search box or result list, type several
-  characters, let a refetch land, and measure again. Any movement is a finding.
+- Stability: test both load-time and post-interaction layout shifts with cache disabled on a
+  throttled connection (Slow 4G) at mobile and desktop widths, not only on warm localhost. Record
+  positions below dynamic controls (search boxes, result lists, validation messages, `"Copied!"`
+  label swaps, growing numeric counters, late banners), exercise the interaction, and re-measure
+  after refetch or response settlement. Fix the cause so final geometry is known beforehand
+  (intrinsic image/SVG dimensions or `aspect-ratio`, metric-matched `@font-face` fallback
+  overrides, sized skeletons/avatars, `tabular-nums`, keeping previous data during refetches);
+  never mask a shift by hiding the page until loaded or fading moving content. Because the Layout
+  Instability API misses CSS transforms, shifts inside cross-origin iframes, off-screen growth,
+  and continuous-scroll timing nuances around `hadRecentInput`, pair API measurements with visual
+  playback review and emit selector-only locators (never untrusted page text) in agent-read shift
+  reports.
 - Clipped text: compare the element's `scrollWidth` with its `clientWidth`, then confirm the
   full value is reachable by pointer and by keyboard.
 

@@ -44,6 +44,13 @@ identity or distinctive combinations:
 - Inspect actual bytes and repository history rather than trusting renamed files.
 - Replace copied copy, metrics, imagery, or signature combinations with this product's real
   material; cosmetic recoloring never resolves a copied layout or asset.
+- When studying a reference page, keep any saved reference screenshot in one dedicated reference
+  slot and gitignore it (`source.*`) so third-party imagery is never committed or cropped into
+  shipped components. Separate CSS `@keyframes` actually bound to rendered elements from unused
+  stylesheet rules, note when `<canvas>`, `<video>`, or `<iframe>` covers the first screen (DOM
+  style extraction cannot read painted pixels inside them), state layout rules as proportions and
+  relations rather than source pixel coordinates, and validate extracted rules by building one
+  new element the reference does not contain.
 
 For a redesign of an existing surface, inventory existing links, headings, form fields, and
 handlers before editing and verify none were dropped afterward unless explicitly cut in scope.
@@ -173,22 +180,30 @@ Preserve existing semantic names and aliases. Keep local exceptions scoped; repo
 with governing guidance instead of silently turning the implementation into the rule.
 
 With only a public URL, label the document a reconstructed draft. Exact values need computed
-styles or loaded CSS connected to rendered elements; screenshots establish appearance.
-Scope observations to inspected pages, viewports and states. Do not infer private token
-names, component ownership or rationale. If rendering is unavailable, report that limit and
-leave unsupported values out.
+styles or loaded CSS connected to rendered elements; screenshots establish appearance. Require
+observation, measurement or cross-sample recurrence, and concrete implementation consequence
+before writing any URL-mode claim or token. Scope observations to inspected pages, viewports and
+states. Do not infer private token names, component ownership or rationale. If rendering is
+unavailable, report that limit and leave unsupported values out.
 
 Finish with a document diff that preserves accepted decisions, source-linked evidence for
 new rules, and the project's existing documentation checks. Run an installed schema/export
-validator only when that format is already the project's contract. Check lint findings
-separately from export success: an exporter can emit output despite source errors, and a
-successful lint exit can leave warnings. Review the actual token changes and unresolved
-findings; unchanged finding counts do not prove that accepted values were preserved.
-Export success does not establish source validity, visual fidelity or design intent.
+validator only when that format is already the project's contract (for example checking
+`npx @google/design.md spec` before encoding alternate themes versus a documentation-only
+`## Themes` fallback). Keep flat export-safe token keys (`^[a-zA-Z0-9][a-zA-Z0-9-]*$`) and
+schema-shaped typography mappings (`fontFamily`, `fontSize`, `lineHeight`, `fontWeight`,
+`letterSpacing`) rather than scalar entries or arbitrary source nesting. Check lint findings
+separately from export success and confirm every populated frontmatter category actually emits
+its expected output tokens (an exporter can exit 0 while silently dropping a malformed category).
+Review the actual token changes and unresolved findings; unchanged finding counts do not prove
+that accepted values were preserved. Export success does not establish source validity, visual
+fidelity or design intent.
 
-Provenance: original synthesis after reviewing ibelick's
-[create-design-md](https://github.com/ibelick/ui-skills/blob/59193a75432e5f41c6980f53b9e6a7bd56919947/skills/create-design-md/SKILL.md),
-MIT, observed October 25, 2026. No upstream text, schema or implementation is bundled.
+Provenance: original synthesis after reviewing Julien Thibeaut's MIT-licensed `ibelick/skills`
+([`create-design-md`](https://github.com/ibelick/skills/blob/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/create-design-md/SKILL.md)
+and [`extract-taste`](https://github.com/ibelick/skills/blob/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste/SKILL.md),
+pin `aa3806d98178`, observed December 6, 2026; superseded earlier `ibelick/ui-skills` pin
+`59193a75432e` from October 25, 2026). No upstream text, schema or implementation is bundled.
 Recheck when the project's documentation contract or selected source changes.
 
 ## Applying a design contract

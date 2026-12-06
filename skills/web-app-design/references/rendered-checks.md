@@ -40,13 +40,18 @@ kind of surface needs beyond a tidy screenshot.
 - **Matching a supplied image.** When the task is to match an image or mockup, measure it
   first, then record reference value, rendered value, delta, and pass, fix, or uncertain for
   each feature.
+- **Metadata and share cards.** On public or shareable pages, verify one metadata owner per
+  route (no duplicate title, description, canonical, or robots tags), agreement between canonical
+  URL and `og:url`, absolute Open Graph/Twitter image URLs, `noindex` on staging or preview
+  deployments where intended, valid `html[lang]`, and JSON-LD strictly matching rendered content.
 - **Performance.** Measure relevant performance when the change affects it, including any
   costly effect; a screenshot or use of transform/opacity does not prove smoothness or speed.
 
-Source notes observed **2026-11-25** and **2026-11-27**: narrow-viewport emulation guidance
+Source notes observed **2026-11-25**, **2026-11-27**, and **2026-12-06**: narrow-viewport emulation guidance
 verified against Chromium DevTools Protocol `Emulation.setDeviceMetricsOverride` and Playwright
 viewport documentation; form recovery cycle and visual-evidence receipt verification
 (`scripts/verify_visual_evidence.py`, original stdlib Python) informed by UIZZE's `anti-ui-slop`
 v1.4.0 (`uizze-visual-verification.md` and `verify-visual-evidence.mjs`, Apache-2.0); muted/tertiary
-and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT). Recheck
-when target browser automation behavior changes.
+and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT);
+public metadata and share-card checks informed by `ibelick/skills` `fixing-metadata` (`aa3806d98178`,
+MIT, observed December 6, 2026). Recheck when target browser automation behavior changes.

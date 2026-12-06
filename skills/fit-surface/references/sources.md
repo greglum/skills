@@ -65,3 +65,12 @@ and `empty-region`) to `scripts/collect-surface.mjs` and unit tests in `scripts/
 after reviewing [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/d1a2bb41d927)
 (`d1a2bb41d927` / `v2.5.4` notes, MIT, observed 2026-11-25 to 2026-11-27). Original
 implementation only; excludes positioned overlays, unreferenced unloaded fonts, and small decorative blocks. Recheck when DOM coverage contracts change.
+
+## December 6, 2026 cold-cache and post-interaction layout-shift rules
+
+Extended `references/measuring.md` (`Stability`) after reviewing Emil Kowalski's
+[`fix-layout-shift`](https://github.com/emilkowalski/skills/tree/f2a50de0df80/skills/fix-layout-shift)
+(`f2a50de0df80`, MIT, Copyright 2026 Emil Kowalski, observed December 6, 2026), corroborated by
+MDN and web.dev Layout Instability API (`LayoutShift`, `hadRecentInput`, cross-origin iframe, and
+compositor `transform` boundaries). Original prose only; no upstream `shifts.cjs` runner or
+catalog prose copied. Recheck when browser LayoutShift API or network throttling behavior changes.

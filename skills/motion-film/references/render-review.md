@@ -41,8 +41,9 @@ Bundled CLI helper commands (`contact_sheet.py`, `compare_frames.py`, `pair_even
      for typing, inspect focus, character progression, blur, and populated field.
 5. Measure motion and watch normal playback end to end for a new film (or the changed sequence
    and neighbors for an update). Run `check_motion.py` (or `ffmpeg -vf freezedetect`) on the
-   encoded draft so unintended frozen graphics cannot pass still-only inspection, and check
-   `--check-loop-seam` on loops and `--check-audio-peak` after final AAC encoding. Check holds,
+   encoded draft so unintended frozen graphics cannot pass still-only inspection, pass
+   `--check-cut-blinks` on multi-shot edits to catch 1-2 frame unready blinks around hard cuts,
+   and check `--check-loop-seam` on loops and `--check-audio-peak` after final AAC encoding. Check holds,
    pacing, transitions, and player controls; verify changed flashes against the flash rule in
    `SKILL.md`. Flag stretches with no new element against the stillness limit in
    `references/timing.md`, weighing stillness leads against intended reading holds before adding
