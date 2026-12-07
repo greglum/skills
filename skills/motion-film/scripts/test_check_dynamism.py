@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -17,7 +18,9 @@ import check_dynamism
 class CheckDynamismTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which("ffmpeg"):
-            self.fail("ffmpeg is required")
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg is required")
+            self.skipTest("ffmpeg not on PATH")
         self.tmp_ctx = tempfile.TemporaryDirectory(prefix="dyn_test_")
         self.tmp = Path(self.tmp_ctx.name)
 

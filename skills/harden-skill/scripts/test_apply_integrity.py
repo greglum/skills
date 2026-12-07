@@ -227,10 +227,14 @@ class ApplyIntegrityTests(CandidateTrees, unittest.TestCase):
 
             def replace_parent_and_fail(path: object, *args: object, **kwargs: object) -> None:
                 if os.fspath(path) == "obsolete.txt":
-                    (t2 / "sub" / "SKILL.md").unlink()
-                    (t2 / "sub").rmdir()
-                    (t2 / "sub").mkdir()
-                    (t2 / "sub" / "SKILL.md").write_text("candidate\n", encoding="utf-8")
+                    fresh = t2 / "sub-fresh"
+                    old = t2 / "sub-old"
+                    fresh.mkdir()
+                    (fresh / "SKILL.md").write_text("candidate\n", encoding="utf-8")
+                    (t2 / "sub").rename(old)
+                    fresh.rename(t2 / "sub")
+                    (old / "SKILL.md").unlink()
+                    old.rmdir()
                     raise OSError("abort delete")
                 orig_unlink(path, *args, **kwargs)
 

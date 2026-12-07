@@ -3,7 +3,7 @@
 
 Exit 0: the trace is valid, or a 1-minimal failing trace was written.
 Exit 1: the original trace passed the check.
-Exit 2: schema, CLI, or timeout error.
+Exit 2: schema, CLI, unexpected check exit, or timeout error.
 The check command is an argv list. `{trace}` becomes the candidate path and
 `UI_TRACE_PATH` is set to that path. The check runs without a shell.
 """
