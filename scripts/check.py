@@ -432,6 +432,7 @@ def main() -> int:
             mt = _h["skill_frontmatter"].markdown_transition
             errors += _cr.check_catalog_modes(REPO, explicit_skills, codex_only, mt)
             errors += _cr.check_workflows_placement(REPO, catalog, explicit_skills, mt)
+        errors += _cr.check_claude_marketplace(REPO, catalog, codex_only)
     for e in errors:
         print(e)
     print(f"{len(skills)} skills checked, {len(errors)} errors")

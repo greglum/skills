@@ -5,6 +5,7 @@ Loaded by scripts/check.py via its verified O_NOFOLLOW helper loader.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from pathlib import Path
@@ -298,6 +299,91 @@ def check_workflows_placement(
                 f"{path}:{explicit_listed[name]}: automatic skill '{name}' should not be in "
                 f"the 'Explicit request' table"
             )
+    return errors
+
+
+def check_claude_marketplace(
+    root: Path,
+    catalog: set[str],
+    codex_only: set[str],
+) -> list[str]:
+    """Verify .claude-plugin/marketplace.json matches packs.json minus codex_only skills."""
+    plugin_dir = root / ".claude-plugin"
+    if not os.path.lexists(plugin_dir):
+        return []
+    if plugin_dir.is_symlink():
+        return [f"{plugin_dir}: marketplace directory must not be a symbolic link"]
+    path = plugin_dir / "marketplace.json"
+    if not os.path.lexists(path):
+        return []
+    if path.is_symlink():
+        return [f"{path}: marketplace manifest must not be a symbolic link"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        return [f"{path}: invalid JSON: {error}"]
+    if not isinstance(data, dict):
+        return [f"{path}: top-level JSON must be an object"]
+    errors: list[str] = []
+    if not isinstance(data.get("name"), str) or not data["name"].strip():
+        errors.append(f"{path}: missing non-empty 'name'")
+    owner = data.get("owner")
+    if not isinstance(owner, dict) or not isinstance(owner.get("name"), str) or not owner["name"].strip():
+        errors.append(f"{path}: missing non-empty 'owner.name'")
+    plugins = data.get("plugins")
+    if not isinstance(plugins, list) or not plugins:
+        return errors + [f"{path}: 'plugins' must be a non-empty list"]
+    packs_path = root / "packs.json"
+    expected_packs: dict[str, set[str]] = {}
+    if packs_path.is_file() and not packs_path.is_symlink():
+        try:
+            packs_raw = json.loads(packs_path.read_text(encoding="utf-8")).get("packs", {})
+            if isinstance(packs_raw, dict):
+                for pname, slist in packs_raw.items():
+                    if isinstance(pname, str) and isinstance(slist, list):
+                        expected_packs[pname] = {s for s in slist if isinstance(s, str) and s not in codex_only}
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            pass
+    seen_plugins: set[str] = set()
+    for idx, plugin in enumerate(plugins, 1):
+        if not isinstance(plugin, dict):
+            errors.append(f"{path}: plugins[{idx}] must be an object")
+            continue
+        pname = plugin.get("name")
+        if not isinstance(pname, str) or not pname.strip():
+            errors.append(f"{path}: plugins[{idx}] missing non-empty 'name'")
+            continue
+        if pname in seen_plugins:
+            errors.append(f"{path}: duplicate plugin '{pname}'")
+            continue
+        seen_plugins.add(pname)
+        if plugin.get("source") != "./" or plugin.get("strict") is not False:
+            errors.append(f"{path}: plugin '{pname}' must set source='./' and strict=false")
+        if not isinstance(plugin.get("description"), str) or not plugin["description"].strip():
+            errors.append(f"{path}: plugin '{pname}' missing non-empty 'description'")
+        raw_skills = plugin.get("skills")
+        if not isinstance(raw_skills, list) or not raw_skills:
+            errors.append(f"{path}: plugin '{pname}' must list non-empty 'skills'")
+            continue
+        plugin_skills: set[str] = set()
+        for item in raw_skills:
+            if not isinstance(item, str) or not item.startswith("./skills/") or "/" in item[len("./skills/") :]:
+                errors.append(f"{path}: plugin '{pname}' invalid skill path '{item}'")
+                continue
+            sname = item[len("./skills/") :]
+            if sname in plugin_skills:
+                errors.append(f"{path}: plugin '{pname}' duplicates skill '{sname}'")
+            elif sname not in catalog:
+                errors.append(f"{path}: plugin '{pname}' references unknown skill '{sname}'")
+            elif sname in codex_only:
+                errors.append(f"{path}: plugin '{pname}' must not include Codex-only skill '{sname}'")
+            plugin_skills.add(sname)
+        if pname in expected_packs and plugin_skills != expected_packs[pname]:
+            missing = sorted(expected_packs[pname] - plugin_skills)
+            extra = sorted(plugin_skills - expected_packs[pname])
+            errors.append(f"{path}: plugin '{pname}' drifted from packs.json (missing={missing}, extra={extra})")
+    for pname in sorted(set(expected_packs) - seen_plugins):
+        errors.append(f"{path}: missing plugin for pack '{pname}'")
     return errors
 
 
