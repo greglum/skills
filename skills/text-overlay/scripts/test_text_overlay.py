@@ -51,6 +51,13 @@ def _probe_live_browser() -> tuple[str | None, str]:
 
 
 class TextOverlayPureTests(unittest.TestCase):
+    def test_help_runs_in_isolated_python(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            result = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / "render_overlay.py"), "--help"],
+                                    cwd=cwd, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--payload", result.stdout)
+
     def test_strict_mustache_escaping_sections_and_missing_var(self):
         tpl = "<h1>{{title}}</h1><div>{{{raw}}}</div><ul>{{#items}}<li>{{name}}</li>{{/items}}</ul>{{^items}}<p>none</p>{{/items}}"
         out = template_strict.render_strict(
@@ -132,7 +139,7 @@ class TextOverlayPureTests(unittest.TestCase):
 
     def test_ffmpeg_composite_and_dimension_guard(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-            self.fail("ffmpeg and ffprobe are required")
+            self.skipTest("ffmpeg and ffprobe are required")
         with tempfile.TemporaryDirectory(prefix="overlay_ff_") as tmp:
             t = Path(tmp)
             base_mp4 = t / "base.mp4"

@@ -10,7 +10,11 @@ gets an equal share of the budget and its own threshold.
 """
 import argparse
 import math
+from pathlib import Path
 import sys
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from telemetry_core import (common_arguments, emit, events_from_scores, params_from, require,
                             score_table, session_summary)

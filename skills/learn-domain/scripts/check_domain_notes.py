@@ -290,8 +290,12 @@ class Checker:
 
 
 def main(argv):
-    if not argv or argv[0] in ("-h", "--help"):
-        raise InputError("usage: check_domain_notes.py FILE.md [FILE.md ...]")
+    usage = "usage: check_domain_notes.py FILE.md [FILE.md ...]"
+    if not argv:
+        raise InputError(usage)
+    if argv[0] in ("-h", "--help"):
+        print(usage)
+        return 0
     checker, parsed = Checker(), []
     for arg in argv:
         try:

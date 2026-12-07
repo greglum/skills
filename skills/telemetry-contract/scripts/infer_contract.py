@@ -6,9 +6,13 @@ Exit 0: draft written to stdout. Exit 2: invalid input.
 import argparse
 import json
 import math
+from pathlib import Path
 import re
 import statistics
 import sys
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_contract import (MISSING, TIME_SCALE, InputError, family, load_csv, norm_unit, parse_time,
                             rate, require, rounded, short)

@@ -61,13 +61,30 @@ def build_clean_fixture(root: Path) -> Path:
 class ReconciliationCheckerTests(unittest.TestCase):
     def run_cli(self, manifest_path: Path, *extra_args: str):
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), str(manifest_path), *extra_args],
+            [sys.executable, '-B', '-I', str(SCRIPT), str(manifest_path), *extra_args],
             text=True, capture_output=True, check=False,
         )
         self.assertNotIn(SECRET, result.stdout)
         self.assertNotIn(SECRET, result.stderr)
         payload = json.loads(result.stdout) if result.stdout.strip() else None
         return result, payload
+
+    def test_rejects_malformed_jsonl_and_duplicate_json_keys_without_leaks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest_path = build_clean_fixture(root)
+            extract = root / 'extracts/src_items.jsonl'
+            records = {
+                'malformed JSON': f'{{"key": "{SECRET}",\n',
+                'duplicate JSON key': f'{{"key": 1, "key": "{SECRET}", "payload": {{}}}}\n',
+            }
+            for case, record in records.items():
+                with self.subTest(case=case):
+                    extract.write_text(record, encoding='utf-8')
+                    result, report = self.run_cli(manifest_path)
+                    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                    self.assertIsNone(report)
+                    self.assertIn('invalid extract JSON record', result.stderr)
 
     def test_clean_manifest_passes_and_emits_no_raw_values(self):
         with tempfile.TemporaryDirectory() as tmp:

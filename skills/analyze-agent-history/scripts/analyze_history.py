@@ -5,9 +5,14 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
+from pathlib import Path
 import re
 import sys
 import time
+
+if __name__ == "__main__":
+    _SCRIPT_DIR = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, _SCRIPT_DIR)
 
 from session_records import discover, native_messages, read_export
 

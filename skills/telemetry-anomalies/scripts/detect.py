@@ -9,6 +9,9 @@ import json
 import sys
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from telemetry_core import (InputError, check_params, check_thresholds, common_arguments, emit, events_from_scores,
                             given_scoring_options, params_from, require, score_table, session_summary)
 

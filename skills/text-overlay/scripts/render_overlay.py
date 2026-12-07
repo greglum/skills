@@ -19,6 +19,9 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from png_meta import PAYLOAD_TEXT_CHUNK_KEYWORD, embed_payload, extract_payload
 from template_strict import MissingVariableError, render_strict, variables_to_dict
 

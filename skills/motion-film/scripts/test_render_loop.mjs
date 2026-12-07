@@ -19,7 +19,7 @@ function runQa(filePath, extra = []) {
   return spawnSync("node", [RENDER_LOOP, "--qa", filePath, ...extra], { encoding: "utf8" });
 }
 
-test("render_loop rejects Chrome channel and catches untagged color, duplicate seam frames, and seam jumps", () => {
+test("render_loop rejects Chrome channel", () => {
   const chromeRes = spawnSync(
     "node",
     [RENDER_LOOP, TEMPLATE_HTML, "--check", "--channel", "chrome"],
@@ -27,7 +27,15 @@ test("render_loop rejects Chrome channel and catches untagged color, duplicate s
   );
   assert.notEqual(chromeRes.status, 0);
   assert.match(chromeRes.stderr, /577651758|Refusing --channel chrome/i);
+});
 
+test("render_loop catches untagged color, duplicate seam frames, and seam jumps", (t) => {
+  for (const tool of ["ffmpeg", "ffprobe"]) {
+    if (spawnSync(tool, ["-version"]).error?.code === "ENOENT") {
+      t.skip(`${tool} is required`);
+      return;
+    }
+  }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "render-loop-test-"));
   try {
     const clean = path.join(tmp, "clean_bt709.mp4");

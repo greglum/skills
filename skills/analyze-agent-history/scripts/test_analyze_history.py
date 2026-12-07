@@ -13,7 +13,7 @@ FIXTURES = Path(__file__).with_name('fixtures')
 
 class HistoryCliTests(unittest.TestCase):
     def invoke(self, *paths):
-        result = subprocess.run([sys.executable, '-B', str(SCRIPT), *map(str, paths)],
+        result = subprocess.run([sys.executable, '-B', '-I', str(SCRIPT), *map(str, paths)],
                                 text=True, capture_output=True, check=False)
         self.assertEqual(result.stderr, '')
         return result, json.loads(result.stdout)
@@ -149,7 +149,7 @@ class HistoryCliTests(unittest.TestCase):
             ]
             for argv in cases:
                 with self.subTest(argv=len(argv)):
-                    result = subprocess.run([sys.executable, '-B', str(SCRIPT), *argv],
+                    result = subprocess.run([sys.executable, '-B', '-I', str(SCRIPT), *argv],
                                             text=True, capture_output=True, check=False)
                     self.assertEqual(result.returncode, 1)
                     self.assertEqual(result.stdout, '')
@@ -161,7 +161,7 @@ class HistoryCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             plain = Path(directory) / 'plain'
             plain.mkdir()
-            result = subprocess.run([sys.executable, '-B', str(SCRIPT), '--repo', str(plain), '--days', '1'],
+            result = subprocess.run([sys.executable, '-B', '-I', str(SCRIPT), '--repo', str(plain), '--days', '1'],
                                     text=True, capture_output=True, check=False)
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stdout, '')

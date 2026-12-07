@@ -37,9 +37,15 @@ class CampaignTests(unittest.TestCase):
         input_path = self.root / "input.json"
         input_path.write_text(raw if raw is not None else json.dumps(plan if plan is not None else self.plan))
         out = self.root / output
-        result = subprocess.run([sys.executable, str(SCRIPT), str(input_path), "--out", str(out)],
+        result = subprocess.run([sys.executable, "-B", "-I", str(SCRIPT), str(input_path), "--out", str(out)],
                                 capture_output=True, text=True)
         return result, out
+
+    def test_help_runs_in_isolated_python(self):
+        result = subprocess.run([sys.executable, "-B", "-I", str(SCRIPT), "--help"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("usage:", result.stdout)
 
     def test_complete_path_preserves_counts_cohorts_links_and_raw_evidence(self):
         self.plan["items"][0]["destination_url"] = "https://example.com/workflow?filter=a&utm_source=old#demo"

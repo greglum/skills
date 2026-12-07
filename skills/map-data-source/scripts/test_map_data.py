@@ -17,7 +17,7 @@ TOOL = SCRIPTS / "map_data.py"
 
 
 def run(*args, env=None):
-    process = subprocess.run([sys.executable, "-B", str(TOOL), *map(str, args)], capture_output=True, text=True,
+    process = subprocess.run([sys.executable, "-B", "-I", str(TOOL), *map(str, args)], capture_output=True, text=True,
                              env=env)
     return process.returncode, json.loads(process.stdout), process.stdout
 
@@ -35,6 +35,12 @@ class MapDataTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
+
+    def test_help_runs_in_isolated_python(self):
+        result = subprocess.run([sys.executable, "-B", "-I", str(TOOL), "--help"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("check-claims", result.stdout)
 
     def copy_shop(self):
         target = self.root / "shop"

@@ -12,7 +12,7 @@ CONTRACT = json.loads((ASSETS / "contract.json").read_text())
 
 
 def run(script, *args):
-    process = subprocess.run([sys.executable, "-B", str(SCRIPTS / script), *map(str, args)],
+    process = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / script), *map(str, args)],
                              capture_output=True, text=True)
     return process.returncode, json.loads(process.stdout or process.stderr)
 
@@ -91,6 +91,13 @@ class CheckTests(unittest.TestCase):
 
 
 class InferTests(unittest.TestCase):
+    def test_help_runs_in_isolated_python(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            result = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / "infer_contract.py"), "--help"],
+                                    cwd=cwd, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("usage:", result.stdout)
+
     def test_infer_drafts_without_units_and_check_rejects_the_draft(self):
         code, draft = run("infer_contract.py", ASSETS / "faulty.csv", "--sensor-time", "t_sensor",
                           "--ingest-time", "t_ingest")

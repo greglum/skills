@@ -16,7 +16,7 @@ CHANNELS = "oil_temp_c,fuel_pressure_kpa,speed_kph"
 
 
 def run(script, *args):
-    process = subprocess.run([sys.executable, "-B", str(SCRIPTS / script), *map(str, args)],
+    process = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / script), *map(str, args)],
                              capture_output=True, text=True)
     return process.returncode, json.loads(process.stdout or process.stderr or "{}")
 
@@ -30,6 +30,14 @@ class TelemetryTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
+
+    def test_help_runs_in_isolated_python(self):
+        for script in ("calibrate.py", "detect.py", "score.py"):
+            with self.subTest(script=script):
+                result = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / script), "--help"],
+                                        cwd=self.root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout)
 
     def detect(self, path=SESSION, *extra):
         code, report = run("detect.py", path, "--channels", CHANNELS, "--merge-gap", 0.5, *extra)

@@ -6,6 +6,7 @@ import json
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,13 +18,13 @@ import wildcard
 class WildcardSamplerTests(unittest.TestCase):
     def test_seed_determinism_text_and_json(self):
         first = subprocess.run(
-            [sys.executable, "-B", str(SCRIPTS / "wildcard.py"), "--count", "4", "--seed", "20261127", "--json"],
+            [sys.executable, "-B", "-I", str(SCRIPTS / "wildcard.py"), "--count", "4", "--seed", "20261127", "--json"],
             capture_output=True,
             text=True,
             check=True,
         )
         second = subprocess.run(
-            [sys.executable, "-B", str(SCRIPTS / "wildcard.py"), "--count", "4", "--seed", "20261127", "--json"],
+            [sys.executable, "-B", "-I", str(SCRIPTS / "wildcard.py"), "--count", "4", "--seed", "20261127", "--json"],
             capture_output=True,
             text=True,
             check=True,
@@ -52,6 +53,17 @@ class WildcardSamplerTests(unittest.TestCase):
                 self.assertNotIn(card["cluster"], excluded)
         with self.assertRaises(ValueError):
             wildcard.draw(8, ["domain", "strategy"], random.Random(0), exclude_clusters=excluded)
+
+    def test_cli_rejects_count_over_capacity_after_cluster_exclusions(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            result = subprocess.run(
+                [sys.executable, "-B", "-I", str(SCRIPTS / "wildcard.py"), "--count", "8",
+                 "--facets", "domain,strategy", "--exclude-clusters", "deep-nature,built,craft", "--json"],
+                cwd=cwd, capture_output=True, text=True,
+            )
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("count 8 exceeds available values for facet 'domain' (7)", result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_invalid_inputs_raise_or_exit_nonzero(self):
         for bad_count in (0, 11):

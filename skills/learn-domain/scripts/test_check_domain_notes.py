@@ -11,7 +11,7 @@ CLEAN = sorted(ASSETS.glob("clean-*.md"))
 
 
 def run(*paths):
-    process = subprocess.run([sys.executable, "-B", str(SCRIPTS / "check_domain_notes.py"), *map(str, paths)],
+    process = subprocess.run([sys.executable, "-B", "-I", str(SCRIPTS / "check_domain_notes.py"), *map(str, paths)],
                              capture_output=True, text=True)
     return process.returncode, json.loads(process.stdout or process.stderr)
 
@@ -38,6 +38,20 @@ def checks(report):
 
 
 class DomainNotesTests(unittest.TestCase):
+    def test_help_exits_zero_and_empty_arguments_exit_two(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            for flag in ("-h", "--help"):
+                with self.subTest(flag=flag):
+                    result = subprocess.run(
+                        [sys.executable, "-B", "-I", str(SCRIPTS / "check_domain_notes.py"), flag],
+                        cwd=cwd, capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("usage: check_domain_notes.py", result.stdout)
+        code, result = run()
+        self.assertEqual(code, 2)
+        self.assertIn("usage: check_domain_notes.py", result["error"])
+
     def test_clean_set_passes(self):
         code, report = run(*CLEAN)
         self.assertEqual(code, 0, report["findings"])
