@@ -198,8 +198,8 @@ A trace is a JSON list. Each item is an object:
 ```
 
 ```bash
-python3 -I <skill-dir>/scripts/shrink_trace.py --validate trace.json
-python3 -I <skill-dir>/scripts/shrink_trace.py --trace trace.json --timeout 30 --output shrunk.json --markdown repro.md --check-cmd python3 -B -I -c "<replay>" {trace}
+python3 -B -I <skill-dir>/scripts/shrink_trace.py --validate trace.json
+python3 -B -I <skill-dir>/scripts/shrink_trace.py --trace trace.json --timeout 30 --output shrunk.json --markdown repro.md --check-cmd python3 -B -I -c "<replay>" {trace}
 ```
 
 Pass `--check-cmd` last; all following tokens are forwarded verbatim as the

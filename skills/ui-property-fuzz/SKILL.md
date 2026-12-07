@@ -98,12 +98,12 @@ Each JSON step is an object with a non-empty `action` string and optional `targe
 `value`, `url`, and `meta`. The reference has the schema and the oracle patterns.
 
 Before pasting a trace or attaching JSON or Markdown repro artifacts to a pull request,
-redact secrets, session tokens, cookies, and private URLs across every field (`target`,
-`value`, `url`, and nested `meta`), because `shrink_trace.py` renders all step fields and
-embeds the full JSON payload in the Markdown repro. Keep any unredacted local copy out
-of shared reports. Re-run the check on the sanitized JSON copy before claiming that the
-shareable artifact still reproduces; if redaction changes replay behavior, state that
-explicitly.
+redact secrets, session tokens, cookies, and private URLs across every field (`action`,
+`target`, `value`, `url`, and nested `meta`), keeping non-secret step text intact,
+because `shrink_trace.py` renders all step fields and embeds the full JSON payload in
+the Markdown repro. Keep any unredacted local copy out of shared reports. Re-run the
+check on the sanitized JSON copy before claiming that the shareable artifact still
+reproduces; if redaction changes replay behavior, state that explicitly.
 
 Validate, then shrink. Resolve `<skill-dir>` from this file and pass absolute
 paths. Timeout is seconds per candidate replay, and `--check-cmd` must be the
@@ -128,13 +128,15 @@ oracle.
 
 Exit codes:
 
-- `0`: a 1-minimal failing trace was written
+- `0`: `--validate` schema holds, or shrink mode wrote a 1-minimal failing trace
 - `1`: the original trace did not fail, so there is no bug to hand off
 - `2`: the trace, the CLI, or a candidate replay was invalid or timed out
 
 Done when exit `0` leaves JSON that still fails, every one-step deletion
 passes, the Markdown lists the remaining steps in order, and any shareable copy
-has all fields redacted (or exit `1` confirmed no violation to hand off).
+has secrets, tokens, cookies, and private URLs redacted across `action`,
+`target`, `value`, `url`, and nested `meta` (or exit `1` confirmed no violation
+to hand off).
 
 ## 5. Hand off
 
@@ -146,8 +148,9 @@ Leave these in the notes:
 - Check command and its exit code on the final trace (when a failure occurred)
 - Unrun items: no browser, no Bombadil, or a timeout
 
-Stop. The next session uses `diagnosing-bugs` on that repro. `tdd` writes the
-regression test after the cause is known and a test is wanted.
+Stop. For a failing repro, the next session uses `diagnosing-bugs` on that repro,
+and `tdd` writes the regression test after the cause is known and a test is wanted.
+On a zero-violation result, stop with that result.
 
 ## Provenance
 
