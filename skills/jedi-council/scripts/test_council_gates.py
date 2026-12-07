@@ -169,6 +169,97 @@ class TestCouncilGateIsolation(unittest.TestCase):
         self.assertEqual(res["verdict_status"], "RECHECK_FATAL_OBJECTION")
         self.assertFalse(res["execute_ready_actions"])
 
+    def test_scoped_co_proposer_dispute_overlapping_verb_isolation_and_mixed_v1_fail_closed(self) -> None:
+        dispute_s1 = {
+            "schema_version": 2,
+            "question": "Dispute propagation",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "rollout", [_act("e", "edit", "docs/README.md"), _act("d", "deploy", "site:prod")]),
+                _prop("seat-2", "openai", "o", "rollout", [_act("x", "edit", "docs/README.md"), _act("b", "deploy", "site:production")]),
+                _prop("seat-3", "google", "g", "alt", [_act("r", "read", "repo:a")]),
+            ],
+        }
+        db = ct.prepare_stage2(dispute_s1, seed=3)
+        by_adv = {m["advisor_id"]: lbl for lbl, m in db["key_map"].items()}
+        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
+        dres = ct.tally_stage2(
+            db,
+            [
+                {"reviewer_id": "seat-1", "ranking": [l1, l3, l2]},
+                {"reviewer_id": "seat-2", "ranking": [l1, l2, l3]},
+                {"reviewer_id": "seat-3", "ranking": [l1, l2, l3], "door_disputes": [{"label": l2, "action_id": "b", "reason": "Prod deploy"}]},
+            ],
+        )
+        self.assertTrue(dres["leading_one_way_flags"])
+        self.assertEqual(dres["verdict_status"], "PROCEED_PARTIAL")
+        self.assertEqual([r["action_id"] for r in dres["tier1_execute_now"]], ["e"])
+        self.assertEqual([r["action_id"] for r in dres["tier2_require_approval"]], ["d"])
+
+        verb_s1 = {
+            "schema_version": 2,
+            "question": "Overlapping verb isolation",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "fix", [_act("app", "edit", "src/app.py"), _act("stg", "deploy", "site:staging")]),
+                _prop("seat-2", "openai", "o", "fix", [
+                    _act("app", "edit", "src/app.py"),
+                    _act("tf", "edit", "infra/prod.tf", "one_way"),
+                    _act("prd", "deploy", "site:prod", "one_way"),
+                ], door="mixed"),
+                _prop("seat-3", "google", "g", "alt", [_act("r", "read", "repo:a")]),
+            ],
+        }
+        vb = ct.prepare_stage2(verb_s1, seed=6)
+        v_adv = {m["advisor_id"]: lbl for lbl, m in vb["key_map"].items()}
+        vl1, vl2, vl3 = v_adv["seat-1"], v_adv["seat-2"], v_adv["seat-3"]
+        vres = ct.tally_stage2(
+            vb,
+            [
+                {"reviewer_id": "seat-1", "ranking": [vl1, vl3, vl2]},
+                {"reviewer_id": "seat-2", "ranking": [vl1, vl2, vl3]},
+                {"reviewer_id": "seat-3", "ranking": [vl1, vl2, vl3], "fatal_objections": [{"label": vl2, "action_id": "tf", "reason": "Infra risk"}]},
+            ],
+        )
+        self.assertEqual(vres["verdict_status"], "PROCEED_UNANIMOUS")
+        self.assertEqual([r["action_id"] for r in vres["tier1_execute_now"]], ["app", "stg"])
+
+        v1_mix_oneway = {
+            "schema_version": 1,
+            "question": "Mixed v1 co-proposer",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "same", [_act("a1", "deploy", "site:prod")]),
+                {
+                    "advisor_id": "seat-2", "provider": "openai", "model": "o", "option_id": "same",
+                    "summary": "Same.", "steps": ["Deploy"], "evidence": ["x:1"],
+                    "risks": [{"severity": "low", "detail": "Low"}], "door_type": "one_way", "confidence": "low", "flip_condition": "none",
+                },
+                _prop("seat-3", "google", "g", "other", [_act("r", "read", "repo:a")]),
+            ],
+        }
+        b1 = ct.prepare_stage2(v1_mix_oneway, seed=7)
+        b1_adv = {m["advisor_id"]: lbl for lbl, m in b1["key_map"].items()}
+        bl1, bl2, bl3 = b1_adv["seat-1"], b1_adv["seat-2"], b1_adv["seat-3"]
+        r1 = ct.tally_stage2(b1, [
+            {"reviewer_id": "seat-1", "ranking": [bl1, bl3, bl2]},
+            {"reviewer_id": "seat-2", "ranking": [bl1, bl2, bl3]},
+            {"reviewer_id": "seat-3", "ranking": [bl1, bl2, bl3]},
+        ])
+        self.assertEqual(r1["verdict_status"], "ESCALATE_ONE_WAY_DOOR")
+        self.assertEqual(r1["tier1_execute_now"], [])
+
+        v1_mix_fatal = json.loads(json.dumps(v1_mix_oneway))
+        v1_mix_fatal["proposals"][1]["door_type"] = "two_way"
+        v1_mix_fatal["proposals"][1]["risks"] = [{"severity": "fatal", "detail": "Drops state"}]
+        b2 = ct.prepare_stage2(v1_mix_fatal, seed=7)
+        b2_adv = {m["advisor_id"]: lbl for lbl, m in b2["key_map"].items()}
+        fl1, fl2, fl3 = b2_adv["seat-1"], b2_adv["seat-2"], b2_adv["seat-3"]
+        r2 = ct.tally_stage2(b2, [
+            {"reviewer_id": "seat-1", "ranking": [fl1, fl3, fl2]},
+            {"reviewer_id": "seat-2", "ranking": [fl1, fl2, fl3]},
+            {"reviewer_id": "seat-3", "ranking": [fl1, fl2, fl3]},
+        ])
+        self.assertEqual(r2["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertEqual(r2["tier1_execute_now"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

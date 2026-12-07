@@ -225,6 +225,7 @@ def tally_stage2(
             "source": "dispute",
             "reason": d["reason"],
             "action_id": d.get("action_id", ""),
+            **action_op_target(key_map[d["label"]], d.get("action_id", "")),
         }
         for d in door_disputes
     ]

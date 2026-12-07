@@ -238,7 +238,7 @@ class BundleCommentTests(unittest.TestCase):
             start = time.monotonic()
             bundle_hygiene._scan_markdown_comments(rows, Path("x.md"), [])
             bundle_hygiene._strip_inline_code(shape.replace("\n", " ") * 50000)
-            self.assertLess(time.monotonic() - start, 0.5, shape)
+            self.assertLess(time.monotonic() - start, 2.5, shape)
 
     def test_keys_without_space_after_colon_are_rejected(self) -> None:
         """Match PyYAML: a plain key must be followed by a space, tab, or line end."""

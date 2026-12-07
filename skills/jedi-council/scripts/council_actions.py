@@ -146,6 +146,50 @@ def action_op_target(target_meta: dict[str, Any], action_id: str) -> dict[str, s
     return {}
 
 
+def _targets_alias(left: str, right: str) -> bool:
+    a = left.strip().lower().split("@", 1)[0]
+    b = right.strip().lower().split("@", 1)[0]
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    sep_a = ":" if ":" in a else ("/" if "/" in a else "")
+    sep_b = ":" if ":" in b else ("/" if "/" in b else "")
+    if sep_a != sep_b:
+        return False
+    if sep_a:
+        pa, la = a.rsplit(sep_a, 1)
+        pb, lb = b.rsplit(sep_b, 1)
+        if pa != pb:
+            return False
+    else:
+        la, lb = a, b
+    short, long = (la, lb) if len(la) <= len(lb) else (lb, la)
+    return len(short) >= 3 and long.startswith(short)
+
+
+def matching_action_ids(
+    actions: list[dict[str, Any]],
+    op: str,
+    target: str,
+    foreign_actions: list[dict[str, Any]] | None = None,
+) -> list[str]:
+    """Match a foreign action onto target proposal actions by exact pair or unambiguous target alias."""
+    if not op:
+        return []
+    exact = [act["id"] for act in actions if act["operation"] == op and act["target"] == target]
+    if exact:
+        return exact
+    foreign_pairs = {(act["operation"], act["target"]) for act in (foreign_actions or [])}
+    return [
+        act["id"]
+        for act in actions
+        if act["operation"] == op
+        and (op, act["target"]) not in foreign_pairs
+        and _targets_alias(act["target"], target)
+    ]
+
+
 def validate_authority(payload: Any) -> dict[str, Any]:
     """Validate parent-supplied execution mode and exact non-wildcard Tier 2 target grants."""
     if payload is None:
@@ -211,25 +255,16 @@ def _collect_action_gates(
     actions = leading_meta["actions"]
     leader_sig = canonical_action_signature(actions)
     action_ids = {act["id"] for act in actions}
-    ids_by_pair: dict[tuple[str, str], list[str]] = {}
-    ids_by_op: dict[str, list[str]] = {}
-    for act in actions:
-        ids_by_pair.setdefault((act["operation"], act["target"]), []).append(act["id"])
-        ids_by_op.setdefault(act["operation"], []).append(act["id"])
 
     def _match_foreign_action_ids(entry: dict[str, str], lbl: str, aid: str) -> list[str]:
         op = entry.get("operation", "")
         target = entry.get("target", "")
+        foreign_actions = key_map[lbl].get("actions") if (key_map is not None and lbl in key_map) else None
         if (not op or not target) and key_map is not None and lbl in key_map:
             resolved = action_op_target(key_map[lbl], aid)
             op = op or resolved.get("operation", "")
             target = target or resolved.get("target", "")
-        if not op:
-            return []
-        pair = (op, target)
-        if pair in ids_by_pair:
-            return ids_by_pair[pair]
-        return ids_by_op.get(op, [])
+        return matching_action_ids(actions, op, target, foreign_actions=foreign_actions)
 
     def _same_plan_as_leader(lbl: str) -> bool:
         if lbl == leading_label:
@@ -237,10 +272,8 @@ def _collect_action_gates(
         if key_map is None or lbl not in key_map:
             return False
         other_actions = key_map[lbl].get("actions", [])
-        if not actions and not other_actions:
-            return True
         if not actions or not other_actions:
-            return False
+            return True
         return canonical_action_signature(other_actions) == leader_sig
 
     unscoped_fatal = False

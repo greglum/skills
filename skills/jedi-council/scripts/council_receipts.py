@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from council_actions import action_op_target, canonical_action_signature, exact_action_signature, validate_actions
+from council_actions import (
+    action_op_target,
+    canonical_action_signature,
+    exact_action_signature,
+    matching_action_ids,
+    validate_actions,
+)
 from council_io import CouncilInputError, normalize_provider_family, require_non_empty_str
 from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
 
@@ -160,20 +166,29 @@ def filter_candidate_entries(
     candidate_actions = [act for c in candidate_set for act in key_map[c].get("actions", [])]
     if not candidate_actions:
         return [e for e in entries if e["label"] in candidate_set or e["option_id"] in candidate_options]
-    pairs = {(act["operation"], act["target"]) for act in candidate_actions}
-    ops = {act["operation"] for act in candidate_actions}
 
     def _matches(entry: dict[str, str]) -> bool:
         if entry["label"] in candidate_set:
             return True
         if entry["option_id"] not in candidate_options:
             return False
-        if entry.get("action_id"):
+        foreign_meta = key_map[entry["label"]]
+        foreign_actions = foreign_meta.get("actions", [])
+        aid = entry.get("action_id", "")
+        if aid:
             op = entry.get("operation", "")
-            return (op, entry.get("target", "")) in pairs or op in ops
-        foreign_actions = key_map[entry["label"]].get("actions", [])
+            target = entry.get("target", "")
+            if not op or not target:
+                resolved = action_op_target(foreign_meta, aid)
+                op = op or resolved.get("operation", "")
+                target = target or resolved.get("target", "")
+            return any(
+                matching_action_ids(key_map[c].get("actions", []), op, target, foreign_actions)
+                for c in candidate_set
+                if key_map[c]["option_id"] == entry["option_id"]
+            )
         if not foreign_actions:
-            return False
+            return True
         foreign_sig = canonical_action_signature(foreign_actions)
         return any(
             key_map[c]["option_id"] == entry["option_id"]
