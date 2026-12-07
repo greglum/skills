@@ -13,7 +13,7 @@ _SCRIPT_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPT_DIR not in sys.path:
     sys.path.insert(0, _SCRIPT_DIR)
 
-from council_actions import classify_actions, validate_authority
+from council_actions import action_op_target, classify_actions, validate_authority
 from council_io import (
     CouncilInputError,
     normalize_provider_family,
@@ -23,6 +23,7 @@ from council_io import (
 )
 from council_prepare import prepare_stage2
 from council_receipts import (
+    filter_candidate_entries,
     format_markdown_receipt,
     optional_action_id,
     validate_bundle_fatal_risks,
@@ -100,6 +101,7 @@ def tally_stage2(
                 target_lbl = require_non_empty_str(obj, "label", o_ctx)
                 if target_lbl not in label_set:
                     raise CouncilInputError(f"{o_ctx}: unknown label '{target_lbl}'")
+                action_id = optional_action_id(obj, key_map[target_lbl], o_ctx)
                 fatal_objections.append({
                     "source": "peer_objection",
                     "reviewer_id": reviewer_id,
@@ -107,7 +109,8 @@ def tally_stage2(
                     "option_id": key_map[target_lbl]["option_id"],
                     "reason": require_non_empty_str(obj, "reason", o_ctx),
                     "evidence": str(obj.get("evidence", "")).strip(),
-                    "action_id": optional_action_id(obj, key_map[target_lbl], o_ctx),
+                    "action_id": action_id,
+                    **action_op_target(key_map[target_lbl], action_id),
                 })
 
         if "door_disputes" in item and item["door_disputes"] is not None:
@@ -121,12 +124,14 @@ def tally_stage2(
                 target_lbl = require_non_empty_str(disp, "label", d_ctx)
                 if target_lbl not in label_set:
                     raise CouncilInputError(f"{d_ctx}: unknown label '{target_lbl}'")
+                action_id = optional_action_id(disp, key_map[target_lbl], d_ctx)
                 door_disputes.append({
                     "reviewer_id": reviewer_id,
                     "label": target_lbl,
                     "option_id": key_map[target_lbl]["option_id"],
                     "reason": require_non_empty_str(disp, "reason", d_ctx),
-                    "action_id": optional_action_id(disp, key_map[target_lbl], d_ctx),
+                    "action_id": action_id,
+                    **action_op_target(key_map[target_lbl], action_id),
                 })
 
         dissent = item.get("strongest_dissent")
@@ -223,13 +228,9 @@ def tally_stage2(
         }
         for d in door_disputes
     ]
-    leading_one_way = [
-        f for f in all_one_way if f["label"] in candidate_set or f["option_id"] in candidate_options
-    ]
+    leading_one_way = filter_candidate_entries(all_one_way, candidate_set, candidate_options, key_map)
     all_fatal = stage1_fatal_risks + fatal_objections
-    leading_fatal = [
-        o for o in all_fatal if o["label"] in candidate_set or o["option_id"] in candidate_options
-    ]
+    leading_fatal = filter_candidate_entries(all_fatal, candidate_set, candidate_options, key_map)
     quorum_met = len(validated_ballots) >= panel_size and active_ballots >= panel_size
 
     if not quorum_met:
@@ -262,6 +263,7 @@ def tally_stage2(
             leading_fatal=leading_fatal,
             leading_one_way=leading_one_way,
             ambiguous_tie_blocked=ambiguous_tie_blocked,
+            key_map=key_map,
         )
         verdict_status = action_summary["verdict_status"]
         door_tier = action_summary["door_tier"]

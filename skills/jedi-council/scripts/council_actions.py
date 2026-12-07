@@ -114,14 +114,36 @@ def validate_actions(
     return cleaned
 
 
-def canonical_action_signature(actions: list[dict[str, Any]]) -> tuple[tuple[str, str, str, tuple[str, ...]], ...]:
-    """Return canonical sorted signature of action semantics for fast-path equivalence checks."""
+def canonical_action_signature(actions: list[dict[str, Any]]) -> tuple[Any, ...]:
+    """Return local-ID-independent canonical DAG signature for cross-proposal equivalence."""
+    if not actions:
+        return ()
+    ordered = topological_action_order(actions, "canonical_action_signature")
+    node_sig: dict[str, tuple[Any, ...]] = {}
+    for act in ordered:
+        dep_sigs = tuple(sorted(node_sig[dep] for dep in act.get("depends_on", [])))
+        node_sig[act["id"]] = (act["operation"], act["target"], act["door_type"], dep_sigs)
+    return tuple(sorted(node_sig.values()))
+
+
+def exact_action_signature(actions: list[dict[str, Any]]) -> tuple[tuple[str, str, str, str, tuple[str, ...]], ...]:
+    """Return ID-preserving canonical signature for intra-bundle integrity checks."""
     return tuple(
         sorted(
-            (act["operation"], act["target"], act["door_type"], tuple(sorted(act.get("depends_on", []))))
+            (act["id"], act["operation"], act["target"], act["door_type"], tuple(sorted(act.get("depends_on", []))))
             for act in actions
         )
     )
+
+
+def action_op_target(target_meta: dict[str, Any], action_id: str) -> dict[str, str]:
+    """Resolve operation and target fields for an action_id inside a proposal metadata record."""
+    if not action_id:
+        return {}
+    for act in target_meta.get("actions", []):
+        if act["id"] == action_id:
+            return {"operation": act["operation"], "target": act["target"]}
+    return {}
 
 
 def validate_authority(payload: Any) -> dict[str, Any]:
@@ -184,22 +206,58 @@ def _collect_action_gates(
     leading_meta: dict[str, Any],
     leading_fatal: list[dict[str, str]],
     leading_one_way: list[dict[str, str]],
+    key_map: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[bool, dict[str, str], bool, set[str]]:
     actions = leading_meta["actions"]
-    leader_option = leading_meta["option_id"]
+    leader_sig = canonical_action_signature(actions)
     action_ids = {act["id"] for act in actions}
-    ops_by_pair = {(act["operation"], act["target"]): act["id"] for act in actions}
+    ids_by_pair: dict[tuple[str, str], list[str]] = {}
+    ids_by_op: dict[str, list[str]] = {}
+    for act in actions:
+        ids_by_pair.setdefault((act["operation"], act["target"]), []).append(act["id"])
+        ids_by_op.setdefault(act["operation"], []).append(act["id"])
+
+    def _match_foreign_action_ids(entry: dict[str, str], lbl: str, aid: str) -> list[str]:
+        op = entry.get("operation", "")
+        target = entry.get("target", "")
+        if (not op or not target) and key_map is not None and lbl in key_map:
+            resolved = action_op_target(key_map[lbl], aid)
+            op = op or resolved.get("operation", "")
+            target = target or resolved.get("target", "")
+        if not op:
+            return []
+        pair = (op, target)
+        if pair in ids_by_pair:
+            return ids_by_pair[pair]
+        return ids_by_op.get(op, [])
+
+    def _same_plan_as_leader(lbl: str) -> bool:
+        if lbl == leading_label:
+            return True
+        if key_map is None or lbl not in key_map:
+            return False
+        other_actions = key_map[lbl].get("actions", [])
+        if not actions and not other_actions:
+            return True
+        if not actions or not other_actions:
+            return False
+        return canonical_action_signature(other_actions) == leader_sig
 
     unscoped_fatal = False
     scoped_fatal: dict[str, str] = {}
     for item in leading_fatal:
         aid = item.get("action_id", "")
         lbl = item.get("label", "")
-        if lbl == leading_label and aid in action_ids:
-            scoped_fatal.setdefault(aid, item.get("reason") or item.get("detail") or "fatal_objection")
-        elif item.get("option_id") == leader_option and aid in action_ids:
-            scoped_fatal.setdefault(aid, item.get("reason") or item.get("detail") or "fatal_objection")
-        else:
+        msg = item.get("reason") or item.get("detail") or "fatal_objection"
+        if lbl == leading_label:
+            if aid in action_ids:
+                scoped_fatal.setdefault(aid, msg)
+            else:
+                unscoped_fatal = True
+        elif aid:
+            for matched_id in _match_foreign_action_ids(item, lbl, aid):
+                scoped_fatal.setdefault(matched_id, msg)
+        elif _same_plan_as_leader(lbl):
             unscoped_fatal = True
 
     unscoped_one_way = False
@@ -209,17 +267,19 @@ def _collect_action_gates(
         lbl = flag.get("label", "")
         aid = flag.get("action_id", "")
         if source == "dispute":
-            if (lbl == leading_label or flag.get("option_id") == leader_option) and aid in action_ids:
-                upgraded_one_way.add(aid)
-            else:
+            if lbl == leading_label:
+                if aid in action_ids:
+                    upgraded_one_way.add(aid)
+                else:
+                    unscoped_one_way = True
+            elif aid:
+                upgraded_one_way.update(_match_foreign_action_ids(flag, lbl, aid))
+            elif _same_plan_as_leader(lbl):
                 unscoped_one_way = True
-        elif source == "author" and lbl != leading_label and flag.get("option_id") == leader_option:
+        elif source == "author" and lbl != leading_label:
             if aid:
-                pair = (flag.get("operation", ""), flag.get("target", ""))
-                matched = ops_by_pair.get(pair)
-                if matched:
-                    upgraded_one_way.add(matched)
-            else:
+                upgraded_one_way.update(_match_foreign_action_ids(flag, lbl, aid))
+            elif _same_plan_as_leader(lbl):
                 unscoped_one_way = True
 
     return unscoped_fatal, scoped_fatal, unscoped_one_way, upgraded_one_way
@@ -235,13 +295,14 @@ def classify_actions(
     leading_fatal: list[dict[str, str]],
     leading_one_way: list[dict[str, str]],
     ambiguous_tie_blocked: bool,
+    key_map: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Classify each action of the selected proposal into disjoint execution or escalation buckets."""
     actions = topological_action_order(leading_meta["actions"], f"bundle.key_map['{leading_label}']")
     grants = _index_grants(authority)
     mode = authority["mode"]
     unscoped_fatal, scoped_fatal, unscoped_one_way, upgraded_one_way = _collect_action_gates(
-        leading_label, leading_meta, leading_fatal, leading_one_way
+        leading_label, leading_meta, leading_fatal, leading_one_way, key_map=key_map
     )
 
     tier1_execute_now: list[dict[str, Any]] = []
@@ -344,6 +405,10 @@ def classify_actions(
             else "Tier 1 (Two-Way Door, Standing Approval)"
         )
         standing_approval = True
+    elif any(row["status"] == "recheck_fatal_objection" for row in blocked):
+        verdict_status = "RECHECK_FATAL_OBJECTION"
+        door_tier = "Blocked (Verify Fatal Objection)"
+        standing_approval = False
     elif tier2_require_approval:
         verdict_status = "ESCALATE_ONE_WAY_DOOR"
         door_tier = "Tier 2 (One-Way Door)"

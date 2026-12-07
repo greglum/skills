@@ -224,6 +224,8 @@ class TestCouncilTally(unittest.TestCase):
         )
         self.assertEqual(res_fatal["verdict_status"], "RECHECK_FATAL_OBJECTION")
         self.assertFalse(res_fatal["standing_approval_execute"])
+        self.assertEqual(len(res_fatal["stage1_fatal_risks"]), 1)
+        self.assertEqual(len(res_fatal["leading_fatal_objections"]), 1)
         self.assertEqual(res_fatal["leading_fatal_objections"][0]["evidence"], "stage1_fatal_risk")
 
         standings = {row["label"]: row for row in res_fatal["standings"]}
@@ -243,6 +245,8 @@ class TestCouncilTally(unittest.TestCase):
             ],
             exclude_same_family=True,
         )
+        self.assertEqual(no_votes["scoring_mode"], "same_family_excluded")
+        self.assertFalse(no_votes["quorum_met"])
         self.assertEqual(no_votes["verdict_status"], "INSUFFICIENT_QUORUM")
         self.assertFalse(no_votes["standing_approval_execute"])
         self.assertEqual(no_votes["ballots_counted"], 0)
@@ -281,41 +285,6 @@ class TestCouncilTally(unittest.TestCase):
             )
             self.assertEqual(proc_type.returncode, 2)
             self.assertFalse(json.loads(proc_type.stderr)["ok"])
-
-    def test_stage1_fatal_risk_triggers_recheck_and_blocks_standing_approval(self) -> None:
-        proposals = _sample_proposals()
-        proposals["proposals"][2]["risks"].append({"severity": "fatal", "detail": "Drops WAL journal on NFS"})
-        bundle = ct.prepare_stage2(proposals, seed=13)
-        by_adv = {meta["advisor_id"]: lbl for lbl, meta in bundle["key_map"].items()}
-        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
-        ballots = [
-            {"reviewer_id": "seat-1", "ranking": [l3, l1, l2]},
-            {"reviewer_id": "seat-2", "ranking": [l3, l2, l1]},
-            {"reviewer_id": "seat-3", "ranking": [l1, l3, l2]},
-        ]
-        result = ct.tally_stage2(bundle, ballots)
-        self.assertEqual(result["verdict_status"], "RECHECK_FATAL_OBJECTION")
-        self.assertFalse(result["standing_approval_execute"])
-        self.assertEqual(len(result["stage1_fatal_risks"]), 1)
-        self.assertEqual(len(result["leading_fatal_objections"]), 1)
-
-    def test_empty_eligible_electorate_under_same_family_exclusion_blocks_quorum(self) -> None:
-        same_family = _sample_proposals()
-        for prop, alias in zip(same_family["proposals"], ("anthropic", "claude", "claudeAgent")):
-            prop["provider"] = alias
-        bundle = ct.prepare_stage2(same_family, seed=17)
-        labels = sorted(bundle["key_map"].keys())
-        ballots = [
-            {"reviewer_id": "seat-1", "ranking": labels},
-            {"reviewer_id": "seat-2", "ranking": labels},
-            {"reviewer_id": "seat-3", "ranking": labels},
-        ]
-        result = ct.tally_stage2(bundle, ballots, exclude_same_family=True)
-        self.assertEqual(result["scoring_mode"], "same_family_excluded")
-        self.assertEqual(result["ballots_counted"], 0)
-        self.assertFalse(result["quorum_met"])
-        self.assertEqual(result["verdict_status"], "INSUFFICIENT_QUORUM")
-        self.assertFalse(result["standing_approval_execute"])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from council_actions import canonical_action_signature, validate_actions
+from council_actions import action_op_target, canonical_action_signature, exact_action_signature, validate_actions
 from council_io import CouncilInputError, normalize_provider_family, require_non_empty_str
 from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
 
@@ -53,6 +53,8 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             "actions": actions,
         }
     anon_raw = bundle.get("anonymized_proposals")
+    if raw_version == 2 and anon_raw is None:
+        raise CouncilInputError("Schema v2 bundle requires 'anonymized_proposals' for integrity cross-check")
     if anon_raw is not None:
         if not isinstance(anon_raw, list):
             raise CouncilInputError("Bundle 'anonymized_proposals' must be a list")
@@ -66,13 +68,16 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
         for lbl, meta in validated.items():
             anon = anon_by_lbl[lbl]
+            anon_option = require_non_empty_str(anon, "option_id", f"bundle.anonymized_proposals['{lbl}']").lower()
+            if anon_option != meta["option_id"]:
+                raise CouncilInputError(f"Bundle option_id mismatch for '{lbl}' between key_map and anonymized_proposals")
             anon_door = require_non_empty_str(anon, "door_type", f"bundle.anonymized_proposals['{lbl}']").lower()
             if anon_door != meta["door_type"]:
                 raise CouncilInputError(f"Bundle door_type mismatch for '{lbl}' between key_map and anonymized_proposals")
             anon_acts = validate_actions(
                 anon.get("actions"), anon_door, f"bundle.anonymized_proposals['{lbl}']", required=(raw_version == 2)
             )
-            if canonical_action_signature(anon_acts) != canonical_action_signature(meta["actions"]):
+            if exact_action_signature(anon_acts) != exact_action_signature(meta["actions"]):
                 raise CouncilInputError(f"Bundle actions mismatch for '{lbl}' between key_map and anonymized_proposals")
     return validated, raw_version
 
@@ -109,6 +114,7 @@ def validate_bundle_fatal_risks(
             "reason": detail.strip(),
             "evidence": "stage1_fatal_risk",
             "action_id": action_id,
+            **action_op_target(key_map[lbl], action_id),
         })
     anon_raw = bundle.get("anonymized_proposals")
     if isinstance(anon_raw, list):
@@ -139,8 +145,44 @@ def validate_bundle_fatal_risks(
                         "reason": detail,
                         "evidence": "stage1_fatal_risk",
                         "action_id": action_id,
+                        **action_op_target(key_map[lbl], action_id),
                     })
     return validated
+
+
+def filter_candidate_entries(
+    entries: list[dict[str, str]],
+    candidate_set: set[str],
+    candidate_options: set[str],
+    key_map: dict[str, dict[str, Any]],
+) -> list[dict[str, str]]:
+    """Filter door/fatal entries so sibling options with distinct action DAGs never poison candidates."""
+    candidate_actions = [act for c in candidate_set for act in key_map[c].get("actions", [])]
+    if not candidate_actions:
+        return [e for e in entries if e["label"] in candidate_set or e["option_id"] in candidate_options]
+    pairs = {(act["operation"], act["target"]) for act in candidate_actions}
+    ops = {act["operation"] for act in candidate_actions}
+
+    def _matches(entry: dict[str, str]) -> bool:
+        if entry["label"] in candidate_set:
+            return True
+        if entry["option_id"] not in candidate_options:
+            return False
+        if entry.get("action_id"):
+            op = entry.get("operation", "")
+            return (op, entry.get("target", "")) in pairs or op in ops
+        foreign_actions = key_map[entry["label"]].get("actions", [])
+        if not foreign_actions:
+            return False
+        foreign_sig = canonical_action_signature(foreign_actions)
+        return any(
+            key_map[c]["option_id"] == entry["option_id"]
+            and key_map[c].get("actions")
+            and canonical_action_signature(key_map[c]["actions"]) == foreign_sig
+            for c in candidate_set
+        )
+
+    return [e for e in entries if _matches(e)]
 
 
 def format_action_disposition_markdown(result: dict[str, Any]) -> list[str]:

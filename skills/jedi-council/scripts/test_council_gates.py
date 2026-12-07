@@ -1,0 +1,174 @@
+"""Regression tests for cross-proposal action gate isolation and bundle integrity checks."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import council_tally as ct
+from council_io import CouncilInputError
+
+
+def _prop(adv: str, prov: str, model: str, opt: str, actions: list[dict], *, door: str = "two_way", risks: list[dict] | None = None) -> dict:
+    return {
+        "advisor_id": adv,
+        "provider": prov,
+        "model": model,
+        "option_id": opt,
+        "summary": f"Plan {opt}.",
+        "steps": [a["id"] for a in actions],
+        "actions": actions,
+        "evidence": ["repo:1"],
+        "risks": risks or [{"severity": "low", "detail": "Low"}],
+        "door_type": door,
+        "confidence": "high",
+        "flip_condition": "none",
+    }
+
+
+def _act(aid: str, op: str, target: str, door: str = "two_way", deps: list[str] | None = None) -> dict:
+    return {"id": aid, "operation": op, "target": target, "door_type": door, "depends_on": deps or []}
+
+
+class TestCouncilGateIsolation(unittest.TestCase):
+    """Verify foreign action_id isolation, co-proposer upgrades, DAG signatures, and fatal precedence."""
+
+    def test_shared_option_id_different_dag_does_not_poison_winner(self) -> None:
+        s1 = {
+            "schema_version": 2,
+            "question": "Pick edit plan",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "same", [_act("patch", "edit", "repo:a.py")]),
+                _prop(
+                    "seat-2", "openai", "o", "same", [_act("other", "delete", "repo:prod", "one_way")],
+                    door="one_way", risks=[{"severity": "fatal", "detail": "Deletes prod"}],
+                ),
+                _prop("seat-3", "google", "g", "alt", [_act("read", "read", "repo:b.py")]),
+            ],
+        }
+        bundle = ct.prepare_stage2(s1, seed=4)
+        by_adv = {m["advisor_id"]: lbl for lbl, m in bundle["key_map"].items()}
+        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
+        res = ct.tally_stage2(
+            bundle,
+            [
+                {"reviewer_id": "seat-1", "ranking": [l1, l3, l2], "door_disputes": [{"label": l2, "action_id": "other", "reason": "Prod delete"}]},
+                {"reviewer_id": "seat-2", "ranking": [l1, l2, l3]},
+                {"reviewer_id": "seat-3", "ranking": [l1, l2, l3]},
+            ],
+        )
+        self.assertEqual(res["verdict_status"], "PROCEED_UNANIMOUS")
+        self.assertEqual([r["action_id"] for r in res["tier1_execute_now"]], ["patch"])
+
+    def test_cross_proposal_action_collision_variant_target_and_duplicate_pairs(self) -> None:
+        s1 = {
+            "schema_version": 2,
+            "question": "Rollout order",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "rollout", [
+                    _act("step-1", "edit", "docs/README.md"),
+                    _act("step-2", "migrate", "db:prod_users", deps=["step-1"]),
+                    _act("step-3", "deploy", "site:prod", deps=["step-1"]),
+                    _act("step-4", "deploy", "site:prod", deps=["step-1"]),
+                ]),
+                _prop("seat-2", "openai", "o", "rollout", [
+                    _act("step-1", "migrate", "db:prod_users"),
+                    _act("step-2", "deploy", "site:production", "one_way", ["step-1"]),
+                ], door="mixed"),
+                _prop("seat-3", "google", "g", "noop", [_act("s", "read", "repo:a")]),
+            ],
+        }
+        bundle = ct.prepare_stage2(s1, seed=8)
+        by_adv = {m["advisor_id"]: lbl for lbl, m in bundle["key_map"].items()}
+        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
+        res = ct.tally_stage2(
+            bundle,
+            [
+                {"reviewer_id": "seat-1", "ranking": [l1, l3, l2]},
+                {"reviewer_id": "seat-2", "ranking": [l1, l2, l3]},
+                {
+                    "reviewer_id": "seat-3", "ranking": [l1, l2, l3],
+                    "fatal_objections": [{"label": l2, "action_id": "step-1", "reason": "Unsafe user migration", "evidence": "db.sql:9"}],
+                },
+            ],
+        )
+        self.assertEqual([r["action_id"] for r in res["tier1_execute_now"]], ["step-1"])
+        self.assertEqual({r["action_id"]: r["status"] for r in res["blocked"]}["step-2"], "recheck_fatal_objection")
+        self.assertEqual([r["action_id"] for r in res["tier2_require_approval"]], ["step-3", "step-4"])
+
+    def test_v2_bundle_checks_action_ids_missing_anon_and_structural_fast_path(self) -> None:
+        def dag_prop(adv: str, prov: str, a1: str, docs: str, t1: str) -> dict:
+            return _prop(adv, prov, prov, "same", [
+                _act(a1, "build_schema", "db"),
+                _act(docs, "lint_docs", "docs"),
+                _act(t1, "test_mig", "tests", deps=[a1]),
+            ])
+
+        same_local_renamed = {"schema_version": 2, "question": "DAG test", "proposals": [
+            dag_prop("seat-1", "anthropic", "a1", "docs", "t1"),
+            dag_prop("seat-2", "openai", "step1", "lint", "t2"),
+            dag_prop("seat-3", "google", "act1", "d", "t3"),
+        ]}
+        self.assertTrue(ct.prepare_stage2(same_local_renamed, seed=1)["fast_path_eligible"])
+
+        swapped_id_dep = {"schema_version": 2, "question": "DAG test", "proposals": [
+            dag_prop("seat-1", "anthropic", "a1", "docs", "a3"),
+            _prop("seat-2", "openai", "o", "same", [
+                _act("docs", "build_schema", "db"),
+                _act("a1", "lint_docs", "docs"),
+                _act("a3", "test_mig", "tests", deps=["a1"]),
+            ]),
+            dag_prop("seat-3", "google", "a1", "docs", "a3"),
+        ]}
+        self.assertFalse(ct.prepare_stage2(swapped_id_dep, seed=1)["fast_path_eligible"])
+
+        bundle = ct.prepare_stage2(same_local_renamed, seed=2)
+        labels = sorted(bundle["key_map"].keys())
+        ballots = [{"reviewer_id": s, "ranking": labels} for s in ("seat-1", "seat-2", "seat-3")]
+        no_anon = json.loads(json.dumps(bundle))
+        no_anon.pop("anonymized_proposals")
+        with self.assertRaises(CouncilInputError):
+            ct.tally_stage2(no_anon, ballots)
+        swapped = json.loads(json.dumps(bundle))
+        km_acts = swapped["key_map"][labels[0]]["actions"]
+        km_acts[0]["id"], km_acts[1]["id"] = km_acts[1]["id"], km_acts[0]["id"]
+        km_acts[2]["depends_on"] = [km_acts[0]["id"]]
+        with self.assertRaises(CouncilInputError):
+            ct.tally_stage2(swapped, ballots)
+
+    def test_scoped_fatal_tier1_overrides_unapproved_tier2_when_nothing_ready(self) -> None:
+        s1 = {
+            "schema_version": 2,
+            "question": "Mixed fatal check",
+            "proposals": [
+                _prop("seat-1", "anthropic", "c", "mix", [
+                    _act("patch", "edit", "repo:a.py"),
+                    _act("ship", "deploy", "site:prod", "one_way"),
+                ], door="mixed"),
+                _prop("seat-2", "openai", "o", "alt", [_act("r", "read", "repo:b.py")]),
+                _prop("seat-3", "google", "g", "alt2", [_act("r2", "read", "repo:c.py")]),
+            ],
+        }
+        bundle = ct.prepare_stage2(s1, seed=5)
+        by_adv = {m["advisor_id"]: lbl for lbl, m in bundle["key_map"].items()}
+        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
+        res = ct.tally_stage2(
+            bundle,
+            [
+                {"reviewer_id": "seat-1", "ranking": [l1, l2, l3]},
+                {"reviewer_id": "seat-2", "ranking": [l1, l2, l3], "fatal_objections": [{"label": l1, "action_id": "patch", "reason": "Corrupts config"}]},
+                {"reviewer_id": "seat-3", "ranking": [l1, l2, l3]},
+            ],
+        )
+        self.assertEqual(res["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertFalse(res["execute_ready_actions"])
+
+
+if __name__ == "__main__":
+    unittest.main()
