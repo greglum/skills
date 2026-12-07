@@ -1,22 +1,18 @@
 # Try one bounded task
 
-Choose a task you can inspect yourself. Read its skill, install only that bundle,
-and run it in a repository you can safely examine. Supply the branch, route,
-file or local fixture the task needs. Begin at that project's `AGENTS.md`.
+[Docs hub](../README.md) · [Catalog](../catalog.md) · [Workflows](../workflows.md) · [greglum.com/learn/skills](https://greglum.com/learn/skills)
 
-From this clone's root, preview the two examples below with:
+Pick a task you can check yourself in a safe repository. Read the skill first, install only what you need (see [Quick install](../../README.md#quick-install) for `npx skills`, Claude `/plugin`, or full `scripts/install.py` options), and begin at the target project's `AGENTS.md`:
 
 ```bash
 python3 scripts/install.py --dry-run --only guided-review,fit-surface
 ```
 
-Read the two skills and the dry-run output, then repeat without `--dry-run` (add
-`--harness antigravity` or `--harness all` if using Antigravity) to
-install them. Start a new harness session if they do not appear in its skill list.
+Review the dry run, then rerun without `--dry-run` (add `--harness antigravity` or `--harness all` for Antigravity). Start a new harness session if newly linked skills do not appear.
 
 ## Understand a change
 
-In your project repository, ask Codex:
+In your project repository (Codex shown; in Claude Code use `/guided-review`; in Antigravity use `/guided-review` or name `guided-review` in your prompt):
 
 ```text
 $guided-review Read AGENTS.md and explain this branch against main.
@@ -24,14 +20,11 @@ Describe the behavior change, give me a sensible reading order, and point out
 what still needs checking. Do not edit source or publish anything.
 ```
 
-In Claude Code, replace `$guided-review` with `/guided-review`; in Antigravity, ask to use
-`guided-review` without a prefix.
-Check the guide against the actual diff. A reading guide is not a defect verdict.
+Verify the reading guide against the actual diff. A reading guide is not a defect verdict.
 
 ## Check a web page
 
-Start the app using its own documented setup and replace “settings page” below
-with the route you want to check. In Claude Code:
+Start the app using its documented setup and replace `settings page` with your target route (Claude Code shown; in Codex use `$fit-surface`; in Antigravity use `/fit-surface` or name `fit-surface` in your prompt):
 
 ```text
 /fit-surface Read AGENTS.md and audit the local settings page at narrow and wide
@@ -40,21 +33,10 @@ focus and accessibility. Report source findings and rendered evidence separately
 Do not change source in this pass.
 ```
 
-In Codex, replace `/fit-surface` with `$fit-surface`; in Antigravity, ask to use `fit-surface` without a prefix. If the app or browser tools
-are unavailable, keep the result as a source assessment and list the missing proof.
-Chromium would not start under Codex's
-`workspace-write` sandbox on macOS when [last tested](../verification.md#tested-in-real-harnesses).
-Use local fixtures or approved test identities.
+Use local fixtures or approved test identities. If the app or browser cannot start, keep the result as a source assessment and list missing rendered proof (Chromium failed to start under Codex's `workspace-write` sandbox on macOS when [last tested](../verification.md#tested-in-real-harnesses)).
 
 ## Produce a standalone diagram
 
-Install `diagram-design`. In Claude Code, Codex, or Antigravity, ask it to use that skill to explain
-one named subsystem from current source. Request a small diagram first; ask for
-the bundled interactive graph viewer when search or upstream/downstream tracing
-would help. Check labels and relationships against source before sharing it.
-The skill includes its own renderer, example input and verification instructions.
+Install `diagram-design` and ask Claude Code, Codex, or Antigravity to map one named subsystem from current source. Start with a small diagram, or request the bundled interactive graph viewer when search or upstream/downstream tracing helps. Verify labels and edges against source before sharing.
 
-For a larger sequence with separate assessment, implementation and review, see
-[the portfolio workflow](portfolio-improvement.md). Delegation is optional and
-requires a harness with worker support and task authority for that work.
-For Greg's projects and longer explanations, visit [GregLum.com](https://greglum.com/).
+For a multi-round assessment, edit, and independent review flow with optional workers, see [the portfolio workflow](portfolio-improvement.md).

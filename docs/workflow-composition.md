@@ -1,23 +1,24 @@
 # Workflow composition and lifecycle
 
-Guidance for combining skills from the [workflow map](workflows.md), feeding lessons back into the catalog, and managing pull requests.
+[Docs hub](README.md) · [Catalog](catalog.md) · [Workflows](workflows.md) · [greglum.com/learn/skills](https://greglum.com/learn/skills)
+
+Guidance for combining skills from the [workflow map](workflows.md), feeding lessons back into the catalog, and managing PR and worker handoffs.
 
 ## Combine only the steps needed
 
-Share briefs, source revisions, decisions, and open findings across stages without inferring extra authority ([portfolio example](examples/portfolio-improvement.md), [verification](verification.md)).
-For web work, pair `web-app-design`, `fit-surface`, and `review-animations`; for film and cover, keep `motion-film` and `thumbnail-production` separately verified.
+Pass task inputs, source revisions, decisions, and open findings across stages without inferring extra authority ([portfolio example](examples/portfolio-improvement.md), [verification](verification.md)). Pair `web-app-design`, `fit-surface`, and `review-animations` for web work; keep `motion-film` and `thumbnail-production` separately verified for film and covers.
 
 ## Self-improving skill loop
 
-Fold repeatable gaps back via [learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)): keep bundles portable, add planted-defect tests, route empirical agent behavior regressions to [agent-evals](../skills/agent-evals/SKILL.md), run `sh scripts/verify.sh`, and run `/harden-skill` or `$harden-skill` on major edits.
+Capture repeatable gaps via [learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)): keep bundles portable, add planted-defect tests, route empirical agent regressions to [agent-evals](../skills/agent-evals/SKILL.md), run `sh scripts/verify.sh`, and run `/harden-skill` (Claude Code or Antigravity) or `$harden-skill` (Codex) on major edits.
 
 ## PR lifecycle
 
-See [the PR lifecycle guide](pr-lifecycle.md) for push, watch, and merge handoffs across owners without granting authority.
+See [the PR lifecycle guide](pr-lifecycle.md) for push, watch, and merge handoffs across owners without granting implicit authority.
 
 ## Cross-harness specialized worker roles
 
-Keep portable skills and their stdlib verification scripts as the single source of truth across Claude Code, Codex, Antigravity, and other Agent Skills harnesses or local runners instead of duplicating prompts into harness-specific bot configs.
+Keep portable skills and their stdlib verification scripts as the single source of truth across Claude Code, Codex, Antigravity, and other Agent Skills runners instead of duplicating prompts in harness-specific configs.
 
 | Worker role | Primary skill and deterministic check | Required completion receipt |
 | --- | --- | --- |

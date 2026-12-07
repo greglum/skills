@@ -1,7 +1,8 @@
 # Choose a workflow
 
-Start with the outcome below. See the [alphabetical catalog](catalog.md) for all skills and
-invocation modes. This map suggests a shortest path; it does not invoke skills or grant permission.
+[Repo README](../README.md) · [Docs hub](README.md) · [Skill catalog](catalog.md) · [greglum.com/learn/skills](https://greglum.com/learn/skills)
+
+Find your outcome below. The map suggests a shortest path; it does not invoke skills or grant permission.
 
 | Outcome | Start here | Continue when needed | Completion evidence |
 | --- | --- | --- | --- |
