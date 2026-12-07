@@ -19,7 +19,13 @@ function runQa(filePath, extra = []) {
   return spawnSync("node", [RENDER_LOOP, "--qa", filePath, ...extra], { encoding: "utf8" });
 }
 
-test("render_loop rejects Chrome channel and catches untagged color, duplicate seam frames, and seam jumps", () => {
+function hasMediaTools() {
+  const ff = spawnSync("ffmpeg", ["-version"], { encoding: "utf8" });
+  const fp = spawnSync("ffprobe", ["-version"], { encoding: "utf8" });
+  return ff.status === 0 && fp.status === 0;
+}
+
+test("render_loop rejects Chrome channel", () => {
   const chromeRes = spawnSync(
     "node",
     [RENDER_LOOP, TEMPLATE_HTML, "--check", "--channel", "chrome"],
@@ -27,6 +33,16 @@ test("render_loop rejects Chrome channel and catches untagged color, duplicate s
   );
   assert.notEqual(chromeRes.status, 0);
   assert.match(chromeRes.stderr, /577651758|Refusing --channel chrome/i);
+});
+
+test("render_loop catches untagged color, duplicate seam frames, and seam jumps", (t) => {
+  if (!hasMediaTools()) {
+    if (process.env.REQUIRE_FFMPEG === "1") {
+      assert.fail("ffmpeg and ffprobe are required");
+    }
+    t.skip("ffmpeg and ffprobe not on PATH");
+    return;
+  }
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "render-loop-test-"));
   try {
