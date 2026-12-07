@@ -1,10 +1,10 @@
 # Skill catalog
 
-Choose a job in the [workflow map](workflows.md), or browse every skill below.
-From the clone's root, preview an individual install with
-`python3 scripts/install.py --dry-run --only name`. Remove `--dry-run` after reviewing it.
+[Repo README](../README.md) · [Docs hub](README.md) · [Workflow map](workflows.md) · [greglum.com/learn/skills](https://greglum.com/learn/skills)
 
-Each skill's mode, “Automatic” or “By name”, is defined in [invocation modes](invocation-modes.md).
+Every skill, A to Z. To preview one install from the clone's root, run
+`python3 scripts/install.py --dry-run --only name`, review it, then rerun without `--dry-run`.
+Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-modes.md).
 
 | Skill | What it does | Runs |
 | --- | --- | --- |
