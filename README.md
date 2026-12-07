@@ -8,7 +8,7 @@ Visit [GregLum.com](https://greglum.com/) for longer explanations and project no
 
 ## Quick install
 
-Pick the method that fits your AI coding agent. Start with a few skills or one pack rather than installing all 111 globally.
+Pick the method that fits your AI coding agent. Start with a few skills or one pack rather than installing all 113 globally.
 
 ### 1. Universal CLI (`skills.sh` / `npx skills`)
 
@@ -66,7 +66,7 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 
 | Path | Role |
 | --- | --- |
-| `skills/<name>/` | 111 self-contained Agent Skills (`SKILL.md`, `references/`, `scripts/`, `assets/`, `agents/openai.yaml`) |
+| `skills/<name>/` | 113 self-contained Agent Skills (`SKILL.md`, `references/`, `scripts/`, `assets/`, `agents/openai.yaml`) |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace manifest synchronized with `packs.json` and `harnesses.json` |
 | `packs.json`, `harnesses.json` | Curated install packs, companion-skill dependencies, and Codex-only exclusions |
 | `scripts/` | Catalog validator (`check.py`, `check_catalog_rules.py`), comment ratchet (`check_comments.py`), symlink installer (`install.py`), and full test runner (`verify.sh`) |
@@ -91,6 +91,7 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 
 | If you want to | Start with | What you get |
 | --- | --- | --- |
+| Build and calibrate AI agent evals | [agent-evals](skills/agent-evals/SKILL.md) | Binary rubrics, hermetic/time-gated isolation audits, calibrated cross-model judges, pass@k/pass^k, and capability x regression feature maps |
 | Compare noisy measurements | [compare-experiments](skills/compare-experiments/SKILL.md) | Paired effects, failed/missing observations and confirmation evidence |
 | Order a set of pull requests | [plan-pr-stack](skills/plan-pr-stack/SKILL.md) | Candidate dependency waves and unresolved ordering decisions |
 | Audit cloud alerts, spend, and safe IaC teardowns | [cloud-ops-audit](skills/cloud-ops-audit/SKILL.md), [iac-teardown](skills/iac-teardown/SKILL.md) (by name) | Reconciled spend and alarm root causes, plus static IaC trap preflight |
@@ -112,6 +113,7 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 | Get up to speed on unfamiliar data and a new domain | [onboard-data](skills/onboard-data/SKILL.md) (by name), [learn-domain](skills/learn-domain/SKILL.md), [map-data-source](skills/map-data-source/SKILL.md) | A cited primer and glossary, an evidence-backed data dictionary and ranked questions |
 | Check sensor data, find faults or validate time-ordered models | [telemetry-contract](skills/telemetry-contract/SKILL.md), [telemetry-anomalies](skills/telemetry-anomalies/SKILL.md), [temporal-validation](skills/temporal-validation/SKILL.md) | Contract findings, budgeted event-level faults and leakage audits |
 | Turn a conversation into buildable work | [to-spec](skills/to-spec/SKILL.md) | A spec with scope, decisions and acceptance conditions |
+| Settle agent decisions without pausing to ask | [jedi-council](skills/jedi-council/SKILL.md) | Blinded multi-model Condorcet/Borda consensus, receipt, and direct execution on reversible choices |
 
 Browse the [full catalog](docs/catalog.md) or [workflow map](docs/workflows.md). For copyable first tasks, see [usage examples](docs/examples/getting-started.md).
 

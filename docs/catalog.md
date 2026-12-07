@@ -9,14 +9,15 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | Skill | What it does | Runs |
 | --- | --- | --- |
 | [`acp`](../skills/acp/SKILL.md) | Review task-owned changes, commit them in cohesive groups, and push to the authorized destination. | By name, Codex only |
-| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repository for agent work, then plan and implement requested improvements (defaults to assessment-only when edit mode is unclear). | Automatic |
+| [`agent-evals`](../skills/agent-evals/SKILL.md) | Build, isolate, calibrate, and score AI agent evals with binary rubrics, pass@k/pass^k, cross-model judges, and feature maps. | Automatic |
+| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repository for agent work, then plan and implement requested improvements (assessment-only by default). | Automatic |
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
-| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Extract functional requirements and design parameters, print the MIT Axiomatic Design matrix and above-diagonal coupling effects, then suggest refactors. | Automatic |
+| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map functional requirements and design parameters into an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
 | [`break-ui`](../skills/break-ui/SKILL.md) | Stress-test UI components with schema-backed worst-case data behind a dev-only toggle. | Automatic |
@@ -49,7 +50,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
 | [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find and verify other instances of an already confirmed defect. | Automatic |
 | [`find-docs`](../skills/find-docs/SKILL.md) | Resolve uncertain technical behavior against exact-version primary documentation. | Automatic |
-| [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct observable contracts, build a source-backed semantic model, apply selective formal lenses, and blindly falsify minimal redesign options. | By name |
+| [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct contracts and semantic models, apply formal lenses, and blindly falsify minimal redesign options. | By name |
 | [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
 | [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and blast radius for read-only impact questions or verified edits. | Automatic |
@@ -60,6 +61,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
+| [`jedi-council`](../skills/jedi-council/SKILL.md) | Convene a multi-model frontier council to settle reversible decisions under standing approval and implement directly. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
@@ -79,7 +81,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`produce-film`](../skills/produce-film/SKILL.md) | Coordinate end-to-end film production across optional 3D/SVG assets, motion-film QA, short clips, and covers. | By name |
 | [`property-testing`](../skills/property-testing/SKILL.md) | Design property-based invariant tests and scoped mutation checks to catch weak assertions. | Automatic |
 | [`prototype`](../skills/prototype/SKILL.md) | Explore divergent UI variants behind an instant picker or test logic models in a throwaway sandbox. | By name |
-| [`prune-agent-context`](../skills/prune-agent-context/SKILL.md) | Audit unstructured agent-facing text, replace enforceable claims with code, types, lints, or tests, and run blinded A/B/C ablations to prune prose that fails its pre-registered rule. | By name |
+| [`prune-agent-context`](../skills/prune-agent-context/SKILL.md) | Audit agent-facing text, replace enforceable rules with code/lints/tests, and prune prose via blinded A/B/C ablations. | By name |
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
 | [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a database or legacy data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
 | [`reframe`](../skills/reframe/SKILL.md) | Teach engineering terms and analogies for vague build asks, then rewrite. | By name |
@@ -92,7 +94,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near an instruction/context budget limit, and report the fix for each. | Automatic |
 | [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
 | [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find mistakes that recur in recent commits and reviews, check earlier controls, and report which lessons deserve a control. | Automatic |
-| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that got past tests, gates, self-scores or review, and route the missing layer to the nearest suite owner or encode-correction. | Automatic |
+| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that escaped tests, gates, or review, and route the missing layer to the suite owner or encode-correction. | Automatic |
 | [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
@@ -111,7 +113,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
 | [`text-overlay`](../skills/text-overlay/SKILL.md) | Render strict HTML/CSS or boxed type overlays to transparent PNGs with embedded payload metadata and composite via ffmpeg. | Automatic |
-| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create, revise, or review post-release tests for YouTube thumbnails, LinkedIn video covers, and social images from cleared sources. | Automatic |
+| [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create, revise, or review YouTube thumbnails, LinkedIn covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`to-tickets`](../skills/to-tickets/SKILL.md) | Break a spec or plan into vertical-slice tickets with blocking dependencies. | By name |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |

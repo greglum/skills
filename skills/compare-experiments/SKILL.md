@@ -8,7 +8,8 @@ compatibility: The offline analyzer needs Python 3.10+ and only its standard lib
 
 Return an inspectable comparison, including an inconclusive result when the samples do not
 support the planned decision. This skill analyzes existing observations. It does not launch
-experiments, create PRs, schedule jobs or choose a model.
+experiments, build or calibrate AI agent eval suites (route those to `agent-evals`), create PRs,
+schedule jobs or choose a model.
 
 1. Read the supplied experiment record and [input contract](references/input-contract.md).
    If supplied data is unstructured raw logs rather than JSON matching the contract, or if

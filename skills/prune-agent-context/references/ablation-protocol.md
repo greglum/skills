@@ -121,14 +121,17 @@ Record every replicate (including failed or timed-out ones) in `$eval_dir/runs.j
 Run `ablation_eval.py blind` to generate `$eval_dir/blinded/manifest.json` and
 `$eval_dir/sealed-key.json` (kept strictly outside `$eval_dir/blinded/`).
 
-Give a **separate judge model or fresh isolated judge session** ONLY:
+Give a **separate judge model (preferring a different model family than the generator to avoid
+self-preference bias) or fresh isolated judge session** ONLY:
 
 1. The task description and objective rubric.
 2. The files inside `$eval_dir/blinded/` (`manifest.json`, `case-XX.patch`, and
    optional `case-XX.artifact.txt`).
 3. Instructions to grade each `case_id` independently on diffs and built artifact
-   summaries alone, without guessing which condition produced it, and emit strict
-   JSON matching:
+   summaries alone, citing verbatim diff or artifact evidence (and flagging missing
+   evidence explicitly rather than guessing), without guessing which condition
+   produced it. For close pairwise comparisons, grade both `(A, B)` and `(B, A)`
+   orders to detect position bias. Emit strict JSON matching:
 
 ```json
 [

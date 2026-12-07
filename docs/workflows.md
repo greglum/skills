@@ -7,6 +7,7 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | --- | --- | --- | --- |
 | Turn conversation into work | [to-spec](../skills/to-spec/SKILL.md) | Repo checks and [domain-modeling](../skills/domain-modeling/SKILL.md) | Spec with scope, choices, Further Notes, acceptance checks |
 | Prepare a repo for agents | [agent-readiness](../skills/agent-readiness/SKILL.md) | Project owners and native gates | Evidenced plan, local edits, existing work kept, checks |
+| Build, isolate, or calibrate AI agent evals | [agent-evals](../skills/agent-evals/SKILL.md) | [loop-engineering](../skills/loop-engineering/SKILL.md), [compare-experiments](../skills/compare-experiments/SKILL.md) | Binary rubric, clean isolation audit, calibrated judge, pass@k/pass^k, feature map |
 | Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement selected fix in owner | Fixed profile scores, source evidence, matched measures |
 | Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) | [graph-engineering](../skills/graph-engineering/SKILL.md), [simplify-code](../skills/simplify-code/SKILL.md) | FR/DP tables, filled matrix, shape verdict, above-diagonal coupling ledger, ranked refactors |
 | Understand and review a diff | [guided-review](../skills/guided-review/SKILL.md) | [global-code-review](../skills/global-code-review/SKILL.md), specialized review | Reading order tied to revision and independent findings |
@@ -62,6 +63,7 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Find recurring mistakes | [retro-guardrails](../skills/retro-guardrails/SKILL.md) | [encode-correction](../skills/encode-correction/SKILL.md) | Coverage, findings, prior controls, marker state |
 | Count session feedback | [analyze-agent-history](../skills/analyze-agent-history/SKILL.md) | [encode-correction](../skills/encode-correction/SKILL.md) | Text-free counts, excluded sources, coverage |
 | Run requested swarm | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) | Native or cross-provider runner | Distinct owners, confirmed runs, integrated checks |
+| Settle decisions and proceed under approval | [jedi-council](../skills/jedi-council/SKILL.md) | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) if parallel edits follow | Blinded Condorcet/Borda receipt, dissent checked, Tier 1 implemented or Tier 2 packet |
 | Iterate against criteria | [loop-engineering](../skills/loop-engineering/SKILL.md) | Repo checks; [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Fixed criteria, exact checks, clear stop |
 | Audit implicit state machine | [state-machine-audit](../skills/state-machine-audit/SKILL.md) | Closest test or model checker | Source-backed transitions, scoped check, statechart |
 | Explain systems or mechanisms | [diagram-design](../skills/diagram-design/SKILL.md), [system-anatomy](../skills/system-anatomy/SKILL.md), [mechanism branch](../skills/system-anatomy/references/mechanisms.md) | Export checks | Verified nodes/inputs, numerical/render/control checks |

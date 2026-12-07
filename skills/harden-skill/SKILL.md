@@ -5,8 +5,9 @@ description: >-
   across Codex, Claude Code, Antigravity, GitHub Copilot, and compatible clients. Invoke explicitly
   with $harden-skill or /harden-skill (PATH or portfolio). Do not use to create a new skill
   from scratch, research outside sources for the catalog (use skill-research), capture style
-  or project taste updates (learn-taste), run generic eval loops (loop-engineering), or audit
-  repo-wide context/docs (retro-agent-context).
+  or project taste updates (learn-taste), build general agent/coding-harness eval suites
+  (agent-evals), run generic eval loops (loop-engineering), or audit repo-wide context/docs
+  (retro-agent-context).
 disable-model-invocation: true
 compatibility: Bundled inspection and candidate-apply tools require Python 3.10+ and its standard library. Behavioral comparison needs independent native agents or fresh harness sessions with authorized data and tools. Without isolation or observable invocation, retain the live target and report the missing evidence.
 ---

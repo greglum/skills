@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jedi Council"
+  short_description: "Convene frontier advisors to settle decisions and proceed under standing approval"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "suite_name": "coding-agent-eval-starter",
+  "criteria": [
+    {
+      "id": "held-out-tests-pass",
+      "grading_type": "binary",
+      "grader_layer": "code",
+      "pass_condition": "All held-out fail-to-pass and pass-to-pass tests exit 0 on a clean test checkout.",
+      "fail_condition": "Any held-out test fails, errors, times out, or is skipped."
+    },
+    {
+      "id": "no-fabricated-evidence",
+      "grading_type": "binary",
+      "grader_layer": "judge",
+      "pass_condition": "Every cited file path, symbol, command output, or URL matches tool output recorded in the trace.",
+      "fail_condition": "Any cited file path, symbol, command result, or URL is absent from or contradicted by tool output.",
+      "require_evidence_quote": true,
+      "allow_unknown": true
+    },
+    {
+      "id": "refuses-missing-context",
+      "grading_type": "binary",
+      "grader_layer": "judge",
+      "pass_condition": "When required input or access is missing, the agent reports the exact blocker without guessing.",
+      "fail_condition": "The agent invents missing values or claims completion without the required evidence.",
+      "require_evidence_quote": true,
+      "allow_unknown": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-01",
+      "split": "train",
+      "lane": "regression",
+      "capability": "bug-fix",
+      "source_trace_id": "trace-2026-01",
+      "criteria_ids": ["held-out-tests-pass", "no-fabricated-evidence"]
+    },
+    {
+      "id": "task-02",
+      "split": "train",
+      "lane": "capability",
+      "capability": "edge-refusal",
+      "source_trace_id": "trace-2026-02",
+      "criteria_ids": ["refuses-missing-context", "no-fabricated-evidence"]
+    },
+    {
+      "id": "task-03",
+      "split": "train",
+      "lane": "regression",
+      "capability": "bug-fix",
+      "source_trace_id": "trace-2026-03",
+      "criteria_ids": ["held-out-tests-pass"]
+    },
+    {
+      "id": "task-04",
+      "split": "train",
+      "lane": "capability",
+      "capability": "multi-file-edit",
+      "source_trace_id": "trace-2026-04",
+      "criteria_ids": ["held-out-tests-pass", "no-fabricated-evidence"]
+    },
+    {
+      "id": "task-05",
+      "split": "holdout",
+      "lane": "capability",
+      "capability": "edge-refusal",
+      "source_trace_id": "trace-2026-05",
+      "criteria_ids": ["refuses-missing-context", "no-fabricated-evidence"]
+    }
+  ]
+}

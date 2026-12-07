@@ -60,3 +60,14 @@ harness library or benchmark datasets are added. Execution remains inside the pe
 already selected for the task. Trials and lessons stay in the responsible project's records.
 Recheck when a controlled trial contradicts this procedure or experiment isolation changes.
 The linked research was checked once, in a dated earlier round, and has not been rechecked since.
+
+## Automated hill climbing and holdout ratchets
+
+Observed December 6, 2026. Original synthesis; no upstream prompt or code copied.
+
+- Rohit (`@rohit4verse`), 5-step eval stack (Step 4: Automated hill climbing, December 5, 2026,
+  `x.com/rohit4verse/status/2129271149850952005`): 70/30 locked train/holdout split,
+  single-variable mutation per cycle, strict keep/auto-revert ratchet with cost/latency bounds,
+  and skipping automated optimization on noisy or under-sized suites (<20 cases).
+
+Recheck when controlled harness trials contradict single-variable mutation or holdout-split bounds.

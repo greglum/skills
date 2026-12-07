@@ -142,7 +142,8 @@ Recommend at most three fixes, only for `confirmed` groups, strongest evidence f
 type and handoff from [layers and miss modes](references/layers.md): a missing behavior or contract
 test goes to the nearest test suite owner or `encode-correction` ("Remove the opportunity at its
 owner", behavior test level; `tune-tests` audits, speeds, or prunes existing suites rather than
-authoring new tests), a gate, lane or mechanical rule goes to `encode-correction`, and a review
+authoring new tests), a gate, lane or mechanical rule goes to `encode-correction`, an escaped AI
+agent or tool-routing defect goes to `agent-evals` as a new binary regression case, and a review
 rubric item, rig scenario or independent-review requirement names its owner file. Each
 `encode-correction` handoff needs `source revision`, `finding ID`, `verified incidents`,
 `target owner`, and `unresolved limits`; all recommendations also need the fields in

@@ -8,7 +8,9 @@ compatibility: The planner, auditor and baseline scorer need Python 3.10+ and on
 
 Deliver a validation record that a reviewer can rerun: the temporal contract, the folds,
 a clean audit, per-fold metrics beside a naive baseline, and stated limits. This skill
-plans and checks evaluation. It does not train models, change data or pick a model for you.
+plans and checks evaluation for tabular or time-series ML data splits. It does not train
+models, change data or pick a model for you; for tool-using, coding, or web agent time-gated
+sandbox isolation and eval suites, route to `agent-evals`.
 
 Random splits on time-ordered data look better than the model will do in use. Rows from one
 session or event leak through shared conditions. A feature joined on event time can carry values the

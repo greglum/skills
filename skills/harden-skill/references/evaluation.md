@@ -108,7 +108,10 @@ Run every baseline and candidate case in a fresh context. Give both versions the
 
 Expose only the selected skill version. Do not reveal the intended fix, prior findings, other
 version, expected winner, or previous output. Run each case from a neutral, project-shaped copy,
-so names like candidate or baseline do not reveal the test. Place that copy outside any
+so names like candidate or baseline do not reveal the test. For coding-skill cases built from
+historical repository bugs, materialize a single-commit snapshot with future git history, tags,
+and remotes stripped (and keep held-out tests outside the workspace until grading) so the agent
+cannot read future fixes via `git log` or tamper with tests. Place that copy outside any
 repository or folder whose instruction files state the skill's lesson: Claude Code `-p` loads
 every `CLAUDE.md` above its working directory, which leaks guidance into both arms. User-level
 instructions such as `~/.claude/CLAUDE.md` still load; run with `--bare` (observed
@@ -133,9 +136,13 @@ Push every deterministic check (required tool calls and arguments, exit status, 
 parseability, file existence, diffs, and exact literals) down to code before using a model
 judge. Reserve model judges for blinded evaluation or human-like judgment (clarity,
 appropriateness, usability, or discouraged concepts where valid refusals or negations
-would trigger a literal banned-phrase regex). Give each judge one failure mode with a pass
-or fail verdict. A pass requires concrete output or transcript evidence; section titles
-and self-reported success are insufficient.
+would trigger a literal banned-phrase regex). Use a different model family than the generator
+when available to reduce self-preference bias, give each judge one failure mode with a pass,
+fail, or `unknown` verdict (preventing forced guesses when evidence is missing), and run
+pairwise A/B comparisons in both `(A, B)` and `(B, A)` orders to catch position bias. A pass
+requires concrete output or transcript evidence; section titles and self-reported success are
+insufficient. For multi-trial `full benchmark` runs, report both `pass@k` (capability) and
+`pass^k` (consistency across all `k` trials).
 
 Apply **both-ways expectation proof** to every newly written or revised assertion or model
 judge criterion before running the subject: grade two hand-crafted replies shaped like
@@ -164,10 +171,15 @@ Store each assertion as:
 ```json
 {
   "text": "The audit-only run leaves the target hash unchanged",
+  "verdict": "pass",
   "passed": true,
   "evidence": "before and after SHA-256 are both ..."
 }
 ```
+
+When a judge returns `"verdict": "unknown"`, set `"passed": null`, record it in an ungraded
+receipt outside pass/fail denominators, and require human adjudication before applying a
+candidate with an `unknown` required assertion.
 
 Count a run that errored, timed out, was truncated, hit a usage or rate limit, or used the wrong
 model separately from graded results, and rerun it; these are harness errors, not regressions.
@@ -273,6 +285,11 @@ and report the exact location. Never silently add eval artifacts to the target r
   November 27, 2026; original prose synthesis): single-requirement case splitting, boundary
   pairs, both-ways expectation proof, 4-way red-case verdict taxonomy, and static HTML eval
   summary reporting.
+
+- Rohit (`@rohit4verse`), 5-step eval stack (December 5, 2026) and NIST/SWE-bench git-history
+  isolation findings (observed December 6, 2026; original synthesis): single-commit git snapshot
+  stripping against `git log` leaks, cross-model-family judge with A/B order-swap and `unknown`
+  verdict, and `pass@k` vs. `pass^k` multi-trial reporting.
 
 Recheck on changed guidance or contrary trials. This protocol prescribes no model,
 pass-rate target, new runner, or extra authority.
