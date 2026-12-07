@@ -14,9 +14,9 @@ The diagram generator uses Node; media helpers use FFmpeg/ffprobe when exercised
 against real media. Optional browser, graphics, document and provider tools are
 listed in the selected skill. No provider call or dependency install is part of
 this command. Tests use local fixtures and mocked boundaries where appropriate.
-The development checkout also runs its maintainer tests, including public snapshot
-preservation checks. Public archives omit that private directory and run the same
-entrypoint with the portable suites.
+The repository also includes maintainer tests under `docs/maintainers/`, and the
+hosted GitHub Actions `Check` workflow runs the same `sh scripts/verify.sh`
+entrypoint on every push and pull request.
 
 The optional repository pre-commit hook adds a staged secret scan and requires
 Gitleaks. Keep any existing global hook policy; run these checks
