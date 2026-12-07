@@ -59,6 +59,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
+| [`improvement-waves`](../skills/improvement-waves/SKILL.md) | Run graph-orchestrated repository improvement waves with subagent swarms and blind review. | By name |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
 | [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |

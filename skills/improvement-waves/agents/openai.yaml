@@ -1,0 +1,6 @@
+interface:
+  display_name: "Improvement Waves"
+  short_description: "Run graph-orchestrated repository improvement waves with subagent swarms"
+  default_prompt: "Use $improvement-waves on the current repository."
+policy:
+  allow_implicit_invocation: false
