@@ -96,6 +96,7 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Write portable session handoff notes | [handoff](../skills/handoff/SKILL.md) |
 | Sequence domain learning and data mapping | [onboard-data](../skills/onboard-data/SKILL.md) |
 | Audit and behavior-test an existing skill | [harden-skill](../skills/harden-skill/SKILL.md) |
+| Prune agent-facing text to code and prove remaining prose via blinded ablation | [prune-agent-context](../skills/prune-agent-context/SKILL.md) |
 | Preflight and run safe IaC stack teardown | [iac-teardown](../skills/iac-teardown/SKILL.md) |
 | Review client/API integration contracts | [review-integration](../skills/review-integration/SKILL.md) |
 | Clean comments, ADRs, ratchets | [delete-comment](../skills/delete-comment/SKILL.md) |

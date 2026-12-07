@@ -1,0 +1,317 @@
+"""Executable catalog rules converted from authoring prose.
+
+Loaded by scripts/check.py via its verified O_NOFOLLOW helper loader.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+BUNDLE_FILE_LIMIT = 200
+EM_DASH = "\u2014"
+SCRIPT_SUFFIXES = {".py", ".mjs", ".js", ".sh"}
+CATALOG_ROW_RE = re.compile(r"^\[`?([^`\]]+)`?\]\(\.\./skills/([^/)]+)/SKILL\.md\)$")
+WORKFLOW_LINK_RE = re.compile(r"\(\.\./skills/([a-z0-9-]+)/SKILL\.md(?:#[^)]*)?\)")
+DELIMITER_CELL_RE = re.compile(r"^:?-{3,}:?$")
+
+
+def _split_md_cells(stripped: str) -> list[str]:
+    """Split a Markdown table row on unescaped pipe separators."""
+    inner = stripped[1:] if stripped.startswith("|") else stripped
+    if inner.endswith("|") and not inner.endswith("\\|"):
+        inner = inner[:-1]
+    cells: list[str] = []
+    buf: list[str] = []
+    escaped = False
+    for ch in inner:
+        if escaped:
+            buf.append(ch)
+            escaped = False
+        elif ch == "\\":
+            buf.append(ch)
+            escaped = True
+        elif ch == "|":
+            cells.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    cells.append("".join(buf).strip())
+    return cells
+
+
+def _is_delimiter_row(cells: list[str]) -> bool:
+    """Return True when every cell is a valid Markdown table delimiter (e.g. --- or :---)."""
+    return bool(cells) and all(DELIMITER_CELL_RE.match(c) for c in cells)
+
+
+def _is_script_test(path: Path) -> bool:
+    """Match the exact test-file naming convention enforced by scripts/verify.sh."""
+    return (path.name.startswith("test_") and path.suffix == ".py") or (
+        path.name.startswith("test") and path.suffix == ".mjs"
+    )
+
+
+def _default_transition(line: str, fence: tuple[str, int] | None, html_block: bool):
+    """Fallback Markdown fence/comment tracker when caller omits markdown_transition."""
+    s = line.strip()
+    if html_block:
+        return fence, "-->" not in s, True
+    if fence is not None:
+        ch, width = fence
+        if s.startswith(ch * width) and set(s) == {ch}:
+            return None, False, True
+        return fence, False, True
+    if s.startswith("<!--"):
+        return None, "-->" not in s, True
+    for ch in ("`", "~"):
+        if s.startswith(ch * 3):
+            width = len(s) - len(s.lstrip(ch))
+            return (ch, width), False, True
+    return None, False, False
+
+
+def check_bundle_file_limit(skill: Path) -> list[str]:
+    """Enforce the 200-file single-bundle upload cap."""
+    count = sum(
+        1
+        for f in skill.rglob("*")
+        if f.is_file() and not f.is_symlink() and "__pycache__" not in f.relative_to(skill).parts and f.name != ".DS_Store"
+    )
+    if count > BUNDLE_FILE_LIMIT:
+        return [f"{skill}: {count} files in bundle; limit is {BUNDLE_FILE_LIMIT}"]
+    return []
+
+
+def check_skill_script_tests(skill: Path) -> list[str]:
+    """Require at least one top-level verify.sh-discoverable test whenever scripts/ ships code."""
+    scripts_dir = skill / "scripts"
+    if not scripts_dir.is_dir() or scripts_dir.is_symlink():
+        return []
+    code_files: list[Path] = []
+    top_level_tests: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(scripts_dir, followlinks=False):
+        dirnames[:] = [d for d in dirnames if d != "__pycache__" and not (Path(dirpath) / d).is_symlink()]
+        cur = Path(dirpath)
+        for fname in filenames:
+            fpath = cur / fname
+            if fpath.is_symlink() or not fpath.is_file():
+                continue
+            if _is_script_test(fpath):
+                if cur == scripts_dir:
+                    top_level_tests.append(fpath)
+            elif fpath.suffix.lower() in SCRIPT_SUFFIXES:
+                code_files.append(fpath)
+    if not code_files or top_level_tests:
+        return []
+    names = ", ".join(sorted(str(f.relative_to(scripts_dir)) for f in code_files)[:3])
+    return [
+        f"{scripts_dir}: ships script(s) ({names}) without a top-level test_*.py or test*.mjs file; "
+        f"add a planted-defect test"
+    ]
+
+
+def check_disallowed_portability_fields(fm: dict[str, str], md: Path) -> list[str]:
+    """Reject non-portable Claude-only trigger fields in catalog skills."""
+    if "when_to_use" in fm:
+        return [
+            f"{md}: 'when_to_use' is ignored by Codex and Antigravity; "
+            f"keep trigger text in 'description'"
+        ]
+    return []
+
+
+def _container_kinds(state) -> tuple[str, ...]:
+    """Return container kind signatures from markdown_transition state."""
+    return tuple(c[0] for c in getattr(state, "containers", ()))
+
+
+def _line_is_html_block(prev_state, new_state, stripped: str) -> bool:
+    """Return True when the current line belongs to an HTML block without leaking past container exits."""
+    if isinstance(new_state, bool):
+        return new_state or (isinstance(prev_state, bool) and prev_state and "-->" in stripped) or stripped.startswith("<!--")
+    if getattr(new_state, "html", None) is not None:
+        return True
+    prev_html = getattr(prev_state, "html", None)
+    if prev_html is not None:
+        prev_depth = getattr(prev_state, "html_depth", 0)
+        prev_prefix = _container_kinds(prev_state)[:prev_depth]
+        new_prefix = _container_kinds(new_state)[:prev_depth]
+        if len(new_prefix) == prev_depth and new_prefix == prev_prefix and prev_html != "blank":
+            return True
+    return stripped.startswith("<!--")
+
+
+def check_catalog_modes(
+    root: Path,
+    explicit_skills: set[str],
+    codex_only: set[str],
+    markdown_transition=_default_transition,
+) -> list[str]:
+    """Verify each docs/catalog.md row's Runs column matches SKILL.md and harnesses.json."""
+    path = root / "docs/catalog.md"
+    if not path.is_file() or path.is_symlink():
+        return []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    errors: list[str] = []
+    fence, html_block = None, False
+    state = "idle"
+    runs_idx = -1
+    header_cols = 0
+    for line_no, line in enumerate(text.splitlines(), 1):
+        prev_html = html_block
+        fence, html_block, inside_block = markdown_transition(line, fence, html_block)
+        stripped = line.strip()
+        if inside_block or _line_is_html_block(prev_html, html_block, stripped):
+            if state == "body":
+                break
+            state = "idle"
+            runs_idx = -1
+            continue
+        if stripped.startswith("|") and len(line) - len(line.lstrip(" ")) <= 3:
+            cells = _split_md_cells(stripped)
+            if state == "idle":
+                if cells and cells[0].lower() == "skill":
+                    runs_cols = [i for i, c in enumerate(cells) if c.lower() == "runs"]
+                    if len(runs_cols) != 1:
+                        errors.append(
+                            f"{path}:{line_no}: catalog table must define exactly one 'Runs' column"
+                        )
+                        runs_idx = -1
+                    else:
+                        runs_idx = runs_cols[0]
+                    header_cols = len(cells)
+                    state = "header"
+            elif state == "header":
+                if len(cells) == header_cols and _is_delimiter_row(cells):
+                    state = "body"
+                else:
+                    state = "idle"
+                    runs_idx = -1
+            elif state == "body" and runs_idx >= 0 and cells:
+                match = CATALOG_ROW_RE.match(cells[0])
+                if not match or match[1] != match[2]:
+                    continue
+                name = match[1]
+                runs_col = cells[runs_idx] if len(cells) > runs_idx else ""
+                is_explicit = name in explicit_skills
+                is_codex = name in codex_only
+                if is_explicit and is_codex:
+                    expected = "By name, Codex only"
+                elif is_explicit:
+                    expected = "By name"
+                elif is_codex:
+                    expected = "Automatic, Codex only"
+                else:
+                    expected = "Automatic"
+                if runs_col != expected:
+                    errors.append(
+                        f"{path}:{line_no}: '{name}' lists Runs '{runs_col}', expected '{expected}'"
+                    )
+        elif state == "body":
+            break
+        elif state == "header":
+            state = "idle"
+            runs_idx = -1
+    return errors
+
+
+def check_workflows_placement(
+    root: Path,
+    catalog: set[str],
+    explicit_skills: set[str],
+    markdown_transition=_default_transition,
+) -> list[str]:
+    """Ensure explicit-only skills sit in a visible Explicit request table, not Outcome/Start here."""
+    path = root / "docs/workflows.md"
+    if not path.is_file() or path.is_symlink():
+        return []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    fence, html_block = None, False
+    pending_table: str | None = None
+    pending_cols = 0
+    active_table: str | None = None
+    saw_explicit_table = False
+    main_start: dict[str, int] = {}
+    explicit_listed: dict[str, int] = {}
+    for line_no, line in enumerate(text.splitlines(), 1):
+        prev_html = html_block
+        fence, html_block, inside_block = markdown_transition(line, fence, html_block)
+        stripped = line.strip()
+        if inside_block or _line_is_html_block(prev_html, html_block, stripped):
+            pending_table = active_table = None
+            continue
+        if not stripped.startswith("|") or len(line) - len(line.lstrip(" ")) > 3:
+            pending_table = active_table = None
+            continue
+        cells = _split_md_cells(stripped)
+        if pending_table is not None:
+            if len(cells) == pending_cols and _is_delimiter_row(cells):
+                active_table = pending_table
+                if active_table == "explicit":
+                    saw_explicit_table = True
+            else:
+                active_table = None
+            pending_table = None
+            continue
+        lowered = [c.lower() for c in cells]
+        if len(lowered) >= 2 and lowered[0] == "outcome" and lowered[1] == "start here":
+            pending_table = "main"
+            pending_cols = len(cells)
+            active_table = None
+            continue
+        if len(lowered) >= 2 and lowered[0] == "explicit request" and lowered[1] == "skill":
+            pending_table = "explicit"
+            pending_cols = len(cells)
+            active_table = None
+            continue
+        if active_table is None or len(cells) < 2:
+            continue
+        for name in WORKFLOW_LINK_RE.findall(cells[1]):
+            if active_table == "main":
+                main_start.setdefault(name, line_no)
+            elif active_table == "explicit":
+                explicit_listed.setdefault(name, line_no)
+    errors: list[str] = []
+    for name in sorted(explicit_skills):
+        if name in main_start:
+            errors.append(
+                f"{path}:{main_start[name]}: explicit skill '{name}' belongs in the "
+                f"'Explicit request' table, not 'Outcome | Start here'"
+            )
+    if explicit_skills and not saw_explicit_table:
+        errors.append(f"{path}: missing visible 'Explicit request | Skill' table for explicit skills")
+    elif saw_explicit_table:
+        for name in sorted(explicit_skills - set(explicit_listed)):
+            errors.append(
+                f"{path}: explicit skill '{name}' is missing from the 'Explicit request' table"
+            )
+        for name in sorted((set(explicit_listed) & catalog) - explicit_skills):
+            errors.append(
+                f"{path}:{explicit_listed[name]}: automatic skill '{name}' should not be in "
+                f"the 'Explicit request' table"
+            )
+    return errors
+
+
+def check_reader_doc_prose(paths: list[Path], markdown_lines, markdown_transition) -> list[str]:
+    """Enforce the same plain-punctuation (no em dash outside fenced code) rule used by check.py."""
+    errors: list[str] = []
+    for path in paths:
+        try:
+            body = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        fence, html_block = None, False
+        for line_no, line in enumerate(markdown_lines(body), 1):
+            fence, html_block, inside = markdown_transition(line, fence, html_block)
+            if not inside and EM_DASH in line:
+                errors.append(f"{path}:{line_no}: em dash in prose; use plain punctuation")
+    return errors

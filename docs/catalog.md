@@ -4,11 +4,7 @@ Choose a job in the [workflow map](workflows.md), or browse every skill below.
 From the clone's root, preview an individual install with
 `python3 scripts/install.py --dry-run --only name`. Remove `--dry-run` after reviewing it.
 
-“Automatic” means the agent can select a skill from its description. “By name” requires
-`/name` in Claude Code, `$name` in Codex, or naming the skill in Antigravity (which uses plain
-skill names and has no automatic suppression key, so keep its installed set curated). Codex-only skills have names that could shadow a project's own skills; the installer skips their Claude Code and Antigravity links.
-[harnesses.json](../harnesses.json) records those names. Each bundle includes the
-references and tools it needs. Extra runtime tools are listed in its `compatibility` field.
+Each skill's mode, “Automatic” or “By name”, is defined in [invocation modes](invocation-modes.md).
 
 | Skill | What it does | Runs |
 | --- | --- | --- |
@@ -83,6 +79,7 @@ references and tools it needs. Extra runtime tools are listed in its `compatibil
 | [`produce-film`](../skills/produce-film/SKILL.md) | Coordinate end-to-end film production across optional 3D/SVG assets, motion-film QA, short clips, and covers. | By name |
 | [`property-testing`](../skills/property-testing/SKILL.md) | Design property-based invariant tests and scoped mutation checks to catch weak assertions. | Automatic |
 | [`prototype`](../skills/prototype/SKILL.md) | Explore divergent UI variants behind an instant picker or test logic models in a throwaway sandbox. | By name |
+| [`prune-agent-context`](../skills/prune-agent-context/SKILL.md) | Audit unstructured agent-facing text, replace enforceable claims with code, types, lints, or tests, and run blinded A/B/C ablations to prune prose that fails its pre-registered rule. | By name |
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
 | [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a database or legacy data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
 | [`reframe`](../skills/reframe/SKILL.md) | Teach engineering terms and analogies for vague build asks, then rewrite. | By name |

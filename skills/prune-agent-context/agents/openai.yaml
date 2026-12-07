@@ -1,0 +1,6 @@
+interface:
+  display_name: "Prune Agent Context"
+  short_description: "Replace agent prose with code checks and prove remaining text via blinded ablation"
+  default_prompt: "Use $prune-agent-context to inventory unstructured agent-facing text, replace enforceable claims with executable code, types, lints, or tests, and run blinded A/B/C ablations to prune text that fails a pre-registered rule."
+policy:
+  allow_implicit_invocation: false

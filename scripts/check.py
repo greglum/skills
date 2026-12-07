@@ -1,33 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every skill in this catalog. Exit 1 on any error.
-
-Checks, per skills/<name>/SKILL.md:
-- frontmatter opens the file and has `name` and `description`;
-- Claude boolean fields like `disable-model-invocation` are bare `true` or `false`;
-- frontmatter uses recognized fields and keeps the user's model and effort;
-- `name` matches folder and is lowercase hyphen-case, max 64 chars;
-- `description` is max 1024 chars (Agent Skills limit) and within catalog budget
-  (360 model-invoked, 600 explicit-only);
-- `SKILL.md` is at most 20,000 chars to avoid host compaction truncation;
-- no em dash in Markdown prose outside fenced code (catalog rule);
-- local links resolve in bundle and `#fragment` matches heading anchor
-  (GitHub slugs, fenced code ignored);
-- no /Users/<name>/, email, or /private/tmp path (use `~`); scan includes
-  README.md, THIRD_PARTY_NOTICES.md, and docs/;
-- docs/catalog.md `Skill` table has one row per skill linking its SKILL.md
-  (pipe-started, indent <= 3 spaces; later tables/fences/comments ignored);
-- docs/workflows.md links every skill as ../skills/<name>/SKILL.md;
-- packs.json (when present) has valid `packs` and optional `companions`
-  covering every catalog skill and all member companions.
-Explicit-only skills need both Claude and Codex controls.
-Reader guides in root, docs/, and docs/examples/ need working local links
-and heading anchors (dated internal research excluded).
-No skill may appear in vendor.json; every harnesses.json key must be a skill.
-
-Private names: if ~/.config/skills/private-names.txt exists (one per line, `#`
-comments), scan all text files case-insensitively as whole words; report file,
-line, and pattern index only. Skip with notice if missing; keep file outside repo.
-"""
+"""Validate every skill and catalog manifest. Exit 1 on any error."""
 
 import os
 import re
@@ -80,7 +52,7 @@ def _load_verified_helpers() -> dict[str, object]:
         except OSError as e:
             sys.exit(f"{REPO}: cannot open root: {e}")
         groups = (
-            (_open_dir_chain(rfd, REPO, ("scripts",), fds), ("check_leaks", "manifests")),
+            (_open_dir_chain(rfd, REPO, ("scripts",), fds), ("check_leaks", "manifests", "check_catalog_rules")),
             (_open_dir_chain(rfd, REPO, ("skills", "harden-skill", "scripts"), fds),
              ("markdown_blocks", "frontmatter_blocks", "skill_frontmatter", "codex_policy", "markdown_comments", "bundle_hygiene", "inspect_skill")),
         )
@@ -121,7 +93,7 @@ def _load_verified_helpers() -> dict[str, object]:
 
 
 _h = _load_verified_helpers()
-_cl, _is, _mf = _h["check_leaks"], _h["inspect_skill"], _h["manifests"]
+_cl, _is, _mf, _cr = _h["check_leaks"], _h["inspect_skill"], _h["manifests"], _h["check_catalog_rules"]
 LEAK_ROOTS, PRIVATE_NAMES, TEXT_SUFFIXES = _cl.LEAK_ROOTS, _cl.PRIVATE_NAMES, _cl.TEXT_SUFFIXES
 _check_private_names, leak_errors, text_files = _cl.check_private_names, _cl.leak_errors, _cl.text_files
 load_json_object_unique = _mf.load_json_object_unique
@@ -193,14 +165,27 @@ def check_links(path: Path, body: str, boundary: Path, scope: str) -> list[str]:
     return errors
 
 
-def check_skill(skill: Path) -> list[str]:
+def _read_regular_utf8(path: Path, errors: str = "strict") -> str:
+    fd = os.open(path, _FF)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError(f"not a regular file: {path}")
+        with os.fdopen(fd, "rb") as handle:
+            fd = -1
+            return handle.read().decode("utf-8", errors=errors)
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
+def check_skill(skill: Path, explicit_out: set[str] | None = None) -> list[str]:
     errors = []
     findings = []
     if not _is.check_bundle_entries(skill, findings):
         return [f"{f.path}: {f.message}" for f in findings]
     md = skill / "SKILL.md"
     try:
-        text = md.read_text(encoding="utf-8")
+        text = _read_regular_utf8(md)
     except (OSError, UnicodeDecodeError) as error:
         return [f"{md}: cannot read UTF-8 SKILL.md: {error}"]
     if len(text) > SKILL_CHAR_LIMIT:
@@ -217,6 +202,8 @@ def check_skill(skill: Path) -> list[str]:
         errors.append(f"{md}: unknown frontmatter field '{key}'")
     for key in sorted(fm.keys() & {"model", "effort"}):
         errors.append(f"{md}: '{key}' overrides the user's setting; omit it in catalog skills")
+    errors += _cr.check_disallowed_portability_fields(fm, md)
+    errors += _cr.check_bundle_file_limit(skill) + _cr.check_skill_script_tests(skill)
     name, desc = fm.get("name", ""), fm.get("description", "")
     if name != skill.name:
         errors.append(f"{md}: name '{name}' does not match folder '{skill.name}'")
@@ -227,6 +214,8 @@ def check_skill(skill: Path) -> list[str]:
     elif len(desc) > 1024:
         errors.append(f"{md}: description is {len(desc)} characters; the limit is 1024")
     claude_explicit = fm.get("disable-model-invocation", "").lower() == "true"
+    if claude_explicit and explicit_out is not None:
+        explicit_out.add(skill.name)
     budget = EXPLICIT_BUDGET if claude_explicit else AUTO_BUDGET
     if len(desc) > budget and len(desc) <= 1024:
         errors.append(f"{md}: description is {len(desc)} characters; the catalog budget is {budget}")
@@ -248,7 +237,7 @@ def check_skill(skill: Path) -> list[str]:
             or f.suffix.lower() not in TEXT_SUFFIXES
         ):
             continue
-        body = f.read_text(errors="replace")
+        body = text if f == md else _read_regular_utf8(f, errors="replace") if f.suffix.lower() == ".md" else f.read_text(errors="replace")
         lines = _h["bundle_hygiene"].markdown_lines(body)
         for n, line in enumerate(lines, 1):
             errors += leak_errors(f, line, n)
@@ -281,6 +270,7 @@ def check_reader_links(root: Path = REPO) -> list[str]:
     errors = []
     for path in paths:
         errors += check_links(path, path.read_text(errors="replace"), root, "the repository")
+    errors += _cr.check_reader_doc_prose(paths, _h["bundle_hygiene"].markdown_lines, _h["skill_frontmatter"].markdown_transition)
     return errors
 
 
@@ -391,11 +381,12 @@ def main() -> int:
         errors.append(f"{docs}: docs directory must not be a symbolic link")
     else:
         errors += check_catalog(REPO, catalog) + check_workflows(REPO, catalog)
+    explicit_skills: set[str] = set()
     for skill in skills:
-        if not (skill / "SKILL.md").is_file():
+        if not os.path.lexists(skill / "SKILL.md"):
             errors.append(f"{skill}: no SKILL.md")
             continue
-        errors += check_skill(skill)
+        errors += check_skill(skill, explicit_skills)
     for root in LEAK_ROOTS:
         target = REPO / root
         if target.is_symlink():
@@ -432,6 +423,15 @@ def main() -> int:
         errors.append(f"{harnesses_path}: invalid JSON: {error}")
     else:
         errors += _mf.validate_harnesses_data(harnesses_path, harnesses_data, catalog)
+        codex_only = (
+            {item for item in harnesses_data.get("codex_only", []) if isinstance(item, str)}
+            if isinstance(harnesses_data.get("codex_only"), list)
+            else set()
+        )
+        if not docs.is_symlink():
+            mt = _h["skill_frontmatter"].markdown_transition
+            errors += _cr.check_catalog_modes(REPO, explicit_skills, codex_only, mt)
+            errors += _cr.check_workflows_placement(REPO, catalog, explicit_skills, mt)
     for e in errors:
         print(e)
     print(f"{len(skills)} skills checked, {len(errors)} errors")

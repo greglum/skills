@@ -86,6 +86,7 @@
       "learn-taste",
       "local-offload",
       "orchestrate-agents",
+      "prune-agent-context",
       "retro",
       "retro-agent-context",
       "retro-agent-friction",
@@ -146,6 +147,7 @@
       "converge-architecture",
       "encode-correction",
       "learn-taste",
+      "prune-agent-context",
       "repo-housekeeping",
       "retro-guardrails",
       "retro-verification",
@@ -261,6 +263,9 @@
     ],
     "prototype": [
       "break-ui"
+    ],
+    "prune-agent-context": [
+      "encode-correction"
     ],
     "refresh-worktrees": [
       "repository-cleanup"

@@ -22,7 +22,7 @@ from manifests import load_json_object_unique, validate_harnesses_data
 
 
 class HygieneChecks(unittest.TestCase):
-    _CORE = ("check.py", "check_leaks.py", "manifests.py")
+    _CORE = ("check.py", "check_leaks.py", "manifests.py", "check_catalog_rules.py")
     _HELPERS = ("markdown_blocks.py", "frontmatter_blocks.py", "bundle_hygiene.py", "codex_policy.py", "inspect_skill.py", "markdown_comments.py", "skill_frontmatter.py")
 
     def setUp(self):
@@ -158,7 +158,7 @@ class HygieneChecks(unittest.TestCase):
             (fake / "docs").symlink_to(docs_link)
         else:
             (fake / "docs").mkdir()
-            (fake / "docs/catalog.md").write_text("| Skill |\n| --- |\n| [`kept`](../skills/kept/SKILL.md) |\n")
+            (fake / "docs/catalog.md").write_text("| Skill | Runs |\n| --- | --- |\n| [`kept`](../skills/kept/SKILL.md) | Automatic |\n")
             (fake / "docs/workflows.md").write_text("[kept](../skills/kept/SKILL.md)\n")
         (fake / "packs.json").write_text(json.dumps({"packs": {"core": ["kept"]}}))
         (fake / "harnesses.json").write_text(json.dumps({"codex_only": []}))
@@ -270,10 +270,11 @@ class HygieneChecks(unittest.TestCase):
         (hdir := repo / "skills/harden-skill/scripts").mkdir(parents=True)
         for item in self._HELPERS:
             shutil.copy2(hsrc / item, hdir / item)
+        (hdir / "test_stub.py").write_text("import unittest\n")
         (repo / "skills/harden-skill/SKILL.md").write_text("---\nname: harden-skill\ndescription: Harden.\n---\n\nBody.\n")
         (repo / "docs/catalog.md").write_text(
-            "| Skill |\n| --- |\n| [`harden-skill`](../skills/harden-skill/SKILL.md) |\n"
-            "| [`kept`](../skills/kept/SKILL.md) |\n"
+            "| Skill | Runs |\n| --- | --- |\n| [`harden-skill`](../skills/harden-skill/SKILL.md) | Automatic |\n"
+            "| [`kept`](../skills/kept/SKILL.md) | Automatic |\n"
         )
         (repo / "docs/workflows.md").write_text("[harden-skill](../skills/harden-skill/SKILL.md)\n[kept](../skills/kept/SKILL.md)\n")
         (repo / "packs.json").write_text(json.dumps({"packs": {"core": ["kept", "harden-skill"]}}))
@@ -371,7 +372,7 @@ class HygieneChecks(unittest.TestCase):
             sys.modules.update({n: m for n, m in saved.items() if m is not None})
         self.assertEqual(dirs, [("scripts",), ("skills", "harden-skill", "scripts")])
         self.assertTrue(all(d is not None for p, d in opened if str(p).endswith(".py")))
-        self.assertEqual(len(loaded), 9)
+        self.assertEqual(len(loaded), 10)
         for fd in fds:
             self.assertRaises(OSError, os.fstat, fd)
 

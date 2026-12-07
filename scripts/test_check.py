@@ -207,7 +207,7 @@ class BundleChecks(unittest.TestCase):
         (fake / "skills/kept").mkdir(parents=True)
         (fake / "skills/kept/SKILL.md").write_text("---\nname: kept\ndescription: Kept.\n---\n\nBody.\n")
         (fake / "docs").mkdir()
-        (fake / "docs/catalog.md").write_text("| Skill |\n| --- |\n| [`kept`](../skills/kept/SKILL.md) |\n")
+        (fake / "docs/catalog.md").write_text("| Skill | Runs |\n| --- | --- |\n| [`kept`](../skills/kept/SKILL.md) | Automatic |\n")
         (fake / "docs/workflows.md").write_text("[kept](../skills/kept/SKILL.md)\n")
         (fake / "packs.json").write_text(json.dumps({"packs": {"core": ["kept"]}}))
         (fake / "harnesses.json").write_text(json.dumps({"codex_only": []}))
