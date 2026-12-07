@@ -9,7 +9,7 @@ For web work, pair `web-app-design`, `fit-surface`, and `review-animations`; for
 
 ## Self-improving skill loop
 
-Fold repeatable gaps back via [learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)): keep bundles portable, add planted-defect tests, run `sh scripts/verify.sh`, and run `/harden-skill` or `$harden-skill` on major edits.
+Fold repeatable gaps back via [learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)): keep bundles portable, add planted-defect tests, route empirical agent behavior regressions to [agent-evals](../skills/agent-evals/SKILL.md), run `sh scripts/verify.sh`, and run `/harden-skill` or `$harden-skill` on major edits.
 
 ## PR lifecycle
 
