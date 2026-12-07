@@ -139,7 +139,9 @@ class TextOverlayPureTests(unittest.TestCase):
 
     def test_ffmpeg_composite_and_dimension_guard(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-            self.skipTest("ffmpeg and ffprobe are required")
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg and ffprobe are required")
+            self.skipTest("ffmpeg and ffprobe not on PATH")
         with tempfile.TemporaryDirectory(prefix="overlay_ff_") as tmp:
             t = Path(tmp)
             base_mp4 = t / "base.mp4"

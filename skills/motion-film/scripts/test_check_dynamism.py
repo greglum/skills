@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -40,7 +41,9 @@ class CheckDynamismCliTests(unittest.TestCase):
 class CheckDynamismTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which("ffmpeg"):
-            self.skipTest("ffmpeg is required")
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg is required")
+            self.skipTest("ffmpeg not on PATH")
         self.tmp_ctx = tempfile.TemporaryDirectory(prefix="dyn_test_")
         self.tmp = Path(self.tmp_ctx.name)
 

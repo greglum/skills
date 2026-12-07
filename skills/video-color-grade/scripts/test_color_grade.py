@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -95,7 +96,9 @@ class ColorGradeCliTests(unittest.TestCase):
 
     def test_missing_input_does_not_create_output(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-            self.skipTest("ffmpeg and ffprobe are required")
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg and ffprobe are required")
+            self.skipTest("ffmpeg and ffprobe not on PATH")
         with tempfile.TemporaryDirectory() as cwd:
             out = Path(cwd) / "out"
             result = subprocess.run(
@@ -113,7 +116,9 @@ class ColorGradeCliTests(unittest.TestCase):
 class ColorGradeFfmpegTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-            self.skipTest("ffmpeg and ffprobe are required for live color-grade tests")
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg and ffprobe are required for live color-grade tests")
+            self.skipTest("ffmpeg and ffprobe not on PATH")
         self.tmp_ctx = tempfile.TemporaryDirectory(prefix="color_grade_test_")
         self.tmp = Path(self.tmp_ctx.name)
         self.clip = self.tmp / "clip.mp4"
