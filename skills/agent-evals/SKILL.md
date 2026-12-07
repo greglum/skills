@@ -17,6 +17,7 @@ Route adjacent jobs to their owners:
 - Offline paired sample stats on supplied observations: `compare-experiments`
 - Tabular or time-series ML walk-forward data splits: `temporal-validation`
 - Eight-dimension codebase or task-harness baseline scorecards: `codebase-metrics`
+- Ambiguous pre-lock Tier 1 eval-architecture forks (suite shape, judge strategy, lane design): `jedi-council` (at most once per distinct fork, passing only design constraints and training evidence; never expose held-out tasks or results and never invoke after rubric lock)
 
 Resolve `<skill-dir>` from this `SKILL.md` path before running `scripts/eval_kit.py`.
 
@@ -63,7 +64,18 @@ Keep `sealed-key.json` strictly outside `$eval_dir/blinded`.
 Read [judges and calibration](references/judges.md) whenever any criterion uses a model grader.
 
 1. **Layer 1 (Code first):** run deterministic unit tests (`fail_to_pass` and `pass_to_pass`), schema validators, static analysis, and trajectory/tool-call assertions first. Filter hard failures cheaply before invoking any model judge. Grade final environment outcomes first; check trajectories only when safety, authority, or process rules require it.
-2. **Layer 2 (Cross-model judge):** never let a model family grade its own homework. Use a different model family than the generator on blinded packets, with one binary rubric per check, mandatory quoted trace evidence, and an explicit `unknown` verdict to prevent forced guesses. For pairwise A/B comparisons, grade both `(A, B)` and `(B, A)` orders from `pairwise-packets.json` to cancel position bias.
+2. **Layer 2 (Cross-model judge):** never let a model family grade its own homework. Use a different model family than the generator on blinded packets, with one binary rubric per check, mandatory quoted trace evidence, and an explicit `unknown` verdict to prevent forced guesses. Keep per-case grading on Layer 1 code checks and calibrated cross-model judges (`eval_kit.py`), never a full `jedi-council` deliberation per eval case. For pairwise A/B comparisons, grade every randomized `presentation_id` in `pairwise-packets.json` (both `(A, B)` and `(B, A)` orders), bind verdict batches to the packet digest(s), and run `unblind` before calibration or scoring:
+
+```sh
+python3 -B <skill-dir>/scripts/eval_kit.py unblind \
+  --key "$eval_dir/sealed-key.json" --packets-dir "$eval_dir/blinded" \
+  --case-verdicts "$eval_dir/case-verdicts.json" --trials "$eval_dir/trials.json" \
+  --cases-out "$eval_dir/scored-trials.json" \
+  --pairwise-verdicts "$eval_dir/pairwise-verdicts.json" \
+  --pairwise-out "$eval_dir/pairwise.json"
+```
+
+   `unblind` verifies canonical SHA-256 digests, preserves authoritative `harness_error` and Layer 1 code failures, and reassembles `ab_winner`/`ba_winner` by sealed order outside `$eval_dir/blinded`.
 3. **Layer 3 (Human calibration):** hand-label a gold subset (separate from judge few-shot tuning examples) and calibrate before trusting automated scores:
 
 ```sh

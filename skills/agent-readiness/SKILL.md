@@ -190,4 +190,5 @@ identify any unexamined scope. Keep the user's external delivery boundaries inta
 
 A successful application shows checked improvements on this repository. Claims of faster
 work, lower cost, better automatic skill selection, or general quality gains require a
-separate comparable evaluation; file counts, shorter prompts, and swarm size prove none.
+separate comparable evaluation (`agent-evals`, or `prune-agent-context` for instruction
+ablations, run only when requested); file counts, shorter prompts, and swarm size prove none.

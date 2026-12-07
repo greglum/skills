@@ -40,8 +40,28 @@ Run `scripts/eval_kit.py calibrate-judge --gold gold.json --judge judge.json [--
 3. Clarify the binary rubric wording, add targeted few-shot examples from the tuning split (never the gold calibration split), or push deterministic checks down to Layer 1 code.
 4. Re-audit raw traces whenever an automated eval score jumps unexpectedly between runs.
 
-## 4. Input schemas for `calibrate-judge`
+## 4. Input schemas and the `blind -> unblind -> calibrate-judge / score` bridge
 
-- `gold.json`: `[{"case_id": "case-001", "verdict": "pass" | "fail"}]`
-- `judge.json`: `[{"case_id": "case-001", "verdict": "pass" | "fail" | "unknown", "evidence": "quoted line from trace/diff"}]`
-- `pairwise.json` (optional): `[{"pair_id": "pair-001", "ab_winner": "first"|"second"|"tie"|"unknown", "ba_winner": "first"|"second"|"tie"|"unknown"}]`
+Only the orchestrator runs `unblind` after grading finishes, writing outputs strictly outside the blinded packets directory.
+
+1. **Judge outputs on blinded packets** (bind every verdict batch to the canonical packet digest(s) returned by `blind` so repeated `case-001`/`pres-001` IDs from another run cannot be replayed):
+   - `case-verdicts.json`:
+     `{"packets_sha256": "<hex>", "verdicts": [{"case_id": "case-001", "verdict": "pass" | "fail" | "unknown", "evidence": "quoted line from trace/diff"}]}`
+   - `pairwise-verdicts.json` (bind BOTH `packets_sha256` and `pairwise_sha256`, because changing outputs with the same seed/layout changes `packets.json` while leaving `pairwise-packets.json` unchanged):
+     `{"packets_sha256": "<hex>", "pairwise_sha256": "<hex>", "verdicts": [{"presentation_id": "pres-001", "winner": "first" | "second" | "tie" | "unknown"}]}`
+2. **Unblind with digest verification:**
+   ```sh
+   python3 -B <skill-dir>/scripts/eval_kit.py unblind \
+     --key "$eval_dir/sealed-key.json" \
+     --packets-dir "$eval_dir/blinded" \
+     --case-verdicts "$eval_dir/case-verdicts.json" \
+     --trials "$eval_dir/trials.json" \
+     --cases-out "$eval_dir/scored-trials.json" \
+     --pairwise-verdicts "$eval_dir/pairwise-verdicts.json" \
+     --pairwise-out "$eval_dir/pairwise.json"
+   ```
+   `unblind` preserves authoritative `harness_error` and Layer 1 `fail` statuses on `trials.json`, rejects conflicting judge verdicts on `harness_error` trials, and maps positional winners unchanged onto `ab_winner`/`ba_winner` by sealed `order`.
+3. **Inputs for `calibrate-judge`:**
+   - `gold.json`: `[{"case_id": "case-001", "verdict": "pass" | "fail"}]`
+   - `judge.json`: `[{"case_id": "case-001", "verdict": "pass" | "fail" | "unknown", "evidence": "quoted line from trace/diff"}]` (the `verdicts` array from `case-verdicts.json`)
+   - `pairwise.json` (optional, emitted by `unblind --pairwise-out`): `[{"pair_id": "pair-001", "ab_winner": "first"|"second"|"tie"|"unknown", "ba_winner": "first"|"second"|"tie"|"unknown"}]`

@@ -23,7 +23,7 @@ if _SCRIPT_DIR not in sys.path:
 
 from eval_feature_map import build_feature_map, render_feature_map_markdown  # noqa: E402
 from eval_io import canonical_sha256, is_text, load_json_regular, require, write_json_regular  # noqa: E402
-from eval_packets import blind_trials_packets  # noqa: E402
+from eval_packets import blind_trials_packets, unblind_verdicts  # noqa: E402
 from eval_scoring import calibrate_judge_records, score_trials_records  # noqa: E402
 
 UTC_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$")
@@ -236,6 +236,15 @@ def main(argv: list[str] | None = None) -> int:
     p_bl.add_argument("--seed", type=int, default=0)
     p_bl.add_argument("--pairwise-arms", nargs=2, metavar=("ARM_A", "ARM_B"))
 
+    p_ub = sub.add_parser("unblind", help="Verify packet digests against sealed key and unblind case/pairwise verdicts.")
+    p_ub.add_argument("--key", type=Path, required=True)
+    p_ub.add_argument("--packets-dir", type=Path, required=True)
+    p_ub.add_argument("--case-verdicts", type=Path)
+    p_ub.add_argument("--trials", type=Path)
+    p_ub.add_argument("--cases-out", type=Path)
+    p_ub.add_argument("--pairwise-verdicts", type=Path)
+    p_ub.add_argument("--pairwise-out", type=Path)
+
     p_cal = sub.add_parser("calibrate-judge", help="Calibrate LLM judge against human gold labels and swap checks.")
     p_cal.add_argument("--gold", type=Path, required=True)
     p_cal.add_argument("--judge", type=Path, required=True)
@@ -277,6 +286,18 @@ def main(argv: list[str] | None = None) -> int:
             arms = tuple(args.pairwise_arms) if args.pairwise_arms else None
             res = blind_trials_packets(
                 load_json_regular(args.trials), args.out_dir, args.key_out, seed=args.seed, pairwise_arms=arms
+            )
+            _emit(res, None)
+            return 0
+        if args.cmd == "unblind":
+            res = unblind_verdicts(
+                args.key,
+                args.packets_dir,
+                case_verdicts_path=args.case_verdicts,
+                trials_path=args.trials,
+                cases_out=args.cases_out,
+                pairwise_verdicts_path=args.pairwise_verdicts,
+                pairwise_out=args.pairwise_out,
             )
             _emit(res, None)
             return 0

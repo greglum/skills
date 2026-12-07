@@ -28,7 +28,7 @@ Invoke this workflow implicitly whenever you hit a genuine Tier 1 decision fork 
 2. **Milestone direction pause:** You finished discovery or a phase and would normally pause to ask which direction to take next.
 3. **Stuck design or refactor loops:** Two or more failed attempts on an architectural or design approach without a decisive root cause (for isolated runtime bug root-causing, use `diagnosing-bugs` first).
 
-Skip the council when the user asked for an interactive interview (`design-interview`), asked to review a plan before edits (Tier 2), or when private business facts outside the repo (credentials, pricing, external deadlines) are missing.
+Skip the council when the user asked for an interactive interview (`design-interview`), asked to review a plan before edits (Tier 2), or when private business facts outside the repo (credentials, pricing, external deadlines) are missing. For empirical questions about which prompt, model, skill, or harness performs better, route to `agent-evals` instead of voting when an existing eval suite or user-supplied failure traces exist (or when the user asked to measure); without them, settle reversible Tier 1 design choices by council and mark performance claims unmeasured.
 
 ## Panel composition and isolation
 
@@ -78,7 +78,7 @@ The parent agent (or a distinct frontier Chairman model) inspects the determinis
    - `PROCEED_CHAIRMAN_TIEBREAK`: pick the option with lower total system complexity and cleaner reversibility, citing the deciding evidence, and proceed.
    - `ESCALATE_ONE_WAY_DOOR`: stop before the irreversible step, present one concise Decision Packet for explicit user confirmation, and continue any independent Tier 1 work.
    - `INSUFFICIENT_QUORUM`: replace missing ballots or ask the user; never execute under standing approval without quorum.
-3. **Implement directly (Tier 1):** Post a one-line status update stating the council verdict and tally, then implement the settled plan immediately under standing approval and run the repository's native build, lint, type, and test gates.
+3. **Implement directly (Tier 1):** Post a one-line status update stating the council verdict and tally, then implement the settled plan immediately under standing approval and run the repository's native build, lint, type, and test gates. A council vote is not an empirical measurement; after a Tier 1 agent or harness decision, note `agent-evals` as the optional post-change regression check rather than a pre-implementation stall.
 
 ## Decision receipt contract
 

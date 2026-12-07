@@ -53,7 +53,10 @@ or an unenforced invariant. If existing guidance is partly right, replace the st
 ambiguous wording in place. When a rule encodes a deterministic invariant (code, type, schema,
 lint, or hook check) or when the same prose rule has already failed twice without an intervening
 deterministic guard, stop rewording prose and hand off to `encode-correction` (supplying source
-revision, finding ID, verified incidents, scope, target owner, and unresolved limits). Keep qualitative judgment, style, and design
+revision, finding ID, verified incidents, scope, target owner, and unresolved limits). When a
+twice-failed rule or empirical "performs better" claim governs AI agent or tool-routing behavior
+rather than code, name `agent-evals` for a binary regression case or measured comparison instead
+of writing unmeasured claims into prose guidance. Keep qualitative judgment, style, and design
 tradeoffs in the relevant design, writing, engineering, or skill guide. Keep a short pointer where readers start
 only if they would otherwise miss the owner.
 

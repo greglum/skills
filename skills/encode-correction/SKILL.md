@@ -52,7 +52,10 @@ options in order, stopping at the first that preserves the repository's contract
 3. **Existing gate:** extend a lint rule or focused check. Its diagnostic should identify the
    offending location and the supported replacement. Wire it into the actual required gate.
 4. **Behavior test:** extend the nearest suite only when it meets the repository's test-value
-   policy and detects a material failure beyond existing checks.
+   policy and detects a material failure beyond existing checks. For recurring AI agent or
+   tool-routing behavior defects that code, types, or lints cannot enforce, name `agent-evals`
+   with the verified failure traces as a binary regression case candidate (starting a full eval
+   suite only when requested).
 5. **Judgment guidance:** hand off qualitative style, design, or preference lessons to
    `learn-taste` (with verified examples, scope, and owner); keep one line at an existing
    instruction owner only when an unenforced boundary must remain inline, and report that it
