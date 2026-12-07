@@ -4,16 +4,23 @@
 import argparse
 import fcntl
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 
 FIELDS = "url,state,headRefOid,baseRefOid,baseRefName,isDraft,mergeStateStatus,reviewDecision,autoMergeRequest"
+ENDPOINTS = ("headRefOid", "baseRefOid", "baseRefName", "state")
+CHECK_GROUPS = {"pending": "pending", "fail": "failing", "cancel": "failing",
+                "pass": "passing", "skipping": "skipped"}
+EVIDENCE_ONLY = "Evidence only. Assess merge readiness separately."
+BODY_LIMIT = 1200
 THREADS = """
 query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
   repository(owner:$owner, name:$name) {
@@ -21,6 +28,19 @@ query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
       reviewThreads(first:100, after:$endCursor) {
         pageInfo { hasNextPage endCursor }
         nodes { id isResolved isOutdated path line }
+      }
+    }
+  }
+}
+"""
+BRIEF = """
+query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequest(number:$number) {
+      url state headRefOid baseRefOid baseRefName title body additions deletions changedFiles
+      closingIssuesReferences(first:100, after:$endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { number title url }
       }
     }
   }
@@ -89,22 +109,86 @@ def threads(repo, number):
     return sorted(result, key=lambda row: row["id"])
 
 
+def pr_checks(repo, number, *, include_state=False):
+    fields = "name,workflow,bucket,link"
+    if include_state:
+        fields += ",state"
+    checks = gh(["pr", "checks", str(number), "--repo", repo, "--json",
+                 fields], allowed=(0, 1, 8), empty_checks=True)
+    if not isinstance(checks, list) or any(row.get("bucket") not in CHECK_GROUPS for row in checks):
+        raise ValueError("unknown check schema")
+    return sorted(checks, key=lambda row: json.dumps(row, sort_keys=True))
+
+
+def require_same_endpoints(before, after):
+    if any(before[key] != after[key] for key in ENDPOINTS):
+        raise ValueError("PR endpoints changed during collection; retry after inspection")
+
+
 def snapshot(repo, number):
     before = metadata(repo, number)
-    checks = gh(["pr", "checks", str(number), "--repo", repo, "--json",
-                 "name,workflow,bucket,link"], allowed=(0, 1, 8), empty_checks=True)
-    if not isinstance(checks, list) or any(row.get("bucket") not in
-            {"pass", "fail", "pending", "skipping", "cancel"} for row in checks):
-        raise ValueError("unknown check schema")
-    value = {"pr": before, "checks": sorted(checks, key=lambda row: json.dumps(row, sort_keys=True)),
+    value = {"pr": before, "checks": pr_checks(repo, number),
              "comments": rest_records(repo, number, "comments"),
              "reviews": rest_records(repo, number, "reviews"),
              "inline_comments": rest_records(repo, number, "inline_comments"),
              "threads": threads(repo, number)}
-    after = metadata(repo, number)
-    if any(before[key] != after[key] for key in ("headRefOid", "baseRefOid", "baseRefName", "state")):
-        raise ValueError("PR endpoints changed during collection; retry after inspection")
+    require_same_endpoints(before, metadata(repo, number))
     return value
+
+
+def review_brief(repo, number):
+    owner, name = repo.split("/")
+    pages = gh(["api", "graphql", "--paginate", "--slurp", "-f", f"query={BRIEF}",
+                "-f", f"owner={owner}", "-f", f"name={name}", "-F", f"number={number}"])
+    pr = None
+    issues = []
+    for page in pages:
+        if page.get("errors"):
+            raise ValueError("GitHub returned issue pagination errors")
+        row = page["data"]["repository"]["pullRequest"]
+        if pr is None:
+            pr = row
+        require_same_endpoints(pr, row)
+        connection = row["closingIssuesReferences"]
+        issues.extend(connection["nodes"])
+    if pr is None or connection["pageInfo"]["hasNextPage"]:
+        raise ValueError("incomplete closing issue pagination")
+
+    groups = {group: [] for group in ("pending", "failing", "passing", "skipped")}
+    for check in pr_checks(repo, number, include_state=True):
+        groups[CHECK_GROUPS[check["bucket"]]].append(check)
+    require_same_endpoints(pr, metadata(repo, number))
+    body = pr["body"]
+    return {"notice": EVIDENCE_ONLY, "readiness": "not assessed", "url": pr["url"],
+            "head": pr["headRefOid"], "base": pr["baseRefOid"], "title": pr["title"],
+            "body_excerpt": body[:BODY_LIMIT], "body_truncated": len(body) > BODY_LIMIT,
+            "closing_issues": sorted(issues, key=lambda row: row["url"]),
+            "diff": {key: pr[key] for key in ("additions", "deletions", "changedFiles")},
+            "checks": groups}
+
+
+def untrusted(value):
+    text = "".join(char if char.isprintable() or char == "\n" else ascii(char)[1:-1] for char in value)
+    return f"<untrusted_pr_data>{html.escape(text, quote=False)}</untrusted_pr_data>"
+
+
+def brief_text(brief):
+    diff = brief["diff"]
+    suffix = " (truncated)" if brief["body_truncated"] else ""
+    lines = [brief["notice"], f"PR {brief['url']}", f"Head {brief['head']} / Base {brief['base']}",
+             f"Title: {untrusted(brief['title'])}", f"Body{suffix}: {untrusted(brief['body_excerpt'])}",
+             f"Diff: +{diff['additions']} -{diff['deletions']} across {diff['changedFiles']} files",
+             f"Closing issues ({len(brief['closing_issues'])})"]
+    for issue in brief["closing_issues"]:
+        lines.append(f"  #{issue['number']} {untrusted(issue['title'])} {issue['url']}")
+    for group, checks in brief["checks"].items():
+        lines.append(f"{group.capitalize()} checks ({len(checks)})")
+        for check in checks:
+            label = " / ".join(part for part in (check["workflow"], check["name"]) if part)
+            details = ", ".join(part for part in (check["bucket"], check.get("state")) if part)
+            link = f" {untrusted(check['link'])}" if check["link"] else ""
+            lines.append(f"  {untrusted(label)} ({details}){link}")
+    return "\n".join(lines)
 
 
 def load_state(path, target):
@@ -122,14 +206,24 @@ def load_state(path, target):
 
 
 def save_state(path, target, value):
-    pending = path.with_suffix(".tmp")
-    with pending.open("w") as handle:
-        os.chmod(pending, 0o600)
-        json.dump({"schema": 1, "target": target, "snapshot": value,
-                   "snapshot_hash": fingerprint(value)}, handle, sort_keys=True)
-        handle.flush()
-        os.fsync(handle.fileno())
-    pending.replace(path)
+    if path.is_symlink():
+        raise ValueError("refusing to overwrite symbolic link state file")
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    pending = Path(tmp_name)
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            fd = -1
+            json.dump({"schema": 1, "target": target, "snapshot": value,
+                       "snapshot_hash": fingerprint(value)}, handle, sort_keys=True)
+            handle.flush()
+            os.fsync(handle.fileno())
+        pending.replace(path)
+    except Exception:
+        if fd >= 0:
+            os.close(fd)
+        pending.unlink(missing_ok=True)
+        raise
 
 
 def observe(previous, current):
@@ -170,16 +264,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("number", type=int)
     parser.add_argument("--repo", required=True, help="GitHub.com owner/repository")
+    parser.add_argument("--brief", action="store_true", help="print one read-only PR review brief")
+    parser.add_argument("--json", action="store_true", help="print the brief as JSON")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--timeout", type=int, default=300, help="polling window in seconds")
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--state-dir", type=Path,
                         default=Path.home() / ".local/state/skills/monitor-pr")
     args = parser.parse_args()
-    if (args.number < 1 or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repo)
-            or args.interval < 5 or args.timeout < 1):
-        parser.error("positive PR/timeout, interval >= 5, and owner/repository required")
+    if args.json and not args.brief:
+        parser.error("--json requires --brief; watcher events already use JSON")
+    if args.number < 1 or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repo):
+        parser.error("positive PR number and owner/repository required")
     os.environ["GH_HOST"] = "github.com"
+    if args.brief:
+        brief = review_brief(args.repo, args.number)
+        print(json.dumps(brief, sort_keys=True) if args.json else brief_text(brief))
+        return 0
+    if args.interval < 5 or args.timeout < 1:
+        parser.error("positive timeout and interval >= 5 required")
     target = f"{args.repo.lower()}#{args.number}"
     args.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     path = args.state_dir / (hashlib.sha256(target.encode()).hexdigest() + ".json")

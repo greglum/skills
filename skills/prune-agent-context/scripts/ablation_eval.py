@@ -24,6 +24,7 @@ from ablation_packets import (  # noqa: E402
     load_json,
     require,
     validate_plan,
+    validate_usage,
     write_json_file,
 )
 from transcript_audit import audit_transcripts  # noqa: E402
@@ -68,10 +69,22 @@ def _validate_sealed_cases(key_data: Any, plan: dict[str, Any]) -> dict[str, dic
             and 0 <= meta["probe_passed"] <= meta["probe_total"],
             f"sealed key {cid} invalid probe counts",
         )
+        meta["usage"] = validate_usage(meta.get("usage"), f"sealed key {cid}")
         slot = (meta["task_id"], meta["condition"], meta["replicate"])
         require(slot not in seen_slots, f"duplicate replicate slot {slot}")
         seen_slots.add(slot)
     return cases
+
+
+def _usage_stats(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    reported = [row for row in rows if row["input_tokens"] is not None]
+    return {
+        "median_input_tokens": statistics.median(r["input_tokens"] for r in reported) if reported else None,
+        "median_cached_input_tokens": statistics.median(r["cached_input_tokens"] for r in reported) if reported else None,
+        "median_output_tokens": statistics.median(r["output_tokens"] for r in reported) if reported else None,
+        "usage_reported_count": len(reported),
+        "usage_missing_count": len(rows) - len(reported),
+    }
 
 
 def _validate_audit(audit: Any, expected_run_ids: set[str]) -> tuple[set[str], set[str], list[dict[str, Any]]]:
@@ -185,6 +198,7 @@ def score_ablation(
             "probe_passed_total": p_pass,
             "probe_total": p_tot,
             "probe_pass_rate": round(p_pass / p_tot, 4) if p_tot > 0 else None,
+            "usage": _usage_stats([m["usage"] for m in cases.values() if m["condition"] == cond]),
         }
 
     comparisons: list[dict[str, Any]] = []
@@ -348,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = write_json_file(Path(args.output), out) if args.output else json.dumps(out, indent=2, sort_keys=True) + "\n"
         sys.stdout.write(payload)
         return 0
-    except EvalError as exc:
+    except (EvalError, OSError, UnicodeDecodeError) as exc:
         sys.stderr.write(f"error: {exc}\n")
         return 2
 

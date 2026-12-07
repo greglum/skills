@@ -5,10 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import posixpath
 import random
 import re
 import secrets
+import shutil
+import stat
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -50,26 +54,72 @@ def _reject_nonfinite(token: str) -> Any:
     raise EvalError(f"non-finite JSON number: {token}")
 
 
-def load_json(path: Path) -> Any:
-    """Load strict JSON rejecting duplicate keys and NaN/Infinity."""
+def _read_regular_utf8(path: Path, *, replace_errors: bool = False) -> str:
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
-        raw = path.read_text(encoding="utf-8")
+        fd = os.open(path, flags)
     except OSError as exc:
         raise EvalError(f"cannot read {path}: {exc}") from exc
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise EvalError(f"not a regular file: {path}")
+        with os.fdopen(fd, "rb") as handle:
+            fd = -1
+            data = handle.read()
+    except OSError as exc:
+        raise EvalError(f"cannot read {path}: {exc}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
+    try:
+        return data.decode("utf-8", errors="replace" if replace_errors else "strict")
+    except UnicodeDecodeError as exc:
+        raise EvalError(f"invalid UTF-8 in {path}: {exc}") from exc
+
+
+def load_json(path: Path) -> Any:
+    """Load strict JSON rejecting duplicate keys and NaN/Infinity."""
+    raw = _read_regular_utf8(path, replace_errors=False)
     try:
         return json.loads(raw, object_pairs_hook=_unique_object_pairs, parse_constant=_reject_nonfinite)
     except json.JSONDecodeError as exc:
         raise EvalError(f"invalid JSON in {path}: {exc}") from exc
 
 
-def write_json_file(path: Path, data: Any) -> str:
-    """Serialize deterministic JSON and write to disk, creating parent folders."""
-    payload = json.dumps(data, indent=2, sort_keys=True) + "\n"
+def _write_atomic(path: Path, payload: str, *, mode: int | None = None) -> None:
+    if path.is_symlink():
+        raise EvalError(f"refusing symlink output path: {path}")
+    if path.exists() and path.is_dir():
+        raise EvalError(f"output path is a directory: {path}")
+    tmp_path: Path | None = None
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(payload, encoding="utf-8")
+        fd, raw_tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+        tmp_path = Path(raw_tmp)
+        try:
+            if mode is not None:
+                os.fchmod(fd, mode)
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                fd = -1
+                handle.write(payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+        finally:
+            if fd >= 0:
+                os.close(fd)
+        os.replace(tmp_path, path)
+        tmp_path = None
     except OSError as exc:
         raise EvalError(f"cannot write {path}: {exc}") from exc
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+
+
+def write_json_file(path: Path, data: Any, *, mode: int | None = None) -> str:
+    """Serialize deterministic JSON and write atomically, creating parent folders."""
+    payload = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    _write_atomic(path, payload, mode=mode)
     return payload
 
 
@@ -134,6 +184,26 @@ def validate_plan(plan: Any) -> dict[str, Any]:
     return plan
 
 
+USAGE_KEYS = ("input_tokens", "cached_input_tokens", "output_tokens")
+
+
+def validate_usage(usage: Any, label: str) -> dict[str, int | None]:
+    """Validate per-replicate token usage and return it normalized; None means all three keys null."""
+    if usage is None:
+        return dict.fromkeys(USAGE_KEYS)
+    require(isinstance(usage, dict), f"{label} usage must be an object or null")
+    require(set(usage.keys()) == set(USAGE_KEYS), f"{label} usage keys must be exactly {', '.join(USAGE_KEYS)}")
+    values = [usage[key] for key in USAGE_KEYS]
+    if all(value is None for value in values):
+        return dict.fromkeys(USAGE_KEYS)
+    require(
+        all(type(value) is int and value >= 0 for value in values),
+        f"{label} usage must be all null or all non-negative integers",
+    )
+    require(usage["cached_input_tokens"] <= usage["input_tokens"], f"{label} usage cached_input_tokens exceeds input_tokens")
+    return {key: usage[key] for key in USAGE_KEYS}
+
+
 def validate_runs(runs: Any) -> list[dict[str, Any]]:
     """Validate replicate run descriptors strictly."""
     require(isinstance(runs, list) and len(runs) >= 1, "runs must be a non-empty JSON array")
@@ -170,6 +240,8 @@ def validate_runs(runs: Any) -> list[dict[str, Any]]:
                 isinstance(row["excluded_paths"], list) and all(is_text(p) for p in row["excluded_paths"]),
                 f"run {idx} excluded_paths must be a list of non-empty strings",
             )
+        if "usage" in row:
+            validate_usage(row["usage"], f"run {idx}")
         for opt in ("worktree_path", "artifact_summary_path", "transcript_path"):
             if opt in row and row[opt] is not None:
                 require(isinstance(row[opt], str), f"run {idx} {opt} must be a string or null")
@@ -244,6 +316,16 @@ def _collect_leak_tokens(runs: list[dict[str, Any]], plan_data: dict[str, Any] |
     return sorted(raw_tokens, key=len, reverse=True), _build_condition_regex(cond_tokens)
 
 
+_USAGE_METADATA_RE = re.compile(
+    r"""(?ix)(?:["']?(?:input_tokens|cached_input_tokens|output_tokens|prompt_tokens|completion_tokens|cache_read_input_tokens)["']?\s*[:=]\s*[0-9]+)"""
+)
+
+
+def _reject_usage_leak(text: str, label: str) -> None:
+    if _USAGE_METADATA_RE.search(text):
+        raise EvalError(f"{label} contains structured run-usage metadata that would leak condition size to the judge")
+
+
 def blind_runs(
     runs_path: Path,
     out_dir: Path,
@@ -252,12 +334,19 @@ def blind_runs(
     plan_path: Path | None = None,
 ) -> dict[str, Any]:
     """Generate anonymized judge packets and a sealed answer key outside out_dir."""
+    require(not out_dir.is_symlink(), f"refusing symlink out-dir: {out_dir}")
+    require(not key_out.is_symlink(), f"refusing symlink key-out: {key_out}")
     resolved_out = out_dir.resolve()
     resolved_key = key_out.resolve()
     require(
         resolved_key != resolved_out and not resolved_key.is_relative_to(resolved_out),
         "key-out must be placed outside out-dir so the judge never sees the mapping",
     )
+    if resolved_out.exists():
+        require(resolved_out.is_dir(), f"out-dir is not a directory: {resolved_out}")
+    if resolved_key.exists():
+        require(not resolved_key.is_dir(), f"key-out is a directory: {resolved_key}")
+
     runs = validate_runs(load_json(runs_path))
     plan_data = load_json(plan_path) if plan_path is not None else None
     leak_tokens, cond_regex = _collect_leak_tokens(runs, plan_data)
@@ -266,11 +355,7 @@ def blind_runs(
     rng = random.Random(seed) if seed is not None else secrets.SystemRandom()
     rng.shuffle(order)
 
-    resolved_out.mkdir(parents=True, exist_ok=True)
-    for stale in list(resolved_out.glob("case-*.patch")) + list(resolved_out.glob("case-*.artifact.txt")):
-        stale.unlink(missing_ok=True)
-    (resolved_out / "manifest.json").unlink(missing_ok=True)
-
+    staged_files: list[tuple[str, str]] = []
     manifest_cases: list[dict[str, Any]] = []
     sealed_cases: dict[str, dict[str, Any]] = {}
     width = max(2, len(str(len(order))))
@@ -278,24 +363,22 @@ def blind_runs(
     for idx, row in enumerate(order, 1):
         case_id = f"case-{idx:0{width}d}"
         diff_src = Path(row["diff_path"])
-        require(diff_src.is_file(), f"diff_path not found for {row['run_id']}: {diff_src}")
-        diff_clean, diff_redactions = sanitize_text(
-            diff_src.read_text(encoding="utf-8", errors="replace"), leak_tokens, cond_regex
-        )
+        diff_raw = _read_regular_utf8(diff_src, replace_errors=True)
+        _reject_usage_leak(diff_raw, f"diff_path for {row['run_id']}")
+        diff_clean, diff_redactions = sanitize_text(diff_raw, leak_tokens, cond_regex)
         diff_name = f"{case_id}.patch"
-        (resolved_out / diff_name).write_text(diff_clean, encoding="utf-8")
+        staged_files.append((diff_name, diff_clean))
 
         art_name: str | None = None
         art_redactions = 0
         art_path_raw = row.get("artifact_summary_path")
         if is_text(art_path_raw):
             art_src = Path(art_path_raw)
-            require(art_src.is_file(), f"artifact_summary_path not found for {row['run_id']}: {art_src}")
-            art_clean, art_redactions = sanitize_text(
-                art_src.read_text(encoding="utf-8", errors="replace"), leak_tokens, cond_regex
-            )
+            art_raw = _read_regular_utf8(art_src, replace_errors=True)
+            _reject_usage_leak(art_raw, f"artifact_summary_path for {row['run_id']}")
+            art_clean, art_redactions = sanitize_text(art_raw, leak_tokens, cond_regex)
             art_name = f"{case_id}.artifact.txt"
-            (resolved_out / art_name).write_text(art_clean, encoding="utf-8")
+            staged_files.append((art_name, art_clean))
 
         manifest_cases.append(
             {
@@ -314,9 +397,43 @@ def blind_runs(
             "status": row["status"],
             "probe_passed": row["probe_passed"],
             "probe_total": row["probe_total"],
+            "usage": validate_usage(row.get("usage"), row["run_id"]),
             "leak_redactions": diff_redactions + art_redactions,
         }
 
-    write_json_file(resolved_out / "manifest.json", {"schema_version": 1, "case_count": len(manifest_cases), "cases": manifest_cases})
-    write_json_file(resolved_key, {"schema_version": 1, "case_count": len(sealed_cases), "cases": sealed_cases})
+    existed = resolved_out.exists()
+    stage_parent = resolved_out if existed else resolved_out.parent
+    stage_dir: Path | None = None
+    try:
+        stage_parent.mkdir(parents=True, exist_ok=True)
+        stage_dir = Path(tempfile.mkdtemp(prefix=".blind-stage-", dir=stage_parent))
+        for fname, content in staged_files:
+            (stage_dir / fname).write_text(content, encoding="utf-8")
+        manifest_payload = json.dumps(
+            {"schema_version": 1, "case_count": len(manifest_cases), "cases": manifest_cases},
+            indent=2,
+            sort_keys=True,
+        ) + "\n"
+        (stage_dir / "manifest.json").write_text(manifest_payload, encoding="utf-8")
+
+        write_json_file(resolved_key, {"schema_version": 1, "case_count": len(sealed_cases), "cases": sealed_cases}, mode=0o600)
+
+        if not existed:
+            os.rename(stage_dir, resolved_out)
+            stage_dir = None
+        else:
+            new_names = {fname for fname, _ in staged_files} | {"manifest.json"}
+            for name in new_names:
+                os.replace(stage_dir / name, resolved_out / name)
+            for stale in list(resolved_out.glob("case-*.patch")) + list(resolved_out.glob("case-*.artifact.txt")):
+                if stale.name not in new_names:
+                    stale.unlink(missing_ok=True)
+            stage_dir.rmdir()
+            stage_dir = None
+    except OSError as exc:
+        raise EvalError(f"cannot publish blinded packets to {resolved_out}: {exc}") from exc
+    finally:
+        if stage_dir is not None and stage_dir.exists():
+            shutil.rmtree(stage_dir, ignore_errors=True)
+
     return {"manifest_path": str(resolved_out / "manifest.json"), "key_path": str(resolved_key), "cases": len(sealed_cases)}

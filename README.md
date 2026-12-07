@@ -8,7 +8,7 @@ Visit [GregLum.com](https://greglum.com/) for longer explanations and project no
 
 ## Quick install
 
-Pick the method that fits your AI coding agent. Start with a few skills or one pack rather than installing all 113 globally.
+Pick the method that fits your AI coding agent. Start with a few skills or one pack rather than installing all 114 globally.
 
 ### 1. Universal CLI (`skills.sh` / `npx skills`)
 
@@ -60,13 +60,13 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 | **Claude Code** | `/plugin marketplace add greglum/skills`, `npx skills add`, or `--harness claude` | `~/.claude/skills/` (or plugin cache) | `/skill-name` (local/npx) or `/<pack>:<skill-name>` (plugin) | Automatic skills load from `description`; explicit-only skills set `disable-model-invocation: true` |
 | **OpenAI Codex** | `npx skills add` or `--harness codex` | `~/.agents/skills/` | `$skill-name` | Respects `agents/openai.yaml` (`allow_implicit_invocation: false`) and includes Codex-only skills |
 | **Google Antigravity** | `npx skills add` or `--harness antigravity` | `~/.gemini/config/skills/` | `/skill-name` or name the skill in prompt | Supports `/skill-name` in App and CLI; install curated subsets with `--only` or `--pack` |
-| **Cursor, Copilot, OpenCode, others** | `npx skills add greglum/skills` | Harness default | Harness default | Standard `agentskills.io` `skills/<name>/SKILL.md` layout |
+| **Cursor, GitHub Copilot, OpenCode, and other Agent Skills harnesses** | `npx skills add greglum/skills` | Harness default (or project `.agents/skills/`) | Harness default or name the skill | Standard `agentskills.io` `skills/<name>/SKILL.md` layout |
 
 ## Repository architecture
 
 | Path | Role |
 | --- | --- |
-| `skills/<name>/` | 113 self-contained Agent Skills (`SKILL.md`, `references/`, `scripts/`, `assets/`, `agents/openai.yaml`) |
+| `skills/<name>/` | 114 self-contained Agent Skills (`SKILL.md`, `references/`, `scripts/`, `assets/`, `agents/openai.yaml`) |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace manifest synchronized with `packs.json` and `harnesses.json` |
 | `packs.json`, `harnesses.json` | Curated install packs, companion-skill dependencies, and Codex-only exclusions |
 | `scripts/` | Catalog validator (`check.py`, `check_catalog_rules.py`), comment ratchet (`check_comments.py`), symlink installer (`install.py`), and full test runner (`verify.sh`) |
@@ -98,6 +98,7 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 | Prune bloated agent instructions and prove what helps | [prune-agent-context](skills/prune-agent-context/SKILL.md) (by name) | Code-enforced rules and a blinded A/B/C ablation scorecard |
 | Review selected agent-history exports | [analyze-agent-history](skills/analyze-agent-history/SKILL.md) | Text-free correction candidates and coverage limits |
 | Check a web page across widths and states | [fit-surface](skills/fit-surface/SKILL.md) | A measured layout and accessibility check |
+| Fuzz UI action sequences for state bugs | [ui-property-fuzz](skills/ui-property-fuzz/SKILL.md) | Property specs and a 1-minimal failing action trace (`shrink_trace.py`) |
 | Measure and speed up macOS app cold launch | [half-bounce-launch](skills/half-bounce-launch/SKILL.md) | LaunchServices/external timings, Mach-O/dyld hygiene checks, and startup PGO steps |
 | Understand a large change before reviewing it | [guided-review](skills/guided-review/SKILL.md) | A reading guide tied to the actual diff |
 | Investigate a disputed dashboard number | [reconcile-metric](skills/reconcile-metric/SKILL.md) | An independent calculation with the difference explained |

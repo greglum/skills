@@ -8,7 +8,7 @@ architecture/spec docs) into atomic claims. Give every claim exactly one class.
 | Class | Test question | Action |
 | --- | --- | --- |
 | `DELETE` | Does current source code, a type definition, a manifest, a schema, or a code index already state this fact authoritatively? | Delete the prose immediately. |
-| `ENFORCE_THEN_DELETE` | Can a compiler, type signature, schema validator, linter, AST rule, or unit/contract test reject violations deterministically without human taste? | Implement and prove the executable check first, wire it into CI/gates, then delete the prose. |
+| `ENFORCE_THEN_DELETE` | Can a compiler, type signature, schema validator, linter, AST rule, unit/contract test, property-based test, or fixed `tdd` replay test from a `ui-property-fuzz` trace reject violations deterministically without human taste? | Implement and prove the executable check first, wire it into CI/gates, then delete the prose. |
 | `KEEP_CANDIDATE` | Does this require product judgment, external system context, or human approval that no local automated check can verify? | Trim to the shortest concrete form at its narrowest owner, then test it in Phase 3 ablation. |
 
 ## 2. Concrete classification examples
@@ -39,6 +39,9 @@ architecture/spec docs) into atomic claims. Give every claim exactly one class.
   validators, or contract tests.
 - **Doc/link/command freshness** ("every skill must appear in `catalog.md`"): encode in
   a manifest/link check script wired into `verify.sh` or CI.
+- **Invariants one example cannot reject** ("sorting is stable", "serialize then parse
+  round-trips", "a closed dialog never leaves focus trapped"): encode as a property
+  test with a generator, or as a pinned UI-property trace.
 - **Formatting and comment rules** ("no em dashes in docs", "no explanatory comments"):
   encode in existing lint or verify scripts.
 
@@ -60,11 +63,18 @@ When converting an `ENFORCE_THEN_DELETE` claim:
 1. **Types and module boundaries first:** narrow an API or type so invalid calls do
    not compile or validate.
 2. **Existing linter or repo checker second:** extend the tool the repository already
-   runs. Write a repairable diagnostic naming `file:line`, the violated invariant, and
-   the concrete replacement.
+   runs (ESLint or AST checks, or Semgrep rules verified with `semgrep --test` valid
+   and invalid samples when the repo already runs Semgrep). Write a repairable
+   diagnostic naming `file:line`, the violated invariant, and the concrete replacement.
 3. **Contract or behavior test third:** extend the closest suite only when the failure
    is materially harmful and not already caught by types or lints.
-4. **Planted-defect proof (mandatory):**
+4. **Property-based and fixed UI-replay invariant tests fourth:** use only when a
+   single example cannot reject the claim and a generator or scripted state assertion
+   can. Use `property-testing` for code invariants, or a fixed replay test written
+   with `tdd` from a `ui-property-fuzz` minimized trace. This rung never ranks above
+   types or linters. Unpinned open-ended UI exploration is non-deterministic and stays
+   out of `ENFORCE_THEN_DELETE`; keep such claims as `KEEP_CANDIDATE`.
+5. **Planted-defect proof (mandatory, for every rung):**
    - Introduce one realistic violation of the rule in a temporary edit or scratch copy.
    - Run the check and confirm it exits nonzero for the exact intended reason.
    - Revert the violation and confirm the clean tree exits `0`.

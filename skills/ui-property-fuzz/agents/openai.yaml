@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Property Fuzz"
+  short_description: "Explore a live UI and shrink a failing action trace"
+  default_prompt: "Use $ui-property-fuzz to explore this running UI against temporal properties and shrink any failing action trace."
+
+policy:
+  allow_implicit_invocation: true

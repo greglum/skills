@@ -86,10 +86,15 @@ unconfirmed rule gap is stated.
 ## 5. Clean the prose
 
 Run the `deslop` skill on the drafts when available; if unavailable, mark the prose pass as
-unrun. Record which checks ran. Then rerun `draft_helper.py count` and recheck the fact
-trace, since edits move both.
+unrun. Record which checks ran. After a prose edit, when `deslop` is available, run its
+`preserve.py` fact-preservation check against the pre-edit draft (see `deslop` for the command).
+Exit 0 means number, URL, code, and caveat tokens still match. Exit 1 means a fact token
+changed; restore it, or record why the removed token carried no fact or limit, before the gate.
+The check is lexical and does not prove meaning survived.
+Then rerun `draft_helper.py count` and recheck the fact trace, since edits move both.
 
-Done when the deslop result is attached (or reported unrun), and counts and traces still hold.
+Done when the deslop result is attached (or reported unrun), the preservation check passed
+or its drift was restored, and counts and traces still hold.
 
 ## 6. Hold for the user
 

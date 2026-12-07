@@ -73,6 +73,11 @@ Complete these checks before finishing:
 - Remove all `[DEBUG-<id>]` logs and temporary probes, then verify zero remaining hits with `rg` or `grep`.
 - Delete throwaway harnesses and scratch fixtures created during investigation (or save explicitly requested diagnostic artifacts with secrets redacted).
 - Summarize the confirmed root cause, eliminated hypotheses, exact before/after verification commands and exit receipts (keeping passed, failed, unavailable, and unrun checks separate), and any architectural seam gap.
+- When a pull request is in scope, save the exact before-patch failing command, exit code, and
+  minimal failure excerpt alongside the after-patch passing command, exit code, and output path
+  (repository runner only, for example `vitest run`, `pytest`, `cargo test`, or `unittest`), and
+  attach both receipts to the PR when PR writes are authorized; otherwise report them for the
+  user to attach.
 - Hand off confirmed sibling-defect hunts to `find-bug-variants` when available and requested, supplying the confirmed seed, violated invariant, triggering condition, and source location (if unavailable, report the confirmed seed and mark the sibling sweep unrun).
 
 ## Provenance

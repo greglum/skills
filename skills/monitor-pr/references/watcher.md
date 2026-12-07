@@ -28,9 +28,10 @@ state directory. All owners must use the same directory; this is not a cross-mac
 Corrupt or incompatible state fails visibly. Preserve it and use a new directory to rebaseline.
 A crash between output and save can replay an event; notifications are not exactly-once.
 
-Exit codes: `0` initial snapshot (`--once`), an event, or terminal merged/closed state;
-`3` deadline reached without a new event; `1` access, API, schema, race or state error;
-`2` invalid arguments or another watcher holds the lock; `130` interrupted. No exit code means
+Exit codes: `0` initial snapshot (`--once`), an event, `--brief` output, or terminal merged/closed state;
+`3` deadline reached without a new event; `1` access, API, pagination, schema, race or state error;
+`2` invalid arguments or another watcher holds the lock; `130` interrupted. `--brief` writes no
+state and ignores polling flags (`--once`, `--timeout`, `--interval`, `--state-dir`). No exit code means
 ready to merge. A failure preserves the prior successful snapshot. A head/base change during
 collection rejects that sample. GitHub cannot supply an atomic multi-API snapshot; re-read
 live gates before acting. A transient failure ends this bounded run; inspect rate limits and

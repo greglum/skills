@@ -102,7 +102,10 @@ Review `$eval_dir/inventory.json` and read
    - **`ENFORCE_THEN_DELETE` (mechanically enforceable):** naming conventions,
      layer/import boundaries, forbidden patterns or APIs, schema/error contracts,
      required commands/links, formatting, or size/complexity bounds that a type
-     system, compiler, linter, AST check, or test can reject deterministically.
+     system, compiler, linter, AST check, focused test, property-based test, or a fixed
+     replay test written with `tdd` from a `ui-property-fuzz` minimized trace can reject
+     deterministically. Unpinned open-ended UI exploration is non-deterministic and stays
+     out of this class.
    - **`KEEP_CANDIDATE` (irreducible judgment call):** product tradeoffs, external
      constraints, human approval gates, or workflow judgment that automated checks
      cannot catch. Keep only if concise and routed to its narrowest owner; every
@@ -126,10 +129,18 @@ in the repository's existing owners.
       unrepresentable.
    2. **Existing linter, AST check, or architecture test** wired into the repo's
       real CI or verification script, with a repairable error message (file:line,
-      violated rule, and concrete replacement). Do not invent a second lint
-      framework when an existing checker can carry the rule.
+      violated rule, and concrete replacement). When the repo already runs Semgrep,
+      carry the rule as a Semgrep rule tested with `semgrep --test` valid and
+      invalid samples. Do not invent a second lint framework when an existing
+      checker can carry the rule.
    3. **Focused behavior or contract test** in the closest existing suite,
       honoring the repository's test-economy bar.
+   4. **Property-based or fixed UI-replay invariant test**, only when a single
+      example cannot reject the claim but a generator or scripted state assertion
+      can: `property-testing` for code invariants, or a fixed replay test written
+      with `tdd` from a `ui-property-fuzz` minimized trace. Never rank it above
+      types or linters. Open-ended UI exploration that is not pinned to a replayable
+      trace is non-deterministic, so keep its claims `KEEP_CANDIDATE`.
 2. **Prove every new check with a planted defect:** in an isolated scratch copy or
    temporary edit, introduce one realistic violation of the rule, verify the check
    fails for the intended reason, revert the planted defect, and verify the valid
@@ -272,7 +283,10 @@ judge grades plus automated probe scores are saved.
 3. **Convert recurring replicate failure modes into tests or lints, never prose:**
    inspect the judge rationales and automated probe failures across all replicates.
    If a mistake recurred across runs, add a deterministic test, type constraint, or
-   lint rule (with bad-form proof) rather than adding new prose instructions.
+   lint rule (with bad-form proof) rather than adding new prose instructions. Use
+   the enforcement order from Phase 2: a property-based test or a fixed replay
+   test written with `tdd` from a `ui-property-fuzz` minimized trace when one
+   example cannot reject the failure.
 4. **Verify the final tree:** rerun all native repository build, type, lint, and
    test checks, confirm `git status` shows zero leaked temp files and zero touched
    `occupied_paths`, and remove `"$eval_dir"` unless the user asked to keep eval
@@ -291,7 +305,9 @@ bytes and files removed, and new executable checks added. Include:
    owner path and planted-defect proof result.
 4. **Blinded ablation scorecard:** `plan_sha256`, `verify-commits` result,
    per-condition medians, IQRs, min/max, probe pass rates, pairwise deltas,
-   pre-registered rule verdicts, and any failed or contaminated replicates.
+   per-condition median input, cached input, and output tokens (with reported and
+   missing counts) alongside bytes removed, pre-registered rule verdicts, and any
+   failed or contaminated replicates.
 5. **Transcript audit:** which docs and skills were opened per condition, which
    were never opened, and any leaks detected.
 6. **Qualitative findings and follow-ups:** concrete cases where extra text helped

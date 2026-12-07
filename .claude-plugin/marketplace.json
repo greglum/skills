@@ -67,6 +67,7 @@
         "./skills/to-tickets",
         "./skills/tune-tests",
         "./skills/ui-motion",
+        "./skills/ui-property-fuzz",
         "./skills/write-swift"
       ]
     },

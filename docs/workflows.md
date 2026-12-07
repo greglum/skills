@@ -31,6 +31,7 @@ invocation modes. This map suggests a shortest path; it does not invoke skills o
 | Build a portable palette, typeface, or theme | [design-system-craft](../skills/design-system-craft/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md) | Measured color roles, font proof, matching public exports |
 | Build or improve a web UI | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md) | Layout, focus, accessibility, actions checked live |
 | Stress-test UI edge states | [break-ui](../skills/break-ui/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md) for responsive layout sweeps | Schema worst-case toggle, empty/one/1k states, fix report |
+| Fuzz UI action sequences for state bugs | [ui-property-fuzz](../skills/ui-property-fuzz/SKILL.md) | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md), [tdd](../skills/tdd/SKILL.md) | Property specs, 1-minimal failing trace (`shrink_trace.py`), repro handoff |
 | Align dual client surfaces | [client-parity](../skills/client-parity/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), contract tests | Ranking, gates, shortcuts, races, refresh aligned |
 | Render model-arranged UI | [bounded-generative-ui](../skills/bounded-generative-ui/SKILL.md) | UI components and fixed view | Validated layout, keyboard, fallback checks |
 | Verify native iOS UI | [ios-ui-check](../skills/ios-ui-check/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md) | Native actions, accessibility, assistive evidence |

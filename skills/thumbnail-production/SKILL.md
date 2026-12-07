@@ -1,7 +1,7 @@
 ---
 name: thumbnail-production
 description: Create, revise, or review post-release tests for YouTube thumbnails, LinkedIn video covers, and social images from a brief, script, or video. Research concepts, use cleared photos or generated art, and check exports. Not video production (motion-film), clip cutting (repurpose-long-video), or campaigns (content-marketing).
-compatibility: Needs an available image-generation or composition tool to produce images. Research needs browsing; photo inputs must be supplied or authorized for the task. Without required tools, deliver the brief and state which images or checks remain blocked.
+compatibility: Needs an available image-generation or composition tool to produce images. Research needs browsing; photo inputs must be supplied or authorized for the task. Without required tools, deliver the brief and state which images or checks remain blocked. scripts/export_aspects.py needs Python 3.10+ and the standard library for dry-run crop plans. A live export needs magick or ffmpeg on PATH.
 ---
 
 # Thumbnail production
@@ -88,6 +88,21 @@ lettering fails. Save the actual prompts, selected inputs, and composition priva
 install the source author's studio or pick their model by default. If no suitable tool is
 available, deliver the brief and name the blocked image output explicitly.
 
+Crop the text-free master before type is burned in:
+
+```bash
+python3 -I <skill>/scripts/export_aspects.py --input <master> --output-dir <new-empty-dir> --presets square,wide,portrait,feed
+```
+
+Presets follow placement defaults: square 1080x1080, wide 1280x720, feed 1080x1350, portrait
+1080x1920. The script takes the largest centered crop with that exact aspect, strips metadata,
+and writes `<output-dir>/manifest.json`. Use `--plan <plan.json>` with top-level
+`{"exports": [...]}` for explicit crops (each entry has `name`, `width`, `height`, and optional
+`crop` with `x`, `y`, `width`, `height` in source pixels). `--dry-run` prints the crop plan and writes nothing. A non-empty output directory is
+refused. After a live run, inspect the manifest for each path, SHA-256, target and actual
+dimensions, byte size, crop, and `upscaled` value. `upscaled: true` means the crop width or
+height is below the target; start from a larger master or record that flag in the brief.
+
 Before creating platform exports, read [platform limits and test rules](references/platforms.md)
 and verify current requirements for each target surface. Private review exports may proceed
 without account or composer access; label those checks unverified. Check the actual upload
@@ -95,8 +110,9 @@ surface and its account-specific controls before describing exports as ready to 
 
 Inspect each export at full size and a small feed preview. Check readable type, focal subject,
 likeness, hands/edges, crop, duration-badge overlap, claim accuracy, and private details. Probe
-actual format, dimensions, and byte size, and recheck stripped metadata on delivery copies; a
-filename is not proof. Preserve editable source and known good exports.
+actual format, dimensions, and byte size from `manifest.json`, and recheck that delivery copies
+have no embedded personal metadata; a filename is not proof. Preserve editable source and known
+good exports.
 
 **Production completion:** production finishes when all requested exports (or the brief with
 named blocked outputs) are delivered alongside a preview/contact sheet, exact artifact paths,

@@ -47,6 +47,17 @@ Vitals thresholds are LCP <=2.5 s, INP <=200 ms, CLS <=0.1 at the 75th percentil
 segmented mobile/desktop. Lighthouse without interaction does not measure INP; TBT
 is a proxy. Missing field data stays unknown if field performance is in frozen scope.
 
+### Lab web-vitals A/B comparison (Lighthouse)
+
+Compare base and candidate builds on the identical URL or route, device profile (mobile or
+desktop), and throttling settings; prefer simulated throttling in shared CI to cut jitter.
+Run at least three repetitions per build (five when practical). Take the representative
+median run `computeMedianRun` selects (a blend of performance metrics, distinct from the
+median of LCP alone), not a mean or a single shot, and report its LCP alongside every raw
+run. Link base and candidate HTML and JSON reports, and pass the paired samples to
+`compare-experiments` for statistical delta judgment. Lab Lighthouse still does not measure
+field INP or real-user percentiles.
+
 ## Primary sources and provenance
 
 These links support measurement choices, not the local scoring formula. Observed

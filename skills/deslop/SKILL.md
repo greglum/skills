@@ -2,7 +2,7 @@
 name: deslop
 description: Remove AI tells from prose in docs, READMEs, and i18n or UI copy strings (plain-language, de-AI), keeping facts intact. Audits report without editing. Not for UI layouts (deslop-ui), doc drift (docs-sync), social drafting, or code refactoring (simplify-code).
 license: MIT
-compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). Vale, optional prose-rewrite or prose-rubric skills, and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
+compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). scripts/preserve.py needs Python 3.10+ and the standard library. Vale, optional prose-rewrite or prose-rubric skills, and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
 metadata:
   version: "1.0.0"
 ---
@@ -69,9 +69,14 @@ Vale rule configuration.
    advisory for technical writing.
 6. **Verify.** Run required project gates and relevant existing checks. Preserve
    snapshot/test update gates and render changed screens where applicable. Re-grep the required phrases
-   and anchors from step 1. Confirm `git diff` shows prose-only changes. If any gate or
-   required-phrase grep fails after multi-file edits, repair or revert the offending edit
-   before reporting.
+   and anchors from step 1. Run `python3 -I <skill>/scripts/preserve.py ORIGINAL REVISED` for each edited prose
+   file against its pre-edit text. Exit 0 means the number, URL, code, and caveat counts match.
+   Exit 1 means a checked token was added or removed; restore it, or record why the
+   removed token carried no fact or limit, then run the check again if edited.
+   The checker is lexical: `semantic_reword_checked` stays false, so a passing run still needs
+   the meaning check from step 4. Confirm `git diff` shows prose-only changes. If any gate,
+   preserve check, or required-phrase grep fails after multi-file edits, repair or revert the
+   offending edit before reporting.
 7. **Report.** In edit mode: what changed, grouped by tell; before and after counts from
    scripts when scans completed; dispositions for kept hits; each check run with its result;
    and any check that could not run, named as unrun. In audit mode: list every hit with file,
@@ -96,3 +101,6 @@ delivered and offers the edit.
   bundled config (no repository gains a config file). On a cold cache it exits 2 without
   downloading until `--sync` is passed after user confirmation for network access. Exit 2
   also reports missing Vale or setup failure (see Vale install docs if absent).
+- `python3 -I <skill>/scripts/preserve.py ORIGINAL REVISED [--json]` compares number, URL, code, and caveat
+  token counts. Exit 0 when every checked multiset matches, 1 when a token was added or
+  removed, 2 on usage or a missing file. JSON sets `semantic_reword_checked` to false.

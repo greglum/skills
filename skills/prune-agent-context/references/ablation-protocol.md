@@ -107,11 +107,24 @@ Record every replicate (including failed or timed-out ones) in `$eval_dir/runs.j
     "excluded_paths": [],
     "probe_passed": 8,
     "probe_total": 8,
+    "usage": {"input_tokens": 52000, "cached_input_tokens": 31000, "output_tokens": 4100},
     "notes": "optional private run notes; stripped from blinded packets"
   }
 ]
 ```
 
+- `usage` is optional. When present and not `null`, it must contain exactly
+  `input_tokens`, `cached_input_tokens`, and `output_tokens`. Either all three are
+  `null` (the harness cannot report tokens; never record fake zeros) or all three are
+  non-negative integers (booleans rejected) with `cached_input_tokens <= input_tokens`.
+  `blind` stores `usage` only in `sealed-key.json`. It never appears in
+  `blinded/manifest.json` or judge packets, because input token counts reveal which
+  condition ran.
+- `blind` also hard-stops with exit `2` if any `diff_path` or `artifact_summary_path`
+  contains structured token-usage counts (`input_tokens: 12000`, `prompt_tokens=4500`,
+  etc.) that would leak condition size to the judge. To recover, remove harness usage
+  summaries from the artifact summary file while keeping `usage` in `runs.json`, then
+  rerun `blind`.
 - For condition `B`, list all `A`-only paths in `excluded_paths`.
 - For condition `C`, list all `A`-only and `B`-only skills, rules, and docs in
   `excluded_paths`.
@@ -148,7 +161,16 @@ self-preference bias) or fresh isolated judge session** ONLY:
 ]
 ```
 
-## 6. Interpreting verdicts from `ablation_eval.py score`
+## 6. Token usage in the scorecard
+
+`score` adds `conditions[cond]["usage"]` to `scorecard.json` after unblinding, over
+every recorded replicate of that condition (failed and timed-out runs included):
+`median_input_tokens`, `median_cached_input_tokens`, `median_output_tokens` (`null`
+when no replicate reported usage), `usage_reported_count`, and `usage_missing_count`.
+Omitted or all-`null` `usage` counts as missing. Usage is reported alongside bytes
+removed. It does not change `recommended_winner` or the prune rule.
+
+## 7. Interpreting verdicts from `ablation_eval.py score`
 
 - `KEEP_LARGER`: larger text set beat the smaller set by at least
   `min_median_delta` with zero per-task median regression, zero probe regression,

@@ -9,20 +9,20 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | Skill | What it does | Runs |
 | --- | --- | --- |
 | [`acp`](../skills/acp/SKILL.md) | Review task-owned changes, commit them in cohesive groups, and push to the authorized destination. | By name, Codex only |
-| [`agent-evals`](../skills/agent-evals/SKILL.md) | Build, isolate, calibrate, and score AI agent evals with binary rubrics, pass@k/pass^k, cross-model judges, and feature maps. | Automatic |
-| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repository for agent work, then plan and implement requested improvements (assessment-only by default). | Automatic |
+| [`agent-evals`](../skills/agent-evals/SKILL.md) | Build, isolate, calibrate, and score AI agent evals with binary rubrics, pass@k/pass^k, judges, and feature maps. | Automatic |
+| [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repo for agent work, then plan and apply requested fixes (read-only by default). | Automatic |
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
-| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map functional requirements and design parameters into an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
+| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
 | [`break-ui`](../skills/break-ui/SKILL.md) | Stress-test UI components with schema-backed worst-case data behind a dev-only toggle. | Automatic |
 | [`client-parity`](../skills/client-parity/SKILL.md) | Audit and align dual client surfaces on search ranking, feature gates, shortcuts, async races, and refresh state. | Automatic |
-| [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit recurring cloud alerts, reconcile live spend and free-tier cliffs against IaC and docs, and check cross-cloud cost-bound parity. | Automatic |
+| [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit cloud alerts, reconcile live spend and free-tier cliffs against IaC, and check cost parity. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
@@ -30,8 +30,8 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`converge-architecture`](../skills/converge-architecture/SKILL.md) | Converge a codebase toward its day-one target architecture across closed-loop refactoring rounds in an isolated worktree. | By name |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`creative-direction`](../skills/creative-direction/SKILL.md) | Diverge with seeded wildcard cards, lock mutually exclusive concepts, assemble moodboards, and write a brand identity spec. | Automatic |
-| [`deep-research`](../skills/deep-research/SKILL.md) | Run bounded multi-agent deep research across non-overlapping angles against primary sources and synthesize a cited report with explicit gaps. | Automatic |
-| [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive code and config comments, move decisions into ADRs, draft excuse issues, and set up a comment-ban ratchet. | By name |
+| [`deep-research`](../skills/deep-research/SKILL.md) | Run bounded multi-agent research across non-overlapping primary sources and synthesize a cited report. | Automatic |
+| [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive comments, move decisions to ADRs, and set up a comment-ban ratchet. | By name |
 | [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
 | [`deprecation-and-migration`](../skills/deprecation-and-migration/SKILL.md) | Retire legacy APIs or features, run expand/contract schema rollouts, or migrate internal callers cleanly. | Automatic |
 | [`design-interview`](../skills/design-interview/SKILL.md) | Interview the user through underspecified ideas or design trees before specs. | By name |
@@ -44,7 +44,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Prepare source-backed LinkedIn and X drafts for human review; never posts them. | By name |
 | [`docs-sync`](../skills/docs-sync/SKILL.md) | Audit or update project documentation against current source, commands, plans, and ownership. | Automatic |
 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Define codebase ubiquitous language, domain types, and selective ADRs. | Automatic |
-| [`dream-queue`](../skills/dream-queue/SKILL.md) | Turn live Git, worktree, and GitHub state into at most three evidence-backed priorities in .dreams/ for tomorrow, or verify them next morning. | Automatic |
+| [`dream-queue`](../skills/dream-queue/SKILL.md) | Turn live Git, worktree, and GitHub state into up to three priorities in .dreams/ for tomorrow. | Automatic |
 | [`encode-correction`](../skills/encode-correction/SKILL.md) | Turn repeated mistakes into constraints at the source of the problem. | Automatic |
 | [`extract-documents`](../skills/extract-documents/SKILL.md) | Extract document collections and reconcile input coverage, provenance and content-loss records. | Automatic |
 | [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
@@ -62,8 +62,8 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`jedi-council`](../skills/jedi-council/SKILL.md) | Convene a multi-model frontier council to settle reversible decisions under standing approval and implement directly. | Automatic |
-| [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts and worktrees, verify intent, revise to standards in isolation, and land clean PRs. | By name |
-| [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work (or authorized in-scope dirty branch paths) from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
+| [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts, verify intent, revise in isolation, and land PRs. | By name |
+| [`land-pr`](../skills/land-pr/SKILL.md) | Take branch work from ready to merged through review, fixes, gates, and repo-allowed merge. | By name |
 | [`learn-domain`](../skills/learn-domain/SKILL.md) | Build a cited domain primer, glossary, source map and ranked SME questions for an unfamiliar field. | Automatic |
 | [`learn-taste`](../skills/learn-taste/SKILL.md) | Carry verified lessons into project standards or skill guidance. | Automatic |
 | [`local-offload`](../skills/local-offload/SKILL.md) | Offload logs, multi-file reads, diffs, PR dumps, and UI captures to disk-first local model MCP tools cleanly. | Automatic |
@@ -83,7 +83,7 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`prototype`](../skills/prototype/SKILL.md) | Explore divergent UI variants behind an instant picker or test logic models in a throwaway sandbox. | By name |
 | [`prune-agent-context`](../skills/prune-agent-context/SKILL.md) | Audit agent-facing text, replace enforceable rules with code/lints/tests, and prune prose via blinded A/B/C ablations. | By name |
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
-| [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a database or legacy data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
+| [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
 | [`reframe`](../skills/reframe/SKILL.md) | Teach engineering terms and analogies for vague build asks, then rewrite. | By name |
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
 | [`repo-housekeeping`](../skills/repo-housekeeping/SKILL.md) | Coordinate a multi-wave, sub-agent-backed repository housekeeping sweep in verifiable PR steps. | By name |
@@ -91,14 +91,14 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`resolve-merge-conflicts`](../skills/resolve-merge-conflicts/SKILL.md) | Extract unresolved Git paths, compact hunks, and index-stage diffs to resolve conflicts cleanly. | Automatic |
 | [`retro`](../skills/retro/SKILL.md) | Triage recent work across the retro focuses and run the two most useful. | Automatic |
-| [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions, docs and indexes that mislead agents or near an instruction/context budget limit, and report the fix for each. | Automatic |
+| [`retro-agent-context`](../skills/retro-agent-context/SKILL.md) | Find instructions and docs that mislead agents or near budget limits, and report each fix. | Automatic |
 | [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
-| [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find mistakes that recur in recent commits and reviews, check earlier controls, and report which lessons deserve a control. | Automatic |
-| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that escaped tests, gates, or review, and route the missing layer to the suite owner or encode-correction. | Automatic |
+| [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find recurring mistakes in recent commits and reviews, check controls, and report needed guardrails. | Automatic |
+| [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that escaped tests or review, and route the missing layer to the suite or encode-correction. | Automatic |
 | [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
-| [`review-pr`](../skills/review-pr/SKILL.md) | Review an open PR or local branch diff (and repeat reviews) for defects, spec fit, and standards; read-only unless PR comment is authorized. | By name, Codex only |
+| [`review-pr`](../skills/review-pr/SKILL.md) | Review an open PR or branch diff for defects, spec fit, and standards (read-only by default). | By name, Codex only |
 | [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review selected Git history against repository rules and the current state. | By name, Codex only |
 | [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with stack-specific source contract references. | Automatic |
 | [`security-audit`](../skills/security-audit/SKILL.md) | Model threats, triage SARIF scanner reports, verify security boundaries, and remediate confirmed findings when requested. | Automatic |
@@ -112,13 +112,14 @@ Each skill's mode, “Automatic” or “By name”, is defined in [invocation m
 | [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
-| [`text-overlay`](../skills/text-overlay/SKILL.md) | Render strict HTML/CSS or boxed type overlays to transparent PNGs with embedded payload metadata and composite via ffmpeg. | Automatic |
+| [`text-overlay`](../skills/text-overlay/SKILL.md) | Render HTML/CSS or boxed type overlays to transparent PNGs with payload metadata and composite via ffmpeg. | Automatic |
 | [`thumbnail-production`](../skills/thumbnail-production/SKILL.md) | Create, revise, or review YouTube thumbnails, LinkedIn covers, and social images from cleared sources. | Automatic |
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`to-tickets`](../skills/to-tickets/SKILL.md) | Break a spec or plan into vertical-slice tickets with blocking dependencies. | By name |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |
 | [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix existing loading continuity, transitions, overlays, gestures, and stutter in a running app. | Automatic |
-| [`video-color-grade`](../skills/video-color-grade/SKILL.md) | Build pure-stdlib Rec.709 color looks and .cube LUTs, match CIE Lab reference frames, and render comparison showreels. | Automatic |
+| [`ui-property-fuzz`](../skills/ui-property-fuzz/SKILL.md) | Explore browser UI action sequences against temporal/state properties and shrink violations to minimal repro steps. | Automatic |
+| [`video-color-grade`](../skills/video-color-grade/SKILL.md) | Build stdlib Rec.709 color looks and .cube LUTs, match CIE Lab reference frames, and render showreels. | Automatic |
 | [`web-app-design`](../skills/web-app-design/SKILL.md) | Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md. | Automatic |
 | [`write-swift`](../skills/write-swift/SKILL.md) | Implement Swift changes with explicit toolchain, isolation, cancellation and error contracts. | Automatic |
 

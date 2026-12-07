@@ -109,6 +109,10 @@ Report concrete verification evidence rather than assertions alone:
   notes).
 - For each completed vertical slice: the exact red-before test command, failure message, and
   exit code, followed by the exact green-after command and exit code.
+- When a pull request is in scope, save those same before-patch receipts (failing command,
+  exit code, minimal failure excerpt) and after-patch receipts (passing command, exit code,
+  output path or summary) using the repository's existing runner only, and attach both to the
+  PR when PR writes are authorized; otherwise report them for the user to attach.
 - If a new automated test was skipped as unavailable or impractical, explain why and report
   the closest deterministic behavioral check run instead with its command, output summary,
   and exit code.

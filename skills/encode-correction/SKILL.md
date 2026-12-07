@@ -51,8 +51,12 @@ options in order, stopping at the first that preserves the repository's contract
    existing type system, schema, database, or installed tool.
 3. **Existing gate:** extend a lint rule or focused check. Its diagnostic should identify the
    offending location and the supported replacement. Wire it into the actual required gate.
+   Repositories that already run Semgrep: see [custom forbidden-pattern rules](references/semgrep-rules.md).
 4. **Behavior test:** extend the nearest suite only when it meets the repository's test-value
-   policy and detects a material failure beyond existing checks. For recurring AI agent or
+   policy and detects a material failure beyond existing checks. When one example cannot
+   reject the invariant, a focused property-based invariant test (`property-testing`) or a
+   fixed replay test written with `tdd` from a `ui-property-fuzz` minimized trace belongs here;
+   never unpinned exploratory search, and never prefer this tier over types or linters. For recurring AI agent or
    tool-routing behavior defects that code, types, or lints cannot enforce, name `agent-evals`
    with the verified failure traces as a binary regression case candidate (starting a full eval
    suite only when requested).
