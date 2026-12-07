@@ -1,6 +1,6 @@
 ---
 name: audit-ai-code
-description: "Audit changed code after AI work or before commit for AI defects (extra seams, mirrored state, failure leaks, races, unverified names) and --fix if asked. Not for dead code (delete-first), refactors (simplify-code), standards (global-code-review), unchanged source (review-source), security-audit, state-machine-audit, or PR/commit reviews."
+description: "Audit AI-assisted changes before commit for AI defects (extra seams, mirrored state, failure leaks, races, unverified names); --fix if asked. Not for dead code (delete-first), refactors (simplify-code), standards (global-code-review), unchanged source (review-source), security-audit, state-machine-audit, or defect reviews (review-pr, review-pending-changes)."
 compatibility: Requires Git and read access to the target files and repository standards (such as AGENTS.md). Report mode is read-only; applying fixes with --fix requires write access and an explicitly authorized current-worktree target. Runs the repository's existing checks after edits; report missing checks as unavailable.
 ---
 
@@ -17,10 +17,13 @@ Use this during or right after AI-assisted implementation, before committing, or
 Run target probes as separate commands without hiding stderr:
 
 ```text
-git status --short
-git diff --stat
-git diff --cached --stat
+git -c core.fsmonitor=false --no-optional-locks --no-pager status --short
+git -c core.fsmonitor=false --no-pager diff --no-ext-diff --no-textconv --stat
+git -c core.fsmonitor=false --no-pager diff --cached --no-ext-diff --no-textconv --stat
 ```
+
+Keep these guards on every later `git diff`, `git log -p`, or `git show` read: configured pagers,
+fsmonitor hooks, and diff drivers can run programs.
 
 - Default target: uncommitted working tree plus staged changes, including in-scope untracked files (`?? <path>` from `git status --short`). Read untracked files directly since `git diff` omits them.
 - A path argument scopes to one file or directory. If a named path does not exist, is unreadable, or resolves to zero changed or untracked files, report the invalid or empty target and stop without guessing.
@@ -37,6 +40,7 @@ Read changed hunks first, then read full files and relevant callers for any cand
 - Every finding names a tendency ID (`T1` through `T11`), `file:line`, and concrete evidence satisfying its **Confirmed when** clause while surviving its **Not this** filter.
 - Verify every candidate directly against the target file (or pinned revision). Never report from a grep hit or summary alone. Drop unconfirmed leads and note any unresolved candidates in the summary.
 - Never duplicate what an automated repository gate already enforces (typecheck, linter, formatter, secret scan, or custom validator).
+- When `global-code-review` covers the same diff, skip `T1` and `T9` findings its Simplicity pass already reports.
 - Leave pre-existing code outside the target alone unless the change lands directly beside it in the same file.
 - For every confirmed finding, state the behavior that must stay intact and the focused check that proves it.
 

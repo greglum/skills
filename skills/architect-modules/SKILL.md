@@ -52,7 +52,7 @@ Follow these four steps in order before writing product code:
    Evaluate each candidate using the comparison matrix and three testability checks in [the reference](references/deep-modules.md#testability-interface-checks) (external dependency injection, explicit results over hidden side effects where practical, narrow atomic surface). Present a side-by-side comparison table, pick the winner with rationale, and show the chosen interface contract (signatures, invariants, error/ordering rules, and seam adapters). Note any material ADR conflict only if real friction warrants reopening it.
 
 4. **Confirm before implementation.**
-   Stop and ask the user to confirm or adjust the chosen shape before editing files, unless the original request already authorized implementing the selected design immediately. If implementation is authorized, build cleanly behind the agreed interface, run the repository's existing checks, and report any check statuses (`PASS`, `FAIL`, `UNAVAILABLE`, `NOT RUN`). If repeated caller workarounds emerge while implementing, pause and reshape the seam instead of layering patches.
+   Stop and ask the user to confirm or adjust the chosen shape before editing files, unless the original request already authorized implementing the selected design immediately. If implementation is authorized, build cleanly behind the agreed interface, run the repository's existing checks, and report each check's exact command, exit code, and status (`PASS`, `FAIL`, `UNAVAILABLE`, or `NOT RUN`). Done when the user confirmed the shape, or the authorized implementation is built and every check has that receipt. If repeated caller workarounds emerge while implementing, pause and reshape the seam instead of layering patches.
 
 ## Deepening-audit mode
 
@@ -72,6 +72,7 @@ Follow these five steps in order and make zero repository edits during the audit
 4. **Present Markdown summary and optional offline HTML report.**
    Always include a structured Markdown summary with:
    - Inspected scope, revision (or `non-Git directory`), churn hot spots or uninspected gaps.
+   - Each command run (such as `git log`) with its exit code; mark unrun checks `NOT RUN` and missing tools `UNAVAILABLE`.
    - Ranked candidate cards showing affected files, friction in exact vocabulary plus `GLOSSARY.md` domain terms, deepening direction, expected payoff, any material ADR tension, and a concise before/after structural diagram.
    - **Top recommendation:** which single candidate to tackle first and why.
 
@@ -83,5 +84,7 @@ Follow these five steps in order and make zero repository edits during the audit
    - Keep `GLOSSARY.md` current or record an explicit load-bearing rejection in `docs/adr/` via `domain-modeling`.
    - Design competing candidate interfaces in **Design-before-code mode** (`architect-modules`).
    - Apply a bounded single-owner refactor or dead-code cut via `simplify-code` or `delete-first` when appropriate.
+
+   Done when the summary and receipts are delivered, no repository file changed, and the user has been asked to choose.
 
 See [provenance and departures](references/deep-modules.md#source-note) for upstream sources.

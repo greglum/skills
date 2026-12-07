@@ -1,6 +1,6 @@
 ---
 name: delete-first
-description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never run in feature/bug work. Not for premise audits (first-principles-audit), refactors (simplify-code), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), comments, IaC, tests (tune-tests), or branch cleanup (repository-cleanup).
+description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never in feature/bug work. Not for premises (first-principles-audit), refactors or comments (simplify-code, delete-comment), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), IaC (iac-teardown), tests (tune-tests), or branches (repository-cleanup).
 compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 
@@ -28,13 +28,12 @@ depend on the result, so every cut carries proof, not confidence.
 
 Inherit the user's model settings unless the user or the harness routing rules say otherwise, and
 record which model each role ran on. Without independent workers, the lead may do the finding
-itself, but it cannot refute its own findings: report refutation as unavailable and classify every
-candidate as Decide.
+itself, but never refutes its own findings (step 4).
 
 ## 1. Freeze the target and the baseline
 
 If the user did not ask for changes, run no project script or check unless it is known not to
-write, report the rest as not run, and keep the ledger outside the checkout.
+write, and report the rest as not run.
 
 0. Verify the named target path exists and matches in-scope files; if not, report the gap and
    stop. If the directory has no Git metadata or history, record `non-Git directory` instead of
@@ -53,7 +52,7 @@ write, report the rest as not run, and keep the ledger outside the checkout.
 5. Run the repository's standard checks before editing, and record each as passed, failed,
    unavailable (it cannot run here) or not run (withheld for an audit-only request). A failing baseline is a finding; it is not something the cuts may hide. A cut that
    depends on an unavailable check is Decide.
-6. Keep a ledger file in the scratch or temp area the repository already ignores. Write the
+6. Keep a ledger file outside the checkout, in a temp directory such as one from `mktemp -d`. Write the
    target, partitions, each worker's result as it returns, decisions and check results to it. An
    interrupted run resumes from the ledger.
 7. Check remaining usage if the harness shows it. Reduce concurrency to fit, never coverage.
@@ -69,8 +68,7 @@ not run, or blocked.
 
 Before spawning finders, write the shared brief verbatim using
 [the brief and record shape](references/briefs.md). If independent read-only subagents are
-unavailable, inspect the scoped partition as Lead instead (refutation will be unavailable at
-step 4).
+unavailable, inspect the scoped partition as Lead instead.
 
 ## 3. Find
 

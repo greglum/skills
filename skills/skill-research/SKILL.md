@@ -60,7 +60,7 @@ reading from execution or edits.
   needs none. Compare pending hunks against their own base before calling them pending work.
 - **Read catalog context:** read the destination's README, checker, authoring guidance, author
   registry, source index, lessons ledger, and newest round report. In this development
-  checkout, start with `docs/maintainers/authoring.md` and `docs/research/`. Published copies
+  checkout, start with `skills/harden-skill/references/rubric.md` and `docs/research/`. Published copies
   may omit development records; note missing guidance and use available instructions.
   Initialize missing registry, source index, and round report in `docs/research/` within the
   requested scope.

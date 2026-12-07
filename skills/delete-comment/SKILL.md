@@ -48,8 +48,10 @@ check statuses without editing repository files.
    inline comments, and exempted directives/shebangs.
 5. Run existing repository tests, linters, and type checks to record a baseline; if no test or lint
    runner is available, record it as **Unavailable** and fall back to language syntax checks (such
-   as `py_compile`, `node --check`, or `sh -n`). Never hide pre-existing failures behind comment
-   edits.
+   as `py_compile`, `node --check`, or `sh -n`). For an audit or dry run, run only checks known not
+   to write files (such as `sh -n`, `node --check`, or a Python `ast.parse`; `py_compile` writes
+   bytecode) and record repository tests, linters, or type checks that may write as **Not run**.
+   Never hide pre-existing failures behind comment edits.
 6. Phase check: Confirm target paths exist, scannable file count is nonzero, and baseline counts and
    check statuses are recorded before classifying.
 
@@ -115,22 +117,10 @@ existing hook owners (`git config core.hooksPath`, `.git/hooks/`, `.githooks/`,
 `<runner>` is either `<skill>/scripts` for temporary runs or the authorized repository-local script
 directory (such as `scripts`) when installed.
 
-Choose the branch matching the target state:
-
-- **(a) New ratchet setup (deferred `--init`):** When no `.comment-ratchet.json` exists yet (or
-  when the user explicitly requests a baseline reset) and ratchet setup is authorized, confirm the
-  target `.comment-ratchet.json` path and defer running `update-ratchet --init` to Step 5 after diff
-  and test checks pass so any reverts cannot invalidate the ceiling.
-- **(b) Verify existing ratchet path:** When `.comment-ratchet.json` already exists, verify the
-  target path first with `check` before mutating anything (`update-ratchet` without `--init`
-  creates a missing file, so checking first catches a typoed `--ratchet` path):
-  ```sh
-  python3 <runner>/comment_audit.py check --ratchet .comment-ratchet.json
-  ```
-  Defer tightening `update-ratchet` and the final `check` to Step 5 so they run once after cleanup
-  diffs and tests pass.
-- **(c) Subtree cleanup only:** Skip Step 4 when cleaning a subtree and no repo-wide ratchet install
-  or update was requested.
+Skip Step 4 when cleaning a subtree and no repo-wide ratchet install or update was requested.
+Otherwise pick the new-setup or existing-ratchet branch in
+[choose the ratchet branch](references/ratchet-patterns.md#choose-the-ratchet-branch). Either way,
+run `update-ratchet` only in Step 5, after diff and test checks pass.
 
 ## 5. Verify, handle failures, and report
 

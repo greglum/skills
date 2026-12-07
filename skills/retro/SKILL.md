@@ -41,23 +41,37 @@ stated.
 
 ## 2. Triage
 
-Run only the steps that produce each installed focus's signals, as one-off runs that write no state:
+Run only the collectors of installed focuses, as one-off runs that write no state: pass
+`--days <n>` and never `--since-sha`, `--since`, or `--start-tracking`. `<skills>` is the folder
+holding the focus skills. Create each output file outside the repository with `mktemp` and remove
+it when triage ends. You need not open the focus `SKILL.md` files for triage.
 
-- `retro-guardrails`: its "Collect evidence" section, the history collector.
-- `retro-verification`: its "Collect evidence" section, including the escape tracer; count
-  traced escapes.
-- `retro-agent-context`: its "Collect history" and "Measure the context at the head" sections,
-  without reading diffs.
-- `retro-agent-friction`: its "Count friction" section.
+```sh
+# History for retro-guardrails, retro-verification, and retro-agent-context (one identical
+# collector; run it from whichever of those skills is installed).
+python3 -B -I <skills>/retro-guardrails/scripts/collect_history.py --repo <repo> --ref <branch> --days <n> --output <history.json>
+# retro-verification: count traced escapes.
+python3 -B -I <skills>/retro-verification/scripts/find_escapes.py --repo <repo> --ref <branch> --days <n> --output <escapes.json>
+# retro-agent-context: head measurement at the history output's coverage.head; no diffs.
+python3 -B -I <skills>/retro-agent-context/scripts/context_inventory.py --repo <repo> --ref <coverage.head> --output <inventory.json>
+# retro-agent-friction: local session stores only.
+python3 -B -I <skills>/retro-agent-friction/scripts/friction_counts.py --repo <repo> --days <n> --output <friction.json>
+```
 
-Run these collections git-only when the sandbox blocks GitHub or the network, and finish the triage
-before asking for wider access: a denied request can end a non-interactive run and lose it.
+Inspect `coverage` on `collect_history.py`, `find_escapes.py`, and `friction_counts.py`, plus
+top-level `head`, `limits`, and `skipped_oversized_files` on `context_inventory.py` (which emits no
+`coverage` block and can exit `0` with skipped files). Exit 1 is a hard failure; exit 2 with JSON
+is an evidence gap, and exit 2 without JSON is a usage error. Record each collector's exit code.
+
+When the sandbox blocks GitHub or the network, add `--no-gh` to `collect_history.py` for a
+git-only run, and finish the triage before asking for wider access: a denied request can end a
+non-interactive run and lose it.
 
 Count the signals in the table above for each focus. When a focus is not installed, use git alone for
 its history signals:
 
 ```sh
-git -C <repo> log --first-parent --since="<n> days ago" --format="%h %s" --stat
+git -C <repo> log <branch> --first-parent --since="<n> days ago" --format="%h %s" --stat
 ```
 
 Score each focus by distinct incidents, not by raw commit counts, and note any coverage gap. For

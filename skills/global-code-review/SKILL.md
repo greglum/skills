@@ -1,6 +1,6 @@
 ---
 name: global-code-review
-description: "Review a diff against user-named and repo coding standards and check for over-engineering, even without repo rules. Not for spec fit, refactors (simplify-code), AI tells (audit-ai-code), unchanged source (review-source), deletion (delete-first), tours (guided-review), or branch/PR defect reviews."
+description: "Review a diff against user-named and repo coding standards and check for over-engineering, even without repo rules. Not for spec fit, refactors (simplify-code), AI tells (audit-ai-code), unchanged source (review-source), deletion (delete-first), tours (guided-review), or defect reviews (review-pr, review-pending-changes, review-recent-commits)."
 compatibility: Requires Git. Reads the user's standards file when one is named; without one, says so and continues with the repository's documented standards only, without inventing rules.
 ---
 
@@ -74,7 +74,7 @@ written, and do not stop at the first hit. Read whatever exists:
 - `CODING_STANDARDS.md`
 - `CONTRIBUTING.md`, `REVIEW.md`
 - `CLAUDE.md`, `AGENTS.md`
-- `docs/adr/` and `CONTEXT.md`, for decisions that bind the code you are
+- `docs/adr/` and `GLOSSARY.md`, for decisions that bind the code you are
   reviewing
 - a `docs/standards/` or `docs/style/` directory, or any other standards file the
   repo documents
@@ -157,8 +157,10 @@ Standards: <user file, or "no user file"> + <repo sources, or "no repo standards
 ```
 
 End with the count per group, the single worst finding, and a verdict: REVISE
-while any Violation or Simplicity finding stands, or required checks or coverage
-are missing; otherwise APPROVE. State scope or check gaps,
+while any Violation or Simplicity finding stands, part of the requested diff
+went unreviewed, or a required check needed to establish compliance with a
+standard under review is missing; otherwise APPROVE. List optional or
+unrelated unrun checks in `Checks and coverage limits` without blocking approval. State scope or check gaps,
 including any drift after the pinned review. If there is nothing to report, say
 so in one sentence and retain material limitations. A standards review does not
 establish CI or merge readiness.
@@ -167,7 +169,7 @@ establish CI or merge readiness.
 
 Stay on how the code is written. Out of scope here:
 
-- Whether the change implements what an issue asked for. Use the repository's
-  spec-conformance review.
-- Diagnosing a bug the change introduced. Use a debugging workflow.
+- Whether the change implements what an issue asked for, or defects in it. Use
+  `review-pr`.
+- Diagnosing a bug the change introduced. Use `diagnosing-bugs`.
 - Rewriting the code. Report findings; applying fixes is a separate step.
