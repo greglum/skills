@@ -39,16 +39,16 @@ capable harness. All ten retirement proposals appear above; the other 35 entries
 | [motion-film](../../skills/motion-film/SKILL.md) | Reframe | Seekability, source/export agreement, listening, and probe tools justify specialization. Thin the dense entry point into brief, production, and proof routing. |
 | [polish-animations](../../skills/polish-animations/SKILL.md) | Merge | Keep orchestration as an optional recipe owned by the motion workflow. |
 | [postgres-investigate](../../skills/postgres-investigate/SKILL.md) | Reframe | Shared relational investigation with an intact PostgreSQL reference and honest engine coverage. |
-| [prune-comments](https://github.com/greglum/skills/blob/cc63e26579301ef13a33ae2ffe4950ddda5fa17b/skills/prune-comments/SKILL.md) | Merge | Comment-only simplification mode, preserving semantic and tool-consumed comments. |
+| `prune-comments` (retired) | Merge | Comment-only simplification mode, preserving semantic and tool-consumed comments. |
 | [reconcile-metric](../../skills/reconcile-metric/SKILL.md) | Keep | Independent recalculation, grain/denominator/time contracts, and residual accounting offer a clear method. |
 | [refresh-worktrees](../../skills/refresh-worktrees/SKILL.md) | Keep | Preserves dirty/ignored/active work, handles squash uncertainty, and distinguishes update from disposal. Native worktree commands alone do not supply these decisions. |
 | [repurpose-long-video](../../skills/repurpose-long-video/SKILL.md) | Keep | Transcript-windowing, sentence snapping, overlap selection, context, crop, and edit-list rules form a distinct editing task. Preserve it alongside film production. |
 | [review-animations](../../skills/review-animations/SKILL.md) | Keep | Distinct read-only craft assessment. Consolidate defaults carefully while keeping its installed bundle usable alone. |
 | [review-integration](../../skills/review-integration/SKILL.md) | Reframe | Retain as contract auditing across producers/consumers, with the existing client/API path intact. Add event/file/job contracts only with verified cases. |
-| [review-java](https://github.com/greglum/skills/blob/cc63e26579301ef13a33ae2ffe4950ddda5fa17b/skills/review-java/SKILL.md) | Merge | Conditional language/runtime reference; correct the engine assumption in transaction guidance. |
+| `review-java` (retired) | Merge | Conditional language/runtime reference; correct the engine assumption in transaction guidance. |
 | [review-pending-changes](../../skills/review-pending-changes/SKILL.md) | Merge | Working-change input adapter of the consolidated reviewer. |
 | [review-pr](../../skills/review-pr/SKILL.md) | Reframe | Extend this canonical owner for input modes, then consider a descriptive rename. Keep full attribution, coverage, freshness, and unrun-gate distinctions. |
-| [review-react](https://github.com/greglum/skills/blob/cc63e26579301ef13a33ae2ffe4950ddda5fa17b/skills/review-react/SKILL.md) | Merge | Conditional frontend reference; preserve state, identity, lifecycle, accessibility, and false-positive checks. |
+| `review-react` (retired) | Merge | Conditional frontend reference; preserve state, identity, lifecycle, accessibility, and false-positive checks. |
 | [review-recent-commits](../../skills/review-recent-commits/SKILL.md) | Merge | History/series input adapter of the consolidated reviewer. |
 | [security-audit](../../skills/security-audit/SKILL.md) | Keep | Threat paths, refutation, controls, exploit applicability, and remediation stages justify a dedicated method. |
 | [simplify-code](../../skills/simplify-code/SKILL.md) | Keep | Behavior-preserving scoped work includes unchanged files; integrate comment-only handling. Compare to a harness's simplifier without assuming equivalence. |

@@ -102,8 +102,6 @@ implementations and synthesis only; no upstream text, prompts, or code copied.
 
 [November 20 hardening and data onboarding](2026-11-20-hardening-and-data-onboarding.md#data-onboarding-research).
 
-[November 20 racing data science](2026-11-20-racing-data-science.md#sources).
-
 [November 14 Google Agent Skills](2026-11-14-google-agent-skills.md#source-registry).
 
 [November 14 motion and campaigns](2026-11-14-eigen-motion-library.md#source-registry)

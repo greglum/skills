@@ -1,8 +1,6 @@
 # Issues and requests
 
-Greg Lum maintains these skills and tools. This repository publishes reviewed releases
-for people who want to use them; development happens elsewhere, so pull requests are
-not merged here.
+Greg Lum maintains these skills and tools.
 
 Open an issue for a bug, a broken install, an unclear instruction, or a skill you would
 find useful. Include the skill name, your agent (Claude Code, Codex, or Antigravity) and its version,

@@ -46,7 +46,6 @@ REPO_HELPER_SCRIPTS = {
     "scripts/verify.sh",
     "scripts/install.py",
     "scripts/check.py",
-    "scripts/local-ci.py",
 }
 EMOJI_SINGLETONS = {
     0x00A9, 0x00AE, 0x203C, 0x2049, 0x2122, 0x2139, 0x21A9, 0x21AA, 0x24C2, 0x25AA,

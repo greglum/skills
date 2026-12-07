@@ -78,14 +78,6 @@ See the [assessment](2026-10-29-ai-video-four-repos.md) for pins, coverage and l
 | Chaehun Shin, Heeseung Kim, Che Hyun Lee, Sang-gil Lee, Sungroh Yoon | Edit-A-Video abstract, independent unwanted-region drift evidence; no copied text, rights unassessed | Preservation contract or evaluation changes |
 | Hritik Bansal and VideoPhy coauthors | Historical physical-consistency evaluation, no current-model extrapolation or copied material | Relevant new evaluation |
 
-## Security-audit trial, October 29, 2026
-
-[Trial record](2026-10-29-security-audit-run-lessons.md). No new external author reviewed.
-Greg's private repository supplied synthetic response/detection evidence and an archived-source
-discovery pitfall; only original general procedures are bundled. Recheck on contrary runs
-or a matched skill/control comparison. Original Jim Manico and independent source rights
-remain recorded in the Grim Prompter entry below.
-
 ## OpenFilm, October 29, 2026
 
 See the [assessment](2026-10-29-openfilm.md) for source coverage and limits.

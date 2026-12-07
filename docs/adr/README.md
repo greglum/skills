@@ -14,7 +14,7 @@ Repository checks (`scripts/check_comments.py`) enforce a zero-new-comment ratch
 ## Index
 
 1. [0001: Use One Offline Verification Entrypoint and Isolate Git Hook Environment Variables](./0001-hermetic-verification-and-hook-isolation.md)
-2. [0002: Enforce Public Export Snapshot Boundaries via Isolated Bare Clones and Preflight Checks](./0002-public-export-snapshot-boundaries.md)
+2. 0002: Retired (public export snapshot boundaries removed when this repository moved directly to public hosting)
 3. [0003: Reuse harden-skill's Dependency-Free YAML Frontmatter Parser in Catalog Checks](./0003-zero-dependency-shared-frontmatter-parser.md)
 4. [0004: Maintain Python 3.10 Standard-Library Compatibility Across Catalog Scripts](./0004-python-310-compatibility-floor.md)
 5. [0005: Preserve Installed Copies, Deduplicate Symlinked Harness Roots, and Support Direct Single-Harness Installs](./0005-installer-symlink-safety-and-harness-layout.md)

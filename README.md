@@ -46,8 +46,8 @@ Requires Python 3.10+ and macOS or Linux. If your `python3` is older, see
 been tested. Some bundled checks also require Node.js 18+.
 
 ```bash
-git clone https://github.com/greglum/agent-toolkit.git
-cd agent-toolkit
+git clone https://github.com/greglum/skills.git
+cd skills
 python3 scripts/check.py
 python3 scripts/install.py --dry-run --only fit-surface,guided-review
 python3 scripts/install.py --only fit-surface,guided-review
