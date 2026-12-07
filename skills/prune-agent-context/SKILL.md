@@ -60,7 +60,7 @@ Run the read-only inventory and worktree scanner first:
 
 ```sh
 eval_dir=$(mktemp -d "${TMPDIR:-/tmp}/prune-agent-context.XXXXXX")
-python3 -B <skill-dir>/scripts/inventory_context.py scan --repo . --output "$eval_dir/inventory.json"
+python3 -B -I <skill-dir>/scripts/inventory_context.py scan --repo . --output "$eval_dir/inventory.json"
 ```
 
 1. **Halt on Git blockers:** if `inventory_context.py scan` exits `1` (active
@@ -95,21 +95,11 @@ Review `$eval_dir/inventory.json` and read
    `--extra-glob` if the repo keeps agent docs in a non-standard folder.
 2. **Record exact byte sizes and totals:** list every file, its category, exact
    byte size, line count, and whether it is `occupied`.
-3. **Classify every atomic claim into one bucket:**
-   - **`DELETE` (restates code, types, or manifests):** file trees, directory maps,
-     config defaults, CLI flag lists, schema summaries, or API signatures already
-     authoritative in source code, manifests, or an index.
-   - **`ENFORCE_THEN_DELETE` (mechanically enforceable):** naming conventions,
-     layer/import boundaries, forbidden patterns or APIs, schema/error contracts,
-     required commands/links, formatting, or size/complexity bounds that a type
-     system, compiler, linter, AST check, focused test, property-based test, or a fixed
-     replay test written with `tdd` from a `ui-property-fuzz` minimized trace can reject
-     deterministically. Unpinned open-ended UI exploration is non-deterministic and stays
-     out of this class.
-   - **`KEEP_CANDIDATE` (irreducible judgment call):** product tradeoffs, external
-     constraints, human approval gates, or workflow judgment that automated checks
-     cannot catch. Keep only if concise and routed to its narrowest owner; every
-     candidate still faces ablation in Phase 3 before staying permanently.
+3. **Classify every atomic claim into one bucket:** assign exactly one of `DELETE`,
+   `ENFORCE_THEN_DELETE`, or `KEEP_CANDIDATE` using the tests and examples in
+   [claim classification](references/claim-classification.md#1-three-way-taxonomy).
+   Route each `KEEP_CANDIDATE` to its narrowest owner; it still faces ablation in
+   Phase 3 before staying permanently.
 4. **Stop here in `audit-only` mode:** return the full file inventory, byte totals
    by category, claim classification table, and proposed enforcement targets, and
    verify `git status` is unchanged.
@@ -189,7 +179,7 @@ proposals.
    Verify zero non-context drift across commits before launching any replicate:
 
    ```sh
-   python3 -B <skill-dir>/scripts/inventory_context.py verify-commits \
+   python3 -B -I <skill-dir>/scripts/inventory_context.py verify-commits \
      --repo . --commits A:<shaA> B:<shaB> C:<shaC> --json
    ```
 
@@ -203,7 +193,7 @@ proposals.
    `max_contaminated_replicates: 0`). Freeze it and save `plan_sha256`:
 
    ```sh
-   python3 -B <skill-dir>/scripts/ablation_eval.py freeze \
+   python3 -B -I <skill-dir>/scripts/ablation_eval.py freeze \
      --plan "$eval_dir/plan.json" --output "$eval_dir/frozen-plan.json"
    ```
 
@@ -222,9 +212,9 @@ proposals.
    measures against the exact full text set under test:
 
    ```sh
-   python3 -B <skill-dir>/scripts/inventory_context.py scan \
+   python3 -B -I <skill-dir>/scripts/inventory_context.py scan \
      --repo . --ref <shaA> --output "$eval_dir/inventory-a.json"
-   python3 -B <skill-dir>/scripts/ablation_eval.py audit-transcripts \
+   python3 -B -I <skill-dir>/scripts/ablation_eval.py audit-transcripts \
      --inventory "$eval_dir/inventory-a.json" \
      --runs "$eval_dir/runs.json" \
      --output "$eval_dir/transcript-audit.json"
@@ -237,7 +227,7 @@ proposals.
 6. **Blind packets and grade with a separate judge:**
 
    ```sh
-   python3 -B <skill-dir>/scripts/ablation_eval.py blind \
+   python3 -B -I <skill-dir>/scripts/ablation_eval.py blind \
      --runs "$eval_dir/runs.json" \
      --plan "$eval_dir/plan.json" \
      --out-dir "$eval_dir/blinded" \
@@ -258,7 +248,7 @@ judge grades plus automated probe scores are saved.
 1. **Compute the deterministic scorecard:**
 
    ```sh
-   python3 -B <skill-dir>/scripts/ablation_eval.py score \
+   python3 -B -I <skill-dir>/scripts/ablation_eval.py score \
      --plan "$eval_dir/plan.json" \
      --plan-sha "<plan_sha256>" \
      --key "$eval_dir/sealed-key.json" \

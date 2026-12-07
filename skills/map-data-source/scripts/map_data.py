@@ -12,12 +12,16 @@ Exit 0 ok, 1 findings (check-claims), 2 invalid input.
 """
 import argparse
 import json
+from pathlib import Path
 import sqlite3
 import sys
 
 if sys.version_info < (3, 10):
     print(json.dumps({"error": "Python 3.10 or later is required"}))
     sys.exit(2)
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from claims import check, load
 from joins import joins

@@ -37,7 +37,7 @@ it cannot judge whether a clip stands alone or keeps its meaning.
 ## Command
 
 ```bash
-python3 -I <skill>/scripts/select_clips.py candidates.json --out selection-01.json \
+python3 -B -I <skill>/scripts/select_clips.py candidates.json --out selection-01.json \
   --count 5 --min-seconds 20 --max-seconds 60 --overlap 0.5
 ```
 

@@ -16,12 +16,12 @@ corpus relative to itself. Results include matched terms, stable IDs, original r
 composition and type roles, color-role candidates, pair calculations and source provenance.
 
 ```sh
-python3 <skill-dir>/scripts/design_reference.py validate
-python3 <skill-dir>/scripts/design_reference.py search "dense inventory table sorting" --limit 2
-python3 <skill-dir>/scripts/design_reference.py draft "incident monitoring dashboard" --format markdown --output candidate-brief.md
-python3 <skill-dir>/scripts/design_reference.py draft "workbench" --format json
-python3 <skill-dir>/scripts/design_reference.py contrast '#ab6400' '#fefbe9'
-python3 <skill-dir>/scripts/design_reference.py contrast '#c42b1c' '#c42b1c' --bg-alpha 0.14 --backdrop '#f5f1ea'
+python3 -B -I <skill-dir>/scripts/design_reference.py validate
+python3 -B -I <skill-dir>/scripts/design_reference.py search "dense inventory table sorting" --limit 2
+python3 -B -I <skill-dir>/scripts/design_reference.py draft "incident monitoring dashboard" --format markdown --output candidate-brief.md
+python3 -B -I <skill-dir>/scripts/design_reference.py draft "workbench" --format json
+python3 -B -I <skill-dir>/scripts/design_reference.py contrast '#ab6400' '#fefbe9'
+python3 -B -I <skill-dir>/scripts/design_reference.py contrast '#c42b1c' '#c42b1c' --bg-alpha 0.14 --backdrop '#f5f1ea'
 ```
 
 The fifth example fails normal-text AA: its ratio is about 4.43295, not 4.5. The last example

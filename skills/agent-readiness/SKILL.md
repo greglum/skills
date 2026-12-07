@@ -82,7 +82,7 @@ Useful lanes, combined when small:
   states, shared owners, generated artifacts, and dangerous operations. Use the
   [reliability reference](references/reliability.md) for this lane.
 - **Structure and context:** instruction bytes against harness limits, stale or contradicted
-  rules, unrouted package docs (`python3 -B <skill-dir>/scripts/check_package_docs.py <repo-root> [--json]`, exits `0` routed, `1` unrouted, `2` error), one-caller abstractions,
+  rules, unrouted package docs (`python3 -B -I <skill-dir>/scripts/check_package_docs.py <repo-root> [--json]`, exits `0` routed, `1` unrouted, `2` error), one-caller abstractions,
   oversized files, and rules that only prose enforces. Use the
   [structure and context reference](references/structure-and-context.md) for this lane.
 - **Coordination:** instruction routing across the requested harnesses, stale workflows,

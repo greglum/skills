@@ -11,6 +11,11 @@ import tempfile  # noqa: F401
 from pathlib import Path
 from typing import Any
 
+if __name__ == "__main__":
+    _script_dir = str(Path(__file__).resolve().parent)
+    if _script_dir not in sys.path:
+        sys.path.insert(0, _script_dir)
+
 from bundle_apply import (  # noqa: F401
     apply_bundle_plan,
     apply_plan,

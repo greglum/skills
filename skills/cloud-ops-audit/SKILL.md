@@ -35,30 +35,18 @@ Done when project scope, sibling exclusions, and credential boundaries are estab
 
 ## 2. Reconcile live spend against tagged budgets and upcoming cliffs
 
-Load [cost and alarm traps](references/cost-and-alarm-traps.md) and reconcile account-level
-billing against tag-filtered project budgets and live resource inventories:
-
-- Compare ungrouped account totals and 30-day forecasts against tagged project budgets to surface
-  untagged charges (public IPv4 addresses, extra budget actions past free tiers, active custom
-  metrics, stopped-instance storage, orphaned snapshots, and unused secrets).
-- Check free-tier and promotional trial expiration dates on active compute or database resources,
-  and distinguish stopping an instance from releasing its billed IP or volume.
-- Verify whether disabled or retired functions still emit logs into log metric filters with a
-  non-null `default_value` that keeps custom metric billing active.
+Compare ungrouped account totals and 30-day forecasts against tag-filtered project budgets and
+live resource inventories, and check trial and free-tier end dates on active resources. Check each
+row of the [untagged and threshold-cliff costs](references/cost-and-alarm-traps.md#untagged-and-threshold-cliff-costs)
+table live.
 
 Done when every cost line item is mapped to an owner and classified as measured or estimated.
 
 ## 3. Trace recurring alerts to root cause
 
 Correlate alarm states, notification logs, audit trails, runtime metrics, and application or IaC
-source before assuming traffic spikes or abuse:
-
-- Inspect serverless database auto-pause windows against alarm periods and statistics for sliding
-  1-hour boundary spill, and check whether managed secret rotation schedules wake paused DBs.
-- Inspect low-memory regional functions calling cross-region global endpoints (such as IAM) for
-  short single-attempt timeouts without client reuse across warm invocations.
-- Check whether nested exception wrappers (such as Python `ExceptionGroup`) hide the real timeout
-  or error cause from structured JSON logs.
+source before assuming traffic spikes or abuse. Test each recurring alert against the
+[false-alarm mechanics](references/cost-and-alarm-traps.md#false-alarm-mechanics).
 
 Done when each recurring alert is tied to source configuration, runtime logs, and measured spend.
 
@@ -68,8 +56,8 @@ Compare live cloud account state against repository assumptions and any proposed
 
 - Check account-level or regional capabilities (such as email sandbox vs production access) so a
   grant requested for a sibling project does not silently expose an idle endpoint in this repo.
-- Before recommending or starting a cross-cloud migration, audit whether target managed services
-  preserve hard overage/spend caps and true scale-to-zero behavior or require an edge cap first.
+- Before recommending or starting a cross-cloud migration, run the
+  [cross-cloud cost-bound parity checks](references/cost-and-alarm-traps.md#cross-cloud-cost-bound-parity-checks).
 
 Done when live-vs-doc drift and migration cost-bound prerequisites are explicitly recorded.
 
@@ -90,4 +78,10 @@ Group findings cleanly without applying unapproved edits:
    flag those gaps explicitly when running standalone.
 4. **Out-of-scope shared-account items:** listed separately for the owner without mutation.
 
-Label every cost and traffic figure as measured, projected, or estimated.
+Label every cost and traffic figure as measured, projected, or estimated. Cite each live figure
+with its exact `aws` or `gcloud` command (profile, account or project, and region) and exit code.
+Give each live check one status: `PASS`, `FAIL`, `UNAVAILABLE` (denied, missing credentials, or
+partial data), or `NOT RUN`.
+
+Done when every finding sits in one group with its owner, every live figure has a command and
+exit-code receipt, every unavailable or unrun check is listed, and no cloud state was changed.

@@ -1,24 +1,25 @@
 ---
 name: jedi-council
-description: Convene a multi-model frontier council to settle ambiguous architecture, design tradeoff, or milestone direction choices, then implement reversible decisions under standing approval instead of pausing to ask. Not for coding swarms (orchestrate-agents), user interviews (design-interview), bug diagnosis (diagnosing-bugs), or surveys (deep-research).
+description: Convene a multi-model frontier council for architecture, tradeoff, or milestone forks, then execute Tier 1 and user-authorized Tier 2 steps instead of stopping at advice. Isolates unapproved One-Way Doors. Not for coding swarms (orchestrate-agents), interviews (design-interview), bug root-causing (diagnosing-bugs), or surveys (deep-research).
 compatibility: Requires Python 3.10+ stdlib (for scripts/council_tally.py) and authorized cross-provider delegation or read-only subagents when available. Without multi-provider delegation, runs isolated sequential passes and records degraded single-family heterogeneity. Installs no packages or hooks.
 ---
 
 # Jedi Council
 
-Convene a heterogeneous panel of frontier model advisors whenever an agent would otherwise pause to ask the user to choose among competing designs or directions within the requested task scope. Settle reversible decisions through blinded peer review and deterministic voting, then proceed directly into implementation under standing approval.
+Convene a heterogeneous panel of frontier model advisors whenever an agent would otherwise pause to ask the user to choose among competing designs or directions within the requested task scope. Settle reversible and user-authorized decisions through blinded peer review and deterministic voting, then proceed directly into implementation and verification instead of stopping at a recommendation.
 
-## Standing approval and door tiers
+## Standing approval and split-door tiers
 
-Classify every decision before convening the council. Standing approval applies only within the requested task scope and only across providers authorized by the user and repository:
+Classify every concrete action before convening the council and again in Stage 1 (`actions` with per-action `door_type`). One unapproved irreversible step in a mixed plan never blocks independent reversible work or user-authorized named Tier 2 targets:
 
 | Tier | Door type | Examples | Rule |
 | --- | --- | --- | --- |
 | **Tier 0** | Trivial or unambiguous | Obvious single-file edit, explicit user instruction, style choice settled by repo rules | **Skip the council.** Decide directly and execute. Never spend multi-model tokens on trivial choices. |
-| **Tier 1** | **Two-Way Door** (reversible, in-scope local or branch work) | Architecture forks, module boundaries, API or schema design on a dev branch, milestone sequencing, refactor approach, test strategy, stuck refactor/design loops (`>= 2` failed attempts) | **Standing approval active.** Run the council, verify winning claims against live source, and **immediately implement the settled decision without stopping to ask the user**. |
-| **Tier 2** | **One-Way Door** (irreversible, external, or user-gated boundary) | Production writes or deploys, destructive data or DB drops, financial spend, force-pushing or merging protected branches, external messages or public publishing, weakening auth/IAM/security gates, bypassing host/repo permissions, **or any user, repo, or host request to review a plan, approve first, or stay in plan mode** | **Advisory Decision Packet.** Run the council so the user never faces a blank question. Present one concise Decision Packet (winning option, vote tally, verified risks, strongest minority dissent) for explicit approval, while continuing any independent Tier 1 work. |
+| **Tier 1** | **Two-Way Door** (reversible, in-scope local or branch work) | Architecture forks, module boundaries, local patch/PR prep, test strategy, stuck refactor loops (`>= 2` failed attempts) | **Standing approval active (`tier1_execute_now`).** Run the council, verify winning claims against live source, and **immediately implement and test without pausing to ask**. |
+| **Tier 2 (Authorized)** | **Named User-Granted One-Way Door** | Exact production deploy, release, or stack target explicitly named and authorized in the user's request | **Parent-verified execution (`tier2_authorized_execute_now`).** Quote exact grant in parent `--authority`; execute only the exact granted operation and target (no wildcards or sibling targets). |
+| **Tier 2 (Unapproved)** | **Unapproved One-Way Door** | Ungranted deploys, Terraform applies, destructive DB drops, spend, force-push, merging protected branches, external posts, security/IAM changes, or explicit plan-review stops | **Scoped Decision Packet (`tier2_require_approval`).** Pause only unapproved Tier 2 actions and blocked dependents after executing ready Tier 1 and authorized Tier 2 work. |
 
-Never weaken a repository gate, sandbox boundary, plan-mode checkpoint, or explicit user prohibition through council consensus. Consensus is a decision mechanism, never a verification substitute or security bypass.
+Never weaken a repository gate, sandbox boundary, plan-mode checkpoint, or explicit user prohibition through council consensus. Advisor proposals and copied quotes never grant Tier 2 authority.
 
 ## When to convene automatically
 
@@ -34,7 +35,7 @@ Skip the council when the user asked for an interactive interview (`design-inter
 
 1. **Heterogeneous frontier parity:** Select **3 distinct authorized frontier model families** by default (for example Anthropic Claude, OpenAI Codex/GPT, Google Gemini, or xAI Grok). Scale to **5** only for high-blast-radius architecture decisions. Never pad a frontier council with a noticeably weaker model; see [proven patterns](references/proven-patterns.md).
 2. **Enforce read-only advisor isolation:** Prompts alone do not enforce filesystem read-only access on shared checkouts. Dispatch advisors in isolated worktrees (discarded after collecting JSON) where supported, or record `git status --porcelain` before Stage 1 and after Stage 2 and abort/revert any unexpected file write before proceeding. Only the parent agent writes product code.
-3. **Harness routing and fallback:** Follow `orchestrate-agents` for live provider discovery and authorized multi-account routing (`orchestrator_capabilities` + parallel `delegate_task` in T3 Code, model-pinned subagents in native swarms, or authorized read-only CLIs). If multi-provider delegation is unavailable, run 3 isolated sequential passes with distinct analytical lenses and report `heterogeneity: degraded_single_family`.
+3. **Harness routing and fallback:** Follow `orchestrate-agents` for live provider discovery and authorized multi-account routing (`orchestrator_capabilities` + parallel `delegate_task` in T3 Code, model-pinned subagents in native swarms, or authorized read-only CLIs). On a quota limit or account-verification block, fail over cleanly to an authorized sibling account keeping the frontier family where possible, and record requested vs executed models. If multi-provider delegation is unavailable, run 3 isolated sequential passes with distinct analytical lenses and report `heterogeneity: degraded_single_family`.
 
 ## Three-stage deliberation protocol
 
@@ -44,13 +45,13 @@ Resolve `<skill-dir>` from this `SKILL.md` path. Read [protocol and prompt templ
 
 1. Build one self-contained **Decision Brief** containing: objective, exact decision question, constraints and repository rules, cited file paths or commit revision, candidate options (or open-ended prompt), and reversibility context. Omit the parent's preferred option to prevent anchoring, and keep secrets out of briefs.
 2. Fan out the identical Decision Brief to all advisors in parallel with **zero visibility** into one another's outputs. Instruct advisors never to name their own model or provider inside proposal text.
-3. Require each advisor to return structured JSON with mandatory `door_type` (`two_way` or `one_way`) and risk `severity` (`low`, `medium`, `high`, or `fatal`). If an advisor times out or returns invalid JSON, retry once or replace it with another authorized frontier advisor; do not proceed to `tally` with fewer than 3 valid proposals.
+3. Require each advisor to return `schema_version: 2` JSON with structured `actions` (`id`, `operation`, `target`, `door_type`, `depends_on`), proposal `door_type` (`two_way`, `one_way`, or `mixed`), and risk `severity` (`low`, `medium`, `high`, or `fatal`, optionally scoped by `action_id`). If an advisor times out, hits a quota/verification block, or returns invalid JSON, fail over to an authorized sibling or replace it; do not proceed to `tally` with fewer than 3 valid proposals.
 4. Run the deterministic preparer:
    ```sh
    python3 -B -I <skill-dir>/scripts/council_tally.py prepare --input <stage1.json> --output <stage2-bundle.json>
    ```
-   The script reports heterogeneity across canonical model families, records `one_way` flags, strips advisor/provider/model metadata into neutral labels (`Proposal A`, `Proposal B`, ...), and rotates presentation order per reviewer to counter position bias.
-5. **Fast-path unanimity check:** If `prepare` returns `fast_path_eligible: true` (all advisors independently chose the exact same normalized `option_id`, at least 2 distinct canonical families participated, `door_type` is `two_way`, and zero `fatal` risks exist) AND the change is local (`<= 3` files, no public/wire/DB/auth contract change), skip Stage 2 and move directly to Stage 3 Chairman verification. Otherwise run Stage 2.
+   The script reports heterogeneity across canonical model families, validates action DAGs, records `one_way` flags and `fatal_risks`, strips advisor/provider/model metadata into neutral labels (`Proposal A`, `Proposal B`, ...), and rotates presentation order per reviewer.
+5. **Fast-path unanimity check:** If in `execute` mode AND `prepare` returns `fast_path_eligible: true` (all advisors chose the exact same `option_id` AND canonical `actions`, `>= 2` distinct canonical families participated, zero `one_way` actions exist, and zero `fatal` risks exist) AND the change is local (`<= 3` files, no public/wire/DB/auth contract change), skip Stage 2 and move directly to Stage 3 Chairman verification. Otherwise run Stage 2 (and in `review_only` mode, never auto-execute).
 
 ### Stage 2: Blind peer review (capped at 1 critique round)
 
@@ -60,33 +61,31 @@ Do not run open-ended multi-round chat debates; cap peer review at **1** structu
 2. Apply **collaborative non-zero-sum critique rules** (`ColMAD`):
    - Score every anonymized proposal on four rubric criteria (`1` to `5`): `correctness_evidence`, `simplicity`, `risk_reversibility`, and `execution_clarity`.
    - Submit a strict ordinal ranking (`1st`, `2nd`, `3rd`, ...).
-   - List `fatal_objections` only for concrete, evidence-backed defects; list `door_disputes` if a proposal labeled `two_way` actually crosses a Tier 2 One-Way Door boundary.
-3. Collect all ballots and run the deterministic aggregator:
+   - List `fatal_objections` and `door_disputes` only for concrete defects or misclassified doors, naming `action_id` when scoped to a single step.
+3. Build a parent-verified `<authority.json>` (`mode: "execute" | "review_only"`, plus `authorized_targets` strictly quoted from the user's explicit request) and run the deterministic aggregator:
    ```sh
-   python3 -B -I <skill-dir>/scripts/council_tally.py tally --bundle <stage2-bundle.json> --ballots <stage2-ballots.json> --format markdown
+   python3 -B -I <skill-dir>/scripts/council_tally.py tally --bundle <stage2-bundle.json> --ballots <stage2-ballots.json> --authority <authority.json> --format markdown
    ```
-   The aggregator enforces quorum (`ballots_counted >= panel_size`), validates exact advisor IDs, excludes self-votes by default (`--exclude-same-family` optional), computes pairwise Condorcet dominance/cycles and Borda count, checks fatal objections and one-way flags across the leader and any tied/cycle co-winners, and emits a Markdown receipt.
+   The aggregator enforces eligible quorum without falling back to raw ballots when exclusion empties the electorate, carries Stage 1 `fatal_risks`, re-validates action DAGs and cross-checks bundle consistency (`key_map` vs `anonymized_proposals` and `fatal_risks`), computes Condorcet and self-excluded Borda tallies, and classifies actions into `tier1_execute_now`, `tier2_authorized_execute_now`, `tier2_require_approval`, and `blocked`.
 
-### Stage 3: Chairman verification, synthesis, and immediate execution
+### Stage 3: Chairman verification and immediate execution
 
-The parent agent (or a distinct frontier Chairman model) inspects the deterministic tally, original proposals, peer critiques, and every preserved minority dissent:
+The parent agent (or a distinct frontier Chairman model) inspects the deterministic tally, action disposition buckets, and preserved dissent:
 
-1. **Verify claims against source:** Consensus is not verification. Check every cited file path, symbol, API, or constraint in the winning proposal and in any `fatal_objection` against the live repository.
-2. **Act on the verdict status:**
-   - `PROCEED_UNANIMOUS` or `PROCEED_CONSENSUS`: adopt the winner, fold in verified risk mitigations, and proceed immediately to implementation.
-   - `RECHECK_FATAL_OBJECTION`: verify each fatal objection against source. If confirmed, patch the winning plan to eliminate the defect or adopt the runner-up (record final disposition: `patched` or `runner_up_adopted`); if refuted with evidence, record the refutation and proceed.
-   - `PROCEED_CHAIRMAN_TIEBREAK`: pick the option with lower total system complexity and cleaner reversibility, citing the deciding evidence, and proceed.
-   - `ESCALATE_ONE_WAY_DOOR`: stop before the irreversible step, present one concise Decision Packet for explicit user confirmation, and continue any independent Tier 1 work.
-   - `INSUFFICIENT_QUORUM`: replace missing ballots or ask the user; never execute under standing approval without quorum.
-3. **Implement directly (Tier 1):** Post a one-line status update stating the council verdict and tally, then implement the settled plan immediately under standing approval and run the repository's native build, lint, type, and test gates. A council vote is not an empirical measurement; after a Tier 1 agent or harness decision, note `agent-evals` as the optional post-change regression check rather than a pre-implementation stall.
+1. **Verify claims against source:** Check every cited path, symbol, API, and any Stage 1/2 `fatal_objections` or `fatal_risks` against the live repository. If the chair adopts a runner-up or materially patches `actions`, reclassify that exact plan first.
+2. **Execute ready work immediately (do not stop at a Decision Receipt when `execute_ready_actions` is true):**
+   - `PROCEED_UNANIMOUS`, `PROCEED_CONSENSUS`: implement the settled plan immediately and run native verification gates. A council vote is not an empirical measurement; after a Tier 1 agent or harness decision, note `agent-evals` as the optional post-change regression check rather than a pre-implementation stall.
+   - `PROCEED_CHAIRMAN_TIEBREAK`: pick the candidate with lower total system complexity and cleaner reversibility, citing the deciding evidence; if adopting another candidate or patching `actions`, reclassify its actions first, then execute ready work and note `agent-evals` as the optional post-change regression check.
+   - `PROCEED_PARTIAL` or `PROCEED_AUTHORIZED_TARGETS`: execute all actions in `tier1_execute_now` and parent-verified `tier2_authorized_execute_now` in dependency order (branch, implement, test, verify, open PR or run granted deploy), re-check readiness after each step, then pause ONLY on unapproved `tier2_require_approval` or `blocked` rows with a scoped Decision Packet.
+   - `ESCALATE_ONE_WAY_DOOR`: present the scoped Decision Packet when zero actions are execution-ready.
+   - `RECHECK_FATAL_OBJECTION`: confirm/patch or refute each fatal risk/objection with source evidence before dispatching affected actions (`patched`, `refuted`, or `runner_up_adopted`).
+   - `REVIEW_ONLY_HOLD` or `INSUFFICIENT_QUORUM`: execute zero mutating actions; resolve missing quorum or honor review-only mode.
 
-## Decision receipt contract
+## Decision and execution receipt contract
 
-Include a compact **Council Decision Receipt** in your final summary (or ADR):
+In execution mode, never finish with a Council Decision Receipt alone when any action was ready. Include both:
 
-- Decision question, door tier (`Tier 1` or `Tier 2`), verdict status (`PROCEED_UNANIMOUS`, `PROCEED_CONSENSUS`, `PROCEED_CHAIRMAN_TIEBREAK`, `RECHECK_FATAL_OBJECTION` plus final disposition, `ESCALATE_ONE_WAY_DOOR`, or `INSUFFICIENT_QUORUM`).
-- Panel roster: requested and executed `family/model` per advisor, quorum count, and heterogeneity (`full_cross_family`, `partial_cross_family`, or `degraded_single_family`).
-- Deterministic tally: Condorcet winner (or cycle), self-excluded Borda scores, and normalized self-bias delta.
-- Source verification notes, strongest minority dissent preserved, and repository gate results (or Decision Packet awaiting confirmation for Tier 2).
+1. **Council Decision Receipt:** question, `decision_status`, `verdict_status`, panel roster (requested vs executed `family/model`, failover notes if any), eligible quorum, heterogeneity, Condorcet/Borda standings, source verification, and strongest dissent.
+2. **Execution Receipt:** one row per planned action (`id | operation and target | authority | outcome | evidence`) using `executed`, `failed`, `awaiting_approval`, `blocked_dependency`, or `not_run` with exact branch/commit, PR URL, command, exit code, or blocker. Never report a failed or skipped command as passed.
 
 See [proven patterns and failure modes](references/proven-patterns.md) and [research sources](references/sources.md) for empirical provenance.

@@ -10,6 +10,14 @@ Use these templates whenever native read-only subagent or swarm tools are availa
 - **Model tiers (when harness routing exists):** Restrict faster/cheaper tiers strictly to mechanical recon or file inventory; keep formal modeling, synthesis, and Wave 2 falsification on the primary frontier model. If the harness uses inherited settings or single-model execution, omit routing overrides.
 - **Graceful timeout / failure handling:** If a worker fails or stalls past peer completion, mark that subsystem or claim slice **UNAVAILABLE** or execute one bounded coordinator pass rather than looping.
 
+## Wave 1 dispatch rules
+
+- Give every Wave 1 worker an identical static prefix: the rubric, the return schema, and a
+  compact coordinator repo and shared-boundary digest of at most 250 words.
+- Place each worker's disjoint owned paths at the end of its brief, so the shared prefix is
+  cached and no two workers read the same files.
+- Keep workers leaf-only: no nested subagents, no peer chatter, no test runs, no status polling.
+
 ## Wave 1: Parallel Subsystem Analyst Brief
 
 Copy the static header verbatim across all Wave 1 workers, filling only the shared digest once per run and appending each worker's disjoint path block at the tail:

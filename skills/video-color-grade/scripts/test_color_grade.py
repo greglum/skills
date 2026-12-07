@@ -81,6 +81,38 @@ class ColorGradePureTests(unittest.TestCase):
                 self.assertTrue(all(0.0 <= c <= 1.0 for c in out))
 
 
+class ColorGradeCliTests(unittest.TestCase):
+    def test_invalid_cli_arguments_do_not_create_output(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            out = Path(cwd) / "out"
+            result = subprocess.run(
+                [sys.executable, "-B", "-I", str(SCRIPTS / "render_grade.py"), "clip.mp4",
+                 "--looks", "looks.json", "--out", str(out), "--size", "invalid"],
+                cwd=cwd, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertIn("--size", result.stderr)
+            self.assertFalse(out.exists())
+
+    def test_missing_input_does_not_create_output(self):
+        if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+            if os.environ.get("REQUIRE_FFMPEG") == "1":
+                self.fail("ffmpeg and ffprobe are required")
+            self.skipTest("ffmpeg and ffprobe not on PATH")
+        with tempfile.TemporaryDirectory() as cwd:
+            out = Path(cwd) / "out"
+            result = subprocess.run(
+                [sys.executable, "-B", "-I", str(SCRIPTS / "render_grade.py"), "missing.mp4",
+                 "--looks", "looks.json", "--out", str(out)],
+                cwd=cwd, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["status"], "UNAVAILABLE")
+            self.assertIn("missing.mp4", report["error"])
+            self.assertFalse(out.exists())
+
+
 class ColorGradeFfmpegTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
@@ -198,10 +230,13 @@ class ColorGradeFfmpegTests(unittest.TestCase):
         self.assertEqual(video_report["status"], "PASS")
         self.assertTrue(video_report["outputs"]["01_matched"]["frame_parity"])
 
+        output = Path(video_report["outputs"]["01_matched"]["mp4"])
+        original = output.read_bytes()
         res_refuse = subprocess.run(
             [
                 sys.executable,
                 "-B",
+                "-I",
                 str(SCRIPTS / "render_grade.py"),
                 str(self.clip),
                 "--looks",
@@ -218,6 +253,7 @@ class ColorGradeFfmpegTests(unittest.TestCase):
         )
         self.assertEqual(res_refuse.returncode, 2)
         self.assertIn("refusing to overwrite", res_refuse.stdout)
+        self.assertEqual(output.read_bytes(), original)
 
         reel_mp4 = self.tmp / "showreel.mp4"
         res_reel = subprocess.run(

@@ -92,7 +92,7 @@ brief or a specific blocker.
 Resolve this skill's folder from the loaded file, then run:
 
 ```bash
-python3 <skill>/scripts/campaign.py campaign-input.json --out campaign-review-01
+python3 -B -I <skill-dir>/scripts/campaign.py campaign-input.json --out campaign-review-01
 ```
 
 The output directory must be new. The builder validates the input and writes `brief.md`,

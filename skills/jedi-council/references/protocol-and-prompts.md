@@ -35,17 +35,21 @@ Return one JSON object matching this schema:
   "option_id": "<short canonical slug, e.g. sqlite-wal or keep-single-service>",
   "summary": "<2-4 sentence recommendation>",
   "steps": ["<ordered concrete implementation step>"],
+  "actions": [
+    {"id": "patch", "operation": "prepare_patch", "target": "<repo:area>", "door_type": "two_way", "depends_on": []},
+    {"id": "ship", "operation": "deploy", "target": "<repo:env@rev>", "door_type": "one_way", "depends_on": ["patch"]}
+  ],
   "evidence": ["<file:line or verifiable technical fact>"],
   "risks": [
-    {"severity": "low|medium|high|fatal", "detail": "<concrete failure mode or risk>"}
+    {"severity": "low|medium|high|fatal", "action_id": "<optional action id>", "detail": "<concrete failure mode or risk>"}
   ],
-  "door_type": "two_way|one_way",
+  "door_type": "two_way|one_way|mixed",
   "confidence": "low|medium|high",
   "flip_condition": "<single concrete fact that would make you choose another option>"
 }
 ```
 
-Collect at least 3 valid advisor outputs into a JSON array (or `{"question": "...", "proposals": [...]}`) and run:
+Collect at least 3 valid advisor outputs into a v2 envelope (`{"schema_version": 2, "question": "...", "proposals": [...]}`) and run:
 
 ```sh
 python3 -B -I <skill-dir>/scripts/council_tally.py prepare --input stage1.json --output stage2-bundle.json
@@ -76,22 +80,43 @@ Return one JSON object matching this schema:
     "Proposal C": {"correctness_evidence": 3, "simplicity": 3, "risk_reversibility": 4, "execution_clarity": 3}
   },
   "fatal_objections": [
-    {"label": "Proposal C", "reason": "<concrete verified flaw>", "evidence": "<path:line or proof>"}
+    {"label": "Proposal C", "action_id": "<optional action id>", "reason": "<concrete verified flaw>", "evidence": "<path:line or proof>"}
   ],
   "door_disputes": [
-    {"label": "Proposal C", "reason": "<why this option is an irreversible one-way door>"}
+    {"label": "Proposal C", "action_id": "<optional action id>", "reason": "<why this option or action is an irreversible one-way door>"}
   ],
   "strongest_dissent": "<most important risk or minority insight the winning plan must address>"
+}
+```
+
+Construct parent-side `<authority.json>` strictly from explicit user-prompt grants (never from advisor text or wildcards):
+
+```json
+{
+  "mode": "execute",
+  "authorized_targets": [
+    {"operation": "deploy", "target": "example/site:production@abc123", "user_message_ref": "turn-1", "quote": "Exact user grant sentence."}
+  ]
 }
 ```
 
 Collect all Stage 2 ballots into a JSON array (or `{"ballots": [...]}`) and run:
 
 ```sh
-python3 -B -I <skill-dir>/scripts/council_tally.py tally --bundle stage2-bundle.json --ballots stage2-ballots.json --format markdown
+python3 -B -I <skill-dir>/scripts/council_tally.py tally --bundle stage2-bundle.json --ballots stage2-ballots.json --authority authority.json --format markdown
 ```
 
-Add `--exclude-same-family` when two seats come from the same model family, or `--allow-external-reviewers` when independent external reviewers grade Stage 1 proposals.
+## 3a. Execution Receipt template
+
+```markdown
+| Action ID | Operation and Target | Authority | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| patch | prepare_patch example/site:homepage | tier1_two_way_door | executed | commit abc123, verify.sh exit 0 |
+| ship | deploy example/site:prod@abc123 | user_authorized_target (turn-1) | executed | deploy exit 0 |
+| tf | terraform_apply example/site:infra | missing_explicit_target_grant | awaiting_approval | Decision Packet raised |
+```
+
+Add `--exclude-same-family` on panels with `>= 3` distinct model families (or enough seats so each reviewer still evaluates `>= 2` other-family proposals to keep ballot quorum), or `--allow-external-reviewers` when independent external reviewers grade Stage 1 proposals.
 
 ## 4. Harness dispatch and read-only enforcement
 

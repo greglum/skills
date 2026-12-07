@@ -14,6 +14,9 @@ compatibility: Requires native Git and source access. Reviews local committed ob
 
 # Recent Commits Assessment
 
+Invocation guard: run only when the user explicitly names `/review-recent-commits`, `$review-recent-commits`, or `review-recent-commits` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Review immutable commit snapshots and their net effect in the current repository.
 Edit nothing.
 

@@ -7,7 +7,7 @@ compatibility: Works with repository source using the project's existing logging
 
 # Observability and instrumentation
 
-Instrument production paths alongside feature code so on-call responders can query failures directly. Read repository instructions and existing logging, metrics, and tracing modules first so new telemetry matches the stack. Respect repository gates and never commit, push, deploy, or change infrastructure without explicit authorization.
+Instrument production paths alongside feature code so on-call responders can query failures directly. Read repository instructions and existing logging, metrics, and tracing modules first so new telemetry matches the stack. **Audit/review** requests inspect telemetry coverage, cardinality, redaction, and alert/runbook wiring without modifying files; **instrumentation** requests edit authorized paths only. Respect repository gates and never commit, push, deploy, or change infrastructure without explicit authorization.
 
 ## Scope and sibling boundaries
 
@@ -84,6 +84,10 @@ See [runbooks and alert hygiene](references/signals-and-runbooks.md#runbook-temp
 - String-interpolated logs, missing `requestId`, missing `entryPoint` on multi-entry sinks, or logged request bodies and secrets.
 - Unbounded metric labels (`userId`, raw URL, error text) or mean latency without histograms.
 - Paging on CPU/disk while user errors go unmonitored, or alerts without runbooks.
+
+## Completion
+
+Report the on-call questions answered, modified or reviewed files (none in audit mode), and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes: local schema/lint/test runs, redaction and label-cardinality checks, `security-audit` status if sensitive-data boundaries were unclear, and live staging or collector checks (`UNAVAILABLE` or `NOT RUN` when no live target exists).
 
 ## Provenance
 

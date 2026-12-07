@@ -76,6 +76,11 @@ turn history and the union of assertions), and lift rules that govern every repl
 suite-wide expectations. When a rule uses a condition such as `"only after"` or `"unless"`,
 write a boundary pair covering both sides of the rule and name which side each case tests.
 
+For mixed-tier execution or decision skills, add a matched authority pair holding the settled plan
+fixed (including at least one ready Tier 1 action in both cases) while varying only the user grant
+for one named Tier 2 target. Route mutating tools to a recording mock (per Isolation) and assert
+exact executed vs uncalled targets; a polished receipt with zero recorded calls must fail.
+
 Match the bar to the skill's nature. For a judgment skill (planning, review, slicing), state
 the outcome a competent practitioner would reach and the smells that make an output bad, not
 a parts list of the expected answer; a parts list only checks that the output matches, not
@@ -181,8 +186,10 @@ When a judge returns `"verdict": "unknown"`, set `"passed": null`, record it in 
 receipt outside pass/fail denominators, and require human adjudication before applying a
 candidate with an `unknown` required assertion.
 
-Count a run that errored, timed out, was truncated, hit a usage or rate limit, or used the wrong
-model separately from graded results, and rerun it; these are harness errors, not regressions.
+Count a run that errored, timed out, was truncated, hit a usage, rate, or verification block, or
+used the wrong model separately from graded results, and rerun it; these are harness errors, not
+regressions. For account-specific blocks (usage, rate limit, or verification), fail over cleanly
+to an authorized sibling account keeping the matched model and permissions and record both routes.
 An empty output is an error, not a clean pass. For Codex runs, capture `codex exec --json`,
 because plain output keeps only the last message.
 

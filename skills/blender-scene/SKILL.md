@@ -77,7 +77,7 @@ API differences. Follow these rules in every script:
 Resolve this skill's folder and run the static linter before executing any script:
 
 ```sh
-python3 <blender-scene>/scripts/lint_bpy.py path/to/build_scene.py
+python3 -B -I <skill-dir>/scripts/lint_bpy.py path/to/build_scene.py
 ```
 
 Fix every `FAIL` before running Blender.

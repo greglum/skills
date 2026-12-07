@@ -224,6 +224,8 @@ class TestCouncilTally(unittest.TestCase):
         )
         self.assertEqual(res_fatal["verdict_status"], "RECHECK_FATAL_OBJECTION")
         self.assertFalse(res_fatal["standing_approval_execute"])
+        self.assertEqual(len(res_fatal["stage1_fatal_risks"]), 1)
+        self.assertEqual(len(res_fatal["leading_fatal_objections"]), 1)
         self.assertEqual(res_fatal["leading_fatal_objections"][0]["evidence"], "stage1_fatal_risk")
 
         standings = {row["label"]: row for row in res_fatal["standings"]}
@@ -243,6 +245,8 @@ class TestCouncilTally(unittest.TestCase):
             ],
             exclude_same_family=True,
         )
+        self.assertEqual(no_votes["scoring_mode"], "same_family_excluded")
+        self.assertFalse(no_votes["quorum_met"])
         self.assertEqual(no_votes["verdict_status"], "INSUFFICIENT_QUORUM")
         self.assertFalse(no_votes["standing_approval_execute"])
         self.assertEqual(no_votes["ballots_counted"], 0)

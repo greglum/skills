@@ -18,6 +18,9 @@ compatibility: >-
 
 # Produce film
 
+Invocation guard: run only when the user explicitly names `/produce-film`, `$produce-film`, or `produce-film` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Explicit-only orchestrator (`/produce-film` in Claude Code, `$produce-film` in Codex) for
 end-to-end film production. You are the director and integrator: you bind the brief, freeze the
 shared clock (`timing.json` or cue sheet), dispatch isolated asset and film stages, keep the
@@ -57,7 +60,7 @@ Check that the stage's child skill is installed before invoking it. If a require
 missing:
 
 1. Name the missing skill and the stage it blocks.
-2. Tell the user to install it with `python3 scripts/install.py --only <name>` (or
+2. Tell the user to install it with `python3 -B -I scripts/install.py --only <name>` (or
    `--pack film-and-content`).
 3. Mark that stage `unavailable`, mark dependent stages `blocked`, and continue any independent
    stage that can finish honestly.
@@ -78,7 +81,7 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
 
 2. **Prepare custom assets (optional; skipped for `film-only`, `repurpose`, `plan-only`).**
    - **3D props, costumes, or scenes:** when the brief needs custom Blender assets, invoke
-     `blender-scene` (`#1-bind-target-units-and-safety-boundary` through `#6-export-and-hand-off`,
+     `blender-scene` (`#1-bind-target-units-and-safety-boundary` through `#6-gate-export-and-hand-off`,
      including `#3-write-version-portable-bpy-scripts-and-lint-them` and
      `#4-import-ground-and-license-external-assets`) with units, pivot rules, clearance
      constraints, and target format.

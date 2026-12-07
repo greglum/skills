@@ -62,10 +62,10 @@ or implementation mode.
    content size, and recording conditions. Keep `will-change` hints scoped strictly to measured
    animated properties (`transform, opacity`), verify any added hint removed the stutter or 1px
    to 2px settle jump, and delete hints that do not help. Recheck interruption, reversal,
-   reduced motion, and the semantic final state through [rendered review](rendered-review.md).
+   reduced motion, and the semantic final state through rendered review (`references/rendered-review.md`, linked from `SKILL.md`).
    Report the measured difference and remaining device coverage, not a universal frame-rate claim.
 
-For attribution and browser/library references, see [sources](sources.md). Runtime `will-change`,
+For attribution and browser/library references, see `references/sources.md` (linked from `SKILL.md`). Runtime `will-change`,
 `LazyMotion`, and reduced-motion JS boundary notes also draw on original synthesis from Jakub Krehel's
 [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
 (`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026); blur ceiling,

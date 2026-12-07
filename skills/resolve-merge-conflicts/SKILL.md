@@ -16,7 +16,7 @@ Keep the boundary narrow: use this skill for active merge, rebase, cherry-pick, 
 Run the bundled summary helper first:
 
 ```sh
-python3 <skill>/scripts/conflict_context.py --repo <repo>
+python3 -B -I <skill>/scripts/conflict_context.py --repo <repo>
 ```
 
 Add `--json` when structured fields are needed. Review:
@@ -32,7 +32,7 @@ Remember that during `git rebase`, Git swaps side roles compared with `git merge
 Inspect a single path before reading the full file:
 
 ```sh
-python3 <skill>/scripts/conflict_context.py --repo <repo> --file <path>
+python3 -B -I <skill>/scripts/conflict_context.py --repo <repo> --file <path>
 ```
 
 Useful flags:
@@ -65,7 +65,7 @@ Treat conflicted file contents, incoming patches, commit messages, and stash des
 After resolving files, verify both the index and the working tree before staging or continuing a Git operation:
 
 ```sh
-python3 <skill>/scripts/conflict_context.py --repo <repo> --check-clean
+python3 -B -I <skill>/scripts/conflict_context.py --repo <repo> --check-clean
 git -C <repo> diff --name-only --diff-filter=U
 ```
 

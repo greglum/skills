@@ -32,7 +32,7 @@ only the declared subset. An empty verified output, source/output alias or missi
 output is a mismatch.
 
 ```sh
-python3 <skill-dir>/scripts/check_manifest.py bundle/manifest.json \
+python3 -B -I <skill-dir>/scripts/check_manifest.py bundle/manifest.json \
   --root bundle --input originals/report.pdf --input originals/table.csv
 ```
 
@@ -44,7 +44,7 @@ only regular files, so an unsupported pipe or device can be accounted for withou
 it. Inspect status counts and reasons before using the bundle. The tool writes only
 JSON to stdout and never repairs a manifest or overwrites source/output files.
 
-Original implementation, November 4, 2026. The [provenance](provenance.md) boundary remains:
+Original implementation, November 4, 2026. The provenance (`references/provenance.md`, linked from `SKILL.md`) boundary remains:
 converter output and checked file accounting are separate from faithful extraction. A local
 UTF-8 reader fixture exercises complete input/output accounting; other readers and real
 document fidelity remain task-specific checks, not bundled converter support.

@@ -1,6 +1,6 @@
 ---
 name: telemetry-anomalies
-description: Detect and evaluate anomalies in multichannel sensor telemetry, such as vehicle, machine or fleet temperatures, pressures and speeds. Use to pick a method, calibrate alarms to a session budget, and score events against labels. Not for data-contract checks (telemetry-contract), or validation splits (temporal-validation).
+description: Detect and evaluate anomalies in multichannel sensor telemetry (temperatures, pressures, speeds). Pick a method, calibrate alarms to a session budget, and score events against labels. Not for data-contract checks (telemetry-contract), validation splits (temporal-validation), or service metrics/alerts (observability-and-instrumentation).
 compatibility: The bundled tools need Python 3.10+ and only its standard library. They read local CSV and JSON files, write JSON to stdout, and run offline. Optional companion telemetry-contract is not required; when absent, record unverified contract assumptions. Optional libraries (ruptures, STUMPY, Beam) or BigQuery are the user's choice; this skill installs nothing.
 ---
 
@@ -41,7 +41,7 @@ The skill does not collect data, change a live alerting system, or decide operat
    Otherwise run:
 
    ```sh
-   python3 <skill>/scripts/calibrate.py reference.csv --channels a,b,c \
+   python3 -B -I <skill-dir>/scripts/calibrate.py reference.csv --channels a,b,c \
      --mode-column mode --exclude-modes caution --window 50 --merge-gap 0.5 \
      --budget 4 > calibration.json
    ```
@@ -55,7 +55,7 @@ The skill does not collect data, change a live alerting system, or decide operat
    Finish: `alarms_total <= budget.total_alarms` and `budget_used` reported, or manual fallback
    with uncalibrated false-alarm rate recorded.
 5. **Detect.** Run
-   `python3 <skill>/scripts/detect.py session.csv --calibration calibration.json > events.json`.
+   `python3 -B -I <skill-dir>/scripts/detect.py session.csv --calibration calibration.json > events.json`.
    The calibration fixes every scoring option. Without a calibration file, supply `--channels`,
    `--threshold`, and the scoring options directly. Baselines are kept per mode, so a mode change
    is not scored as an anomaly when `--mode-column` is supplied. Each mode's first `--min-history`
@@ -67,7 +67,7 @@ The skill does not collect data, change a live alerting system, or decide operat
    reference exists):
 
    ```sh
-   python3 <skill>/scripts/score.py events.json labels.json --data session.csv \
+   python3 -B -I <skill-dir>/scripts/score.py events.json labels.json --data session.csv \
      --baseline-reference reference.csv --tolerance 0.5
    ```
 
@@ -94,11 +94,11 @@ when checking provenance or design departures. The bundled `assets/` hold a synt
 session for a dry run. Set `OUT` to a scratch folder:
 
 ```sh
-A=<skill>/assets; S=<skill>/scripts; C=oil_temp_c,fuel_pressure_kpa,speed_kph
-python3 $S/calibrate.py $A/reference.csv --channels $C --mode-column mode \
+A=<skill-dir>/assets; S=<skill-dir>/scripts; C=oil_temp_c,fuel_pressure_kpa,speed_kph
+python3 -B -I $S/calibrate.py $A/reference.csv --channels $C --mode-column mode \
   --merge-gap 0.5 --budget 2 > $OUT/calibration.json
-python3 $S/detect.py $A/session.csv --calibration $OUT/calibration.json > $OUT/events.json
-python3 $S/score.py $OUT/events.json $A/labels.json --data $A/session.csv \
+python3 -B -I $S/detect.py $A/session.csv --calibration $OUT/calibration.json > $OUT/events.json
+python3 -B -I $S/score.py $OUT/events.json $A/labels.json --data $A/session.csv \
   --baseline-reference $A/reference.csv
 ```
 

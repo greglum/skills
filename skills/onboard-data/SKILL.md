@@ -14,6 +14,9 @@ compatibility: Needs read access to the data and documents. Requires the learn-d
 
 # Onboard data
 
+Invocation guard: run only when the user explicitly names `/onboard-data`, `$onboard-data`, or `onboard-data` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Sequence `learn-domain` and `map-data-source` so a newcomer ends with a cited primer, a data
 dictionary and one ranked list of questions for subject matter experts (SMEs). This skill owns
 no evidence. Each child produces and checks its own artifacts; this skill passes inputs, merges
@@ -45,7 +48,7 @@ At the start of each step that uses a child skill, check that it is installed. I
 
 1. Name the missing skill and the step it blocks.
 2. Tell the user to install it from the skills catalog with
-   `python3 scripts/install.py --only <name>`, or the whole set with `--pack data`.
+   `python3 -B -I scripts/install.py --only <name>`, or the whole set with `--pack data`.
 3. Record the step as not run in the index, and continue with any step that does not depend on it.
 
 Pass each child the inputs in [the handoff contract](references/handoff.md), and check what it

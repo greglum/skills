@@ -28,7 +28,7 @@ unmerged recovery, completed-PR checks, and remote branch deletions to `reposito
    resolving the script path relative to this skill bundle rather than the target repository:
 
    ```sh
-   python3 scripts/inventory.py --repo /path/to/repository --base <verified-base-ref-or-sha>
+   python3 -B -I scripts/inventory.py --repo /path/to/repository --base <verified-base-ref-or-sha>
    ```
 
    The script runs with `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=""`, and

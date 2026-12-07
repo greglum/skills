@@ -47,7 +47,7 @@ Discard vague hunches that make no testable prediction. Present the ranked list 
 
 ## Phase 4: Probe one variable at a time
 
-Run experiments mapped 1-to-1 to Phase 3 predictions, altering only one variable per run so each observation decisively confirms or rules out that hypothesis.
+Run experiments mapped 1-to-1 to Phase 3 predictions, altering only one variable per run so each observation decisively confirms or rules out that hypothesis. When working read-only (without edit authority), use non-writing inspection, debugger, or read-only probes only (write no `[DEBUG-<id>]` source edits), and stop after Phase 4 while still clearing any scratch artifacts per Phase 6.
 
 - **Inspect before logging:** Attach a debugger or use REPL inspection first when supported. When print instrumentation is needed, place targeted logs at boundary transitions that distinguish hypotheses instead of dumping broad traces.
 - **Tag every probe:** Prefix every temporary log line or injected timing probe with a unique session token such as `[DEBUG-<id>]` (for example `[DEBUG-7c3a]`) so cleanup is verifiable with a single search.
@@ -55,6 +55,8 @@ Run experiments mapped 1-to-1 to Phase 3 predictions, altering only one variable
 - **Three-strike architectural stop:** If 3 consecutive hypotheses or fix attempts fail, or each fix triggers new failures in another module, stop patching. Question underlying architecture assumptions (shared mutable state, lifecycle ownership, concurrency model, leaky boundaries) with the user before attempting a fourth fix.
 
 ## Phase 5: Fix at root cause and lock in a guard
+
+Without edit authority, stop after Phase 4 without modifying source files and report confirmed root cause, minimized repro, and proposed fix.
 
 Before writing a regression test, verify whether an **honest seam** exists that exercises the real failure mechanism (actual multi-caller contention, real serialization boundary, or true call chain). If tests can only reach the code through shallow mocks that hide the bug trigger, do not ship a misleading test; record the missing architectural seam as an explicit finding.
 

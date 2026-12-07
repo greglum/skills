@@ -6,7 +6,7 @@ description: >-
   new direction (web-app-design), width fit (fit-surface), motion (find-animation-opportunities),
   model-chosen UI (bounded-generative-ui), or launch harnesses (app-verifier).
 license: MIT
-compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and optional companions fit-surface and deslop are not required; absent capabilities leave corresponding checks manual or unrun.
+compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and optional companions (fit-surface, deslop, and web-app-design's verify_visual_evidence.py with Python 3.10+) are optional; when absent, fall back to manual source, capture, and hash checks or mark unrun.
 metadata:
   version: "1.0.0"
 ---
@@ -85,9 +85,10 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    color or shape changed (the repository's accessibility checks, or measured computed colors).
    Then get unprimed eyes: first prove each fix reached the render (a computed-style or pixel
    difference on the changed element; a fix that changed nothing passes every static check; when
-   recording receipt bundles, verify source hashes and capture uniqueness via
-   `web-app-design/scripts/verify_visual_evidence.py`),
-   then give every after capture, plus 2-4x crops of the changed areas, to a fresh subagent with
+   recording receipt bundles and optional `web-app-design` is installed, verify source hashes and
+   capture uniqueness using `web-app-design/scripts/verify_visual_evidence.py` under
+   `python3 -B -I`, or fall back to manual capture-uniqueness and SHA-256 source-hash checks and
+   mark the optional helper unavailable), then give every after capture, plus 2-4x crops of the changed areas, to a fresh subagent with
    a neutral prompt that names no expected defect, when available. Parent-verify every candidate
    against the design owner and observed behavior; record it as accepted, rejected, or
    unverified. With no subagent available, write the strongest case that each changed screen is

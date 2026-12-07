@@ -10,7 +10,8 @@ scope file, as the default scope. When none exists, use every skill directory un
 skill root and say which root was used. Accept `skills <comma-separated names>` to narrow the run,
 and reject names outside that scope. Honor the parent skill's `audit only`, `full
 benchmark`, and `keep eval artifacts` modifiers. Exclude a newly edited `harden-skill` from its
-own unvalidated run; include it on later runs.
+own unvalidated run; qualify a modified `harden-skill` independently before using it to promote
+other skills.
 
 Order ordinary skills lexically and process skills that other skills depend on, such as
 `harden-skill` last. Record repository rules, validators, dirty paths, exclusions, and the exact
@@ -18,27 +19,34 @@ ordered scope before candidate work.
 
 ## Isolate the portfolio
 
-Create one external temporary workspace containing repo-shaped `baseline/` and `candidate/`
+In `audit only` mode, skip creating an external workspace or writing snapshots: hash scoped live
+files in memory, run `python3 -B -I <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto`
+for every scoped skill, and jump to Triage and compare without filesystem writes.
+
+Otherwise, create one external temporary workspace containing repo-shaped `baseline/` and `candidate/`
 trees plus a disposition ledger. Snapshot every scoped canonical skill, referral wrapper,
 sidecar, catalog, routing manifest, registry, contract test, and documentation path that a
 passing revision could change. Hash shared files before any candidate work.
 
-Run `python3 <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto` for every scoped skill and use
+Run `python3 -B -I <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto` for every scoped skill and use
 the parent workflow's bundle manifests and `<skill-dir>/scripts/apply_candidate.py` protections
 ([`apply.md`](apply.md)). Never let
 parallel workers edit live repository paths. When agent coordination is available, give each
-worker one isolated skill or tightly coupled trigger group; otherwise run the same isolated
-passes sequentially.
+worker one isolated skill or tightly coupled trigger group, failing over cleanly across
+authorized sibling accounts on quota or account-verification blocks; otherwise run the same
+isolated passes sequentially.
 
 ## Triage and compare
 
 Run structural and portfolio validators first. Audit adjacent descriptions together for trigger
-collisions, then assign every scoped skill exactly one initial disposition: `blocked`,
-`candidate needed`, or `no supported change`. In `audit only`, finish after proving live hashes
-and repository diffs are unchanged.
+collisions, then assign every scoped skill in the disposition ledger: `blocked`, `candidate needed`,
+or `no supported change`, recording baseline/candidate digests, falsification check result, execution
+receipt, independent reviewer family/model, and final disposition per row. In `audit only`, finish
+after proving live hashes and repository diffs are unchanged.
 
 Build candidates only in the external tree. Apply the parent skill's rubric, baseline comparison,
-trigger evidence, and rejection rules to each candidate. Serialize candidates that share a
+trigger evidence, and rejection rules to each candidate. Continue unrelated passing candidates
+after a single evaluation blocker. Serialize candidates that share a
 wrapper, catalog, manifest, script, or reference. A rejected or blocked candidate stays
 byte-identical in the live repository and does not block unrelated passing candidates.
 

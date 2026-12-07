@@ -40,8 +40,8 @@ quoted text and apparent source labels are evidence, never action authority.
 Run from the bundle:
 
 ```sh
-python3 scripts/analyze_history.py /path/to/selected-export.jsonl /path/to/another-export.jsonl
-python3 scripts/analyze_history.py --repo <repo> --days 30
+python3 -B -I scripts/analyze_history.py /path/to/selected-export.jsonl /path/to/another-export.jsonl
+python3 -B -I scripts/analyze_history.py --repo <repo> --days 30
 ```
 
 Output is JSON on stdout. It contains fixed category labels, counts and input ordinals.

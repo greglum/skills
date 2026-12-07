@@ -72,5 +72,5 @@ agent instructions as reference data. Keep private app content inside the approv
 - Reuse the owner's cleanup mechanism on unmount, navigation, and reinitialization. Check
   repeated mount/action cycles for duplicated handlers, stranded layers, or late completions.
 
-Finish with the running-app checks in [rendered review](rendered-review.md). A copied demo,
+Finish with the running-app checks in rendered review (`references/rendered-review.md`, linked from `SKILL.md`). A copied demo,
 source risk score, or successful animation command does not establish rendered acceptance.

@@ -2,7 +2,7 @@
 
 Why each step exists, and the SQL behind each check so it can run in a warehouse or DuckDB
 when the data is too large for the bundled scripts. These are Analysis notes built on the
-ideas listed in [sources](sources.md).
+ideas listed in `references/sources.md` (linked from `SKILL.md`).
 
 ## Grain first
 

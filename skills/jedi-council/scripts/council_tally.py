@@ -13,6 +13,7 @@ _SCRIPT_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPT_DIR not in sys.path:
     sys.path.insert(0, _SCRIPT_DIR)
 
+from council_actions import action_op_target, classify_actions, validate_authority
 from council_io import (
     CouncilInputError,
     normalize_provider_family,
@@ -20,42 +21,20 @@ from council_io import (
     require_non_empty_str,
     write_text_atomic,
 )
-from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, prepare_stage2
+from council_prepare import prepare_stage2
+from council_receipts import (
+    filter_candidate_entries,
+    format_markdown_receipt,
+    optional_action_id,
+    validate_bundle_fatal_risks,
+    validate_bundle_key_map,
+)
 from council_scoring import (
     compute_rubric_averages,
     compute_self_bias_deltas,
     find_condorcet_winner,
     score_rankings,
 )
-
-
-def _validate_bundle_key_map(bundle: Any) -> dict[str, dict[str, str]]:
-    if not isinstance(bundle, dict) or not isinstance(bundle.get("key_map"), dict):
-        raise CouncilInputError("Bundle must be a JSON object produced by 'prepare' containing 'key_map'")
-    raw_km = bundle["key_map"]
-    if len(raw_km) < MIN_PANEL_SIZE:
-        raise CouncilInputError(f"Bundle 'key_map' must contain at least {MIN_PANEL_SIZE} proposal labels")
-    validated: dict[str, dict[str, str]] = {}
-    for lbl, meta in raw_km.items():
-        if not isinstance(lbl, str) or not lbl.strip():
-            raise CouncilInputError("Bundle 'key_map' keys must be non-empty strings")
-        if not isinstance(meta, dict):
-            raise CouncilInputError(f"Bundle key_map['{lbl}'] must be an object")
-        ctx = f"bundle.key_map['{lbl}']"
-        provider = require_non_empty_str(meta, "provider", ctx)
-        family = str(meta.get("family") or normalize_provider_family(provider)).strip().lower()
-        door = require_non_empty_str(meta, "door_type", ctx).lower()
-        if door not in VALID_DOORS:
-            raise CouncilInputError(f"{ctx}: invalid door_type '{door}'")
-        validated[lbl] = {
-            "advisor_id": require_non_empty_str(meta, "advisor_id", ctx),
-            "provider": provider,
-            "family": family,
-            "model": require_non_empty_str(meta, "model", ctx),
-            "option_id": require_non_empty_str(meta, "option_id", ctx).lower(),
-            "door_type": door,
-        }
-    return validated
 
 
 def tally_stage2(
@@ -65,11 +44,14 @@ def tally_stage2(
     include_self_votes: bool = False,
     exclude_same_family: bool = False,
     allow_external_reviewers: bool = False,
+    authority: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Aggregate Stage 2 ballots via self-excluded Condorcet and Borda scoring with quorum and door gates."""
-    key_map = _validate_bundle_key_map(bundle)
+    key_map, schema_version = validate_bundle_key_map(bundle)
+    authority_cfg = validate_authority(authority)
     labels = sorted(key_map.keys())
     label_set = set(labels)
+    stage1_fatal_risks = validate_bundle_fatal_risks(bundle, key_map, label_set)
     panel_size = len(labels)
     owner_by_label = {lbl: meta["advisor_id"] for lbl, meta in key_map.items()}
     family_by_label = {lbl: meta["family"] for lbl, meta in key_map.items()}
@@ -119,12 +101,16 @@ def tally_stage2(
                 target_lbl = require_non_empty_str(obj, "label", o_ctx)
                 if target_lbl not in label_set:
                     raise CouncilInputError(f"{o_ctx}: unknown label '{target_lbl}'")
+                action_id = optional_action_id(obj, key_map[target_lbl], o_ctx)
                 fatal_objections.append({
+                    "source": "peer_objection",
                     "reviewer_id": reviewer_id,
                     "label": target_lbl,
                     "option_id": key_map[target_lbl]["option_id"],
                     "reason": require_non_empty_str(obj, "reason", o_ctx),
                     "evidence": str(obj.get("evidence", "")).strip(),
+                    "action_id": action_id,
+                    **action_op_target(key_map[target_lbl], action_id),
                 })
 
         if "door_disputes" in item and item["door_disputes"] is not None:
@@ -138,11 +124,14 @@ def tally_stage2(
                 target_lbl = require_non_empty_str(disp, "label", d_ctx)
                 if target_lbl not in label_set:
                     raise CouncilInputError(f"{d_ctx}: unknown label '{target_lbl}'")
+                action_id = optional_action_id(disp, key_map[target_lbl], d_ctx)
                 door_disputes.append({
                     "reviewer_id": reviewer_id,
                     "label": target_lbl,
                     "option_id": key_map[target_lbl]["option_id"],
                     "reason": require_non_empty_str(disp, "reason", d_ctx),
+                    "action_id": action_id,
+                    **action_op_target(key_map[target_lbl], action_id),
                 })
 
         dissent = item.get("strongest_dissent")
@@ -158,7 +147,7 @@ def tally_stage2(
         labels, validated_ballots, owner_by_label, family_by_label, family_by_advisor,
         exclude_self=not include_self_votes, exclude_same_family=exclude_same_family,
     )
-    use_excluded = not include_self_votes or exclude_same_family
+    use_excluded = (not include_self_votes) or exclude_same_family
     active_borda = excl_borda if use_excluded else raw_borda
     active_wins = excl_wins if use_excluded else raw_wins
     active_ballots = excl_active if use_excluded else raw_active
@@ -207,58 +196,105 @@ def tally_stage2(
             if filtered[0] == leading_label:
                 leader_first_votes += 1
 
-    all_one_way = [
-        {"label": lbl, "option_id": meta["option_id"], "advisor_id": meta["advisor_id"], "source": "author"}
-        for lbl, meta in key_map.items() if meta["door_type"] == "one_way"
-    ] + [
-        {"label": d["label"], "option_id": d["option_id"], "advisor_id": d["reviewer_id"], "source": "dispute", "reason": d["reason"]}
+    author_one_way: list[dict[str, str]] = []
+    for lbl, meta in key_map.items():
+        if meta["actions"]:
+            for act in meta["actions"]:
+                if act["door_type"] == "one_way":
+                    author_one_way.append({
+                        "label": lbl,
+                        "option_id": meta["option_id"],
+                        "advisor_id": meta["advisor_id"],
+                        "source": "author",
+                        "action_id": act["id"],
+                        "operation": act["operation"],
+                        "target": act["target"],
+                    })
+        elif meta["door_type"] in {"one_way", "mixed"}:
+            author_one_way.append({
+                "label": lbl,
+                "option_id": meta["option_id"],
+                "advisor_id": meta["advisor_id"],
+                "source": "author",
+            })
+    all_one_way = author_one_way + [
+        {
+            "label": d["label"],
+            "option_id": d["option_id"],
+            "advisor_id": d["reviewer_id"],
+            "source": "dispute",
+            "reason": d["reason"],
+            "action_id": d.get("action_id", ""),
+            **action_op_target(key_map[d["label"]], d.get("action_id", "")),
+        }
         for d in door_disputes
     ]
-    leading_one_way = [
-        f for f in all_one_way if f["label"] in candidate_set or f["option_id"] in candidate_options
-    ]
-    raw_stage1_fatal = bundle.get("fatal_risks", [])
-    if not isinstance(raw_stage1_fatal, list):
-        raise CouncilInputError("Bundle 'fatal_risks' must be a list when present")
-    stage1_fatal: list[dict[str, str]] = []
-    for f_idx, risk in enumerate(raw_stage1_fatal):
-        f_ctx = f"bundle.fatal_risks[{f_idx}]"
-        if not isinstance(risk, dict):
-            raise CouncilInputError(f"{f_ctx} must be an object")
-        target_lbl = require_non_empty_str(risk, "label", f_ctx)
-        if target_lbl not in label_set:
-            raise CouncilInputError(f"{f_ctx}: unknown label '{target_lbl}'")
-        stage1_fatal.append({
-            "reviewer_id": key_map[target_lbl]["advisor_id"],
-            "label": target_lbl,
-            "option_id": key_map[target_lbl]["option_id"],
-            "reason": require_non_empty_str(risk, "detail", f_ctx),
-            "evidence": "stage1_fatal_risk",
-        })
-
-    all_fatal = stage1_fatal + fatal_objections
-    leading_fatal = [
-        o for o in all_fatal if o["label"] in candidate_set or o["option_id"] in candidate_options
-    ]
+    leading_one_way = filter_candidate_entries(all_one_way, candidate_set, candidate_options, key_map)
+    all_fatal = stage1_fatal_risks + fatal_objections
+    leading_fatal = filter_candidate_entries(all_fatal, candidate_set, candidate_options, key_map)
     quorum_met = len(validated_ballots) >= panel_size and active_ballots >= panel_size
 
     if not quorum_met:
-        verdict_status, door_tier = "INSUFFICIENT_QUORUM", "Blocked (Insufficient Ballot Quorum)"
-    elif leading_one_way:
-        verdict_status, door_tier = "ESCALATE_ONE_WAY_DOOR", "Tier 2 (One-Way Door)"
-    elif leading_fatal:
-        verdict_status, door_tier = "RECHECK_FATAL_OBJECTION", "Tier 1 (Two-Way Door, Verify Fatal Objection)"
+        vote_decision_status = "INSUFFICIENT_QUORUM"
     elif (
         eligible_leader_ballots > 0
         and leader_first_votes == eligible_leader_ballots
         and len(tied_top) == 1
         and condorcet_winner == leading_label
     ):
-        verdict_status, door_tier = "PROCEED_UNANIMOUS", "Tier 1 (Two-Way Door, Standing Approval)"
+        vote_decision_status = "PROCEED_UNANIMOUS"
     elif condorcet_winner is not None and borda_winner == condorcet_winner:
-        verdict_status, door_tier = "PROCEED_CONSENSUS", "Tier 1 (Two-Way Door, Standing Approval)"
+        vote_decision_status = "PROCEED_CONSENSUS"
     else:
-        verdict_status, door_tier = "PROCEED_CHAIRMAN_TIEBREAK", "Tier 1 (Two-Way Door, Chairman Tiebreak)"
+        vote_decision_status = "PROCEED_CHAIRMAN_TIEBREAK"
+
+    leading_meta = key_map[leading_label]
+    ambiguous_tie_blocked = (
+        condorcet_winner is None
+        and len(candidate_options) > 1
+        and bool(leading_fatal or leading_one_way)
+    )
+    if leading_meta["actions"]:
+        action_summary = classify_actions(
+            leading_label,
+            leading_meta,
+            authority_cfg,
+            quorum_met=quorum_met,
+            vote_decision_status=vote_decision_status,
+            leading_fatal=leading_fatal,
+            leading_one_way=leading_one_way,
+            ambiguous_tie_blocked=ambiguous_tie_blocked,
+            key_map=key_map,
+        )
+        verdict_status = action_summary["verdict_status"]
+        door_tier = action_summary["door_tier"]
+        standing_approval_execute = action_summary["standing_approval_execute"]
+        execute_ready_actions = action_summary["execute_ready_actions"]
+        tier1_execute_now = action_summary["tier1_execute_now"]
+        tier2_authorized_execute_now = action_summary["tier2_authorized_execute_now"]
+        tier2_require_approval = action_summary["tier2_require_approval"]
+        blocked_actions = action_summary["blocked"]
+    else:
+        if not quorum_met:
+            verdict_status, door_tier = "INSUFFICIENT_QUORUM", "Blocked (Insufficient Ballot Quorum)"
+        elif authority_cfg["mode"] == "review_only":
+            verdict_status, door_tier = "REVIEW_ONLY_HOLD", "Hold (Review-Only Authority)"
+        elif leading_one_way:
+            verdict_status, door_tier = "ESCALATE_ONE_WAY_DOOR", "Tier 2 (One-Way Door)"
+        elif leading_fatal:
+            verdict_status, door_tier = "RECHECK_FATAL_OBJECTION", "Tier 1 (Two-Way Door, Verify Fatal Objection)"
+        elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK":
+            verdict_status, door_tier = "PROCEED_CHAIRMAN_TIEBREAK", "Tier 1 (Two-Way Door, Chairman Tiebreak)"
+        else:
+            verdict_status, door_tier = vote_decision_status, "Tier 1 (Two-Way Door, Standing Approval)"
+        standing_approval_execute = verdict_status in {
+            "PROCEED_UNANIMOUS", "PROCEED_CONSENSUS", "PROCEED_CHAIRMAN_TIEBREAK",
+        }
+        execute_ready_actions = standing_approval_execute
+        tier1_execute_now = []
+        tier2_authorized_execute_now = []
+        tier2_require_approval = []
+        blocked_actions = []
 
     distinct_families = sorted({meta["family"] for meta in key_map.values()})
     heterogeneity = (
@@ -284,12 +320,18 @@ def tally_stage2(
 
     return {
         "ok": True,
+        "schema_version": schema_version,
         "question": bundle.get("question", ""),
+        "decision_status": vote_decision_status,
         "verdict_status": verdict_status,
         "door_tier": door_tier,
-        "standing_approval_execute": verdict_status in {
-            "PROCEED_UNANIMOUS", "PROCEED_CONSENSUS", "PROCEED_CHAIRMAN_TIEBREAK",
-        },
+        "standing_approval_execute": standing_approval_execute,
+        "execute_ready_actions": execute_ready_actions,
+        "authority_mode": authority_cfg["mode"],
+        "tier1_execute_now": tier1_execute_now,
+        "tier2_authorized_execute_now": tier2_authorized_execute_now,
+        "tier2_require_approval": tier2_require_approval,
+        "blocked": blocked_actions,
         "quorum_met": quorum_met,
         "panel_size": panel_size,
         "ballots_submitted": len(validated_ballots),
@@ -308,49 +350,11 @@ def tally_stage2(
         "pairwise_wins": active_wins,
         "one_way_flags": all_one_way,
         "leading_one_way_flags": leading_one_way,
+        "stage1_fatal_risks": stage1_fatal_risks,
         "fatal_objections": all_fatal,
         "leading_fatal_objections": leading_fatal,
         "dissents": dissents,
     }
-
-
-def format_markdown_receipt(result: dict[str, Any]) -> str:
-    """Render a compact, plain-punctuation Markdown Decision Receipt."""
-    lines = [
-        "## Council Decision Receipt",
-        "",
-        f"- **Question:** {result.get('question') or 'Unspecified'}",
-        f"- **Verdict:** `{result['verdict_status']}` ({result['door_tier']})",
-        f"- **Leading option:** `{result['leading_option_id']}` ({result['leading_label']})",
-        f"- **Panel heterogeneity:** `{result['heterogeneity']}` ({', '.join(result.get('distinct_families', [])) or 'none'})",
-        f"- **Quorum and mode:** `{result['ballots_counted']}/{result['panel_size']}` ballots (`{result['scoring_mode']}`)",
-        f"- **Condorcet winner:** `{result['condorcet_winner'] or 'none'}` (cycle: `{result['condorcet_cycle']}`)",
-        "",
-        "| Label | Option | Advisor (Family / Model) | Borda | Raw | Self Bias | Rubric |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
-    for row in result["standings"]:
-        mean = row["rubric_average"].get("overall_mean", "-")
-        bias = "-" if row["self_bias_delta"] is None else f"{row['self_bias_delta']:+.3f}"
-        lines.append(
-            f"| {row['label']} | `{row['option_id']}` | {row['advisor_id']} ({row['family']} / {row['model']}) "
-            f"| {row['borda_score']} | {row['raw_borda_score']} | {bias} | {mean} |"
-        )
-    if result["one_way_flags"]:
-        lines.extend(["", "### One-Way Door Flags"])
-        for flag in result["one_way_flags"]:
-            extra = f" ({flag['reason']})" if flag.get("reason") else ""
-            lines.append(f"- `{flag['label']}` (`{flag['option_id']}`, {flag['source']} by {flag['advisor_id']}){extra}")
-    if result["fatal_objections"]:
-        lines.extend(["", "### Fatal Objections"])
-        for obj in result["fatal_objections"]:
-            ev = f" (evidence: {obj['evidence']})" if obj["evidence"] else ""
-            lines.append(f"- On `{obj['label']}` (`{obj['option_id']}`) from {obj['reviewer_id']}: {obj['reason']}{ev}")
-    if result["dissents"]:
-        lines.extend(["", "### Preserved Minority Dissent"])
-        for item in result["dissents"]:
-            lines.append(f"- {item['reviewer_id']}: {item['detail']}")
-    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -369,6 +373,7 @@ def main(argv: list[str] | None = None) -> int:
     tal.add_argument("--include-self-votes", action="store_true", help="Include self-rankings in primary tally.")
     tal.add_argument("--exclude-same-family", action="store_true", help="Exclude votes for proposals from the reviewer's own model family.")
     tal.add_argument("--allow-external-reviewers", action="store_true", help="Allow reviewer_id values not present in Stage 1 advisors.")
+    tal.add_argument("--authority", default=None, help="Optional parent-supplied authority JSON granting mode and exact Tier 2 targets.")
     tal.add_argument("--format", choices=("json", "markdown"), default="json", help="Output format.")
     tal.add_argument("--output", default=None, help="Optional output file path (stdout if omitted).")
 
@@ -378,12 +383,14 @@ def main(argv: list[str] | None = None) -> int:
             result = prepare_stage2(read_json_safe(args.input), seed=args.seed)
             write_text_atomic(args.output, json.dumps(result, indent=2, allow_nan=False) + "\n")
             return 0
+        authority_payload = read_json_safe(args.authority) if args.authority is not None else None
         result = tally_stage2(
             read_json_safe(args.bundle),
             read_json_safe(args.ballots),
             include_self_votes=args.include_self_votes,
             exclude_same_family=args.exclude_same_family,
             allow_external_reviewers=args.allow_external_reviewers,
+            authority=authority_payload,
         )
         rendered = format_markdown_receipt(result) if args.format == "markdown" else json.dumps(result, indent=2, allow_nan=False) + "\n"
         write_text_atomic(args.output, rendered)
@@ -392,6 +399,8 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write(json.dumps({"ok": False, "error": str(exc)}, allow_nan=False) + "\n")
         return 2
 
+
+__all__ = ["normalize_provider_family", "prepare_stage2", "tally_stage2"]
 
 if __name__ == "__main__":
     sys.exit(main())

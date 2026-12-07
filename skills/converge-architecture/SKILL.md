@@ -41,18 +41,18 @@ Resolve `<skill-dir>` from this `SKILL.md` path so script calls work from any re
 1. **Run deterministic preflight:**
    ```sh
    preflight_json=$(mktemp -t converge-preflight.XXXXXX)
-   python3 <skill-dir>/scripts/preflight_scan.py --repo . > "$preflight_json"
+   python3 -B -I <skill-dir>/scripts/preflight_scan.py --repo . > "$preflight_json"
    ```
    Stop at once on exit `2` (`blockers`: active merge, rebase, cherry-pick, revert, bisect, `index.lock`, or unreadable repo metadata) and report the blocker.
 2. **Read repository controls:** Read every file in `control_files` (`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `ARCHITECTURE.md`, existing ADRs, CI workflows, hook configs, and file-size caps). Treat `occupied_paths` from dirty worktrees and sibling checkouts as strictly excluded.
 3. **Select or create isolated worktree (skip in `audit-only` / `map-only`):** Create a dedicated worktree off the verified base branch (`git worktree add -b arch/converge-<YYYYMMDD>-<slug> <worktree-path> <base-ref>`), or verify an existing convergence worktree to resume.
 4. **Initialize or resume durable state:** If `<worktree>/.convergence/state.json` already exists, run `status` and resume without overwriting it:
    ```sh
-   python3 <skill-dir>/scripts/convergence_state.py status --worktree <worktree-path>
+   python3 -B -I <skill-dir>/scripts/convergence_state.py status --worktree <worktree-path>
    ```
    Otherwise initialize `<worktree>/.convergence/` (kept untracked outside product commits):
    ```sh
-   python3 <skill-dir>/scripts/convergence_state.py init --worktree <worktree-path> --occupied-from "$preflight_json"
+   python3 -B -I <skill-dir>/scripts/convergence_state.py init --worktree <worktree-path> --occupied-from "$preflight_json"
    rm -f "$preflight_json"
    ```
 5. **Record baseline verification:** Run the repository's native build, type, lint, and test suites inside `<worktree>`. Record exact commands and exit codes in `baseline_checks` inside `.convergence/state.json`. A failing baseline is a constraint to report, never something to hide.
@@ -82,7 +82,7 @@ Each round executes one complete closed loop on the highest-leverage unblocked b
 7. **Establish anti-regression constraint:** Apply the Enforcement Ladder (Architecture/boundary -> Types/visibility -> Existing linter or fitness function with actionable repair message -> Contract test -> Explicit unenforced note as last resort). Prove every new check fails on a representative bad form in isolated scratch space before committing it.
 8. **Record receipt and validate closed loop:** Update `.convergence/state.json`, append an evidence-backed round receipt to `.convergence/progress.md`, and run:
    ```sh
-   python3 <skill-dir>/scripts/convergence_state.py validate --worktree <worktree-path>
+   python3 -B -I <skill-dir>/scripts/convergence_state.py validate --worktree <worktree-path>
    ```
    Do not advance or mark a round `done` while `validate` fails.
 
@@ -96,7 +96,7 @@ Stop only when one verified terminal state applies:
 
 Before concluding, confirm the worktree has no dirty product edits, re-run full final gates on worktree `HEAD`, and enforce the stop gate:
 ```sh
-python3 <skill-dir>/scripts/convergence_state.py validate --worktree <worktree-path> --check-stop
+python3 -B -I <skill-dir>/scripts/convergence_state.py validate --worktree <worktree-path> --check-stop
 ```
 
 Deliver a concise report covering:

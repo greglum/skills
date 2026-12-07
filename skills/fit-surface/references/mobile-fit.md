@@ -63,7 +63,7 @@ existing fit matrix only with applicable mobile conditions; preserve audit mode 
 | Text selection | `user-select: none` on controls only | Disabling selection on `body` text |
 | Status bar tint | Scheme-matched `theme-color` meta tags matching top chrome | Single static `theme-color` across light and dark |
 
-Read [sources](sources.md) for provenance and platform references when updating this method.
+Read `references/sources.md` (linked from `SKILL.md`) for provenance and platform references when updating this method.
 Concrete CSS and HTML mobile-native checks updated in original prose from Emil Kowalski's
 [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/64eb3deb9a5f) `mobile-native`
 (`64eb3deb9a5f`, MIT License, Copyright 2026 Emil Kowalski; observed November 27, 2026). Local

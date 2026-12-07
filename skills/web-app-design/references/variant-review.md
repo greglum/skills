@@ -33,7 +33,7 @@ against the decoded image. Image paths must stay inside the manifest folder and 
 is limited to 64 KiB, one to eight variants, 8 MiB per image and 24 MiB total image bytes.
 
 ```sh
-python3 scripts/review_variants.py comparison.json review.html
+python3 -B -I scripts/review_variants.py comparison.json review.html
 ```
 
 Run from the installed bundle or use the script's full path. The command creates a new

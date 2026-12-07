@@ -51,5 +51,5 @@ Every rendered PNG carries its compact ASCII payload JSON inside a PNG `tEXt`
 chunk with keyword `text-overlay:payload`. Run:
 
 ```sh
-python3 scripts/render_overlay.py --inspect path/to/overlay.png
+python3 -B -I scripts/render_overlay.py --inspect path/to/overlay.png
 ```

@@ -1,6 +1,6 @@
 ---
 name: guided-review
-description: Create a human reading guide or code tour for a PR or large diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews, unchanged source (review-source), or recovering PRs (continue-pr).
+description: Create a human reading guide or code tour for a PR or large diff, explaining before/after by dependency and risk. Issues no approval verdict. Not for standards audits (global-code-review), defect reviews (review-pr, review-pending-changes), unchanged source (review-source), or recovering PRs (continue-pr).
 compatibility: Git and access to the selected source snapshots, or a supplied patch with its context. GitHub CLI or equivalent APIs are optional. Produces Markdown with source links; requires no package installation, app connection, or new model provider.
 ---
 

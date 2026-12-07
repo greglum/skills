@@ -98,7 +98,7 @@ they decided. Real cases surface the rules nobody writes down.
 Run the checker on every artifact file together:
 
 ```sh
-python3 <skill>/scripts/check_domain_notes.py domain-notes/*.md
+python3 -B -I <skill>/scripts/check_domain_notes.py domain-notes/*.md
 ```
 
 Exit 0 means no findings, 1 means findings, 2 means invalid input. It flags uncited claims

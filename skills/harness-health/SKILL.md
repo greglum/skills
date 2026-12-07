@@ -14,9 +14,9 @@ language servers are intact and within harness limits across coding clients.
 From this skill's directory, inspect the current home setup (or a test fixture home):
 
 ```sh
-python3 -B scripts/check_harness_health.py
-python3 -B scripts/check_harness_health.py --json
-python3 -B scripts/check_harness_health.py --home /path/to/home --hooks-path /path/to/hooks --path-env "$PATH" --json
+python3 -B -I scripts/check_harness_health.py
+python3 -B -I scripts/check_harness_health.py --json
+python3 -B -I scripts/check_harness_health.py --home /path/to/home --hooks-path /path/to/hooks --path-env "$PATH" --json
 ```
 
 Exit codes: `0` when zero failing checks exist (warnings still allow `0`), `1` when any check

@@ -46,7 +46,7 @@ to that copy and check its encoded-pixel coordinates. A supplied context verdict
 ## Run the complete path
 
 ```sh
-python3 -I <skill>/scripts/export_clips.py source.mp4 selection-01.json crops.json clips-01 \
+python3 -B -I <skill>/scripts/export_clips.py source.mp4 selection-01.json crops.json clips-01 \
   --transcript candidates.json
 ```
 

@@ -22,7 +22,8 @@ class DraftHelperTests(unittest.TestCase):
 
     def run_cli(self, *args, stdin=None):
         return subprocess.run(
-            [sys.executable, "-I", str(SCRIPT), *args],
+            [sys.executable, "-B", "-I", str(SCRIPT), *args],
+            cwd=self.root,
             input=stdin,
             capture_output=True,
             text=True,
@@ -43,6 +44,26 @@ class DraftHelperTests(unittest.TestCase):
         }
         base.update(overrides)
         return base
+
+    def test_corrupt_ledger_refuses_append_and_preserves_bytes(self):
+        ledger = self.root / "ledger.jsonl"
+        malformed = b'{"broken":\n'
+        ledger.write_bytes(malformed)
+        result = self.run_cli("ledger-append", "--ledger", str(ledger), "--record", "-",
+                              stdin=json.dumps(self.make_record()))
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        error = json.loads(result.stderr)
+        self.assertEqual(error["status"], "error")
+        self.assertIn("ledger line 1: invalid JSON", error["error"])
+        self.assertEqual(ledger.read_bytes(), malformed)
+
+    def test_count_rejects_missing_draft_file(self):
+        result = self.run_cli("count", "--platform", "x", "--file", "missing.txt")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        error = json.loads(result.stderr)
+        self.assertEqual(error["status"], "error")
+        self.assertIn("missing.txt", error["error"])
+        self.assertEqual(result.stdout, "")
 
     def test_url_fixed_weight_catches_over_limit_that_raw_count_would_miss(self):
         body = "a" * 258 + "https://x.co/1"

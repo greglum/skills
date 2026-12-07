@@ -11,6 +11,24 @@ A ratchet lets a repository ban new non-directive comments immediately without f
 upfront cleanup PR. Existing files keep a per-file ceiling that only moves downward until it
 reaches zero.
 
+## Choose the ratchet branch
+
+`<runner>` is `<skill>/scripts` for temporary runs or the authorized repository-local script
+directory once installed. Step 4 in `SKILL.md` covers authorization and hook owners first.
+
+- **(a) New ratchet setup (deferred `--init`):** When no `.comment-ratchet.json` exists yet (or
+  when the user explicitly requests a baseline reset) and ratchet setup is authorized, confirm the
+  target `.comment-ratchet.json` path and defer running `update-ratchet --init` to Step 5 after diff
+  and test checks pass so any reverts cannot invalidate the ceiling.
+- **(b) Verify existing ratchet path:** When `.comment-ratchet.json` already exists, verify the
+  target path first with `check` before mutating anything (`update-ratchet` without `--init`
+  creates a missing file, so checking first catches a typoed `--ratchet` path):
+  ```sh
+  python3 -B -I <runner>/comment_audit.py check --ratchet .comment-ratchet.json
+  ```
+  Defer tightening `update-ratchet` and the final `check` to Step 5 so they run once after cleanup
+  diffs and tests pass.
+
 ## 1. Universal multi-language ratchet (bundled script)
 
 Once the bundled `comment_audit.py`, `audit_paths.py`, `scanners.py`, `c_like_scanners.py`, and
@@ -18,7 +36,7 @@ Once the bundled `comment_audit.py`, `audit_paths.py`, `scanners.py`, `c_like_sc
 ratchet section in `SKILL.md`, run the check in CI or locally:
 
 ```sh
-python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
+python3 -B -I scripts/comment_audit.py check --ratchet .comment-ratchet.json
 ```
 
 Files omitted from `.comment-ratchet.json` have an implicit ceiling of `0`, so every newly created
@@ -86,7 +104,7 @@ Run both in CI:
 
 ```sh
 ruff check .
-python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
+python3 -B -I scripts/comment_audit.py check --ratchet .comment-ratchet.json
 ```
 
 ## 5. Git pre-commit hook and GitHub Actions CI
@@ -96,7 +114,7 @@ python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
 ```sh
 #!/bin/sh
 set -eu
-python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
+python3 -B -I scripts/comment_audit.py check --ratchet .comment-ratchet.json
 ```
 
 For `.pre-commit-config.yaml`:
@@ -107,7 +125,7 @@ repos:
     hooks:
       - id: comment-ratchet
         name: Check non-directive comment ratchet
-        entry: python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
+        entry: python3 -B -I scripts/comment_audit.py check --ratchet .comment-ratchet.json
         language: system
         pass_filenames: false
 ```
@@ -116,5 +134,5 @@ repos:
 
 ```yaml
 - name: Comment ratchet check
-  run: python3 scripts/comment_audit.py check --ratchet .comment-ratchet.json
+  run: python3 -B -I scripts/comment_audit.py check --ratchet .comment-ratchet.json
 ```

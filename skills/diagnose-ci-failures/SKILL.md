@@ -88,6 +88,13 @@ Deliver a clear fix plan before editing source:
    - Stop before editing source unless the user explicitly authorized end-to-end fixes.
    - When a failure resists source inspection (such as a `CI failed vs local passed` race, non-deterministic timing bug, or complex regression), state that `diagnosing-bugs` should isolate a fast red repro loop before patching.
    - When fixes are pushed and live check watching is requested, hand off to `monitor-pr`.
+6. **Receipts:** Give each `gh`, host-tool, or local command you ran with its exit code. Mark
+   every check and local validation command `PASS`, `FAIL`, `UNAVAILABLE` (missing tool, auth, or
+   expired logs), or `NOT RUN`. Read-only triage leaves local validation `NOT RUN` unless the
+   user asked you to run it.
+
+Done when every failed check is categorized with evidence or marked `UNAVAILABLE`, every command
+has its exit code, and no source was edited without authorization.
 
 ## Provenance
 

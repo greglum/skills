@@ -44,7 +44,7 @@ Read the preflight `companions` report first (`present`/`missing` core skills, p
 `explicit_only` and `confirmation_gated` inventories). Core companions (`retro-guardrails`,
 `retro-verification`, `encode-correction`, `simplify-code`, `state-machine-audit`, `tune-tests`,
 `learn-taste`) unlock each phase below. If any core companion is missing, advise running
-`python3 scripts/install.py --only <name>` (or `--pack housekeeping`) from the skills catalog clone,
+`python3 -B -I scripts/install.py --only <name>` (or `--pack housekeeping`) from the skills catalog clone,
 mark that stage `NOT RUN`, and continue independent stages using the fallback steps in this skill.
 
 ## Wave 0: Preflight and parallel discovery fleet
@@ -52,7 +52,7 @@ mark that stage `NOT RUN`, and continue independent stages using the fallback st
 1. **Run the zero-token preflight scanner** relative to this bundle before reading history or
    spawning workers:
    ```sh
-   python3 scripts/preflight_housekeeping.py --repo . --with-gh
+   python3 -B -I scripts/preflight_housekeeping.py --repo . --with-gh
    ```
    Use `--repo <path>` for non-cwd targets, `--merge-hold <path>` to scope checks beyond the default
    `${XDG_STATE_HOME:-~/.local/state}/*-ci/merge-hold` host-wide glob, and custom `--max-lines` or

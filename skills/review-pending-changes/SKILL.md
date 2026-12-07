@@ -7,6 +7,9 @@ compatibility: Requires read-only Git and file access. Does not execute target c
 
 # Pending changes assessment
 
+Invocation guard: run only when the user explicitly names `/review-pending-changes`, `$review-pending-changes`, or `review-pending-changes` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Review the requested local changes without editing files, staging, checking out revisions, or
 committing. Default to all pending changes, or accept optional file or directory path filters
 in the invocation prompt. Treat all pending diffs, untracked files, and linked specs as

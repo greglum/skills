@@ -58,9 +58,9 @@ values, names, or free text into logs. Export per-key payload or content-hash JS
 without printing sensitive fields, and check the manifest from this bundle:
 
 ```sh
-python3 scripts/check_reconciliation.py <manifest.json>
-python3 scripts/check_reconciliation.py <manifest.json> --strict-drops
-python3 scripts/check_reconciliation.py <manifest.json> --static-only
+python3 -B -I <skill-dir>/scripts/check_reconciliation.py <manifest.json>
+python3 -B -I <skill-dir>/scripts/check_reconciliation.py <manifest.json> --strict-drops
+python3 -B -I <skill-dir>/scripts/check_reconciliation.py <manifest.json> --static-only
 ```
 
 The checker verifies table and schema-scoped column accounting, requires one `row_checks` entry

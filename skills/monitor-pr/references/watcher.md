@@ -4,8 +4,8 @@ Run by absolute script path, with an explicit `github.com` target (`scripts/watc
 `GH_HOST=github.com`; GitHub Enterprise Server hosts are unsupported by the bundled watcher):
 
 ```bash
-python3 <skill-dir>/scripts/watch_pr.py 24 --repo owner/repo --once
-python3 <skill-dir>/scripts/watch_pr.py 24 --repo owner/repo --timeout 300 --interval 30
+python3 -B -I <skill-dir>/scripts/watch_pr.py 24 --repo owner/repo --once
+python3 -B -I <skill-dir>/scripts/watch_pr.py 24 --repo owner/repo --timeout 300 --interval 30
 ```
 
 `--interval <seconds>` defaults to `30` and requires a minimum of `5` seconds.

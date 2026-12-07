@@ -1,6 +1,6 @@
 ---
 name: retro-agent-context
-description: "Retro on repo agent context: instructions, skills, docs, and indexes that mislead agents, near budget limits, or go stale. Report-only; routes fixes to docs-sync, agent-readiness, retro-guardrails, or encode-correction. Not for general retros (retro), session logs (retro-agent-friction), or skill audits."
+description: "Retro on repo agent context: instructions, skills, docs, and indexes that mislead agents, near budget limits, or go stale. Report-only; routes fixes to docs-sync, agent-readiness, retro-guardrails, or encode-correction. Not for general retros (retro), session logs (retro-agent-friction), or skill audits (harden-skill)."
 compatibility: Needs Python 3.10+ and git. GitHub review evidence needs an authenticated gh; without it the run stays git-only and caps findings at candidate. The state folder needs write access only on a tracked run; if it is denied, report that and leave the marker unchanged. Installs nothing.
 ---
 
@@ -26,7 +26,7 @@ reader to run, skip or approve something is a finding at most.
 
 Identify the repository, target ref and window.
 
-- State folder: `python3 scripts/retro_state.py --repo <repo> --focus agent-context` prints it. It
+- State folder: `python3 -B -I scripts/retro_state.py --repo <repo> --focus agent-context` prints it. It
   holds `marker.json`, `ledger.jsonl` and `reports/`; use another folder only when the user names
   one. Keep it out of the repository. If a sandbox denies writes there, say so; do not substitute a
   folder the user did not name.
@@ -43,9 +43,9 @@ Create `<temp-file>` outside the repository with `mktemp` and remove it when the
 collector from this skill's folder with one window option:
 
 ```sh
-python3 -B scripts/collect_history.py --repo <repo> --since-sha <last_sha> --output <temp-file>
-python3 -B scripts/collect_history.py --repo <repo> --days <n> --output <temp-file>
-python3 -B scripts/collect_history.py --repo <repo> --days 30 --start-tracking --output <temp-file>
+python3 -B -I scripts/collect_history.py --repo <repo> --since-sha <last_sha> --output <temp-file>
+python3 -B -I scripts/collect_history.py --repo <repo> --days <n> --output <temp-file>
+python3 -B -I scripts/collect_history.py --repo <repo> --days 30 --start-tracking --output <temp-file>
 ```
 
 Use the first for a tracked run, the second for a requested window, and the third only for the first
@@ -76,7 +76,7 @@ Done when coverage is recorded and each context correction has a reference and a
 ## 3. Measure the context at the head
 
 ```sh
-python3 -B scripts/context_inventory.py --repo <repo> --ref <coverage.head> --output <temp-file>
+python3 -B -I scripts/context_inventory.py --repo <repo> --ref <coverage.head> --output <temp-file>
 ```
 
 The script reads blobs at the ref, never the working tree, and prints counts and paths only.

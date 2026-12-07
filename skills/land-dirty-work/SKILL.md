@@ -18,8 +18,8 @@ Never speculate about unfinished intent, never run `git stash`, `git reset --har
 3. Run this bundle's parallel read-only scanner from any location, resolving the script path relative to this bundle:
 
    ```sh
-   python3 scripts/scan_dirty.py --repo /path/to/repo
-   python3 scripts/scan_dirty.py --repos-root ~/repos --active-days 30 --min-stale-minutes 60 --max-paths 40 --dirty-only
+   python3 -B -I scripts/scan_dirty.py --repo /path/to/repo
+   python3 -B -I scripts/scan_dirty.py --repos-root ~/repos --active-days 30 --min-stale-minutes 60 --max-paths 40 --dirty-only
    ```
 
    Exit `0` means complete local inspection. Exit `2` with JSON output means one or more targets had configured filter/diff drivers (`diff.external`, `filter.*.clean`/`.smudge`), partial-clone promisors, initialized or populated submodules, `assume-unchanged` or `skip-worktree` index flags (including sparse checkouts), missing worktrees, or unreadable Git metadata; preserve those targets untouched and report the gap. Exit `1` (operational or value error such as a missing repository path or negative `--max-paths`) and CLI usage errors (`argparse` errors printing usage to stderr without JSON, also exit `2`) halt the step; stop and report the error.

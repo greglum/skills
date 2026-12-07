@@ -44,12 +44,12 @@ when the total is high.
 | Trigger precision and conflicts | Description states user intent and scope boundaries, distinguishes nearby skills, and is tested through observable invocation when implicit triggering applies. Explicit-only metadata agrees across clients. |
 | Unique value | Instructions add domain knowledge, a repeatable process, or deterministic tooling beyond normal agent behavior. The skill does not merely restate generic competence. |
 | Token economy | Operational instructions dominate; commentary, repeated concepts, generic education, and stale examples are absent. Frontmatter stays useful if client context budgets truncate descriptions. |
-| Procedural completeness | Inputs, decision points, side effects, error paths, and output expectations cover the real workflow without relying on hidden author knowledge. |
-| Completion criteria | Every critical phase ends in a checkable condition. The final contract requires evidence for applied changes, validation, and unresolved limits. |
+| Procedural completeness | Inputs, decision points, side effects, split-door authority boundaries (executing Tier 1 and user-authorized named Tier 2 work while isolating unapproved One-Way Doors), error paths, and output expectations cover the real workflow. Explicit-only skills carry a top-of-body Invocation Guard for harnesses without metadata suppression. |
+| Completion criteria | Every critical phase ends in a checkable condition. Execution skills require evidence of actual state changes (Execution Receipt alongside any Decision Receipt), commands, exit codes, and explicit `PASS \| FAIL \| UNAVAILABLE \| NOT RUN` separation; audit-only paths prove no files changed. |
 | Portability | Core behavior uses Agent Skills conventions and portable commands or host APIs. Client extensions are isolated and documented; unsupported capabilities have explicit fallbacks. |
 | Progressive disclosure | `SKILL.md` carries the execution path; detailed rubrics, schemas, and variants live in focused files linked directly from it. References do not form deep chains. |
 | Currency and consistency | Instructions match current files, commands, harness behavior, and adjacent documentation. One canonical home owns each meaning; wrappers refer rather than duplicate. |
-| Resource integrity | Scripts are deterministic, dependency requirements are clear, tests exercise edge cases, assets are necessary, and every referenced resource is reachable. |
+| Resource integrity | Scripts are deterministic, stdlib Python CLIs run cleanly under `python3 -B -I` from an unrelated working directory, dependency boundaries are clear, non-vacuous failure-path/symlink/CLI-exit tests pass (skipping cleanly when optional host binaries are absent), and every linked file resolves. |
 
 ## Whole-bundle trust intake
 
@@ -155,6 +155,14 @@ promising explicit-only behavior on Antigravity.
 - **No-op lines:** a sentence the model would follow anyway. Check each sentence on its own and
   remove the whole sentence, not a few words. A weak cue (`be thorough`) is fixed by one stronger word,
   not more sentences.
+- **Premature stop / decision-only completion:** an execution or decision skill writes a neat audit or
+  decision summary without carrying out the ready, authorized actions, or passes an unverified receipt.
+- **Blanket escalation (mixed-door stall):** one unapproved irreversible step in a mixed plan causes
+  all independent Tier 1 work or user-authorized named Tier 2 targets to halt together.
+- **Sibling-account / verification-block stall:** a worker stops an entire swarm on a rate limit or
+  account-verification prompt instead of failing over to an authorized sibling account with receipts.
+- **Isolated-mode CLI crash (`-I`):** a documented `scripts/<entry>.py` fails outside the repo or
+  under `python3 -B -I` because sibling imports lack a guarded `__main__` `sys.path` entry.
 
 ## Audit output
 

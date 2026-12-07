@@ -16,10 +16,18 @@ compatibility: >-
 
 # IaC teardown
 
+Invocation guard: run only when the user explicitly names `/iac-teardown`, `$iac-teardown`, or `iac-teardown` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Decommission or migrate Infrastructure-as-Code stacks without disrupting surviving DNS, mail,
 certificates, or sibling projects. Explicit invocation grants procedure only; every destructive
 cloud write, state mutation, or data deletion requires explicit user authorization for that
 target.
+
+## Split-door authority
+
+- **Tier 1:** static preflight (`scripts/preflight_tf.py`) runs on identification alone without editing or touching remote state; local HCL preparation and a read-only saved `plan -out` require requested edit or live-read scope.
+- **Tier 2:** `apply`, `state rm`, `destroy`, and emptying buckets or container registries. Each requires explicit user authorization for the named target, plus a Decision Packet naming that target and the plan SHA256. Leave an unapproved Tier 2 action `awaiting_approval`. Never apply, mutate state, destroy, or empty stores on procedure alone.
 
 ## 1. Bind target, authority, and credential scope
 
@@ -43,7 +51,7 @@ Run the bundled preflight checker on every retiring and receiving IaC directory 
 remote state:
 
 ```sh
-python3 scripts/preflight_tf.py /path/to/tf-dir
+python3 -B -I scripts/preflight_tf.py /path/to/tf-dir
 ```
 
 `preflight_tf.py` scans `.tf` and `.tofu` HCL files, emits JSON, and exits `0` when clean, `2`
@@ -92,7 +100,7 @@ verified against the user's authorization.
   protection. Stop and ask the user if unexpected live data exists.
 - Always use `terraform plan -out=<file>`, inspect every planned change, apply `<file>`, and
   immediately `rm -f <file>` (even if aborted), because saved plans can hold plaintext secrets.
-- Check `terraform show -json <file>` via `scripts/preflight_tf.py <tf-dir> --plan-json <json>`
+- Check `terraform show -json <file>` via `python3 -B -I scripts/preflight_tf.py <tf-dir> --plan-json <json>`
   when a plan includes mixed actions. If unrelated unapplied drift (such as pending function code
   or sibling edits) appears in a shared stack, stop and use explicit `-target=` saved plans or
   confirm authorization before applying.
@@ -117,3 +125,13 @@ Done when deletion locks are safely cleared and no unexpected drift will be appl
 
 Done when surviving services pass live readback, dormant configs and lockfiles are clean, zero
 plan artifacts remain on disk, and repository checks pass.
+
+## Execution Receipt
+
+Record one receipt before reporting done:
+
+- **target:** the retiring stack, surviving stacks, and each named cloud address in scope.
+- **plan SHA:** the SHA256 of each saved plan used for a Tier 2 decision, or `none` when no plan was saved.
+- **outcome:** `applied`, `partial`, `failed`, `not_run`, or `awaiting_approval` for each `apply`, `state rm`, `destroy`, and bucket/registry-emptying action, recording observed live state on any `partial` or `failed` step.
+- **live readback:** DNS, HTTP, or state evidence for surviving endpoints, or `unavailable` with the reason.
+- **command exit codes:** each command and its exit code, including `python3 -B -I scripts/preflight_tf.py`, `plan`, and any authorized `apply`, `state rm`, or `destroy`.

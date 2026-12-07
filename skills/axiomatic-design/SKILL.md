@@ -70,18 +70,19 @@ For **every** above-diagonal cell in submitted or canonical order, and **every**
 cell inside a coupled cycle or Hall-deficient subset, record a concrete `observable_effect`
 describing what breaks or changes if that DP is modified.
 
-Write the JSON payload to a temporary path outside the repository (unless saving inside the
-repo was explicitly requested) and run:
+Write the JSON payload to a private temporary directory outside the repository (unless saving
+inside the repo was explicitly requested) and run:
 
 ```bash
-python3 <skill-dir>/scripts/scan_dependencies.py <target-src> --emit-matrix /tmp/matrix-skeleton.json
+work_dir="$(mktemp -d)"
+python3 -B -I <skill-dir>/scripts/scan_dependencies.py <target-src> --emit-matrix "$work_dir/matrix-skeleton.json"
 ```
 
-Fill in `observable_effect` entries and any remaining runtime/state cells, save as `/tmp/matrix.json`, and run:
+Fill in `observable_effect` entries and any remaining runtime/state cells, save as `"$work_dir/matrix.json"`, and run:
 
 ```bash
-python3 <skill-dir>/scripts/analyze_matrix.py /tmp/matrix.json
-python3 <skill-dir>/scripts/analyze_matrix.py /tmp/matrix.json --format markdown
+python3 -B -I <skill-dir>/scripts/analyze_matrix.py "$work_dir/matrix.json"
+python3 -B -I <skill-dir>/scripts/analyze_matrix.py "$work_dir/matrix.json" --format markdown
 ```
 
 Use `scan_dependencies.py` (with `--layers` when grouping modules) to gather exact `path:line`
@@ -134,10 +135,11 @@ Only after Step 3 is complete, propose concrete refactors separated into two sta
 
 **If code edits are explicitly authorized:** Apply minimal scoped edits at the responsible
 owner, run the repository's existing tests and required gates, rebuild the matrix JSON from the
-updated source, and compare against the baseline matrix:
+updated source as `"$work_dir/after-matrix.json"`, and compare against the pre-edit `matrix.json`
+copied to `"$work_dir/before-matrix.json"`:
 
 ```bash
-python3 <skill-dir>/scripts/analyze_matrix.py /tmp/after-matrix.json --compare /tmp/before-matrix.json --format markdown
+python3 -B -I <skill-dir>/scripts/analyze_matrix.py "$work_dir/after-matrix.json" --compare "$work_dir/before-matrix.json" --format markdown
 ```
 
 Exit `0` requires clean decoupled status plus preserved FR set, zero new above-diagonal cells,

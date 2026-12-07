@@ -7,6 +7,9 @@ compatibility: Requires source access. Discover the actual client, server and sc
 
 # Client-API Integration Review
 
+Invocation guard: run only when the user explicitly names `/review-integration`, `$review-integration`, or `review-integration` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Identify real problems in the client-API integration layer. Report only issues with
 demonstrable impact on development velocity, type safety, data consistency, or
 maintainability, and a reachable input or caller.

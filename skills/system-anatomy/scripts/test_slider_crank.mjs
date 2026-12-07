@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -25,6 +25,24 @@ test('model refuses inputs outside its stated domain instead of inventing a feas
   for (const dimensions of [{ radiusMm: 0, rodMm: 120 }, { radiusMm: 40, rodMm: 40 }, { radiusMm: 40, rodMm: NaN }]) {
     assert.throws(() => sliderCrank(90, dimensions), RangeError);
   }
+});
+
+test('example builder rejects missing and extra arguments or a missing parent directory', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'mechanism-build-'));
+  t.after(() => rm(directory, { recursive: true }));
+  const script = fileURLToPath(new URL('./build-mechanism.mjs', import.meta.url));
+  const destination = join(directory, 'example.html');
+  const cases = [
+    [[], /Usage:/],
+    [[destination, 'extra'], /Usage:/],
+    [[join(directory, 'missing', 'example.html')], /Could not create.*ENOENT/],
+  ];
+  for (const [args, diagnostic] of cases) {
+    const result = spawnSync(process.execPath, [script, ...args], { cwd: directory, encoding: 'utf8' });
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, diagnostic);
+  }
+  assert.deepEqual(await readdir(directory), []);
 });
 
 test('example builder preserves an existing output file', async () => {

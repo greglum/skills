@@ -45,7 +45,7 @@ class RepoDiscoveryTests(unittest.TestCase):
 
     def run_repo(self, repo, home):
         env = {**self.git_env(), 'HOME': str(home)}
-        return subprocess.run([sys.executable, str(SCRIPT), '--repo', str(repo), '--days', '1'],
+        return subprocess.run([sys.executable, '-B', '-I', str(SCRIPT), '--repo', str(repo), '--days', '1'],
                               text=True, capture_output=True, check=False, env=env)
 
     def write_nested(self, path, rows):
@@ -169,7 +169,7 @@ class RepoDiscoveryTests(unittest.TestCase):
                 'sys.exit(analyze_history.main())'
             )
             result = subprocess.run(
-                [sys.executable, '-c', runner, str(SCRIPT.parent), str(repo)],
+                [sys.executable, '-B', '-I', '-c', runner, str(SCRIPT.parent), str(repo)],
                 text=True, capture_output=True, check=False, env={**self.git_env(), 'HOME': str(home)},
             )
             self.assertEqual(result.stderr, '')
