@@ -112,15 +112,4 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Review changes, commits, or PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md) |
 
-## Combine only the steps needed
-
-Share briefs, source revisions, decisions, and open findings across stages without inferring extra authority ([portfolio example](examples/portfolio-improvement.md), [verification](verification.md)).
-For web work, pair `web-app-design`, `fit-surface`, and `review-animations`; for film and cover, keep `motion-film` and `thumbnail-production` separately verified.
-
-## Self-improving skill loop
-
-Fold repeatable gaps back via [learn-taste](../skills/learn-taste/SKILL.md) ([protocol](../skills/learn-taste/references/skill-refinement.md)): keep bundles portable, add planted-defect tests, run `sh scripts/verify.sh`, and run `/harden-skill` or `$harden-skill` on major edits.
-
-## PR lifecycle
-
-See [the PR lifecycle guide](pr-lifecycle.md) for push, watch, and merge handoffs across owners without granting authority.
+See [workflow composition and lifecycle](workflow-composition.md) for combining multi-stage workflows, the self-improving skill loop, and PR lifecycle handoffs.

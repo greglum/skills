@@ -176,7 +176,7 @@ python3 scripts/install.py --prune-only
 
 ## Sources and credits
 
-See [docs/sources-and-credits.md](docs/sources-and-credits.md) for skill provenance links and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party attributions. To fold lessons from real runs back into portable skills, see [learn-taste](skills/learn-taste/SKILL.md) and [docs/workflows.md](docs/workflows.md#self-improving-skill-loop). Report issues through [CONTRIBUTING.md](CONTRIBUTING.md).
+See [docs/sources-and-credits.md](docs/sources-and-credits.md) for skill provenance links and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party attributions. To fold lessons from real runs back into portable skills, see [learn-taste](skills/learn-taste/SKILL.md) and [docs/workflow-composition.md](docs/workflow-composition.md#self-improving-skill-loop). Report issues through [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
