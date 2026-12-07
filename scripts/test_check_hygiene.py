@@ -153,6 +153,11 @@ class HygieneChecks(unittest.TestCase):
             (fake / "docs/catalog.md").write_text("| Skill | Runs |\n| --- | --- |\n| [`kept`](../skills/kept/SKILL.md) | Automatic |\n")
             (fake / "docs/workflows.md").write_text("[kept](../skills/kept/SKILL.md)\n")
         (fake / "packs.json").write_text(json.dumps({"packs": {"core": ["kept"]}}))
+        (fake / ".claude-plugin").mkdir()
+        (fake / ".claude-plugin/marketplace.json").write_text(json.dumps({
+            "name": "test", "owner": {"name": "Test"},
+            "plugins": [{"name": "core", "description": "Core.", "source": "./", "strict": False, "skills": ["./skills/kept"]}],
+        }))
         (fake / "harnesses.json").write_text(json.dumps({"codex_only": []}))
         return fake
 

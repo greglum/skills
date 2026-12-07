@@ -153,19 +153,33 @@ class CheckCatalogRulesTests(unittest.TestCase):
             )
             self.assertEqual(rules.check_workflows_placement(root, {"auto", "exp"}, {"exp"}), [])
 
-    def test_claude_marketplace_catches_codex_only_leak_and_pack_drift(self) -> None:
+    def test_claude_marketplace_catches_missing_dup_keys_extra_plugin_and_array_packs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            missing = rules.check_claude_marketplace(root, {"alpha"}, set(), check.load_json_object_unique)
+            self.assertEqual(len(missing), 1)
+            self.assertIn("missing Claude Code marketplace manifest", missing[0])
+
             (root / ".claude-plugin").mkdir()
             (root / "packs.json").write_text('{"packs": {"core": ["alpha", "codex-tool"]}}\n', encoding="utf-8")
             (root / ".claude-plugin/marketplace.json").write_text(
-                '{"name": "demo", "owner": {"name": "Owner"}, "plugins": ['
-                '{"name": "core", "description": "Core.", "source": "./", "strict": false, '
-                '"skills": ["./skills/alpha", "./skills/codex-tool"]}]}\n',
+                '{"name": "demo", "name": "dup", "owner": {"name": "Owner"}, "plugins": []}\n',
                 encoding="utf-8",
             )
-            errs = rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"})
+            dup_errs = rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"}, check.load_json_object_unique)
+            self.assertTrue(any("duplicate" in e.lower() for e in dup_errs), dup_errs)
+
+            (root / ".claude-plugin/marketplace.json").write_text(
+                '{"name": "demo", "owner": {"name": "Owner"}, "plugins": ['
+                '{"name": "core", "description": "Core.", "source": "./", "strict": false, '
+                '"skills": ["./skills/alpha", "./skills/codex-tool"]}, '
+                '{"name": "rogue", "description": "Extra.", "source": "./", "strict": false, '
+                '"skills": ["./skills/alpha"]}]}\n',
+                encoding="utf-8",
+            )
+            errs = rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"}, check.load_json_object_unique)
             self.assertTrue(any("Codex-only skill 'codex-tool'" in e for e in errs), errs)
+            self.assertTrue(any("unexpected plugin 'rogue'" in e for e in errs), errs)
 
             (root / ".claude-plugin/marketplace.json").write_text(
                 '{"name": "demo", "owner": {"name": "Owner"}, "plugins": ['
@@ -173,7 +187,16 @@ class CheckCatalogRulesTests(unittest.TestCase):
                 '"skills": ["./skills/alpha"]}]}\n',
                 encoding="utf-8",
             )
-            self.assertEqual(rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"}), [])
+            self.assertEqual(
+                rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"}, check.load_json_object_unique),
+                [],
+            )
+
+            (root / "packs.json").write_text("[]\n", encoding="utf-8")
+            self.assertEqual(
+                rules.check_claude_marketplace(root, {"alpha", "codex-tool"}, {"codex-tool"}, check.load_json_object_unique),
+                [],
+            )
 
     def test_reader_doc_prose_catches_em_dash_outside_code_fences(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

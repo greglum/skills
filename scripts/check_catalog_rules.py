@@ -306,21 +306,26 @@ def check_claude_marketplace(
     root: Path,
     catalog: set[str],
     codex_only: set[str],
+    load_json_object_unique=None,
 ) -> list[str]:
-    """Verify .claude-plugin/marketplace.json matches packs.json minus codex_only skills."""
+    """Verify .claude-plugin/marketplace.json exists and matches packs.json minus codex_only skills."""
     plugin_dir = root / ".claude-plugin"
-    if not os.path.lexists(plugin_dir):
-        return []
     if plugin_dir.is_symlink():
         return [f"{plugin_dir}: marketplace directory must not be a symbolic link"]
     path = plugin_dir / "marketplace.json"
     if not os.path.lexists(path):
-        return []
+        return [f"{path}: missing Claude Code marketplace manifest"]
     if path.is_symlink():
         return [f"{path}: marketplace manifest must not be a symbolic link"]
+    reader = load_json_object_unique
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        if reader is not None:
+            data = reader(path)
+        else:
+            data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        return [str(error)]
+    except (OSError, UnicodeDecodeError) as error:
         return [f"{path}: invalid JSON: {error}"]
     if not isinstance(data, dict):
         return [f"{path}: top-level JSON must be an object"]
@@ -334,16 +339,17 @@ def check_claude_marketplace(
     if not isinstance(plugins, list) or not plugins:
         return errors + [f"{path}: 'plugins' must be a non-empty list"]
     packs_path = root / "packs.json"
-    expected_packs: dict[str, set[str]] = {}
-    if packs_path.is_file() and not packs_path.is_symlink():
+    expected_packs: dict[str, set[str]] | None = None
+    if os.path.lexists(packs_path) and not packs_path.is_symlink():
         try:
-            packs_raw = json.loads(packs_path.read_text(encoding="utf-8")).get("packs", {})
-            if isinstance(packs_raw, dict):
-                for pname, slist in packs_raw.items():
+            packs_doc = reader(packs_path) if reader is not None else json.loads(packs_path.read_text(encoding="utf-8"))
+            if isinstance(packs_doc, dict) and isinstance(packs_doc.get("packs"), dict):
+                expected_packs = {}
+                for pname, slist in packs_doc["packs"].items():
                     if isinstance(pname, str) and isinstance(slist, list):
                         expected_packs[pname] = {s for s in slist if isinstance(s, str) and s not in codex_only}
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            pass
+        except (OSError, UnicodeDecodeError, ValueError):
+            expected_packs = None
     seen_plugins: set[str] = set()
     for idx, plugin in enumerate(plugins, 1):
         if not isinstance(plugin, dict):
@@ -378,12 +384,16 @@ def check_claude_marketplace(
             elif sname in codex_only:
                 errors.append(f"{path}: plugin '{pname}' must not include Codex-only skill '{sname}'")
             plugin_skills.add(sname)
-        if pname in expected_packs and plugin_skills != expected_packs[pname]:
-            missing = sorted(expected_packs[pname] - plugin_skills)
-            extra = sorted(plugin_skills - expected_packs[pname])
-            errors.append(f"{path}: plugin '{pname}' drifted from packs.json (missing={missing}, extra={extra})")
-    for pname in sorted(set(expected_packs) - seen_plugins):
-        errors.append(f"{path}: missing plugin for pack '{pname}'")
+        if expected_packs is not None:
+            if pname not in expected_packs:
+                errors.append(f"{path}: unexpected plugin '{pname}' not defined in packs.json")
+            elif plugin_skills != expected_packs[pname]:
+                missing = sorted(expected_packs[pname] - plugin_skills)
+                extra = sorted(plugin_skills - expected_packs[pname])
+                errors.append(f"{path}: plugin '{pname}' drifted from packs.json (missing={missing}, extra={extra})")
+    if expected_packs is not None:
+        for pname in sorted(set(expected_packs) - seen_plugins):
+            errors.append(f"{path}: missing plugin for pack '{pname}'")
     return errors
 
 

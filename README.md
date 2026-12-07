@@ -57,9 +57,9 @@ python3 scripts/install.py --pack engineering,data --only fit-surface
 
 | Agent / harness | Install method | Local skill path | Explicit invocation | Notes |
 | --- | --- | --- | --- | --- |
-| **Claude Code** | `/plugin marketplace add greglum/skills`, `npx skills add`, or `--harness claude` | `~/.claude/skills/` | `/skill-name` | Automatic skills load from `description`; explicit-only skills set `disable-model-invocation: true` |
+| **Claude Code** | `/plugin marketplace add greglum/skills`, `npx skills add`, or `--harness claude` | `~/.claude/skills/` (or plugin cache) | `/skill-name` (local/npx) or `/<pack>:<skill-name>` (plugin) | Automatic skills load from `description`; explicit-only skills set `disable-model-invocation: true` |
 | **OpenAI Codex** | `npx skills add` or `--harness codex` | `~/.agents/skills/` | `$skill-name` | Respects `agents/openai.yaml` (`allow_implicit_invocation: false`) and includes Codex-only skills |
-| **Google Antigravity** | `npx skills add` or `--harness antigravity` | `~/.gemini/config/skills/` | Name the skill in prompt | No `/` or `$` prefix; install curated subsets with `--only` or `--pack` |
+| **Google Antigravity** | `npx skills add` or `--harness antigravity` | `~/.gemini/config/skills/` | `/skill-name` or name the skill in prompt | Supports `/skill-name` in App and CLI; install curated subsets with `--only` or `--pack` |
 | **Cursor, Copilot, OpenCode, others** | `npx skills add greglum/skills` | Harness default | Harness default | Standard `agentskills.io` `skills/<name>/SKILL.md` layout |
 
 ## Repository architecture
@@ -117,7 +117,7 @@ Browse the [full catalog](docs/catalog.md) or [workflow map](docs/workflows.md).
 
 ## Use a skill
 
-In Claude Code:
+In Claude Code (local symlink or `npx skills` install; for a `/plugin` install, prefix with the pack name, such as `/engineering:fit-surface`):
 
 ```text
 /fit-surface Audit the existing settings page at narrow and wide widths.
@@ -131,7 +131,7 @@ $guided-review Explain the changes on this branch against main.
 Give me a reading order and describe the important behavior changes.
 ```
 
-In Antigravity, name the skill in your prompt or rely on automatic selection from its `description` (it uses no `/` or `$` prefix).
+In Antigravity, invoke explicitly with `/fit-surface` (App or CLI), name the skill in your prompt, or rely on automatic selection from its `description`.
 
 A skill supplies a method. The agent runs it through your existing tools and permissions. Your task and repository instructions govern the work. Installing a skill does not authorize publishing, spending, deleting data, or sending source to another service.
 
