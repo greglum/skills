@@ -10,7 +10,7 @@ actual matched-window exports instead of a generic age curve, keeps every record
 validates complete briefs before rendering, and serves owned-project campaigns rather than
 replicating its competitor service. No claims of superior growth or recommendation quality.
 
-The [platform reference](platforms.md) records official YouTube, LinkedIn and Analytics
+The platform reference (`references/platforms.md`, linked from `SKILL.md`) records official YouTube, LinkedIn and Analytics
 documentation for link placement and metric interpretation. Recheck source contracts before
 adding an adapter. No paid provider, account connector, model, scheduler or analytics product
 is selected by this skill. Synthetic checks prove computation and boundaries only; real
@@ -29,7 +29,7 @@ The catalog source index records the dated assessment, source coverage and limit
 
 ## Release references, October 26, 2026
 
-Official YouTube Help pages in [the platform reference](platforms.md) inform release
+Official YouTube Help pages in the platform reference (`references/platforms.md`, linked from `SKILL.md`) inform release
 dependencies, related-video eligibility and notification limits. The private brief records
 readiness, release order and the owner's frequency constraints. Spacing is an editorial
 choice, with no claimed growth effect. These are procedural checks, not live account

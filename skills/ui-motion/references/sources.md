@@ -29,7 +29,7 @@ policy or observed timing changes. This guidance does not prove frame delivery o
 
 ## October 23 studio and gesture review
 
-The [studio round trip](visual-editors.md) records its Motion sources and limits.
+The studio round trip (`references/visual-editors.md`, linked from `SKILL.md`) records its Motion sources and limits.
 [Motion's drag](https://motion.dev/docs/react-drag) and
 [gesture guides](https://motion.dev/docs/react-gestures), plus
 [Jakub Krehel's swipe example](https://jakub.kr/work/drag-gesture), support distinguishing
@@ -78,7 +78,7 @@ the applicable rule. Source reading is not execution or proof of performance.
 
 ## October 7 UTC, October 6 Pacific, 2026 supplement
 
-The [reference-to-motion guide](reference-to-motion.md) is original procedure. It draws on
+The reference-to-motion guide (`references/reference-to-motion.md`, linked from `SKILL.md`) is original procedure. It draws on
 [Emil Kowalski's comparison exercises](https://emilkowal.ski/ui/train-your-judgement),
 [GSAP lifecycle guidance](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react/SKILL.md),
 [scroll geometry guidance](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger/SKILL.md),

@@ -40,7 +40,7 @@ This original refinement draws on Archify's
 and [viewer contract](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/viewer/README.md#export-contract),
 observed October 25, 2026, under its
 [MIT license](https://github.com/tt-a1i/archify/blob/25cf37080fc8b1dbe758a4efc3935b55f3327083/LICENSE).
-The local implementation is documented in [interactive graphs](interactive-graphs.md).
+The local implementation is documented in `references/interactive-graphs.md` (linked from `SKILL.md`).
 Recheck a viewer's actual contracts before relying on different selection or export behavior.
 
 ## Provenance

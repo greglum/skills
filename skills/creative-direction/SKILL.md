@@ -1,6 +1,6 @@
 ---
 name: creative-direction
-description: "Run structured creative direction: diverge beyond obvious AI defaults using seeded wildcard cards, lock mutually exclusive concept directions, assemble role-tagged moodboards, and write a concrete brand identity spec. Not for web app layout UI (web-app-design), film pacing (motion-film), or SVG path coding (svg-illustration)."
+description: "Run structured creative direction with seeded wildcard cards, mutually exclusive concept directions, role-tagged moodboards, and a brand identity spec. Not for token/type kits (design-system-craft), web app UI (web-app-design), film pacing (motion-film), or SVG coding (svg-illustration)."
 compatibility: "Requires Python 3.10+ for scripts/wildcard.py (standard library only, no network or external dependencies)."
 ---
 
@@ -20,10 +20,10 @@ When asked for creative ideas without direction, models average toward predictab
 Run the wildcard sampler from this skill directory or by full path:
 
 ```sh
-python3 scripts/wildcard.py --count 4
-python3 scripts/wildcard.py --count 4 --seed 20261127 --json
-python3 scripts/wildcard.py --count 3 --facets domain,strategy,constraint --exclude-clusters built
-python3 scripts/wildcard.py --list
+python3 -B -I <skill-dir>/scripts/wildcard.py --count 4
+python3 -B -I <skill-dir>/scripts/wildcard.py --count 4 --seed 20261127 --json
+python3 -B -I <skill-dir>/scripts/wildcard.py --count 3 --facets domain,strategy,constraint --exclude-clusters built
+python3 -B -I <skill-dir>/scripts/wildcard.py --list
 ```
 
 ## Phase 1: Prime before searching
@@ -38,7 +38,7 @@ python3 scripts/wildcard.py --list
 
 Randomize the **operator** (strategy, constraint, light, palette, material, technique, camera, mood), never the user's subject.
 
-1. Run `python3 scripts/wildcard.py --count 4` to sample across distinct domain clusters without repeating any cluster or facet. Record the printed `--seed` so a good spread can be reproduced or avoided in follow-up draws (`--exclude-clusters` prunes worn-out clusters).
+1. Run `python3 -B -I <skill-dir>/scripts/wildcard.py --count 4` to sample across distinct domain clusters without repeating any cluster or facet. Record the printed `--seed` so a good spread can be reproduced or avoided in follow-up draws (`--exclude-clusters` prunes worn-out clusters).
 2. Extract structural lessons from the wildcards (joinery, lighting contrast, print misregistration, hierarchy) and keep near, middle, and far fits rather than forcing the strangest card verbatim.
 3. Ask the user (when interactive) for three existing works they genuinely admire and one visual trope they refuse to use. When unattended, infer anti-references from the task scope and keep going.
 
@@ -63,6 +63,10 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 - Presenting four minor palette swaps as "distinct concept directions."
 - Keeping an ambiguous reference on a board without naming the single attribute it owns.
 - Shipping an undirected middle-ground default (centered subject, flat front light, rounded sans-serif, gradient sheen) because an axis was left unnamed.
+
+## Completion
+
+Deliver the Phase 1 hit line, the `wildcard.py` command with its `--seed` and exit code, the chosen direction (with eliminated candidates and why they were cut), the 3-6 role-tagged board items in one lighting world, and the completed brand identity spec path (or provisional selection when unattended). Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` checks explicitly; if Python 3.10+ is absent, mark `wildcard.py` `UNAVAILABLE` and note manual domain sampling.
 
 ## Provenance
 

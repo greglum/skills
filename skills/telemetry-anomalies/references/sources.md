@@ -47,7 +47,7 @@ Papers are cited for ideas only; their text is under the publisher's terms.
 
 ## Platform documentation
 
-See the platform section of [methods](methods.md). BigQuery and Beam facts there were checked
+See the platform section of `references/methods.md` (linked from `SKILL.md`). BigQuery and Beam facts there were checked
 against official documentation on 2026-11-20. Google documentation pages are living pages; no
 text was copied.
 

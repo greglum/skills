@@ -18,7 +18,7 @@ access, a subscription, or permission to connect another agent or provider.
    preview is not a saved implementation.
 4. **Reopen from source.** Reload from the saved files with pending drafts and editor overrides
    cleared. Exercise the real trigger, interruption and keyboard paths through
-   [rendered review](rendered-review.md). Verify full and reduced motion outside the editor's
+   rendered review (`references/rendered-review.md`, linked from `SKILL.md`). Verify full and reduced motion outside the editor's
    preference simulation. Automatic adaptation may retain delays or staggers that conflict
    with the product's reduced-motion policy.
 5. **Verify delivery.** When development instrumentation changed, run the production build

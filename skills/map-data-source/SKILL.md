@@ -15,7 +15,7 @@ trusts approximate distinct counts, double counts through a non-unique join, rea
 `9999` as data, mixes event time with load time, profiles one file of a drop and misses
 drift in the others, and states guesses as facts. Each step below blocks one of these.
 
-Run the tool as `python3 <skill>/scripts/map_data.py <command> ...`. Exit 0 means done,
+Run the tool as `python3 -B -I <skill-dir>/scripts/map_data.py <command> ...`. Exit 0 means done,
 1 means findings (check-claims only) and 2 means invalid input. On exit 2 (unsupported
 format, non-UTF-8, or missing source), report the tool error and stop rather than guessing
 or converting unsupported formats; fall back to declared SQL only if authorized. Treat file
@@ -38,7 +38,7 @@ Write down, before reading data:
 ## 2. Survey
 
 ```sh
-python3 <skill>/scripts/map_data.py survey <path> [--distinct-cap 50000]
+python3 -B -I <skill-dir>/scripts/map_data.py survey <path> [--distinct-cap 50000]
 ```
 
 `<path>` is a SQLite file, one file, or a directory searched recursively. Files whose paths
@@ -56,7 +56,7 @@ means unknown, not large. `role_hint` on a time column is a guess from its name.
 Write one sentence per table: "One row is one ___ per ___." Then prove it:
 
 ```sh
-python3 <skill>/scripts/map_data.py keys <path> --table <name> [--max-width 3]
+python3 -B -I <skill-dir>/scripts/map_data.py keys <path> --table <name> [--max-width 3]
 ```
 
 Counts are exact. `keys` lists only minimal sets. A grain is proven when its column set, or a
@@ -69,7 +69,7 @@ are leads, never proof. Read [methods](references/methods.md) for why grain come
 ## 4. Joins
 
 ```sh
-python3 <skill>/scripts/map_data.py joins <path> [--min-containment 0.5]
+python3 -B -I <skill-dir>/scripts/map_data.py joins <path> [--min-containment 0.5]
 ```
 
 Every result is a `candidate` with containment, `orphan_rows`, `parent_unique` and
@@ -106,7 +106,7 @@ row count) in a claims file beside the dictionary. The format is in
 [dictionary format](references/dictionary-format.md) and [an example](assets/claims.json).
 
 ```sh
-python3 <skill>/scripts/map_data.py check-claims <claims.json> <path>
+python3 -B -I <skill-dir>/scripts/map_data.py check-claims <claims.json> <path>
 ```
 
 A failed claim, a missing table or column, and a `vacuous` claim (any claim except `row_count` on a table
@@ -119,7 +119,8 @@ its counts. Update the dictionary only after the cause is understood.
 Done when: every in-scope table has a proven or explicitly unproven grain; every column has
 a meaning status; every kept join is confirmed or labeled a candidate; open questions are
 handed off or listed; and `check-claims` exits 0 on the current data, or its failures are
-reported. Report what was not checked.
+reported. Report exact `map_data.py` commands, exit codes, and `PASS`, `FAIL`, `UNAVAILABLE`,
+or `NOT RUN` status for each check.
 
 ## Limits
 

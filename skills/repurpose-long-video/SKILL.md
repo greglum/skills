@@ -69,7 +69,7 @@ exhausted, and every candidate has a score and a reason.
 Resolve this skill's folder from the loaded file, then run:
 
 ```bash
-python3 -I <skill>/scripts/select_clips.py candidates.json --out selection-01.json \
+python3 -B -I <skill-dir>/scripts/select_clips.py candidates.json --out selection-01.json \
   --count N --min-seconds MIN --max-seconds MAX --overlap 0.5
 ```
 

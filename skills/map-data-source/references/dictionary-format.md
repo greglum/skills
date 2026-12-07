@@ -42,7 +42,7 @@ Meaning status rules:
 
 Missingness mechanism: write `MCAR`, `MAR (given ___)`, `MNAR (because ___)` or
 `unknown`, and add "assumed" unless a document or an owner states it. See
-[methods](methods.md#missing-values) for why data alone cannot settle it.
+Missing values in `references/methods.md` (linked from `SKILL.md`) for why data alone cannot settle it.
 
 ## Open questions
 

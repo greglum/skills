@@ -83,7 +83,7 @@ on frequent-tier lists.
 ```
 
 Set `--i` per item and cap it so late items share the last delay. Content is interactive
-while it arrives. Apply [group choreography](choreography.md) for timing relationships and
+while it arrives. Apply group choreography (`references/choreography.md`, linked from `SKILL.md`) for timing relationships and
 the reduced-motion path.
 
 ## Selection indicator

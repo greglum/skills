@@ -29,7 +29,7 @@ not fit. Each method has a blind spot; state it in the report.
 5. **Forecast residual detectors.** Forecast each channel and flag large errors, with a
    threshold set from the error distribution. Telemanom (Hundman et al., KDD 2018) used LSTM
    forecasts with a nonparametric dynamic threshold on spacecraft telemetry. Its license is
-   unsettled (see [sources](sources.md)), so borrow ideas only. A forecast interval miss is not an anomaly
+   unsettled (see `references/sources.md`, linked from `SKILL.md`), so borrow ideas only. A forecast interval miss is not an anomaly
    probability. A 95% interval misses about 5% of normal points by design, and more when the
    model is miscalibrated.
 6. **Reconstruction error.** A variational autoencoder trained on normal multichannel

@@ -46,7 +46,7 @@ folder from the loaded file and check `(source_key, platform)` deterministically
 `source_key` is a normalized URL, `path@commit`, or pull request number):
 
 ```bash
-python3 -I <skill>/scripts/draft_helper.py ledger-check --ledger <path> --source-key <key> --platform <linkedin|x>
+python3 -B -I <skill-dir>/scripts/draft_helper.py ledger-check --ledger <path> --source-key <key> --platform <linkedin|x>
 ```
 
 Exit `0` means no prior match; exit `1` means a match exists (show the earlier record and
@@ -74,7 +74,7 @@ with the platform's own counting rule using the bundled helper (passing confirme
 records `unconfirmed`):
 
 ```bash
-python3 -I <skill>/scripts/draft_helper.py count --platform <linkedin|x> --file <draft-file>
+python3 -B -I <skill-dir>/scripts/draft_helper.py count --platform <linkedin|x> --file <draft-file>
 ```
 
 Over the limit, shorten, or offer a thread on X. When the limit or URL weight cannot be
@@ -119,7 +119,7 @@ Write each decided record JSON (`text` omitted for `dropped`, `flags` empty) and
 deterministically:
 
 ```bash
-python3 -I <skill>/scripts/draft_helper.py ledger-append --ledger <path> --record <record.json>
+python3 -B -I <skill-dir>/scripts/draft_helper.py ledger-append --ledger <path> --record <record.json>
 ```
 
 Pass `--allow-new-angle` only when the user approved a new angle in step 2. Then give the

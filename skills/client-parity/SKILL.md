@@ -1,13 +1,15 @@
 ---
 name: client-parity
-description: "Audit and align dual client surfaces (mobile vs web, desktop vs web, CLI vs GUI) on search ranking, feature gates, shortcuts, async races, and refresh state. Not for single-surface responsive CSS/overflow checks (fit-surface) or design systems (web-app-design)."
+description: "Audit and align dual client surfaces (mobile vs web, desktop vs web, CLI vs GUI) on search ranking, feature gates, shortcuts, async races, and refresh state. Audits edit nothing. Not for iOS-only simulator UI checks (ios-ui-check), single-surface CSS fit (fit-surface), or design systems (web-app-design)."
 compatibility: Needs repository access to both client surfaces and their test or type-check commands. Rendered web layout checks optionally use fit-surface when installed; without it or when a surface runner is missing, report that check as unavailable or not run.
 ---
 
 # Client parity
 
 Keep companion client surfaces consistent on shared product contracts while respecting each
-platform's native controls and ergonomics.
+platform's native controls and ergonomics. Respect the requested mode: **Audit** requests inspect
+both surfaces and report parity gaps without modifying files; **Align/fix** requests edit only
+authorized client or shared-contract files and never commit or push without explicit authority.
 
 ## 1. Bind the surfaces and contract
 
@@ -47,5 +49,12 @@ Inspect both surfaces side by side across these high-drift areas:
    to it; if absent, name `fit-surface` and record that step as not run. Report unavailable
    surface checks separately.
 
-Done when every drifted behavior on the scoped checklist is fixed or explicitly documented as an
-intentional platform difference, with shared contract tests passing on both sides.
+## Completion
+
+In **Align/fix** mode, finish only when every drifted behavior on the scoped checklist is fixed or
+explicitly documented as an intentional platform difference with shared contract tests passing on
+both surfaces. In **Audit** mode, write no files and report all gaps directly. Always list each
+scoped axis (`PASS`, `FAIL`, `UNAVAILABLE`, or `NOT RUN`), documented intentional differences,
+modified files (none in audit mode), and exact test/typecheck commands with exit codes for both
+surfaces plus `fit-surface` status (`NOT RUN` or `UNAVAILABLE` if skipped or absent). Never claim
+parity when a surface runner was unavailable.

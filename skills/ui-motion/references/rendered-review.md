@@ -14,11 +14,11 @@ Use this for the running application after reading its own verification contract
    intermediate state, delayed action, or stranded layer.
    For gestures, exercise the pointer/touch input, cancellation, snap/inertia policy, scroll
    arbitration, drag-versus-tap cancellation, and linked-visual tracking defined in
-   [reference to interaction](reference-to-motion.md). Record the input and engine used;
+   reference to interaction (`references/reference-to-motion.md`, linked from `SKILL.md`). Record the input and engine used;
    viewport emulation alone is not touch or physical-device proof.
    Leave and return to the owning surface during motion where its lifecycle can change, and
    for continuous effects exercise hide, restore, and unmount against the suspension and
-   teardown rules in [performance diagnosis](performance.md).
+   teardown rules in performance diagnosis (`references/performance.md`, linked from `SKILL.md`).
 3. Measure relevant element bounds before and after the action. Check scroll anchoring,
    trigger origin, clipping, layout shifts, and whether the settled content fits its pending
    space. Use computed styles to confirm that the intended token and reduced-motion rule won

@@ -115,13 +115,13 @@ verification. No single style is professional for every audience.
 ## Basis
 
 This original local guidance extends the source-grounded procedure using the
-[Diagram Design reference](fidelity.md#provenance), a user review of the first production
+Diagram Design reference (`Provenance` in `references/fidelity.md`, linked from `SKILL.md`), a user review of the first production
 application diagrams, and conceptual notation references observed 2026-11-20:
 [C4 notation](https://c4model.com/diagrams/notation),
 [LikeC4 styling](https://likec4.dev/dsl/styling/), and
 [Diagram Design](https://github.com/cathrynlavery/diagram-design) (pinned in
-[fidelity provenance](fidelity.md#provenance)). No upstream templates, fonts, or icon assets
+`Provenance` in `references/fidelity.md`). No upstream templates, fonts, or icon assets
 are bundled. This reference owns visual composition, role tokens, and critique; interactive
-graph machinery lives in [interactive graphs](interactive-graphs.md). Recheck when adopting
+graph machinery lives in `references/interactive-graphs.md` (linked from `SKILL.md`). Recheck when adopting
 new notation conventions, updating target design tokens, or when a different diagram type or
 audience exposes a concrete readability or semantic failure.

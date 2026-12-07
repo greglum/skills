@@ -130,4 +130,8 @@ Run this step only when invoked with `<component> + fix` (applying fixes outside
 
 Apply fixes inside the owning component or formatting helper using the repository's existing tokens, primitives, and conventions. Then cycle the toggle through every state (`Demo`, `Worst case`, `Empty`, `One`, `1,000 rows`) at the checked widths to confirm every targeted break is resolved and `Demo` has zero regressions. For each behavioral fix covered by a test, temporarily revert the fix (or replay the defect in a scratch copy), confirm the test fails, restore the fix, and report caught versus attempted checks. Keep the worst-case fixture and dev-only toggle in place as a regression check unless the user asks to remove them.
 
+## Completion
+
+Report the surface map, inspected states (`Demo`, `Worst case`, `Empty`, `One`, `1,000 rows`) and widths/zoom/theme/RTL conditions, modified files (fixtures/toggle only in report-only mode; owning components only under `+ fix`), and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes (browser checks, test suites, and revert-to-fail checks for `+ fix`, or static CSS/source fallback marked visually unverified).
+
 See [provenance](references/output-and-provenance.md#provenance) for upstream source notes.
