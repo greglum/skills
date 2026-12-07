@@ -31,6 +31,11 @@ import time
 from pathlib import Path
 from typing import Callable
 
+if __name__ == "__main__":
+    _script_dir = str(Path(__file__).resolve().parent)
+    if _script_dir not in sys.path:
+        sys.path.insert(0, _script_dir)
+
 import install_links
 from install_links import DIR_FD_SUPPORTED, PRUNE_UNAVAILABLE_ERROR, StaleLink, resolve_path
 from manifests import load_manifest, validate_harnesses_data, validate_packs_data

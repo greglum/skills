@@ -40,7 +40,7 @@ check statuses without editing repository files.
    and any synced shared copies or generated-code pairs.
 4. Run the bundle-relative scanner before copying any script into the target repository:
    ```sh
-   python3 <skill>/scripts/comment_audit.py estimate [paths...]
+   python3 -B -I <skill>/scripts/comment_audit.py estimate [paths...]
    ```
    If `comment_audit.py` exits nonzero (for example on a syntax, tokenization, encoding, or
    permission error), stop without editing and report the exact command, exit code, and diagnostic.
@@ -60,7 +60,7 @@ check statuses without editing repository files.
 Export the non-directive comment inventory with surrounding context:
 
 ```sh
-python3 <skill>/scripts/comment_audit.py inventory [paths...] --format text --context 2
+python3 -B -I <skill>/scripts/comment_audit.py inventory [paths...] --format text --context 2
 ```
 
 Add `--include-exempted` when auditing exempted tool directives for trailing prose. As in Step 1,
@@ -133,8 +133,8 @@ run `update-ratchet` only in Step 5, after diff and test checks pass.
 3. After diff inspection and test verification pass, if a ratchet is active or newly authorized,
    create or tighten `.comment-ratchet.json` once and run a final verification check:
    ```sh
-   python3 <runner>/comment_audit.py update-ratchet --ratchet .comment-ratchet.json [--init]
-   python3 <runner>/comment_audit.py check --ratchet .comment-ratchet.json
+   python3 -B -I <runner>/comment_audit.py update-ratchet --ratchet .comment-ratchet.json [--init]
+   python3 -B -I <runner>/comment_audit.py check --ratchet .comment-ratchet.json
    ```
    Pass `--init` only for an initial authorized setup or explicit baseline reset; omit it on all
    existing ratchets so regressions fail and ceilings only move downward.

@@ -55,7 +55,7 @@ general request to optimize for agents does not supply it.
   root `CLAUDE.md`, an unscoped rule, or an automated check.
 - Keep one owner per rule. Point to it from elsewhere.
 - When dependencies ship agent docs (`llms.txt`, `docs/llms.txt`, or `skills/*/SKILL.md`) inside
-  `node_modules`, run `python3 -B <skill-dir>/scripts/check_package_docs.py <repo-root> [--json] [--max-depth 2]`
+  `node_modules`, run `python3 -B -I <skill-dir>/scripts/check_package_docs.py <repo-root> [--json] [--max-depth 2]`
   ([script](../scripts/check_package_docs.py)) from the workspace root to confirm an applicable
   root or ancestor `AGENTS.md` / `CLAUDE.md` routes agents to them instead of duplicating vendor
   docs inline (exits `0` routed or none found, `1` unrouted, `2` error).

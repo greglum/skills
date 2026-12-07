@@ -381,9 +381,11 @@ class InstallRecoveryChecks(unittest.TestCase):
 
         def swap_staged(text):
             for p in dest.parent.glob(".archive-*"):
-                shutil.rmtree(p)
+                old = p.with_name(f".old-{p.name}")
+                p.rename(old)
                 p.mkdir()
                 (p / "foreign.txt").write_text(text, encoding="utf-8")
+                shutil.rmtree(old)
 
         def fail_after_swap(src_fd, src_path, src_name, dst_dir):
             swap_staged("foreign\n")

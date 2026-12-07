@@ -32,7 +32,7 @@ only the declared subset. An empty verified output, source/output alias or missi
 output is a mismatch.
 
 ```sh
-python3 <skill-dir>/scripts/check_manifest.py bundle/manifest.json \
+python3 -B -I <skill-dir>/scripts/check_manifest.py bundle/manifest.json \
   --root bundle --input originals/report.pdf --input originals/table.csv
 ```
 

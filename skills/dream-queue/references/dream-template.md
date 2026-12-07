@@ -48,7 +48,7 @@ GitHub checked: ok | partial | error | unavailable (<reason>)
 
 ## Morning recheck cues
 
-- Run `python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` and compare `Branch`, `HEAD`, and `Fingerprint` against this file.
+- Run `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` and compare `Branch`, `HEAD`, and `Fingerprint` against this file.
 - Recheck <PR # / CI run / open blocker> before starting Priority 1.
 ```
 

@@ -8,7 +8,7 @@ or metadata checks alone never establish visual quality, pacing, or playback acc
 ## Extract review sheets
 
 ```sh
-python3 <motion-film>/scripts/contact_sheet.py film.mp4 review/film-v2 --every 1
+python3 -B -I <motion-film>/scripts/contact_sheet.py film.mp4 review/film-v2 --every 1
 ```
 
 [`contact_sheet.py`](../scripts/contact_sheet.py) requires a new output directory, writes
@@ -27,7 +27,7 @@ first video frame. Blank trailing cells are unused.
 ## Compare captured frames
 
 ```sh
-python3 <motion-film>/scripts/compare_frames.py review/fresh.png review/backward-seek.png
+python3 -B -I <motion-film>/scripts/compare_frames.py review/fresh.png review/backward-seek.png
 ```
 
 [`compare_frames.py`](../scripts/compare_frames.py) reads local PNG, JPEG, BMP, PPM, or PAM
@@ -47,7 +47,7 @@ Exit 0 passes, 1 fails, 2 means invalid input or unavailable FFmpeg.
 ## Compare reference and draft frames
 
 ```sh
-python3 <motion-film>/scripts/pair_event_frames.py reference.mp4 draft.mp4 pairs.json review/v2
+python3 -B -I <motion-film>/scripts/pair_event_frames.py reference.mp4 draft.mp4 pairs.json review/v2
 ```
 
 [`pair_event_frames.py`](../scripts/pair_event_frames.py) compares known cleared local media at
@@ -66,7 +66,7 @@ into a new output directory. For trimmed edits, map output times back to source 
 ## Inspect encoded metadata
 
 ```sh
-python3 <motion-film>/scripts/probe_export.py film.mp4 \
+python3 -B -I <motion-film>/scripts/probe_export.py film.mp4 \
   --width 1920 --height 1080 --fps 30 --duration 30 \
   --require-audio --video-codec h264 --pixel-format yuv420p \
   --require-bt709 --color-range tv
@@ -94,7 +94,7 @@ copied from the output being inspected. Exit 0 is `PASS`, 1 is `FAIL`, 2 is `UNA
 ## Check motion, loop seams, and post-encode audio
 
 ```sh
-python3 <motion-film>/scripts/check_motion.py film.mp4 \
+python3 -B -I <motion-film>/scripts/check_motion.py film.mp4 \
   --min-freeze 0.5 --allow-hold 4.0:5.5 --check-loop-seam --check-cut-blinks --check-audio-peak --max-true-peak -1.0
 ```
 
@@ -118,7 +118,7 @@ that still frames and container probes miss. Exit 0 is `PASS`, 1 is `FAIL`, 2 is
 ## Check motion dynamism and seamless loop QA
 
 ```sh
-python3 <motion-film>/scripts/check_dynamism.py film.mp4 --max-still-share 0.40 --max-hold 0.60
+python3 -B -I <motion-film>/scripts/check_dynamism.py film.mp4 --max-still-share 0.40 --max-hold 0.60
 node <motion-film>/scripts/render_loop.mjs --qa loop.mp4
 ```
 

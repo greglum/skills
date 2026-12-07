@@ -23,7 +23,7 @@ that runs backwards, and sensor time confused with ingest time.
    If no contract exists, draft one from a sample:
 
    ```sh
-   python3 <skill>/scripts/infer_contract.py data.csv --sensor-time t_sensor --ingest-time t_ingest > draft.json
+   python3 -B -I <skill>/scripts/infer_contract.py data.csv --sensor-time t_sensor --ingest-time t_ingest > draft.json
    ```
 
    The draft is marked `"status": "draft"`. It records observed rates, ranges, zero counts
@@ -36,7 +36,7 @@ that runs backwards, and sensor time confused with ingest time.
    not run rather than estimating counts.)
 
    ```sh
-   python3 <skill>/scripts/check_contract.py contract.json data.csv [--units units.json]
+   python3 -B -I <skill>/scripts/check_contract.py contract.json data.csv [--units units.json]
    ```
 
    `--units` takes a JSON object mapping column names to the unit recorded at the source,

@@ -44,7 +44,7 @@ Read the preflight `companions` report first (`present`/`missing` core skills, p
 `explicit_only` and `confirmation_gated` inventories). Core companions (`retro-guardrails`,
 `retro-verification`, `encode-correction`, `simplify-code`, `state-machine-audit`, `tune-tests`,
 `learn-taste`) unlock each phase below. If any core companion is missing, advise running
-`python3 -B scripts/install.py --only <name>` (or `--pack housekeeping`) from the skills catalog clone,
+`python3 -B -I scripts/install.py --only <name>` (or `--pack housekeeping`) from the skills catalog clone,
 mark that stage `NOT RUN`, and continue independent stages using the fallback steps in this skill.
 
 ## Wave 0: Preflight and parallel discovery fleet

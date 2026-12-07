@@ -34,7 +34,7 @@ For single-image reconstruction, unseen surfaces may be plausible completions. S
 selected asset and its generator/weight revision and input identity in the existing asset
 ledger. Apply the production rights checks (`references/production.md`) before use.
 
-For GLB files, run `python3 scripts/inspect_glb.py <asset.glb>` from this bundle's folder and
+For GLB files, run `python3 -B -I scripts/inspect_glb.py <asset.glb>` from this bundle's folder and
 keep its JSON inventory with the asset record. It reads only that file and reports declared
 extensions, images, skins, morph primitives and animations. Check required extensions against
 the actual target loader and account for listed external resources; a GLB can still depend

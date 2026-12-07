@@ -50,7 +50,7 @@ Work within whatever native subagent or swarm tools this harness provides, batch
 
 1. **Run two-stage budgeted recon:** Resolve `<skill-dir>` from this `SKILL.md` path and run:
    ```sh
-   python3 -B <skill-dir>/scripts/recon_scan.py --repo .
+   python3 -B -I <skill-dir>/scripts/recon_scan.py --repo .
    ```
    If Python 3.10+ is unavailable, inspect root layout (`depth <= 2`), root manifests, top-level architecture docs, and `git status --short` (if inside a Git repo) in one parallel batch, skipping lockfiles, build output, generated artifacts, and vendor directories, and note dirty files touching the audit. Choose focus before opening package-level files.
 2. **Run Wave 1 analysis (adaptive flat swarm, depth 1):** Size delegation to avoid unnecessary multi-agent token overhead:

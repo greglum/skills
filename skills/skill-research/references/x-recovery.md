@@ -13,7 +13,7 @@ Keep independent permitted public-source routes available; preserve every approv
 - **Run the public helper for status URLs:** from this skill's directory, run:
 
 ```bash
-python3 scripts/recover_x.py 'https://x.com/<author>/status/<id>'
+python3 -B -I scripts/recover_x.py 'https://x.com/<author>/status/<id>'
 ```
 
 - **Save and interpret helper output:** save long JSON in private scratch space and preserve

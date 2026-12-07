@@ -17,7 +17,7 @@ Wait /Usage:/
 ```
 
 1. From the directory where the demo will run, use
-   `python3 -I <skill-dir>/scripts/check_tape.py demo.tape --strict` (exit `0` clean or
+   `python3 -B -I <skill-dir>/scripts/check_tape.py demo.tape --strict` (exit `0` clean or
    warnings only, `1` errors or warnings under `--strict`, `2` unreadable or non-regular
    tape). Review every typed command, prerequisite, input, and output path yourself. Static
    lint only checks selected directives.
@@ -29,7 +29,7 @@ Wait /Usage:/
 
    ```sh
    ffprobe -v error -select_streams v:0 -show_entries stream=width,height,avg_frame_rate:format=duration -of json demo.mp4
-   python3 <skill-dir>/scripts/contact_sheet.py demo.mp4 demo-review
+   python3 -B -I <skill-dir>/scripts/contact_sheet.py demo.mp4 demo-review
    shasum -a 256 demo.tape demo.mp4
    git rev-parse HEAD
    ```

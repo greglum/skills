@@ -13,12 +13,14 @@ MAIN_GUARD = ast.dump(ast.parse('__name__ == "__main__"', mode="eval").body)
 class CliIsolationTests(unittest.TestCase):
     def test_skill_cli_help_in_isolated_python(self):
         scripts = []
-        for script in sorted(ROOT.glob("skills/*/scripts/**/*.py")):
-            if script.name.startswith("test_") or script.name.endswith("_test.py"):
-                continue
-            tree = ast.parse(script.read_bytes(), filename=str(script))
-            if any(isinstance(node, ast.If) and ast.dump(node.test) == MAIN_GUARD for node in tree.body):
-                scripts.append(script)
+        globs = ("scripts/*.py", "docs/maintainers/*.py", "skills/*/scripts/**/*.py")
+        for pattern in globs:
+            for script in sorted(ROOT.glob(pattern)):
+                if script.name.startswith("test_") or script.name.endswith("_test.py"):
+                    continue
+                tree = ast.parse(script.read_bytes(), filename=str(script))
+                if any(isinstance(node, ast.If) and ast.dump(node.test) == MAIN_GUARD for node in tree.body):
+                    scripts.append(script)
 
         self.assertTrue(scripts, "No skill CLI scripts discovered")
         with tempfile.TemporaryDirectory() as cwd:

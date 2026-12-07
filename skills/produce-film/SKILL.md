@@ -60,7 +60,7 @@ Check that the stage's child skill is installed before invoking it. If a require
 missing:
 
 1. Name the missing skill and the stage it blocks.
-2. Tell the user to install it with `python3 scripts/install.py --only <name>` (or
+2. Tell the user to install it with `python3 -B -I scripts/install.py --only <name>` (or
    `--pack film-and-content`).
 3. Mark that stage `unavailable`, mark dependent stages `blocked`, and continue any independent
    stage that can finish honestly.

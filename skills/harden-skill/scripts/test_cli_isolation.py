@@ -13,6 +13,7 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parent
 INSPECT_SCRIPT = SCRIPTS_DIR / "inspect_skill.py"
 APPLY_SCRIPT = SCRIPTS_DIR / "apply_candidate.py"
+IMPORT_SCRIPT = SCRIPTS_DIR / "import_codex_receipt.py"
 
 
 class CliIsolationTests(unittest.TestCase):
@@ -110,6 +111,9 @@ class CliIsolationTests(unittest.TestCase):
             self.assertEqual(apply_res.returncode, 0, apply_res.stderr)
             self.assertEqual(json.loads(apply_res.stdout)["mode"], "applied")
             self.assertIn("# Candidate", (target / "SKILL.md").read_text(encoding="utf-8"))
+
+            import_res = self._run_isolated(IMPORT_SCRIPT, "--help", cwd=neutral_cwd)
+            self.assertEqual(import_res.returncode, 0, import_res.stderr)
 
 
 if __name__ == "__main__":

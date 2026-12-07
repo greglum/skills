@@ -6,7 +6,7 @@ format. Run no model and read no private session store to use it. Preserve the r
 privately; its digest binds the derived record without copying messages or native IDs.
 
 ```sh
-python3 <skill-dir>/scripts/import_codex_receipt.py case-output/events.jsonl \
+python3 -B -I <skill-dir>/scripts/import_codex_receipt.py case-output/events.jsonl \
   --exit-code 0 --duration-seconds 12.4 --output case-output/timing.json
 ```
 
