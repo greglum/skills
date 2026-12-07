@@ -254,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     p_cal.add_argument("--min-kappa", type=float, default=0.70)
     p_cal.add_argument("--max-swap-flip", type=float, default=0.10)
     p_cal.add_argument("--min-coverage", type=float, default=0.80)
+    p_cal.add_argument("--observed-pass-rate", type=float, default=None)
     p_cal.add_argument("--output", type=Path)
 
     p_sc = sub.add_parser("score", help="Compute unbiased pass@k and pass^k per arm and split.")
@@ -312,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
                 min_kappa=args.min_kappa,
                 max_swap_flip=args.max_swap_flip,
                 min_coverage=args.min_coverage,
+                observed_pass_rate=args.observed_pass_rate,
             )
             _emit(res, args.output)
             return 0 if res["calibrated"] else 1

@@ -76,64 +76,76 @@ def _trusted_bases() -> list[tuple[Path, Path]]:
     return bases
 
 
-def verify_no_symlink_ancestors(path: Path) -> None:
+def verify_no_symlink_ancestors(path: Path) -> Path:
     """Refuse a symbolic link target or any symlinked parent component below trusted OS roots."""
-    if path.is_symlink():
-        raise ValueError(f"{path}: refusing to write to symbolic link")
-    abs_path = Path(os.path.abspath(path))
-    if abs_path.is_symlink():
-        raise ValueError(f"{path}: refusing to write to symbolic link")
-    base = Path(abs_path.anchor)
-    rel = abs_path.relative_to(base)
+    raw = path if path.is_absolute() else (Path.cwd() / path)
+    base = Path(raw.anchor)
+    rel_parts = raw.parts[1:]
     for anchor, real_base in _trusted_bases():
-        if abs_path.is_relative_to(anchor):
+        a_parts = anchor.parts
+        if raw.parts[:len(a_parts)] == a_parts:
             base = real_base
-            rel = abs_path.relative_to(anchor)
+            rel_parts = raw.parts[len(a_parts):]
             break
     current = base
-    for part in rel.parts[:-1]:
+    for part in rel_parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            current = current.parent
+            continue
         current = current / part
         if current.is_symlink():
-            raise ValueError(f"{current}: refusing to traverse symlinked parent directory")
+            raise ValueError(f"{current}: refusing to traverse or write symbolic link")
+    return current
 
 
-def write_json_regular(path: Path, payload: Any, *, mode: int | None = None, exclusive: bool = False) -> None:
+def write_json_regular(path: Path, payload: Any, *, mode: int | None = None, exclusive: bool = False) -> Path:
     """Write canonical UTF-8 JSON atomically without following symlinks or hard links."""
-    verify_no_symlink_ancestors(path)
-    if path.exists():
-        st = path.lstat()
+    target = verify_no_symlink_ancestors(path)
+    if target.exists():
+        st = target.lstat()
         if stat.S_ISDIR(st.st_mode):
-            raise ValueError(f"{path}: output path is a directory")
+            raise ValueError(f"{target}: output path is a directory")
         if not stat.S_ISREG(st.st_mode):
-            raise ValueError(f"{path}: output path is not a regular file")
+            raise ValueError(f"{target}: output path is not a regular file")
         if st.st_nlink > 1:
-            raise ValueError(f"{path}: refusing to overwrite hard-linked file")
+            raise ValueError(f"{target}: refusing to overwrite hard-linked file")
         if exclusive:
-            raise ValueError(f"{path}: refusing to overwrite existing file")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    verify_no_symlink_ancestors(path)
+            raise ValueError(f"{target}: refusing to overwrite existing file")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target = verify_no_symlink_ancestors(target)
     serialized = json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
     tmp_path: str | None = None
     try:
-        fd, tmp_path = tempfile.mkstemp(prefix=".evalkit-", suffix=".tmp", dir=str(path.parent))
+        fd, tmp_path = tempfile.mkstemp(prefix=".evalkit-", suffix=".tmp", dir=str(target.parent))
         if mode is not None:
             os.fchmod(fd, mode)
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(serialized)
-        if path.is_symlink():
-            raise ValueError(f"{path}: refusing to overwrite symbolic link")
-        if exclusive and path.exists():
-            raise ValueError(f"{path}: destination appeared concurrently")
-        os.replace(tmp_path, path)
-        tmp_path = None
+            handle.flush()
+            os.fsync(handle.fileno())
+        if target.is_symlink():
+            raise ValueError(f"{target}: refusing to overwrite symbolic link")
+        if exclusive:
+            try:
+                os.link(tmp_path, target)
+            except FileExistsError as exc:
+                raise ValueError(f"{target}: destination already exists") from exc
+            os.unlink(tmp_path)
+            tmp_path = None
+        else:
+            os.replace(tmp_path, target)
+            tmp_path = None
     except OSError as exc:
-        raise ValueError(f"{path}: cannot write JSON: {exc}") from exc
+        raise ValueError(f"{target}: cannot write JSON: {exc}") from exc
     finally:
         if tmp_path is not None:
             try:
                 os.unlink(tmp_path)
             except OSError:
                 pass
+    return target
 
 
 def canonical_sha256(payload: Any) -> str:

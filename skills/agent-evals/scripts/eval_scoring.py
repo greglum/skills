@@ -51,6 +51,7 @@ def calibrate_judge_records(
     min_kappa: float = 0.70,
     max_swap_flip: float = 0.10,
     min_coverage: float = 0.80,
+    observed_pass_rate: float | None = None,
 ) -> dict[str, Any]:
     """Compute TPR, TNR, Cohen's kappa, class coverage, Rogan-Gladen estimate, and A/B swap stability."""
     require(isinstance(gold_records, list) and len(gold_records) > 0, "gold records must be a non-empty JSON array")
@@ -63,6 +64,11 @@ def calibrate_judge_records(
         ("min_coverage", min_coverage),
     ):
         require(is_finite_number(val) and 0.0 <= float(val) <= 1.0, f"{name} must be a finite float in [0, 1]")
+    if observed_pass_rate is not None:
+        require(
+            is_finite_number(observed_pass_rate) and 0.0 <= float(observed_pass_rate) <= 1.0,
+            "observed_pass_rate must be a finite float in [0, 1]",
+        )
 
     gold_map: dict[str, bool] = {}
     for idx, row in enumerate(gold_records, 1):
@@ -131,20 +137,26 @@ def calibrate_judge_records(
     balanced_acc = round((tpr + tnr) / 2.0, 6) if (tpr is not None and tnr is not None) else None
 
     raw_pass_rate = (tp + fp) / scored
+    gold_true_pass_rate = (tp + fn) / scored
     rogan_gladen: float | None = None
-    rogan_gladen_note = "unavailable"
-    if tpr is not None and tnr is not None:
-        denom = tpr + tnr - 1.0
-        if denom > 1e-9:
-            est = (raw_pass_rate + tnr - 1.0) / denom
-            rogan_gladen = round(max(0.0, min(1.0, est)), 6)
-            rogan_gladen_note = "valid" if 0.0 <= est <= 1.0 else "clamped_to_unit_interval"
+    rogan_gladen_note = "requires_observed_pass_rate"
+    if observed_pass_rate is not None:
+        if tpr is not None and tnr is not None:
+            denom = tpr + tnr - 1.0
+            if denom > 1e-9:
+                est = (float(observed_pass_rate) + tnr - 1.0) / denom
+                rogan_gladen = round(max(0.0, min(1.0, est)), 6)
+                rogan_gladen_note = "valid" if 0.0 <= est <= 1.0 else "clamped_to_unit_interval"
+            else:
+                rogan_gladen_note = "degenerate_judge_tpr_plus_tnr_le_1"
         else:
-            rogan_gladen_note = "degenerate_judge_tpr_plus_tnr_le_1"
+            rogan_gladen_note = "unavailable"
 
     swap_summary: dict[str, Any] | None = None
     swap_fail = False
     swap_empty = False
+    swap_all_unknown = False
+    swap_low_coverage = False
     if pairwise_records is not None:
         require(isinstance(pairwise_records, list), "pairwise records must be a JSON array")
         total_pairs = len(pairwise_records)
@@ -153,40 +165,70 @@ def calibrate_judge_records(
             swap_summary = {
                 "status": "unmeasured_empty",
                 "total_pairs": 0,
+                "decided_pairs": 0,
+                "both_unknown_pairs": 0,
+                "swap_coverage": None,
                 "consistent_pairs": 0,
                 "flip_count": 0,
                 "flip_rate": None,
                 "flipped_pair_ids": [],
             }
         else:
+            seen_pair_ids: set[str] = set()
             consistent = 0
+            both_unknown = 0
             flips: list[str] = []
             for idx, row in enumerate(pairwise_records, 1):
                 require(isinstance(row, dict) and is_text(row.get("pair_id")), f"pairwise[{idx}] missing pair_id")
+                pid = row["pair_id"]
+                require(pid not in seen_pair_ids, f"duplicate pairwise pair_id {pid!r}")
+                seen_pair_ids.add(pid)
                 ab = row.get("ab_winner")
                 ba = row.get("ba_winner")
                 require(ab in ("first", "second", "tie", "unknown"), f"pairwise[{idx}] invalid ab_winner {ab!r}")
                 require(ba in ("first", "second", "tie", "unknown"), f"pairwise[{idx}] invalid ba_winner {ba!r}")
+                if ab == "unknown" and ba == "unknown":
+                    both_unknown += 1
+                    continue
                 ok = (
                     (ab == "first" and ba == "second")
                     or (ab == "second" and ba == "first")
                     or (ab == "tie" and ba == "tie")
-                    or (ab == "unknown" and ba == "unknown")
                 )
                 if ok:
                     consistent += 1
                 else:
-                    flips.append(row["pair_id"])
-            flip_rate = round(len(flips) / total_pairs, 6)
-            swap_fail = flip_rate > max_swap_flip
-            swap_summary = {
-                "status": "measured",
-                "total_pairs": total_pairs,
-                "consistent_pairs": consistent,
-                "flip_count": len(flips),
-                "flip_rate": flip_rate,
-                "flipped_pair_ids": flips,
-            }
+                    flips.append(pid)
+            decided_pairs = total_pairs - both_unknown
+            swap_coverage = round(decided_pairs / total_pairs, 6)
+            if decided_pairs == 0:
+                swap_all_unknown = True
+                swap_summary = {
+                    "status": "unmeasured_all_unknown",
+                    "total_pairs": total_pairs,
+                    "decided_pairs": 0,
+                    "both_unknown_pairs": both_unknown,
+                    "swap_coverage": 0.0,
+                    "consistent_pairs": 0,
+                    "flip_count": 0,
+                    "flip_rate": None,
+                    "flipped_pair_ids": [],
+                }
+            else:
+                flip_rate = round(len(flips) / decided_pairs, 6)
+                swap_fail = flip_rate > max_swap_flip
+                swap_low_coverage = swap_coverage < min_coverage
+                swap_summary = {
+                    "status": "measured",
+                    "total_pairs": total_pairs,
+                    "decided_pairs": decided_pairs,
+                    "both_unknown_pairs": both_unknown,
+                    "swap_coverage": swap_coverage,
+                    "consistent_pairs": consistent,
+                    "flip_count": len(flips),
+                    "flip_rate": flip_rate,
+                    "flipped_pair_ids": flips,
+                }
 
     gate_failures: list[str] = []
     if missing_judge_ids:
@@ -205,6 +247,10 @@ def calibrate_judge_records(
         gate_failures.append(f"kappa_below_bar:{kappa}<{min_kappa}")
     if swap_empty:
         gate_failures.append("empty_pairwise_swap_records")
+    if swap_all_unknown:
+        gate_failures.append("pairwise_swap_all_unknown")
+    if swap_low_coverage and swap_summary is not None:
+        gate_failures.append(f"pairwise_swap_coverage_below_bar:{swap_summary['swap_coverage']}<{min_coverage}")
     if swap_fail and swap_summary is not None:
         gate_failures.append(f"position_swap_flip_above_bar:{swap_summary['flip_rate']}>{max_swap_flip}")
 
@@ -241,6 +287,8 @@ def calibrate_judge_records(
             "false_pass_rate": round(fp / (tn + fp), 6) if (tn + fp) > 0 else None,
             "false_fail_rate": round(fn / (tp + fn), 6) if (tp + fn) > 0 else None,
             "raw_judge_pass_rate": round(raw_pass_rate, 6),
+            "gold_true_pass_rate": round(gold_true_pass_rate, 6),
+            "observed_batch_pass_rate": round(float(observed_pass_rate), 6) if observed_pass_rate is not None else None,
             "rogan_gladen_true_pass_rate": rogan_gladen,
             "rogan_gladen_status": rogan_gladen_note,
         },

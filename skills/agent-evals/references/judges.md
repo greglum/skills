@@ -30,7 +30,7 @@ Run `scripts/eval_kit.py calibrate-judge --gold gold.json --judge judge.json [--
 - **`pass_recall_tpr` (TPR):** fraction of human-passing cases the judge marks `"pass"`. Low TPR causes noisy false alarms.
 - **`fail_recall_tnr` (TNR / specificity):** fraction of human-failing cases the judge marks `"fail"`. Low TNR lets broken agents slip through silently.
 - **`cohens_kappa`:** chance-corrected agreement between judge and human gold labels (default bar `>= 0.70`).
-- **`rogan_gladen_true_pass_rate`:** prevalence-adjusted true pass rate `(p_obs + TNR - 1) / (TPR + TNR - 1)` when `TPR + TNR > 1`, correcting raw judge pass rates for known judge error rates.
+- **`rogan_gladen_true_pass_rate`:** prevalence-adjusted true pass rate `(p_obs + TNR - 1) / (TPR + TNR - 1)` when `TPR + TNR > 1`, correcting an uncalibrated evaluation batch's raw judge pass rate supplied via `--observed-pass-rate <p_obs>` (omitting it returns `null` with `gold_true_pass_rate` reported separately).
 - **`pairwise_swap.flip_rate`:** fraction of A/B pairs whose winner flipped when presentation order reversed (default bar `<= 0.10`).
 
 ### Calibration loop

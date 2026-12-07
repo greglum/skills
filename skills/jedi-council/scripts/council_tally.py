@@ -106,7 +106,7 @@ def tally_stage2(
             raise CouncilInputError(f"{ctx}: 'ranking' must be a list of {panel_size} label strings")
         if set(ranking) != label_set:
             raise CouncilInputError(f"{ctx}: 'ranking' must be an exact permutation of {labels}")
-        validated_ballots.append(item)
+        validated_ballots.append({**item, "reviewer_id": reviewer_id})
 
         if "fatal_objections" in item and item["fatal_objections"] is not None:
             raw_obj = item["fatal_objections"]
@@ -158,13 +158,13 @@ def tally_stage2(
         labels, validated_ballots, owner_by_label, family_by_label, family_by_advisor,
         exclude_self=not include_self_votes, exclude_same_family=exclude_same_family,
     )
-    use_excluded = (not include_self_votes or exclude_same_family) and excl_active > 0
+    use_excluded = not include_self_votes or exclude_same_family
     active_borda = excl_borda if use_excluded else raw_borda
     active_wins = excl_wins if use_excluded else raw_wins
     active_ballots = excl_active if use_excluded else raw_active
-    if exclude_same_family and use_excluded:
+    if exclude_same_family:
         active_mode = "same_family_excluded"
-    elif not include_self_votes and use_excluded:
+    elif not include_self_votes:
         active_mode = "self_excluded"
     else:
         active_mode = "raw_all_ballots"
@@ -217,8 +217,28 @@ def tally_stage2(
     leading_one_way = [
         f for f in all_one_way if f["label"] in candidate_set or f["option_id"] in candidate_options
     ]
+    raw_stage1_fatal = bundle.get("fatal_risks", [])
+    if not isinstance(raw_stage1_fatal, list):
+        raise CouncilInputError("Bundle 'fatal_risks' must be a list when present")
+    stage1_fatal: list[dict[str, str]] = []
+    for f_idx, risk in enumerate(raw_stage1_fatal):
+        f_ctx = f"bundle.fatal_risks[{f_idx}]"
+        if not isinstance(risk, dict):
+            raise CouncilInputError(f"{f_ctx} must be an object")
+        target_lbl = require_non_empty_str(risk, "label", f_ctx)
+        if target_lbl not in label_set:
+            raise CouncilInputError(f"{f_ctx}: unknown label '{target_lbl}'")
+        stage1_fatal.append({
+            "reviewer_id": key_map[target_lbl]["advisor_id"],
+            "label": target_lbl,
+            "option_id": key_map[target_lbl]["option_id"],
+            "reason": require_non_empty_str(risk, "detail", f_ctx),
+            "evidence": "stage1_fatal_risk",
+        })
+
+    all_fatal = stage1_fatal + fatal_objections
     leading_fatal = [
-        o for o in fatal_objections if o["label"] in candidate_set or o["option_id"] in candidate_options
+        o for o in all_fatal if o["label"] in candidate_set or o["option_id"] in candidate_options
     ]
     quorum_met = len(validated_ballots) >= panel_size and active_ballots >= panel_size
 
@@ -288,7 +308,7 @@ def tally_stage2(
         "pairwise_wins": active_wins,
         "one_way_flags": all_one_way,
         "leading_one_way_flags": leading_one_way,
-        "fatal_objections": fatal_objections,
+        "fatal_objections": all_fatal,
         "leading_fatal_objections": leading_fatal,
         "dissents": dissents,
     }

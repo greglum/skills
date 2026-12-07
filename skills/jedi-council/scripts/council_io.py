@@ -102,24 +102,27 @@ def _trusted_bases() -> list[tuple[Path, Path]]:
     return bases
 
 
-def _verify_no_symlink_components(path: Path) -> None:
-    if path.is_symlink():
-        raise CouncilInputError(f"Refusing to write to symbolic link: {path}")
-    abs_path = Path(os.path.abspath(path))
-    if abs_path.is_symlink():
-        raise CouncilInputError(f"Refusing to write to symbolic link: {path}")
-    base = Path(abs_path.anchor)
-    rel = abs_path.relative_to(base)
+def _verify_no_symlink_components(path: Path) -> Path:
+    raw = path if path.is_absolute() else (Path.cwd() / path)
+    base = Path(raw.anchor)
+    rel_parts = raw.parts[1:]
     for anchor, real_base in _trusted_bases():
-        if abs_path.is_relative_to(anchor):
+        a_parts = anchor.parts
+        if raw.parts[:len(a_parts)] == a_parts:
             base = real_base
-            rel = abs_path.relative_to(anchor)
+            rel_parts = raw.parts[len(a_parts):]
             break
     current = base
-    for part in rel.parts[:-1]:
+    for part in rel_parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            current = current.parent
+            continue
         current = current / part
         if current.is_symlink():
-            raise CouncilInputError(f"Refusing to write through symlinked parent directory: {current}")
+            raise CouncilInputError(f"Refusing to traverse or write symbolic link: {current}")
+    return current
 
 
 def write_text_atomic(destination: str | None, content: str) -> None:
@@ -127,17 +130,18 @@ def write_text_atomic(destination: str | None, content: str) -> None:
     if destination is None or destination == "-":
         sys.stdout.write(content)
         return
-    path = Path(destination)
+    path = _verify_no_symlink_components(Path(destination))
     if path.exists() and path.is_dir():
         raise CouncilInputError(f"Output path is a directory: {destination}")
-    _verify_no_symlink_components(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    _verify_no_symlink_components(path)
+    path = _verify_no_symlink_components(path)
     tmp_path: str | None = None
     try:
         fd, tmp_path = tempfile.mkstemp(prefix=".council-", suffix=".tmp", dir=str(path.parent))
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
         if path.is_symlink():
             raise CouncilInputError(f"Refusing to overwrite symbolic link: {destination}")
         os.replace(tmp_path, path)

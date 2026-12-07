@@ -211,10 +211,29 @@ class TestBlindingAndJudgeCalibration(unittest.TestCase):
         ok = calibrate_judge_records(gold, judge, [{"pair_id": "pair-1", "ab_winner": "first", "ba_winner": "second"}])
         self.assertTrue(ok["calibrated"])
         self.assertAlmostEqual(ok["metrics"]["cohens_kappa"], 0.8)
+        self.assertIsNone(ok["metrics"]["rogan_gladen_true_pass_rate"])
+        self.assertEqual(ok["metrics"]["rogan_gladen_status"], "requires_observed_pass_rate")
+
+        with_obs = calibrate_judge_records(gold, judge, observed_pass_rate=0.60)
+        self.assertAlmostEqual(with_obs["metrics"]["rogan_gladen_true_pass_rate"], 0.625)
 
         bad = calibrate_judge_records(gold, judge, [{"pair_id": "pair-1", "ab_winner": "first", "ba_winner": "first"}])
         self.assertFalse(bad["calibrated"])
         self.assertTrue(any(f.startswith("position_swap_flip_above_bar") for f in bad["gate_failures"]))
+
+        all_unk = calibrate_judge_records(gold, judge, [{"pair_id": "pair-1", "ab_winner": "unknown", "ba_winner": "unknown"}])
+        self.assertFalse(all_unk["calibrated"])
+        self.assertIn("pairwise_swap_all_unknown", all_unk["gate_failures"])
+
+        with self.assertRaises(ValueError):
+            calibrate_judge_records(
+                gold,
+                judge,
+                [
+                    {"pair_id": "pair-1", "ab_winner": "first", "ba_winner": "second"},
+                    {"pair_id": "pair-1", "ab_winner": "first", "ba_winner": "second"},
+                ],
+            )
 
 
 class TestPassAtKAndFeatureMap(unittest.TestCase):
@@ -261,6 +280,19 @@ class TestPassAtKAndFeatureMap(unittest.TestCase):
         )
         self.assertFalse(ungraded["gate_passed"])
         self.assertEqual(ungraded["alerts"][0]["kind"], "UNGRADED_SLICE")
+
+        partial_reg = build_feature_map(
+            [
+                {"capability": "core", "lane": "regression", "status": "pass"},
+                {"capability": "core", "lane": "regression", "status": "pass"},
+            ],
+            [
+                {"capability": "core", "lane": "regression", "status": "pass"},
+                {"capability": "core", "lane": "regression", "status": "harness_error"},
+            ],
+        )
+        self.assertFalse(partial_reg["gate_passed"])
+        self.assertEqual(partial_reg["alerts"][0]["kind"], "INCOMPLETE_REGRESSION_TRIALS")
 
         missing_slice = build_feature_map(
             [

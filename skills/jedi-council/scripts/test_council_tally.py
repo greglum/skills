@@ -207,6 +207,46 @@ class TestCouncilTally(unittest.TestCase):
         self.assertEqual(disputed_winner["verdict_status"], "ESCALATE_ONE_WAY_DOOR")
         self.assertFalse(disputed_winner["standing_approval_execute"])
 
+    def test_stage1_fatal_risk_whitespace_self_vote_and_empty_family_exclusion(self) -> None:
+        with_fatal = _sample_proposals()
+        with_fatal["proposals"][2]["risks"].append({"severity": "fatal", "detail": "Silent index corruption"})
+        bundle = ct.prepare_stage2(with_fatal, seed=11)
+        by_adv = {meta["advisor_id"]: lbl for lbl, meta in bundle["key_map"].items()}
+        l1, l2, l3 = by_adv["seat-1"], by_adv["seat-2"], by_adv["seat-3"]
+
+        res_fatal = ct.tally_stage2(
+            bundle,
+            [
+                {"reviewer_id": "seat-1 ", "ranking": [l3, l1, l2]},
+                {"reviewer_id": "seat-2", "ranking": [l3, l2, l1]},
+                {"reviewer_id": "seat-3", "ranking": [l3, l1, l2]},
+            ],
+        )
+        self.assertEqual(res_fatal["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertFalse(res_fatal["standing_approval_execute"])
+        self.assertEqual(res_fatal["leading_fatal_objections"][0]["evidence"], "stage1_fatal_risk")
+
+        standings = {row["label"]: row for row in res_fatal["standings"]}
+        self.assertEqual(standings[l1]["borda_score"], 1)
+
+        same_fam = _sample_proposals()
+        for prop in same_fam["proposals"]:
+            prop["provider"] = "anthropic"
+        fam_bundle = ct.prepare_stage2(same_fam, seed=2)
+        a, b, c = sorted(fam_bundle["key_map"].keys())
+        no_votes = ct.tally_stage2(
+            fam_bundle,
+            [
+                {"reviewer_id": "seat-1", "ranking": [a, b, c]},
+                {"reviewer_id": "seat-2", "ranking": [a, b, c]},
+                {"reviewer_id": "seat-3", "ranking": [a, b, c]},
+            ],
+            exclude_same_family=True,
+        )
+        self.assertEqual(no_votes["verdict_status"], "INSUFFICIENT_QUORUM")
+        self.assertFalse(no_votes["standing_approval_execute"])
+        self.assertEqual(no_votes["ballots_counted"], 0)
+
     def test_cli_rejects_nan_out_of_range_rubric_and_tampered_bundle_with_exit_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)

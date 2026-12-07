@@ -230,6 +230,66 @@ class TestUnblindEndToEndAndPlantedDefects(unittest.TestCase):
             co_scored = {r["trial_id"]: r["status"] for r in json.loads(co_out.read_text(encoding="utf-8"))}
             self.assertEqual(co_scored["c2"], "harness_error")
 
+            mutated_trials = root / "mutated-trials.json"
+            altered = self._sample_trials()
+            altered[3]["status"] = "pass"
+            mutated_trials.write_text(json.dumps(altered), encoding="utf-8")
+            mut_out = root / "mut-out.json"
+            p_mut = subprocess.run(
+                [sys.executable, "-B", "-I", str(EVAL_KIT), "unblind", "--key", str(case_only_key), "--packets-dir", str(case_only_dir), "--case-verdicts", str(co_cv), "--trials", str(mutated_trials), "--cases-out", str(mut_out)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_mut.returncode, 2)
+            self.assertFalse(mut_out.exists())
+
+            existing_pw = root / "existing-pw.json"
+            existing_pw.write_text("keep", encoding="utf-8")
+            joint_cases_out = root / "joint-cases.json"
+            good_pw = root / "good-pw.json"
+            good_pw.write_text(json.dumps({
+                "packets_sha256": bres["packets_sha256"],
+                "pairwise_sha256": bres["pairwise_sha256"],
+                "verdicts": [{"presentation_id": pw["presentation_id"], "winner": "first"} for pw in pw_packets],
+            }), encoding="utf-8")
+            joint_dir = root / "joint-blinded"
+            joint_key = root / "joint-key.json"
+            p_jb = subprocess.run(
+                [sys.executable, "-B", "-I", str(EVAL_KIT), "blind", "--trials", str(trials_path), "--out-dir", str(joint_dir), "--key-out", str(joint_key), "--seed", "9", "--pairwise-arms", "baseline", "candidate"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_jb.returncode, 0, p_jb.stderr)
+            jres = json.loads(p_jb.stdout)
+            jpackets = json.loads((joint_dir / "packets.json").read_text(encoding="utf-8"))
+            jpw = json.loads((joint_dir / "pairwise-packets.json").read_text(encoding="utf-8"))
+            jcv = root / "jcv.json"
+            jcv.write_text(json.dumps({
+                "packets_sha256": jres["packets_sha256"],
+                "verdicts": [{"case_id": p["case_id"], "verdict": "unknown" if "code fail" in p["output"] else "pass"} for p in jpackets],
+            }), encoding="utf-8")
+            jpwv = root / "jpwv.json"
+            jpwv.write_text(json.dumps({
+                "packets_sha256": jres["packets_sha256"],
+                "pairwise_sha256": jres["pairwise_sha256"],
+                "verdicts": [{"presentation_id": pw["presentation_id"], "winner": "first"} for pw in jpw],
+            }), encoding="utf-8")
+            p_joint_fail = subprocess.run(
+                [sys.executable, "-B", "-I", str(EVAL_KIT), "unblind", "--key", str(joint_key), "--packets-dir", str(joint_dir), "--case-verdicts", str(jcv), "--trials", str(trials_path), "--cases-out", str(joint_cases_out), "--pairwise-verdicts", str(jpwv), "--pairwise-out", str(existing_pw)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_joint_fail.returncode, 2)
+            self.assertEqual(existing_pw.read_text(encoding="utf-8"), "keep")
+            self.assertFalse(joint_cases_out.exists())
+
+            sym_sub = root / "sym-sub"
+            sym_sub.symlink_to(joint_dir)
+            dotdot_out = sym_sub / ".." / "escaped.json"
+            p_sym = subprocess.run(
+                [sys.executable, "-B", "-I", str(EVAL_KIT), "unblind", "--key", str(joint_key), "--packets-dir", str(joint_dir), "--pairwise-verdicts", str(jpwv), "--pairwise-out", str(dotdot_out)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_sym.returncode, 2)
+            self.assertFalse((root / "escaped.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

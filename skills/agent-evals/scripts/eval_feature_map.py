@@ -117,6 +117,14 @@ def build_feature_map(
                 alerts.append({"capability": cap, "lane": lane, "kind": "MISSING_BASELINE_SLICE"})
         if cs["errors"] > 0 or cs["unknown"] > 0:
             flags.append("INCOMPLETE_TRIALS")
+            if lane == "regression" and cs["graded"] > 0:
+                alerts.append({
+                    "capability": cap,
+                    "lane": lane,
+                    "kind": "INCOMPLETE_REGRESSION_TRIALS",
+                    "errors": cs["errors"],
+                    "unknown": cs["unknown"],
+                })
         if c_raw is not None and cs["graded"] == 0:
             flags.append("UNGRADED_SLICE")
             alerts.append({"capability": cap, "lane": lane, "kind": "UNGRADED_SLICE"})

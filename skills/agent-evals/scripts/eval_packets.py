@@ -26,12 +26,10 @@ def blind_trials_packets(
 ) -> dict[str, Any]:
     """Strip arm/model labels into opaque packets and randomized order-swapped pairs atomically."""
     require(isinstance(trials, list) and len(trials) > 0, "trials must be a non-empty JSON array")
-    verify_no_symlink_ancestors(out_dir)
-    verify_no_symlink_ancestors(key_out)
+    out_dir = verify_no_symlink_ancestors(out_dir)
+    key_out = verify_no_symlink_ancestors(key_out)
     require(not out_dir.exists(), f"{out_dir}: blinded output directory must not already exist")
-    resolved_out = out_dir.resolve()
-    resolved_key = key_out.resolve()
-    require(not resolved_key.is_relative_to(resolved_out), "sealed key must be written outside blinded output directory")
+    require(not key_out.is_relative_to(out_dir), "sealed key must be written outside blinded output directory")
 
     rng = random.Random(seed)
     indices = list(range(len(trials)))
@@ -107,6 +105,7 @@ def blind_trials_packets(
     key_payload = {
         "schema_version": 2,
         "seed": seed,
+        "trials_sha256": canonical_sha256(trials),
         "packets_sha256": canonical_sha256(packets),
         "pairwise_sha256": canonical_sha256(pairwise_packets) if pairwise_arms is not None else None,
         "cases": sealed_cases,
@@ -133,24 +132,26 @@ def blind_trials_packets(
         "pairwise_packet_count": len(pairwise_packets),
         "packets_path": str(out_dir / "packets.json"),
         "sealed_key_path": str(key_out),
+        "trials_sha256": key_payload["trials_sha256"],
         "packets_sha256": key_payload["packets_sha256"],
         "pairwise_sha256": key_payload["pairwise_sha256"],
     }
 
 
-def _check_outside_dir(path: Path, forbidden_dir: Path, label: str) -> None:
-    verify_no_symlink_ancestors(path)
+def _check_outside_dir(path: Path, forbidden_dir: Path, label: str) -> Path:
+    verified = verify_no_symlink_ancestors(path)
     resolved_dir = forbidden_dir.resolve()
-    resolved_target = Path(os.path.abspath(path)).resolve()
     require(
-        not resolved_target.is_relative_to(resolved_dir),
+        not verified.is_relative_to(resolved_dir),
         f"{label} ({path}) must be written outside blinded packets directory ({forbidden_dir})",
     )
+    return verified
 
 
 def _unblind_cases(
     sealed_cases: dict[str, dict[str, Any]],
     expected_packets_sha: str,
+    expected_trials_sha: str,
     case_batch: Any,
     original_trials: Any,
 ) -> list[dict[str, Any]]:
@@ -162,6 +163,10 @@ def _unblind_cases(
     verdicts = case_batch.get("verdicts")
     require(isinstance(verdicts, list) and len(verdicts) > 0, "case verdicts.verdicts must be a non-empty JSON array")
     require(isinstance(original_trials, list) and len(original_trials) > 0, "trials must be a non-empty JSON array")
+    require(
+        canonical_sha256(original_trials) == expected_trials_sha,
+        "trials canonical_sha256 does not match sealed key",
+    )
 
     trials_by_id: dict[str, dict[str, Any]] = {}
     for idx, row in enumerate(original_trials, 1):
@@ -321,33 +326,51 @@ def unblind_verdicts(
 
     merged_cases: list[dict[str, Any]] | None = None
     assembled_pairs: list[dict[str, Any]] | None = None
+    verified_cases_out: Path | None = None
+    verified_pairwise_out: Path | None = None
     if want_cases and case_verdicts_path and trials_path and cases_out:
-        _check_outside_dir(cases_out, packets_dir, "--cases-out")
+        expected_trials_sha = key_data.get("trials_sha256")
+        require(is_text(expected_trials_sha), "sealed key missing trials_sha256")
+        verified_cases_out = _check_outside_dir(cases_out, packets_dir, "--cases-out")
+        require(not verified_cases_out.exists(), f"{verified_cases_out}: refusing to overwrite existing file")
         merged_cases = _unblind_cases(
             sealed_cases,
             expected_packets_sha,
+            expected_trials_sha,
             load_json_regular(case_verdicts_path),
             load_json_regular(trials_path),
         )
     if want_pairwise and pairwise_verdicts_path and pairwise_out:
-        _check_outside_dir(pairwise_out, packets_dir, "--pairwise-out")
+        verified_pairwise_out = _check_outside_dir(pairwise_out, packets_dir, "--pairwise-out")
+        require(not verified_pairwise_out.exists(), f"{verified_pairwise_out}: refusing to overwrite existing file")
         assembled_pairs = _unblind_pairwise(
             key_data.get("pairwise_presentations", {}),
             expected_packets_sha,
             expected_pairwise_sha,
             load_json_regular(pairwise_verdicts_path),
         )
+    if verified_cases_out is not None and verified_pairwise_out is not None:
+        require(
+            verified_cases_out != verified_pairwise_out,
+            "--cases-out and --pairwise-out must be distinct paths",
+        )
 
-    if merged_cases is not None and cases_out is not None:
-        write_json_regular(cases_out, merged_cases, exclusive=True)
-    if assembled_pairs is not None and pairwise_out is not None:
-        write_json_regular(pairwise_out, assembled_pairs, exclusive=True)
+    written_cases: Path | None = None
+    try:
+        if merged_cases is not None and verified_cases_out is not None:
+            written_cases = write_json_regular(verified_cases_out, merged_cases, exclusive=True)
+        if assembled_pairs is not None and verified_pairwise_out is not None:
+            write_json_regular(verified_pairwise_out, assembled_pairs, exclusive=True)
+    except Exception:
+        if written_cases is not None:
+            written_cases.unlink(missing_ok=True)
+        raise
 
     return {
         "packets_sha256": expected_packets_sha,
         "pairwise_sha256": expected_pairwise_sha,
         "unblinded_case_count": len(merged_cases) if merged_cases is not None else 0,
         "unblinded_pair_count": len(assembled_pairs) if assembled_pairs is not None else 0,
-        "cases_out": str(cases_out) if cases_out is not None else None,
-        "pairwise_out": str(pairwise_out) if pairwise_out is not None else None,
+        "cases_out": str(verified_cases_out) if verified_cases_out is not None else None,
+        "pairwise_out": str(verified_pairwise_out) if verified_pairwise_out is not None else None,
     }
