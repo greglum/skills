@@ -3,6 +3,12 @@
 Use this record to resume work without treating an old approval as evidence about new source.
 Keep it in the existing run state; no new service or repository artifact is needed.
 
+## State file schema
+
+The run state holds the base revision, scope, preflight facts, source identity, the ledger
+with a status per row (`accepted`, `building`, `reviewing`, `approved`, `blocked`,
+`unresolved`, `dropped`), finding dispositions, the round log, and check results.
+
 ## Capture the inputs
 
 Record the run ID, repository/worktree identity, scope, and manifest snapshot using standard

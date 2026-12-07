@@ -7,6 +7,9 @@ disable-model-invocation: true
 
 # Create a pull request
 
+Invocation guard: run only when the user explicitly names `/create-pr`, `$create-pr`, or `create-pr` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Deliver a PR for the requested committed change. Reuse the user's authority to create it
 and push the identified head branch. Preserve dirty and staged work; creating a PR does
 not authorize committing that work, rewriting history, merging, or adding reviewers.

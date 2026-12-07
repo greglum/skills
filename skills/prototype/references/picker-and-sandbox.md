@@ -68,6 +68,16 @@ select(cur);
 
 In an app router (`/prototypes/<slug>`), render one variant component per route in realistic context, keep the neutral fixed pill (`transition: none`, `role="tablist"`), sync `?v=<slug>`, and keep the `1`-`5` and arrow-key input guard.
 
+## Sample comparison table
+
+Present this shape without pre-picking a winner. Fill each row from the variants you built:
+
+| Variant | Axis | Best when | Cost |
+| --- | --- | --- | --- |
+| Quiet | Minimal motion, borders over shadows | Daily high-frequency utility screen | Least visually distinctive |
+| Editorial | Generous whitespace, expressive type | Moment benefits from visual weight | Uses more vertical space |
+| Dense | Compact single-row controls | Power users scanning many items | Tighter touch targets |
+
 ## Logic sandbox skeleton
 
 ### Sandbox requirements

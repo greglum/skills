@@ -1,6 +1,6 @@
 ---
 name: orchestrate-agents
-description: Coordinate parallel implementation and independent review across agent models and providers. Use for a requested swarm, cross-provider delegation, or advisor-led work with distinct owners. Use loop-engineering for the improvement loop and codebase-metrics for scoring.
+description: Coordinate parallel implementation and independent review across agent models and providers. Use for a requested swarm, cross-provider delegation, or advisor-led work with distinct owners. Not for architecture convergence (converge-architecture), frontier councils (jedi-council), improvement loops (loop-engineering), or scoring (codebase-metrics).
 compatibility: Requires native delegation or a supported cross-provider task runner. Report when a selected model cannot run and continue independent authorized work.
 ---
 
@@ -21,7 +21,7 @@ For T3 child tasks, use the [T3 handoff and recovery reference](references/t3-ha
 
 Give the advisor a read-only view of the assignment graph, evidence and open decisions. The advisor proposes priorities and thresholds. The parent acts within the user's authority and integrates accepted work. If the advisor cannot run, continue work whose scope and acceptance are already settled.
 
-- Follow the runner's completion mechanism. Distinguish a queued launch, completed work, missing access and quota failure. Report an unavailable named provider or model and keep independent active lanes running. For a role default, choose another authorized model if it meets the same brief. Retry a quota failure only when availability changes. Cancel a replaced worker before reassigning its paths.
+- Follow the runner's completion mechanism. Distinguish a queued launch, completed work, missing access, a quota failure, and an account-verification block. Report an unavailable named provider or model and keep independent active lanes running. On a quota failure or verification block, fail over only across already-authorized sibling accounts or models that meet the same brief, and never swap a model or provider the user named. Record that switch on the lane receipt. Retry only when availability changes. Cancel a replaced worker before reassigning its paths.
 - Check worker patches against their stated base, owned paths and size limits: an already-oversized file must shrink or split. Verify a patch without receipts in isolation when its effects are uncertain. Integrate an independent slice if it meets its own gates, then rerun checks at shared boundaries. Separate source checks, fixture behavior, and live acceptance.
 - Keep one receipt per lane, including the parent. Record the owner, requested provider and model, executed provider and model, effort, isolation, permission mode, revision, outcome and open gates. If the runner confirms only the selection, record the executed model as unverified.
 - Report what changed, what was verified and what remains open. Leave required slices, reviews and checks open until proven. A launch or a worker's self-score earns no acceptance credit.

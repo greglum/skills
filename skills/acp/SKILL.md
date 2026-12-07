@@ -7,6 +7,9 @@ disable-model-invocation: true
 
 # Add, Commit, Push
 
+Invocation guard: run only when the user explicitly names `/acp`, `$acp`, or `acp` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Deliver the requested commits and publication for the identified repository and target.
 Reuse authority already supplied by the user. A skill invocation does not authorize
 publishing to another repository, rewriting history, bypassing hooks, or staging others' work.

@@ -20,6 +20,9 @@ compatibility: >-
 
 # Polish animations
 
+Invocation guard: run only when the user explicitly names `/polish-animations`, `$polish-animations`, or `polish-animations` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Explicit-only orchestrator (`/polish-animations` in Claude Code, `$polish-animations` in
 Codex) for `find-animation-opportunities`, `animate`, and `review-animations`. You are the
 parent: you bind scope, split work, recheck claims, and integrate. Workers execute the domain
@@ -63,11 +66,9 @@ Keep run state in `polish-animations/<run-id>/state.md` under the directory that
 `git rev-parse --git-dir` prints, so it is never committed. Give each task a distinct simple
 run ID and create its directory exclusively; a collision requires another ID, never replacing
 existing state. To resume, select the original run ID explicitly rather than the newest file.
-Without Git, use a task-specific harness scratchpad and say so. It holds the base revision,
-scope, preflight facts, source identity, the ledger with a status per row (`accepted`,
-`building`, `reviewing`, `approved`, `blocked`, `unresolved`, `dropped`), finding
-dispositions, round log, and check results. Update it at the end of each phase and each row
-transition.
+Without Git, use a task-specific harness scratchpad and say so. Record the
+[state file schema](references/resume.md#state-file-schema), and update it at the end of
+each phase and each row transition.
 
 For a new or resumed run, follow [source identity and resume](references/resume.md) to
 capture and reconcile the source manifest before reusing any row's approval or evidence.

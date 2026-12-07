@@ -1,6 +1,6 @@
 ---
 name: local-offload
-description: "Offload heavy logs, multi-file source reads, diffs, PR/issue JSON dumps, and UI captures to disk-first local model MCP tools with cited path:line packets and VRAM bounds. Advisory only. Not for repo setup (agent-readiness), standalone code review (review-source, global-code-review), or UI layout audits (fit-surface)."
+description: "Offload heavy logs, multi-file source reads, diffs, PR/issue JSON dumps, and UI captures to disk-first local model MCP tools with cited path:line packets and VRAM bounds. Findings stay advisory. Not for repo setup (agent-readiness), standalone code review (review-source, global-code-review), or UI layout audits (fit-surface)."
 compatibility: Requires a disk-first local model MCP server (for example local Ollama/MLX or llama.cpp workers). Without live local models or when unreachable, continue directly in the parent harness and record offload skipped.
 ---
 

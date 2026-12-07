@@ -31,7 +31,7 @@ incomplete/missing worktree paths.
    target repository:
 
    ```sh
-   python3 scripts/inventory.py --repo /path/to/repository --base refs/remotes/origin/main
+   python3 -B -I scripts/inventory.py --repo /path/to/repository --base refs/remotes/origin/main
    ```
 
    Record the command and exit code. Its JSON contains local evidence only: it does not

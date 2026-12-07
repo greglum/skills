@@ -132,13 +132,9 @@ unavailable, run available static syntax or build checks and report live runtime
 checks as unverified.
 
 Present an honest tradeoff table without pre-picking a winner, followed by the prototype
-location (URL or file path) and flip keys (`1`-`5`, Left/Right arrows, `?v=<slug>`):
-
-| Variant | Axis | Best when | Cost |
-| --- | --- | --- | --- |
-| Quiet | Minimal motion, borders over shadows | Daily high-frequency utility screen | Least visually distinctive |
-| Editorial | Generous whitespace, expressive type | Moment benefits from visual weight | Uses more vertical space |
-| Dense | Compact single-row controls | Power users scanning many items | Tighter touch targets |
+location (URL or file path) and flip keys (`1`-`5`, Left/Right arrows, `?v=<slug>`).
+Use the [sample comparison table](references/picker-and-sandbox.md#sample-comparison-table)
+as the shape and fill it from the variants you built.
 
 **Stop and wait for the user's choice.** Do not touch production files until selected.
 

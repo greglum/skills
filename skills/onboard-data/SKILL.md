@@ -14,6 +14,9 @@ compatibility: Needs read access to the data and documents. Requires the learn-d
 
 # Onboard data
 
+Invocation guard: run only when the user explicitly names `/onboard-data`, `$onboard-data`, or `onboard-data` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
+
 Sequence `learn-domain` and `map-data-source` so a newcomer ends with a cited primer, a data
 dictionary and one ranked list of questions for subject matter experts (SMEs). This skill owns
 no evidence. Each child produces and checks its own artifacts; this skill passes inputs, merges

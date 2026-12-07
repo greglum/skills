@@ -36,7 +36,7 @@ Use when the user is ending the day ("done for today", "before bed", "wrap up", 
 Run the bundled collector from the skill directory (use `--since auto` when a previous `.dreams/` file exists, or `"3 days ago"` if unsure):
 
 ```sh
-python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --since auto
+python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --since auto
 ```
 
 Add what the collector cannot see:
@@ -58,7 +58,7 @@ Before writing `.dreams/`:
 
 1. Verify `dreams_dir_safe: yes` from the collector (stop writing if `.dreams`, `.dreams/.gitignore`, or any dream file is a symlink or non-regular file).
 2. Format the plan with [the dream template](references/dream-template.md), recording `state_fingerprint` under `Fingerprint:`.
-3. Pipe the formatted plan to `python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --write-dream` (passing the same `--tz <IANA>` if `--tz` was used). The writer checks symlinks at write time, creates `.dreams/.gitignore` (`*`) only when absent and unignored, and atomically claims `<night_date>.md` or the next `-2`/`-3` suffix. Use the returned `.dreams/<filename>` path in the reply; if `--write-dream` exits `2` or cannot run, include the full plan in chat and name the target path.
+3. Pipe the formatted plan to `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --write-dream` (passing the same `--tz <IANA>` if `--tz` was used). The writer checks symlinks at write time, creates `.dreams/.gitignore` (`*`) only when absent and unignored, and atomically claims `<night_date>.md` or the next `-2`/`-3` suffix. Use the returned `.dreams/<filename>` path in the reply; if `--write-dream` exits `2` or cannot run, include the full plan in chat and name the target path.
 
 ### 4. Reply and stop
 
@@ -83,17 +83,17 @@ End with one short closing line marking the day complete. Do not offer to start 
 Use when triggered by a nightly schedule or cron job in a fresh session with no prior conversation context.
 
 1. Never ask interactive questions.
-2. Run `python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` (pass `--tz <IANA>` if the runner clock is UTC rather than local time).
+2. Run `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` (pass `--tz <IANA>` if the runner clock is UTC rather than local time).
 3. Skim `AGENTS.md`, `CLAUDE.md`, and recently modified plan files listed by the collector for release, gate, or multi-worktree rules. Check whether any priority in the previous `.dreams/` file became **already done**, **changed**, or **carried over**.
 4. **Quiet-day fast exit:** Allow this fast exit ONLY when all four hold: `github status: ok` (zero `section_errors`), zero worktree `status-error` flags, `fingerprint_matches: yes`, and `previous_dream_age_days <= 3`. When all four hold, reply: `No material changes since <prev_date>; previous plan in .dreams/<prev_file> still holds.` and stop without creating a duplicate file.
-5. Otherwise verify `dreams_dir_safe: yes`, format the plan with `Mode: scheduled` and `Fingerprint: <state_fingerprint>`, save it atomically via `python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --write-dream` (with `--tz <IANA>` if `--tz` was used), and post the one-screen summary with the returned `.dreams/<filename>` path in the thread. If a same-night file already exists (appending `-2`), carry forward any non-stale `Dead ends`, `Done`, and `Parked` items from the earlier same-night file so interactive context is preserved.
+5. Otherwise verify `dreams_dir_safe: yes`, format the plan with `Mode: scheduled` and `Fingerprint: <state_fingerprint>`, save it atomically via `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --write-dream` (with `--tz <IANA>` if `--tz` was used), and post the one-screen summary with the returned `.dreams/<filename>` path in the thread. If a same-night file already exists (appending `-2`), carry forward any non-stale `Dead ends`, `Done`, and `Parked` items from the earlier same-night file so interactive context is preserved.
 
 ## Mode 3: Morning mode (resume and verify)
 
 Use when the user opens the day ("good morning", "where was I", "what is first today").
 
 1. Check the collector output (or inspect `.dreams/` safely without following symlinks) for the newest `.dreams/*.md` file, reading earlier same-night `-1`/`-2` files if multiple exist for that date. If none exists, say so in one line and offer a quick 24-hour night-mode scan.
-2. Run `python3 -B <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` (or pass `--since "<prev_dream_date> 00:00:00"` if quoting an explicit date) and compare `Branch`, `HEAD`, `Fingerprint`, sibling worktrees, PRs, reviews, issues, and CI runs against live state.
+2. Run `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` (or pass `--since "<prev_dream_date> 00:00:00"` if quoting an explicit date) and compare `Branch`, `HEAD`, `Fingerprint`, sibling worktrees, PRs, reviews, issues, and CI runs against live state.
 3. Mark each previous priority as **still valid**, **already done** (with commit/PR evidence), or **changed** (state what shifted). Promote any new overnight risk or blocker using the precedence rules, keeping at most 3 items.
 4. Show the updated top 3 and highlight Priority 1's first move. Ask nothing else; let the user start.
 
