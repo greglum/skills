@@ -44,14 +44,18 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
 
 1. **Resolve the target.** Find the canonical skill, referral wrappers, repository rules,
    nearby skill catalogs, harness metadata, validators, and git status. Run
-   `python3 <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto`. If the input is a wrapper,
+   `python3 -B -I <skill-dir>/scripts/inspect_skill.py <skill-directory> --profile auto`. If the input is a wrapper,
    follow its referral and operate on the canonical body. Record pre-existing changes and
    never overwrite unrelated work. Before running target-supplied validators, scripts,
    hooks, or setup, inventory the whole bundle and trace its execution and data effects
    using the [trust intake](references/rubric.md#whole-bundle-trust-intake). The known local
    inspector is a structural check; a target's executable validator is a separate trust decision.
+   For any action or execution skill, record its real final deliverable before candidate edits so
+   audit-only modes and default execution paths do not conflate.
 
-2. **Snapshot before reasoning about edits.** Following
+2. **Snapshot before reasoning about edits.** In `audit only` mode, compute target file hashes
+   in memory and inspect git status/diff without creating an external temp workspace or writing
+   files, then proceed to Step 3. Otherwise, following
    [`references/apply.md`](references/apply.md#snapshot) for workspace placement, the path
    set, and the snapshot command, build an external workspace whose repo-shaped `baseline/`
    is then copied entire to `candidate/`. Record target paths, profile, and validators, then
@@ -71,8 +75,12 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
    local extensions and reduce duplication before adding instructions. Keep `SKILL.md`
    operational; move detail into directly linked references. Update scripts and linked
    resources together. Stage required wrapper, catalog, routing, test, and documentation changes
-   in the same bundle rather than deferring them until after the skill is live. Run the static
-   checker and every discovered target validator on the staged candidate where possible.
+   in the same bundle rather than deferring them until after the skill is live. Ensure action
+   and execution skills execute permitted Tier 1 work and user-authorized named Tier 2 targets
+   immediately (separating unapproved One-Way Doors rather than halting all work on blanket
+   escalation), explicit-only skills carry a top-of-body Invocation Guard for harnesses without
+   metadata suppression, and bundled stdlib Python CLI invocations run under `python3 -B -I`. Run the
+   static checker and every discovered target validator on the staged candidate where possible.
 
 5. **Compare behavior in isolation.** Read the [Workspace](references/evaluation.md#workspace),
    [Behavioral cases](references/evaluation.md#behavioral-cases),
@@ -81,8 +89,11 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
    baseline-versus-candidate cases (load [Human review and retention](references/evaluation.md#human-review-and-retention)
    when presenting paired outputs or retaining artifacts). Already captured Codex JSONL can use the
    [runtime receipt adapter](references/native-receipts.md); it supplies metrics, not grades.
-   Grade checkable assertions with concrete evidence,
-   then review qualities that need human judgment.
+   Verify behavior with an independent model family than the candidate author when available;
+   if a provider hits a quota limit or account-verification block, fail over cleanly to an
+   authorized sibling account and record requested vs executed provider/model without swapping a
+   user-named model. Grade checkable assertions with concrete evidence, then review qualities
+   that need human judgment.
 
 6. **Test triggering when relevant.** If the description changed or triggering is in scope and
    invocation is observable, follow
@@ -115,10 +126,15 @@ An apply run finishes only when the report states:
 - before/after rubric evidence and every material change;
 - baseline-versus-candidate cases, assertions, results, and any human-review need;
 - trigger evidence, or an explicit `not applicable` / `not observable` limitation;
-- live validators and tests with commands and exit results;
+- Decision Receipt (for settled forks) and Execution Receipt with a disposition for every
+  planned action in apply mode (`executed | failed | awaiting_approval | blocked | not_run`,
+  plus applied state changes, commands, and exit codes);
+- live validators and tests with commands, exit codes, and `PASS | FAIL | UNAVAILABLE | NOT RUN`
+  separation;
 - applied files, or proof that a rejected, blocked, or `audit only` outcome left the live
   target unchanged;
-- residual risks and the retained-artifact path, if any.
+- independent reviewer family/model (and any sibling-account failover route used), residual risks,
+  and the retained-artifact path, if any.
 
 If isolation, invocation observability, permissions, or a required validator is unavailable,
 report that boundary plainly and do not substitute an accuracy or completion claim.

@@ -9,11 +9,17 @@ import json
 import os
 import re
 import stat
+import sys
 import unicodedata
 from dataclasses import asdict
 from pathlib import Path
 from typing import Iterator
 from urllib.parse import unquote
+
+if __name__ == "__main__":
+    _script_dir = str(Path(__file__).resolve().parent)
+    if _script_dir not in sys.path:
+        sys.path.insert(0, _script_dir)
 
 from bundle_hygiene import _strip_inline_code  # noqa: F401
 from bundle_hygiene import check_bundle_hygiene, markdown_lines, strip_markdown_inline_code
