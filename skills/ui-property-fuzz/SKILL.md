@@ -90,13 +90,20 @@ property holding, and the command plus exit code are in the notes.
 
 ## 4. Shrink the trace
 
-Each step is a JSON object with a non-empty `action` string and optional
-`target`, `value`, `url`, and `meta`. The reference has the schema and the
-oracle patterns.
+Skip this step when Step 3 ended with no violation, or when `bombadil browser shrink`
+already produced a minimized `.bin` trace (go directly to Step 5 and report that
+outcome or `.bin` path).
 
-Replace secrets in `value` with `<REDACTED>` before a trace is pasted or
-attached to a pull request. Keep a local unredacted copy only when the oracle
-depends on the raw bytes, and leave that copy out of the report.
+Each JSON step is an object with a non-empty `action` string and optional `target`,
+`value`, `url`, and `meta`. The reference has the schema and the oracle patterns.
+
+Before pasting a trace or attaching JSON or Markdown repro artifacts to a pull request,
+redact secrets, session tokens, cookies, and private URLs across every field (`target`,
+`value`, `url`, and nested `meta`), because `shrink_trace.py` renders all step fields and
+embeds the full JSON payload in the Markdown repro. Keep any unredacted local copy out
+of shared reports. Re-run the check on the sanitized JSON copy before claiming that the
+shareable artifact still reproduces; if redaction changes replay behavior, state that
+explicitly.
 
 Validate, then shrink. Resolve `<skill-dir>` from this file and pass absolute
 paths. Timeout is seconds per candidate replay, and `--check-cmd` must be the
@@ -104,8 +111,8 @@ last shrinker option because every following token is forwarded verbatim as the
 replay argv:
 
 ```
-python3 -I <skill-dir>/scripts/shrink_trace.py --validate trace.json
-python3 -I <skill-dir>/scripts/shrink_trace.py --trace trace.json --timeout 30 --output shrunk.json --markdown repro.md --check-cmd python3 -B -I -c "<replay>" {trace}
+python3 -B -I <skill-dir>/scripts/shrink_trace.py --validate trace.json
+python3 -B -I <skill-dir>/scripts/shrink_trace.py --trace trace.json --timeout 30 --output shrunk.json --markdown repro.md --check-cmd python3 -B -I -c "<replay>" {trace}
 ```
 
 The check command is an argv list. The shrinker replaces `{trace}` with the
@@ -126,15 +133,17 @@ Exit codes:
 - `2`: the trace, the CLI, or a candidate replay was invalid or timed out
 
 Done when exit `0` leaves JSON that still fails, every one-step deletion
-passes, and the Markdown lists the remaining steps in order.
+passes, the Markdown lists the remaining steps in order, and any shareable copy
+has all fields redacted (or exit `1` confirmed no violation to hand off).
 
 ## 5. Hand off
 
 Leave these in the notes:
 
 - Property, URL or fixture entry, runner, seed, and step or time budget
-- Minimized JSON trace and Markdown repro
-- Check command and its exit code on that minimized trace
+- Minimized artifact (JSON trace and Markdown repro, Bombadil `.bin` path, or explicit zero-violation result)
+- Whether a sanitized shareable copy was replayed and still reproduces
+- Check command and its exit code on the final trace (when a failure occurred)
 - Unrun items: no browser, no Bombadil, or a timeout
 
 Stop. The next session uses `diagnosing-bugs` on that repro. `tdd` writes the
