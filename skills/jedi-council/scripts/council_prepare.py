@@ -92,7 +92,7 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
             risk_entry: dict[str, str] = {"severity": sev, "detail": require_non_empty_str(risk, "detail", r_ctx)}
             if "action_id" in risk and risk["action_id"] is not None:
                 aid = require_non_empty_str(risk, "action_id", r_ctx)
-                if action_ids and aid not in action_ids:
+                if aid not in action_ids:
                     raise CouncilInputError(f"{r_ctx}: unknown action_id '{aid}'")
                 risk_entry["action_id"] = aid
             risks.append(risk_entry)

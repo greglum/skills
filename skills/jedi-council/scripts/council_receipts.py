@@ -21,7 +21,7 @@ def optional_action_id(item: dict[str, Any], target_meta: dict[str, Any], ctx: s
         return ""
     aid = require_non_empty_str(item, "action_id", ctx)
     target_actions = target_meta.get("actions", [])
-    if target_actions and aid not in {act["id"] for act in target_actions}:
+    if aid not in {act["id"] for act in target_actions}:
         raise CouncilInputError(f"{ctx}: unknown action_id '{aid}'")
     return aid
 
@@ -163,17 +163,20 @@ def filter_candidate_entries(
     key_map: dict[str, dict[str, Any]],
 ) -> list[dict[str, str]]:
     """Filter door/fatal entries so sibling options with distinct action DAGs never poison candidates."""
-    candidate_actions = [act for c in candidate_set for act in key_map[c].get("actions", [])]
-    if not candidate_actions:
-        return [e for e in entries if e["label"] in candidate_set or e["option_id"] in candidate_options]
-
     def _matches(entry: dict[str, str]) -> bool:
         if entry["label"] in candidate_set:
             return True
         if entry["option_id"] not in candidate_options:
             return False
+        same_option = [c for c in candidate_set if key_map[c]["option_id"] == entry["option_id"]]
+        if not same_option:
+            return False
+        if any(not key_map[c].get("actions") for c in same_option):
+            return True
         foreign_meta = key_map[entry["label"]]
         foreign_actions = foreign_meta.get("actions", [])
+        if not foreign_actions:
+            return True
         aid = entry.get("action_id", "")
         if aid:
             op = entry.get("operation", "")
@@ -182,20 +185,14 @@ def filter_candidate_entries(
                 resolved = action_op_target(foreign_meta, aid)
                 op = op or resolved.get("operation", "")
                 target = target or resolved.get("target", "")
+            if not op and not target:
+                return True
             return any(
-                matching_action_ids(key_map[c].get("actions", []), op, target, foreign_actions)
-                for c in candidate_set
-                if key_map[c]["option_id"] == entry["option_id"]
+                matching_action_ids(key_map[c]["actions"], op, target, foreign_actions)
+                for c in same_option
             )
-        if not foreign_actions:
-            return True
         foreign_sig = canonical_action_signature(foreign_actions)
-        return any(
-            key_map[c]["option_id"] == entry["option_id"]
-            and key_map[c].get("actions")
-            and canonical_action_signature(key_map[c]["actions"]) == foreign_sig
-            for c in candidate_set
-        )
+        return any(canonical_action_signature(key_map[c]["actions"]) == foreign_sig for c in same_option)
 
     return [e for e in entries if _matches(e)]
 

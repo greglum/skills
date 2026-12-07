@@ -12,7 +12,9 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import council_tally as ct
+from council_actions import classify_actions
 from council_io import CouncilInputError
+from council_receipts import filter_candidate_entries
 
 
 def _prop(adv: str, prov: str, model: str, opt: str, actions: list[dict], *, door: str = "two_way", risks: list[dict] | None = None) -> dict:
@@ -259,6 +261,113 @@ class TestCouncilGateIsolation(unittest.TestCase):
         ])
         self.assertEqual(r2["verdict_status"], "RECHECK_FATAL_OBJECTION")
         self.assertEqual(r2["tier1_execute_now"], [])
+
+    def test_v1_mixed_tie_and_foreign_action_id_gates_fail_closed(self) -> None:
+        def _v1_prop(adv: str, prov: str, opt: str, risks: list[dict] | None = None) -> dict:
+            prop = _prop(adv, prov, prov[0], opt, [], risks=risks)
+            del prop["actions"]
+            return prop
+
+        tie_s1 = {
+            "schema_version": 1,
+            "question": "Mixed v1 tie handling",
+            "proposals": [
+                _v1_prop("seat-1", "anthropic", "same"),
+                _prop("seat-2", "openai", "o", "same", [_act("a1", "deploy", "site:prod")]),
+                _prop("seat-3", "google", "g", "other", [_act("b1", "edit", "app.py")]),
+                _prop("seat-4", "mistral", "m", "other2", [_act("c1", "read", "repo:a")]),
+            ],
+        }
+        tb = ct.prepare_stage2(tie_s1, seed=1)
+        t_adv = {m["advisor_id"]: lbl for lbl, m in tb["key_map"].items()}
+        l1, l2, l3, l4 = t_adv["seat-1"], t_adv["seat-2"], t_adv["seat-3"], t_adv["seat-4"]
+        tie_ballots = [
+            {"reviewer_id": "seat-1", "ranking": [l3, l2, l4, l1]},
+            {"reviewer_id": "seat-2", "ranking": [l1, l3, l4, l2]},
+            {"reviewer_id": "seat-3", "ranking": [l1, l2, l4, l3]},
+            {"reviewer_id": "seat-4", "ranking": [l3, l1, l2, l4]},
+        ]
+        fatal_tie = json.loads(json.dumps(tie_ballots))
+        fatal_tie[2]["fatal_objections"] = [{"label": l2, "action_id": "a1", "reason": "Unsafe rollout"}]
+        rf = ct.tally_stage2(tb, fatal_tie)
+        self.assertIsNone(rf["condorcet_winner"])
+        self.assertEqual(rf["tied_top_labels"], sorted([l1, l3]))
+        self.assertEqual(rf["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertFalse(rf["execute_ready_actions"])
+        self.assertTrue(rf["leading_fatal_objections"])
+        self.assertEqual(rf["tier1_execute_now"], [])
+
+        disp_tie = json.loads(json.dumps(tie_ballots))
+        disp_tie[2]["door_disputes"] = [{"label": l2, "action_id": "a1", "reason": "Irreversible rollout"}]
+        rd = ct.tally_stage2(tb, disp_tie)
+        self.assertEqual(rd["verdict_status"], "ESCALATE_ONE_WAY_DOOR")
+        self.assertFalse(rd["execute_ready_actions"])
+        self.assertTrue(rd["leading_one_way_flags"])
+        self.assertEqual(rd["tier1_execute_now"], [])
+
+        risk_s1 = json.loads(json.dumps(tie_s1))
+        risk_s1["proposals"][1]["risks"] = [{"severity": "fatal", "detail": "Drops state"}]
+        rb = ct.prepare_stage2(risk_s1, seed=1)
+        r_adv = {m["advisor_id"]: lbl for lbl, m in rb["key_map"].items()}
+        rl1, rl2, rl3, rl4 = r_adv["seat-1"], r_adv["seat-2"], r_adv["seat-3"], r_adv["seat-4"]
+        rr = ct.tally_stage2(rb, [
+            {"reviewer_id": "seat-1", "ranking": [rl3, rl2, rl4, rl1]},
+            {"reviewer_id": "seat-2", "ranking": [rl1, rl3, rl4, rl2]},
+            {"reviewer_id": "seat-3", "ranking": [rl1, rl2, rl4, rl3]},
+            {"reviewer_id": "seat-4", "ranking": [rl3, rl1, rl2, rl4]},
+        ])
+        self.assertEqual(rr["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertFalse(rr["execute_ready_actions"])
+
+        bad_risk_s1 = json.loads(json.dumps(tie_s1))
+        bad_risk_s1["proposals"][0]["risks"] = [{"severity": "fatal", "action_id": "a1", "detail": "Orphan action_id"}]
+        with self.assertRaises(CouncilInputError):
+            ct.prepare_stage2(bad_risk_s1, seed=1)
+
+        with self.assertRaises(CouncilInputError):
+            bad_f = json.loads(json.dumps(tie_ballots))
+            bad_f[2]["fatal_objections"] = [{"label": l1, "action_id": "a1", "reason": "Orphan action_id"}]
+            ct.tally_stage2(tb, bad_f)
+
+        with self.assertRaises(CouncilInputError):
+            bad_d = json.loads(json.dumps(tie_ballots))
+            bad_d[2]["door_disputes"] = [{"label": l1, "action_id": "a1", "reason": "Orphan action_id"}]
+            ct.tally_stage2(tb, bad_d)
+
+        with self.assertRaises(CouncilInputError):
+            crafted = json.loads(json.dumps(tb))
+            crafted["fatal_risks"] = [{"label": l1, "action_id": "a1", "detail": "Orphan action_id"}]
+            ct.tally_stage2(crafted, tie_ballots)
+
+        key_map = {
+            "Proposal A": {"advisor_id": "s1", "provider": "anthropic", "family": "anthropic", "model": "c", "option_id": "same", "door_type": "two_way", "actions": [_act("a1", "deploy", "site:prod")]},
+            "Proposal B": {"advisor_id": "s2", "provider": "openai", "family": "openai", "model": "o", "option_id": "same", "door_type": "two_way", "actions": []},
+            "Proposal C": {"advisor_id": "s3", "provider": "google", "family": "google", "model": "g", "option_id": "other", "door_type": "two_way", "actions": [_act("r", "read", "repo:a")]},
+        }
+        fatal_entry = {"label": "Proposal B", "option_id": "same", "action_id": "legacy_id", "reason": "Fatal defect"}
+        dispute_entry = {"label": "Proposal B", "option_id": "same", "source": "dispute", "action_id": "legacy_id", "reason": "One-way defect"}
+        self.assertEqual(len(filter_candidate_entries([fatal_entry], {"Proposal A"}, {"same"}, key_map)), 1)
+        self.assertEqual(len(filter_candidate_entries([dispute_entry], {"Proposal A"}, {"same"}, key_map)), 1)
+
+        auth = {"mode": "execute", "authorized_targets": []}
+        cf = classify_actions(
+            "Proposal A", key_map["Proposal A"], auth,
+            quorum_met=True, vote_decision_status="PROCEED_CONSENSUS",
+            leading_fatal=[fatal_entry], leading_one_way=[],
+            ambiguous_tie_blocked=False, key_map=key_map,
+        )
+        self.assertEqual(cf["verdict_status"], "RECHECK_FATAL_OBJECTION")
+        self.assertEqual(cf["tier1_execute_now"], [])
+
+        cd = classify_actions(
+            "Proposal A", key_map["Proposal A"], auth,
+            quorum_met=True, vote_decision_status="PROCEED_CONSENSUS",
+            leading_fatal=[], leading_one_way=[dispute_entry],
+            ambiguous_tie_blocked=False, key_map=key_map,
+        )
+        self.assertEqual(cd["verdict_status"], "ESCALATE_ONE_WAY_DOOR")
+        self.assertEqual(cd["tier1_execute_now"], [])
+        self.assertEqual([r["action_id"] for r in cd["tier2_require_approval"]], ["a1"])
 
 
 if __name__ == "__main__":

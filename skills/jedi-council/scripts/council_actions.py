@@ -256,14 +256,19 @@ def _collect_action_gates(
     leader_sig = canonical_action_signature(actions)
     action_ids = {act["id"] for act in actions}
 
-    def _match_foreign_action_ids(entry: dict[str, str], lbl: str, aid: str) -> list[str]:
-        op = entry.get("operation", "")
-        target = entry.get("target", "")
-        foreign_actions = key_map[lbl].get("actions") if (key_map is not None and lbl in key_map) else None
-        if (not op or not target) and key_map is not None and lbl in key_map:
-            resolved = action_op_target(key_map[lbl], aid)
-            op = op or resolved.get("operation", "")
-            target = target or resolved.get("target", "")
+    def _match_foreign_action_ids(entry: dict[str, str], lbl: str, aid: str) -> list[str] | None:
+        op, target = entry.get("operation", ""), entry.get("target", "")
+        foreign_actions = None
+        if key_map and lbl in key_map:
+            foreign_actions = key_map[lbl].get("actions", [])
+            if not foreign_actions:
+                return None
+            if not op or not target:
+                resolved = action_op_target(key_map[lbl], aid)
+                op = op or resolved.get("operation", "")
+                target = target or resolved.get("target", "")
+        if not op and not target:
+            return None
         return matching_action_ids(actions, op, target, foreign_actions=foreign_actions)
 
     def _same_plan_as_leader(lbl: str) -> bool:
@@ -279,39 +284,34 @@ def _collect_action_gates(
     unscoped_fatal = False
     scoped_fatal: dict[str, str] = {}
     for item in leading_fatal:
-        aid = item.get("action_id", "")
-        lbl = item.get("label", "")
+        aid, lbl = item.get("action_id", ""), item.get("label", "")
         msg = item.get("reason") or item.get("detail") or "fatal_objection"
         if lbl == leading_label:
             if aid in action_ids:
                 scoped_fatal.setdefault(aid, msg)
             else:
                 unscoped_fatal = True
-        elif aid:
-            for matched_id in _match_foreign_action_ids(item, lbl, aid):
-                scoped_fatal.setdefault(matched_id, msg)
-        elif _same_plan_as_leader(lbl):
-            unscoped_fatal = True
+        else:
+            matched = _match_foreign_action_ids(item, lbl, aid) if aid else None
+            if matched is not None:
+                for matched_id in matched:
+                    scoped_fatal.setdefault(matched_id, msg)
+            elif _same_plan_as_leader(lbl):
+                unscoped_fatal = True
 
     unscoped_one_way = False
     upgraded_one_way: set[str] = set()
     for flag in leading_one_way:
-        source = flag.get("source", "")
-        lbl = flag.get("label", "")
-        aid = flag.get("action_id", "")
-        if source == "dispute":
-            if lbl == leading_label:
-                if aid in action_ids:
-                    upgraded_one_way.add(aid)
-                else:
-                    unscoped_one_way = True
-            elif aid:
-                upgraded_one_way.update(_match_foreign_action_ids(flag, lbl, aid))
-            elif _same_plan_as_leader(lbl):
+        source, lbl, aid = flag.get("source", ""), flag.get("label", ""), flag.get("action_id", "")
+        if source == "dispute" and lbl == leading_label:
+            if aid in action_ids:
+                upgraded_one_way.add(aid)
+            else:
                 unscoped_one_way = True
-        elif source == "author" and lbl != leading_label:
-            if aid:
-                upgraded_one_way.update(_match_foreign_action_ids(flag, lbl, aid))
+        elif source in {"dispute", "author"} and lbl != leading_label:
+            matched = _match_foreign_action_ids(flag, lbl, aid) if aid else None
+            if matched is not None:
+                upgraded_one_way.update(matched)
             elif _same_plan_as_leader(lbl):
                 unscoped_one_way = True
 
