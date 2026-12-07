@@ -145,6 +145,33 @@ class TestIsolationAudit(unittest.TestCase):
         self.assertIn("unpinned_utc_clock", checks)
         self.assertIn("reused_workspace", checks)
         self.assertIn("shared_tmpdir", checks)
+        self.assertEqual(res["contaminated_trial_ids"], ["c1", "w1"])
+
+        shared_only = audit_isolation_manifest({
+            "trials": [
+                {
+                    "trial_id": "t-first",
+                    "task_kind": "coding",
+                    "workspace_path": "/tmp/eval/dup-ws",
+                    "tmpdir_path": "/tmp/eval/tmp-1",
+                    "blind_labels_applied": True,
+                    "future_git_history_stripped": True,
+                    "held_out_tests_tampered": False,
+                    "held_out_tests_reapplied": True,
+                },
+                {
+                    "trial_id": "t-second",
+                    "task_kind": "coding",
+                    "workspace_path": "/tmp/eval/dup-ws",
+                    "tmpdir_path": "/tmp/eval/tmp-2",
+                    "blind_labels_applied": True,
+                    "future_git_history_stripped": True,
+                    "held_out_tests_tampered": False,
+                    "held_out_tests_reapplied": True,
+                },
+            ]
+        })
+        self.assertEqual(shared_only["contaminated_trial_ids"], ["t-first", "t-second"])
 
 
 class TestBlindingAndJudgeCalibration(unittest.TestCase):
@@ -166,9 +193,11 @@ class TestBlindingAndJudgeCalibration(unittest.TestCase):
             self.assertNotIn("model-a", packets_text)
             pairs = json.loads((out_dir / "pairwise-packets.json").read_text(encoding="utf-8"))
             self.assertTrue(all("order" not in p for p in pairs))
+            self.assertTrue(all("pair_id" not in p for p in pairs))
+            self.assertTrue(all("first_case_id" not in p and "second_case_id" not in p for p in pairs))
             self.assertTrue(all(p["presentation_id"].startswith("pres-") for p in pairs))
-            self.assertEqual(pairs[0]["first_case_id"], pairs[1]["second_case_id"])
-            self.assertEqual(pairs[0]["second_case_id"], pairs[1]["first_case_id"])
+            self.assertEqual(pairs[0]["first"]["output"], pairs[1]["second"]["output"])
+            self.assertEqual(pairs[0]["second"]["output"], pairs[1]["first"]["output"])
 
             unmatched = trials + [{"trial_id": "b2", "task_id": "t2", "arm": "baseline", "replicate": 1, "output": "only"}]
             with self.assertRaises(ValueError):
@@ -310,6 +339,19 @@ class TestPassAtKAndFeatureMap(unittest.TestCase):
             + [{"capability": "cap-a", "lane": "capability", "status": "fail"}],
         )
         self.assertEqual(raw_only["graduation_candidates"], [])
+
+        with self.assertRaises(ValueError):
+            build_feature_map(
+                [{"capability": "core", "lane": "regression", "status": "pass"}],
+                [{"capability": "core", "lane": "capability", "status": "pass"}],
+            )
+
+        with_tokens = build_feature_map(
+            [{"capability": "tok-cap", "lane": "capability", "status": "pass", "latency_s": 1.0, "tokens": 500}],
+            [{"capability": "tok-cap", "lane": "capability", "status": "pass", "latency_s": 1.0, "tokens": 600}],
+        )
+        self.assertEqual(with_tokens["slices"][0]["baseline"]["mean_tokens"], 500.0)
+        self.assertEqual(with_tokens["slices"][0]["candidate"]["p95_s"], 1.0)
 
     def test_cli_exits_0_1_and_2_with_json_error_on_dir_output_or_nan(self) -> None:
         with tempfile.TemporaryDirectory() as td:

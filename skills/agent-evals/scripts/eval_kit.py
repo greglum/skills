@@ -160,16 +160,22 @@ def audit_isolation_manifest(data: Any) -> dict[str, Any]:
         ws = t.get("workspace_path")
         if is_text(ws):
             if ws in seen_workspaces:
-                flag("reused_workspace", f"workspace reused across {seen_workspaces[ws]} and {tid}")
-            seen_workspaces[ws] = tid
+                first_tid = seen_workspaces[ws]
+                contaminated_ids.add(first_tid)
+                flag("reused_workspace", f"workspace reused across {first_tid} and {tid}")
+            else:
+                seen_workspaces[ws] = tid
         else:
             flag("missing_workspace_path", "trial did not record isolated workspace_path")
 
         tmp = t.get("tmpdir_path")
         if is_text(tmp):
             if tmp in seen_tmpdirs:
-                flag("shared_tmpdir", f"tmpdir reused across {seen_tmpdirs[tmp]} and {tid}")
-            seen_tmpdirs[tmp] = tid
+                first_tid = seen_tmpdirs[tmp]
+                contaminated_ids.add(first_tid)
+                flag("shared_tmpdir", f"tmpdir reused across {first_tid} and {tid}")
+            else:
+                seen_tmpdirs[tmp] = tid
         else:
             flag("missing_tmpdir_path", "trial did not record isolated per-trial tmpdir_path")
 

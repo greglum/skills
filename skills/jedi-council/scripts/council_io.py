@@ -22,7 +22,6 @@ PROVIDER_ALIASES: dict[str, str] = {
     "antigravity": "google",
     "xai": "xai",
     "grok": "xai",
-    "cursor": "xai",
     "meta": "meta",
     "llama": "meta",
     "deepseek": "deepseek",

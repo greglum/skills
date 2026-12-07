@@ -73,6 +73,7 @@ def blind_trials_packets(
 
     pairwise_packets: list[dict[str, Any]] = []
     sealed_pairs: dict[str, dict[str, Any]] = {}
+    packet_by_case = {p["case_id"]: p for p in packets}
     if pairwise_arms is not None:
         arm_a, arm_b = pairwise_arms
         require(is_text(arm_a) and is_text(arm_b) and arm_a != arm_b, "pairwise_arms must be two distinct non-empty arm names")
@@ -92,8 +93,22 @@ def blind_trials_packets(
             if rng.random() < 0.5:
                 orders.reverse()
             for order_tag, first_id, second_id in orders:
+                first_pkt = packet_by_case[first_id]
+                second_pkt = packet_by_case[second_id]
                 pres_entries.append((
-                    {"pair_id": pid, "task_id": task_id, "first_case_id": first_id, "second_case_id": second_id},
+                    {
+                        "task_id": task_id,
+                        "first": {
+                            "output": first_pkt["output"],
+                            "diff": first_pkt["diff"],
+                            "artifact_summary": first_pkt["artifact_summary"],
+                        },
+                        "second": {
+                            "output": second_pkt["output"],
+                            "diff": second_pkt["diff"],
+                            "artifact_summary": second_pkt["artifact_summary"],
+                        },
+                    },
                     {"pair_id": pid, "task_id": task_id, "replicate": rep, "order": order_tag, "first_case_id": first_id, "second_case_id": second_id},
                 ))
         rng.shuffle(pres_entries)
@@ -115,15 +130,19 @@ def blind_trials_packets(
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     verify_no_symlink_ancestors(out_dir)
     stage_dir = Path(tempfile.mkdtemp(prefix=".blind-stage-", dir=str(out_dir.parent)))
+    written_key: Path | None = None
     try:
         os.chmod(stage_dir, 0o700)
         write_json_regular(stage_dir / "packets.json", packets, exclusive=True)
         if pairwise_arms is not None:
             write_json_regular(stage_dir / "pairwise-packets.json", pairwise_packets, exclusive=True)
-        write_json_regular(key_out, key_payload, mode=0o600, exclusive=True)
+        written_key = write_json_regular(key_out, key_payload, mode=0o600, exclusive=True)
         os.replace(stage_dir, out_dir)
         stage_dir = None
+        written_key = None
     finally:
+        if written_key is not None:
+            written_key.unlink(missing_ok=True)
         if stage_dir is not None and stage_dir.exists():
             shutil.rmtree(stage_dir, ignore_errors=True)
 

@@ -246,6 +246,7 @@ class TestCouncilTally(unittest.TestCase):
         self.assertEqual(no_votes["verdict_status"], "INSUFFICIENT_QUORUM")
         self.assertFalse(no_votes["standing_approval_execute"])
         self.assertEqual(no_votes["ballots_counted"], 0)
+        self.assertEqual(ct.normalize_provider_family("cursor"), "cursor")
 
     def test_cli_rejects_nan_out_of_range_rubric_and_tampered_bundle_with_exit_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

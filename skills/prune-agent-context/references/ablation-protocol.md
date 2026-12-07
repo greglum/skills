@@ -143,8 +143,7 @@ self-preference bias) or fresh isolated judge session** ONLY:
 3. Instructions to grade each `case_id` independently on diffs and built artifact
    summaries alone, citing verbatim diff or artifact evidence (and flagging missing
    evidence explicitly rather than guessing), without guessing which condition
-   produced it. For close pairwise comparisons, grade both `(A, B)` and `(B, A)`
-   orders to detect position bias. Emit strict JSON matching:
+   produced it. Emit strict JSON with exactly one object per `case_id` matching:
 
 ```json
 [

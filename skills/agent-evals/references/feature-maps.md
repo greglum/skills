@@ -51,6 +51,6 @@ python3 -B <skill-dir>/scripts/eval_kit.py feature-map \
   --markdown --gate
 ```
 
-- Exit `0`: no slice regression, latency spike, or cost spike exceeded the thresholds.
-- Exit `1` (with `--gate`): one or more alerts fired (`SILENT_REGRESSION`, `SLICE_REGRESSION`, `LATENCY_SPIKE`, or `COST_SPIKE`). Inspect the flagged slices before merging or promoting a model/harness change.
+- Exit `0`: no slice regression, latency/cost spike, missing/ungraded slice, or incomplete regression trial exceeded the thresholds.
+- Exit `1` (with `--gate`): one or more alerts fired (`SILENT_REGRESSION`, `SLICE_REGRESSION`, `LATENCY_SPIKE`, `COST_SPIKE`, `INCOMPLETE_REGRESSION_TRIALS`, `MISSING_CANDIDATE_SLICE`, `MISSING_BASELINE_SLICE`, or `UNGRADED_SLICE`). Inspect the flagged slices before merging or promoting a model/harness change.
 - Exit `2`: schema or CLI error (fix malformed inputs rather than ignoring the gate).

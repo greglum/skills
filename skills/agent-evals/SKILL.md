@@ -119,7 +119,7 @@ python3 -B <skill-dir>/scripts/eval_kit.py feature-map \
 
 - **Regression lane (near-100% CI gate):** block release if any core slice drops by more than the agreed bar (default `>2%`) or if p50 latency or mean cost spikes (`>20%`), even when overall accuracy rises.
 - **Capability lane (hard 40-70% tasks):** track frontier progress separately without letting low capability scores desensitize regression alerts.
-- **Saturation graduation:** when a `capability` slice reaches `>=95%` consistently, graduate those tasks into the CI `regression` lane and promote fresh production failures into harder `capability` slices.
+- **Saturation graduation:** when a `capability` slice reaches `pass^k >= 95%` (at `--consistency-k`, default `3`), graduate those tasks into the CI `regression` lane and promote fresh production failures into harder `capability` slices.
 
 **Done when:** the feature map accounts for every slice, lane, alert, harness error, and graduation candidate with exact command and exit-code receipts.
 

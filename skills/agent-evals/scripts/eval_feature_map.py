@@ -72,7 +72,17 @@ def build_feature_map(
 
     def summarize(b: dict[str, Any] | None) -> dict[str, Any]:
         if b is None:
-            return {"graded": 0, "pass_rate": None, "pass_pow_k": None, "p50_s": None, "mean_cost": None, "errors": 0, "unknown": 0}
+            return {
+                "graded": 0,
+                "pass_rate": None,
+                "pass_pow_k": None,
+                "p50_s": None,
+                "p95_s": None,
+                "mean_cost": None,
+                "mean_tokens": None,
+                "errors": 0,
+                "unknown": 0,
+            }
         graded = b["pass"] + b["fail"]
         rate = round(b["pass"] / graded, 6) if graded > 0 else None
         return {
@@ -80,7 +90,9 @@ def build_feature_map(
             "pass_rate": rate,
             "pass_pow_k": round(rate ** consistency_k, 6) if rate is not None else None,
             "p50_s": percentile(b["lat"], 50),
+            "p95_s": percentile(b["lat"], 95),
             "mean_cost": round(sum(b["cost"]) / len(b["cost"]), 6) if b["cost"] else None,
+            "mean_tokens": round(sum(b["tok"]) / len(b["tok"]), 2) if b["tok"] else None,
             "errors": b["harness_error"],
             "unknown": b["unknown"],
         }
@@ -100,6 +112,11 @@ def build_feature_map(
     for cap in sorted(set(base_map) | set(cand_map)):
         b_raw = base_map.get(cap)
         c_raw = cand_map.get(cap)
+        if b_raw is not None and c_raw is not None:
+            require(
+                b_raw["lane"] == c_raw["lane"],
+                f"capability {cap!r} lane mismatch between baseline ({b_raw['lane']!r}) and candidate ({c_raw['lane']!r})",
+            )
         lane = (c_raw or b_raw)["lane"]
         bs = summarize(b_raw)
         cs = summarize(c_raw)

@@ -40,7 +40,6 @@ class TestUnblindEndToEndAndPlantedDefects(unittest.TestCase):
 
             packets = json.loads((blinded_dir / "packets.json").read_text(encoding="utf-8"))
             pw_packets = json.loads((blinded_dir / "pairwise-packets.json").read_text(encoding="utf-8"))
-            case_by_id = {p["case_id"]: p for p in packets}
 
             case_verdicts = {
                 "packets_sha256": packets_sha,
@@ -52,7 +51,7 @@ class TestUnblindEndToEndAndPlantedDefects(unittest.TestCase):
                 "verdicts": [
                     {
                         "presentation_id": pw["presentation_id"],
-                        "winner": "first" if case_by_id[pw["first_case_id"]]["output"].startswith("cand") else "second",
+                        "winner": "first" if pw["first"]["output"].startswith("cand") else "second",
                     }
                     for pw in pw_packets
                 ],
