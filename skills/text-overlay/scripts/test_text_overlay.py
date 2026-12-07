@@ -38,13 +38,16 @@ def _probe_live_browser() -> tuple[str | None, str]:
         return None, str(exc)
     if not browser:
         return None, "no Playwright chrome-headless-shell or Chromium found"
-    proc = subprocess.run(
-        [browser, "--headless=new", "--disable-gpu", "--dump-dom", "about:blank"],
-        capture_output=True,
-        text=True,
-        timeout=15,
-        check=False,
-    )
+    try:
+        proc = subprocess.run(
+            [browser, "--headless=new", "--disable-gpu", "--dump-dom", "about:blank"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return None, f"headless Chromium probe failed ({exc.__class__.__name__})"
     if proc.returncode != 0:
         return None, f"headless Chromium blocked (exit {proc.returncode})"
     return browser, ""

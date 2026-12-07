@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import stat
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+_OPTION_SEP_RE = re.compile(r"[\s_.\-\u2014]+")
+_PROVIDER_TOKEN_RE = re.compile(r"[^a-z0-9]+")
 
 PROVIDER_ALIASES: dict[str, str] = {
     "anthropic": "anthropic",
@@ -31,6 +35,45 @@ PROVIDER_ALIASES: dict[str, str] = {
     "cohere": "cohere",
 }
 
+CANONICAL_FAMILIES = frozenset(PROVIDER_ALIASES.values())
+
+MULTI_VENDOR_HOST_TOKENS = frozenset({
+    "antigravity",
+    "azure",
+    "bedrock",
+    "copilot",
+    "cursor",
+    "fireworks",
+    "groq",
+    "litellm",
+    "local",
+    "ollama",
+    "openrouter",
+    "together",
+    "vertex",
+})
+
+MODEL_FAMILY_EXACT_HINTS: dict[str, str] = {
+    "o1": "openai",
+    "o3": "openai",
+    "o4": "openai",
+}
+
+MODEL_FAMILY_PREFIX_HINTS: tuple[tuple[str, str], ...] = (
+    ("claude", "anthropic"),
+    ("gpt", "openai"),
+    ("codex", "openai"),
+    ("gemini", "google"),
+    ("grok", "xai"),
+    ("llama", "meta"),
+    ("deepseek", "deepseek"),
+    ("qwen", "qwen"),
+    ("mistral", "mistral"),
+    ("mixtral", "mistral"),
+    ("cohere", "cohere"),
+    ("command", "cohere"),
+)
+
 
 class CouncilInputError(ValueError):
     """Raised when input files or JSON payloads violate the council contract."""
@@ -41,8 +84,48 @@ def normalize_provider_family(raw_provider: str) -> str:
     cleaned = raw_provider.strip().lower()
     if cleaned in PROVIDER_ALIASES:
         return PROVIDER_ALIASES[cleaned]
-    prefix = cleaned.split("-", 1)[0].split("_", 1)[0]
-    return PROVIDER_ALIASES.get(prefix, cleaned)
+    for token in _PROVIDER_TOKEN_RE.split(cleaned):
+        if token in PROVIDER_ALIASES:
+            return PROVIDER_ALIASES[token]
+    return cleaned
+
+
+def resolve_model_family(raw_provider: str, raw_model: str = "") -> str:
+    """Resolve canonical model family, inspecting model hints for multi-vendor hosts and proxies."""
+    prov_tokens = [tok for tok in _PROVIDER_TOKEN_RE.split(raw_provider.strip().lower()) if tok]
+    prov_fam = normalize_provider_family(raw_provider)
+    is_multi_vendor_host = any(tok in MULTI_VENDOR_HOST_TOKENS for tok in prov_tokens)
+    if is_multi_vendor_host or prov_fam not in CANONICAL_FAMILIES:
+        for token in _PROVIDER_TOKEN_RE.split(raw_model.strip().lower()):
+            if not token:
+                continue
+            if token in MODEL_FAMILY_EXACT_HINTS:
+                return MODEL_FAMILY_EXACT_HINTS[token]
+            for prefix, family in MODEL_FAMILY_PREFIX_HINTS:
+                if token.startswith(prefix):
+                    return family
+    return prov_fam
+
+
+def normalize_option_id(raw_option: str) -> str:
+    """Normalize an option slug across case, whitespace, dot, underscore, hyphen, and dash variants."""
+    cleaned = raw_option.strip().casefold()
+    if not cleaned:
+        raise CouncilInputError("option_id must be a non-empty string")
+    collapsed = _OPTION_SEP_RE.sub("-", cleaned).strip("-")
+    if not collapsed:
+        raise CouncilInputError(f"option_id '{raw_option}' must contain identifier characters")
+    return collapsed
+
+
+def serialize_json_safe(payload: Any) -> str:
+    """Serialize strict JSON with angle brackets escaped to prevent prompt delimiter breakout."""
+    return (
+        json.dumps(payload, indent=2, allow_nan=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        + "\n"
+    )
 
 
 def _unique_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:

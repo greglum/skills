@@ -2,14 +2,14 @@
 name: harden-skill
 description: >-
   Audit, revise, and evidence-test one existing Agent Skill or the declared portfolio
-  across Codex, Claude Code, Antigravity, GitHub Copilot, and compatible clients. Invoke explicitly
-  with $harden-skill or /harden-skill (PATH or portfolio). Do not use to create a new skill
-  from scratch, research outside sources for the catalog (use skill-research), capture style
-  or project taste updates (learn-taste), build general agent/coding-harness eval suites
-  (agent-evals), run generic eval loops (loop-engineering), or audit repo-wide context/docs
+  across Codex, Claude Code, Antigravity, GitHub Copilot, and compatible clients, with
+  bounded external peer gap research. Invoke explicitly with $harden-skill or
+  /harden-skill (PATH or portfolio). Not for creating new skills from scratch, catalog
+  sweeps or URL intake (skill-research), taste updates (learn-taste), harness evals
+  (agent-evals), generic loops (loop-engineering), or repo context audits
   (retro-agent-context).
 disable-model-invocation: true
-compatibility: Bundled inspection and candidate-apply tools require Python 3.10+ and its standard library. Behavioral comparison needs independent native agents or fresh harness sessions with authorized data and tools. Without isolation or observable invocation, retain the live target and report the missing evidence.
+compatibility: Bundled inspection and candidate-apply tools require Python 3.10+ and its standard library. Behavioral comparison needs independent native agents or fresh harness sessions with authorized data and tools. Optional external competitive gap research uses public web or repository search when available and degrades cleanly if offline or skipped. Without isolation or observable invocation, retain the live target and report the missing evidence.
 ---
 
 # Harden skill
@@ -39,6 +39,8 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
   [`references/evaluation.md`](references/evaluation.md), not the adaptive default.
 - `keep eval artifacts`: persist the evaluation workspace at a user-visible path;
   otherwise use the operating system's temporary directory and leave no repo artifacts.
+- `skip web research` (or `offline`): omit the external competitive gap check in Step 3
+  and record it as explicitly skipped.
 
 ## Workflow
 
@@ -65,6 +67,9 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
 
 3. **Audit with evidence.** Read [`references/rubric.md`](references/rubric.md) in full.
    Score every dimension against cited files, lines, validator output, or observed runs.
+   Unless `skip web research` / `offline` is set, run the bounded external peer gap check
+   in [`references/external-gap-check.md`](references/external-gap-check.md) (or record
+   `unavailable` if search is blocked).
    Check adjacent skill descriptions for trigger conflicts by ranking neighboring descriptions
    by shared lexical vocabulary to focus probes (overlap alone does not prove collision).
    Separate structural errors,
@@ -116,14 +121,16 @@ Default to **apply and verify**. Honor these modifiers wherever they appear:
 ## Completion contract
 
 An `audit only` run finishes after the evidence audit when it reports the canonical target,
-wrappers, profiles, rules, dirty state, validator output, rubric scores, findings, trigger
+wrappers, profiles, rules, dirty state, validator output, rubric scores, external gap check
+findings (adopted, already covered, rejected, or `skipped`/`unavailable` reason), trigger
 evidence or observability limit, and unchanged before/after hashes. It does not require a
 candidate, comparison run, or applied files.
 
 An apply run finishes only when the report states:
 
 - canonical target, wrappers, harness profiles, repo rules, dirty state, and snapshot path;
-- before/after rubric evidence and every material change;
+- before/after rubric evidence, external gap check disposition (peers inspected, adopted and
+  rejected patterns, or `skipped`/`unavailable` reason), and every material change;
 - baseline-versus-candidate cases, assertions, results, and any human-review need;
 - trigger evidence, or an explicit `not applicable` / `not observable` limitation;
 - Decision Receipt (for settled forks) and Execution Receipt with a disposition for every

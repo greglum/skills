@@ -42,7 +42,7 @@ when the total is high.
 |---|---|
 | Structure and metadata | `SKILL.md` parses; name matches the directory; description is non-empty and within client limits; links and bundled files resolve; local validators pass. |
 | Trigger precision and conflicts | Description states user intent and scope boundaries, distinguishes nearby skills, and is tested through observable invocation when implicit triggering applies. Explicit-only metadata agrees across clients. |
-| Unique value | Instructions add domain knowledge, a repeatable process, or deterministic tooling beyond normal agent behavior. The skill does not merely restate generic competence. |
+| Unique value | Instructions add domain knowledge, a repeatable process, or deterministic tooling beyond normal agent behavior. When public peer gap research runs, it confirms the skill preserves its edge without missing proven safeguards; when skipped or unavailable, score from local evidence without penalty. |
 | Token economy | Operational instructions dominate; commentary, repeated concepts, generic education, and stale examples are absent. Frontmatter stays useful if client context budgets truncate descriptions. |
 | Procedural completeness | Inputs, decision points, side effects, split-door authority boundaries (executing Tier 1 and user-authorized named Tier 2 work while isolating unapproved One-Way Doors), error paths, and output expectations cover the real workflow. Explicit-only skills carry a top-of-body Invocation Guard for harnesses without metadata suppression. |
 | Completion criteria | Every critical phase ends in a checkable condition. Execution skills require evidence of actual state changes (Execution Receipt alongside any Decision Receipt), commands, exit codes, and explicit `PASS \| FAIL \| UNAVAILABLE \| NOT RUN` separation; audit-only paths prove no files changed. |
@@ -163,10 +163,15 @@ promising explicit-only behavior on Antigravity.
   account-verification prompt instead of failing over to an authorized sibling account with receipts.
 - **Isolated-mode CLI crash (`-I`):** a documented `scripts/<entry>.py` fails outside the repo or
   under `python3 -B -I` because sibling imports lack a guarded `__main__` `sys.path` entry.
+- **Internal-only blind spot:** auditing a skill solely against its own prose and tests without
+  checking public peer skills and real-world simplification postmortems misses recurring trust,
+  staleness, fallback-honesty, and ceremony-bloat defects.
 
 ## Audit output
 
 Report a table with dimension, before score, candidate score, evidence, and disposition.
-Follow it with blockers, material improvements, optional improvements, and explicit
-non-findings where a suspected concern was checked but unsupported. Cite file paths and
-line numbers or attach validator/run evidence for every blocker and material change.
+Follow it with blockers, material improvements, optional improvements, external gap check
+results (peers inspected, `adopt`/`already covered`/`reject` dispositions, or explicit
+`skipped`/`unavailable` boundary), and explicit non-findings where a suspected concern was
+checked but unsupported. Cite file paths and line numbers or attach validator/run evidence
+for every blocker and material change.

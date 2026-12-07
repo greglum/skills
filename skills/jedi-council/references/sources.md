@@ -1,6 +1,6 @@
 # Research sources and provenance
 
-Reviewed December 6, 2026. This bundle is original prose and deterministic Python tooling synthesized from empirical multi-agent deliberation research and production coding-agent council patterns. No upstream source code or text is copied verbatim.
+Reviewed December 7, 2026. This bundle is original prose and deterministic Python tooling synthesized from empirical multi-agent deliberation research and production coding-agent council patterns. No upstream source code or text is copied verbatim.
 
 ## Primary sources
 
@@ -13,13 +13,13 @@ Reviewed December 6, 2026. This bundle is original prose and deterministic Pytho
 7. **Okawa et al., "Emergence of Biased Consensus in Multi-Agent LLM Debates" (`arXiv:2608.02827`, ICML 2026):** Modeled phase transitions into collective bias in homogeneous panels and showed cross-family heterogeneity suppresses groupthink lock-in.
 8. **"What Does Multi-Agent Debate Actually Change?" (`arXiv:2609.08016`, September 2026):** Found that verbal disagreement tone varies with prompting while core selected options remain unchanged in over 90% of multi-turn comparisons, motivating single-round capped peer review.
 9. **Anthropic Engineering, "Building Effective Agents" (December 2024) and "Multi-Agent Research System" (2025):** Documented orchestrator-worker, voting, and evaluator-optimizer patterns alongside the `4x` to `15x` token overhead of multi-agent loops, motivating Tier 0 intelligent triage.
-10. **Production agentic governance and coding-council implementations (2025 to 2026):** Two-Way vs. One-Way Door autonomy tiering, single-threaded parent writes with read-only advisors, Condorcet plus Borda social-choice aggregation, and CLI/MCP coding council patterns (`agents-council`, `llm-council` MCP adapters).
+10. **Production agentic governance and coding-council implementations (2025 to 2026):** Two-Way vs. One-Way Door autonomy tiering, single-threaded parent writes with read-only advisors, Condorcet plus Borda social-choice aggregation, CLI/MCP coding council patterns (`agents-council`, `llm-council` adapters), and comparative hardening lessons observed across public council skills (`boshu2/agentops` subject-digest staleness, echo-consensus weighting, and `caller_challenge` protection; `microsoft/vscode-team-kit` preliminary-orientation briefs; `affaan-m/ecc` untrusted-block prompt-injection boundaries; `t3dotgg/tstack` anti-scope-creep discipline; `isaac-scarrott/dev-files` ceremony-bloat postmortem and sole-owner specialist findings).
 
 ## Local departures
 
 - **Deterministic split-door tallying (`scripts/council_tally.py`, `scripts/council_actions.py`):** Replaces ad-hoc LLM vote counting with pure-stdlib per-reviewer order rotation, self/family-vote exclusion with strict eligible quorum, Stage 1 fatal-risk carryover, Condorcet pairwise dominance and cycle detection, Borda count, and action-level Tier 1 / authorized Tier 2 / unapproved One-Way-Door disposition.
 - **Execution-first standing approval with scoped safety doors:** Executes ready Tier 1 actions and exact parent-verified Tier 2 user grants immediately (`PROCEED_PARTIAL`, `PROCEED_AUTHORIZED_TARGETS`) with a mandatory Execution Receipt, while isolating unapproved One-Way Doors (`tier2_require_approval`) behind one Decision Packet.
-- **Harness neutrality:** Works across T3 Code (`delegate_task`), native swarms/subagents, multi-CLI setups, and sequential single-model fallback with explicit heterogeneity disclosure.
+- **Harness neutrality:** Works across T3 Code (`delegate_task`), native swarms/subagents, multi-CLI setups, and fresh isolated single-family fallback with `echo_consensus_warning` and explicit heterogeneity disclosure.
 
 ## Recheck trigger
 
