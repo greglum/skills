@@ -329,6 +329,7 @@ def classify_actions(
     leading_one_way: list[dict[str, str]],
     ambiguous_tie_blocked: bool,
     key_map: dict[str, dict[str, Any]] | None = None,
+    echo_consensus_warning: bool = False,
 ) -> dict[str, Any]:
     """Classify each action of the selected proposal into disjoint execution or escalation buckets."""
     actions = topological_action_order(leading_meta["actions"], f"bundle.key_map['{leading_label}']")
@@ -424,19 +425,22 @@ def classify_actions(
         standing_approval = False
     elif ready_count > 0 and (tier2_require_approval or blocked):
         verdict_status = "PROCEED_PARTIAL"
-        door_tier = "Mixed (Execute Ready Actions, Escalate Unapproved Tier 2)"
+        echo_suffix = "; Single-Family Echo; Chairman Verification Required" if echo_consensus_warning else ""
+        door_tier = f"Mixed (Execute Ready Actions, Escalate Unapproved Tier 2{echo_suffix})"
         standing_approval = False
     elif ready_count > 0 and tier2_authorized_execute_now:
         verdict_status = "PROCEED_AUTHORIZED_TARGETS"
-        door_tier = "Tier 2 Authorized (Execute Named Targets)"
+        echo_suffix = "; Single-Family Echo; Chairman Verification Required" if echo_consensus_warning else ""
+        door_tier = f"Tier 2 Authorized (Execute Named Targets{echo_suffix})"
         standing_approval = False
     elif ready_count > 0:
         verdict_status = vote_decision_status
-        door_tier = (
-            "Tier 1 (Two-Way Door, Chairman Tiebreak)"
-            if vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK"
-            else "Tier 1 (Two-Way Door, Standing Approval)"
-        )
+        if vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and echo_consensus_warning:
+            door_tier = "Tier 1 (Two-Way Door, Single-Family Echo; Chairman Verification Required)"
+        elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK":
+            door_tier = "Tier 1 (Two-Way Door, Chairman Tiebreak)"
+        else:
+            door_tier = "Tier 1 (Two-Way Door, Standing Approval)"
         standing_approval = True
     elif any(row["status"] == "recheck_fatal_objection" for row in blocked):
         verdict_status = "RECHECK_FATAL_OBJECTION"

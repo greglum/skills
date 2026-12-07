@@ -11,7 +11,12 @@ from council_actions import (
     matching_action_ids,
     validate_actions,
 )
-from council_io import CouncilInputError, normalize_provider_family, require_non_empty_str
+from council_io import (
+    CouncilInputError,
+    normalize_option_id,
+    require_non_empty_str,
+    resolve_model_family,
+)
 from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
 
 
@@ -44,17 +49,31 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             raise CouncilInputError(f"Bundle key_map['{lbl}'] must be an object")
         ctx = f"bundle.key_map['{lbl}']"
         provider = require_non_empty_str(meta, "provider", ctx)
-        family = str(meta.get("family") or normalize_provider_family(provider)).strip().lower()
+        model = require_non_empty_str(meta, "model", ctx)
+        expected_family = resolve_model_family(provider, model)
+        if "family" in meta and meta["family"] is not None:
+            raw_fam = require_non_empty_str(meta, "family", ctx).lower()
+            if raw_fam != expected_family:
+                raise CouncilInputError(
+                    f"{ctx}: tampered family '{raw_fam}' does not match '{expected_family}' for {provider}/{model}"
+                )
         door = require_non_empty_str(meta, "door_type", ctx).lower()
         if door not in VALID_DOORS:
             raise CouncilInputError(f"{ctx}: invalid door_type '{door}'")
         actions = validate_actions(meta.get("actions"), door, ctx, required=(raw_version == 2))
+        option_id = normalize_option_id(require_non_empty_str(meta, "option_id", ctx))
+        raw_option_id = (
+            normalize_option_id(require_non_empty_str(meta, "raw_option_id", ctx))
+            if "raw_option_id" in meta and meta["raw_option_id"] is not None
+            else option_id
+        )
         validated[lbl] = {
             "advisor_id": require_non_empty_str(meta, "advisor_id", ctx),
             "provider": provider,
-            "family": family,
-            "model": require_non_empty_str(meta, "model", ctx),
-            "option_id": require_non_empty_str(meta, "option_id", ctx).lower(),
+            "family": expected_family,
+            "model": model,
+            "raw_option_id": raw_option_id,
+            "option_id": option_id,
             "door_type": door,
             "actions": actions,
         }
@@ -74,7 +93,7 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
         for lbl, meta in validated.items():
             anon = anon_by_lbl[lbl]
-            anon_option = require_non_empty_str(anon, "option_id", f"bundle.anonymized_proposals['{lbl}']").lower()
+            anon_option = normalize_option_id(require_non_empty_str(anon, "option_id", f"bundle.anonymized_proposals['{lbl}']"))
             if anon_option != meta["option_id"]:
                 raise CouncilInputError(f"Bundle option_id mismatch for '{lbl}' between key_map and anonymized_proposals")
             anon_door = require_non_empty_str(anon, "door_type", f"bundle.anonymized_proposals['{lbl}']").lower()
@@ -233,19 +252,29 @@ def format_action_disposition_markdown(result: dict[str, Any]) -> list[str]:
 
 def format_markdown_receipt(result: dict[str, Any]) -> str:
     """Render a compact, plain-punctuation Markdown Decision Receipt."""
+    echo_note = " (single-family echo; independent Chairman verification required)" if result.get("echo_consensus_warning") else ""
     lines = [
         "## Council Decision Receipt",
         "",
         f"- **Question:** {result.get('question') or 'Unspecified'}",
         f"- **Verdict:** `{result['verdict_status']}` ({result['door_tier']})",
         f"- **Leading option:** `{result['leading_option_id']}` ({result['leading_label']})",
-        f"- **Panel heterogeneity:** `{result['heterogeneity']}` ({', '.join(result.get('distinct_families', [])) or 'none'})",
+        f"- **Panel heterogeneity:** `{result['heterogeneity']}` ({', '.join(result.get('distinct_families', [])) or 'none'}){echo_note}",
         f"- **Quorum and mode:** `{result['ballots_counted']}/{result['panel_size']}` ballots (`{result['scoring_mode']}`)",
         f"- **Condorcet winner:** `{result['condorcet_winner'] or 'none'}` (cycle: `{result['condorcet_cycle']}`)",
+    ]
+    if result.get("subject_digest"):
+        digest_state = "verified" if result.get("subject_digest_verified") else "unverified"
+        lines.append(f"- **Subject digest:** `{result['subject_digest']}` ({digest_state})")
+    applied_aliases = result.get("applied_option_aliases")
+    if isinstance(applied_aliases, dict) and applied_aliases:
+        pairs = ", ".join(f"`{k}` -> `{v}`" for k, v in sorted(applied_aliases.items()))
+        lines.append(f"- **Option aliases applied:** {pairs}")
+    lines.extend([
         "",
         "| Label | Option | Advisor (Family / Model) | Borda | Raw | Self Bias | Rubric |",
         "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
+    ])
     for row in result["standings"]:
         mean = row["rubric_average"].get("overall_mean", "-")
         bias = "-" if row["self_bias_delta"] is None else f"{row['self_bias_delta']:+.3f}"

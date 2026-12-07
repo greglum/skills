@@ -19,6 +19,7 @@ from council_io import (
     normalize_provider_family,
     read_json_safe,
     require_non_empty_str,
+    serialize_json_safe,
     write_text_atomic,
 )
 from council_prepare import prepare_stage2
@@ -45,9 +46,42 @@ def tally_stage2(
     exclude_same_family: bool = False,
     allow_external_reviewers: bool = False,
     authority: dict[str, Any] | None = None,
+    expected_subject_digest: str | None = None,
 ) -> dict[str, Any]:
     """Aggregate Stage 2 ballots via self-excluded Condorcet and Borda scoring with quorum and door gates."""
     key_map, schema_version = validate_bundle_key_map(bundle)
+    raw_digest = bundle.get("subject_digest")
+    if raw_digest is not None and not isinstance(raw_digest, str):
+        raise CouncilInputError("Bundle 'subject_digest' must be a string when present")
+    bundle_digest = raw_digest.strip() if isinstance(raw_digest, str) else ""
+    if expected_subject_digest is not None:
+        if not isinstance(expected_subject_digest, str) or not expected_subject_digest.strip():
+            raise CouncilInputError("expected_subject_digest must be a non-empty string when provided")
+        expected_clean = expected_subject_digest.strip()
+        if not bundle_digest:
+            raise CouncilInputError(
+                f"Bundle is missing 'subject_digest' (expected '{expected_clean}'); rerun Stage 1 on the current revision"
+            )
+        if bundle_digest != expected_clean:
+            raise CouncilInputError(
+                f"Subject digest mismatch: bundle='{bundle_digest}', expected='{expected_clean}'; rerun Stage 1 on the current revision"
+            )
+    derived_aliases = {
+        meta["raw_option_id"]: meta["option_id"]
+        for meta in key_map.values()
+        if meta.get("raw_option_id") and meta["raw_option_id"] != meta["option_id"]
+    }
+    raw_aliases = bundle.get("applied_option_aliases")
+    if raw_aliases is not None:
+        if not isinstance(raw_aliases, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) for k, v in raw_aliases.items()
+        ):
+            raise CouncilInputError("Bundle 'applied_option_aliases' must be an object of string mappings when present")
+        if raw_aliases != derived_aliases:
+            raise CouncilInputError("Bundle 'applied_option_aliases' does not match key_map raw_option_id mappings")
+        applied_option_aliases = dict(raw_aliases)
+    else:
+        applied_option_aliases = derived_aliases
     authority_cfg = validate_authority(authority)
     labels = sorted(key_map.keys())
     label_set = set(labels)
@@ -234,8 +268,18 @@ def tally_stage2(
     leading_fatal = filter_candidate_entries(all_fatal, candidate_set, candidate_options, key_map)
     quorum_met = len(validated_ballots) >= panel_size and active_ballots >= panel_size
 
+    distinct_families = sorted({meta["family"] for meta in key_map.values()})
+    heterogeneity = (
+        "full_cross_family" if len(distinct_families) >= 3
+        else "partial_cross_family" if len(distinct_families) == 2
+        else "degraded_single_family"
+    )
+    echo_consensus_warning = heterogeneity == "degraded_single_family"
+
     if not quorum_met:
         vote_decision_status = "INSUFFICIENT_QUORUM"
+    elif echo_consensus_warning:
+        vote_decision_status = "PROCEED_CHAIRMAN_TIEBREAK"
     elif (
         eligible_leader_ballots > 0
         and leader_first_votes == eligible_leader_ballots
@@ -265,6 +309,7 @@ def tally_stage2(
             leading_one_way=leading_one_way,
             ambiguous_tie_blocked=ambiguous_tie_blocked,
             key_map=key_map,
+            echo_consensus_warning=echo_consensus_warning,
         )
         verdict_status = action_summary["verdict_status"]
         door_tier = action_summary["door_tier"]
@@ -283,6 +328,9 @@ def tally_stage2(
             verdict_status, door_tier = "ESCALATE_ONE_WAY_DOOR", "Tier 2 (One-Way Door)"
         elif leading_fatal:
             verdict_status, door_tier = "RECHECK_FATAL_OBJECTION", "Tier 1 (Two-Way Door, Verify Fatal Objection)"
+        elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and echo_consensus_warning:
+            verdict_status = "PROCEED_CHAIRMAN_TIEBREAK"
+            door_tier = "Tier 1 (Two-Way Door, Single-Family Echo; Chairman Verification Required)"
         elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK":
             verdict_status, door_tier = "PROCEED_CHAIRMAN_TIEBREAK", "Tier 1 (Two-Way Door, Chairman Tiebreak)"
         else:
@@ -295,13 +343,6 @@ def tally_stage2(
         tier2_authorized_execute_now = []
         tier2_require_approval = []
         blocked_actions = []
-
-    distinct_families = sorted({meta["family"] for meta in key_map.values()})
-    heterogeneity = (
-        "full_cross_family" if len(distinct_families) >= 3
-        else "partial_cross_family" if len(distinct_families) == 2
-        else "degraded_single_family"
-    )
     standings = [
         {
             "label": lbl,
@@ -322,11 +363,16 @@ def tally_stage2(
         "ok": True,
         "schema_version": schema_version,
         "question": bundle.get("question", ""),
+        "subject_digest": bundle_digest,
+        "subject_digest_verified": expected_subject_digest is not None,
+        "applied_option_aliases": applied_option_aliases,
         "decision_status": vote_decision_status,
         "verdict_status": verdict_status,
         "door_tier": door_tier,
         "standing_approval_execute": standing_approval_execute,
         "execute_ready_actions": execute_ready_actions,
+        "echo_consensus_warning": echo_consensus_warning,
+        "chairman_verification_required": echo_consensus_warning,
         "authority_mode": authority_cfg["mode"],
         "tier1_execute_now": tier1_execute_now,
         "tier2_authorized_execute_now": tier2_authorized_execute_now,
@@ -366,6 +412,8 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--input", required=True, help="Stage 1 proposals JSON file path or '-' for stdin.")
     prep.add_argument("--output", default=None, help="Optional output file path (stdout if omitted).")
     prep.add_argument("--seed", type=int, default=None, help="Optional integer seed for deterministic shuffling.")
+    prep.add_argument("--option-aliases", default=None, help="Optional JSON file mapping variant option_id slugs to canonical slugs.")
+    prep.add_argument("--subject-digest", default=None, help="Optional repo revision or subject digest binding Stage 1 inputs.")
 
     tal = subparsers.add_parser("tally", help="Compute Condorcet and self-excluded Borda consensus.")
     tal.add_argument("--bundle", required=True, help="Stage 2 bundle JSON produced by 'prepare'.")
@@ -374,14 +422,21 @@ def main(argv: list[str] | None = None) -> int:
     tal.add_argument("--exclude-same-family", action="store_true", help="Exclude votes for proposals from the reviewer's own model family.")
     tal.add_argument("--allow-external-reviewers", action="store_true", help="Allow reviewer_id values not present in Stage 1 advisors.")
     tal.add_argument("--authority", default=None, help="Optional parent-supplied authority JSON granting mode and exact Tier 2 targets.")
+    tal.add_argument("--expected-subject-digest", default=None, help="Optional expected subject_digest; fails closed if bundle drifted.")
     tal.add_argument("--format", choices=("json", "markdown"), default="json", help="Output format.")
     tal.add_argument("--output", default=None, help="Optional output file path (stdout if omitted).")
 
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
-            result = prepare_stage2(read_json_safe(args.input), seed=args.seed)
-            write_text_atomic(args.output, json.dumps(result, indent=2, allow_nan=False) + "\n")
+            aliases_payload = read_json_safe(args.option_aliases) if args.option_aliases is not None else None
+            result = prepare_stage2(
+                read_json_safe(args.input),
+                seed=args.seed,
+                option_aliases=aliases_payload,
+                subject_digest=args.subject_digest,
+            )
+            write_text_atomic(args.output, serialize_json_safe(result))
             return 0
         authority_payload = read_json_safe(args.authority) if args.authority is not None else None
         result = tally_stage2(
@@ -391,8 +446,9 @@ def main(argv: list[str] | None = None) -> int:
             exclude_same_family=args.exclude_same_family,
             allow_external_reviewers=args.allow_external_reviewers,
             authority=authority_payload,
+            expected_subject_digest=args.expected_subject_digest,
         )
-        rendered = format_markdown_receipt(result) if args.format == "markdown" else json.dumps(result, indent=2, allow_nan=False) + "\n"
+        rendered = format_markdown_receipt(result) if args.format == "markdown" else serialize_json_safe(result)
         write_text_atomic(args.output, rendered)
         return 0
     except Exception as exc:

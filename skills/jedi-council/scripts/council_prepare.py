@@ -9,7 +9,12 @@ import string
 from typing import Any
 
 from council_actions import canonical_action_signature, validate_actions
-from council_io import CouncilInputError, normalize_provider_family, require_non_empty_str
+from council_io import (
+    CouncilInputError,
+    normalize_option_id,
+    require_non_empty_str,
+    resolve_model_family,
+)
 
 VALID_DOORS = frozenset({"two_way", "one_way", "mixed"})
 VALID_RISKS = frozenset({"low", "medium", "high", "fatal"})
@@ -36,20 +41,92 @@ def _validate_str_list(item: dict[str, Any], key: str, ctx: str) -> list[str]:
     return [v.strip() for v in raw if v.strip()]
 
 
-def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
+def _validate_option_aliases(raw_aliases: Any) -> dict[str, str]:
+    if raw_aliases is None:
+        return {}
+    if not isinstance(raw_aliases, dict):
+        raise CouncilInputError("option_aliases must be a JSON object mapping variant slugs to canonical slugs")
+    normalized: dict[str, str] = {}
+    for raw_key, raw_val in raw_aliases.items():
+        if not isinstance(raw_key, str) or not raw_key.strip():
+            raise CouncilInputError("option_aliases keys must be non-empty strings")
+        if not isinstance(raw_val, str) or not raw_val.strip():
+            raise CouncilInputError(f"option_aliases['{raw_key}'] must be a non-empty string")
+        key = normalize_option_id(raw_key)
+        val = normalize_option_id(raw_val)
+        if key in normalized and normalized[key] != val:
+            raise CouncilInputError(f"Conflicting normalized option_aliases mapping for '{key}'")
+        normalized[key] = val
+    for key, val in normalized.items():
+        if val != key and val in normalized and normalized[val] != val:
+            raise CouncilInputError(f"Chained or cyclic option_aliases entry for '{key}' -> '{val}'")
+    return normalized
+
+
+def _merge_option_aliases(payload_aliases: Any, cli_aliases: Any) -> dict[str, str]:
+    merged = _validate_option_aliases(payload_aliases)
+    cli_validated = _validate_option_aliases(cli_aliases)
+    for key, val in cli_validated.items():
+        if key in merged and merged[key] != val:
+            raise CouncilInputError(f"Conflicting option_aliases mapping for '{key}': '{merged[key]}' vs '{val}'")
+        merged[key] = val
+    for key, val in merged.items():
+        if val != key and val in merged and merged[val] != val:
+            raise CouncilInputError(f"Chained or cyclic option_aliases entry for '{key}' -> '{val}'")
+    return merged
+
+
+def _resolve_subject_digest(payload: Any, explicit_digest: str | None) -> str:
+    envelope_digest = ""
+    if isinstance(payload, dict):
+        found: list[tuple[str, str]] = []
+        for field in ("subject_digest", "base_rev"):
+            if field in payload and payload[field] is not None:
+                raw_val = payload[field]
+                if not isinstance(raw_val, str) or not raw_val.strip():
+                    raise CouncilInputError(f"Stage 1 '{field}' must be a non-empty string when provided")
+                found.append((field, raw_val.strip()))
+        if len(found) == 2 and found[0][1] != found[1][1]:
+            raise CouncilInputError(
+                f"Conflicting Stage 1 digests: subject_digest='{found[0][1]}' vs base_rev='{found[1][1]}'"
+            )
+        if found:
+            envelope_digest = found[0][1]
+    if explicit_digest is not None:
+        if not isinstance(explicit_digest, str) or not explicit_digest.strip():
+            raise CouncilInputError("subject_digest must be a non-empty string when provided")
+        explicit_clean = explicit_digest.strip()
+        if envelope_digest and envelope_digest != explicit_clean:
+            raise CouncilInputError(
+                f"Conflicting subject_digest: Stage 1 envelope has '{envelope_digest}', CLI passed '{explicit_clean}'"
+            )
+        return explicit_clean
+    return envelope_digest
+
+
+def prepare_stage2(
+    payload: Any,
+    seed: int | None = None,
+    *,
+    option_aliases: dict[str, str] | None = None,
+    subject_digest: str | None = None,
+) -> dict[str, Any]:
     """Validate Stage 1 proposals, strip identities, and build position-rotated reviewer packets."""
     if isinstance(payload, dict):
         question = str(payload.get("question", "")).strip()
         raw_proposals = payload.get("proposals")
         raw_version = payload.get("schema_version", 1)
+        payload_aliases = payload.get("option_aliases")
     elif isinstance(payload, list):
-        question, raw_proposals, raw_version = "", payload, 1
+        question, raw_proposals, raw_version, payload_aliases = "", payload, 1, None
     else:
         raise CouncilInputError("Stage 1 input must be a JSON array or an object containing 'proposals'")
 
     if isinstance(raw_version, bool) or not isinstance(raw_version, int) or raw_version not in VALID_SCHEMA_VERSIONS:
         raise CouncilInputError(f"Unsupported schema_version: {raw_version!r}")
     schema_version = raw_version
+    resolved_digest = _resolve_subject_digest(payload, subject_digest)
+    aliases = _merge_option_aliases(payload_aliases, option_aliases)
 
     if not isinstance(raw_proposals, list) or len(raw_proposals) < MIN_PANEL_SIZE:
         raise CouncilInputError(f"Stage 1 requires at least {MIN_PANEL_SIZE} proposals")
@@ -57,6 +134,7 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
     cleaned: list[dict[str, Any]] = []
     seen_advisors: set[str] = set()
     families: set[str] = set()
+    applied_aliases: dict[str, str] = {}
     for idx, item in enumerate(raw_proposals):
         ctx = f"proposals[{idx}]"
         if not isinstance(item, dict):
@@ -66,9 +144,12 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
             raise CouncilInputError(f"Duplicate advisor_id: {advisor_id}")
         seen_advisors.add(advisor_id)
         provider = require_non_empty_str(item, "provider", ctx)
-        family = normalize_provider_family(provider)
         model = require_non_empty_str(item, "model", ctx)
-        option_id = require_non_empty_str(item, "option_id", ctx).lower()
+        family = resolve_model_family(provider, model)
+        raw_option_id = normalize_option_id(require_non_empty_str(item, "option_id", ctx))
+        option_id = aliases.get(raw_option_id, raw_option_id)
+        if option_id != raw_option_id:
+            applied_aliases[raw_option_id] = option_id
         summary = require_non_empty_str(item, "summary", ctx)
         door_type = require_non_empty_str(item, "door_type", ctx).lower()
         if door_type not in VALID_DOORS:
@@ -102,6 +183,7 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
             "provider": provider,
             "family": family,
             "model": model,
+            "raw_option_id": raw_option_id,
             "option_id": option_id,
             "summary": summary,
             "steps": _validate_str_list(item, "steps", ctx),
@@ -130,6 +212,7 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
             "provider": prop["provider"],
             "family": prop["family"],
             "model": prop["model"],
+            "raw_option_id": prop["raw_option_id"],
             "option_id": prop["option_id"],
             "door_type": prop["door_type"],
             "actions": prop["actions"],
@@ -185,6 +268,8 @@ def prepare_stage2(payload: Any, seed: int | None = None) -> dict[str, Any]:
         "ok": True,
         "schema_version": schema_version,
         "question": question,
+        "subject_digest": resolved_digest,
+        "applied_option_aliases": applied_aliases,
         "seed": used_seed,
         "panel_size": len(cleaned),
         "distinct_families": sorted(families),

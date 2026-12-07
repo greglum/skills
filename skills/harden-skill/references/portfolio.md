@@ -8,8 +8,8 @@ request. It extends the single-target workflow without creating a second hardeni
 Use the target repository's declared skill registry, meaning a manifest, catalog, or equivalent checked
 scope file, as the default scope. When none exists, use every skill directory under the discovered
 skill root and say which root was used. Accept `skills <comma-separated names>` to narrow the run,
-and reject names outside that scope. Honor the parent skill's `audit only`, `full
-benchmark`, and `keep eval artifacts` modifiers. Exclude a newly edited `harden-skill` from its
+and reject names outside that scope. Honor the parent skill's `audit only`, `full benchmark`, `keep eval artifacts`, and
+`skip web research` (`offline`) modifiers. Exclude a newly edited `harden-skill` from its
 own unvalidated run; qualify a modified `harden-skill` independently before using it to promote
 other skills.
 
@@ -39,10 +39,15 @@ isolated passes sequentially.
 ## Triage and compare
 
 Run structural and portfolio validators first. Audit adjacent descriptions together for trigger
-collisions, then assign every scoped skill in the disposition ledger: `blocked`, `candidate needed`,
-or `no supported change`, recording baseline/candidate digests, falsification check result, execution
-receipt, independent reviewer family/model, and final disposition per row. In `audit only`, finish
-after proving live hashes and repository diffs are unchanged.
+collisions, and run bounded external competitive gap checks
+([`external-gap-check.md`](external-gap-check.md)) grouped by shared domain category (at most 1
+search round per category, 5 peers and 10 fetches per round) unless `skip web research` / `offline`
+is set, skipping referral wrappers (thin client wrappers delegating to a canonical `SKILL.md`).
+Assign every scoped skill in the disposition ledger: `blocked`, `candidate needed`, or `no
+supported change`, recording baseline/candidate digests, external gap check status (`checked |
+grouped | skipped | unavailable`), falsification check result, execution receipt, independent
+reviewer family/model, and final disposition per row. In `audit only`, finish after proving live
+hashes and repository diffs are unchanged.
 
 Build candidates only in the external tree. Apply the parent skill's rubric, baseline comparison,
 trigger evidence, and rejection rules to each candidate. Continue unrelated passing candidates
