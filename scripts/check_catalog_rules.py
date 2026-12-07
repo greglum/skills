@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import stat
 from pathlib import Path
 
 BUNDLE_FILE_LIMIT = 200
@@ -302,11 +303,39 @@ def check_workflows_placement(
     return errors
 
 
+def _read_json_object_safe(path: Path) -> dict:
+    """Read a regular UTF-8 JSON object without following symlinks, blocking on FIFOs, or allowing duplicate keys."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError(f"{path}: must be a regular file")
+        with os.fdopen(fd, "rb") as handle:
+            fd = -1
+            raw = handle.read().decode("utf-8")
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+    def unique_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        obj: dict[str, object] = {}
+        for key, val in pairs:
+            if key in obj:
+                raise ValueError(f"{path}: duplicate JSON key '{key}'")
+            obj[key] = val
+        return obj
+
+    data = json.loads(raw, object_pairs_hook=unique_pairs)
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: top-level JSON must be an object")
+    return data
+
+
 def check_claude_marketplace(
     root: Path,
     catalog: set[str],
     codex_only: set[str],
-    load_json_object_unique=None,
+    load_json_object_unique=_read_json_object_safe,
 ) -> list[str]:
     """Verify .claude-plugin/marketplace.json exists and matches packs.json minus codex_only skills."""
     plugin_dir = root / ".claude-plugin"
@@ -317,12 +346,9 @@ def check_claude_marketplace(
         return [f"{path}: missing Claude Code marketplace manifest"]
     if path.is_symlink():
         return [f"{path}: marketplace manifest must not be a symbolic link"]
-    reader = load_json_object_unique
+    reader = load_json_object_unique or _read_json_object_safe
     try:
-        if reader is not None:
-            data = reader(path)
-        else:
-            data = json.loads(path.read_text(encoding="utf-8"))
+        data = reader(path)
     except ValueError as error:
         return [str(error)]
     except (OSError, UnicodeDecodeError) as error:
@@ -342,7 +368,7 @@ def check_claude_marketplace(
     expected_packs: dict[str, set[str]] | None = None
     if os.path.lexists(packs_path) and not packs_path.is_symlink():
         try:
-            packs_doc = reader(packs_path) if reader is not None else json.loads(packs_path.read_text(encoding="utf-8"))
+            packs_doc = reader(packs_path)
             if isinstance(packs_doc, dict) and isinstance(packs_doc.get("packs"), dict):
                 expected_packs = {}
                 for pname, slist in packs_doc["packs"].items():
