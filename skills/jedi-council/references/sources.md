@@ -17,8 +17,8 @@ Reviewed December 6, 2026. This bundle is original prose and deterministic Pytho
 
 ## Local departures
 
-- **Deterministic Python tallying (`scripts/council_tally.py`):** Replaces ad-hoc LLM vote counting with pure-stdlib per-reviewer order rotation, self-vote exclusion, Condorcet pairwise dominance and cycle detection, Borda count, and One-Way-Door/fatal-objection gating.
-- **Standing approval with hard safety tiers:** Grants explicit standing approval to execute settled Tier 1 (Two-Way Door) decisions immediately without pausing to ask the user, while preserving mandatory user escalation via a concise Decision Packet for Tier 2 (One-Way Door) external or irreversible actions.
+- **Deterministic split-door tallying (`scripts/council_tally.py`, `scripts/council_actions.py`):** Replaces ad-hoc LLM vote counting with pure-stdlib per-reviewer order rotation, self/family-vote exclusion with strict eligible quorum, Stage 1 fatal-risk carryover, Condorcet pairwise dominance and cycle detection, Borda count, and action-level Tier 1 / authorized Tier 2 / unapproved One-Way-Door disposition.
+- **Execution-first standing approval with scoped safety doors:** Executes ready Tier 1 actions and exact parent-verified Tier 2 user grants immediately (`PROCEED_PARTIAL`, `PROCEED_AUTHORIZED_TARGETS`) with a mandatory Execution Receipt, while isolating unapproved One-Way Doors (`tier2_require_approval`) behind one Decision Packet.
 - **Harness neutrality:** Works across T3 Code (`delegate_task`), native swarms/subagents, multi-CLI setups, and sequential single-model fallback with explicit heterogeneity disclosure.
 
 ## Recheck trigger

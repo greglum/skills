@@ -1,0 +1,222 @@
+"""Bundle validation and Markdown receipt formatting for jedi-council."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from council_actions import canonical_action_signature, validate_actions
+from council_io import CouncilInputError, normalize_provider_family, require_non_empty_str
+from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
+
+
+def optional_action_id(item: dict[str, Any], target_meta: dict[str, Any], ctx: str) -> str:
+    """Validate optional action_id against a proposal's declared actions."""
+    if "action_id" not in item or item["action_id"] is None:
+        return ""
+    aid = require_non_empty_str(item, "action_id", ctx)
+    target_actions = target_meta.get("actions", [])
+    if target_actions and aid not in {act["id"] for act in target_actions}:
+        raise CouncilInputError(f"{ctx}: unknown action_id '{aid}'")
+    return aid
+
+
+def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int]:
+    """Re-validate Stage 2 bundle key_map and action DAGs before tallying."""
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("key_map"), dict):
+        raise CouncilInputError("Bundle must be a JSON object produced by 'prepare' containing 'key_map'")
+    raw_version = bundle.get("schema_version", 1)
+    if isinstance(raw_version, bool) or not isinstance(raw_version, int) or raw_version not in VALID_SCHEMA_VERSIONS:
+        raise CouncilInputError(f"Unsupported bundle schema_version: {raw_version!r}")
+    raw_km = bundle["key_map"]
+    if len(raw_km) < MIN_PANEL_SIZE:
+        raise CouncilInputError(f"Bundle 'key_map' must contain at least {MIN_PANEL_SIZE} proposal labels")
+    validated: dict[str, dict[str, Any]] = {}
+    for lbl, meta in raw_km.items():
+        if not isinstance(lbl, str) or not lbl.strip():
+            raise CouncilInputError("Bundle 'key_map' keys must be non-empty strings")
+        if not isinstance(meta, dict):
+            raise CouncilInputError(f"Bundle key_map['{lbl}'] must be an object")
+        ctx = f"bundle.key_map['{lbl}']"
+        provider = require_non_empty_str(meta, "provider", ctx)
+        family = str(meta.get("family") or normalize_provider_family(provider)).strip().lower()
+        door = require_non_empty_str(meta, "door_type", ctx).lower()
+        if door not in VALID_DOORS:
+            raise CouncilInputError(f"{ctx}: invalid door_type '{door}'")
+        actions = validate_actions(meta.get("actions"), door, ctx, required=(raw_version == 2))
+        validated[lbl] = {
+            "advisor_id": require_non_empty_str(meta, "advisor_id", ctx),
+            "provider": provider,
+            "family": family,
+            "model": require_non_empty_str(meta, "model", ctx),
+            "option_id": require_non_empty_str(meta, "option_id", ctx).lower(),
+            "door_type": door,
+            "actions": actions,
+        }
+    anon_raw = bundle.get("anonymized_proposals")
+    if anon_raw is not None:
+        if not isinstance(anon_raw, list):
+            raise CouncilInputError("Bundle 'anonymized_proposals' must be a list")
+        anon_by_lbl: dict[str, dict[str, Any]] = {}
+        for idx, prop in enumerate(anon_raw):
+            if not isinstance(prop, dict):
+                raise CouncilInputError(f"bundle.anonymized_proposals[{idx}] must be an object")
+            lbl = require_non_empty_str(prop, "label", f"bundle.anonymized_proposals[{idx}]")
+            anon_by_lbl[lbl] = prop
+        if set(anon_by_lbl.keys()) != set(validated.keys()):
+            raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
+        for lbl, meta in validated.items():
+            anon = anon_by_lbl[lbl]
+            anon_door = require_non_empty_str(anon, "door_type", f"bundle.anonymized_proposals['{lbl}']").lower()
+            if anon_door != meta["door_type"]:
+                raise CouncilInputError(f"Bundle door_type mismatch for '{lbl}' between key_map and anonymized_proposals")
+            anon_acts = validate_actions(
+                anon.get("actions"), anon_door, f"bundle.anonymized_proposals['{lbl}']", required=(raw_version == 2)
+            )
+            if canonical_action_signature(anon_acts) != canonical_action_signature(meta["actions"]):
+                raise CouncilInputError(f"Bundle actions mismatch for '{lbl}' between key_map and anonymized_proposals")
+    return validated, raw_version
+
+
+def validate_bundle_fatal_risks(
+    bundle: dict[str, Any],
+    key_map: dict[str, dict[str, Any]],
+    label_set: set[str],
+) -> list[dict[str, str]]:
+    """Validate and carry Stage 1 fatal risks forward to the Stage 3 safety gate."""
+    raw_risks = bundle.get("fatal_risks")
+    if raw_risks is not None and not isinstance(raw_risks, list):
+        raise CouncilInputError("Bundle 'fatal_risks' must be a list")
+    validated: list[dict[str, str]] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+    for idx, risk in enumerate(raw_risks or []):
+        ctx = f"bundle.fatal_risks[{idx}]"
+        if not isinstance(risk, dict):
+            raise CouncilInputError(f"{ctx} must be an object")
+        lbl = require_non_empty_str(risk, "label", ctx)
+        if lbl not in label_set:
+            raise CouncilInputError(f"{ctx}: unknown label '{lbl}'")
+        detail = risk.get("detail") if isinstance(risk.get("detail"), str) and risk.get("detail", "").strip() else risk.get("reason")
+        if not isinstance(detail, str) or not detail.strip():
+            raise CouncilInputError(f"{ctx}: 'detail' must be a non-empty string")
+        action_id = optional_action_id(risk, key_map[lbl], ctx)
+        key = (lbl, detail.strip(), action_id)
+        seen_keys.add(key)
+        validated.append({
+            "source": "stage1_risk",
+            "reviewer_id": key_map[lbl]["advisor_id"],
+            "label": lbl,
+            "option_id": key_map[lbl]["option_id"],
+            "reason": detail.strip(),
+            "evidence": "stage1_fatal_risk",
+            "action_id": action_id,
+        })
+    anon_raw = bundle.get("anonymized_proposals")
+    if isinstance(anon_raw, list):
+        for p_idx, prop in enumerate(anon_raw):
+            if not isinstance(prop, dict):
+                continue
+            lbl = prop.get("label")
+            if lbl not in label_set:
+                continue
+            raw_prop_risks = prop.get("risks")
+            if not isinstance(raw_prop_risks, list):
+                continue
+            for r_idx, risk in enumerate(raw_prop_risks):
+                if not isinstance(risk, dict) or str(risk.get("severity", "")).strip().lower() != "fatal":
+                    continue
+                detail = str(risk.get("detail", "")).strip()
+                if not detail:
+                    continue
+                action_id = optional_action_id(risk, key_map[lbl], f"bundle.anonymized_proposals[{p_idx}].risks[{r_idx}]")
+                key = (lbl, detail, action_id)
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    validated.append({
+                        "source": "stage1_risk",
+                        "reviewer_id": key_map[lbl]["advisor_id"],
+                        "label": lbl,
+                        "option_id": key_map[lbl]["option_id"],
+                        "reason": detail,
+                        "evidence": "stage1_fatal_risk",
+                        "action_id": action_id,
+                    })
+    return validated
+
+
+def format_action_disposition_markdown(result: dict[str, Any]) -> list[str]:
+    """Render Markdown subsections for split-door action disposition buckets."""
+    buckets = (
+        ("Tier 1 Execute Now", result.get("tier1_execute_now", [])),
+        ("Tier 2 Authorized Execute Now", result.get("tier2_authorized_execute_now", [])),
+        ("Tier 2 Require Approval", result.get("tier2_require_approval", [])),
+        ("Blocked Actions", result.get("blocked", [])),
+    )
+    if not any(rows for _, rows in buckets):
+        return []
+    lines = ["", "### Action Disposition"]
+    for heading, rows in buckets:
+        if not rows:
+            continue
+        lines.append(f"#### {heading}")
+        for row in rows:
+            ref = row.get("authority_ref")
+            auth = f" (grant: {ref['user_message_ref']})" if isinstance(ref, dict) else ""
+            lines.append(
+                f"- `{row['action_id']}`: `{row['operation']}` on `{row['target']}` "
+                f"[{row['status']}: {row['reason']}]{auth}"
+            )
+    if result.get("execute_ready_actions"):
+        lines.extend([
+            "",
+            "### Execution Receipt (Parent Next Step)",
+            "Execute ready actions in dependency order and record one row per action (`id | operation and target | authority | outcome | evidence`).",
+        ])
+    return lines
+
+
+def format_markdown_receipt(result: dict[str, Any]) -> str:
+    """Render a compact, plain-punctuation Markdown Decision Receipt."""
+    lines = [
+        "## Council Decision Receipt",
+        "",
+        f"- **Question:** {result.get('question') or 'Unspecified'}",
+        f"- **Verdict:** `{result['verdict_status']}` ({result['door_tier']})",
+        f"- **Leading option:** `{result['leading_option_id']}` ({result['leading_label']})",
+        f"- **Panel heterogeneity:** `{result['heterogeneity']}` ({', '.join(result.get('distinct_families', [])) or 'none'})",
+        f"- **Quorum and mode:** `{result['ballots_counted']}/{result['panel_size']}` ballots (`{result['scoring_mode']}`)",
+        f"- **Condorcet winner:** `{result['condorcet_winner'] or 'none'}` (cycle: `{result['condorcet_cycle']}`)",
+        "",
+        "| Label | Option | Advisor (Family / Model) | Borda | Raw | Self Bias | Rubric |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in result["standings"]:
+        mean = row["rubric_average"].get("overall_mean", "-")
+        bias = "-" if row["self_bias_delta"] is None else f"{row['self_bias_delta']:+.3f}"
+        lines.append(
+            f"| {row['label']} | `{row['option_id']}` | {row['advisor_id']} ({row['family']} / {row['model']}) "
+            f"| {row['borda_score']} | {row['raw_borda_score']} | {bias} | {mean} |"
+        )
+    if result["one_way_flags"]:
+        lines.extend(["", "### One-Way Door Flags"])
+        for flag in result["one_way_flags"]:
+            act = f", action `{flag['action_id']}`" if flag.get("action_id") else ""
+            extra = f" ({flag['reason']})" if flag.get("reason") else ""
+            lines.append(f"- `{flag['label']}` (`{flag['option_id']}`{act}, {flag['source']} by {flag['advisor_id']}){extra}")
+    if result.get("stage1_fatal_risks"):
+        lines.extend(["", "### Stage 1 Fatal Risks"])
+        for risk in result["stage1_fatal_risks"]:
+            act = f" action `{risk['action_id']}`" if risk.get("action_id") else ""
+            lines.append(f"- On `{risk['label']}` (`{risk['option_id']}`{act}) from {risk['reviewer_id']}: {risk['reason']}")
+    peer_fatal = [o for o in result["fatal_objections"] if o.get("source") != "stage1_risk"]
+    if peer_fatal:
+        lines.extend(["", "### Fatal Objections"])
+        for obj in peer_fatal:
+            act = f" action `{obj['action_id']}`" if obj.get("action_id") else ""
+            ev = f" (evidence: {obj['evidence']})" if obj["evidence"] else ""
+            lines.append(f"- On `{obj['label']}` (`{obj['option_id']}`{act}) from {obj['reviewer_id']}: {obj['reason']}{ev}")
+    if result["dissents"]:
+        lines.extend(["", "### Preserved Minority Dissent"])
+        for item in result["dissents"]:
+            lines.append(f"- {item['reviewer_id']}: {item['detail']}")
+    lines.extend(format_action_disposition_markdown(result))
+    return "\n".join(lines) + "\n"
