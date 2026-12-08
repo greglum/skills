@@ -520,6 +520,37 @@ class TestCouncilGateIsolation(unittest.TestCase):
         self.assertEqual(resolve_model_family("antigravity", "claude-opus-5-5"), "anthropic")
         with self.assertRaisesRegex(CouncilInputError, "contradicts model"):
             resolve_model_family("google", "claude-opus-5-5")
+        with self.assertRaisesRegex(CouncilInputError, "contradicts model"):
+            resolve_model_family("openai", "google/gemma-3-27b-it")
+        self.assertEqual(resolve_model_family("antigravity", "default"), "unresolved:antigravity")
+
+        unresolved_proxy = {
+            "schema_version": 2,
+            "question": "Unresolved antigravity default disables fast path",
+            "proposals": [
+                _prop("seat-1", "anthropic", "claude-opus-5-5", "opt-a", act),
+                _prop("seat-2", "anthropic", "claude-sonnet-5-5", "opt-a", act),
+                _prop("seat-3", "antigravity", "default", "opt-a", act),
+            ],
+        }
+        self.assertFalse(ct.prepare_stage2(unresolved_proxy, seed=16)["fast_path_eligible"])
+
+        dup_anon = json.loads(json.dumps(uniform_bundle))
+        dup_row = dict(dup_anon["anonymized_proposals"][0], model="claude-opus-5-5")
+        dup_anon["anonymized_proposals"].insert(0, dup_row)
+        with self.assertRaisesRegex(CouncilInputError, "Duplicate label"):
+            ct.tally_stage2(
+                dup_anon,
+                [{"reviewer_id": f"seat-{i}", "ranking": sorted(dup_anon["key_map"].keys())} for i in (1, 2, 3)],
+            )
+
+        nested_leak = json.loads(json.dumps(uniform_bundle))
+        nested_leak["anonymized_proposals"][0]["risks"][0]["model"] = "claude-opus-5-5"
+        with self.assertRaisesRegex(CouncilInputError, "leaked metadata"):
+            ct.tally_stage2(
+                nested_leak,
+                [{"reviewer_id": f"seat-{i}", "ranking": sorted(nested_leak["key_map"].keys())} for i in (1, 2, 3)],
+            )
 
         unmapped_proxy = {
             "schema_version": 2,

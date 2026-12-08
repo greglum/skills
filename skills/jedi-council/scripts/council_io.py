@@ -68,6 +68,7 @@ MODEL_FAMILY_PREFIX_HINTS: tuple[tuple[str, str], ...] = (
     ("gpt", "openai"),
     ("codex", "openai"),
     ("gemini", "google"),
+    ("gemma", "google"),
     ("grok", "xai"),
     ("llama", "meta"),
     ("deepseek", "deepseek"),
@@ -157,19 +158,36 @@ def normalize_provider_family(raw_provider: str) -> str:
 
 
 def _resolve_model_hint(raw_model: str) -> str | None:
-    for token in _PROVIDER_TOKEN_RE.split(raw_model.strip().lower()):
+    cleaned = raw_model.strip().lower()
+    ns_fam: str | None = None
+    ns = ""
+    if "/" in cleaned:
+        ns, remainder = cleaned.split("/", 1)
+        ns_fam = PROVIDER_ALIASES.get(ns.strip())
+    else:
+        remainder = cleaned
+    tok_fam: str | None = None
+    for token in _PROVIDER_TOKEN_RE.split(remainder):
         if not token:
             continue
         if token in MODEL_FAMILY_EXACT_HINTS:
-            return MODEL_FAMILY_EXACT_HINTS[token]
+            tok_fam = MODEL_FAMILY_EXACT_HINTS[token]
+            break
         for prefix, family in MODEL_FAMILY_PREFIX_HINTS:
             if token.startswith(prefix):
-                return family
-    return None
+                tok_fam = family
+                break
+        if tok_fam is not None:
+            break
+    if ns_fam is not None and tok_fam is not None and ns_fam != tok_fam:
+        raise CouncilInputError(
+            f"Model namespace '{ns}' contradicts model '{raw_model}' (resolved family '{tok_fam}')"
+        )
+    return tok_fam or ns_fam
 
 
 def resolve_model_family(raw_provider: str, raw_model: str = "") -> str:
-    """Resolve canonical model family, rejecting canonical provider/model contradictions."""
+    """Resolve canonical model family, rejecting contradictions and unresolved proxy defaults."""
     prov_tokens = [tok for tok in _PROVIDER_TOKEN_RE.split(raw_provider.strip().lower()) if tok]
     prov_fam = normalize_provider_family(raw_provider)
     is_multi_vendor_host = any(tok in MULTI_VENDOR_HOST_TOKENS for tok in prov_tokens)
@@ -182,6 +200,8 @@ def resolve_model_family(raw_provider: str, raw_model: str = "") -> str:
                 f"Provider family '{prov_fam}' contradicts model '{raw_model}' (resolved family '{model_fam}')"
             )
         return prov_fam
+    if is_multi_vendor_host:
+        return f"unresolved:{raw_provider.strip().lower()}"
     return prov_fam
 
 
