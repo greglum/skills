@@ -14,9 +14,10 @@ Classify the decision before dispatching Stage 1 and assign every Stage 1 seat f
 
 ### Parity and exclusion rules
 
-1. **Same-band parity:** Keep all Stage 1 seats in the same `capability_tier` (adjacent tiers such as `apex` + `flagship` are acceptable during failover; never mix `apex` with `workhorse` on one panel). Record `capability_tier` on each Stage 1 proposal so `council_tally.py` audits `tier_parity` and raises `tier_mismatch_warning` (disabling fast-path and requiring Chairman verification) if a panel spans `apex` and `workhorse`.
-2. **Exclude non-frontier tiers:** Keep small, ultra-fast, autocomplete, and local triage models off frontier councils. Use them for pre-council log/diff triage or mechanical scaffolding instead.
-3. **Stage 2 effort economy:** Empirical judge benchmarks (`JudgeBench`, `CodeJudgeBench`, `AgentJudgeBench`) show structured rubrics and cross-family diversity outperform brute-force test-time compute on peer judging. When quota is tight on a Deep Council, Stage 2 blind review may run at `workhorse` or `medium` effort while Stage 1 proposers and Stage 3 Chairman stay at `flagship`.
+1. **Same-band parity:** Keep all Stage 1 seats in the same `capability_tier` (adjacent tiers such as `apex` + `flagship` are acceptable during failover; never mix `apex` with `workhorse` on one panel). Record `capability_tier` on each Stage 1 proposal so `council_tally.py` audits `tier_parity`, raises `tier_mismatch_warning` (disabling fast-path, capping `decision_status` and pure Tier 1 `verdict_status` at `PROCEED_CHAIRMAN_TIEBREAK`, and requiring Chairman verification) whenever a panel spans `apex` and `workhorse`, even if another seat omitted `capability_tier`.
+2. **Stage 2 reviewer parity and accounting:** Stage 2 peer reviewers must also share a uniform capability band with each other to avoid mixed-tier judging. When Stage 2 routes to a different model or sibling account than Stage 1 (for example stepping down to `workhorse` during tight quota or failing over), record Stage 2 executed `provider/model` and `capability_tier` on the Council Decision Receipt.
+3. **Exclude non-frontier tiers:** Keep small, ultra-fast, autocomplete, and local triage models off frontier councils. Use them for pre-council log/diff triage or mechanical scaffolding instead.
+4. **Stage 2 effort economy:** Empirical judge benchmarks (`JudgeBench`, `CodeJudgeBench`, `AgentJudgeBench`) show structured rubrics and cross-family diversity outperform brute-force test-time compute on peer judging. When quota is tight on a Deep Council, Stage 2 blind review may run uniformly at `workhorse` or `medium` effort while Stage 1 proposers and Stage 3 Chairman stay at `flagship`.
 
 ## 2. Trait-based role affinity
 
@@ -31,11 +32,14 @@ When assigning optional Stage 1 analytical lenses or selecting a Stage 3 Chairma
 
 Keep concrete model IDs out of this skill so new provider releases require updating only one local routing table:
 
-1. **Discover live callable models first:** Query the active harness catalog (`orchestrator_capabilities` in T3 Code, or native model discovery) and resolve each band (`workhorse`, `flagship`, `apex`) against your local routing guide (for example `orchestrate-agents/references/model-routing.md` or a workstation provider routing file).
+1. **Discover live callable models and handle catalog release drift:** Query the active harness catalog (`orchestrator_capabilities` in T3 Code, or native model discovery) and resolve each band (`workhorse`, `flagship`, `apex`) against your local provider routing guide (such as a workstation provider routing file or local role-routing defaults). When a runner advertises a newer model release not yet listed in the local routing table, map the newest equivalent family model into its matching band (`workhorse`, `flagship`, or `apex`) and note the catalog drift in the Decision Receipt rather than falling back to a stale tier.
 2. **Smooth daily and weekly quota across accounts and families:**
+   - Honor explicit user or session budget overrides uniformly across all seats instead of cherry-picking one high-cost seat.
+   - Maintain a session-scoped sticky circuit breaker: once a provider account or hosted model hits a rate limit, quota cap, or verification block, route Stage 2 and subsequent councils around it for the rest of the session instead of re-hammering the failing endpoint.
+   - Pace council intensity across the day and week: skip trivial choices (`Tier 0`), default routine reversible forks to `Standard` (`workhorse`), and reserve single-account flagships and `Deep`/`Apex` councils for cross-module contracts, stuck loops, security boundaries, and One-Way Doors.
    - Round-robin seats across authorized sibling accounts within a family instead of stacking all councils on one account.
-   - Conserve single-account providers for Deep and Apex Councils; rotate a 4th frontier family (or an authorized multi-vendor proxy host) into Standard Councils when a single-account quota tightens mid-week.
-   - Verify canonical model families when routing through multi-vendor proxies (`council_tally.py` resolves canonical families automatically so two proxy seats from the same underlying family never count as cross-family heterogeneity).
+   - Rotate a 4th frontier family or an authorized multi-vendor proxy host into `Standard` councils when a single-account quota tightens mid-week.
+   - Verify canonical model families when routing through multi-vendor proxies (`council_tally.py` resolves canonical families across host tokens and shorthand model prefixes so two proxy seats from the same underlying family never count as cross-family heterogeneity).
 3. **Band-preserving failover ladder:** When a chosen seat hits a rate limit, quota cap, or verification block:
    1. Fail over to an authorized sibling account offering the same model.
    2. Fail over to an authorized proxy host offering the same model or another unused frontier family in the **same band**.

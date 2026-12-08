@@ -108,6 +108,7 @@ class TestCouncilTally(unittest.TestCase):
         same_family = _sample_proposals()
         for prop, alias in zip(same_family["proposals"], ("anthropic", "claude", "claudeAgent")):
             prop["provider"] = alias
+            prop["model"] = "claude-opus-5-5"
             prop["option_id"] = "sqlite-wal"
         res_fam = ct.prepare_stage2(same_family, seed=7)
         self.assertEqual(res_fam["heterogeneity"], "degraded_single_family")
@@ -234,6 +235,7 @@ class TestCouncilTally(unittest.TestCase):
         same_fam = _sample_proposals()
         for prop in same_fam["proposals"]:
             prop["provider"] = "anthropic"
+            prop["model"] = "claude-opus-5-5"
         fam_bundle = ct.prepare_stage2(same_fam, seed=2)
         a, b, c = sorted(fam_bundle["key_map"].keys())
         no_votes = ct.tally_stage2(

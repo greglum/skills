@@ -474,11 +474,80 @@ class TestCouncilGateIsolation(unittest.TestCase):
         self.assertEqual(result["tier_parity"], "mismatched")
         self.assertTrue(result["tier_mismatch_warning"])
         self.assertTrue(result["chairman_verification_required"])
+        self.assertEqual(result["decision_status"], "PROCEED_CHAIRMAN_TIEBREAK")
+        self.assertEqual(result["verdict_status"], "PROCEED_CHAIRMAN_TIEBREAK")
+        self.assertIn("Capability Tier Mismatch", result["door_tier"])
         md = format_markdown_receipt(result)
         self.assertIn("Capability tier parity:", md)
         self.assertIn("capability tier mismatch", md)
         self.assertIn("[workhorse]", md)
         self.assertIn("[apex]", md)
+
+        partial_mismatch_s1 = {
+            "schema_version": 2,
+            "question": "Partial unspecified with apex and workhorse mismatch",
+            "proposals": [
+                {**_prop("seat-1", "anthropic", "c-work", "opt-a", act), "capability_tier": "workhorse"},
+                {**_prop("seat-2", "openai", "o-apex", "opt-a", act), "capability_tier": "apex"},
+                _prop("seat-3", "google", "g-unk", "opt-a", act),
+            ],
+        }
+        partial_bundle = ct.prepare_stage2(partial_mismatch_s1, seed=14)
+        self.assertEqual(partial_bundle["tier_parity"], "mismatched")
+        self.assertTrue(partial_bundle["tier_mismatch_warning"])
+        self.assertFalse(partial_bundle["fast_path_eligible"])
+        partial_labels = sorted(partial_bundle["key_map"].keys())
+        partial_res = ct.tally_stage2(
+            partial_bundle,
+            [{"reviewer_id": f"seat-{i}", "ranking": partial_labels} for i in (1, 2, 3)],
+        )
+        self.assertEqual(partial_res["decision_status"], "PROCEED_CHAIRMAN_TIEBREAK")
+        self.assertIn("Capability Tier Mismatch", partial_res["door_tier"])
+
+        tampered_bundle = json.loads(json.dumps(uniform_bundle))
+        tampered_bundle["anonymized_proposals"][0]["capability_tier"] = "flagship"
+        with self.assertRaisesRegex(CouncilInputError, "leaked metadata field"):
+            ct.tally_stage2(
+                tampered_bundle,
+                [{"reviewer_id": f"seat-{i}", "ranking": sorted(tampered_bundle["key_map"].keys())} for i in (1, 2, 3)],
+            )
+
+        from council_io import resolve_model_family
+
+        self.assertEqual(resolve_model_family("cursor", "opus-5.5"), "anthropic")
+        self.assertEqual(resolve_model_family("cursor", "fable-5.2"), "anthropic")
+        self.assertEqual(resolve_model_family("cursor", "sonnet-5.5"), "anthropic")
+        self.assertEqual(resolve_model_family("antigravity", "claude-opus-5-5"), "anthropic")
+        with self.assertRaisesRegex(CouncilInputError, "contradicts model"):
+            resolve_model_family("google", "claude-opus-5-5")
+
+        unmapped_proxy = {
+            "schema_version": 2,
+            "question": "Unmapped proxy disables fast path",
+            "proposals": [
+                _prop("seat-1", "anthropic", "claude-opus-5-5", "opt-a", act),
+                _prop("seat-2", "cursor", "composer-2.5", "opt-a", act),
+                _prop("seat-3", "openai", "gpt-6.2-sol", "opt-a", act),
+            ],
+        }
+        self.assertFalse(ct.prepare_stage2(unmapped_proxy, seed=15)["fast_path_eligible"])
+
+        v1_missing_anon = json.loads(json.dumps(uniform_bundle))
+        v1_missing_anon["schema_version"] = 1
+        v1_missing_anon.pop("anonymized_proposals")
+        with self.assertRaisesRegex(CouncilInputError, "anonymized_proposals"):
+            ct.tally_stage2(
+                v1_missing_anon,
+                [{"reviewer_id": f"seat-{i}", "ranking": sorted(v1_missing_anon["key_map"].keys())} for i in (1, 2, 3)],
+            )
+
+        leaked_packet = json.loads(json.dumps(uniform_bundle))
+        leaked_packet["reviewer_packets"]["seat-1"][0]["model"] = "claude-opus-5-5"
+        with self.assertRaisesRegex(CouncilInputError, "reviewer_packets.*leaked metadata"):
+            ct.tally_stage2(
+                leaked_packet,
+                [{"reviewer_id": f"seat-{i}", "ranking": sorted(leaked_packet["key_map"].keys())} for i in (1, 2, 3)],
+            )
 
         bad_tier_s1 = {
             "schema_version": 2,

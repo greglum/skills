@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from council_io import CouncilInputError, require_non_empty_str
+from council_io import CouncilInputError, format_verification_warning, require_non_empty_str
 
 ACTION_DOORS = frozenset({"two_way", "one_way"})
 AUTHORITY_MODES = frozenset({"execute", "review_only"})
@@ -330,6 +330,7 @@ def classify_actions(
     ambiguous_tie_blocked: bool,
     key_map: dict[str, dict[str, Any]] | None = None,
     echo_consensus_warning: bool = False,
+    tier_mismatch_warning: bool = False,
 ) -> dict[str, Any]:
     """Classify each action of the selected proposal into disjoint execution or escalation buckets."""
     actions = topological_action_order(leading_meta["actions"], f"bundle.key_map['{leading_label}']")
@@ -407,6 +408,8 @@ def classify_actions(
     ready_count = len(tier1_execute_now) + len(tier2_authorized_execute_now)
     execute_ready_actions = ready_count > 0
 
+    verify_reason = format_verification_warning(echo_consensus_warning, tier_mismatch_warning)
+    verify_suffix = f"; {verify_reason}" if verify_reason else ""
     if not quorum_met:
         verdict_status = "INSUFFICIENT_QUORUM"
         door_tier = "Blocked (Insufficient Ballot Quorum)"
@@ -425,18 +428,16 @@ def classify_actions(
         standing_approval = False
     elif ready_count > 0 and (tier2_require_approval or blocked):
         verdict_status = "PROCEED_PARTIAL"
-        echo_suffix = "; Single-Family Echo; Chairman Verification Required" if echo_consensus_warning else ""
-        door_tier = f"Mixed (Execute Ready Actions, Escalate Unapproved Tier 2{echo_suffix})"
+        door_tier = f"Mixed (Execute Ready Actions, Escalate Unapproved Tier 2{verify_suffix})"
         standing_approval = False
     elif ready_count > 0 and tier2_authorized_execute_now:
         verdict_status = "PROCEED_AUTHORIZED_TARGETS"
-        echo_suffix = "; Single-Family Echo; Chairman Verification Required" if echo_consensus_warning else ""
-        door_tier = f"Tier 2 Authorized (Execute Named Targets{echo_suffix})"
+        door_tier = f"Tier 2 Authorized (Execute Named Targets{verify_suffix})"
         standing_approval = False
     elif ready_count > 0:
         verdict_status = vote_decision_status
-        if vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and echo_consensus_warning:
-            door_tier = "Tier 1 (Two-Way Door, Single-Family Echo; Chairman Verification Required)"
+        if vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and verify_reason:
+            door_tier = f"Tier 1 (Two-Way Door, {verify_reason})"
         elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK":
             door_tier = "Tier 1 (Two-Way Door, Chairman Tiebreak)"
         else:

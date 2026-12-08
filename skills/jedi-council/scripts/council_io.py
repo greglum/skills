@@ -61,6 +61,10 @@ MODEL_FAMILY_EXACT_HINTS: dict[str, str] = {
 
 MODEL_FAMILY_PREFIX_HINTS: tuple[tuple[str, str], ...] = (
     ("claude", "anthropic"),
+    ("opus", "anthropic"),
+    ("sonnet", "anthropic"),
+    ("haiku", "anthropic"),
+    ("fable", "anthropic"),
     ("gpt", "openai"),
     ("codex", "openai"),
     ("gemini", "google"),
@@ -115,15 +119,30 @@ def evaluate_tier_parity(tiers: list[str]) -> tuple[str, bool, list[str]]:
     if not present:
         return "unspecified", False, []
     distinct = sorted(set(present), key=lambda t: (-CAPABILITY_TIER_RANKS[t], t))
-    if len(present) < len(tiers):
-        return "partial_unspecified", False, distinct
     ranks = [CAPABILITY_TIER_RANKS[t] for t in present]
     span = max(ranks) - min(ranks)
+    if span >= 2:
+        return "mismatched", True, distinct
+    if len(present) < len(tiers):
+        return "partial_unspecified", False, distinct
     if span == 0:
         return "uniform", False, distinct
-    if span == 1:
-        return "adjacent", False, distinct
-    return "mismatched", True, distinct
+    return "adjacent", False, distinct
+
+
+def format_verification_warning(
+    echo_consensus_warning: bool,
+    tier_mismatch_warning: bool,
+) -> str:
+    """Format Chairman verification warning labels for door-tier summaries."""
+    reasons: list[str] = []
+    if echo_consensus_warning:
+        reasons.append("Single-Family Echo")
+    if tier_mismatch_warning:
+        reasons.append("Capability Tier Mismatch")
+    if not reasons:
+        return ""
+    return f"{'; '.join(reasons)}; Chairman Verification Required"
 
 
 def normalize_provider_family(raw_provider: str) -> str:
@@ -137,20 +156,32 @@ def normalize_provider_family(raw_provider: str) -> str:
     return cleaned
 
 
+def _resolve_model_hint(raw_model: str) -> str | None:
+    for token in _PROVIDER_TOKEN_RE.split(raw_model.strip().lower()):
+        if not token:
+            continue
+        if token in MODEL_FAMILY_EXACT_HINTS:
+            return MODEL_FAMILY_EXACT_HINTS[token]
+        for prefix, family in MODEL_FAMILY_PREFIX_HINTS:
+            if token.startswith(prefix):
+                return family
+    return None
+
+
 def resolve_model_family(raw_provider: str, raw_model: str = "") -> str:
-    """Resolve canonical model family, inspecting model hints for multi-vendor hosts and proxies."""
+    """Resolve canonical model family, rejecting canonical provider/model contradictions."""
     prov_tokens = [tok for tok in _PROVIDER_TOKEN_RE.split(raw_provider.strip().lower()) if tok]
     prov_fam = normalize_provider_family(raw_provider)
     is_multi_vendor_host = any(tok in MULTI_VENDOR_HOST_TOKENS for tok in prov_tokens)
-    if is_multi_vendor_host or prov_fam not in CANONICAL_FAMILIES:
-        for token in _PROVIDER_TOKEN_RE.split(raw_model.strip().lower()):
-            if not token:
-                continue
-            if token in MODEL_FAMILY_EXACT_HINTS:
-                return MODEL_FAMILY_EXACT_HINTS[token]
-            for prefix, family in MODEL_FAMILY_PREFIX_HINTS:
-                if token.startswith(prefix):
-                    return family
+    model_fam = _resolve_model_hint(raw_model)
+    if model_fam is not None:
+        if is_multi_vendor_host or prov_fam not in CANONICAL_FAMILIES:
+            return model_fam
+        if model_fam != prov_fam:
+            raise CouncilInputError(
+                f"Provider family '{prov_fam}' contradicts model '{raw_model}' (resolved family '{model_fam}')"
+            )
+        return prov_fam
     return prov_fam
 
 

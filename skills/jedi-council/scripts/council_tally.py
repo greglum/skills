@@ -17,6 +17,7 @@ from council_actions import action_op_target, classify_actions, validate_authori
 from council_io import (
     CouncilInputError,
     evaluate_tier_parity,
+    format_verification_warning,
     normalize_provider_family,
     read_json_safe,
     require_non_empty_str,
@@ -282,7 +283,7 @@ def tally_stage2(
 
     if not quorum_met:
         vote_decision_status = "INSUFFICIENT_QUORUM"
-    elif echo_consensus_warning:
+    elif echo_consensus_warning or tier_mismatch_warning:
         vote_decision_status = "PROCEED_CHAIRMAN_TIEBREAK"
     elif (
         eligible_leader_ballots > 0
@@ -314,6 +315,7 @@ def tally_stage2(
             ambiguous_tie_blocked=ambiguous_tie_blocked,
             key_map=key_map,
             echo_consensus_warning=echo_consensus_warning,
+            tier_mismatch_warning=tier_mismatch_warning,
         )
         verdict_status = action_summary["verdict_status"]
         door_tier = action_summary["door_tier"]
@@ -324,6 +326,7 @@ def tally_stage2(
         tier2_require_approval = action_summary["tier2_require_approval"]
         blocked_actions = action_summary["blocked"]
     else:
+        verify_reason = format_verification_warning(echo_consensus_warning, tier_mismatch_warning)
         if not quorum_met:
             verdict_status, door_tier = "INSUFFICIENT_QUORUM", "Blocked (Insufficient Ballot Quorum)"
         elif authority_cfg["mode"] == "review_only":
@@ -332,9 +335,9 @@ def tally_stage2(
             verdict_status, door_tier = "ESCALATE_ONE_WAY_DOOR", "Tier 2 (One-Way Door)"
         elif leading_fatal:
             verdict_status, door_tier = "RECHECK_FATAL_OBJECTION", "Tier 1 (Two-Way Door, Verify Fatal Objection)"
-        elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and echo_consensus_warning:
+        elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK" and verify_reason:
             verdict_status = "PROCEED_CHAIRMAN_TIEBREAK"
-            door_tier = "Tier 1 (Two-Way Door, Single-Family Echo; Chairman Verification Required)"
+            door_tier = f"Tier 1 (Two-Way Door, {verify_reason})"
         elif vote_decision_status == "PROCEED_CHAIRMAN_TIEBREAK":
             verdict_status, door_tier = "PROCEED_CHAIRMAN_TIEBREAK", "Tier 1 (Two-Way Door, Chairman Tiebreak)"
         else:

@@ -20,6 +20,8 @@ from council_io import (
 )
 from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
 
+FORBIDDEN_ANON_FIELDS = frozenset({"advisor_id", "provider", "family", "model", "capability_tier"})
+
 
 def optional_action_id(item: dict[str, Any], target_meta: dict[str, Any], ctx: str) -> str:
     """Validate optional action_id against a proposal's declared actions."""
@@ -81,32 +83,51 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             "actions": actions,
         }
     anon_raw = bundle.get("anonymized_proposals")
-    if raw_version == 2 and anon_raw is None:
-        raise CouncilInputError("Schema v2 bundle requires 'anonymized_proposals' for integrity cross-check")
-    if anon_raw is not None:
-        if not isinstance(anon_raw, list):
-            raise CouncilInputError("Bundle 'anonymized_proposals' must be a list")
-        anon_by_lbl: dict[str, dict[str, Any]] = {}
-        for idx, prop in enumerate(anon_raw):
-            if not isinstance(prop, dict):
-                raise CouncilInputError(f"bundle.anonymized_proposals[{idx}] must be an object")
-            lbl = require_non_empty_str(prop, "label", f"bundle.anonymized_proposals[{idx}]")
-            anon_by_lbl[lbl] = prop
-        if set(anon_by_lbl.keys()) != set(validated.keys()):
-            raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
-        for lbl, meta in validated.items():
-            anon = anon_by_lbl[lbl]
-            anon_option = normalize_option_id(require_non_empty_str(anon, "option_id", f"bundle.anonymized_proposals['{lbl}']"))
-            if anon_option != meta["option_id"]:
-                raise CouncilInputError(f"Bundle option_id mismatch for '{lbl}' between key_map and anonymized_proposals")
-            anon_door = require_non_empty_str(anon, "door_type", f"bundle.anonymized_proposals['{lbl}']").lower()
-            if anon_door != meta["door_type"]:
-                raise CouncilInputError(f"Bundle door_type mismatch for '{lbl}' between key_map and anonymized_proposals")
-            anon_acts = validate_actions(
-                anon.get("actions"), anon_door, f"bundle.anonymized_proposals['{lbl}']", required=(raw_version == 2)
+    if anon_raw is None:
+        raise CouncilInputError("Bundle requires 'anonymized_proposals' for integrity cross-check")
+    if not isinstance(anon_raw, list):
+        raise CouncilInputError("Bundle 'anonymized_proposals' must be a list")
+    anon_by_lbl: dict[str, dict[str, Any]] = {}
+    for idx, prop in enumerate(anon_raw):
+        if not isinstance(prop, dict):
+            raise CouncilInputError(f"bundle.anonymized_proposals[{idx}] must be an object")
+        lbl = require_non_empty_str(prop, "label", f"bundle.anonymized_proposals[{idx}]")
+        anon_by_lbl[lbl] = prop
+    if set(anon_by_lbl.keys()) != set(validated.keys()):
+        raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
+    for lbl, meta in validated.items():
+        anon = anon_by_lbl[lbl]
+        leaked_fields = sorted(k for k in FORBIDDEN_ANON_FIELDS if k in anon)
+        if leaked_fields:
+            raise CouncilInputError(
+                f"Bundle anonymized_proposals['{lbl}'] leaked metadata field(s): {', '.join(leaked_fields)}"
             )
-            if exact_action_signature(anon_acts) != exact_action_signature(meta["actions"]):
-                raise CouncilInputError(f"Bundle actions mismatch for '{lbl}' between key_map and anonymized_proposals")
+        anon_option = normalize_option_id(require_non_empty_str(anon, "option_id", f"bundle.anonymized_proposals['{lbl}']"))
+        if anon_option != meta["option_id"]:
+            raise CouncilInputError(f"Bundle option_id mismatch for '{lbl}' between key_map and anonymized_proposals")
+        anon_door = require_non_empty_str(anon, "door_type", f"bundle.anonymized_proposals['{lbl}']").lower()
+        if anon_door != meta["door_type"]:
+            raise CouncilInputError(f"Bundle door_type mismatch for '{lbl}' between key_map and anonymized_proposals")
+        anon_acts = validate_actions(
+            anon.get("actions"), anon_door, f"bundle.anonymized_proposals['{lbl}']", required=(raw_version == 2)
+        )
+        if exact_action_signature(anon_acts) != exact_action_signature(meta["actions"]):
+            raise CouncilInputError(f"Bundle actions mismatch for '{lbl}' between key_map and anonymized_proposals")
+    packets_raw = bundle.get("reviewer_packets")
+    if packets_raw is not None:
+        if not isinstance(packets_raw, dict):
+            raise CouncilInputError("Bundle 'reviewer_packets' must be an object when present")
+        for adv_id, packet in packets_raw.items():
+            if not isinstance(packet, list):
+                raise CouncilInputError(f"Bundle reviewer_packets['{adv_id}'] must be a list")
+            for p_idx, entry in enumerate(packet):
+                if not isinstance(entry, dict):
+                    raise CouncilInputError(f"Bundle reviewer_packets['{adv_id}'][{p_idx}] must be an object")
+                leaked = sorted(k for k in FORBIDDEN_ANON_FIELDS if k in entry)
+                if leaked:
+                    raise CouncilInputError(
+                        f"Bundle reviewer_packets['{adv_id}'][{p_idx}] leaked metadata field(s): {', '.join(leaked)}"
+                    )
     return validated, raw_version
 
 
@@ -256,11 +277,16 @@ def format_action_disposition_markdown(result: dict[str, Any]) -> list[str]:
 def format_markdown_receipt(result: dict[str, Any]) -> str:
     """Render a compact, plain-punctuation Markdown Decision Receipt."""
     echo_note = " (single-family echo; independent Chairman verification required)" if result.get("echo_consensus_warning") else ""
+    decision_status = result.get("decision_status")
+    if decision_status and decision_status != result["verdict_status"]:
+        verdict_line = f"- **Verdict:** `{result['verdict_status']}` (decision: `{decision_status}`; {result['door_tier']})"
+    else:
+        verdict_line = f"- **Verdict:** `{result['verdict_status']}` ({result['door_tier']})"
     lines = [
         "## Council Decision Receipt",
         "",
         f"- **Question:** {result.get('question') or 'Unspecified'}",
-        f"- **Verdict:** `{result['verdict_status']}` ({result['door_tier']})",
+        verdict_line,
         f"- **Leading option:** `{result['leading_option_id']}` ({result['leading_label']})",
         f"- **Panel heterogeneity:** `{result['heterogeneity']}` ({', '.join(result.get('distinct_families', [])) or 'none'}){echo_note}",
         f"- **Quorum and mode:** `{result['ballots_counted']}/{result['panel_size']}` ballots (`{result['scoring_mode']}`)",

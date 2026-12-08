@@ -10,6 +10,7 @@ from typing import Any
 
 from council_actions import canonical_action_signature, validate_actions
 from council_io import (
+    CANONICAL_FAMILIES,
     CouncilInputError,
     evaluate_tier_parity,
     normalize_capability_tier,
@@ -268,9 +269,11 @@ def prepare_stage2(
         len(distinct_options) == 1
         and len(action_sigs) == 1
         and len(families) >= 2
+        and all(fam in CANONICAL_FAMILIES for fam in families)
         and len(one_way_flags) == 0
         and len(fatal_risks) == 0
         and not tier_mismatch_warning
+        and tier_parity != "partial_unspecified"
     )
 
     return {
