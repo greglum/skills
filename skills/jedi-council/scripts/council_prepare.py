@@ -11,6 +11,8 @@ from typing import Any
 from council_actions import canonical_action_signature, validate_actions
 from council_io import (
     CouncilInputError,
+    evaluate_tier_parity,
+    normalize_capability_tier,
     normalize_option_id,
     require_non_empty_str,
     resolve_model_family,
@@ -146,6 +148,7 @@ def prepare_stage2(
         provider = require_non_empty_str(item, "provider", ctx)
         model = require_non_empty_str(item, "model", ctx)
         family = resolve_model_family(provider, model)
+        capability_tier = normalize_capability_tier(item.get("capability_tier"), ctx)
         raw_option_id = normalize_option_id(require_non_empty_str(item, "option_id", ctx))
         option_id = aliases.get(raw_option_id, raw_option_id)
         if option_id != raw_option_id:
@@ -183,6 +186,7 @@ def prepare_stage2(
             "provider": provider,
             "family": family,
             "model": model,
+            "capability_tier": capability_tier,
             "raw_option_id": raw_option_id,
             "option_id": option_id,
             "summary": summary,
@@ -212,6 +216,7 @@ def prepare_stage2(
             "provider": prop["provider"],
             "family": prop["family"],
             "model": prop["model"],
+            "capability_tier": prop["capability_tier"],
             "raw_option_id": prop["raw_option_id"],
             "option_id": prop["option_id"],
             "door_type": prop["door_type"],
@@ -254,6 +259,9 @@ def prepare_stage2(
     else:
         heterogeneity = "degraded_single_family"
 
+    tier_parity, tier_mismatch_warning, distinct_tiers = evaluate_tier_parity(
+        [p["capability_tier"] for p in cleaned]
+    )
     distinct_options = {p["option_id"] for p in cleaned}
     action_sigs = {canonical_action_signature(p["actions"]) for p in cleaned}
     fast_path_eligible = (
@@ -262,6 +270,7 @@ def prepare_stage2(
         and len(families) >= 2
         and len(one_way_flags) == 0
         and len(fatal_risks) == 0
+        and not tier_mismatch_warning
     )
 
     return {
@@ -274,6 +283,9 @@ def prepare_stage2(
         "panel_size": len(cleaned),
         "distinct_families": sorted(families),
         "heterogeneity": heterogeneity,
+        "tier_parity": tier_parity,
+        "distinct_tiers": distinct_tiers,
+        "tier_mismatch_warning": tier_mismatch_warning,
         "fast_path_eligible": fast_path_eligible,
         "one_way_flags": one_way_flags,
         "fatal_risks": fatal_risks,

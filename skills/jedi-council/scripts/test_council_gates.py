@@ -431,6 +431,67 @@ class TestCouncilGateIsolation(unittest.TestCase):
             self.assertEqual(bad_dig.returncode, 2)
             self.assertIn("Subject digest mismatch", json.loads(bad_dig.stderr)["error"])
 
+    def test_capability_tier_parity_mismatch_blocks_fast_path_and_warns(self) -> None:
+        from council_receipts import format_markdown_receipt
+
+        act = [_act("patch", "edit", "repo:a.py")]
+        uniform_s1 = {
+            "schema_version": 2,
+            "question": "Uniform flagship panel",
+            "proposals": [
+                {**_prop("seat-1", "anthropic", "c-flag", "opt-a", act), "capability_tier": "flagship"},
+                {**_prop("seat-2", "openai", "o-flag", "opt-a", act), "capability_tier": "flagship"},
+                {**_prop("seat-3", "google", "g-flag", "opt-a", act), "capability_tier": "flagship"},
+            ],
+        }
+        uniform_bundle = ct.prepare_stage2(uniform_s1, seed=11)
+        self.assertEqual(uniform_bundle["tier_parity"], "uniform")
+        self.assertFalse(uniform_bundle["tier_mismatch_warning"])
+        self.assertTrue(uniform_bundle["fast_path_eligible"])
+        self.assertTrue(all("capability_tier" not in p for p in uniform_bundle["anonymized_proposals"]))
+
+        mismatch_s1 = {
+            "schema_version": 2,
+            "question": "Mismatched apex and workhorse panel",
+            "proposals": [
+                {**_prop("seat-1", "anthropic", "c-work", "opt-a", act), "capability_tier": "workhorse-frontier"},
+                {**_prop("seat-2", "openai", "o-apex", "opt-a", act), "capability_tier": "apex"},
+                {**_prop("seat-3", "google", "g-apex", "opt-a", act), "capability_tier": "apex"},
+            ],
+        }
+        mismatch_bundle = ct.prepare_stage2(mismatch_s1, seed=12)
+        self.assertEqual(mismatch_bundle["tier_parity"], "mismatched")
+        self.assertEqual(mismatch_bundle["distinct_tiers"], ["apex", "workhorse"])
+        self.assertTrue(mismatch_bundle["tier_mismatch_warning"])
+        self.assertFalse(mismatch_bundle["fast_path_eligible"])
+
+        labels = sorted(mismatch_bundle["key_map"].keys())
+        ballots = [
+            {"reviewer_id": f"seat-{i}", "ranking": labels}
+            for i in (1, 2, 3)
+        ]
+        result = ct.tally_stage2(mismatch_bundle, ballots)
+        self.assertEqual(result["tier_parity"], "mismatched")
+        self.assertTrue(result["tier_mismatch_warning"])
+        self.assertTrue(result["chairman_verification_required"])
+        md = format_markdown_receipt(result)
+        self.assertIn("Capability tier parity:", md)
+        self.assertIn("capability tier mismatch", md)
+        self.assertIn("[workhorse]", md)
+        self.assertIn("[apex]", md)
+
+        bad_tier_s1 = {
+            "schema_version": 2,
+            "question": "Invalid tier",
+            "proposals": [
+                {**_prop("seat-1", "anthropic", "c", "opt-a", act), "capability_tier": "tiny"},
+                _prop("seat-2", "openai", "o", "opt-a", act),
+                _prop("seat-3", "google", "g", "opt-a", act),
+            ],
+        }
+        with self.assertRaisesRegex(CouncilInputError, "invalid capability_tier"):
+            ct.prepare_stage2(bad_tier_s1, seed=13)
+
 
 if __name__ == "__main__":
     unittest.main()

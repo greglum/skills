@@ -74,9 +74,56 @@ MODEL_FAMILY_PREFIX_HINTS: tuple[tuple[str, str], ...] = (
     ("command", "cohere"),
 )
 
+CAPABILITY_TIER_RANKS: dict[str, int] = {
+    "workhorse": 1,
+    "flagship": 2,
+    "apex": 3,
+}
+
+CAPABILITY_TIER_ALIASES: dict[str, str] = {
+    "workhorse": "workhorse",
+    "workhorse-frontier": "workhorse",
+    "workhorse_frontier": "workhorse",
+    "flagship": "flagship",
+    "apex": "apex",
+}
+
 
 class CouncilInputError(ValueError):
     """Raised when input files or JSON payloads violate the council contract."""
+
+
+def normalize_capability_tier(raw_tier: Any, context: str) -> str:
+    """Validate and canonicalize an optional capability_tier value."""
+    if raw_tier is None:
+        return ""
+    if not isinstance(raw_tier, str):
+        raise CouncilInputError(f"{context}: 'capability_tier' must be a string when provided")
+    cleaned = raw_tier.strip().lower()
+    if not cleaned:
+        return ""
+    canonical = CAPABILITY_TIER_ALIASES.get(cleaned)
+    if canonical is None:
+        allowed = ", ".join(sorted(CAPABILITY_TIER_RANKS.keys()))
+        raise CouncilInputError(f"{context}: invalid capability_tier '{raw_tier}' (expected one of {allowed})")
+    return canonical
+
+
+def evaluate_tier_parity(tiers: list[str]) -> tuple[str, bool, list[str]]:
+    """Evaluate capability-tier parity across council seats."""
+    present = [t for t in tiers if t]
+    if not present:
+        return "unspecified", False, []
+    distinct = sorted(set(present), key=lambda t: (-CAPABILITY_TIER_RANKS[t], t))
+    if len(present) < len(tiers):
+        return "partial_unspecified", False, distinct
+    ranks = [CAPABILITY_TIER_RANKS[t] for t in present]
+    span = max(ranks) - min(ranks)
+    if span == 0:
+        return "uniform", False, distinct
+    if span == 1:
+        return "adjacent", False, distinct
+    return "mismatched", True, distinct
 
 
 def normalize_provider_family(raw_provider: str) -> str:

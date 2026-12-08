@@ -13,6 +13,7 @@ from council_actions import (
 )
 from council_io import (
     CouncilInputError,
+    normalize_capability_tier,
     normalize_option_id,
     require_non_empty_str,
     resolve_model_family,
@@ -67,11 +68,13 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             if "raw_option_id" in meta and meta["raw_option_id"] is not None
             else option_id
         )
+        capability_tier = normalize_capability_tier(meta.get("capability_tier"), ctx)
         validated[lbl] = {
             "advisor_id": require_non_empty_str(meta, "advisor_id", ctx),
             "provider": provider,
             "family": expected_family,
             "model": model,
+            "capability_tier": capability_tier,
             "raw_option_id": raw_option_id,
             "option_id": option_id,
             "door_type": door,
@@ -263,6 +266,10 @@ def format_markdown_receipt(result: dict[str, Any]) -> str:
         f"- **Quorum and mode:** `{result['ballots_counted']}/{result['panel_size']}` ballots (`{result['scoring_mode']}`)",
         f"- **Condorcet winner:** `{result['condorcet_winner'] or 'none'}` (cycle: `{result['condorcet_cycle']}`)",
     ]
+    if result.get("tier_parity") and result["tier_parity"] != "unspecified":
+        tiers = ", ".join(result.get("distinct_tiers", [])) or "none"
+        mismatch_note = " (capability tier mismatch; Chairman verification required)" if result.get("tier_mismatch_warning") else ""
+        lines.append(f"- **Capability tier parity:** `{result['tier_parity']}` ({tiers}){mismatch_note}")
     if result.get("subject_digest"):
         digest_state = "verified" if result.get("subject_digest_verified") else "unverified"
         lines.append(f"- **Subject digest:** `{result['subject_digest']}` ({digest_state})")
@@ -278,8 +285,9 @@ def format_markdown_receipt(result: dict[str, Any]) -> str:
     for row in result["standings"]:
         mean = row["rubric_average"].get("overall_mean", "-")
         bias = "-" if row["self_bias_delta"] is None else f"{row['self_bias_delta']:+.3f}"
+        tier_suffix = f" [{row['capability_tier']}]" if row.get("capability_tier") else ""
         lines.append(
-            f"| {row['label']} | `{row['option_id']}` | {row['advisor_id']} ({row['family']} / {row['model']}) "
+            f"| {row['label']} | `{row['option_id']}` | {row['advisor_id']} ({row['family']} / {row['model']}{tier_suffix}) "
             f"| {row['borda_score']} | {row['raw_borda_score']} | {bias} | {mean} |"
         )
     if result["one_way_flags"]:

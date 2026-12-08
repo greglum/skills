@@ -1,6 +1,6 @@
 # Research sources and provenance
 
-Reviewed December 7, 2026. This bundle is original prose and deterministic Python tooling synthesized from empirical multi-agent deliberation research and production coding-agent council patterns. No upstream source code or text is copied verbatim.
+Reviewed December 8, 2026. This bundle is original prose and deterministic Python tooling synthesized from empirical multi-agent deliberation research and production coding-agent council patterns. No upstream source code or text is copied verbatim.
 
 ## Primary sources
 
@@ -14,6 +14,7 @@ Reviewed December 7, 2026. This bundle is original prose and deterministic Pytho
 8. **"What Does Multi-Agent Debate Actually Change?" (`arXiv:2609.08016`, September 2026):** Found that verbal disagreement tone varies with prompting while core selected options remain unchanged in over 90% of multi-turn comparisons, motivating single-round capped peer review.
 9. **Anthropic Engineering, "Building Effective Agents" (December 2024) and "Multi-Agent Research System" (2025):** Documented orchestrator-worker, voting, and evaluator-optimizer patterns alongside the `4x` to `15x` token overhead of multi-agent loops, motivating Tier 0 intelligent triage.
 10. **Production agentic governance and coding-council implementations (2025 to 2026):** Two-Way vs. One-Way Door autonomy tiering, single-threaded parent writes with read-only advisors, Condorcet plus Borda social-choice aggregation, CLI/MCP coding council patterns (`agents-council`, `llm-council` adapters), and comparative hardening lessons observed across public council skills (`boshu2/agentops` subject-digest staleness, echo-consensus weighting, and `caller_challenge` protection; `microsoft/vscode-team-kit` preliminary-orientation briefs; `affaan-m/ecc` untrusted-block prompt-injection boundaries; `t3dotgg/tstack` anti-scope-creep discipline; `isaac-scarrott/dev-files` ceremony-bloat postmortem and sole-owner specialist findings).
+11. **Judge reliability and capability-band routing (`JudgeBench`, `CodeJudgeBench`, `AgentJudgeBench`, 2025 to 2026):** Documented the solving-vs-judging ceiling in coding (~77% to 82% on hard queries), showed that structured rubrics and cross-family diversity outperform raw reasoning-effort scaling on Stage 2 judging, and motivated decoupled capability-band panel selection (`workhorse`, `flagship`, `apex`) with band-preserving failover in [panel selection](panel-selection.md).
 
 ## Local departures
 

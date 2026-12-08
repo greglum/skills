@@ -34,6 +34,7 @@ Return one JSON object matching this schema:
   "advisor_id": "<unique seat id, e.g. seat-1>",
   "provider": "<canonical provider family, e.g. anthropic | openai | google | xai>",
   "model": "<exact executed model id>",
+  "capability_tier": "<optional: workhorse | flagship | apex>",
   "option_id": "<short canonical slug, e.g. sqlite-wal or keep-single-service>",
   "summary": "<2-4 sentence recommendation>",
   "steps": ["<ordered concrete implementation step>"],

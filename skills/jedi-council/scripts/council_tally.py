@@ -16,6 +16,7 @@ if _SCRIPT_DIR not in sys.path:
 from council_actions import action_op_target, classify_actions, validate_authority
 from council_io import (
     CouncilInputError,
+    evaluate_tier_parity,
     normalize_provider_family,
     read_json_safe,
     require_non_empty_str,
@@ -275,6 +276,9 @@ def tally_stage2(
         else "degraded_single_family"
     )
     echo_consensus_warning = heterogeneity == "degraded_single_family"
+    tier_parity, tier_mismatch_warning, distinct_tiers = evaluate_tier_parity(
+        [meta.get("capability_tier", "") for meta in key_map.values()]
+    )
 
     if not quorum_met:
         vote_decision_status = "INSUFFICIENT_QUORUM"
@@ -351,6 +355,7 @@ def tally_stage2(
             "provider": key_map[lbl]["provider"],
             "family": key_map[lbl]["family"],
             "model": key_map[lbl]["model"],
+            "capability_tier": key_map[lbl].get("capability_tier", ""),
             "borda_score": active_borda[lbl],
             "raw_borda_score": raw_borda[lbl],
             "self_bias_delta": self_deltas[lbl],
@@ -372,7 +377,10 @@ def tally_stage2(
         "standing_approval_execute": standing_approval_execute,
         "execute_ready_actions": execute_ready_actions,
         "echo_consensus_warning": echo_consensus_warning,
-        "chairman_verification_required": echo_consensus_warning,
+        "tier_parity": tier_parity,
+        "distinct_tiers": distinct_tiers,
+        "tier_mismatch_warning": tier_mismatch_warning,
+        "chairman_verification_required": echo_consensus_warning or tier_mismatch_warning,
         "authority_mode": authority_cfg["mode"],
         "tier1_execute_now": tier1_execute_now,
         "tier2_authorized_execute_now": tier2_authorized_execute_now,
