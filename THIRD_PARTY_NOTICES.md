@@ -60,7 +60,7 @@ Scenario Inc.; the license text follows under "License: scenario-labs/skills".
 
 `SKILL.md` workflow prose is original synthesis, while [skills/parallax-story/references/stage-and-prompts.md](skills/parallax-story/references/stage-and-prompts.md)
 (adapting `prompt-recipes.md` with its own adaptation notice) and the zero-dependency Node.js
-standard library scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs`) adapt
+standard library scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`, and `qa_browser.mjs`) adapt
 the 2.5D scroll-stage recipe, QA runner, WCAG pixel-contrast distribution checks (median, worst-15%,
 `3x2` sub-cells, bottom-30% last-line clearance, background luminance variance), and RGBA
 despeckle / edge-bleed / alpha-bounds algorithms from
@@ -76,7 +76,7 @@ No upstream npm packages (`@google/genai`, `sharp`) are bundled, and each adapte
 an `UPSTREAM_NOTICE` carrying Google LLC's copyright notice and summary of local modifications:
 provider-agnostic asset sourcing, pure-stdlib PNG encoding/decoding, IEC 61966-2-1 / WCAG 2.1
 `0.04045` sRGB linearization threshold, background-only contrast capture, symlink/non-overwrite
-and host-redirect safety guards, and refusal of installed Google Chrome on macOS.
+and local-only network isolation safety guards, and refusal of installed Google Chrome on macOS.
 
 ## License: humanizer
 

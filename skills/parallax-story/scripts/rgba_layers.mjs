@@ -71,6 +71,12 @@ function flipRgbaHorizontal(src, width, height) {
   return flipped;
 }
 
+function normalizeFsKey(p) {
+  if (process.platform === 'darwin') return p.normalize('NFD').toLowerCase();
+  if (process.platform === 'win32') return p.toLowerCase();
+  return p;
+}
+
 function canonicalOutputKey(destPath) {
   const abs = path.resolve(destPath);
   const pending = [];
@@ -79,9 +85,7 @@ function canonicalOutputKey(destPath) {
     try {
       const real = fs.realpathSync(cur);
       const joined = pending.length ? path.join(real, ...pending.reverse()) : real;
-      return process.platform === 'darwin' || process.platform === 'win32'
-        ? joined.toLowerCase()
-        : joined;
+      return normalizeFsKey(joined);
     } catch (err) {
       if (err.code !== 'ENOENT') break;
       const parent = path.dirname(cur);
@@ -90,7 +94,7 @@ function canonicalOutputKey(destPath) {
       cur = parent;
     }
   }
-  return process.platform === 'darwin' || process.platform === 'win32' ? abs.toLowerCase() : abs;
+  return normalizeFsKey(abs);
 }
 
 export function findWebpEncoder() {
@@ -142,6 +146,7 @@ async function publishStagedFile(tmpPath, targetPath, label, force) {
     assertWritableOutput(targetResolved, label, false);
     try {
       await fsp.link(tmpPath, targetResolved);
+      await fsp.rm(tmpPath, { force: true }).catch(() => {});
     } catch (err) {
       if (err.code === 'EEXIST') {
         throw new CliUsageError(`Refusing to overwrite existing ${label} (${targetPath}); pass --force.`);

@@ -3,80 +3,35 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { checkPixelContrast } from './pixel_contrast.mjs';
 import { CliUsageError, assertWritableOutput, parseNum, sanitizeLogText, writeFileSafe } from './png_codec.mjs';
+import {
+  captureBgOnlyPng,
+  extractPageDiagnostics,
+  isAllowedNavigationUrl,
+  isAllowedRequestUrl,
+  loadPlaywright,
+  startLocalDenyProxy,
+  validateExecutablePath,
+  validateUrl,
+} from './qa_browser.mjs';
+
+export { isAllowedNavigationUrl, isAllowedRequestUrl, startLocalDenyProxy, validateExecutablePath, validateUrl };
 
 export const UPSTREAM_NOTICE =
   'Adapted from google-gemini/demolab (482f4ef68d6faf4daca4443aca7a63d073f8f21d, ' +
   'skills/nano-banana-parallax/scripts/qa_capture.mjs), Copyright 2026 Google LLC, ' +
   'Apache License 2.0 (see ./LICENSE-APACHE-2.0.txt). Local modifications: refusal of ' +
   'installed Google Chrome on macOS, background-only contrast captures, untrusted ' +
-  '__QA_TEXT_BOXES__ gate, ANSI log sanitization, local-redirect blocking, and full output preflight.';
+  '__QA_TEXT_BOXES__ gate, ANSI log sanitization, local-only network isolation, and full output preflight.';
 
 const VIEWPORTS = [
   { name: '1610', width: 1440, height: 900, auditContrast: true },
   { name: '169', width: 1366, height: 768, auditContrast: true },
   { name: 'mobile', width: 390, height: 844, auditContrast: true },
 ];
-
-const INSTALLED_CHROME_RE =
-  /(?:^|[/\\])(?:Google Chrome(?: (?:Beta|Canary|Dev))?\.app|google-chrome(?:-stable|-beta|-unstable)?)(?:[/\\]|$)|^\/opt\/google\/chrome(?:-beta|-unstable)?(?:\/|$)/i;
-
-export function validateExecutablePath(rawPath) {
-  if (!rawPath) return undefined;
-  let resolved;
-  try {
-    resolved = fs.realpathSync(rawPath);
-    if (!fs.statSync(resolved).isFile()) throw new Error('Expected a file');
-    fs.accessSync(resolved, fs.constants.X_OK);
-  } catch (err) {
-    throw new CliUsageError(
-      `Browser executable must exist and be executable (${rawPath}): ${err.message}`
-    );
-  }
-  if (INSTALLED_CHROME_RE.test(rawPath) || INSTALLED_CHROME_RE.test(resolved)) {
-    throw new CliUsageError(
-      'Refusing installed Google Chrome on macOS (Chromium keychain issue 577651758); use Playwright Chromium or chrome-headless-shell.'
-    );
-  }
-  return resolved;
-}
-
-export function isAllowedNavigationUrl(rawUrl, allowRemote = false) {
-  let u;
-  try {
-    u = new URL(rawUrl);
-  } catch {
-    return false;
-  }
-  if (u.protocol === 'about:' && u.pathname === 'blank') return true;
-  if (u.protocol === 'file:') return true;
-  if (u.protocol === 'http:' || u.protocol === 'https:') {
-    if (allowRemote) return true;
-    const localHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
-    return localHosts.has(u.hostname.toLowerCase());
-  }
-  return false;
-}
-
-export function validateUrl(rawUrl, allowRemote = false) {
-  let u;
-  try {
-    u = new URL(rawUrl);
-  } catch {
-    throw new CliUsageError(`Invalid --url: "${rawUrl}".`);
-  }
-  if (u.protocol === 'file:') return u.toString();
-  if (u.protocol === 'http:' || u.protocol === 'https:') {
-    if (!isAllowedNavigationUrl(u.toString(), allowRemote)) {
-      throw new CliUsageError(`Refusing non-local URL "${rawUrl}" without --allow-remote.`);
-    }
-    return u.toString();
-  }
-  throw new CliUsageError(`Unsupported URL scheme "${u.protocol}". Use http(s) or file.`);
-}
 
 export function buildTransitionStops(transitions) {
   const stops = [];
@@ -206,7 +161,7 @@ Options:
   --timeout <ms>              Max wait per frame for #screenshot-ready (default: 25000)
   --playwright <path>         Path to existing playwright/index.mjs module
   --executable <path>         Headless Chromium/shell executable (never installed Google Chrome)
-  --allow-remote              Allow non-localhost http(s) URLs and redirects
+  --allow-remote              Allow non-localhost http(s) URLs, redirects, and subresources
   --force                     Overwrite pre-existing capture artifacts and qa_report.json
   -h, --help                  Show this help`);
 }
@@ -219,291 +174,7 @@ function buildUrl(baseUrl, params) {
 
 const fmtP = (pStr) => String(pStr).trim().replace(/[^0-9A-Za-z_-]/g, '_');
 
-async function loadPlaywright(explicitPath) {
-  if (explicitPath) {
-    const resolved = path.resolve(explicitPath);
-    if (!fs.existsSync(resolved)) {
-      throw new CliUsageError(`UNAVAILABLE: --playwright path not found: ${resolved}`);
-    }
-    return import(pathToFileURL(resolved).href);
-  }
-  try {
-    return await import('playwright');
-  } catch {
-    const localCandidate = path.resolve(process.cwd(), 'node_modules/playwright/index.mjs');
-    if (fs.existsSync(localCandidate)) {
-      return import(pathToFileURL(localCandidate).href);
-    }
-    throw new CliUsageError(
-      'UNAVAILABLE: Playwright module not found; pass --playwright <playwright/index.mjs> or install playwright.'
-    );
-  }
-}
-
-async function extractPageDiagnostics(
-  page,
-  { isCoverBeat, coverAllowBusyBg, collectBoxes, trustPageBoxes, markBgHide }
-) {
-  return page.evaluate(
-    ({ isCoverArg, coverAllowArg, collectBoxesArg, trustBoxesArg, markBgArg }) => {
-      const effectiveOpacity = (el) => {
-        const ownCs = getComputedStyle(el);
-        if (ownCs.visibility === 'hidden' || ownCs.visibility === 'collapse') return 0;
-        let cur = el;
-        let op = 1;
-        while (cur && cur.nodeType === 1) {
-          const cs = cur === el ? ownCs : getComputedStyle(cur);
-          if (cs.display === 'none') return 0;
-          op *= parseFloat(cs.opacity || '1');
-          if (op <= 0) return 0;
-          cur = cur.parentElement;
-        }
-        return op;
-      };
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const brokenImages = [];
-      for (const img of document.querySelectorAll('img')) {
-        if (img.closest('dialog:not([open])') || effectiveOpacity(img) <= 0.01) continue;
-        if (img.loading === 'lazy') {
-          const ir = img.getBoundingClientRect();
-          if (ir.bottom <= 0 || ir.top >= vh || ir.right <= 0 || ir.left >= vw) continue;
-        }
-        if (!img.complete || img.naturalWidth === 0) {
-          brokenImages.push(img.getAttribute('src') || img.id || 'img');
-        }
-      }
-      if (!collectBoxesArg) return { boxes: [], brokenImages, usedPageBoxes: false };
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 1;
-      canvas.height = 1;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      const resolveRgba = (cssColor, extraOp = 1) => {
-        const s = String(cssColor);
-        ctx.fillStyle = '#010203';
-        ctx.fillStyle = s;
-        if (ctx.fillStyle === '#010203') {
-          ctx.fillStyle = '#040506';
-          ctx.fillStyle = s;
-          if (ctx.fillStyle === '#040506') return s;
-        }
-        ctx.clearRect(0, 0, 1, 1);
-        ctx.fillRect(0, 0, 1, 1);
-        const [r, g, b, aByte] = ctx.getImageData(0, 0, 1, 1).data;
-        const a = Math.max(0, Math.min(1, (aByte / 255) * extraOp));
-        return a >= 0.999 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${Number(a.toFixed(4))})`;
-      };
-
-      if (trustBoxesArg && Array.isArray(window.__QA_TEXT_BOXES__) && window.__QA_TEXT_BOXES__.length > 0) {
-        const boxes = window.__QA_TEXT_BOXES__.map((rawBox) => {
-          const picked = {};
-          for (const key of ['label', 'color', 'fontSize', 'fontWeight', 'x0', 'y0', 'x1', 'y1', 'x', 'y', 'w', 'h']) {
-            if (rawBox && Object.hasOwn(rawBox, key) && rawBox[key] !== undefined) {
-              picked[key] = rawBox[key];
-            }
-          }
-          const lbl = String(picked.label || 'text');
-          const op =
-            rawBox && typeof rawBox.opacity === 'number' && Number.isFinite(rawBox.opacity)
-              ? Math.max(0, Math.min(1, rawBox.opacity))
-              : 1;
-          picked.color = resolveRgba(picked.color, op);
-          picked.allowBusyBg = Boolean(isCoverArg && coverAllowArg && /cover|hero|title|h1/i.test(lbl));
-          return picked;
-        });
-        return { brokenImages, boxes, usedPageBoxes: true };
-      }
-
-      const selector =
-        'h1, h2, h3, h4, p, a, button, li, figcaption, address, .cover-title, .brand-mark, [data-qa-text]';
-      const boxes = [];
-
-      for (const el of document.querySelectorAll(selector)) {
-        if (el.closest('dialog:not([open])')) continue;
-        const text = (el.innerText || el.textContent || '').trim();
-        if (!text) continue;
-        const hasDirectText = Array.from(el.childNodes).some(
-          (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
-        );
-        if (
-          el.querySelector('h1, h2, h3, p, button, a') &&
-          !hasDirectText &&
-          !el.hasAttribute('data-qa-text')
-        ) {
-          continue;
-        }
-        const effOp = effectiveOpacity(el);
-        if (effOp <= 0.01) continue;
-
-        const r = el.getBoundingClientRect();
-        if (r.width < 4 || r.height < 4 || r.right <= 0 || r.left >= vw || r.bottom <= 0 || r.top >= vh) {
-          continue;
-        }
-
-        const cs = getComputedStyle(el);
-        const tag = el.tagName.toLowerCase();
-        const isCoverTitle = Boolean(
-          isCoverArg && coverAllowArg && (tag === 'h1' || el.classList.contains('cover-title'))
-        );
-        const elColor = resolveRgba(cs.color, effOp);
-        const elSize = parseFloat(cs.fontSize || '16');
-        const elWeight = parseInt(cs.fontWeight || '400', 10) || 400;
-
-        const runs = [];
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        let tn;
-        while ((tn = walker.nextNode())) {
-          const runText = (tn.textContent || '').trim();
-          if (!runText) continue;
-          const ownerEl = tn.parentElement;
-          if (!ownerEl || ownerEl.closest('dialog:not([open])')) continue;
-          if (ownerEl !== el && ownerEl.closest(selector) !== el) continue;
-          const oOp = effectiveOpacity(ownerEl);
-          if (oOp <= 0.01) continue;
-          const oCs = ownerEl === el ? cs : getComputedStyle(ownerEl);
-          runs.push({
-            tn,
-            runText,
-            ownerEl,
-            oColor: ownerEl === el ? elColor : resolveRgba(oCs.color, oOp),
-            oSize: parseFloat(oCs.fontSize || '16'),
-            oWeight: parseInt(oCs.fontWeight || '400', 10) || 400,
-          });
-        }
-        if (runs.length === 0) continue;
-
-        const allSameStyle = runs.every(
-          (u) => u.oColor === elColor && u.oSize === elSize && u.oWeight === elWeight
-        );
-        if (allSameStyle) {
-          const x0 = Math.max(0, Math.round(r.left));
-          const y0 = Math.max(0, Math.round(r.top));
-          const x1 = Math.min(vw, Math.round(r.right));
-          const y1 = Math.min(vh, Math.round(r.bottom));
-          if (x1 - x0 < 4 || y1 - y0 < 4) continue;
-          if (markBgArg) el.setAttribute('data-qa-bg-hide', '1');
-          boxes.push({
-            label: el.getAttribute('data-qa-label') || `${tag}: ${text.replace(/\s+/g, ' ').slice(0, 36)}`,
-            color: elColor,
-            fontSize: elSize,
-            fontWeight: elWeight,
-            x0,
-            y0,
-            x1,
-            y1,
-            allowBusyBg: isCoverTitle,
-          });
-        } else {
-          const baseLabel = el.getAttribute('data-qa-label') || tag;
-          for (const u of runs) {
-            const range = document.createRange();
-            range.selectNodeContents(u.tn);
-            const rr = range.getBoundingClientRect();
-            const x0 = Math.max(0, Math.round(rr.left));
-            const y0 = Math.max(0, Math.round(rr.top));
-            const x1 = Math.min(vw, Math.round(rr.right));
-            const y1 = Math.min(vh, Math.round(rr.bottom));
-            if (x1 - x0 < 4 || y1 - y0 < 4) continue;
-            if (markBgArg) u.ownerEl.setAttribute('data-qa-bg-hide', '1');
-            boxes.push({
-              label: `${baseLabel}: ${u.runText.replace(/\s+/g, ' ').slice(0, 36)}`,
-              color: u.oColor,
-              fontSize: u.oSize,
-              fontWeight: u.oWeight,
-              x0,
-              y0,
-              x1,
-              y1,
-              allowBusyBg: isCoverTitle,
-            });
-          }
-          if (markBgArg) el.setAttribute('data-qa-bg-hide', '1');
-        }
-      }
-      return { boxes, brokenImages, usedPageBoxes: false };
-    },
-    {
-      isCoverArg: isCoverBeat,
-      coverAllowArg: coverAllowBusyBg,
-      collectBoxesArg: collectBoxes,
-      trustBoxesArg: trustPageBoxes,
-      markBgArg: markBgHide,
-    }
-  );
-}
-
-async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPageBoxes, force }) {
-  await page.evaluate((includeCommon) => {
-    const style = document.createElement('style');
-    style.id = '__qa_hide_text__';
-    const extra = includeCommon
-      ? ', h1, h2, h3, h4, h5, h6, p, a, button, li, span, label, figcaption, address, .cover-title, .brand-mark, [data-qa-text]'
-      : '';
-    style.textContent =
-      `[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *, [data-qa-bg-hide="1"]::before, [data-qa-bg-hide="1"]::after${extra}` +
-      ' { -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; ' +
-      'text-decoration-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }\n' +
-      '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
-      '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
-    document.head.appendChild(style);
-  }, usedPageBoxes || trustPageBoxes);
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  const bgBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
-  await page.evaluate(() => {
-    document.getElementById('__qa_hide_text__')?.remove();
-    for (const el of document.querySelectorAll('[data-qa-bg-hide="1"]')) {
-      el.removeAttribute('data-qa-bg-hide');
-    }
-  });
-  await writeFileSafe(outBgPng, bgBuf, 'background PNG', force);
-}
-
-export async function handleLocalNavigationRoute(route, allowRemote, onBlocked) {
-  const req = route.request();
-  if (!req.isNavigationRequest()) return route.continue();
-  let currentUrl = req.url();
-  if (!isAllowedNavigationUrl(currentUrl, allowRemote)) {
-    onBlocked?.(`Blocked non-local navigation/redirect: ${sanitizeLogText(currentUrl)}`);
-    return route.abort('blockedbyclient');
-  }
-  if (allowRemote || !/^https?:/i.test(currentUrl)) return route.continue();
-
-  let currentMethod = typeof req.method === 'function' ? req.method() : 'GET';
-  for (let hop = 0; hop < 10; hop++) {
-    const fetchOpts =
-      hop === 0
-        ? { maxRedirects: 0 }
-        : { url: currentUrl, method: currentMethod, maxRedirects: 0 };
-    const resp = await route.fetch(fetchOpts);
-    const status = resp.status();
-    if (status >= 300 && status < 400) {
-      const headers = resp.headers ? resp.headers() : {};
-      const loc = headers.location || headers.Location;
-      if (!loc) return route.fulfill({ response: resp });
-      let nextUrl;
-      try {
-        nextUrl = new URL(loc, currentUrl).toString();
-      } catch {
-        onBlocked?.(`Blocked malformed redirect Location: ${sanitizeLogText(loc)}`);
-        return route.abort('blockedbyclient');
-      }
-      if (!isAllowedNavigationUrl(nextUrl, false)) {
-        onBlocked?.(`Blocked non-local redirect target: ${sanitizeLogText(nextUrl)}`);
-        return route.abort('blockedbyclient');
-      }
-      if (status !== 307 && status !== 308) currentMethod = 'GET';
-      currentUrl = nextUrl;
-      continue;
-    }
-    return route.fulfill({ response: resp });
-  }
-  onBlocked?.(`Blocked excessive redirect chain from: ${sanitizeLogText(req.url())}`);
-  return route.abort('blockedbyclient');
-}
-
-async function captureFrame(context, summary, opts, job) {
+async function captureFrame(context, summary, opts, job, netGuard) {
   const {
     tag,
     viewportLabel,
@@ -517,29 +188,32 @@ async function captureFrame(context, summary, opts, job) {
   } = job;
   const page = await context.newPage();
   const errors = [];
+  const isFileUrl = new URL(url).protocol === 'file:';
   page.on('pageerror', (err) => errors.push(sanitizeLogText(err.message)));
-
-  if (!opts.allowRemote) {
-    await page.route('**/*', (route) =>
-      handleLocalNavigationRoute(route, false, (msg) => errors.push(msg))
-    );
-  }
+  netGuard?.setFrame(errors, isFileUrl);
 
   try {
     if (emulateReducedMotion) await page.emulateMedia({ reducedMotion: 'reduce' });
-    const isFileUrl = new URL(url).protocol === 'file:';
-    const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: opts.waitTimeoutMs });
-    if (!isAllowedNavigationUrl(page.url(), opts.allowRemote)) {
-      const msg = `Blocked landed URL outside allowlist: ${sanitizeLogText(page.url())}`;
-      errors.push(msg);
-      summary.pageErrors.push({ tag, errors });
-      summary.allPassed = false;
-      return { outPng, outBgPng, boxes: null };
+    let resp = null;
+    try {
+      resp = await page.goto(url, { waitUntil: 'networkidle', timeout: opts.waitTimeoutMs });
+    } catch (err) {
+      errors.push(`Navigation failed: ${sanitizeLogText(String(err.message || err).split('\n')[0])}`);
     }
-    if (!isFileUrl && (!resp || !resp.ok())) {
+    const landedUrl = page.url();
+    let landedProto = '';
+    try {
+      landedProto = new URL(landedUrl).protocol;
+    } catch {}
+    if (!opts.allowRemote && (!isAllowedNavigationUrl(landedUrl, false) || (!isFileUrl && landedProto === 'file:'))) {
+      errors.push(`Blocked landed URL outside allowlist: ${sanitizeLogText(landedUrl)}`);
+    }
+    if (errors.length === 0 && !isFileUrl && (!resp || !resp.ok())) {
       const msg = `HTTP ${resp ? resp.status() : 'no-response'} for ${sanitizeLogText(url)}`;
       errors.push(msg);
       console.error(`  [FAIL] ${tag}: ${msg}`);
+    }
+    if (errors.length > 0) {
       summary.pageErrors.push({ tag, errors });
       summary.allPassed = false;
       return { outPng, outBgPng, boxes: null };
@@ -594,6 +268,10 @@ async function captureFrame(context, summary, opts, job) {
     }
     return { outPng, outBgPng, boxes };
   } finally {
+    netGuard?.setFrame(null, false);
+    for (const p of context.pages()) {
+      if (p !== page) await p.close().catch(() => {});
+    }
     await page.close();
   }
 }
@@ -692,14 +370,25 @@ async function main() {
   const executablePath = validateExecutablePath(opts.executable || process.env.CHROME_PATH || undefined);
   const { chromium } = await loadPlaywright(opts.playwrightPath);
 
-  if (opts.force) {
-    await fsp.rm(reportPath, { force: true });
-  }
+  if (opts.force) await fsp.rm(reportPath, { force: true });
   await fsp.mkdir(outDirResolved, { recursive: true });
-  const browser = await chromium.launch({ headless: true, executablePath });
+  const denyProxy = !opts.allowRemote ? await startLocalDenyProxy() : null;
+  let browser = null;
   const summary = { captures: [], contrastAudits: [], pageErrors: [], allPassed: true };
 
   try {
+    const launchOpts = { headless: true, executablePath };
+    if (denyProxy) {
+      launchOpts.proxy = {
+        server: `http://127.0.0.1:${denyProxy.port}`,
+        bypass: '<-loopback>,localhost,127.0.0.1,[::1]',
+      };
+      launchOpts.args = [
+        '--disable-background-networking',
+        '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
+      ];
+    }
+    browser = await chromium.launch(launchOpts);
     const byVp = new Map();
     for (const job of schedule) {
       if (!byVp.has(job.viewport.name)) byVp.set(job.viewport.name, []);
@@ -710,10 +399,36 @@ async function main() {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         deviceScaleFactor: 1,
+        serviceWorkers: opts.allowRemote ? 'allow' : 'block',
       });
+      let frameErrors = null;
+      let frameAllowsFile = false;
+      if (!opts.allowRemote) {
+        await context.route('**/*', (route) => {
+          const reqUrl = route.request().url();
+          let proto = '';
+          try {
+            proto = new URL(reqUrl).protocol;
+          } catch {}
+          if (!isAllowedRequestUrl(reqUrl, false) || (!frameAllowsFile && proto === 'file:')) {
+            frameErrors?.push(`Blocked non-local request: ${sanitizeLogText(reqUrl)}`);
+            return route.abort('blockedbyclient');
+          }
+          return route.continue();
+        });
+      }
+      const netGuard = !opts.allowRemote
+        ? {
+            setFrame(errArr, allowFile) {
+              frameErrors = errArr || null;
+              frameAllowsFile = Boolean(allowFile);
+              denyProxy?.setOnBlocked(errArr ? (msg) => errArr.push(msg) : null);
+            },
+          }
+        : null;
       try {
         for (const job of vpJobs) {
-          const { outPng, outBgPng, boxes } = await captureFrame(context, summary, opts, job);
+          const { outPng, outBgPng, boxes } = await captureFrame(context, summary, opts, job, netGuard);
           if (boxes && job.auditContrast) {
             if (boxes.length === 0) {
               summary.contrastAudits.push({
@@ -748,7 +463,8 @@ async function main() {
       }
     }
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
+    if (denyProxy) await denyProxy.close();
   }
 
   await writeFileSafe(reportPath, JSON.stringify(summary, null, 2), 'qa_report.json', opts.force);
@@ -761,13 +477,7 @@ async function main() {
   if (!summary.allPassed) process.exitCode = 1;
 }
 
-function realpathSafe(p) {
-  try {
-    return fs.realpathSync(p);
-  } catch {
-    return path.resolve(p);
-  }
-}
+const realpathSafe = (p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
 
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {

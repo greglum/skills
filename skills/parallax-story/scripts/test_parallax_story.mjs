@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -8,13 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { decodePngRgba, encodePngRgba, sanitizeLogText } from './png_codec.mjs';
 import {
   buildTransitionStops,
-  handleLocalNavigationRoute,
   isAllowedNavigationUrl,
+  isAllowedRequestUrl,
   parseCli,
+  startLocalDenyProxy,
   validateExecutablePath,
   validateUrl,
 } from './qa_parallax.mjs';
-import { cleanRgbaLayer, inspectAlphaBounds } from './rgba_layers.mjs';
+import { cleanRgbaLayer, findWebpEncoder, inspectAlphaBounds } from './rgba_layers.mjs';
 
 const RGBA_SCRIPT = fileURLToPath(new URL('./rgba_layers.mjs', import.meta.url));
 const QA_SCRIPT = fileURLToPath(new URL('./qa_parallax.mjs', import.meta.url));
@@ -187,27 +190,49 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
   }
 
   const blocked = [];
-  const fetched = [];
-  let aborted = null;
-  await handleLocalNavigationRoute(
-    {
-      request: () => ({ isNavigationRequest: () => true, url: () => 'http://localhost:8124/a', method: () => 'GET' }),
-      fetch: async (opts) => {
-        const target = opts.url || 'http://localhost:8124/a';
-        fetched.push(target);
-        if (target.endsWith('/a')) return { status: () => 302, headers: () => ({ location: '/b' }) };
-        return { status: () => 302, headers: () => ({ location: 'https://example.com/evil' }) };
-      },
-      abort: (reason) => { aborted = reason; },
-      continue: () => { throw new Error('unexpected continue'); },
-      fulfill: () => { throw new Error('unexpected fulfill'); },
-    },
-    false,
-    (msg) => blocked.push(msg)
-  );
-  assert.equal(aborted, 'blockedbyclient');
-  assert.deepEqual(fetched, ['http://localhost:8124/a', 'http://localhost:8124/b']);
-  assert.match(blocked[0], /example\.com/);
+  const denyProxy = await startLocalDenyProxy((msg) => blocked.push(msg));
+  try {
+    const httpRes = await new Promise((resolve, reject) => {
+      const req = http.request(
+        {
+          host: '127.0.0.1',
+          port: denyProxy.port,
+          method: 'GET',
+          path: 'http://example.com/evil',
+          headers: { host: 'example.com' },
+        },
+        (res) => resolve(res.statusCode)
+      );
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(httpRes, 403);
+
+    const connectResp = await new Promise((resolve, reject) => {
+      const sock = net.connect(denyProxy.port, '127.0.0.1', () => {
+        sock.write('CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n\r\n');
+      });
+      let chunks = '';
+      sock.setEncoding('utf8');
+      sock.on('data', (d) => { chunks += d; });
+      sock.on('end', () => resolve(chunks));
+      sock.on('error', reject);
+    });
+    assert.equal(connectResp.startsWith('HTTP/1.1 403 Forbidden'), true);
+    assert.equal(blocked[0], 'Blocked non-local request: http://example.com/evil');
+    assert.equal(blocked[1], 'Blocked non-local tunnel: example.com:443');
+  } finally {
+    await denyProxy.close();
+  }
+
+  assert.equal(isAllowedRequestUrl('http://localhost:8124/a', false), true);
+  assert.equal(isAllowedRequestUrl('http://127.0.0.1:8124/a', false), true);
+  assert.equal(isAllowedRequestUrl('data:image/png;base64,AA==', false), true);
+  assert.equal(isAllowedRequestUrl('blob:http://localhost:8124/1', false), true);
+  assert.equal(isAllowedRequestUrl('about:srcdoc', false), true);
+  assert.equal(isAllowedRequestUrl('https://example.com/a.png', false), false);
+  assert.equal(isAllowedRequestUrl('http://127.0.0.2:8080/a', false), false);
+  assert.equal(isAllowedRequestUrl('http://foo.localhost:8080/a', false), false);
 
   assert.throws(() => parseCli(['--chapters', '']), /at least one/);
   assert.throws(() => parseCli(['--transitions', '0.50:0.40']), /End must be > start/);
@@ -251,6 +276,36 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
       () => cleanRgbaLayer(srcPng, path.join(dir, 'w.png'), { windowRadius: 1, minNeighbors: 80, quiet: true }),
       /exceeds window size/
     );
+
+    if (process.platform === 'darwin') {
+      await assert.rejects(
+        () =>
+          cleanRgbaLayer(srcPng, path.join(dir, 'caf\u00e9.png'), {
+            splitFlanksOut: [path.join(dir, 'cafe\u0301.png'), path.join(dir, 'right-norm.png')],
+            quiet: true,
+          }),
+        /Duplicate destination path/
+      );
+    }
+
+    if (findWebpEncoder()) {
+      const webpDir = path.join(dir, 'webp_clean');
+      fs.mkdirSync(webpDir);
+      const outCleanPng = path.join(webpDir, 'layer.png');
+      const outCleanWebp = path.join(webpDir, 'layer.webp');
+      const webpSummary = await cleanRgbaLayer(srcPng, outCleanPng, {
+        webpOutPath: outCleanWebp,
+        force: false,
+        quiet: true,
+      });
+      assert.equal(webpSummary.status, 'PASS');
+      assert.equal(fs.existsSync(outCleanPng), true);
+      assert.equal(fs.existsSync(outCleanWebp), true);
+      assert.deepEqual(
+        fs.readdirSync(webpDir).filter((f) => f.startsWith('.tmp-')),
+        []
+      );
+    }
 
     const noEncOut = path.join(dir, 'nowebp_out.png');
     const noEncRun = spawnSync(

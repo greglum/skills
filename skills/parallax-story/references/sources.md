@@ -8,7 +8,7 @@ https://www.apache.org/licenses/LICENSE-2.0).
 
 `SKILL.md` workflow prose is original synthesis. The reference guide `references/stage-and-prompts.md`
 adapts `skills/nano-banana-parallax/references/prompt-recipes.md`, and the bundled scripts
-`scripts/rgba_layers.mjs`, `scripts/qa_parallax.mjs`, and shared `scripts/pixel_contrast.mjs` are
+`scripts/rgba_layers.mjs`, `scripts/qa_parallax.mjs`, `scripts/qa_browser.mjs`, and shared `scripts/pixel_contrast.mjs` are
 Apache-2.0 zero-dependency Node.js 18.11+ standard library adaptations of upstream's RGBA cleanup,
 alpha inspection, contrast sampling, and capture runner, paired with an original pure-stdlib
 `scripts/png_codec.mjs` module. Each adapted file retains Google LLC's copyright notice and summarizes local modifications (`UPSTREAM_NOTICE` in the scripts and an adaptation notice in `references/stage-and-prompts.md`), and the full Apache License 2.0 text ships inside this skill bundle at `scripts/LICENSE-APACHE-2.0.txt`. No upstream npm packages (`@google/genai`, `sharp`) are copied or bundled.
@@ -36,9 +36,10 @@ alpha inspection, contrast sampling, and capture runner, paired with an original
 - **Safety and portability guards:** Preflights every planned PNG, background PNG, box JSON, and
   `qa_report.json` path (rejecting symlinks via `lstatSync`, preventing overwrites without `--force`,
   and writing exclusively/atomically), ignores `window.__QA_TEXT_BOXES__` unless `--trust-page-boxes`
-  is passed (stripping threshold/busy overrides), sanitizes ANSI escapes before logging, blocks
-  off-host URLs and main-frame redirects without `--allow-remote`, and strictly refuses installed
-  Google Chrome on macOS (`CHROME_PATH` / `--executable`, avoiding Chromium keychain issue 577651758).
+  is passed (stripping threshold/busy overrides), sanitizes ANSI escapes before logging, enforces
+  local-only network isolation (deny proxy, context routing, blocked service workers) without
+  `--allow-remote`, and strictly refuses installed Google Chrome on macOS (`CHROME_PATH` /
+  `--executable`, avoiding Chromium keychain issue 577651758).
 
 ## Recheck trigger
 

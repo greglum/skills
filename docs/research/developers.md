@@ -5,11 +5,11 @@ when new evidence changes its disposition.
 
 ## Google Gemini DemoLab, December 8, 2026
 
-[Assessment](2026-12-08-google-gemini-demolab.md). Original `SKILL.md` workflow wording and original `png_codec.mjs`, paired with Apache-2.0 adapted `stage-and-prompts.md` and Node.js 18+ stdlib scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`) carrying `UPSTREAM_NOTICE` and `scripts/LICENSE-APACHE-2.0.txt`; no upstream npm packages copied.
+[Assessment](2026-12-08-google-gemini-demolab.md). Original `SKILL.md` workflow wording and original `png_codec.mjs`, paired with Apache-2.0 adapted `stage-and-prompts.md` and Node.js 18.11+ stdlib scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`, `qa_browser.mjs`) carrying `UPSTREAM_NOTICE` and `scripts/LICENSE-APACHE-2.0.txt`; no upstream npm packages copied.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
-| Google Gemini (`google-gemini/demolab`) | Apache-2.0 pin `482f4ef68d6f` (2026-12-08), Copyright 2026 Google LLC; `nano-banana-parallax` (`SKILL.md`, `prompt-recipes.md`, `layer_pipeline.mjs`, `qa_capture.mjs`), `gemini-frontend-design`, and `deep-research` rechecked unchanged from `6a5e3641`; Apache-2.0 adapted `stage-and-prompts.md`, `pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs` (`UPSTREAM_NOTICE` + `scripts/LICENSE-APACHE-2.0.txt`), original `png_codec.mjs`, original `parallax-story/SKILL.md` prose, and refinements to `web-app-design`, `deslop-ui`, `ui-motion`, `motion-film`, `system-anatomy`, and `animate` | Commits past `482f4ef68d6f` or changes to WCAG pixel-contrast or Chromium sticky/decode behavior |
+| Google Gemini (`google-gemini/demolab`) | Apache-2.0 pin `482f4ef68d6f` (2026-12-08), Copyright 2026 Google LLC; `nano-banana-parallax` (`SKILL.md`, `prompt-recipes.md`, `layer_pipeline.mjs`, `qa_capture.mjs`), `gemini-frontend-design`, and `deep-research` rechecked unchanged from `6a5e3641`; Apache-2.0 adapted `stage-and-prompts.md`, `pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`, and `qa_browser.mjs` (`UPSTREAM_NOTICE` + `scripts/LICENSE-APACHE-2.0.txt`), original `png_codec.mjs`, original `parallax-story/SKILL.md` prose, and refinements to `web-app-design`, `deslop-ui`, `ui-motion`, `motion-film`, `system-anatomy`, and `animate` | Commits past `482f4ef68d6f` or changes to WCAG pixel-contrast or Chromium sticky/decode behavior |
 
 ## Design skills tier list (8 repositories), December 6, 2026
 

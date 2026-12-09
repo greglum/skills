@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import zlib from 'node:zlib';
@@ -156,6 +157,7 @@ export function decodePngRgba(buf) {
   let bitDepth = 0;
   let colorType = -1;
   let sawIhdr = false;
+  let unsupportedReason = null;
   let sawPlte = false;
   let sawTrns = false;
   let sawIdat = false;
@@ -204,10 +206,9 @@ export function decodePngRgba(buf) {
         throw new CliUsageError(`Unsupported PNG interlace method ${interlace}.`);
       }
       if (bitDepth !== 8) {
-        throw new UnsupportedPngFeatureError(`Unsupported PNG bit depth ${bitDepth}; expected 8-bit PNG.`);
-      }
-      if (interlace === 1) {
-        throw new UnsupportedPngFeatureError('Unsupported interlaced PNG layout.');
+        unsupportedReason = `Unsupported PNG bit depth ${bitDepth}; expected 8-bit PNG.`;
+      } else if (interlace === 1) {
+        unsupportedReason = 'Unsupported interlaced PNG layout.';
       }
     } else if (type === 'PLTE') {
       if (sawPlte || sawIdat || sawTrns) {
@@ -218,6 +219,9 @@ export function decodePngRgba(buf) {
       }
       if (chunkData.length === 0 || chunkData.length > 768 || chunkData.length % 3 !== 0) {
         throw new CliUsageError('Malformed PNG PLTE chunk.');
+      }
+      if (colorType === 3 && chunkData.length / 3 > 1 << bitDepth) {
+        throw new CliUsageError('PNG PLTE chunk exceeds bit-depth palette limit.');
       }
       sawPlte = true;
       plte = chunkData;
@@ -252,6 +256,9 @@ export function decodePngRgba(buf) {
   }
 
   if (!sawIhdr || !sawIend || !sawIdat) throw new CliUsageError('Incomplete PNG stream.');
+  if (unsupportedReason) {
+    throw new UnsupportedPngFeatureError(unsupportedReason);
+  }
 
   const bppByType = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 };
   const bpp = bppByType[colorType];
@@ -427,29 +434,64 @@ export async function readImageRgba(imagePath) {
       `Unsupported image format for "${imagePath}"; expected PNG, JPEG, WebP, GIF, BMP, or TIFF.`
     );
   }
-  const proc = spawnSync(
-    'ffmpeg',
-    [
-      '-v',
-      'error',
-      '-protocol_whitelist',
-      'pipe',
-      '-f',
-      demuxer,
-      '-i',
-      'pipe:0',
-      '-frames:v',
-      '1',
-      '-pix_fmt',
-      'rgba',
-      '-f',
-      'image2pipe',
-      '-vcodec',
-      'png',
-      '-',
-    ],
-    { input: raw, maxBuffer: 128 * 1024 * 1024, timeout: 30_000 }
-  );
+  let proc;
+  let tmpDir = null;
+  try {
+    if (demuxer === 'tiff_pipe') {
+      tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'png-codec-'));
+      const tmpTif = path.join(tmpDir, 'in.tif');
+      await fsp.writeFile(tmpTif, raw, { flag: 'wx' });
+      proc = spawnSync(
+        'ffmpeg',
+        [
+          '-v',
+          'error',
+          '-protocol_whitelist',
+          'file,pipe',
+          '-f',
+          'tiff_pipe',
+          '-i',
+          tmpTif,
+          '-frames:v',
+          '1',
+          '-pix_fmt',
+          'rgba',
+          '-f',
+          'image2pipe',
+          '-vcodec',
+          'png',
+          '-',
+        ],
+        { maxBuffer: 128 * 1024 * 1024, timeout: 30_000 }
+      );
+    } else {
+      proc = spawnSync(
+        'ffmpeg',
+        [
+          '-v',
+          'error',
+          '-protocol_whitelist',
+          'pipe',
+          '-f',
+          demuxer,
+          '-i',
+          'pipe:0',
+          '-frames:v',
+          '1',
+          '-pix_fmt',
+          'rgba',
+          '-f',
+          'image2pipe',
+          '-vcodec',
+          'png',
+          '-',
+        ],
+        { input: raw, maxBuffer: 128 * 1024 * 1024, timeout: 30_000 }
+      );
+    }
+  } finally {
+    if (tmpDir) await fsp.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  }
   if (proc.error) {
     if (proc.error.code === 'ENOENT') {
       throw new CliUsageError(

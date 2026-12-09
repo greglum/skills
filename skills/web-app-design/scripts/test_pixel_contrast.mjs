@@ -427,6 +427,60 @@ test('hardens PNG chunk rules, zlib bounds, tRNS 8-bit masking, box bounds, and 
     ]);
     assert.throws(() => decodePngRgba(png1Bit), UnsupportedPngFeatureError);
 
+    const ihdr16Bit = Buffer.alloc(13);
+    ihdr16Bit.writeUInt32BE(1, 0);
+    ihdr16Bit.writeUInt32BE(1, 4);
+    ihdr16Bit[8] = 16;
+    ihdr16Bit[9] = 2;
+    const bad16TrnsBeforePlte = Buffer.concat([
+      PNG_SIG,
+      chunk('IHDR', ihdr16Bit),
+      chunk('tRNS', Buffer.from([0, 0, 0, 0, 0, 0])),
+      chunk('PLTE', Buffer.from([1, 2, 3])),
+      chunk('IDAT', zlib.deflateSync(Buffer.from([0, 0, 0, 0, 0, 0, 0]))),
+      chunk('IEND', Buffer.alloc(0)),
+    ]);
+    assert.throws(() => decodePngRgba(bad16TrnsBeforePlte), (e) => e instanceof CliUsageError && !(e instanceof UnsupportedPngFeatureError));
+    const bad16Path = path.join(dir, 'bad16.png');
+    await fs.promises.writeFile(bad16Path, bad16TrnsBeforePlte);
+    await assert.rejects(() => readImageRgba(bad16Path), /PLTE chunk position/);
+
+    const ihdrAdam7 = Buffer.alloc(13);
+    ihdrAdam7.writeUInt32BE(1, 0);
+    ihdrAdam7.writeUInt32BE(1, 4);
+    ihdrAdam7[8] = 8;
+    ihdrAdam7[9] = 2;
+    ihdrAdam7[12] = 1;
+    const idatChunk = chunk('IDAT', zlib.deflateSync(Buffer.from([0, 1, 2, 3])));
+    idatChunk[idatChunk.length - 1] ^= 0xff;
+    const badAdam7Crc = Buffer.concat([
+      PNG_SIG,
+      chunk('IHDR', ihdrAdam7),
+      idatChunk,
+      chunk('IEND', Buffer.alloc(0)),
+    ]);
+    assert.throws(() => decodePngRgba(badAdam7Crc), (e) => e instanceof CliUsageError && !(e instanceof UnsupportedPngFeatureError));
+    const badAdam7Path = path.join(dir, 'badadam7.png');
+    await fs.promises.writeFile(badAdam7Path, badAdam7Crc);
+    await assert.rejects(() => readImageRgba(badAdam7Path), /CRC mismatch/);
+
+    if (spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status === 0) {
+      const redPngPath = path.join(dir, 'red8.png');
+      const tifPath = path.join(dir, 'red8.tif');
+      await fs.promises.writeFile(redPngPath, encodePngRgba(8, 8, makeSolidRgba(8, 8, 255, 0, 0)));
+      const genTif = spawnSync(
+        'ffmpeg',
+        ['-y', '-v', 'error', '-i', redPngPath, '-pix_fmt', 'rgba', tifPath],
+        { encoding: 'utf8' }
+      );
+      if (genTif.status === 0) {
+        const decodedTif = await readImageRgba(tifPath);
+        assert.equal(decodedTif.width, 8);
+        assert.equal(decodedTif.height, 8);
+        assert.deepEqual(Array.from(decodedTif.data.subarray(0, 4)), [255, 0, 0, 255]);
+      }
+    }
+
     const fakeConcat = path.join(dir, 'concat.txt');
     await fs.promises.writeFile(fakeConcat, "ffconcat version 1.0\nfile '/etc/passwd'\n");
     await assert.rejects(() => readImageRgba(fakeConcat), /Unsupported image format/);
