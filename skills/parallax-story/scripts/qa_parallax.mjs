@@ -99,6 +99,7 @@ export function parseCli(argv) {
 
   const rawUrl = values.url ?? 'http://localhost:8124';
   const rawOutDir = values['out-dir'] ?? './qa-out';
+  if (!rawOutDir.trim()) throw new CliUsageError('--out-dir must not be empty.');
   const rawChapters = values.chapters ?? '0.00,0.25,0.50,0.75,0.96';
   const rawTransitions = values.transitions ?? '';
   const rawReducedP = values['reduced-motion-p'] ?? '0.00,0.50,0.96';
@@ -146,7 +147,7 @@ export function parseCli(argv) {
 function printHelp() {
   console.log(`Usage: node qa_parallax.mjs [options]
 
-Automated Playwright multi-viewport capture and background-only pixel-contrast QA for 2.5D parallax stories.
+Automated Playwright multi-viewport capture and background-only pixel-contrast screening for 2.5D parallax stories.
 
 Options:
   --url <url>                 Preview URL (default: http://localhost:8124)
@@ -158,7 +159,7 @@ Options:
   --trust-page-boxes          Opt-in to page window.__QA_TEXT_BOXES__ coordinates (threshold overrides stripped)
   --skip-contrast             Capture PNGs and boxes without running pixel_contrast.mjs
   --max-luma-std <num>        Max background luminance std dev (default: 0.20)
-  --timeout <ms>              Max wait per frame for #screenshot-ready (default: 25000)
+  --timeout <ms>              Max wait per frame for the screenshot-ready marker (default: 25000)
   --playwright <path>         Path to existing playwright/index.mjs module
   --executable <path>         Headless Chromium/shell executable (never installed Google Chrome)
   --allow-remote              Allow non-localhost http(s) URLs, redirects, and subresources
@@ -187,6 +188,7 @@ async function captureFrame(context, summary, opts, job, netGuard) {
     emulateReducedMotion = false,
   } = job;
   const page = await context.newPage();
+  page.setDefaultTimeout(opts.waitTimeoutMs);
   const errors = [];
   const isFileUrl = new URL(url).protocol === 'file:';
   page.on('pageerror', (err) => errors.push(sanitizeLogText(err.message)));
@@ -218,10 +220,10 @@ async function captureFrame(context, summary, opts, job, netGuard) {
       summary.allPassed = false;
       return { outPng, outBgPng, boxes: null };
     }
-    await page.waitForSelector('#screenshot-ready', { state: 'attached', timeout: opts.waitTimeoutMs });
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-
+    await page.waitForSelector('html[data-screenshot-ready="1"], #screenshot-ready', {
+      state: 'attached',
+      timeout: opts.waitTimeoutMs,
+    });
     const pngBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
     await writeFileSafe(outPng, pngBuf, tag, opts.force);
 

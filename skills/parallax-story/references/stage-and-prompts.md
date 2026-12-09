@@ -57,8 +57,9 @@ Record one row per chapter before creating media:
   - Top-anchored: `ty = Math.min(ty, maxInwardPx)` (`-ty` outward tuck stays unbounded).
 - **Zero-flash wipe gating:** Never reveal `incoming` before `p >= transition.start` (zero
   pre-activation padding). At `transition.start`, lock `incoming.style.opacity = '1'` and track
-  `clip-path: inset(...)` strictly inside the exact contiguous solid spine center measured by
-  `inspect-alpha` (or swap behind symmetrical doors only while `alpha === 255` spans 100% of the seam).
+  `clip-path: inset(...)` inside a contiguous band found by
+  `inspect-alpha`. The solid-band threshold locates candidate spans. Verify the full seam is
+  covered by opaque pixels in motion, including for symmetrical door wipes.
 
 ## 4. Troubleshooting
 

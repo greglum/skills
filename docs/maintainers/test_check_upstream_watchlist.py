@@ -72,7 +72,7 @@ class WatchlistValidationTests(unittest.TestCase):
         for file_path, _ in files:
             self.assertLess(file_path.stat().st_size, 16000)
         names = {r["repo"] for r in combined["repos"]}
-        for expected in ("google/skills", "mattpocock/skills", "cursor/plugins", "emilkowalski/skills"):
+        for expected in ("google/skills", "mattpocock/skills", "cursor/plugins", "emilkowalski/skills", "google-gemini/demolab"):
             self.assertIn(expected, names)
 
     def test_include_loading_and_cross_file_duplicate_rejection(self):

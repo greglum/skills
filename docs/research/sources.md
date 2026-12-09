@@ -2,9 +2,11 @@
 
 Dated sections, newest first. Each links its round report.
 
-## 2026-12-08: Google Gemini DemoLab (3 skills)
+## 2026-12-08: Google Gemini DemoLab (`google-gemini/demolab`)
 
-[Assessment](2026-12-08-google-gemini-demolab.md) and [watchlist](upstream-watchlist.json). Inspected all 3 skills and supporting references/scripts in `google-gemini/demolab` (`482f4ef68d6faf4daca4443aca7a63d073f8f21d`, Apache-2.0, Copyright 2026 Google LLC): `deep-research`, `gemini-frontend-design`, and `nano-banana-parallax` (`prompt-recipes.md`, `layer_pipeline.mjs`, `qa_capture.mjs`). Added provider-agnostic `parallax-story` (`SKILL.md` original prose plus Apache-2.0 adapted `stage-and-prompts.md`, `rgba_layers.mjs`, `qa_parallax.mjs`, shared `pixel_contrast.mjs`, original `png_codec.mjs`, bundled `scripts/LICENSE-APACHE-2.0.txt`, and `node:test` coverage) plus targeted updates in `web-app-design`, `deslop-ui`, `ui-motion`, `motion-film`, `system-anatomy`, `animate`, and `deep-research`. Behavioral A/B evals via `/harden-skill` remain unrun.
+[Assessment](2026-12-08-google-gemini-demolab.md) and [watchlist](upstream-watchlist.json). Inspected `google-gemini/demolab` (`482f4ef`, Apache-2.0): `deep-research` (`6a5e364`), `gemini-frontend-design` (`cd0c1f8`), `nano-banana-parallax` (`482f4ef`, scripts `layer_pipeline.mjs` and `qa_capture.mjs`), and multi-harness plugin manifests. Adopted pure-stdlib WCAG pixel-contrast & RGBA alpha-bounds auditor (`web-app-design/scripts/check_pixel_contrast.py` + 6 tests), `web-app-design/references/layered-parallax.md`, opening-format / 3-step type / non-button control / second-order slop refinements (`web-app-design`, `deslop-ui`), and copyright-safe Style Anchor moodboard intake (`creative-direction`). Retained `deep-research`; recorded gaps for vendor `@google/genai` Nano Banana 3 asset generation and multi-harness plugin manifests preserving `codex_only` isolation; refreshed watchlist (`71` repos). PR #7 adds `parallax-story` with licensed RGBA preparation and Playwright capture tooling,
+plus focused guidance in `ui-motion`, `motion-film`, `animate`, and `system-anatomy`.
+Behavioral A/B evals via `/harden-skill` remain unrun.
 
 ## 2026-12-06: Design skills tier list (8 repositories)
 

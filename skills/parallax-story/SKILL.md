@@ -1,6 +1,6 @@
 ---
 name: parallax-story
-description: Build or verify scroll-driven multi-plane 2.5D parallax storytelling sites with authentic or optional generated layers, RGBA edge-bleed cleanup, one-way transitions, and pixel-contrast QA. Not for general web UIs (web-app-design), app interaction motion (animate, ui-motion), timeline films (motion-film), or cutaways (system-anatomy).
+description: Build or verify scroll-driven 2.5D parallax stories with authentic or optionally generated layers, RGBA cleanup, one-way wipes, and pixel-contrast QA. Use web-app-design for general UI, animate or ui-motion for app motion, motion-film for video, and system-anatomy for cutaway geometry.
 compatibility: Layer cleanup, alpha inspection, and PNG pixel-contrast checks need Node.js 18.11+ with zero external dependencies. Automated multi-viewport capture (scripts/qa_parallax.mjs) uses existing Playwright and Chromium (never installed Google Chrome on macOS); optional WebP export uses cwebp or ffmpeg. Missing optional tools leave affected checks UNAVAILABLE.
 ---
 
@@ -72,7 +72,8 @@ Done when each scene names `z-scene`, `z-mid`/`z-near`, calm pocket, and transit
    node <skill-dir>/scripts/rgba_layers.mjs inspect-alpha --src assets/layers/s1-near.png --require-anchored
    ```
 
-Done when foreground assets pass `--require-anchored` and wipe seams map inside contiguous solid bands.
+Verify that anchored cutouts cover their intended edge and that opaque pixels cover each full
+wipe seam in the render. Use the solid-band report to find candidate spans.
 
 ## 3. Engineer the stage
 
@@ -103,7 +104,8 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
    and boolean `?screenshot=1` / `?reducedMotion=1` strictly via `=== '1'` (never interpolating query
    strings into DOM markup or selectors). Wait for visible images at the requested `?p=` (settled by
    load, `error`, or bounded timeout), `document.fonts.ready`, and 2 `requestAnimationFrame` ticks
-   before setting `document.body.id = "screenshot-ready"`.
+   before setting `data-screenshot-ready="1"` on `document.documentElement`. The runner also
+   accepts the older `#screenshot-ready` marker.
 2. **Run multi-viewport capture and background-only contrast QA:** Reuse an existing preview server
    if running, or stop any temporary QA server started for verification after capture completes:
 
@@ -130,7 +132,11 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
    unasked or launch installed Google Chrome on macOS). When captures run, inspect `1440x900`,
    `1366x768`, `390x844`, `?reducedMotion=1`, and `start - 0.001` / `start` captures side by side.
 
-Done when pixel-contrast audits pass (or `UNAVAILABLE` limits are recorded) and captures review clean.
+Treat every automated contrast pass as screening. Use known sRGB captures and tag text outside
+the runner's default selectors with `data-qa-text`. Check actual compositing separately for
+clipped text and groups with opacity or blend effects. For contrast sign-off, verify the minimum
+contrast over each whole text box or check all below-threshold background areas against actual
+glyph coverage. Record browser or sign-off checks that could not run as separate evidence.
 
 ## 5. Deliver cleanly
 

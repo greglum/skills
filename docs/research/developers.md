@@ -3,13 +3,14 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
-## Google Gemini DemoLab, December 8, 2026
+## Google Gemini DemoLab (`google-gemini/demolab`), December 8, 2026
 
-[Assessment](2026-12-08-google-gemini-demolab.md). Original `SKILL.md` workflow wording and original `png_codec.mjs`, paired with Apache-2.0 adapted `stage-and-prompts.md` and Node.js 18.11+ stdlib scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`, `qa_browser.mjs`) carrying `UPSTREAM_NOTICE` and `scripts/LICENSE-APACHE-2.0.txt`; no upstream npm packages copied.
+[Assessment](2026-12-08-google-gemini-demolab.md). Original wording and Python stdlib tooling in `web-app-design`. The standalone
+`parallax-story` bundle carries Apache-2.0 notices for its adapted prompt reference and Node scripts.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
-| Google Gemini (`google-gemini/demolab`) | Apache-2.0 pin `482f4ef68d6f` (2026-12-08), Copyright 2026 Google LLC; `nano-banana-parallax` (`SKILL.md`, `prompt-recipes.md`, `layer_pipeline.mjs`, `qa_capture.mjs`), `gemini-frontend-design`, and `deep-research` rechecked unchanged from `6a5e3641`; Apache-2.0 adapted `stage-and-prompts.md`, `pixel_contrast.mjs`, `rgba_layers.mjs`, `qa_parallax.mjs`, and `qa_browser.mjs` (`UPSTREAM_NOTICE` + `scripts/LICENSE-APACHE-2.0.txt`), original `png_codec.mjs`, original `parallax-story/SKILL.md` prose, and refinements to `web-app-design`, `deslop-ui`, `ui-motion`, `motion-film`, `system-anatomy`, and `animate` | Commits past `482f4ef68d6f` or changes to WCAG pixel-contrast or Chromium sticky/decode behavior |
+| Google Gemini (`google-gemini/demolab`) | Apache-2.0 pin `482f4ef` (2026-12-08); `check_pixel_contrast.py` + `layered-parallax.md` + opening-format / 3-step type / non-button selection / CSS Color 4 canvas probing / second-order slop (`web-app-design`, `deslop-ui`), copyright-safe Style Anchor intake (`creative-direction`), retained `deep-research` (`6a5e364`); gaps recorded for vendor Nano Banana 3 API generator and multi-harness plugin manifests | Commits past `482f4ef` or native plugin-manifest schema alignment for multi-pack `codex_only` isolation |
 
 ## Design skills tier list (8 repositories), December 6, 2026
 

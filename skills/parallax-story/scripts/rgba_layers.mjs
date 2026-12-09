@@ -237,6 +237,10 @@ export async function cleanRgbaLayer(
     }
   }
 
+  if (zeroCount === total && despeckledPixels > 0) {
+    throw new CliUsageError('Cleanup would remove every visible pixel. Lower --min-neighbors or increase --radius.');
+  }
+
   const outPngBuf = encodePngRgba(width, height, buf);
   let leftPngBuf = null;
   let rightPngBuf = null;

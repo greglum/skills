@@ -95,6 +95,12 @@ test('clean-rgba despeckles stray islands, fills bleed RGB on alpha=0, flips, an
     assert.equal(leftDecoded.data[(25 * W + (W - 1)) * 4 + 3], 0);
     assert.equal(rightDecoded.data[(25 * W + (W - 1)) * 4 + 3], 255);
 
+    const smallPng = path.join(dir, 'small.png');
+    const smallOut = path.join(dir, 'small-clean.png');
+    await fs.promises.writeFile(smallPng, encodePngRgba(8, 8, makeRgbaBuffer(8, 8, 80, 90, 100, 255)));
+    await assert.rejects(cleanRgbaLayer(smallPng, smallOut, { quiet: true }), /remove every visible pixel/);
+    assert.equal(fs.existsSync(smallOut), false);
+
     const overwriteErr = spawnSync(
       'node',
       [RGBA_SCRIPT, 'clean-rgba', '--src', srcPng, '--out', outPng],

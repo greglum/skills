@@ -339,8 +339,8 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
       '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
     document.head.appendChild(style);
+    if (!style.sheet) throw new Error('The page blocked the text-hiding stylesheet.');
   }, usedPageBoxes || trustPageBoxes);
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const bgBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
   await page.evaluate(() => {
     document.getElementById('__qa_hide_text__')?.remove();

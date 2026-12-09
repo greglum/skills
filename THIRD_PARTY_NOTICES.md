@@ -56,7 +56,7 @@ specs, and motion-dynamism / seamless Canvas loop tooling adapt workflows and al
 `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`, checked 2026-11-27). MIT License, Copyright (c) 2026
 Scenario Inc.; the license text follows under "License: scenario-labs/skills".
 
-## skills/parallax-story, skills/web-app-design/scripts/pixel_contrast.mjs
+## skills/parallax-story
 
 `SKILL.md` workflow prose is original synthesis, while [skills/parallax-story/references/stage-and-prompts.md](skills/parallax-story/references/stage-and-prompts.md)
 (adapting `prompt-recipes.md` with its own adaptation notice) and the zero-dependency Node.js
@@ -69,9 +69,7 @@ despeckle / edge-bleed / alpha-bounds algorithms from
 `482f4ef68d6faf4daca4443aca7a63d073f8f21d`, checked 2026-12-08). Apache License, Version 2.0,
 Copyright 2026 Google LLC (`https://www.apache.org/licenses/LICENSE-2.0`); the full license text
 follows under "License: google-gemini/demolab" and ships alongside the adapted scripts in
-[skills/parallax-story/scripts/LICENSE-APACHE-2.0.txt](skills/parallax-story/scripts/LICENSE-APACHE-2.0.txt)
-and
-[skills/web-app-design/scripts/LICENSE-APACHE-2.0.txt](skills/web-app-design/scripts/LICENSE-APACHE-2.0.txt).
+[skills/parallax-story/scripts/LICENSE-APACHE-2.0.txt](skills/parallax-story/scripts/LICENSE-APACHE-2.0.txt).
 No upstream npm packages (`@google/genai`, `sharp`) are bundled, and each adapted script exports
 an `UPSTREAM_NOTICE` carrying Google LLC's copyright notice and summary of local modifications:
 provider-agnostic asset sourcing, pure-stdlib PNG encoding/decoding, IEC 61966-2-1 / WCAG 2.1

@@ -1,11 +1,11 @@
 ---
 name: web-app-design
 description: >-
-  Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md.
-  Audits edit nothing. Not for palettes/fonts (design-system-craft), generative UI
+  Design, build, redesign, or audit a web app from references, or derive/apply a surface DESIGN.md.
+  Audits edit nothing. Not for reusable palettes/fonts (design-system-craft), generative UI
   (bounded-generative-ui), AI-slop (deslop-ui), width fit (fit-surface), diagrams/cutaways
-  (diagram-design, system-anatomy), 2.5D stories (parallax-story), or motion (ui-motion, animate).
-compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ (zero network); scripts/pixel_contrast.mjs uses Node.js 18.11+ (zero deps); scripts/check-variant-browser.mjs uses Node.js 18.11+ plus Playwright and axe-core. App checks use the destination rig; without it, mark visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion skip when absent.
+  (diagram-design, system-anatomy), or motion (ui-motion, animate).
+compatibility: Reference search, draft briefs, variant-board HTML, verify_visual_evidence.py, and check_pixel_contrast.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 
 # Web app design
@@ -88,6 +88,9 @@ reference choices the implementation will carry forward.
 
 For deformable objects, tearing, foil, embossing, or other tactile 3D interactions, read
 [tactile 3D surfaces](references/tactile-3d.md) before choosing topology or shader mechanics.
+For multi-plane 2.5D scroll storytelling sites, read [layered parallax storytelling](references/layered-parallax.md)
+before generating or compositing scene plates. Use installed `parallax-story` for the full
+build workflow, RGBA preparation, and automated chapter captures.
 
 Use installed `frontend-design` here if helpful, or implement directly. Start with the primary
 journey and representative real content; on new public pages, render and verify the hero at
@@ -122,8 +125,13 @@ affected journey and conditions.
 
 Compare the render with the brief and chosen references, and read [rendered
 checks](references/rendered-checks.md) when running visual, geometry, or accessibility checks.
-When text overlays photography, gradients, or layered imagery, audit rendered PNG contrast with `node <skill-dir>/scripts/pixel_contrast.mjs`.
 When packaging before/after captures with source hashes, check them with `python3 -B -I <skill-dir>/scripts/verify_visual_evidence.py`.
+For text over photography, gradients, or layered plates, run box-region contrast screening on an
+sRGB text-hidden capture (passing `--units px --scale <dpr>` or per-box `scale`/`cropX`/`cropY`;
+WCAG sign-off requires `--strict-min` passing over the whole box or checking every
+`below_required_px` area against glyph coverage, not `min_ratio_xy` alone), use `--screen-composite`
+only as first-pass screening, and verify outermost 1px edge contact plus `alpha == 255` opaque wipe
+bands with `python3 -B -I <skill-dir>/scripts/check_pixel_contrast.py`.
 Use installed `web-design-guidelines` for source review, `deslop-ui` for generic UI tells,
 `ui-motion` for interaction motion review, or `fit-surface` for a broad width and data-state
 pass when available; otherwise verify directly. In implementation mode, fix the largest

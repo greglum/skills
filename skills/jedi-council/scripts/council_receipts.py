@@ -23,6 +23,19 @@ from council_prepare import MIN_PANEL_SIZE, VALID_DOORS, VALID_SCHEMA_VERSIONS
 FORBIDDEN_ANON_FIELDS = frozenset({"advisor_id", "provider", "family", "model", "capability_tier"})
 
 
+def _find_leaked_fields(payload: Any) -> set[str]:
+    found: set[str] = set()
+    if isinstance(payload, dict):
+        for key, val in payload.items():
+            if key in FORBIDDEN_ANON_FIELDS:
+                found.add(key)
+            found.update(_find_leaked_fields(val))
+    elif isinstance(payload, list):
+        for item in payload:
+            found.update(_find_leaked_fields(item))
+    return found
+
+
 def optional_action_id(item: dict[str, Any], target_meta: dict[str, Any], ctx: str) -> str:
     """Validate optional action_id against a proposal's declared actions."""
     if "action_id" not in item or item["action_id"] is None:
@@ -92,12 +105,14 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
         if not isinstance(prop, dict):
             raise CouncilInputError(f"bundle.anonymized_proposals[{idx}] must be an object")
         lbl = require_non_empty_str(prop, "label", f"bundle.anonymized_proposals[{idx}]")
+        if lbl in anon_by_lbl:
+            raise CouncilInputError(f"Duplicate label in anonymized_proposals: '{lbl}'")
         anon_by_lbl[lbl] = prop
     if set(anon_by_lbl.keys()) != set(validated.keys()):
         raise CouncilInputError("Bundle key_map labels do not match anonymized_proposals")
     for lbl, meta in validated.items():
         anon = anon_by_lbl[lbl]
-        leaked_fields = sorted(k for k in FORBIDDEN_ANON_FIELDS if k in anon)
+        leaked_fields = sorted(_find_leaked_fields(anon))
         if leaked_fields:
             raise CouncilInputError(
                 f"Bundle anonymized_proposals['{lbl}'] leaked metadata field(s): {', '.join(leaked_fields)}"
@@ -123,7 +138,7 @@ def validate_bundle_key_map(bundle: Any) -> tuple[dict[str, dict[str, Any]], int
             for p_idx, entry in enumerate(packet):
                 if not isinstance(entry, dict):
                     raise CouncilInputError(f"Bundle reviewer_packets['{adv_id}'][{p_idx}] must be an object")
-                leaked = sorted(k for k in FORBIDDEN_ANON_FIELDS if k in entry)
+                leaked = sorted(_find_leaked_fields(entry))
                 if leaked:
                     raise CouncilInputError(
                         f"Bundle reviewer_packets['{adv_id}'][{p_idx}] leaked metadata field(s): {', '.join(leaked)}"

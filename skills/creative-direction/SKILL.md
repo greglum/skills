@@ -53,9 +53,10 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 ## Phase 4: Lock moodboard and brand spec
 
 - **Trim the board to 3-6 references total.** Eighteen unsorted images contradict each other.
+- **Keep moodboard intake clean and rights-safe:** inspect third-party references to summarize their layout, lighting, texture, and palette in one written Style Anchor sentence, and feed image files into generation tools only for your own rendered base plates or project-owned assets.
 - **Give every surviving item a single job:** `light`, `palette`, `material`, `silhouette`, `typography`, or `composition`, plus one explicit anti-reference ("use this metal texture; do not adopt its studio glare").
 - **Enforce one lighting world** per board (never mix soft overcast sky with hard on-camera strobe in one direction).
-- When establishing a visual identity, complete [the brand identity spec](references/brand-spec.md) before drafting SVG logos (`svg-illustration`), 3D lookdev (`blender-scene`), graded film plates (`video-color-grade`), or composited type (`text-overlay`).
+- When establishing a visual identity, complete [the brand identity spec](references/brand-spec.md) before drafting SVG logos (`svg-illustration`), web surfaces (`web-app-design`), 3D lookdev (`blender-scene`), graded film plates (`video-color-grade`), or composited type (`text-overlay`).
 
 ## Common mistakes
 

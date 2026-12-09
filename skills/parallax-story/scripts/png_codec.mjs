@@ -173,7 +173,7 @@ export function decodePngRgba(buf) {
     const dataStart = offset + 8;
     const dataEnd = dataStart + length;
     if (length > 0x7fffffff || dataEnd + 4 > buf.length) throw new CliUsageError('Truncated PNG chunk.');
-    const type = buf.toString('ascii', typeAndDataStart, dataStart);
+    const type = buf.toString('latin1', typeAndDataStart, dataStart);
     if (!PNG_TYPE_RE.test(type)) throw new CliUsageError(`Invalid PNG chunk type "${type}".`);
     if (!sawIhdr && type !== 'IHDR') throw new CliUsageError('PNG stream must begin with IHDR.');
     if (crc32(buf.subarray(typeAndDataStart, dataEnd)) !== buf.readUInt32BE(dataEnd)) {
@@ -416,8 +416,8 @@ function detectImageDemuxer(buf) {
 }
 
 export async function readImageRgba(imagePath) {
-  assertRegularFileNoSymlink(imagePath, 'image');
   const absPath = path.resolve(imagePath);
+  assertRegularFileNoSymlink(absPath, 'image');
   const raw = await fsp.readFile(absPath);
   let unsupportedPngErr = null;
   if (raw.length >= 8 && raw.subarray(0, 8).equals(PNG_SIG)) {

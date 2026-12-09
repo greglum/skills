@@ -380,6 +380,9 @@ export async function checkPixelContrast(
     quiet = false,
   } = {}
 ) {
+  if (!Array.isArray(regions) || regions.length === 0) {
+    throw new CliUsageError('Provide at least one contrast region.');
+  }
   if (!COORDS_MODES.has(coordsMode)) {
     throw new CliUsageError(`Invalid --coords "${coordsMode}"; expected auto, px, or norm.`);
   }
@@ -439,7 +442,10 @@ export async function checkPixelContrast(
     const box = resolveBoxPixels(region, imgW, imgH, coordsMode);
     const [x0, y0, x1, y1] = box;
     const fgLuma = rgbLuma(fr, fg, fb);
-    const skipBusy = Boolean(allowBusyBg || region.allowBusyBg);
+    if (region.allowBusyBg !== undefined && typeof region.allowBusyBg !== 'boolean') {
+      throw new CliUsageError(`${label}.allowBusyBg must be a Boolean.`);
+    }
+    const skipBusy = allowBusyBg || region.allowBusyBg === true;
 
     let chosen;
     let passed;

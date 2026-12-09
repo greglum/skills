@@ -48,10 +48,11 @@ or implementation mode.
      controls where cancellation and retargeting matter, and treat element size changes as
      potentially layout-triggering.
    - **Scroll-driven multi-layer stages:** Anchor full-bleed stages with `position: fixed; inset: 0`
-     over a scroll spacer to avoid Chromium HiDPI `position: sticky` clip limits on tall tracks.
+     over a scroll spacer if the target browser clips a tall sticky stage. Limit fixed positioning
+     to the story's scroll section so it cannot cover neighboring content.
      Because `view()` does not advance on a `position: fixed` stage, drive fixed stages with
      `animation-timeline: scroll(root)` or one passive `requestAnimationFrame`-coalesced progress
-     reader that honors `?p=<0..1>` overrides instead of unbatched `scroll` layout reads. Treat
+     reader. Map progress to the stage's scroll range and honor `?p=<0..1>` overrides. Treat
      omitting `decoding="async"` on cut-revealed high-res `<img>` layers as a browser hint against
      blank decode flashes, warm-decode offscreen plates via `img.decode()` after initial load,
      keep `<= 6` active high-res textures at once, cull fully occluded/offscreen layers
