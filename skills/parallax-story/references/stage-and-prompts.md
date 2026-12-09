@@ -66,7 +66,18 @@ Record one row per chapter before creating media:
 | --- | --- |
 | Last line of body or closing copy crosses a horizon or prop on `1366x768` | Scale display type with `min(vw, dvh)`, tuck foreground layers further outward past their bled border, or move the calm copy pocket in `z-scene`; confirm via `pixel_contrast.mjs --bg-image`. |
 | Muted accent text passes glance check or triggers `INCONCLUSIVE` | Re-run with `--bg-image <clean-bg.png>`; switch to high-contrast ink or a softly feathered `::before` `radial-gradient(closest-side, ...)` backing. |
-| Foreground cutout shows a bright halo fringe | Re-run `rgba_layers.mjs clean-rgba --bleed R,G,B` sampling RGB from the layer's outer edge (note `ffmpeg` `libwebp` may drop transparent RGB unless `cwebp` is used). |
+| Foreground cutout shows a bright halo fringe | Re-run `rgba_layers.mjs clean-rgba --bleed R,G,B` sampling RGB from the layer's outer edge (use PNG for bit-exact edge bleed; lossy `cwebp -exact` retains approximate `alpha=0` RGB, while `ffmpeg` `libwebp` may drop it). |
 | Cutout floats mid-screen or reads as pasted | Bleed off 1 to 2 borders, match camera elevation and real-world scale to `z-scene`, and verify with `inspect-alpha --require-anchored`. |
 | Incoming scene flashes briefly before a wipe starts | Remove pre-activation padding, require `p >= transition.start` before unhiding, warm-decode offscreen plates after Beat 0, and verify `start - 0.001` in `qa_parallax.mjs`. |
 | Double-exposure ghosting during a wipe | Keep both plates at `opacity: 1` and track the `incoming` `clip-path` inside a contiguous solid band from `solidXBands` / `solidYBands`. |
+
+## Adaptation notice
+
+Adapted from `skills/nano-banana-parallax/references/prompt-recipes.md` in
+[`google-gemini/demolab`](https://github.com/google-gemini/demolab/blob/482f4ef68d6faf4daca4443aca7a63d073f8f21d/skills/nano-banana-parallax/references/prompt-recipes.md)
+(`482f4ef68d6faf4daca4443aca7a63d073f8f21d`, Copyright 2026 Google LLC, Apache License 2.0:
+[LICENSE-APACHE-2.0.txt](../scripts/LICENSE-APACHE-2.0.txt)). Local modifications: authentic
+asset order (`photography`, `blender-scene`, `svg-illustration`) before optional generation,
+generalized finale elements and untrusted moodboard boundary, optional cover composition framing,
+and integration with `rgba_layers.mjs` contiguous `solidXBands`/`solidYBands` and
+`pixel_contrast.mjs --bg-image`.

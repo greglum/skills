@@ -61,9 +61,9 @@ Done when each scene names `z-scene`, `z-mid`/`z-near`, calm pocket, and transit
 
    Pass `--flip-x` only when directional light still matches, `--split-left`/`--split-right` for
    symmetrical parting doors, and `--webp-out` when `cwebp` or `ffmpeg` with `libwebp` is on
-   `PATH` (`cwebp -exact` preserves transparent RGB bleed, while `ffmpeg` `libwebp` may discard
-   `alpha=0` RGB). If WebP encoding reports `UNAVAILABLE` (exit `2`), omit `--webp-out` and deliver
-   the cleaned PNGs.
+   `PATH` (use PNG when bit-exact `alpha=0` edge-bleed RGB is needed; lossy `cwebp -exact` retains
+   approximate edge-bleed RGB while `ffmpeg` `libwebp` may discard `alpha=0` RGB). If WebP encoding
+   reports `UNAVAILABLE` (exit `2`), omit `--webp-out` and deliver the cleaned PNGs.
 3. **Verify border anchoring and contiguous wipe spines:** Reject floating-island cutouts and record
    contiguous solid `> 85%` bands (`solidXBands` / `solidYBands`) so the transition seam sits inside
    one solid band rather than across a transparent gap:
@@ -109,7 +109,7 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
 
    ```sh
    node <skill-dir>/scripts/qa_parallax.mjs \
-     --url "http://localhost:8124" --out-dir "/tmp/qa-captures" \
+     --url "http://localhost:8124" --out-dir "$(mktemp -d)" \
      --chapters "0.00,0.06,0.22,0.44,0.66,0.88,0.98" \
      --transitions "0.14:0.20,0.36:0.42,0.58:0.64,0.80:0.86" \
      --cover-allow-busy-bg
@@ -120,9 +120,10 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
    (`>= 4.5:1` body, `>= 3.0:1` large display, worst-15%, `3x2` sub-cells, bottom-30% last-line,
    `bg_std <= 0.20`; `--cover-allow-busy-bg` scoped to Z-sandwiched cover titles; page
    `window.__QA_TEXT_BOXES__` ignored unless `--trust-page-boxes` is explicitly passed). Direct
-   PNG checks use `node <skill-dir>/scripts/pixel_contrast.mjs --image <png> --bg-image <bg-png> --boxes <json>`;
-   single-screenshot mode without `--bg-image` fails closed (`INCONCLUSIVE`, exit `1`) whenever
-   glyph masking turns an unmasked failure into a pass.
+   PNG checks use `node <skill-dir>/scripts/pixel_contrast.mjs --image <png> --bg-image <bg-png> --boxes <json>`
+   (pass `--matte <color>` if checking translucent PNGs; opaque captures fail closed on `alpha < 255`
+   without `--matte`); single-screenshot mode without `--bg-image` fails closed (`INCONCLUSIVE`,
+   exit `1`) whenever glyph masking turns an unmasked failure into a pass.
 3. **Playwright / sandbox fallback and visual review:** If Playwright, headless Chromium, or local
    port binding is absent (`UNAVAILABLE`), run offline `rgba_layers.mjs` and standalone
    `pixel_contrast.mjs` checks and report browser capture as `UNAVAILABLE` (never install packages

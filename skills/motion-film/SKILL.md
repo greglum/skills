@@ -1,6 +1,6 @@
 ---
 name: motion-film
-description: "Create, edit, audit, or render timeline films: live action, shorts, demos (including CLI), explainers, motion graphics, or web films. Verify renders and exports. Not UI motion (animate, ui-motion, review-animations), spatial explainers (system-anatomy), clip cuts (repurpose-long-video), thumbnails (thumbnail-production), or campaigns (content-marketing)."
+description: "Create, edit, audit, or render timeline films: live action, shorts, demos (CLI), explainers, motion graphics, or web films. Verify renders and exports. Not UI motion (animate, ui-motion, review-animations), cutaways (system-anatomy), 2.5D (parallax-story), clips (repurpose-long-video), thumbnails (thumbnail-production), or campaigns (content-marketing)."
 compatibility: "Needs the project's renderer/capture surface plus ffmpeg/ffprobe for export inspection. Helpers (contact_sheet.py, compare_frames.py, pair_event_frames.py, probe_export.py, check_motion.py, check_dynamism.py, cut_blinks.py, check_tape.py, inspect_glb.py, render_loop.mjs) need Python 3.10+ + ffmpeg/ffprobe (Node + Playwright for loop renders; optional vhs/ttyd for CLI demo tapes). Companion deslop is optional. Otherwise audit source only."
 ---
 

@@ -58,11 +58,12 @@ Scenario Inc.; the license text follows under "License: scenario-labs/skills".
 
 ## skills/parallax-story, skills/web-app-design/scripts/pixel_contrast.mjs
 
-Skill workflow prose is original synthesis, while the zero-dependency Node.js standard library
-scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs`) adapt the 2.5D
-scroll-stage QA runner, WCAG pixel-contrast distribution checks (median, worst-15%, `3x2`
-sub-cells, bottom-30% last-line clearance, background luminance variance), and RGBA despeckle /
-edge-bleed / alpha-bounds algorithms from
+`SKILL.md` workflow prose is original synthesis, while [skills/parallax-story/references/stage-and-prompts.md](skills/parallax-story/references/stage-and-prompts.md)
+(adapting `prompt-recipes.md` with its own adaptation notice) and the zero-dependency Node.js
+standard library scripts (`pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs`) adapt
+the 2.5D scroll-stage recipe, QA runner, WCAG pixel-contrast distribution checks (median, worst-15%,
+`3x2` sub-cells, bottom-30% last-line clearance, background luminance variance), and RGBA
+despeckle / edge-bleed / alpha-bounds algorithms from
 [google-gemini/demolab](https://github.com/google-gemini/demolab) (`skills/nano-banana-parallax`,
 `skills/gemini-frontend-design`, `skills/deep-research`, revision
 `482f4ef68d6faf4daca4443aca7a63d073f8f21d`, checked 2026-12-08). Apache License, Version 2.0,

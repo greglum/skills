@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const MAX_IMAGE_PIXELS = 64_000_000;
 const PNG_TYPE_RE = /^[A-Za-z]{4}$/;
+const VALID_PNG_DEPTHS = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] };
 
 const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -191,24 +192,28 @@ export function decodePngRgba(buf) {
       if (width < 1 || height < 1 || width * height > MAX_IMAGE_PIXELS) {
         throw new CliUsageError(`Unsupported PNG dimensions: ${width}x${height}.`);
       }
-      if (![0, 2, 3, 4, 6].includes(colorType)) {
+      if (!Object.hasOwn(VALID_PNG_DEPTHS, colorType)) {
         throw new CliUsageError(`Unsupported PNG color type ${colorType}.`);
+      }
+      if (!VALID_PNG_DEPTHS[colorType].includes(bitDepth)) {
+        throw new CliUsageError(`Unsupported PNG bit depth ${bitDepth} for color type ${colorType}.`);
       }
       if (compression !== 0 || filterMethod !== 0) {
         throw new CliUsageError('Unsupported PNG compression or filter method.');
       }
-      if (bitDepth === 16) {
-        throw new UnsupportedPngFeatureError('Unsupported PNG bit depth 16; expected 8-bit PNG.');
+      if (interlace !== 0 && interlace !== 1) {
+        throw new CliUsageError(`Unsupported PNG interlace method ${interlace}.`);
       }
       if (bitDepth !== 8) {
-        throw new CliUsageError(`Unsupported PNG bit depth ${bitDepth}; expected 8-bit PNG.`);
+        throw new UnsupportedPngFeatureError(`Unsupported PNG bit depth ${bitDepth}; expected 8-bit PNG.`);
       }
       if (interlace === 1) {
         throw new UnsupportedPngFeatureError('Unsupported interlaced PNG layout.');
       }
-      if (interlace !== 0) throw new CliUsageError(`Unsupported PNG interlace method ${interlace}.`);
     } else if (type === 'PLTE') {
-      if (sawPlte || sawIdat) throw new CliUsageError('Invalid PNG PLTE chunk position or duplicate.');
+      if (sawPlte || sawIdat || sawTrns) {
+        throw new CliUsageError('Invalid PNG PLTE chunk position or duplicate.');
+      }
       if (colorType === 0 || colorType === 4) {
         throw new CliUsageError('PNG PLTE chunk is invalid for grayscale color types.');
       }
@@ -381,6 +386,29 @@ export function encodePngRgba(width, height, rgba) {
   ]);
 }
 
+function detectImageDemuxer(buf) {
+  if (buf.length >= 8 && buf.subarray(0, 8).equals(PNG_SIG)) return 'png_pipe';
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpeg_pipe';
+  if (
+    buf.length >= 12 &&
+    buf.toString('ascii', 0, 4) === 'RIFF' &&
+    buf.toString('ascii', 8, 12) === 'WEBP'
+  ) {
+    return 'webp_pipe';
+  }
+  const head6 = buf.length >= 6 ? buf.toString('ascii', 0, 6) : '';
+  if (head6 === 'GIF87a' || head6 === 'GIF89a') return 'gif_pipe';
+  if (buf.length >= 2 && buf[0] === 0x42 && buf[1] === 0x4d) return 'bmp_pipe';
+  if (
+    buf.length >= 4 &&
+    ((buf[0] === 0x49 && buf[1] === 0x49 && buf[2] === 0x2a && buf[3] === 0x00) ||
+      (buf[0] === 0x4d && buf[1] === 0x4d && buf[2] === 0x00 && buf[3] === 0x2a))
+  ) {
+    return 'tiff_pipe';
+  }
+  return null;
+}
+
 export async function readImageRgba(imagePath) {
   assertRegularFileNoSymlink(imagePath, 'image');
   const absPath = path.resolve(imagePath);
@@ -394,18 +422,43 @@ export async function readImageRgba(imagePath) {
       unsupportedPngErr = err;
     }
   }
+  const demuxer = detectImageDemuxer(raw);
+  if (!demuxer) {
+    throw new CliUsageError(
+      `Unsupported image format for "${imagePath}"; expected PNG, JPEG, WebP, GIF, BMP, or TIFF.`
+    );
+  }
   const proc = spawnSync(
     'ffmpeg',
-    ['-v', 'error', '-i', absPath, '-frames:v', '1', '-pix_fmt', 'rgba', '-f', 'image2pipe', '-vcodec', 'png', '-'],
-    { maxBuffer: 128 * 1024 * 1024 }
+    [
+      '-v',
+      'error',
+      '-protocol_whitelist',
+      'pipe',
+      '-f',
+      demuxer,
+      '-i',
+      'pipe:0',
+      '-frames:v',
+      '1',
+      '-pix_fmt',
+      'rgba',
+      '-f',
+      'image2pipe',
+      '-vcodec',
+      'png',
+      '-',
+    ],
+    { input: raw, maxBuffer: 128 * 1024 * 1024, timeout: 30_000 }
   );
   if (proc.error) {
     if (proc.error.code === 'ENOENT') {
       throw new CliUsageError(
-        unsupportedPngErr
-          ? `${unsupportedPngErr.message} Conversion requires ffmpeg on PATH.`
-          : `Non-PNG image "${imagePath}" requires ffmpeg on PATH, or pass an 8-bit PNG.`
+        `UNAVAILABLE: ${unsupportedPngErr ? unsupportedPngErr.message : `Non-PNG image "${imagePath}"`} requires ffmpeg on PATH.`
       );
+    }
+    if (proc.error.code === 'ETIMEDOUT') {
+      throw new CliUsageError(`ffmpeg timed out decoding "${imagePath}".`);
     }
     throw new CliUsageError(`Failed to decode "${imagePath}" with ffmpeg: ${proc.error.message}`);
   }

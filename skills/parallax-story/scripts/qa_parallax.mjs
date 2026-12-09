@@ -83,12 +83,17 @@ export function buildTransitionStops(transitions) {
   for (let i = 0; i < transitions.length; i++) {
     const { start, end, startStr } = transitions[i];
     const span = end - start;
+    const fracStop = (frac) => {
+      const raw = start + span * frac;
+      const candidate = span >= 1e-7 ? Number(raw.toPrecision(10)) : raw;
+      return Math.max(start, Math.min(end, candidate));
+    };
     const items = [
       ['pre', Math.max(0, Number((start - 0.001).toPrecision(12))), null],
       ['start', start, startStr ?? String(start)],
-      ['25', Number((start + span * 0.25).toPrecision(10)), null],
-      ['50', Number((start + span * 0.5).toPrecision(10)), null],
-      ['95', Number((start + span * 0.95).toPrecision(10)), null],
+      ['25', fracStop(0.25), null],
+      ['50', fracStop(0.5), null],
+      ['95', fracStop(0.95), null],
     ];
     for (const [suffix, pVal, exactStr] of items) {
       stops.push({ transitionIndex: i + 1, suffix, p: pVal, pStr: exactStr ?? String(pVal) });
@@ -292,7 +297,10 @@ async function extractPageDiagnostics(
             }
           }
           const lbl = String(picked.label || 'text');
-          const op = rawBox && typeof rawBox.opacity === 'number' ? rawBox.opacity : 1;
+          const op =
+            rawBox && typeof rawBox.opacity === 'number' && Number.isFinite(rawBox.opacity)
+              ? Math.max(0, Math.min(1, rawBox.opacity))
+              : 1;
           picked.color = resolveRgba(picked.color, op);
           picked.allowBusyBg = Boolean(isCoverArg && coverAllowArg && /cover|hero|title|h1/i.test(lbl));
           return picked;
@@ -330,26 +338,83 @@ async function extractPageDiagnostics(
 
         const cs = getComputedStyle(el);
         const tag = el.tagName.toLowerCase();
-        const x0 = Math.max(0, Math.round(r.left));
-        const y0 = Math.max(0, Math.round(r.top));
-        const x1 = Math.min(vw, Math.round(r.right));
-        const y1 = Math.min(vh, Math.round(r.bottom));
-        if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+        const isCoverTitle = Boolean(
+          isCoverArg && coverAllowArg && (tag === 'h1' || el.classList.contains('cover-title'))
+        );
+        const elColor = resolveRgba(cs.color, effOp);
+        const elSize = parseFloat(cs.fontSize || '16');
+        const elWeight = parseInt(cs.fontWeight || '400', 10) || 400;
 
-        if (markBgArg) el.setAttribute('data-qa-bg-hide', '1');
-        boxes.push({
-          label: el.getAttribute('data-qa-label') || `${tag}: ${text.replace(/\s+/g, ' ').slice(0, 36)}`,
-          color: resolveRgba(cs.color, effOp),
-          fontSize: parseFloat(cs.fontSize || '16'),
-          fontWeight: parseInt(cs.fontWeight || '400', 10) || 400,
-          x0,
-          y0,
-          x1,
-          y1,
-          allowBusyBg: Boolean(
-            isCoverArg && coverAllowArg && (tag === 'h1' || el.classList.contains('cover-title'))
-          ),
-        });
+        const runs = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let tn;
+        while ((tn = walker.nextNode())) {
+          const runText = (tn.textContent || '').trim();
+          if (!runText) continue;
+          const ownerEl = tn.parentElement;
+          if (!ownerEl || ownerEl.closest('dialog:not([open])')) continue;
+          if (ownerEl !== el && ownerEl.closest(selector) !== el) continue;
+          const oOp = effectiveOpacity(ownerEl);
+          if (oOp <= 0.01) continue;
+          const oCs = ownerEl === el ? cs : getComputedStyle(ownerEl);
+          runs.push({
+            tn,
+            runText,
+            ownerEl,
+            oColor: ownerEl === el ? elColor : resolveRgba(oCs.color, oOp),
+            oSize: parseFloat(oCs.fontSize || '16'),
+            oWeight: parseInt(oCs.fontWeight || '400', 10) || 400,
+          });
+        }
+        if (runs.length === 0) continue;
+
+        const allSameStyle = runs.every(
+          (u) => u.oColor === elColor && u.oSize === elSize && u.oWeight === elWeight
+        );
+        if (allSameStyle) {
+          const x0 = Math.max(0, Math.round(r.left));
+          const y0 = Math.max(0, Math.round(r.top));
+          const x1 = Math.min(vw, Math.round(r.right));
+          const y1 = Math.min(vh, Math.round(r.bottom));
+          if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+          if (markBgArg) el.setAttribute('data-qa-bg-hide', '1');
+          boxes.push({
+            label: el.getAttribute('data-qa-label') || `${tag}: ${text.replace(/\s+/g, ' ').slice(0, 36)}`,
+            color: elColor,
+            fontSize: elSize,
+            fontWeight: elWeight,
+            x0,
+            y0,
+            x1,
+            y1,
+            allowBusyBg: isCoverTitle,
+          });
+        } else {
+          const baseLabel = el.getAttribute('data-qa-label') || tag;
+          for (const u of runs) {
+            const range = document.createRange();
+            range.selectNodeContents(u.tn);
+            const rr = range.getBoundingClientRect();
+            const x0 = Math.max(0, Math.round(rr.left));
+            const y0 = Math.max(0, Math.round(rr.top));
+            const x1 = Math.min(vw, Math.round(rr.right));
+            const y1 = Math.min(vh, Math.round(rr.bottom));
+            if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+            if (markBgArg) u.ownerEl.setAttribute('data-qa-bg-hide', '1');
+            boxes.push({
+              label: `${baseLabel}: ${u.runText.replace(/\s+/g, ' ').slice(0, 36)}`,
+              color: u.oColor,
+              fontSize: u.oSize,
+              fontWeight: u.oWeight,
+              x0,
+              y0,
+              x1,
+              y1,
+              allowBusyBg: isCoverTitle,
+            });
+          }
+          if (markBgArg) el.setAttribute('data-qa-bg-hide', '1');
+        }
       }
       return { boxes, brokenImages, usedPageBoxes: false };
     },
@@ -371,11 +436,11 @@ async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPageBoxes,
       ? ', h1, h2, h3, h4, h5, h6, p, a, button, li, span, label, figcaption, address, .cover-title, .brand-mark, [data-qa-text]'
       : '';
     style.textContent =
-      `[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *${extra}` +
-      ' { color: transparent !important; -webkit-text-fill-color: transparent !important; ' +
+      `[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *, [data-qa-bg-hide="1"]::before, [data-qa-bg-hide="1"]::after${extra}` +
+      ' { -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; ' +
       'text-shadow: none !important; caret-color: transparent !important; }\n' +
-      '[data-qa-bg-hide="1"]::placeholder { color: transparent !important; -webkit-text-fill-color: transparent !important; }\n' +
-      '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; }';
+      '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
+      '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
     document.head.appendChild(style);
   }, usedPageBoxes || trustPageBoxes);
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -387,6 +452,49 @@ async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPageBoxes,
     }
   });
   await writeFileSafe(outBgPng, bgBuf, 'background PNG', force);
+}
+
+export async function handleLocalNavigationRoute(route, allowRemote, onBlocked) {
+  const req = route.request();
+  if (!req.isNavigationRequest()) return route.continue();
+  let currentUrl = req.url();
+  if (!isAllowedNavigationUrl(currentUrl, allowRemote)) {
+    onBlocked?.(`Blocked non-local navigation/redirect: ${sanitizeLogText(currentUrl)}`);
+    return route.abort('blockedbyclient');
+  }
+  if (allowRemote || !/^https?:/i.test(currentUrl)) return route.continue();
+
+  let currentMethod = typeof req.method === 'function' ? req.method() : 'GET';
+  for (let hop = 0; hop < 10; hop++) {
+    const fetchOpts =
+      hop === 0
+        ? { maxRedirects: 0 }
+        : { url: currentUrl, method: currentMethod, maxRedirects: 0 };
+    const resp = await route.fetch(fetchOpts);
+    const status = resp.status();
+    if (status >= 300 && status < 400) {
+      const headers = resp.headers ? resp.headers() : {};
+      const loc = headers.location || headers.Location;
+      if (!loc) return route.fulfill({ response: resp });
+      let nextUrl;
+      try {
+        nextUrl = new URL(loc, currentUrl).toString();
+      } catch {
+        onBlocked?.(`Blocked malformed redirect Location: ${sanitizeLogText(loc)}`);
+        return route.abort('blockedbyclient');
+      }
+      if (!isAllowedNavigationUrl(nextUrl, false)) {
+        onBlocked?.(`Blocked non-local redirect target: ${sanitizeLogText(nextUrl)}`);
+        return route.abort('blockedbyclient');
+      }
+      if (status !== 307 && status !== 308) currentMethod = 'GET';
+      currentUrl = nextUrl;
+      continue;
+    }
+    return route.fulfill({ response: resp });
+  }
+  onBlocked?.(`Blocked excessive redirect chain from: ${sanitizeLogText(req.url())}`);
+  return route.abort('blockedbyclient');
 }
 
 async function captureFrame(context, summary, opts, job) {
@@ -406,18 +514,14 @@ async function captureFrame(context, summary, opts, job) {
   page.on('pageerror', (err) => errors.push(sanitizeLogText(err.message)));
 
   if (!opts.allowRemote) {
-    await page.route('**/*', (route) => {
-      const req = route.request();
-      if (req.isNavigationRequest() && req.frame() === page.mainFrame() && !isAllowedNavigationUrl(req.url(), false)) {
-        errors.push(`Blocked non-local main-frame navigation/redirect: ${sanitizeLogText(req.url())}`);
-        return route.abort('blockedbyclient');
-      }
-      return route.continue();
-    });
+    await page.route('**/*', (route) =>
+      handleLocalNavigationRoute(route, false, (msg) => errors.push(msg))
+    );
   }
 
   try {
     if (emulateReducedMotion) await page.emulateMedia({ reducedMotion: 'reduce' });
+    const isFileUrl = new URL(url).protocol === 'file:';
     const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: opts.waitTimeoutMs });
     if (!isAllowedNavigationUrl(page.url(), opts.allowRemote)) {
       const msg = `Blocked landed URL outside allowlist: ${sanitizeLogText(page.url())}`;
@@ -426,7 +530,7 @@ async function captureFrame(context, summary, opts, job) {
       summary.allPassed = false;
       return { outPng, outBgPng, boxes: null };
     }
-    if (!resp || !resp.ok()) {
+    if (!isFileUrl && (!resp || !resp.ok())) {
       const msg = `HTTP ${resp ? resp.status() : 'no-response'} for ${sanitizeLogText(url)}`;
       errors.push(msg);
       console.error(`  [FAIL] ${tag}: ${msg}`);
@@ -582,6 +686,9 @@ async function main() {
   const executablePath = validateExecutablePath(opts.executable || process.env.CHROME_PATH || undefined);
   const { chromium } = await loadPlaywright(opts.playwrightPath);
 
+  if (opts.force) {
+    await fsp.rm(reportPath, { force: true });
+  }
   await fsp.mkdir(outDirResolved, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath });
   const summary = { captures: [], contrastAudits: [], pageErrors: [], allPassed: true };

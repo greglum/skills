@@ -159,7 +159,39 @@ function resolveBoxPixels(region, imgW, imgH) {
   return [ix0, iy0, ix1, iy1];
 }
 
-function patchBgStats(rgba, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGlyphs = true) {
+function sampleRgb(rgba, i, matteRgb, regionLabel) {
+  const a = rgba[i + 3];
+  const r = rgba[i];
+  const g = rgba[i + 1];
+  const b = rgba[i + 2];
+  if (a === 255) return [r, g, b];
+  if (!matteRgb) {
+    throw new CliUsageError(
+      `Region "${regionLabel}" contains translucent pixels (alpha < 255); capture an opaque screenshot or pass --matte <color>.`
+    );
+  }
+  const pa = a / 255;
+  return [
+    Math.round(pa * r + (1 - pa) * matteRgb[0]),
+    Math.round(pa * g + (1 - pa) * matteRgb[1]),
+    Math.round(pa * b + (1 - pa) * matteRgb[2]),
+  ];
+}
+
+function patchBgStats(
+  rgba,
+  imgW,
+  x0,
+  y0,
+  x1,
+  y1,
+  fgRgb,
+  fgAlpha,
+  fgLuma,
+  maskGlyphs = true,
+  matteRgb = null,
+  regionLabel = 'text'
+) {
   const [fr, fg, fb] = fgRgb;
   const threshSq = 38 * 38;
   const w = x1 - x0;
@@ -174,9 +206,10 @@ function patchBgStats(rgba, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGl
     const sb = [];
     for (let p = 0; p < total; p += step) {
       const i = ((y0 + Math.floor(p / w)) * imgW + x0 + (p % w)) * 4;
-      sr.push(rgba[i]);
-      sg.push(rgba[i + 1]);
-      sb.push(rgba[i + 2]);
+      const [r, g, b] = sampleRgb(rgba, i, matteRgb, regionLabel);
+      sr.push(r);
+      sg.push(g);
+      sb.push(b);
     }
     const med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
     mr = fgAlpha * fr + (1 - fgAlpha) * med(sr);
@@ -190,9 +223,10 @@ function patchBgStats(rgba, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGl
     for (let y = y0; y < y1; y++) {
       for (let x = x0; x < x1; x++) {
         const i = (y * imgW + x) * 4;
-        const dr = rgba[i] - mr;
-        const dg = rgba[i + 1] - mg;
-        const db = rgba[i + 2] - mb;
+        const [r, g, b] = sampleRgb(rgba, i, matteRgb, regionLabel);
+        const dr = r - mr;
+        const dg = g - mg;
+        const db = b - mb;
         if (dr * dr + dg * dg + db * db > threshSq) bgCount++;
       }
     }
@@ -210,9 +244,7 @@ function patchBgStats(rgba, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGl
   for (let y = y0; y < y1; y++) {
     for (let x = x0; x < x1; x++) {
       const i = (y * imgW + x) * 4;
-      const r = rgba[i];
-      const g = rgba[i + 1];
-      const b = rgba[i + 2];
+      const [r, g, b] = sampleRgb(rgba, i, matteRgb, regionLabel);
       if (!useAll) {
         const dr = r - mr;
         const dg = g - mg;
@@ -266,9 +298,13 @@ function evaluateRegion(
   reqWorst,
   maxLumaStd,
   skipBusy,
-  maskGlyphs
+  maskGlyphs,
+  matteRgb,
+  regionLabel
 ) {
-  const main = patchBgStats(data, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGlyphs);
+  const main = patchBgStats(
+    data, imgW, x0, y0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGlyphs, matteRgb, regionLabel
+  );
   const medRatio = percentileSorted(main.ratios, 50);
   const worstP15 = percentileSorted(main.ratios, 15);
   const bgStd = main.std;
@@ -276,7 +312,9 @@ function evaluateRegion(
   const boxW = x1 - x0;
   const boxH = y1 - y0;
   const botY0 = Math.max(y0, Math.min(y1 - 1, y0 + Math.floor(boxH * 0.7)));
-  const bot = patchBgStats(data, imgW, x0, botY0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGlyphs);
+  const bot = patchBgStats(
+    data, imgW, x0, botY0, x1, y1, fgRgb, fgAlpha, fgLuma, maskGlyphs, matteRgb, regionLabel
+  );
   const lastLineMed = percentileSorted(bot.ratios, 50);
   const lastLineP20 = percentileSorted(bot.ratios, 20);
 
@@ -290,7 +328,9 @@ function evaluateRegion(
         const cx0 = x0 + Math.round((boxW * c) / cols);
         const cx1 = x0 + Math.round((boxW * (c + 1)) / cols);
         if (cx1 > cx0 && cy1 > cy0) {
-          const cell = patchBgStats(data, imgW, cx0, cy0, cx1, cy1, fgRgb, fgAlpha, fgLuma, maskGlyphs);
+          const cell = patchBgStats(
+            data, imgW, cx0, cy0, cx1, cy1, fgRgb, fgAlpha, fgLuma, maskGlyphs, matteRgb, regionLabel
+          );
           worstCellMed = Math.min(worstCellMed, percentileSorted(cell.ratios, 50));
         }
       }
@@ -328,6 +368,7 @@ export async function checkPixelContrast(
   regions,
   {
     bgImagePath = null,
+    matteColor = null,
     minRatioOverride = null,
     worstFactor = 0.85,
     maxLumaStd = 0.2,
@@ -339,6 +380,12 @@ export async function checkPixelContrast(
     minRatioOverride = parseNum(minRatioOverride, '--min-ratio', 0, Infinity, true);
   }
   maxLumaStd = parseNum(maxLumaStd, '--max-luma-std', 0, 1);
+  let matteRgb = null;
+  if (matteColor !== null && matteColor !== undefined && String(matteColor).trim() !== '') {
+    const [mr, mg, mb, ma] = parseCssColor(matteColor);
+    if (ma < 0.999) throw new CliUsageError('--matte color must be opaque.');
+    matteRgb = [mr, mg, mb];
+  }
   if (!imagePath && !bgImagePath) {
     throw new CliUsageError('Provide imagePath or bgImagePath.');
   }
@@ -392,15 +439,15 @@ export async function checkPixelContrast(
     let inconclusive = false;
     if (bg) {
       chosen = evaluateRegion(
-        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, false
+        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, false, matteRgb, label
       );
       passed = chosen.reasons.length === 0;
     } else {
       const masked = evaluateRegion(
-        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, true
+        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, true, matteRgb, label
       );
       const unmasked = evaluateRegion(
-        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, false
+        data, imgW, box, fgRgb, fgAlpha, fgLuma, reqRatio, reqWorst, maxLumaStd, skipBusy, false, matteRgb, label
       );
       if (unmasked.reasons.length === 0) {
         chosen = unmasked;
@@ -462,8 +509,9 @@ Audit WCAG 2.1 pixel contrast behind text boxes (median, worst-15%, 3x2 sub-cell
 bottom-30% last-line clearance, and background luminance std dev).
 
 Options:
-  --image <path>         Screenshot PNG path (non-PNG or 16-bit/interlaced converts via ffmpeg)
+  --image <path>         Screenshot PNG path (non-PNG or non-8-bit/interlaced converts via ffmpeg)
   --bg-image <path>      Clean background-only PNG (disables glyph masking for exact audit)
+  --matte <color>        Opaque CSS backing color for translucent PNGs (default: reject alpha < 255)
   --boxes <path>         JSON file containing { boxes: [...] } or [...]
   --region <spec>        'label|color|x0,y0,x1,y1[|fontSize[|fontWeight]]'
   --min-ratio <num>      Override required WCAG contrast ratio
@@ -503,6 +551,7 @@ async function main() {
         help: { type: 'boolean', short: 'h' },
         image: { type: 'string' },
         'bg-image': { type: 'string' },
+        matte: { type: 'string' },
         boxes: { type: 'string', multiple: true },
         region: { type: 'string', multiple: true },
         'min-ratio': { type: 'string' },
@@ -547,6 +596,7 @@ async function main() {
 
   const audit = await checkPixelContrast(imageArg, regions, {
     bgImagePath: bgImageArg,
+    matteColor: values.matte !== undefined ? values.matte : null,
     minRatioOverride: values['min-ratio'] !== undefined ? values['min-ratio'] : null,
     maxLumaStd: values['max-luma-std'] !== undefined ? values['max-luma-std'] : 0.2,
     allowBusyBg: Boolean(values['allow-busy-bg']),

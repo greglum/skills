@@ -23,7 +23,8 @@ kind of surface needs beyond a tidy screenshot.
   `node <skill-dir>/scripts/pixel_contrast.mjs --image <png> [--bg-image <bg-png>] (--boxes <json> | --region 'label|color|x0,y0,x1,y1[|fontSize[|fontWeight]]')`.
   Supply a glyph-hidden background capture via `--bg-image` whenever available so 100% of
   background pixels are audited without foreground color masking (`--image` alone runs as a
-  fail-closed estimate that flags `INCONCLUSIVE` if masking hides failing pixels). Provide
+  fail-closed estimate that flags `INCONCLUSIVE` if masking hides failing pixels; translucent
+  captures require `--matte <color>` or reject `alpha < 255`). Provide
   `deviceScaleFactor: 1` CSS pixel boxes (or `0..1` normalized coordinates); on full-bleed or
   hero imagery overlays, check `1440x900` (`16:10`), short-height `1366x768` (`16:9`), and
   `390x844` mobile so median contrast, worst-15% pixels, `3x2` sub-cells, bottom-30% last-line

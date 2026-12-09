@@ -6,13 +6,12 @@ skill, prompt recipes, `layer_pipeline.mjs`, and `qa_capture.mjs` in `google-gem
 (commit `482f4ef68d6faf4daca4443aca7a63d073f8f21d`, Copyright 2026 Google LLC; Apache License 2.0:
 https://www.apache.org/licenses/LICENSE-2.0).
 
-Workflow prose is original synthesis. The bundled scripts `scripts/rgba_layers.mjs`,
-`scripts/qa_parallax.mjs`, and shared `scripts/pixel_contrast.mjs` are Apache-2.0 zero-dependency
-Node.js 18+ standard library adaptations of upstream's RGBA cleanup, alpha inspection, contrast
-sampling, and capture runner, paired with an original pure-stdlib `scripts/png_codec.mjs` module.
-Each adapted script exports `UPSTREAM_NOTICE`, and the full Apache License 2.0 text ships inside
-this skill bundle at `scripts/LICENSE-APACHE-2.0.txt`. No upstream npm packages (`@google/genai`,
-`sharp`) are copied or bundled.
+`SKILL.md` workflow prose is original synthesis. The reference guide `references/stage-and-prompts.md`
+adapts `skills/nano-banana-parallax/references/prompt-recipes.md`, and the bundled scripts
+`scripts/rgba_layers.mjs`, `scripts/qa_parallax.mjs`, and shared `scripts/pixel_contrast.mjs` are
+Apache-2.0 zero-dependency Node.js 18+ standard library adaptations of upstream's RGBA cleanup,
+alpha inspection, contrast sampling, and capture runner, paired with an original pure-stdlib
+`scripts/png_codec.mjs` module. Each adapted file retains Google LLC's copyright notice and summarizes local modifications (`UPSTREAM_NOTICE` in the scripts and an adaptation notice in `references/stage-and-prompts.md`), and the full Apache License 2.0 text ships inside this skill bundle at `scripts/LICENSE-APACHE-2.0.txt`. No upstream npm packages (`@google/genai`, `sharp`) are copied or bundled.
 
 ## Local departures and hardening
 
@@ -31,8 +30,9 @@ this skill bundle at `scripts/LICENSE-APACHE-2.0.txt`. No upstream npm packages 
   `390x844`.
 - **Contiguous solid bands and WebP probe:** `rgba_layers.mjs inspect-alpha` returns contiguous
   `solidXBands` / `solidYBands` runs rather than spanning transparent gaps; `clean-rgba --webp-out`
-  probes `cwebp -version` (`-exact`) and `ffmpeg -hide_banner -encoders` (`libwebp`) before writing
-  any output files.
+  probes `cwebp -version` (`-exact` under lossy `-q 88`, retaining approximate `alpha=0` edge-bleed
+  RGB rather than bit-exact PNG bytes) and `ffmpeg -hide_banner -encoders` (`libwebp`) before
+  writing any output files, staging inputs privately and blocking duplicate canonical paths.
 - **Safety and portability guards:** Preflights every planned PNG, background PNG, box JSON, and
   `qa_report.json` path (rejecting symlinks via `lstatSync`, preventing overwrites without `--force`,
   and writing exclusively/atomically), ignores `window.__QA_TEXT_BOXES__` unless `--trust-page-boxes`

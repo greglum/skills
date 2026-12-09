@@ -34,10 +34,11 @@
 
 ## 4. Applied changes
 
-Skill prose is original synthesis, while `pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs`
-are Apache-2.0 adaptations (`482f4ef68d6f`, Copyright 2026 Google LLC; `UPSTREAM_NOTICE` in each
-adapted script plus `scripts/LICENSE-APACHE-2.0.txt` in both bundles and `THIRD_PARTY_NOTICES.md`),
-paired with an original zero-dependency `png_codec.mjs` module.
+Skill prose (`SKILL.md`) is original synthesis, while `references/stage-and-prompts.md` and
+scripts `pixel_contrast.mjs`, `rgba_layers.mjs`, and `qa_parallax.mjs` are Apache-2.0 adaptations
+(`482f4ef68d6f`, Copyright 2026 Google LLC; `UPSTREAM_NOTICE` in each adapted script, adaptation
+notice in `stage-and-prompts.md`, `scripts/LICENSE-APACHE-2.0.txt` in both bundles, and full
+license text in `THIRD_PARTY_NOTICES.md`), paired with an original zero-dependency `png_codec.mjs` module.
 
 1. **Shared zero-dependency PNG codec and pixel-contrast auditor (`skills/web-app-design/scripts/{png_codec,pixel_contrast}.mjs`, `skills/parallax-story/scripts/{png_codec,pixel_contrast}.mjs`):** Original pure-stdlib PNG codec and output guards (`png_codec.mjs`: IHDR-first ordering, chunk multiplicity/length checks, unknown critical chunk rejection, bounded `zlib.inflateSync` `maxOutputLength`, 8-bit `tRNS` masking, all 5 scanline filters, CRC32 check, color types 0/2/3/4/6, `ffmpeg -pix_fmt rgba` fallback for 16-bit/interlaced/non-PNG inputs, symlink/exclusive `writeFileSafe`, ANSI loop sanitizer) + Apache-2.0 adapted contrast auditor (`pixel_contrast.mjs`: WCAG 2.1 `0.04045` linearization, CSS Color 4 parsing, strict clipped box validation, `--bg-image` background-only sampling, fail-closed `INCONCLUSIVE` single-screenshot estimate, `node:test` specs in `test_pixel_contrast.mjs`). Byte-for-byte parity (`png_codec.mjs`, `pixel_contrast.mjs`, `LICENSE-APACHE-2.0.txt`) registered in `scripts/test_shared_copies.py`.
 2. **Net-new provider-agnostic skill (`skills/parallax-story/`):**
@@ -47,10 +48,10 @@ paired with an original zero-dependency `png_codec.mjs` module.
    - `scripts/test_parallax_story.mjs`: Offline unit + CLI tests for `rgba_layers.mjs`, `qa_parallax.mjs`, and `pixel_contrast.mjs`.
    - `references/sources.md`: Apache-2.0 attribution and local departures.
 3. **Existing skill refinements:**
-   - `skills/web-app-design/` (`SKILL.md`, `references/rendered-checks.md`, `references/design-synthesis.md`): wired `scripts/pixel_contrast.mjs`, added `1366x768` + scrolled true-height below-the-fold checks, `?p=<0..1>&screenshot=1` scroll hooks, format-appropriate opening screen guidance, `tabular-nums` discipline, and `parallax-story` boundary routing.
-   - `skills/deslop-ui/references/catalog.md`: extended Reflex leads (`V1` beige/terracotta reflex, `V15` decorative chips + `"LIVE"`/`"SCROLL"` cues, `S2` button-wall filters, `S6` mechanical `50/50` split hero + KPI footer strip, `C1`/`C2` spec-first headings and atmospheric filler clichés).
-   - `skills/ui-motion/references/{performance,rendered-review}.md`: added `position: fixed` stage vs Chromium sticky limits, `decoding="async"` omission, `<= 6` active high-res textures, `filter: none` teardown, `?p=&screenshot=` hooks, and `start - 0.001` pre-wipe frame checks.
-   - `skills/motion-film/references/{live-browser,sources-craft}.md`: added cut-revealed plate decode gating, `filter: none` reset, and `start - 0.001` handoff inspection.
+   - `skills/web-app-design/` (`SKILL.md`, `references/rendered-checks.md`, `references/design-synthesis.md`): wired `scripts/pixel_contrast.mjs` (`--bg-image`, `--matte`), added `1366x768` + scrolled true-height below-the-fold checks, `?p=<0..1>&screenshot=1` scroll hooks, format-appropriate opening screen guidance, `tabular-nums` discipline, and `parallax-story` boundary routing.
+   - `skills/deslop-ui/references/catalog.md`: extended manual/rendered Reflex leads (`V1` beige/terracotta reflex, `V15` decorative chips + `"LIVE"`/`"SCROLL"` cues, `S2` button-wall filters, `S6` mechanical `50/50` split hero + KPI footer strip, `C1`/`C2` spec-first headings and atmospheric filler clichés).
+   - `skills/ui-motion/` (`SKILL.md`, `references/{performance,rendered-review}.md`): added `parallax-story` routing, `position: fixed` stage vs Chromium sticky limits with `scroll(root)` / rAF reader, `decoding="async"` hint, `<= 6` active high-res textures, `filter: none` teardown, `?p=&screenshot=` hooks, and `start - 0.001` pre-wipe frame checks.
+   - `skills/motion-film/` (`SKILL.md`, `references/{live-browser,sources-craft}.md`), `skills/system-anatomy/SKILL.md`, and `skills/animate/SKILL.md`: added `parallax-story` routing boundaries, cut-revealed plate decode hint with `error`/timeout fallback, conditional `filter: none` reset, and `cutTime - epsilon` pre-cut inspection.
    - `skills/deep-research/references/sources.md`: recorded December 8, 2026 unchanged recheck at `482f4ef68d6f`.
 4. **Catalog, docs, and watchlist sync:** Updated `packs.json`, `.claude-plugin/marketplace.json`, `docs/catalog.md`, `docs/workflows.md`, `README.md`, `docs/README.md`, `THIRD_PARTY_NOTICES.md`, `docs/sources-and-credits.md`, `docs/research/sources.md`, `docs/research/developers.md`, `docs/research/lessons.md`, `docs/research/upstream-watchlist.json`, and `docs/maintainers/test_check_upstream_watchlist.py`.
 
@@ -82,7 +83,7 @@ Single-run local results on branch `research/demolab-skills-audit`:
 
 1. Auditing numeric constants during implementation caught upstream's WCAG 2.0 `0.03928` sRGB linearization cutoff (`layer_pipeline.mjs:41`), corrected to IEC 61966-2-1 / WCAG 2.1 `0.04045` in `pixel_contrast.mjs`.
 2. Wave 1 multi-provider review also proved that glyph-color masking on a single screenshot can discard white stripes matching white text and falsely report `PASS`, leading to dual background-only capture (`--bg-image`) and fail-closed `INCONCLUSIVE` gating.
-2. Implementing pure-stdlib PNG decoding/encoding (all 5 scanline filters + CRC32) avoided adding a heavy native `sharp` npm build while keeping `pixel_contrast.mjs` and `rgba_layers.mjs` portable and shared-copy verifiable.
+3. Implementing pure-stdlib PNG decoding/encoding (all 5 scanline filters + CRC32) avoided adding a heavy native `sharp` npm build while keeping `png_codec.mjs` and `pixel_contrast.mjs` portable and shared-copy verifiable.
 
 ## 8. Not done and recheck triggers
 

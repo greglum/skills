@@ -8,10 +8,12 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import {
   CliUsageError,
+  UnsupportedPngFeatureError,
   checkPixelContrast,
   decodePngRgba,
   encodePngRgba,
   parseCssColor,
+  readImageRgba,
 } from './pixel_contrast.mjs';
 
 const SCRIPT_PATH = fileURLToPath(new URL('./pixel_contrast.mjs', import.meta.url));
@@ -359,6 +361,86 @@ test('hardens PNG chunk rules, zlib bounds, tRNS 8-bit masking, box bounds, and 
   assert.deepEqual(parseCssColor('rgb(100% 0% 0% / 0.25)'), [255, 0, 0, 0.25]);
 
   await withTempDir(async (dir) => {
+    const transImg = path.join(dir, 'transparent_black.png');
+    await fs.promises.writeFile(transImg, encodePngRgba(20, 20, makeSolidRgba(20, 20, 0, 0, 0, 0)));
+    await assert.rejects(
+      () =>
+        checkPixelContrast(
+          transImg,
+          [{ label: 'over trans', color: '#ffffff', x0: 0, y0: 0, x1: 20, y1: 20 }],
+          { bgImagePath: transImg, quiet: true }
+        ),
+      /translucent pixels/
+    );
+    const mattedFail = await checkPixelContrast(
+      transImg,
+      [{ label: 'over white matte', color: '#ffffff', x0: 0, y0: 0, x1: 20, y1: 20 }],
+      { bgImagePath: transImg, matteColor: '#ffffff', quiet: true }
+    );
+    assert.equal(mattedFail.passed, false);
+    assert.equal(mattedFail.results[0].medRatio, 1);
+
+    const cliMatte = spawnSync(
+      'node',
+      [
+        SCRIPT_PATH,
+        '--bg-image',
+        transImg,
+        '--matte',
+        '#ffffff',
+        '--region',
+        'm|#ffffff|0,0,20,20|16',
+        '--json',
+      ],
+      { encoding: 'utf8' }
+    );
+    assert.equal(cliMatte.status, 1);
+    assert.equal(JSON.parse(cliMatte.stdout).status, 'FAIL');
+
+    const badTrnsPlte = Buffer.concat([
+      PNG_SIG,
+      chunk('IHDR', (() => {
+        const b = Buffer.alloc(13);
+        b.writeUInt32BE(1, 0);
+        b.writeUInt32BE(1, 4);
+        b[8] = 8;
+        b[9] = 2;
+        return b;
+      })()),
+      chunk('tRNS', Buffer.from([0, 0, 0, 0, 0, 0])),
+      chunk('PLTE', Buffer.from([1, 2, 3])),
+      chunk('IDAT', zlib.deflateSync(Buffer.from([0, 1, 2, 3]))),
+      chunk('IEND', Buffer.alloc(0)),
+    ]);
+    assert.throws(() => decodePngRgba(badTrnsPlte), /PLTE chunk position/);
+
+    const ihdr1Bit = Buffer.alloc(13);
+    ihdr1Bit.writeUInt32BE(1, 0);
+    ihdr1Bit.writeUInt32BE(1, 4);
+    ihdr1Bit[8] = 1;
+    ihdr1Bit[9] = 0;
+    const png1Bit = Buffer.concat([
+      PNG_SIG,
+      chunk('IHDR', ihdr1Bit),
+      chunk('IDAT', zlib.deflateSync(Buffer.from([0, 0]))),
+      chunk('IEND', Buffer.alloc(0)),
+    ]);
+    assert.throws(() => decodePngRgba(png1Bit), UnsupportedPngFeatureError);
+
+    const fakeConcat = path.join(dir, 'concat.txt');
+    await fs.promises.writeFile(fakeConcat, "ffconcat version 1.0\nfile '/etc/passwd'\n");
+    await assert.rejects(() => readImageRgba(fakeConcat), /Unsupported image format/);
+
+    const tinyBmp = path.join(dir, 'fake.bmp');
+    await fs.promises.writeFile(tinyBmp, Buffer.from([0x42, 0x4d, 0, 0, 0, 0]));
+    const noFfRun = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, '--image', tinyBmp, '--region', 'x|#fff|0,0,1,1|16'],
+      { encoding: 'utf8', env: { ...process.env, PATH: '/nonexistent' } }
+    );
+    assert.equal(noFfRun.status, 2);
+    assert.match(noFfRun.stderr, /UNAVAILABLE:/);
+
     const img1 = path.join(dir, 'one.png');
     await fs.promises.writeFile(img1, encodePngRgba(1, 1, makeSolidRgba(1, 1, 255, 255, 255)));
     const oneAudit = await checkPixelContrast(

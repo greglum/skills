@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { decodePngRgba, encodePngRgba, sanitizeLogText } from './png_codec.mjs';
 import {
   buildTransitionStops,
+  handleLocalNavigationRoute,
   isAllowedNavigationUrl,
   parseCli,
   validateExecutablePath,
@@ -180,6 +181,34 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
   assert.equal(fineStops.find((s) => s.suffix === 'start').pStr, '0.14004');
   assert.equal(fineStops.find((s) => s.suffix === 'pre').p, 0.13904);
 
+  const narrowStops = buildTransitionStops([{ start: 0.123456789012, end: 0.123456789013 }]);
+  for (const s of narrowStops.filter((x) => x.suffix !== 'pre')) {
+    assert.ok(s.p >= 0.123456789012 && s.p <= 0.123456789013);
+  }
+
+  const blocked = [];
+  const fetched = [];
+  let aborted = null;
+  await handleLocalNavigationRoute(
+    {
+      request: () => ({ isNavigationRequest: () => true, url: () => 'http://localhost:8124/a', method: () => 'GET' }),
+      fetch: async (opts) => {
+        const target = opts.url || 'http://localhost:8124/a';
+        fetched.push(target);
+        if (target.endsWith('/a')) return { status: () => 302, headers: () => ({ location: '/b' }) };
+        return { status: () => 302, headers: () => ({ location: 'https://example.com/evil' }) };
+      },
+      abort: (reason) => { aborted = reason; },
+      continue: () => { throw new Error('unexpected continue'); },
+      fulfill: () => { throw new Error('unexpected fulfill'); },
+    },
+    false,
+    (msg) => blocked.push(msg)
+  );
+  assert.equal(aborted, 'blockedbyclient');
+  assert.deepEqual(fetched, ['http://localhost:8124/a', 'http://localhost:8124/b']);
+  assert.match(blocked[0], /example\.com/);
+
   assert.throws(() => parseCli(['--chapters', '']), /at least one/);
   assert.throws(() => parseCli(['--transitions', '0.50:0.40']), /End must be > start/);
   assert.throws(() => validateUrl('https://example.com'), /non-local URL/);
@@ -203,6 +232,24 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     await assert.rejects(
       () => cleanRgbaLayer(srcPng, dupOut, { splitFlanksOut: [dupOut, path.join(dir, 'r.png')], quiet: true }),
       /Duplicate destination path/
+    );
+
+    const realDir = path.join(dir, 'real_out');
+    const aliasDir = path.join(dir, 'alias_out');
+    fs.mkdirSync(realDir);
+    fs.symlinkSync(realDir, aliasDir);
+    await assert.rejects(
+      () =>
+        cleanRgbaLayer(srcPng, path.join(realDir, 'a.png'), {
+          splitFlanksOut: [path.join(aliasDir, 'a.png'), path.join(realDir, 'b.png')],
+          quiet: true,
+        }),
+      /Duplicate destination path/
+    );
+
+    await assert.rejects(
+      () => cleanRgbaLayer(srcPng, path.join(dir, 'w.png'), { windowRadius: 1, minNeighbors: 80, quiet: true }),
+      /exceeds window size/
     );
 
     const noEncOut = path.join(dir, 'nowebp_out.png');

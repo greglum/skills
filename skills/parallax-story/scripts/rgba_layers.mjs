@@ -71,12 +71,34 @@ function flipRgbaHorizontal(src, width, height) {
   return flipped;
 }
 
+function canonicalOutputKey(destPath) {
+  const abs = path.resolve(destPath);
+  const pending = [];
+  let cur = abs;
+  while (true) {
+    try {
+      const real = fs.realpathSync(cur);
+      const joined = pending.length ? path.join(real, ...pending.reverse()) : real;
+      return process.platform === 'darwin' || process.platform === 'win32'
+        ? joined.toLowerCase()
+        : joined;
+    } catch (err) {
+      if (err.code !== 'ENOENT') break;
+      const parent = path.dirname(cur);
+      if (parent === cur) break;
+      pending.push(path.basename(cur));
+      cur = parent;
+    }
+  }
+  return process.platform === 'darwin' || process.platform === 'win32' ? abs.toLowerCase() : abs;
+}
+
 export function findWebpEncoder() {
   const cwebp = spawnSync('cwebp', ['-version'], { encoding: 'utf8' });
   if (!cwebp.error && cwebp.status === 0) {
     return {
       bin: 'cwebp',
-      preservesTransparentRgb: true,
+      preservesAlphaRgbHint: true,
       argsFn: (src, out) => ['-quiet', '-q', '88', '-alpha_q', '100', '-exact', src, '-o', out],
     };
   }
@@ -84,23 +106,23 @@ export function findWebpEncoder() {
   if (!ff.error && ff.status === 0 && /\blibwebp\b/.test(ff.stdout || '')) {
     return {
       bin: 'ffmpeg',
-      preservesTransparentRgb: false,
+      preservesAlphaRgbHint: false,
       argsFn: (src, out) => ['-y', '-v', 'error', '-i', src, '-c:v', 'libwebp', '-quality', '88', out],
     };
   }
   return null;
 }
 
-async function encodeAndPublishWebp(encoder, srcPngPath, webpOutPath, force) {
+async function encodeAndPublishWebp(encoder, srcPngBuf, webpOutPath, force) {
   const targetResolved = path.resolve(webpOutPath);
   const targetDir = path.dirname(targetResolved);
   await fsp.mkdir(targetDir, { recursive: true });
-  const tmpWebp = path.join(
-    targetDir,
-    `.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.webp`
-  );
+  const suffix = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const tmpSrcPng = path.join(targetDir, `.tmp-src-${suffix}.png`);
+  const tmpWebp = path.join(targetDir, `.tmp-out-${suffix}.webp`);
   try {
-    const args = encoder.argsFn(path.resolve(srcPngPath), tmpWebp);
+    await fsp.writeFile(tmpSrcPng, srcPngBuf, { flag: 'wx' });
+    const args = encoder.argsFn(tmpSrcPng, tmpWebp);
     const proc = spawnSync(encoder.bin, args, { encoding: 'utf8' });
     if (proc.status !== 0) {
       throw new CliUsageError(
@@ -122,6 +144,7 @@ async function encodeAndPublishWebp(encoder, srcPngPath, webpOutPath, force) {
       await fsp.rename(tmpWebp, targetResolved);
     }
   } finally {
+    await fsp.rm(tmpSrcPng, { force: true }).catch(() => {});
     await fsp.rm(tmpWebp, { force: true }).catch(() => {});
   }
 }
@@ -150,14 +173,20 @@ export async function cleanRgbaLayer(
       : []),
     ...(webpOutPath ? [['webp-out', webpOutPath]] : []),
   ];
+  const maxWindowPixels = (2 * windowRadius + 1) ** 2;
+  if (minNeighbors > maxWindowPixels) {
+    throw new CliUsageError(
+      `--min-neighbors (${minNeighbors}) exceeds window size (${maxWindowPixels}) for --radius ${windowRadius}, which would erase all pixels.`
+    );
+  }
   const seen = new Set();
   for (const [label, dest] of planned) {
-    const resolved = path.resolve(dest);
-    if (seen.has(resolved)) {
+    assertWritableOutput(dest, label, force);
+    const key = canonicalOutputKey(dest);
+    if (seen.has(key)) {
       throw new CliUsageError(`Duplicate destination path for ${label}: ${dest}`);
     }
-    seen.add(resolved);
-    assertWritableOutput(dest, label, force);
+    seen.add(key);
   }
 
   let webpEncoder = null;
@@ -198,7 +227,8 @@ export async function cleanRgbaLayer(
     }
   }
 
-  await writeFileSafe(outPngPath, encodePngRgba(width, height, buf), 'out', force);
+  const outPngBuf = encodePngRgba(width, height, buf);
+  await writeFileSafe(outPngPath, outPngBuf, 'out', force);
 
   if (splitFlanksOut) {
     const mid = Math.floor(width / 2);
@@ -225,7 +255,7 @@ export async function cleanRgbaLayer(
   }
 
   if (webpOutPath && webpEncoder) {
-    await encodeAndPublishWebp(webpEncoder, outPngPath, webpOutPath, force);
+    await encodeAndPublishWebp(webpEncoder, outPngBuf, webpOutPath, force);
   }
 
   const transparentPct = Number(((100 * zeroCount) / total).toFixed(1));
@@ -237,7 +267,8 @@ export async function cleanRgbaLayer(
       ? {
           webpOut: path.resolve(webpOutPath),
           webpEncoder: webpEncoder.bin,
-          webpTransparentRgbExact: webpEncoder.preservesTransparentRgb,
+          webpPreservesAlphaRgbHint: webpEncoder.preservesAlphaRgbHint,
+          webpLossless: false,
         }
       : {}),
     ...(splitFlanksOut
@@ -392,7 +423,7 @@ Subcommands:
                   --src <png> --out <png> [--bleed R,G,B] [--flip-x]
                   [--radius 12] [--min-neighbors 80]
                   [--split-left <png> --split-right <png>] [--webp-out <webp>] [--force] [--json]
-                  (cwebp preserves alpha=0 RGB via -exact; ffmpeg libwebp may discard transparent RGB)
+                  (lossy cwebp -exact retains approximate alpha=0 RGB; use PNG for bit-exact edge bleed; ffmpeg libwebp may drop alpha=0 RGB)
 
   inspect-alpha   Measure anchored borders, visible spans, and contiguous solid >85% wipe spines
                   --src <png> [--require-anchored] [--json]`);
