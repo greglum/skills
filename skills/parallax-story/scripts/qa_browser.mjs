@@ -161,10 +161,8 @@ export async function extractPageDiagnostics(
       const brokenImages = [];
       for (const img of document.querySelectorAll('img')) {
         if (img.closest('dialog:not([open])') || effectiveOpacity(img) <= 0.01) continue;
-        if (img.loading === 'lazy') {
-          const ir = img.getBoundingClientRect();
-          if (ir.bottom <= 0 || ir.top >= vh || ir.right <= 0 || ir.left >= vw) continue;
-        }
+        const ir = img.getBoundingClientRect();
+        if (!ir.width || !ir.height || ir.bottom <= 0 || ir.top >= vh || ir.right <= 0 || ir.left >= vw) continue;
         if (!img.complete || img.naturalWidth === 0) {
           brokenImages.push(img.getAttribute('src') || img.id || 'img');
         }
@@ -329,17 +327,38 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
   await page.evaluate((includeCommon) => {
     const style = document.createElement('style');
     style.id = '__qa_hide_text__';
-    const extra = includeCommon
+    const targets = '[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *' + (includeCommon
       ? ', h1, h2, h3, h4, h5, h6, p, a, button, li, span, label, figcaption, address, .cover-title, .brand-mark, [data-qa-text]'
-      : '';
+      : '');
     style.textContent =
-      `[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *, [data-qa-bg-hide="1"]::before, [data-qa-bg-hide="1"]::after${extra}` +
+      `${targets}, :is(${targets})::before, :is(${targets})::after` +
       ' { -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; ' +
       'text-decoration-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
     document.head.appendChild(style);
     if (!style.sheet) throw new Error('The page blocked the text-hiding stylesheet.');
+    const transparent = 'rgba(0, 0, 0, 0)';
+    const glyphVisible = (computed) => (
+      computed.webkitTextFillColor !== transparent ||
+      (parseFloat(computed.webkitTextStrokeWidth) > 0 && computed.webkitTextStrokeColor !== transparent) ||
+      computed.textShadow !== 'none'
+    );
+    for (const el of document.querySelectorAll(targets)) {
+      const directText = Array.from(el.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
+      const svgGlyph = el.matches('svg text, svg tspan');
+      const computed = getComputedStyle(el);
+      const visibleSvgPaint = svgGlyph && [computed.fill, computed.stroke].some(
+        (paint) => paint !== 'none' && paint !== transparent
+      );
+      const visiblePseudo = ['::before', '::after'].some((pseudo) => {
+        const generated = getComputedStyle(el, pseudo);
+        return !['none', 'normal', '""'].includes(generated.content) && glyphVisible(generated);
+      });
+      if (visibleSvgPaint || (directText && glyphVisible(computed)) || visiblePseudo) {
+        throw new Error('The text-hiding stylesheet left visible glyph paint in the background capture.');
+      }
+    }
   }, usedPageBoxes || trustPageBoxes);
   const bgBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
   await page.evaluate(() => {

@@ -21,12 +21,12 @@ alpha inspection, contrast sampling, and capture runner, paired with an original
 - **Zero-dependency PNG codec and WCAG 2.1 exactness:** Implements pure-stdlib PNG encoding/decoding
   (`png_codec.mjs`: IHDR-first chunk validation, critical-chunk and length checks, `maxOutputLength`
   inflate ceiling, 8-bit `tRNS` masking, all 5 scanline filters, CRC32 check, color types 0/2/3/4/6,
-  with `ffmpeg` fallback for non-PNG, 16-bit, or interlaced inputs) and applies IEC 61966-2-1 /
+  with `ffmpeg` fallback for non-PNG, packed, 16-bit, or interlaced inputs) and applies IEC 61966-2-1 /
   WCAG 2.1 `0.04045` sRGB linearization (upstream used `0.03928`).
 - **Background-only and fail-closed contrast:** `qa_parallax.mjs` captures a glyph-hidden `*_bg.png`
   frame (`--bg-image`) alongside each screenshot so `pixel_contrast.mjs` samples 100% of background
   pixels without discarding foreground-matching stripes (`INCONCLUSIVE` fail-closed guard when
-  `--bg-image` is omitted and masking hides failing pixels), and audits `1440x900`, `1366x768`, and
+  `--bg-image` is omitted and masking changes an aggregate failure into a pass), and audits `1440x900`, `1366x768`, and
   `390x844`.
 - **Contiguous solid bands and WebP probe:** `rgba_layers.mjs inspect-alpha` returns contiguous
   `solidXBands` / `solidYBands` runs rather than spanning transparent gaps; `clean-rgba --webp-out`

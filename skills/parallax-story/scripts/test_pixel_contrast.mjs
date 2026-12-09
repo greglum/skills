@@ -261,7 +261,7 @@ test('flags masked-only white-on-white+black stripes inconclusive in single mode
     assert.equal(single.results[0].inconclusive, true);
 
     const singleCli = spawnSync(
-      'node',
+      process.execPath,
       [SCRIPT_PATH, '--image', img, '--region', 's|#ffffff|0,0,100,60|16', '--json'],
       { encoding: 'utf8' }
     );
@@ -278,7 +278,7 @@ test('flags masked-only white-on-white+black stripes inconclusive in single mode
     assert.equal(bgAudit.inconclusive, false);
 
     const bgCli = spawnSync(
-      'node',
+      process.execPath,
       [SCRIPT_PATH, '--bg-image', img, '--region', 's|#ffffff|0,0,100,60|16', '--json'],
       { encoding: 'utf8' }
     );
@@ -381,7 +381,7 @@ test('hardens PNG chunk rules, zlib bounds, tRNS 8-bit masking, box bounds, and 
     assert.equal(mattedFail.results[0].medRatio, 1);
 
     const cliMatte = spawnSync(
-      'node',
+      process.execPath,
       [
         SCRIPT_PATH,
         '--bg-image',
@@ -544,14 +544,14 @@ test('computes translucent text composite contrast and enforces CLI contracts vi
 
     const symlinkScript = path.join(dir, 'pixel_contrast_link.mjs');
     fs.symlinkSync(SCRIPT_PATH, symlinkScript);
-    const okRun = spawnSync('node', [symlinkScript, '--image', img, '--boxes', boxesJson, '--json'], {
+    const okRun = spawnSync(process.execPath, [symlinkScript, '--image', img, '--boxes', boxesJson, '--json'], {
       encoding: 'utf8',
     });
     assert.equal(okRun.status, 0, okRun.stderr);
     assert.equal(JSON.parse(okRun.stdout).status, 'PASS');
 
     const failRun = spawnSync(
-      'node',
+      process.execPath,
       [symlinkScript, '--image', img, '--region', 'low|#444850|10,10,110,70|16'],
       { encoding: 'utf8' }
     );
@@ -560,17 +560,17 @@ test('computes translucent text composite contrast and enforces CLI contracts vi
     const symlinkImg = path.join(dir, 'img_link.png');
     fs.symlinkSync(img, symlinkImg);
     const symRun = spawnSync(
-      'node',
+      process.execPath,
       [symlinkScript, '--image', symlinkImg, '--boxes', boxesJson],
       { encoding: 'utf8' }
     );
     assert.equal(symRun.status, 2);
 
-    const badArgRun = spawnSync('node', [symlinkScript, '--image', img], { encoding: 'utf8' });
+    const badArgRun = spawnSync(process.execPath, [symlinkScript, '--image', img], { encoding: 'utf8' });
     assert.equal(badArgRun.status, 2);
 
     const blankBgRun = spawnSync(
-      'node',
+      process.execPath,
       [symlinkScript, '--image', img, '--bg-image=', '--region', 'ok|#fff|4,4,76,36|16'],
       { encoding: 'utf8' }
     );
@@ -581,7 +581,7 @@ test('computes translucent text composite contrast and enforces CLI contracts vi
     const pxImg = path.join(dir, 'px_mode.png');
     await fs.promises.writeFile(pxImg, encodePngRgba(20, 20, pxBuf));
     const pxRun = spawnSync(
-      'node',
+      process.execPath,
       [symlinkScript, '--image', pxImg, '--coords', 'px', '--region', 'p|#ffffff|0,0,1,1|16', '--json'],
       { encoding: 'utf8' }
     );

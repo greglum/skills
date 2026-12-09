@@ -198,7 +198,7 @@ async function captureFrame(context, summary, opts, job, netGuard) {
     if (emulateReducedMotion) await page.emulateMedia({ reducedMotion: 'reduce' });
     let resp = null;
     try {
-      resp = await page.goto(url, { waitUntil: 'networkidle', timeout: opts.waitTimeoutMs });
+      resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: opts.waitTimeoutMs });
     } catch (err) {
       errors.push(`Navigation failed: ${sanitizeLogText(String(err.message || err).split('\n')[0])}`);
     }

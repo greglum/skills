@@ -102,7 +102,7 @@ test('clean-rgba despeckles stray islands, fills bleed RGB on alpha=0, flips, an
     assert.equal(fs.existsSync(smallOut), false);
 
     const overwriteErr = spawnSync(
-      'node',
+      process.execPath,
       [RGBA_SCRIPT, 'clean-rgba', '--src', srcPng, '--out', outPng],
       { encoding: 'utf8' }
     );
@@ -111,7 +111,7 @@ test('clean-rgba despeckles stray islands, fills bleed RGB on alpha=0, flips, an
     const symSrc = path.join(dir, 'sym.png');
     fs.symlinkSync(srcPng, symSrc);
     const symErr = spawnSync(
-      'node',
+      process.execPath,
       [RGBA_SCRIPT, 'clean-rgba', '--src', symSrc, '--out', path.join(dir, 'out2.png')],
       { encoding: 'utf8' }
     );
@@ -155,7 +155,7 @@ test('inspect-alpha detects anchored borders, solid >85% wipe spines, and floati
     assert.equal(islandReport.floatingIsland, true);
 
     const reqAnchorFail = spawnSync(
-      'node',
+      process.execPath,
       [RGBA_SCRIPT, 'inspect-alpha', '--src', islandPng, '--require-anchored'],
       { encoding: 'utf8' }
     );
@@ -164,7 +164,7 @@ test('inspect-alpha detects anchored borders, solid >85% wipe spines, and floati
     const symlinkScript = path.join(dir, 'rgba_link.mjs');
     fs.symlinkSync(RGBA_SCRIPT, symlinkScript);
     const reqAnchorOk = spawnSync(
-      'node',
+      process.execPath,
       [symlinkScript, 'inspect-alpha', '--src', spinePng, '--require-anchored', '--json'],
       { encoding: 'utf8' }
     );
@@ -342,7 +342,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     );
 
     const blankWebpRun = spawnSync(
-      'node',
+      process.execPath,
       [RGBA_SCRIPT, 'clean-rgba', '--src', srcPng, '--out', path.join(dir, 'unused.png'), '--webp-out='],
       { encoding: 'utf8' }
     );
@@ -353,7 +353,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     fs.writeFileSync(path.join(outDir, 'qa_report.json'), '{}');
 
     const overwriteRun = spawnSync(
-      'node',
+      process.execPath,
       [QA_SCRIPT, '--url', 'http://localhost:8124', '--out-dir', outDir],
       { encoding: 'utf8' }
     );
@@ -364,7 +364,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     fs.mkdirSync(partialDir);
     fs.writeFileSync(path.join(partialDir, 'qa_1610_c1_p0_00.png'), 'x');
     const partialRun = spawnSync(
-      'node',
+      process.execPath,
       [QA_SCRIPT, '--url', 'http://localhost:8124', '--out-dir', partialDir, '--chapters', '0.00'],
       { encoding: 'utf8' }
     );
@@ -374,7 +374,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     const danglingDir = path.join(dir, 'dangling_out');
     fs.symlinkSync(path.join(dir, 'missing_target_dir'), danglingDir);
     const symDirRun = spawnSync(
-      'node',
+      process.execPath,
       [QA_SCRIPT, '--url', 'http://localhost:8124', '--out-dir', danglingDir],
       { encoding: 'utf8' }
     );
@@ -382,7 +382,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     assert.match(symDirRun.stderr, /symbolic link/i);
 
     const missingPwRun = spawnSync(
-      'node',
+      process.execPath,
       [
         QA_SCRIPT,
         '--url',
@@ -400,7 +400,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     const img = path.join(dir, 'smoke.png');
     await fs.promises.writeFile(img, encodePngRgba(80, 40, makeRgbaBuffer(80, 40, 20, 25, 30, 255)));
     const contrastOk = spawnSync(
-      'node',
+      process.execPath,
       [CONTRAST_SCRIPT, '--image', img, '--region', 'ok|#f8fafc|4,4,76,36|16', '--json'],
       { encoding: 'utf8' }
     );

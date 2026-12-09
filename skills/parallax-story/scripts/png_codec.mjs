@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 
 const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const MAX_IMAGE_PIXELS = 64_000_000;
+const MAX_IMAGE_BYTES = 256 * 1024 * 1024;
 const PNG_TYPE_RE = /^[A-Za-z]{4}$/;
 const VALID_PNG_DEPTHS = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] };
 
@@ -115,7 +116,8 @@ export async function writeFileSafe(targetPath, content, label, force = false) {
   assertWritableOutput(targetPath, label, force);
   const abs = path.resolve(targetPath);
   await fsp.mkdir(path.dirname(abs), { recursive: true });
-  const tmpPath = `${abs}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const stagingDir = await fsp.mkdtemp(path.join(path.dirname(abs), '.parallax-'));
+  const tmpPath = path.join(stagingDir, 'out');
   try {
     await fsp.writeFile(tmpPath, content, { flag: 'wx' });
     assertWritableOutput(abs, label, force);
@@ -132,7 +134,7 @@ export async function writeFileSafe(targetPath, content, label, force = false) {
       await fsp.rename(tmpPath, abs);
     }
   } finally {
-    await fsp.rm(tmpPath, { force: true }).catch(() => {});
+    await fsp.rm(stagingDir, { recursive: true, force: true }).catch(() => {});
   }
 }
 
@@ -418,21 +420,39 @@ function detectImageDemuxer(buf) {
 export async function readImageRgba(imagePath) {
   const absPath = path.resolve(imagePath);
   assertRegularFileNoSymlink(absPath, 'image');
-  const raw = await fsp.readFile(absPath);
+  const flags = fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0);
+  const file = await fsp.open(absPath, flags);
+  let demuxer;
+  let raw;
+  try {
+    const stat = await file.stat();
+    if (!stat.isFile()) throw new CliUsageError(`Expected regular file for image: ${absPath}`);
+    const { size } = stat;
+    if (size > MAX_IMAGE_BYTES) throw new CliUsageError('Image input exceeds the 256 MiB limit.');
+    const { buffer, bytesRead } = await file.read(Buffer.alloc(12), 0, 12, 0);
+    demuxer = detectImageDemuxer(buffer.subarray(0, bytesRead));
+    if (!demuxer) {
+      throw new CliUsageError(
+        `Unsupported image format for "${imagePath}"; expected PNG, JPEG, WebP, GIF, BMP, or TIFF.`
+      );
+    }
+    raw = Buffer.allocUnsafe(size);
+    for (let offset = 0; offset < size;) {
+      const chunk = await file.read(raw, offset, size - offset, offset);
+      if (!chunk.bytesRead) throw new CliUsageError('Image input changed while being read.');
+      offset += chunk.bytesRead;
+    }
+  } finally {
+    await file.close();
+  }
   let unsupportedPngErr = null;
-  if (raw.length >= 8 && raw.subarray(0, 8).equals(PNG_SIG)) {
+  if (demuxer === 'png_pipe') {
     try {
       return decodePngRgba(raw);
     } catch (err) {
       if (!(err instanceof UnsupportedPngFeatureError)) throw err;
       unsupportedPngErr = err;
     }
-  }
-  const demuxer = detectImageDemuxer(raw);
-  if (!demuxer) {
-    throw new CliUsageError(
-      `Unsupported image format for "${imagePath}"; expected PNG, JPEG, WebP, GIF, BMP, or TIFF.`
-    );
   }
   let proc;
   let tmpDir = null;
