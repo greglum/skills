@@ -89,7 +89,8 @@ reference choices the implementation will carry forward.
 For deformable objects, tearing, foil, embossing, or other tactile 3D interactions, read
 [tactile 3D surfaces](references/tactile-3d.md) before choosing topology or shader mechanics.
 For multi-plane 2.5D scroll storytelling sites, read [layered parallax storytelling](references/layered-parallax.md)
-before generating or compositing scene plates.
+before generating or compositing scene plates. Use installed `parallax-story` for the full
+build workflow, RGBA preparation, and automated chapter captures.
 
 Use installed `frontend-design` here if helpful, or implement directly. Start with the primary
 journey and representative real content; on new public pages, render and verify the hero at

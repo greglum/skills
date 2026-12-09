@@ -4,7 +4,7 @@
 - **Branch & base SHA:** `research/google-gemini-demolab-2026-12-08` off `main` (`7cfccb5`)
 - **Pinned upstream revision:** `google-gemini/demolab` `482f4ef` (2026-12-08, `Apache-2.0`)
 - **Scope:** Focused URL intake (`url-and-source-intake.md`): live GitHub tree, commits, license, plugin manifests, all 3 skill bundles (`deep-research`, `gemini-frontend-design`, `nano-banana-parallax`), and bundled Node.js pipeline/QA scripts (`layer_pipeline.mjs`, `qa_capture.mjs`, `package.json`).
-- **Change authority:** Local refinements and independent stdlib/markdown implementations on an isolated research branch (unpushed; vendor SDK code omitted and upstream concepts documented with Apache-2.0 attribution).
+- **Integration:** Base implementation in `5ed0531`. PR #7 adds the standalone workflow and adjacent motion guidance; its inherited head was `b6e91f0`.
 
 ## 1. Upstream inventory and recency
 
@@ -44,3 +44,30 @@ DemoLab's `README.md` reports internal blind evaluation preferences (`> 90%` for
 - `gitleaks dir . --no-banner --redact --config .gitleaks.toml` -> PASS (exit 0; ~13.03 MB scanned, no leaks found).
 - Behavioral A/B evaluations (`/harden-skill` / `$harden-skill`) on `web-app-design`, `deslop-ui`, and `creative-direction`: NOT RUN (explicit-only skill requires user invocation).
 - Recheck when `google-gemini/demolab` commits past `482f4ef`, or when adding native Antigravity/Codex/Cursor plugin manifests with `codex_only` isolation.
+
+## 5. PR #7 reconciliation
+
+The [standalone parallax-story bundle](../../skills/parallax-story/SKILL.md) owns asset preparation,
+chapter-based captures, and automated contrast screening. It supports authentic or cleared assets,
+with image generation optional. Its Node tooling includes RGBA despeckling, clear-pixel color fill,
+border and continuous wipe-band inspection, and optional WebP export. Its Playwright runner captures
+chapter stops at desktop, short-laptop, and phone sizes. It adds reduced-motion frames at
+1440×900 and pre-wipe frames at that size when you pass `--transitions`. Check those states
+manually at narrower sizes. The browser check needs a running story with a screenshot-ready signal.
+The [bundle source record](../../skills/parallax-story/references/sources.md) lists the upstream
+files and local changes.
+
+`web-app-design` retains its Python checker, including strict minimum contrast checks and HiDPI
+coordinate support. The Node contrast helper stays inside the standalone bundle so a pack install
+can run its capture workflow with the matching checker. Treat the automated distribution metrics
+as screening and review failing regions against actual glyph coverage before signing off.
+Clear-pixel RGB fill addresses fringe artifacts observed in some asset pipelines. Check exported
+layers over the actual background at rendered scale.
+
+`ui-motion` and `motion-film` add guidance for image readiness, pre-cut inspection, and
+ending inactive effects. `animate` and `system-anatomy` point to the dedicated workflow.
+`deep-research` records the unchanged upstream recheck. The Python checker and the original
+`creative-direction` Style Anchor work remain part of the reconciled catalog.
+
+The repository-level [third-party notice](../../THIRD_PARTY_NOTICES.md) and the standalone license
+cover the Apache-2.0 adaptations. The bundle has no vendor image-generation SDK.

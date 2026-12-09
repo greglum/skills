@@ -75,6 +75,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Instrument services with structured logs, bounded RED/USE metrics, traces, alerts, and runbooks. | Automatic |
 | [`onboard-data`](../skills/onboard-data/SKILL.md) | Sequence domain learning and data mapping for a new project, then merge their open questions. | By name |
 | [`orchestrate-agents`](../skills/orchestrate-agents/SKILL.md) | Assign cross-provider workers, independent reviewers and an advisor with clear ownership and checkable evidence. | Automatic |
+| [`parallax-story`](../skills/parallax-story/SKILL.md) | Build and verify scroll-driven multi-plane 2.5D parallax storytelling sites with RGBA cleanup and pixel-contrast QA. | Automatic |
 | [`plan-pr-stack`](../skills/plan-pr-stack/SKILL.md) | Plan candidate dependency waves from a supplied PR snapshot, without claiming merge readiness. | Automatic |
 | [`polish-animations`](../skills/polish-animations/SKILL.md) | Coordinate the full interface-motion assessment, build, review, and verification loop. | By name |
 | [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Investigate PostgreSQL query, lock, connection, and row-security behavior. | Automatic |

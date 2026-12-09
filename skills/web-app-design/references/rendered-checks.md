@@ -10,7 +10,9 @@ kind of surface needs beyond a tidy screenshot.
   viewport; visual novelty alone does not establish improvement. Label agent judgment as
   such rather than claiming user-tested comprehension.
 - **Geometry.** Measure wrapping, overflow, alignment, and sticky/overlay geometry from the
-  DOM. Exercise long labels, realistic row counts, and narrow widths where supported. For phone
+  DOM. Capture representative below-the-fold sections at the actual viewport height and
+   check scrolled header separation. Exercise long labels, realistic row counts, and narrow
+   widths where supported. For phone
   widths (~390px or 320px), set viewport metrics through Playwright/CDP (`viewport`,
   `setViewportSize`, or `Emulation.setDeviceMetricsOverride`) rather than Chromium CLI
   `--window-size` alone, which can clamp layout near 500px and crop instead of triggering mobile

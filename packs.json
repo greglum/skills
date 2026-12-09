@@ -112,6 +112,7 @@
       "design-system-craft",
       "find-animation-opportunities",
       "fit-surface",
+      "parallax-story",
       "polish-animations",
       "prototype",
       "review-animations",
@@ -256,6 +257,11 @@
     "onboard-data": [
       "learn-domain",
       "map-data-source"
+    ],
+    "parallax-story": [
+      "web-app-design",
+      "deslop-ui",
+      "ui-motion"
     ],
     "plan-pr-stack": [
       "monitor-pr"

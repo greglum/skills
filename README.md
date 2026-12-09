@@ -8,14 +8,14 @@ Each skill is a `SKILL.md` plus on-demand references and zero-dependency checks.
 
 | Where | What you get |
 | --- | --- |
-| This repo | All 114 skills under `skills/`, installer and checks under `scripts/`, full index in [docs/catalog.md](docs/catalog.md), and guides in the [docs hub](docs/README.md). |
+| This repo | All 115 skills under `skills/`, installer and checks under `scripts/`, full index in [docs/catalog.md](docs/catalog.md), and guides in the [docs hub](docs/README.md). |
 | [greglum.com/learn/skills](https://greglum.com/learn/skills) | Companion skill site: walkthroughs, mechanics, install guides, and a synced web snapshot (check [docs/catalog.md](docs/catalog.md) for the newest skills between site syncs). |
 | [Public repo to better skill](https://greglum.com/learn/public-repo-to-better-skill) | How outside research becomes better skills. |
 | [greglum.com/learn](https://greglum.com/learn) | Broader AI engineering guides and reasoning. |
 
 ## Quick install
 
-Install one skill or one pack. The catalog has 114 skills. Full symlink troubleshooting is in the [docs hub](docs/README.md#install-details).
+Install one skill or one pack. The catalog has 115 skills. Full symlink troubleshooting is in the [docs hub](docs/README.md#install-details).
 
 ```bash
 npx skills add greglum/skills --skill <name>
@@ -32,7 +32,7 @@ In Claude Code:
 
 Plugin packs: `engineering`, `git-and-pr`, `agent-meta`, `design-and-motion`, `film-and-content`, `data`, and `housekeeping`. Codex-only skills are omitted from Claude Code plugins.
 
-From a local clone (Python 3.10+ on macOS or Linux; Node.js 18+ for JS-backed tools and full tests):
+From a local clone (Python 3.10+ on macOS or Linux; Node.js 18.13+ for full verification):
 
 ```bash
 git clone https://github.com/greglum/skills.git

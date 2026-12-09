@@ -25,7 +25,7 @@ Install from the root [Quick install](../README.md#quick-install) section, then 
 
 ## Companion site
 
-- [greglum.com/learn/skills](https://greglum.com/learn/skills): walkthroughs, step-by-step mechanics, install guides, and a synced web snapshot (use [catalog.md](catalog.md) for all 114 current skills between site syncs)
+- [greglum.com/learn/skills](https://greglum.com/learn/skills): walkthroughs, step-by-step mechanics, install guides, and a synced web snapshot (use [catalog.md](catalog.md) for all 115 current skills between site syncs)
 - [Public repo to better skill](https://greglum.com/learn/public-repo-to-better-skill): how outside research becomes better skills
 - [greglum.com/learn](https://greglum.com/learn): broader AI engineering guides and reasoning
 
@@ -49,7 +49,7 @@ python3 scripts/install.py --prune-only
 | What you see | What to do |
 | --- | --- |
 | `Python 3.10 or later is required` | Put Python 3.10+ first on `PATH`. |
-| `Node.js 18+ is required` | Install Node.js 18+ before `sh scripts/verify.sh` or JS-backed skills. |
+| `Node.js 18.13+ is required` | Put Node.js 18.13+ on `PATH` before running `sh scripts/verify.sh`. |
 | `unknown packs: ...` | Run `python3 scripts/install.py --list-packs`. |
 | `unknown skills: ...` | Check spelling in the [catalog](catalog.md). Prune stale names with `--prune-only`. |
 | `conflict: ... differs from the catalog` | Move your custom directory aside, or omit that name from `--only`. |

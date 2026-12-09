@@ -5,7 +5,8 @@ when new evidence changes its disposition.
 
 ## Google Gemini DemoLab (`google-gemini/demolab`), December 8, 2026
 
-[Assessment](2026-12-08-google-gemini-demolab.md). Original wording and Python stdlib implementations only; no upstream text or code copied.
+[Assessment](2026-12-08-google-gemini-demolab.md). Original wording and Python stdlib tooling in `web-app-design`. The standalone
+`parallax-story` bundle carries Apache-2.0 notices for its adapted prompt reference and Node scripts.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |

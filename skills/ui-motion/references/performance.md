@@ -3,7 +3,7 @@
 Use for a reported performance defect on existing motion. For an existing continuous canvas
 or GPU effect without a reported defect, inspect the lifecycle checks in step 3 and verify
 hide/restore/unmount behavior; the diagnosis and before/after trace steps apply only to a
-reproduced problem. Net-new motion or effects belong to `animate`. Keep the requested audit
+reproduced problem. Net-new UI motion belongs to `animate`; multi-plane 2.5D scroll stories belong to `parallax-story`. Keep the requested audit
 or implementation mode.
 
 1. **Capture the failing action.** Record browser and library versions, device, refresh
@@ -47,6 +47,17 @@ or implementation mode.
      Reserve View Transitions for navigation-level swaps rather than rapid, interruptible UI
      controls where cancellation and retargeting matter, and treat element size changes as
      potentially layout-triggering.
+   - **Scroll-driven multi-layer stages:** Anchor full-bleed stages with `position: fixed; inset: 0`
+     over a scroll spacer if the target browser clips a tall sticky stage. Limit fixed positioning
+     to the story's scroll section so it cannot cover neighboring content.
+     Because `view()` does not advance on a `position: fixed` stage, drive fixed stages with
+     `animation-timeline: scroll(root)` or one passive `requestAnimationFrame`-coalesced progress
+     reader. Map progress to the stage's scroll range and honor `?p=<0..1>` overrides. Treat
+     omitting `decoding="async"` on cut-revealed high-res `<img>` layers as a browser hint against
+     blank decode flashes, warm-decode offscreen plates via `img.decode()` after initial load,
+     keep `<= 6` active high-res textures at once, cull fully occluded/offscreen layers
+     (`visibility: hidden`, clearing `will-change`), and reset `filter: none` once animated blur
+     settles near zero.
 3. **Preserve meaning when reducing cost.** Scaling changes the visual size of children,
    not document flow. It cannot replace an expanding panel when siblings must move.
    Opacity alone leaves invisible controls available to interaction; preserve the owning
@@ -71,5 +82,8 @@ For attribution and browser/library references, see `references/sources.md` (lin
 (`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026); blur ceiling,
 scroll-timeline, and View Transitions interruption boundaries draw on Julien Thibeaut's
 [`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
-`fixing-motion-performance` (`aa3806d98178`, MIT, observed December 6, 2026). Recheck if Motion
+`fixing-motion-performance` (`aa3806d98178`, MIT, observed December 6, 2026); scroll-driven fixed
+stage, `decoding="async"` omission, active high-res texture cap, and `filter: none` teardown rules
+draw on `google-gemini/demolab` `nano-banana-parallax` (`482f4ef68d6f`, Apache-2.0, observed
+December 8, 2026). Recheck if Motion
 runtime APIs or browser compositor behavior changes.

@@ -4,7 +4,8 @@ Read when designing or auditing a multi-plane `2.5D` scroll-driven story across 
 plates and transparent foreground layers (`z-scene`, `z-mid`, `z-near`, `z-wipe`). Keep this
 document focused on spatial geometry, wipe concealment, GPU texture budgets, and QA probes; bring
 in project-owned artwork or generated plates separately, and follow `creative-direction` Phase 4
-(`../creative-direction/SKILL.md`) when distilling third-party visual references into Style Anchors.
+(`../../creative-direction/SKILL.md`) when distilling third-party visual references into Style Anchors. For a dedicated build workflow,
+RGBA cleanup, and scripted multi-viewport captures, use `parallax-story` when installed.
 
 ## Spatial depth and opening composition
 

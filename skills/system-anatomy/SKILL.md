@@ -1,6 +1,6 @@
 ---
 name: system-anatomy
-description: Create or audit a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. Use when parts, layers, and user-controlled state changes teach how it works. Not for architecture graphs (diagram-design), timeline videos (motion-film), static SVG art (svg-illustration), or 3D renders (blender-scene).
+description: Create or audit a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. Use when parts, layers, and user-controlled state changes teach how it works. Not for architecture graphs (diagram-design), timeline videos (motion-film), SVG art (svg-illustration), 2.5D stories (parallax-story), or 3D renders (blender-scene).
 compatibility: The optional offline slider-crank example builder needs Node.js 18+. Without Node, author the figure using the project's existing tools; the mechanism guidance does not require the bundled example or a graphics library. Optional companions (deslop, deslop-ui, ui-motion) are skipped with manual review when absent.
 ---
 
@@ -36,7 +36,9 @@ It includes a runnable offline example; software metaphors do not need that bran
 Use the smallest fitting output: a standalone HTML figure with inline SVG and local controls,
 or a component in an existing app when requested. Prefer native browser features and installed
 project tools. New libraries, copied upstream kits and network resources are not prerequisites.
-Keep ordinary architecture diagrams with `diagram-design`, and video delivery with `motion-film`.
+Keep ordinary architecture diagrams with `diagram-design` and video delivery with `motion-film`.
+For a cutaway inside a multi-plane 2.5D site, use this skill for explanatory geometry and labels.
+Use `parallax-story` for scene layers, scroll behavior, and capture QA.
 
 **Ready:** the reader question, factual model, output and source owners are identified.
 

@@ -4,6 +4,8 @@ Read this when the film plays in the viewer's browser from source: a title seque
 product film or an opening that hands over to a working page. The scene contract, reading
 windows, critique loop and render review still apply. This reference adds what changes when
 no media file exists and the viewer's device does the rendering. It supplies no engine.
+Clock-driven live browser films (`film time`) belong here; scroll-driven multi-plane 2.5D
+stories driven by scroll progress `p` route to `parallax-story`.
 
 ## Decide live or rendered
 
@@ -97,7 +99,12 @@ Done when each close-up has a reference, a specification entry and a side-by-sid
 - Animations the browser plays can stay smooth while script is busy; values set from script
   each frame cannot. Where the clock allows, play tracks from a shared start time and set
   time directly only to seek.
-- No filter, backdrop filter or large blend layer without a trace that shows the cost.
+- Treat omitting `decoding="async"` on cut-revealed raster plates as a browser hint against blank
+  frame flashes. Await `img.decode()` for the opening plates with a deadline, and show a fallback
+  if decoding fails or runs past it. Wait for `document.fonts.ready` before opening-frame capture.
+  Warm-decode upcoming plates after the initial paint.
+- No filter, backdrop filter or large blend layer without a trace that shows the cost; when a
+  trace justifies a temporary filter, reset `filter: none` once it clears.
 
 Done when a trace of the heaviest shot shows no layout or paint during playback, or each
 remaining paint is named and measured.
@@ -112,10 +119,11 @@ the tap. Run both.
    every interval over 1.5 display frames with the film time it fell on. Repeat with CPU
    throttling. Record device or emulation, pixel ratio and whether rendering was software.
 2. Boundary screencast. Record the screen in real time across the tap and each cut. Map each
-   recorded frame to film time from the page's own log. Inspect the frames on both sides of
-   every boundary for a blank, a half-moved layer, a double exposure or a late caption.
-   Log every control's opacity on each frame across each hand-off; frozen-clock sweeps can
-   miss controls that briefly vanish and reappear.
+   recorded frame to film time from the page's own log. Inspect the screencast frames
+   immediately on both sides of every cut alongside a deterministic capture-hook seek just
+   before the cut (`cutTime - epsilon`) and at `cutTime` for a blank, an unclipped pre-wipe flash,
+   a half-moved layer, a double exposure or a late caption. Log every control's opacity on each
+   frame across each hand-off; frozen-clock sweeps can miss controls that briefly vanish and reappear.
 3. Projected travel. Time a 3D turn by its geometry on screen, such as the free edge's
    position, which moves with the cosine of the angle, not by the rotation angle alone, since
    easing over rotation angle can compress visible travel into a brief snap.
