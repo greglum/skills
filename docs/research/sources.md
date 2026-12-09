@@ -2,6 +2,10 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-12-08: Google Gemini DemoLab (`google-gemini/demolab`)
+
+[Assessment](2026-12-08-google-gemini-demolab.md) and [watchlist](upstream-watchlist.json). Inspected `google-gemini/demolab` (`482f4ef`, Apache-2.0): `deep-research` (`6a5e364`), `gemini-frontend-design` (`cd0c1f8`), `nano-banana-parallax` (`482f4ef`, scripts `layer_pipeline.mjs` and `qa_capture.mjs`), and multi-harness plugin manifests. Adopted pure-stdlib WCAG pixel-contrast & RGBA alpha-bounds auditor (`web-app-design/scripts/check_pixel_contrast.py` + 6 tests), `web-app-design/references/layered-parallax.md`, opening-format / 3-step type / non-button control / second-order slop refinements (`web-app-design`, `deslop-ui`), and copyright-safe Style Anchor moodboard intake (`creative-direction`). Retained `deep-research`; recorded gaps for vendor `@google/genai` Nano Banana 3 asset generation and multi-harness plugin manifests preserving `codex_only` isolation; refreshed watchlist (`71` repos). Behavioral A/B evals via `/harden-skill` remain unrun.
+
 ## 2026-12-06: Design skills tier list (8 repositories)
 
 [Assessment](2026-12-06-design-skills-tier-list.md) and [watchlist](upstream-watchlist.json). Vetted all 8 repositories in a public design-skills tier list at live pinned HEADs (`pbakaus/impeccable` `2c8eadfe116f`, `Leonxlnx/taste-skill` `952435f63ace`, `nextlevelbuilder/ui-ux-pro-max-skill` `9b553f6f9ae6`, `anthropics/skills` `c82f95bc9d46` / `frontend-design` `41bbe19d`, `emilkowalski/skills` `f2a50de0df80`, `google-labs-code/stitch-skills` `7a82e1be1659`, `ibelick/ui-skills` `c15ee7ffda94` -> `ibelick/skills` `aa3806d98178`, `Dammyjay93/interface-design` `2f9be3206855`). Adopted cold-cache/Slow 4G, post-interaction layout-shift, LayoutShift API blind-spot, and selector-only report rules from Emil Kowalski's new `fix-layout-shift` skill into `fit-surface/references/measuring.md`, recorded a throttled CLS video-diff runner gap, and refreshed watchlist pins (70 tracked repos). Behavioral A/B evals via `/harden-skill` remain unrun.

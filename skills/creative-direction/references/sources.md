@@ -10,6 +10,8 @@
   - Extended `scripts/wildcard.py` with `--exclude-clusters` for iterative pruning after a first divergence round while keeping pure Python standard library execution and deterministic `--seed` replay.
   - Added automated stdlib unit tests in `scripts/test_wildcard.py`.
 
+- Added copyright-safe moodboard intake guidance in Phase 4 informed by Google Gemini DemoLab's Apache-2.0 `nano-banana-parallax` (`482f4ef`, observed 2026-12-08; original synthesis only).
+
 ## Recheck trigger
 
 - Re-check if additional creative facets, cluster pools, or downstream spec consumers (`web-app-design`, `svg-illustration`, `video-color-grade`) add structured JSON export fields for brand specs.

@@ -7,7 +7,8 @@ Sources and provenance:
 - Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md) skill (`ca45fc496a3436251f191354091d557da31c15b5`), Apache-2.0, observed 2026-10-28 (earlier local read `41bbe19` on 2026-10-07).
 - Floor vs. Reflex gate tiering, heading italic-accent/fake-chrome/dead-form tells, and before/after wiring preservation informed by `Nutlope/hallmark` at `04977e15f3` (MIT, observed 2026-11-25) and stale-waiver auditing informed by `pbakaus/impeccable` at `2fc5e1459e` (Apache-2.0, observed 2026-11-25). No upstream prose or detector rules copied.
 - Conceptual framing and tell categories informed by the Fountain Institute's seven tells (Humble), SmoothUI's "AI design slop" notes, Agrawal's design-anti-slop three-layer catalog, and GenDesigns' fifteen mistakes (read 2026-09-25; original URLs and licenses were not recorded at initial capture, and no upstream text is bundled).
-- Source-scanner checks for inert controls, missing data-view state markers, and conflicting action labels were informed by UIZZE's `anti-ui-slop` v1.4.0 `count-finish.mjs` (Apache-2.0, observed 2026-11-25 at `https://uizze.com/.well-known/skills/anti-ui-slop/scripts/count-finish.mjs`), and hand-rolled widget role and chat scroll-follow tells (`S12`, `S13`) were informed by `vercel-labs/ui` (`e60608700278`, Apache-2.0, observed 2026-12-02) and `shadcn-ui/ui` (`4233ed1caded`, MIT, observed 2026-12-02); runtime-path tracing and pre-report falsification in `SKILL.md` were informed by `ibelick/skills` `improve-ui` (`aa3806d98178`, MIT, observed 2026-12-06); implemented in original prose and Perl/shell inside `scripts/ui-tells.sh` with no upstream code copied.
+- Source-scanner checks for inert controls, missing data-view state markers, and conflicting action labels were informed by UIZZE's `anti-ui-slop` v1.4.0 `count-finish.mjs` (Apache-2.0, observed 2026-11-25 at `https://uizze.com/.well-known/skills/anti-ui-slop/scripts/count-finish.mjs`), and hand-rolled widget role and chat scroll-follow tells (`S12`, `S13`) were informed by `vercel-labs/ui` (`e60608700278`, Apache-2.0, observed 2026-12-02) and `shadcn-ui/ui` (`4233ed1caded`, MIT, observed 2026-12-02); implemented in original prose and Perl/shell inside `scripts/ui-tells.sh` with no upstream code copied.
+- Manual review additions (`SKILL.md` runtime-path checks and catalog updates for `V1`, `V15`, `S2`, `S6`, and `C2`) were informed by `ibelick/skills` `improve-ui` (`aa3806d98178`, MIT, observed 2026-12-06) and `google-gemini/demolab` (`482f4ef`, Apache-2.0, observed 2026-12-08) in original prose only (outside `scripts/ui-tells.sh`).
 - Local departures: all pattern tables and acceptance checks are original catalog prose; preserves the target repository's design system and tokens, rejects universal aesthetic bans, and treats justified brand choices as kept.
 - Recheck trigger: recheck upstream `frontend-design` or re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
 
@@ -18,7 +19,7 @@ looks generated through decoration.
 
 | Id | Tell | Why it reads as generated | Decision that replaces it |
 |---|---|---|---|
-| V1 | Purple, indigo, or violet-to-cyan gradients on buttons, headings, backgrounds | The most common gradient in tech marketing; the model's default for "innovative" | One accent from the product's palette; gradients only where the brand system defines one |
+| V1 | Default palette reflexes: purple-indigo-to-cyan gradients OR default warm-beige/cream with rust/terracotta on every "warm/craft" brief | Overused tech-marketing dark neon and inverse editorial-cream templates | Draw palette and material contrast from the subject itself; neutrals plus one deliberate accent |
 | V2 | Gradient-filled headline text (`bg-clip-text text-transparent`) | Marketing hero shorthand | Solid ink, hierarchy from size and weight |
 | V3 | Radial glow, aurora, or `blur-3xl` blobs behind content | Learned as "premium dark mode" from gaming and crypto sites | A flat surface; depth from borders and one or two tonal steps |
 | V4 | Glassmorphism (`backdrop-blur` cards, translucent borders, neon rims) | Photographs well, ranks well, means nothing | Opaque cards with the system's border and shadow scale |
@@ -32,7 +33,7 @@ looks generated through decoration.
 | V12 | Bounce, pulse, scale, or glow on every hover | Motion read as delight | Motion only where it explains a change; reduced-motion honored |
 | V13 | Icon stamps: an icon in a tinted rounded square before every heading | The generated feature-card default | Icon only when it disambiguates; otherwise the heading alone |
 | V14 | Stock photography or 3D clay illustration with no relation to the data | Filler | Real content, a real chart, or space |
-| V15 | Template chrome: an eyebrow label over every heading, middle-dot meta strings, an arrow appended to every link | Page-builder furniture repeated by habit | Labels and arrows only where they carry information, in the system's type roles |
+| V15 | Template chrome: eyebrow kickers, non-interactive chips/badges (pill or square-bordered), fake `"LIVE"`/`"SCROLL"` cues, rotated edge text, arrow-glued CTAs | Page-builder furniture repeated without interactivity or meaning | Start directly with `h1`/`h2`; use plain type hierarchy for metadata and reserve badges for status cells or live controls |
 | V16 | Single italic word inside a roman heading, or hand-drawn macOS traffic-light window chrome around a card | Editorial-template and SaaS-mockup shorthand | Set the heading uniformly or break lines; use a real screenshot instead of fake window chrome |
 | V17 | `transition: all` / `transition-all` or `100vw` widths (Floor hazard) | Unintended layout-property animation and scrollbar-triggered horizontal overflow | List explicit compositor properties (`transform`, `opacity`) and use `width: 100%` with `overflow-x: clip` |
 
@@ -41,11 +42,11 @@ looks generated through decoration.
 | Id | Tell | Why | Decision |
 |---|---|---|---|
 | S1 | Four KPI cards in a row on every dashboard whether or not four numbers matter | The generated dashboard opener | Only numbers that support a decision, in scan order, with context or drill-down where useful |
-| S2 | Three-box feature grid, six identical cards each with icon, heading, two lines | Symmetry without content | Cards sized by their content; a list when the items are a list |
+| S2 | Cookie-cutter symmetry: three-box feature grids, six identical cards, `50/50` split-hero-plus-KPI-strip, or button walls for mode/filter choices | Template repetition regardless of content or action type | Size cards to their content (or use a list when items form a list), break `50/50` hero splits when full-bleed scale fits, and use segmented controls, tabs, radios, or `<select>` for options |
 | S3 | Cards inside cards inside cards | Container rule applied recursively | One container per group; sections separated by space or a rule |
 | S4 | Uniform everything: every section the same height, gap, and shape | No hierarchy of importance | The primary task gets the height and width; secondary readings fold |
 | S5 | Generic sidebar plus top bar that could belong to any SaaS | The layout mean | Navigation named in the product's vocabulary, grouped by the user's jobs |
-| S6 | A hero band on a working screen | Marketing pattern in a tool | A one-line masthead with the actions the user came for |
+| S6 | A `100vh` marketing hero band on a working screen | Marketing pattern blocking live work | Open directly in the workspace behind a one-line masthead with the actions the user came for |
 | S7 | Decorative charts: a sparkline or donut that answers no question | Chart as texture | Charts that answer a named question, with the axis and unit, or none |
 | S8 | Bento grid for its own sake | Apple marketing shorthand | A grid that follows reading order and data relationships |
 | S9 | Logo soup, fake testimonial carousels, "trusted by" rows | Landing-page filler | Remove, or one verifiable proof |
@@ -59,7 +60,7 @@ looks generated through decoration.
 | Id | Tell | Why | Decision |
 |---|---|---|---|
 | C1 | Aspirational-empty headlines ("Unlock your potential", "Work smarter") | Says nothing about this product | A headline that states what the page holds or does |
-| C2 | Verb slop: empower, leverage, seamless, effortless, robust, supercharge, elevate | Marketing verbs in interface copy | Plain verbs that name the action |
+| C2 | Verb and mood slop (`empower`, `leverage`, `seamless`, `elevate`, `quietly`, `unhurried`, `whisper`, `honest`) plus spec-first headings over user benefits | AI filler verbs, repetitive "minimal" mood words, and raw numbers where a benefit belongs | Concrete plain verbs, product-specific nouns, and benefit-led headings (`"Lightweight shell"`, not `"2.6 kg Mass"`) |
 | C3 | Generic sections: "Features", "Insights", "Overview" as headings over unrelated content | Structure without a subject | Headings that name the content ("Overdue projects") |
 | C4 | Fake specificity: numbers with no source, avatars with no people, quotes with no author | Placeholder shapes shipped as content | Real data, labelled fixtures, or nothing |
 | C5 | No point of view: every option equal weight, no default, no recommendation | The page refuses to decide | A default, a primary action, an order |

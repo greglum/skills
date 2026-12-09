@@ -3,6 +3,14 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Google Gemini DemoLab (`google-gemini/demolab`), December 8, 2026
+
+[Assessment](2026-12-08-google-gemini-demolab.md). Original wording and Python stdlib implementations only; no upstream text or code copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Google Gemini (`google-gemini/demolab`) | Apache-2.0 pin `482f4ef` (2026-12-08); `check_pixel_contrast.py` + `layered-parallax.md` + opening-format / 3-step type / non-button selection / CSS Color 4 canvas probing / second-order slop (`web-app-design`, `deslop-ui`), copyright-safe Style Anchor intake (`creative-direction`), retained `deep-research` (`6a5e364`); gaps recorded for vendor Nano Banana 3 API generator and multi-harness plugin manifests | Commits past `482f4ef` or native plugin-manifest schema alignment for multi-pack `codex_only` isolation |
+
 ## Design skills tier list (8 repositories), December 6, 2026
 
 [Assessment](2026-12-06-design-skills-tier-list.md). Original wording only; no upstream text or code copied.
