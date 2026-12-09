@@ -1,7 +1,7 @@
 ---
 name: parallax-story
 description: Build or verify scroll-driven multi-plane 2.5D parallax storytelling sites with authentic or optional generated layers, RGBA edge-bleed cleanup, one-way transitions, and pixel-contrast QA. Not for general web UIs (web-app-design), app interaction motion (animate, ui-motion), timeline films (motion-film), or cutaways (system-anatomy).
-compatibility: Layer cleanup, alpha inspection, and PNG pixel-contrast checks need Node.js 18+ with zero external dependencies. Automated multi-viewport capture (scripts/qa_parallax.mjs) uses existing Playwright and Chromium (never installed Google Chrome on macOS); optional WebP export uses cwebp or ffmpeg. Missing optional tools leave affected checks UNAVAILABLE.
+compatibility: Layer cleanup, alpha inspection, and PNG pixel-contrast checks need Node.js 18.11+ with zero external dependencies. Automated multi-viewport capture (scripts/qa_parallax.mjs) uses existing Playwright and Chromium (never installed Google Chrome on macOS); optional WebP export uses cwebp or ffmpeg. Missing optional tools leave affected checks UNAVAILABLE.
 ---
 
 # Multi-Plane Parallax Storytelling

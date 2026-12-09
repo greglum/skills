@@ -5,7 +5,7 @@ description: >-
   Audits edit nothing. Not for palettes/fonts (design-system-craft), generative UI
   (bounded-generative-ui), AI-slop (deslop-ui), width fit (fit-surface), diagrams/cutaways
   (diagram-design, system-anatomy), 2.5D stories (parallax-story), or motion (ui-motion, animate).
-compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ (zero network); scripts/pixel_contrast.mjs uses Node.js 18+ (zero deps); scripts/check-variant-browser.mjs uses Node.js 18+ plus Playwright and axe-core. App checks use the destination rig; without it, mark visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion skip when absent.
+compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ (zero network); scripts/pixel_contrast.mjs uses Node.js 18.11+ (zero deps); scripts/check-variant-browser.mjs uses Node.js 18.11+ plus Playwright and axe-core. App checks use the destination rig; without it, mark visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion skip when absent.
 ---
 
 # Web app design

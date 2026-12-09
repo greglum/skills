@@ -142,44 +142,46 @@ export function parseCli(argv) {
         return s;
       });
 
-  const chapters = splitStops(values.chapters, '--chapters');
-  if (chapters.length === 0) {
-    throw new CliUsageError('--chapters requires at least one progress stop in 0..1.');
-  }
+  const rawUrl = values.url ?? 'http://localhost:8124';
+  const rawOutDir = values['out-dir'] ?? './qa-out';
+  const rawChapters = values.chapters ?? '0.00,0.25,0.50,0.75,0.96';
+  const rawTransitions = values.transitions ?? '';
+  const rawReducedP = values['reduced-motion-p'] ?? '0.00,0.50,0.96';
+  const rawMaxStd = values['max-luma-std'] ?? '0.20';
+  const rawTimeout = values.timeout ?? '25000';
 
-  const transitions = values.transitions
+  const chapters = splitStops(rawChapters, '--chapters');
+  if (chapters.length === 0) throw new CliUsageError('--chapters requires at least one stop in 0..1.');
+
+  const transitions = rawTransitions
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
     .map((pair) => {
       const parts = pair.split(':');
-      if (parts.length !== 2) {
-        throw new CliUsageError(`Invalid transition range "${pair}". Use start:end.`);
-      }
+      if (parts.length !== 2) throw new CliUsageError(`Invalid transition range "${pair}". Use start:end.`);
       const startStr = parts[0].trim();
       const endStr = parts[1].trim();
       const start = parseNum(startStr, '--transitions', 0, 1);
       const end = parseNum(endStr, '--transitions', 0, 1);
-      if (end <= start) {
-        throw new CliUsageError(`Invalid transition range "${pair}". End must be > start.`);
-      }
+      if (end <= start) throw new CliUsageError(`Invalid transition range "${pair}". End must be > start.`);
       return { start, end, startStr, endStr };
     });
 
   const allowRemote = Boolean(values['allow-remote']);
   return {
     help: false,
-    url: validateUrl(values.url, allowRemote),
+    url: validateUrl(rawUrl, allowRemote),
     allowRemote,
-    outDir: values['out-dir'],
+    outDir: rawOutDir,
     chapters,
     transitions,
-    reducedMotionP: splitStops(values['reduced-motion-p'], '--reduced-motion-p'),
+    reducedMotionP: splitStops(rawReducedP, '--reduced-motion-p'),
     coverAllowBusyBg: Boolean(values['cover-allow-busy-bg']),
     trustPageBoxes: Boolean(values['trust-page-boxes']),
     skipContrast: Boolean(values['skip-contrast']),
-    maxLumaStd: parseNum(values['max-luma-std'], '--max-luma-std', 0, 1),
-    waitTimeoutMs: parseNum(values.timeout, '--timeout', 0, Infinity, true),
+    maxLumaStd: parseNum(rawMaxStd, '--max-luma-std', 0, 1),
+    waitTimeoutMs: parseNum(rawTimeout, '--timeout', 0, Infinity, true),
     playwrightPath: values.playwright || null,
     executable: values.executable || null,
     force: Boolean(values.force),
@@ -259,9 +261,15 @@ async function extractPageDiagnostics(
         return op;
       };
 
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
       const brokenImages = [];
       for (const img of document.querySelectorAll('img')) {
         if (img.closest('dialog:not([open])') || effectiveOpacity(img) <= 0.01) continue;
+        if (img.loading === 'lazy') {
+          const ir = img.getBoundingClientRect();
+          if (ir.bottom <= 0 || ir.top >= vh || ir.right <= 0 || ir.left >= vw) continue;
+        }
         if (!img.complete || img.naturalWidth === 0) {
           brokenImages.push(img.getAttribute('src') || img.id || 'img');
         }
@@ -308,8 +316,6 @@ async function extractPageDiagnostics(
         return { brokenImages, boxes, usedPageBoxes: true };
       }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
       const selector =
         'h1, h2, h3, h4, p, a, button, li, figcaption, address, .cover-title, .brand-mark, [data-qa-text]';
       const boxes = [];
@@ -437,8 +443,8 @@ async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPageBoxes,
       : '';
     style.textContent =
       `[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *, [data-qa-bg-hide="1"]::before, [data-qa-bg-hide="1"]::after${extra}` +
-      ' { -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; ' +
-      'text-shadow: none !important; caret-color: transparent !important; }\n' +
+      ' { -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; ' +
+      'text-decoration-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
     document.head.appendChild(style);
@@ -752,7 +758,7 @@ async function main() {
   console.log(`Contrast audits: ${passedCount}/${summary.contrastAudits.length} passed`);
   console.log(`Page runtime/asset errors: ${summary.pageErrors.length}`);
   console.log(`Report written -> ${reportPath}`);
-  if (!summary.allPassed) process.exit(1);
+  if (!summary.allPassed) process.exitCode = 1;
 }
 
 function realpathSafe(p) {
@@ -766,6 +772,6 @@ function realpathSafe(p) {
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
     console.error(`QA runner error: ${err.message}`);
-    process.exit(2);
+    process.exitCode = 2;
   });
 }

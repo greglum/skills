@@ -514,5 +514,24 @@ test('computes translucent text composite contrast and enforces CLI contracts vi
 
     const badArgRun = spawnSync('node', [symlinkScript, '--image', img], { encoding: 'utf8' });
     assert.equal(badArgRun.status, 2);
+
+    const blankBgRun = spawnSync(
+      'node',
+      [symlinkScript, '--image', img, '--bg-image=', '--region', 'ok|#fff|4,4,76,36|16'],
+      { encoding: 'utf8' }
+    );
+    assert.equal(blankBgRun.status, 2);
+
+    const pxBuf = makeSolidRgba(20, 20, 10, 10, 10);
+    fillRect(pxBuf, 20, 0, 0, 1, 1, 255, 255, 255);
+    const pxImg = path.join(dir, 'px_mode.png');
+    await fs.promises.writeFile(pxImg, encodePngRgba(20, 20, pxBuf));
+    const pxRun = spawnSync(
+      'node',
+      [symlinkScript, '--image', pxImg, '--coords', 'px', '--region', 'p|#ffffff|0,0,1,1|16', '--json'],
+      { encoding: 'utf8' }
+    );
+    assert.equal(pxRun.status, 1);
+    assert.equal(JSON.parse(pxRun.stdout).results[0].medRatio, 1);
   });
 });

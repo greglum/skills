@@ -113,39 +113,44 @@ export function findWebpEncoder() {
   return null;
 }
 
-async function encodeAndPublishWebp(encoder, srcPngBuf, webpOutPath, force) {
-  const targetResolved = path.resolve(webpOutPath);
-  const targetDir = path.dirname(targetResolved);
+async function encodeStagedWebp(encoder, srcPngBuf, webpOutPath) {
+  const targetDir = path.dirname(path.resolve(webpOutPath));
   await fsp.mkdir(targetDir, { recursive: true });
   const suffix = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   const tmpSrcPng = path.join(targetDir, `.tmp-src-${suffix}.png`);
   const tmpWebp = path.join(targetDir, `.tmp-out-${suffix}.webp`);
   try {
     await fsp.writeFile(tmpSrcPng, srcPngBuf, { flag: 'wx' });
-    const args = encoder.argsFn(tmpSrcPng, tmpWebp);
-    const proc = spawnSync(encoder.bin, args, { encoding: 'utf8' });
+    const proc = spawnSync(encoder.bin, encoder.argsFn(tmpSrcPng, tmpWebp), { encoding: 'utf8' });
     if (proc.status !== 0) {
       throw new CliUsageError(
         `${encoder.bin} failed encoding WebP: ${String(proc.stderr || '').trim() || `exit ${proc.status}`}`
       );
     }
-    if (!force) {
-      assertWritableOutput(targetResolved, 'webp-out', false);
-      try {
-        await fsp.link(tmpWebp, targetResolved);
-      } catch (err) {
-        if (err.code === 'EEXIST') {
-          throw new CliUsageError(`Refusing to overwrite existing webp-out (${webpOutPath}); pass --force.`);
-        }
-        throw err;
-      }
-    } else {
-      assertWritableOutput(targetResolved, 'webp-out', true);
-      await fsp.rename(tmpWebp, targetResolved);
-    }
+    return tmpWebp;
+  } catch (err) {
+    await fsp.rm(tmpWebp, { force: true }).catch(() => {});
+    throw err;
   } finally {
     await fsp.rm(tmpSrcPng, { force: true }).catch(() => {});
-    await fsp.rm(tmpWebp, { force: true }).catch(() => {});
+  }
+}
+
+async function publishStagedFile(tmpPath, targetPath, label, force) {
+  const targetResolved = path.resolve(targetPath);
+  if (!force) {
+    assertWritableOutput(targetResolved, label, false);
+    try {
+      await fsp.link(tmpPath, targetResolved);
+    } catch (err) {
+      if (err.code === 'EEXIST') {
+        throw new CliUsageError(`Refusing to overwrite existing ${label} (${targetPath}); pass --force.`);
+      }
+      throw err;
+    }
+  } else {
+    assertWritableOutput(targetResolved, label, true);
+    await fsp.rename(tmpPath, targetResolved);
   }
 }
 
@@ -228,8 +233,8 @@ export async function cleanRgbaLayer(
   }
 
   const outPngBuf = encodePngRgba(width, height, buf);
-  await writeFileSafe(outPngPath, outPngBuf, 'out', force);
-
+  let leftPngBuf = null;
+  let rightPngBuf = null;
   if (splitFlanksOut) {
     const mid = Math.floor(width / 2);
     const leftBuf = Uint8Array.from(buf);
@@ -250,12 +255,26 @@ export async function cleanRgbaLayer(
         rightBuf[i + 3] = 0;
       }
     }
-    await writeFileSafe(splitFlanksOut[0], encodePngRgba(width, height, leftBuf), 'split-left', force);
-    await writeFileSafe(splitFlanksOut[1], encodePngRgba(width, height, rightBuf), 'split-right', force);
+    leftPngBuf = encodePngRgba(width, height, leftBuf);
+    rightPngBuf = encodePngRgba(width, height, rightBuf);
   }
 
+  let stagedWebp = null;
   if (webpOutPath && webpEncoder) {
-    await encodeAndPublishWebp(webpEncoder, outPngBuf, webpOutPath, force);
+    stagedWebp = await encodeStagedWebp(webpEncoder, outPngBuf, webpOutPath);
+  }
+  try {
+    await writeFileSafe(outPngPath, outPngBuf, 'out', force);
+    if (splitFlanksOut) {
+      await writeFileSafe(splitFlanksOut[0], leftPngBuf, 'split-left', force);
+      await writeFileSafe(splitFlanksOut[1], rightPngBuf, 'split-right', force);
+    }
+    if (stagedWebp) {
+      await publishStagedFile(stagedWebp, webpOutPath, 'webp-out', force);
+      stagedWebp = null;
+    }
+  } finally {
+    if (stagedWebp) await fsp.rm(stagedWebp, { force: true }).catch(() => {});
   }
 
   const transparentPct = Number(((100 * zeroCount) / total).toFixed(1));
@@ -498,13 +517,17 @@ async function main() {
         ? Math.round(parseNum(values['min-neighbors'], '--min-neighbors', 0, 10000))
         : 80;
 
+    if (values['webp-out'] !== undefined && !String(values['webp-out']).trim()) {
+      throw new CliUsageError('Missing value for --webp-out.');
+    }
+
     const result = await cleanRgbaLayer(requireVal(values, 'src'), requireVal(values, 'out'), {
       bleedRgb,
       flipX: Boolean(values['flip-x']),
       windowRadius: radius,
       minNeighbors,
       splitFlanksOut: hasL ? [requireVal(values, 'split-left'), requireVal(values, 'split-right')] : null,
-      webpOutPath: values['webp-out'] || null,
+      webpOutPath: values['webp-out'] !== undefined ? values['webp-out'].trim() : null,
       force: Boolean(values.force),
       quiet: Boolean(values.json),
     });
@@ -515,7 +538,7 @@ async function main() {
     if (values.json) {
       console.log(JSON.stringify({ status: passed ? 'PASS' : 'FAIL', ...report }, null, 2));
     }
-    if (!passed) process.exit(1);
+    if (!passed) process.exitCode = 1;
   }
 }
 
@@ -530,6 +553,6 @@ function realpathSafe(p) {
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
     console.error(`Error: ${err.message}`);
-    process.exit(2);
+    process.exitCode = 2;
   });
 }

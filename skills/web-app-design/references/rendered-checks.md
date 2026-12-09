@@ -69,7 +69,7 @@ v1.4.0 (`uizze-visual-verification.md` and `verify-visual-evidence.mjs`, Apache-
 and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT);
 public metadata and share-card checks informed by `ibelick/skills` `fixing-metadata` (`aa3806d98178`,
 MIT, observed December 6, 2026); pixel-level imagery contrast auditing (`scripts/pixel_contrast.mjs`,
-Apache-2.0 zero-dep Node.js 18+ stdlib adaptation paired with `scripts/LICENSE-APACHE-2.0.txt`
+Apache-2.0 zero-dep Node.js 18.11+ stdlib adaptation paired with `scripts/LICENSE-APACHE-2.0.txt`
 and original `scripts/png_codec.mjs` using exact IEC 61966-2-1 `0.04045` threshold), `1366x768`
 last-line clearance, below-the-fold true-viewport captures, and deterministic `?p=<0..1>&screenshot=1`
 hooks informed by `google-gemini/demolab` (`482f4ef68d6f`, Apache-2.0, observed December 8, 2026).

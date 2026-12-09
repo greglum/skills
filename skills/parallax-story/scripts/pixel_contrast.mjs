@@ -114,8 +114,11 @@ function percentileSorted(arr, q) {
   return lo === hi ? arr[lo] : arr[lo] + (idx - lo) * (arr[hi] - arr[lo]);
 }
 
-function resolveBoxPixels(region, imgW, imgH) {
-  const norm = (vals) => Math.max(...vals.map(Math.abs)) <= 1.05;
+const COORDS_MODES = new Set(['auto', 'px', 'norm']);
+
+function resolveBoxPixels(region, imgW, imgH, coordsMode = 'auto') {
+  const shouldScale = (vals) =>
+    coordsMode === 'norm' || (coordsMode === 'auto' && Math.max(...vals.map(Math.abs)) <= 1.05);
   let x0;
   let y0;
   let x1;
@@ -125,7 +128,7 @@ function resolveBoxPixels(region, imgW, imgH) {
     if (x1 <= x0 || y1 <= y0) {
       throw new CliUsageError(`Invalid box bounds for "${sanitizeLogText(region.label || 'text')}": x1<=x0 or y1<=y0.`);
     }
-    if (norm([x0, y0, x1, y1])) {
+    if (shouldScale([x0, y0, x1, y1])) {
       x0 *= imgW;
       x1 *= imgW;
       y0 *= imgH;
@@ -136,7 +139,7 @@ function resolveBoxPixels(region, imgW, imgH) {
     if (w <= 0 || h <= 0) {
       throw new CliUsageError(`Invalid box dimensions for "${sanitizeLogText(region.label || 'text')}": w<=0 or h<=0.`);
     }
-    if (norm([x, y, w, h])) {
+    if (shouldScale([x, y, w, h])) {
       x *= imgW;
       w *= imgW;
       y *= imgH;
@@ -369,6 +372,7 @@ export async function checkPixelContrast(
   {
     bgImagePath = null,
     matteColor = null,
+    coordsMode = 'auto',
     minRatioOverride = null,
     worstFactor = 0.85,
     maxLumaStd = 0.2,
@@ -376,6 +380,9 @@ export async function checkPixelContrast(
     quiet = false,
   } = {}
 ) {
+  if (!COORDS_MODES.has(coordsMode)) {
+    throw new CliUsageError(`Invalid --coords "${coordsMode}"; expected auto, px, or norm.`);
+  }
   if (minRatioOverride !== null && minRatioOverride !== undefined) {
     minRatioOverride = parseNum(minRatioOverride, '--min-ratio', 0, Infinity, true);
   }
@@ -429,7 +436,7 @@ export async function checkPixelContrast(
           ? 3.0
           : 4.5);
     const reqWorst = reqRatio * worstFactor;
-    const box = resolveBoxPixels(region, imgW, imgH);
+    const box = resolveBoxPixels(region, imgW, imgH, coordsMode);
     const [x0, y0, x1, y1] = box;
     const fgLuma = rgbLuma(fr, fg, fb);
     const skipBusy = Boolean(allowBusyBg || region.allowBusyBg);
@@ -512,6 +519,7 @@ Options:
   --image <path>         Screenshot PNG path (non-PNG or non-8-bit/interlaced converts via ffmpeg)
   --bg-image <path>      Clean background-only PNG (disables glyph masking for exact audit)
   --matte <color>        Opaque CSS backing color for translucent PNGs (default: reject alpha < 255)
+  --coords <mode>        Coordinate mode: auto (default), px (raw pixels), or norm (0..1)
   --boxes <path>         JSON file containing { boxes: [...] } or [...]
   --region <spec>        'label|color|x0,y0,x1,y1[|fontSize[|fontWeight]]'
   --min-ratio <num>      Override required WCAG contrast ratio
@@ -552,6 +560,7 @@ async function main() {
         image: { type: 'string' },
         'bg-image': { type: 'string' },
         matte: { type: 'string' },
+        coords: { type: 'string' },
         boxes: { type: 'string', multiple: true },
         region: { type: 'string', multiple: true },
         'min-ratio': { type: 'string' },
@@ -570,8 +579,13 @@ async function main() {
     return;
   }
 
-  const imageArg = String(values.image ?? '').trim() || null;
-  const bgImageArg = String(values['bg-image'] ?? '').trim() || null;
+  for (const flag of ['image', 'bg-image', 'matte', 'coords']) {
+    if (values[flag] !== undefined && !String(values[flag]).trim()) {
+      throw new CliUsageError(`Missing value for --${flag}.`);
+    }
+  }
+  const imageArg = values.image !== undefined ? String(values.image).trim() : null;
+  const bgImageArg = values['bg-image'] !== undefined ? String(values['bg-image']).trim() : null;
   if (!imageArg && !bgImageArg) {
     throw new CliUsageError('Missing required argument: --image or --bg-image');
   }
@@ -597,6 +611,7 @@ async function main() {
   const audit = await checkPixelContrast(imageArg, regions, {
     bgImagePath: bgImageArg,
     matteColor: values.matte !== undefined ? values.matte : null,
+    coordsMode: values.coords !== undefined ? String(values.coords).trim() : 'auto',
     minRatioOverride: values['min-ratio'] !== undefined ? values['min-ratio'] : null,
     maxLumaStd: values['max-luma-std'] !== undefined ? values['max-luma-std'] : 0.2,
     allowBusyBg: Boolean(values['allow-busy-bg']),
@@ -622,7 +637,7 @@ async function main() {
       )
     );
   }
-  if (!audit.passed) process.exit(1);
+  if (!audit.passed) process.exitCode = 1;
 }
 
 function realpathSafe(p) {
@@ -636,6 +651,6 @@ function realpathSafe(p) {
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
     console.error(`Error: ${err.message}`);
-    process.exit(2);
+    process.exitCode = 2;
   });
 }

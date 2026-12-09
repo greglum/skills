@@ -280,6 +280,13 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
       /symbolic link/i
     );
 
+    const blankWebpRun = spawnSync(
+      'node',
+      [RGBA_SCRIPT, 'clean-rgba', '--src', srcPng, '--out', path.join(dir, 'unused.png'), '--webp-out='],
+      { encoding: 'utf8' }
+    );
+    assert.equal(blankWebpRun.status, 2);
+
     const outDir = path.join(dir, 'qa');
     fs.mkdirSync(outDir);
     fs.writeFileSync(path.join(outDir, 'qa_report.json'), '{}');

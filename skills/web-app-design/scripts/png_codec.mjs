@@ -114,25 +114,24 @@ export async function writeFileSafe(targetPath, content, label, force = false) {
   assertWritableOutput(targetPath, label, force);
   const abs = path.resolve(targetPath);
   await fsp.mkdir(path.dirname(abs), { recursive: true });
-  if (!force) {
-    try {
-      await fsp.writeFile(abs, content, { flag: 'wx' });
-    } catch (err) {
-      if (err.code === 'EEXIST') {
-        throw new CliUsageError(`Refusing to overwrite existing ${label} (${targetPath}); pass --force.`);
-      }
-      throw err;
-    }
-    return;
-  }
   const tmpPath = `${abs}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   try {
     await fsp.writeFile(tmpPath, content, { flag: 'wx' });
-    assertWritableOutput(abs, label, true);
-    await fsp.rename(tmpPath, abs);
-  } catch (err) {
+    assertWritableOutput(abs, label, force);
+    if (!force) {
+      try {
+        await fsp.link(tmpPath, abs);
+      } catch (err) {
+        if (err.code === 'EEXIST') {
+          throw new CliUsageError(`Refusing to overwrite existing ${label} (${targetPath}); pass --force.`);
+        }
+        throw err;
+      }
+    } else {
+      await fsp.rename(tmpPath, abs);
+    }
+  } finally {
     await fsp.rm(tmpPath, { force: true }).catch(() => {});
-    throw err;
   }
 }
 
