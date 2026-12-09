@@ -10,7 +10,7 @@ From the clone's root:
 sh scripts/verify.sh
 ```
 
-Runs the catalog validator, comment check, marketplace manifest checks, installer and validator tests, maintainer tests under `docs/maintainers/`, and every bundled Python and JavaScript test suite (matching the GitHub Actions `Check` workflow). Requires Python 3.10+ and Node.js 18+ on `PATH`; diagram tools use Node and media helpers use FFmpeg/ffprobe when run against real media. `verify.sh` uses local fixtures and mocked boundaries with no provider calls or dependency installs; optional tools are listed in each skill.
+Runs the catalog validator, comment check, marketplace manifest checks, installer and validator tests, maintainer tests under `docs/maintainers/`, and every bundled Python and JavaScript test suite (matching the GitHub Actions `Check` workflow). Requires Python 3.10+ and Node.js 18.11+ on `PATH`; diagram tools use Node and media helpers use FFmpeg/ffprobe when run against real media. `verify.sh` uses local fixtures and mocked boundaries with no provider calls or dependency installs; optional tools are listed in each skill.
 
 The optional pre-commit hook adds a staged Gitleaks secret scan. Preserve any existing global hook policy and integrate through the hook owner rather than overwriting it. Manual secret scans:
 
@@ -56,7 +56,7 @@ Recorded limits:
 - **Allowlist path bounds:** with `Bash(cat:*)`, Claude Code ran `cat` inside the project and through intra-project links, and blocked links resolving outside the project (naming allowed working directories); its file-read tool read that path during task runs.
 - **Scope:** the other 48 skills were not run this way, and there was no no-skill control, so these runs do not show improvement over an unassisted agent.
 
-`sh scripts/verify.sh` passed on that snapshot with Python 3.10.22 and Node.js 18.20.8 (the stated minimums).
+`sh scripts/verify.sh` passed on that snapshot with Python 3.10.22 and Node.js 18.20.8.
 
 ## New local evidence tools
 

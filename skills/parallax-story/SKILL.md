@@ -120,7 +120,8 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
    `qa_parallax.mjs` captures both normal and background-only (`*_bg.png`) screenshots across
    `1440x900`, `1366x768`, and `390x844` so `checkPixelContrast` samples true background pixels
    (`>= 4.5:1` body, `>= 3.0:1` large display, worst-15%, `3x2` sub-cells, bottom-30% last-line,
-   `bg_std <= 0.20`; `--cover-allow-busy-bg` scoped to Z-sandwiched cover titles; page
+   `bg_std <= 0.20`; `--cover-allow-busy-bg` applies to the opening `.cover-title` or trusted
+   box with `isCoverTitle: true`; page
    `window.__QA_TEXT_BOXES__` ignored unless `--trust-page-boxes` is explicitly passed). Direct
    PNG checks use `node <skill-dir>/scripts/pixel_contrast.mjs --image <png> --bg-image <bg-png> --boxes <json>`
    (pass `--matte <color>` if checking translucent PNGs; opaque captures fail closed on `alpha < 255`

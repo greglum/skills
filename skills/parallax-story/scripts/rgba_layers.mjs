@@ -12,6 +12,7 @@ import {
   encodePngRgba,
   parseNum,
   readImageRgba,
+  sanitizeLogText,
   writeFileSafe,
 } from './png_codec.mjs';
 
@@ -78,12 +79,12 @@ function normalizeFsKey(p) {
 }
 
 function canonicalOutputKey(destPath) {
-  const abs = path.resolve(destPath);
+  const abs = path.isAbsolute(destPath) ? destPath : `${process.cwd()}${path.sep}${destPath}`;
   const pending = [];
   let cur = abs;
   while (true) {
     try {
-      const real = fs.realpathSync(cur);
+      const real = fs.realpathSync.native(cur);
       const joined = pending.length ? path.join(real, ...pending.reverse()) : real;
       return normalizeFsKey(joined);
     } catch (err) {
@@ -118,11 +119,12 @@ export function findWebpEncoder() {
 }
 
 async function encodeStagedWebp(encoder, srcPngBuf, webpOutPath) {
-  const targetDir = path.dirname(path.resolve(webpOutPath));
-  await fsp.mkdir(targetDir, { recursive: true });
-  const suffix = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-  const tmpSrcPng = path.join(targetDir, `.tmp-src-${suffix}.png`);
-  const tmpWebp = path.join(targetDir, `.tmp-out-${suffix}.webp`);
+  const parent = path.dirname(webpOutPath);
+  await fsp.mkdir(parent, { recursive: true });
+  const directory = await fsp.realpath(parent);
+  const stagingDir = await fsp.mkdtemp(path.join(directory, '.parallax-webp-'));
+  const tmpSrcPng = path.join(stagingDir, 'source.png');
+  const tmpWebp = path.join(stagingDir, 'out.webp');
   try {
     await fsp.writeFile(tmpSrcPng, srcPngBuf, { flag: 'wx' });
     const proc = spawnSync(encoder.bin, encoder.argsFn(tmpSrcPng, tmpWebp), { encoding: 'utf8' });
@@ -133,20 +135,17 @@ async function encodeStagedWebp(encoder, srcPngBuf, webpOutPath) {
     }
     return tmpWebp;
   } catch (err) {
-    await fsp.rm(tmpWebp, { force: true }).catch(() => {});
+    await fsp.rm(stagingDir, { recursive: true, force: true }).catch(() => {});
     throw err;
-  } finally {
-    await fsp.rm(tmpSrcPng, { force: true }).catch(() => {});
   }
 }
 
 async function publishStagedFile(tmpPath, targetPath, label, force) {
-  const targetResolved = path.resolve(targetPath);
+  const targetResolved = path.join(path.dirname(path.dirname(tmpPath)), path.basename(targetPath));
   if (!force) {
     assertWritableOutput(targetResolved, label, false);
     try {
       await fsp.link(tmpPath, targetResolved);
-      await fsp.rm(tmpPath, { force: true }).catch(() => {});
     } catch (err) {
       if (err.code === 'EEXIST') {
         throw new CliUsageError(`Refusing to overwrite existing ${label} (${targetPath}); pass --force.`);
@@ -280,10 +279,9 @@ export async function cleanRgbaLayer(
     }
     if (stagedWebp) {
       await publishStagedFile(stagedWebp, webpOutPath, 'webp-out', force);
-      stagedWebp = null;
     }
   } finally {
-    if (stagedWebp) await fsp.rm(stagedWebp, { force: true }).catch(() => {});
+    if (stagedWebp) await fsp.rm(path.dirname(stagedWebp), { recursive: true, force: true }).catch(() => {});
   }
 
   const transparentPct = Number(((100 * zeroCount) / total).toFixed(1));
@@ -419,7 +417,7 @@ export async function inspectAlphaBounds(rgbaPath, { quiet = false } = {}) {
   const solidYBand = widest(solidYBands);
 
   if (!quiet) {
-    console.log(`${path.basename(rgbaPath)}: ${width}x${height}, transparent=${transparentPct}%`);
+    console.log(`${sanitizeLogText(path.basename(rgbaPath))}: ${width}x${height}, transparent=${transparentPct}%`);
     console.log(`  anchored outer borders: ${anchored.length ? anchored.join(', ') : 'NONE (warning: floating island!)'}`);
     if (visibleXSpan) console.log(`  visible X span (>5%):  ${visibleXSpan.label}`);
     if (visibleYSpan) console.log(`  visible Y span (>5%):  ${visibleYSpan.label}`);
@@ -561,7 +559,7 @@ function realpathSafe(p) {
 
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
-    console.error(`Error: ${err.message}`);
+    console.error(`Error: ${sanitizeLogText(err.message)}`);
     process.exitCode = 2;
   });
 }

@@ -51,8 +51,9 @@ The [standalone parallax-story bundle](../../skills/parallax-story/SKILL.md) own
 chapter-based captures, and automated contrast screening. It supports authentic or cleared assets,
 with image generation optional. Its Node tooling includes RGBA despeckling, clear-pixel color fill,
 border and continuous wipe-band inspection, and optional WebP export. Its Playwright runner captures
-chapter stops at desktop, short-laptop, and phone sizes. It adds reduced-motion and pre-wipe
-frames at 1440×900. Check those states manually at narrower sizes. The browser check needs a running story that exposes its screenshot-ready signal.
+chapter stops at desktop, short-laptop, and phone sizes. It adds reduced-motion frames at
+1440×900 and pre-wipe frames at that size when you pass `--transitions`. Check those states
+manually at narrower sizes. The browser check needs a running story with a screenshot-ready signal.
 The [bundle source record](../../skills/parallax-story/references/sources.md) lists the upstream
 files and local changes.
 

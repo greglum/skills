@@ -198,13 +198,12 @@ export async function extractPageDiagnostics(
               picked[key] = rawBox[key];
             }
           }
-          const lbl = String(picked.label || 'text');
-          const op =
+            const op =
             rawBox && typeof rawBox.opacity === 'number' && Number.isFinite(rawBox.opacity)
               ? Math.max(0, Math.min(1, rawBox.opacity))
               : 1;
           picked.color = resolveRgba(picked.color, op);
-          picked.allowBusyBg = Boolean(isCoverArg && coverAllowArg && /cover|hero|title|h1/i.test(lbl));
+          picked.allowBusyBg = Boolean(isCoverArg && coverAllowArg && rawBox?.isCoverTitle === true);
           return picked;
         });
         return { brokenImages, boxes, usedPageBoxes: true };
@@ -234,7 +233,7 @@ export async function extractPageDiagnostics(
         const cs = getComputedStyle(el);
         const tag = el.tagName.toLowerCase();
         const isCoverTitle = Boolean(
-          isCoverArg && coverAllowArg && (tag === 'h1' || el.classList.contains('cover-title'))
+          isCoverArg && coverAllowArg && el.classList.contains('cover-title')
         );
         const elColor = resolveRgba(glyphCssColor(cs), effOp);
         const elSize = parseFloat(cs.fontSize || '16');
@@ -340,16 +339,18 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
     document.head.appendChild(style);
     if (!style.sheet) return 'The page blocked the text-hiding stylesheet.';
     const transparent = 'rgba(0, 0, 0, 0)';
+    const hasTextClip = (computed) => computed.backgroundClip.split(',').some((clip) => clip.trim() === 'text');
     const glyphVisible = (computed) => (
       computed.webkitTextFillColor !== transparent ||
       (parseFloat(computed.webkitTextStrokeWidth) > 0 && computed.webkitTextStrokeColor !== transparent) ||
-      computed.textShadow !== 'none' ||
-      computed.backgroundClip.split(',').some((clip) => clip.trim() === 'text')
+      computed.textShadow !== 'none' || hasTextClip(computed)
     );
     for (const el of document.querySelectorAll(targets)) {
       const directText = Array.from(el.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
       const svgGlyph = el.matches('svg text, svg tspan');
       const computed = getComputedStyle(el);
+      if (computed.visibility !== 'visible' || Number(computed.opacity) === 0 || !el.getClientRects().length) continue;
+      const clippedText = hasTextClip(computed) && el.innerText?.trim();
       const visibleSvgPaint = svgGlyph && [computed.fill, computed.stroke].some(
         (paint) => paint !== 'none' && paint !== transparent
       );
@@ -357,14 +358,14 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
         const generated = getComputedStyle(el, pseudo);
         return !['none', 'normal', '""'].includes(generated.content) && glyphVisible(generated);
       });
-      if (visibleSvgPaint || (directText && glyphVisible(computed)) || visiblePseudo) {
+      if (clippedText || visibleSvgPaint || (directText && glyphVisible(computed)) || visiblePseudo) {
         return 'The text-hiding stylesheet left visible glyph paint in the background capture.';
       }
     }
     return null;
   }, usedPageBoxes || trustPageBoxes);
   if (hideError) return hideError;
-  const bgBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
+  const bgBuf = await page.screenshot({ fullPage: false });
   await page.evaluate(() => {
     document.getElementById('__qa_hide_text__')?.remove();
     for (const el of document.querySelectorAll('[data-qa-bg-hide="1"]')) {

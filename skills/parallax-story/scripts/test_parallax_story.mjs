@@ -108,6 +108,17 @@ test('clean-rgba despeckles stray islands, fills bleed RGB on alpha=0, flips, an
     );
     assert.equal(overwriteErr.status, 2);
 
+    const physicalDir = path.join(dir, 'physical');
+    const nestedDir = path.join(physicalDir, 'nested');
+    await fs.promises.mkdir(nestedDir, { recursive: true });
+    const alias = path.join(dir, 'alias');
+    fs.symlinkSync(nestedDir, alias, 'dir');
+    const neighboringOut = path.join(dir, 'shared.png');
+    await fs.promises.writeFile(neighboringOut, 'keep this file');
+    await cleanRgbaLayer(srcPng, `${alias}/../shared.png`, { force: true, quiet: true });
+    assert.equal(await fs.promises.readFile(neighboringOut, 'utf8'), 'keep this file');
+    assert.equal(decodePngRgba(await fs.promises.readFile(path.join(physicalDir, 'shared.png'))).width, W);
+
     const symSrc = path.join(dir, 'sym.png');
     fs.symlinkSync(srcPng, symSrc);
     const symErr = spawnSync(
@@ -356,7 +367,7 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
         '--playwright',
         path.join(dir, 'missing-playwright.mjs'),
       ],
-      { encoding: 'utf8' }
+      { encoding: 'utf8', env: { ...process.env, CHROME_PATH: '' } }
     );
     assert.equal(missingPwRun.status, 2);
     assert.match(missingPwRun.stderr, /UNAVAILABLE/);

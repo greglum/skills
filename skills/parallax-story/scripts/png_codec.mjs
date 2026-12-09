@@ -113,10 +113,12 @@ export function assertWritableOutput(targetPath, label, force = false) {
 }
 
 export async function writeFileSafe(targetPath, content, label, force = false) {
-  assertWritableOutput(targetPath, label, force);
-  const abs = path.resolve(targetPath);
-  await fsp.mkdir(path.dirname(abs), { recursive: true });
-  const stagingDir = await fsp.mkdtemp(path.join(path.dirname(abs), '.parallax-'));
+  const parent = path.dirname(targetPath);
+  await fsp.mkdir(parent, { recursive: true });
+  const directory = await fsp.realpath(parent);
+  const abs = path.join(directory, path.basename(targetPath));
+  assertWritableOutput(abs, label, force);
+  const stagingDir = await fsp.mkdtemp(path.join(directory, '.parallax-'));
   const tmpPath = path.join(stagingDir, 'out');
   try {
     await fsp.writeFile(tmpPath, content, { flag: 'wx' });

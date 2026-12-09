@@ -224,7 +224,14 @@ async function captureFrame(context, summary, opts, job, netGuard) {
       state: 'attached',
       timeout: opts.waitTimeoutMs,
     });
-    const pngBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
+    await page.waitForFunction(() => {
+      const active = document.getAnimations().filter((animation) => animation.playState === 'running' || animation.pending);
+      for (const animation of active) {
+        if (animation.playState === 'running') animation.pause();
+      }
+      return active.length === 0;
+    });
+    const pngBuf = await page.screenshot({ fullPage: false });
     await writeFileSafe(outPng, pngBuf, tag, opts.force);
 
     const rawDiag = await extractPageDiagnostics(page, {
@@ -389,6 +396,7 @@ async function main() {
       };
       launchOpts.args = [
         '--disable-background-networking',
+        '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
         '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
       ];
     }
@@ -492,7 +500,7 @@ const realpathSafe = (p) => { try { return fs.realpathSync(p); } catch { return 
 
 if (process.argv[1] && realpathSafe(process.argv[1]) === realpathSafe(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
-    console.error(`QA runner error: ${err.message}`);
+    console.error(`QA runner error: ${sanitizeLogText(err.message)}`);
     process.exitCode = 2;
   });
 }
