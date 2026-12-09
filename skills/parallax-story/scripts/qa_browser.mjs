@@ -99,7 +99,11 @@ export async function startLocalDenyProxy(onBlocked) {
     socket.destroy();
   });
   await new Promise((resolve, reject) => {
-    server.once('error', reject);
+    server.once('error', (err) => reject(
+      ['EACCES', 'EPERM', 'EADDRNOTAVAIL'].includes(err.code)
+        ? new CliUsageError(`UNAVAILABLE: Cannot bind the loopback QA proxy (${err.code}).`)
+        : err
+    ));
     server.listen(0, '127.0.0.1', resolve);
   });
   const addr = server.address();
@@ -124,13 +128,10 @@ export async function loadPlaywright(explicitPath) {
   }
   try {
     return await import('playwright');
-  } catch {
-    const localCandidate = path.resolve(process.cwd(), 'node_modules/playwright/index.mjs');
-    if (fs.existsSync(localCandidate)) {
-      return import(pathToFileURL(localCandidate).href);
-    }
+  } catch (err) {
+    if (err.code !== 'ERR_MODULE_NOT_FOUND') throw err;
     throw new CliUsageError(
-      'UNAVAILABLE: Playwright module not found; pass --playwright <playwright/index.mjs> or install playwright.'
+      'UNAVAILABLE: Playwright module not found; pass --playwright with an explicitly trusted module path.'
     );
   }
 }
@@ -324,7 +325,7 @@ export async function extractPageDiagnostics(
 }
 
 export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPageBoxes, force }) {
-  await page.evaluate((includeCommon) => {
+  const hideError = await page.evaluate((includeCommon) => {
     const style = document.createElement('style');
     style.id = '__qa_hide_text__';
     const targets = '[data-qa-bg-hide="1"], [data-qa-bg-hide="1"] *' + (includeCommon
@@ -337,12 +338,13 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
       '[data-qa-bg-hide="1"]::placeholder { -webkit-text-fill-color: transparent !important; }\n' +
       '[data-qa-bg-hide="1"] svg text, [data-qa-bg-hide="1"] svg tspan { fill: transparent !important; stroke: transparent !important; }';
     document.head.appendChild(style);
-    if (!style.sheet) throw new Error('The page blocked the text-hiding stylesheet.');
+    if (!style.sheet) return 'The page blocked the text-hiding stylesheet.';
     const transparent = 'rgba(0, 0, 0, 0)';
     const glyphVisible = (computed) => (
       computed.webkitTextFillColor !== transparent ||
       (parseFloat(computed.webkitTextStrokeWidth) > 0 && computed.webkitTextStrokeColor !== transparent) ||
-      computed.textShadow !== 'none'
+      computed.textShadow !== 'none' ||
+      computed.backgroundClip.split(',').some((clip) => clip.trim() === 'text')
     );
     for (const el of document.querySelectorAll(targets)) {
       const directText = Array.from(el.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
@@ -356,10 +358,12 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
         return !['none', 'normal', '""'].includes(generated.content) && glyphVisible(generated);
       });
       if (visibleSvgPaint || (directText && glyphVisible(computed)) || visiblePseudo) {
-        throw new Error('The text-hiding stylesheet left visible glyph paint in the background capture.');
+        return 'The text-hiding stylesheet left visible glyph paint in the background capture.';
       }
     }
+    return null;
   }, usedPageBoxes || trustPageBoxes);
+  if (hideError) return hideError;
   const bgBuf = await page.screenshot({ fullPage: false, animations: 'disabled' });
   await page.evaluate(() => {
     document.getElementById('__qa_hide_text__')?.remove();
@@ -368,4 +372,5 @@ export async function captureBgOnlyPng(page, { outBgPng, usedPageBoxes, trustPag
     }
   });
   await writeFileSafe(outBgPng, bgBuf, 'background PNG', force);
+  return null;
 }

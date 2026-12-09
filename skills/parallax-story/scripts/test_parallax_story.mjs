@@ -195,42 +195,6 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     assert.ok(s.p >= 0.123456789012 && s.p <= 0.123456789013);
   }
 
-  const blocked = [];
-  const denyProxy = await startLocalDenyProxy((msg) => blocked.push(msg));
-  try {
-    const httpRes = await new Promise((resolve, reject) => {
-      const req = http.request(
-        {
-          host: '127.0.0.1',
-          port: denyProxy.port,
-          method: 'GET',
-          path: 'http://example.com/evil',
-          headers: { host: 'example.com' },
-        },
-        (res) => resolve(res.statusCode)
-      );
-      req.on('error', reject);
-      req.end();
-    });
-    assert.equal(httpRes, 403);
-
-    const connectResp = await new Promise((resolve, reject) => {
-      const sock = net.connect(denyProxy.port, '127.0.0.1', () => {
-        sock.write('CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n\r\n');
-      });
-      let chunks = '';
-      sock.setEncoding('utf8');
-      sock.on('data', (d) => { chunks += d; });
-      sock.on('end', () => resolve(chunks));
-      sock.on('error', reject);
-    });
-    assert.equal(connectResp.startsWith('HTTP/1.1 403 Forbidden'), true);
-    assert.equal(blocked[0], 'Blocked non-local request: http://example.com/evil');
-    assert.equal(blocked[1], 'Blocked non-local tunnel: example.com:443');
-  } finally {
-    await denyProxy.close();
-  }
-
   assert.equal(isAllowedRequestUrl('http://localhost:8124/a', false), true);
   assert.equal(isAllowedRequestUrl('http://127.0.0.1:8124/a', false), true);
   assert.equal(isAllowedRequestUrl('data:image/png;base64,AA==', false), true);
@@ -407,4 +371,49 @@ test('qa_parallax helpers compute exact pre-wipe stops, reject Chrome, reject no
     assert.equal(contrastOk.status, 0, contrastOk.stderr);
     assert.equal(JSON.parse(contrastOk.stdout).status, 'PASS');
   });
+});
+
+test('loopback QA proxy denies non-local HTTP and tunnels', async (t) => {
+  const blocked = [];
+  let denyProxy;
+  try {
+    denyProxy = await startLocalDenyProxy((msg) => blocked.push(msg));
+  } catch (err) {
+    if (!err.message.startsWith('UNAVAILABLE: Cannot bind the loopback QA proxy')) throw err;
+    t.skip(err.message);
+    return;
+  }
+  try {
+    const httpRes = await new Promise((resolve, reject) => {
+      const req = http.request(
+        {
+          host: '127.0.0.1',
+          port: denyProxy.port,
+          method: 'GET',
+          path: 'http://example.com/evil',
+          headers: { host: 'example.com' },
+        },
+        (res) => resolve(res.statusCode)
+      );
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(httpRes, 403);
+
+    const connectResp = await new Promise((resolve, reject) => {
+      const sock = net.connect(denyProxy.port, '127.0.0.1', () => {
+        sock.write('CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n\r\n');
+      });
+      let chunks = '';
+      sock.setEncoding('utf8');
+      sock.on('data', (d) => { chunks += d; });
+      sock.on('end', () => resolve(chunks));
+      sock.on('error', reject);
+    });
+    assert.equal(connectResp.startsWith('HTTP/1.1 403 Forbidden'), true);
+    assert.equal(blocked[0], 'Blocked non-local request: http://example.com/evil');
+    assert.equal(blocked[1], 'Blocked non-local tunnel: example.com:443');
+  } finally {
+    await denyProxy.close();
+  }
 });

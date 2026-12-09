@@ -160,7 +160,7 @@ Options:
   --skip-contrast             Capture PNGs and boxes without running pixel_contrast.mjs
   --max-luma-std <num>        Max background luminance std dev (default: 0.20)
   --timeout <ms>              Max wait per frame for the screenshot-ready marker (default: 25000)
-  --playwright <path>         Path to existing playwright/index.mjs module
+  --playwright <path>         Explicitly trusted Playwright module path
   --executable <path>         Headless Chromium/shell executable (never installed Google Chrome)
   --allow-remote              Allow non-localhost http(s) URLs, redirects, and subresources
   --force                     Overwrite pre-existing capture artifacts and qa_report.json
@@ -239,14 +239,16 @@ async function captureFrame(context, summary, opts, job, netGuard) {
       errors.push(`Broken visible image: ${sanitizeLogText(src)}`);
     }
 
+    let bgCaptureError = null;
     if (outBgPng && boxes.length > 0) {
-      await captureBgOnlyPng(page, {
+      bgCaptureError = await captureBgOnlyPng(page, {
         outBgPng,
         usedPageBoxes: rawDiag.usedPageBoxes,
         trustPageBoxes: opts.trustPageBoxes,
         force: opts.force,
       });
     }
+    if (bgCaptureError) errors.push(bgCaptureError);
     if (outBoxesJson) {
       await writeFileSafe(
         outBoxesJson,
@@ -261,14 +263,14 @@ async function captureFrame(context, summary, opts, job, netGuard) {
       viewport: viewportLabel,
       p: pNum,
       png: outPng,
-      ...(outBgPng && boxes.length > 0 ? { bgPng: outBgPng } : {}),
+      ...(outBgPng && boxes.length > 0 && !bgCaptureError ? { bgPng: outBgPng } : {}),
       boxCount: boxes.length,
     });
     if (errors.length > 0) {
       summary.pageErrors.push({ tag, errors });
       summary.allPassed = false;
     }
-    return { outPng, outBgPng, boxes };
+    return { outPng, outBgPng, boxes: bgCaptureError ? null : boxes };
   } finally {
     netGuard?.setFrame(null, false);
     for (const p of context.pages()) {
@@ -390,7 +392,14 @@ async function main() {
         '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
       ];
     }
-    browser = await chromium.launch(launchOpts);
+    try {
+      browser = await chromium.launch(launchOpts);
+    } catch (err) {
+      if (err.message.includes("Executable doesn't exist at")) {
+        throw new CliUsageError('UNAVAILABLE: Chromium executable is missing.');
+      }
+      throw err;
+    }
     const byVp = new Map();
     for (const job of schedule) {
       if (!byVp.has(job.viewport.name)) byVp.set(job.viewport.name, []);

@@ -24,7 +24,8 @@ alpha inspection, contrast sampling, and capture runner, paired with an original
   with `ffmpeg` fallback for non-PNG, packed, 16-bit, or interlaced inputs) and applies IEC 61966-2-1 /
   WCAG 2.1 `0.04045` sRGB linearization (upstream used `0.03928`).
 - **Background-only and fail-closed contrast:** `qa_parallax.mjs` captures a glyph-hidden `*_bg.png`
-  frame (`--bg-image`) alongside each screenshot so `pixel_contrast.mjs` samples 100% of background
+  frame (`--bg-image`) for each audited chapter with visible text. Transition and reduced-motion
+  captures and runs with `--skip-contrast` omit it. The checker samples 100% of background
   pixels without discarding foreground-matching stripes (`INCONCLUSIVE` fail-closed guard when
   `--bg-image` is omitted and masking changes an aggregate failure into a pass), and audits `1440x900`, `1366x768`, and
   `390x844`.

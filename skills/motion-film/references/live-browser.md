@@ -100,9 +100,9 @@ Done when each close-up has a reference, a specification entry and a side-by-sid
   each frame cannot. Where the clock allows, play tracks from a shared start time and set
   time directly only to seek.
 - Treat omitting `decoding="async"` on cut-revealed raster plates as a browser hint against blank
-  frame flashes; gate initial readiness on opening-frame `img.complete && img.naturalWidth > 0`,
-  `error` listeners, and a bounded timeout fallback paired with `document.fonts.ready` (rather than
-  blocking boot on `Promise.all(img.decode())`), and warm-decode offscreen plates afterward.
+  frame flashes. Await `img.decode()` for the opening plates with a deadline, and show a fallback
+  if decoding fails or runs past it. Wait for `document.fonts.ready` before opening-frame capture.
+  Warm-decode upcoming plates after the initial paint.
 - No filter, backdrop filter or large blend layer without a trace that shows the cost; when a
   trace justifies a temporary filter, reset `filter: none` once it clears.
 

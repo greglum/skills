@@ -126,7 +126,8 @@ Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
    (pass `--matte <color>` if checking translucent PNGs; opaque captures fail closed on `alpha < 255`
    without `--matte`); single-screenshot mode without `--bg-image` fails closed (`INCONCLUSIVE`,
    exit `1`) whenever glyph masking turns an unmasked failure into a pass.
-3. **Playwright / sandbox fallback and visual review:** If Playwright, headless Chromium, or local
+3. **Playwright / sandbox fallback and visual review:** Pass `--playwright` only for a trusted
+   module. The runner uses its own installed package by default. If Playwright, headless Chromium, or local
    port binding is absent (`UNAVAILABLE`), run offline `rgba_layers.mjs` and standalone
    `pixel_contrast.mjs` checks and report browser capture as `UNAVAILABLE` (never install packages
    unasked or launch installed Google Chrome on macOS). When captures run, inspect `1440x900`,

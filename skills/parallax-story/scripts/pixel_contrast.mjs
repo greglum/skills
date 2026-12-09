@@ -389,6 +389,7 @@ export async function checkPixelContrast(
   if (minRatioOverride !== null && minRatioOverride !== undefined) {
     minRatioOverride = parseNum(minRatioOverride, '--min-ratio', 0, Infinity, true);
   }
+  worstFactor = parseNum(worstFactor, 'worstFactor', 0, 1, true);
   maxLumaStd = parseNum(maxLumaStd, '--max-luma-std', 0, 1);
   let matteRgb = null;
   if (matteColor !== null && matteColor !== undefined && String(matteColor).trim() !== '') {
