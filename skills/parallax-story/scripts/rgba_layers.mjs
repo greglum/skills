@@ -156,6 +156,7 @@ async function publishStagedFile(tmpPath, targetPath, label, force) {
     assertWritableOutput(targetResolved, label, true);
     await fsp.rename(tmpPath, targetResolved);
   }
+  return targetResolved;
 }
 
 export async function cleanRgbaLayer(
@@ -271,14 +272,15 @@ export async function cleanRgbaLayer(
   if (webpOutPath && webpEncoder) {
     stagedWebp = await encodeStagedWebp(webpEncoder, outPngBuf, webpOutPath);
   }
+  const written = {};
   try {
-    await writeFileSafe(outPngPath, outPngBuf, 'out', force);
+    written.out = await writeFileSafe(outPngPath, outPngBuf, 'out', force);
     if (splitFlanksOut) {
-      await writeFileSafe(splitFlanksOut[0], leftPngBuf, 'split-left', force);
-      await writeFileSafe(splitFlanksOut[1], rightPngBuf, 'split-right', force);
+      written.splitLeft = await writeFileSafe(splitFlanksOut[0], leftPngBuf, 'split-left', force);
+      written.splitRight = await writeFileSafe(splitFlanksOut[1], rightPngBuf, 'split-right', force);
     }
     if (stagedWebp) {
-      await publishStagedFile(stagedWebp, webpOutPath, 'webp-out', force);
+      written.webpOut = await publishStagedFile(stagedWebp, webpOutPath, 'webp-out', force);
     }
   } finally {
     if (stagedWebp) await fsp.rm(path.dirname(stagedWebp), { recursive: true, force: true }).catch(() => {});
@@ -288,19 +290,12 @@ export async function cleanRgbaLayer(
   const upperHalfOpenPct = upperPixels ? Number(((100 * upperZeroCount) / upperPixels).toFixed(1)) : 0;
   const result = {
     status: 'PASS',
-    out: path.resolve(outPngPath),
+    ...written,
     ...(webpOutPath
       ? {
-          webpOut: path.resolve(webpOutPath),
           webpEncoder: webpEncoder.bin,
           webpPreservesAlphaRgbHint: webpEncoder.preservesAlphaRgbHint,
           webpLossless: false,
-        }
-      : {}),
-    ...(splitFlanksOut
-      ? {
-          splitLeft: path.resolve(splitFlanksOut[0]),
-          splitRight: path.resolve(splitFlanksOut[1]),
         }
       : {}),
     width,
@@ -312,7 +307,7 @@ export async function cleanRgbaLayer(
   };
   if (!quiet) {
     console.log(
-      `Cleaned RGBA layer -> ${outPngPath} (${width}x${height}, transparent=${transparentPct}%, ` +
+      `Cleaned RGBA layer -> ${sanitizeLogText(written.out)} (${width}x${height}, transparent=${transparentPct}%, ` +
         `upper_half_open=${upperHalfOpenPct}%, despeckled=${despeckledPixels}${flipX ? ', flipped_x=true' : ''})`
     );
   }

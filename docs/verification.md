@@ -10,7 +10,7 @@ From the clone's root:
 sh scripts/verify.sh
 ```
 
-Runs the catalog validator, comment check, marketplace manifest checks, installer and validator tests, maintainer tests under `docs/maintainers/`, and every bundled Python and JavaScript test suite (matching the GitHub Actions `Check` workflow). Requires Python 3.10+ and Node.js 18.11+ on `PATH`; diagram tools use Node and media helpers use FFmpeg/ffprobe when run against real media. `verify.sh` uses local fixtures and mocked boundaries with no provider calls or dependency installs; optional tools are listed in each skill.
+Runs the catalog validator, comment check, marketplace manifest checks, installer and validator tests, maintainer tests under `docs/maintainers/`, and every bundled Python and JavaScript test suite (matching the GitHub Actions `Check` workflow). Requires Python 3.10+ and Node.js 18.13+ on `PATH`; diagram tools use Node and media helpers use FFmpeg/ffprobe when run against real media. `verify.sh` uses local fixtures and mocked boundaries with no provider calls or dependency installs; optional tools are listed in each skill.
 
 The optional pre-commit hook adds a staged Gitleaks secret scan. Preserve any existing global hook policy and integrate through the hook owner rather than overwriting it. Manual secret scans:
 

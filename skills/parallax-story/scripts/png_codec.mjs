@@ -138,6 +138,7 @@ export async function writeFileSafe(targetPath, content, label, force = false) {
   } finally {
     await fsp.rm(stagingDir, { recursive: true, force: true }).catch(() => {});
   }
+  return abs;
 }
 
 function paethPredictor(a, b, c) {

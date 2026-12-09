@@ -18,8 +18,8 @@ if [ "$(command -v git 2>/dev/null || true)" = "/usr/bin/git" ] && [ -x /Library
   PATH="$py_bin_dir:/Library/Developer/CommandLineTools/usr/bin:$PATH"
   export PATH
 fi
-node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 18 || (major === 18 && minor >= 11) ? 0 : 1)' 2>/dev/null ||
-  { echo 'Node.js 18.11+ is required.' >&2; exit 1; }
+node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 18 || (major === 18 && minor >= 13) ? 0 : 1)' 2>/dev/null ||
+  { echo 'Node.js 18.13+ is required.' >&2; exit 1; }
 
 for req_dir in "$repo_dir/scripts" "$repo_dir/skills" "$repo_dir/docs" "$repo_dir/docs/maintainers"; do
   [ ! -L "$req_dir" ] || { echo "$req_dir: directory must not be a symbolic link" >&2; exit 1; }

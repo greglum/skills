@@ -49,7 +49,7 @@ python3 scripts/install.py --prune-only
 | What you see | What to do |
 | --- | --- |
 | `Python 3.10 or later is required` | Put Python 3.10+ first on `PATH`. |
-| `Node.js 18+ is required` | Install Node.js 18+ before `sh scripts/verify.sh` or JS-backed skills. |
+| `Node.js 18.13+ is required` | Put Node.js 18.13+ on `PATH` before running `sh scripts/verify.sh`. |
 | `unknown packs: ...` | Run `python3 scripts/install.py --list-packs`. |
 | `unknown skills: ...` | Check spelling in the [catalog](catalog.md). Prune stale names with `--prune-only`. |
 | `conflict: ... differs from the catalog` | Move your custom directory aside, or omit that name from `--only`. |

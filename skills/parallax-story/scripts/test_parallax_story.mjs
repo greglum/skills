@@ -115,9 +115,17 @@ test('clean-rgba despeckles stray islands, fills bleed RGB on alpha=0, flips, an
     fs.symlinkSync(nestedDir, alias, 'dir');
     const neighboringOut = path.join(dir, 'shared.png');
     await fs.promises.writeFile(neighboringOut, 'keep this file');
-    await cleanRgbaLayer(srcPng, `${alias}/../shared.png`, { force: true, quiet: true });
+    const physicalResult = await cleanRgbaLayer(srcPng, `${alias}/../shared.png`, {
+      force: true,
+      quiet: true,
+      splitFlanksOut: [`${alias}/../left.png`, `${alias}/../right.png`],
+    });
+    const resolvedDir = await fs.promises.realpath(physicalDir);
+    assert.equal(physicalResult.out, path.join(resolvedDir, 'shared.png'));
+    assert.equal(physicalResult.splitLeft, path.join(resolvedDir, 'left.png'));
+    assert.equal(physicalResult.splitRight, path.join(resolvedDir, 'right.png'));
     assert.equal(await fs.promises.readFile(neighboringOut, 'utf8'), 'keep this file');
-    assert.equal(decodePngRgba(await fs.promises.readFile(path.join(physicalDir, 'shared.png'))).width, W);
+    assert.equal(decodePngRgba(await fs.promises.readFile(physicalResult.out)).width, W);
 
     const symSrc = path.join(dir, 'sym.png');
     fs.symlinkSync(srcPng, symSrc);

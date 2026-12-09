@@ -32,7 +32,7 @@ In Claude Code:
 
 Plugin packs: `engineering`, `git-and-pr`, `agent-meta`, `design-and-motion`, `film-and-content`, `data`, and `housekeeping`. Codex-only skills are omitted from Claude Code plugins.
 
-From a local clone (Python 3.10+ on macOS or Linux; Node.js 18.11+ for full verification):
+From a local clone (Python 3.10+ on macOS or Linux; Node.js 18.13+ for full verification):
 
 ```bash
 git clone https://github.com/greglum/skills.git
