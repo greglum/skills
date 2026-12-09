@@ -2,6 +2,10 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-12-08: Google Gemini DemoLab (3 skills)
+
+[Assessment](2026-12-08-google-gemini-demolab.md) and [watchlist](upstream-watchlist.json). Inspected all 3 skills and supporting references/scripts in `google-gemini/demolab` (`482f4ef68d6faf4daca4443aca7a63d073f8f21d`, Apache-2.0, Copyright 2026 Google LLC): `deep-research`, `gemini-frontend-design`, and `nano-banana-parallax` (`prompt-recipes.md`, `layer_pipeline.mjs`, `qa_capture.mjs`). Added provider-agnostic `parallax-story` (original prose plus Apache-2.0 Node.js 18+ stdlib adaptations `rgba_layers.mjs`, `qa_parallax.mjs`, shared `pixel_contrast.mjs`, original `png_codec.mjs`, bundled `scripts/LICENSE-APACHE-2.0.txt`, and `node:test` coverage) plus targeted updates in `web-app-design`, `deslop-ui`, `ui-motion`, `motion-film`, and `deep-research`. Behavioral A/B evals via `/harden-skill` remain unrun.
+
 ## 2026-12-06: Design skills tier list (8 repositories)
 
 [Assessment](2026-12-06-design-skills-tier-list.md) and [watchlist](upstream-watchlist.json). Vetted all 8 repositories in a public design-skills tier list at live pinned HEADs (`pbakaus/impeccable` `2c8eadfe116f`, `Leonxlnx/taste-skill` `952435f63ace`, `nextlevelbuilder/ui-ux-pro-max-skill` `9b553f6f9ae6`, `anthropics/skills` `c82f95bc9d46` / `frontend-design` `41bbe19d`, `emilkowalski/skills` `f2a50de0df80`, `google-labs-code/stitch-skills` `7a82e1be1659`, `ibelick/ui-skills` `c15ee7ffda94` -> `ibelick/skills` `aa3806d98178`, `Dammyjay93/interface-design` `2f9be3206855`). Adopted cold-cache/Slow 4G, post-interaction layout-shift, LayoutShift API blind-spot, and selector-only report rules from Emil Kowalski's new `fix-layout-shift` skill into `fit-surface/references/measuring.md`, recorded a throttled CLS video-diff runner gap, and refreshed watchlist pins (70 tracked repos). Behavioral A/B evals via `/harden-skill` remain unrun.

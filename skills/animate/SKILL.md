@@ -1,11 +1,10 @@
 ---
 name: animate
 description: >-
-  Implement or animate UI elements, transitions, enter/exit, toast stacks, sidebar/tree
-  expand, drag gestures, or find-animation-opportunities rows in web or React Native/Expo.
-  Not for scoring candidates (find-animation-opportunities), auditing (review-animations),
-  stutter or motion systems (ui-motion), full loops (polish-animations), or videos
-  (motion-film).
+  Implement or animate UI elements, transitions, enter/exit, toasts, trees, drag gestures, or
+  find-animation-opportunities rows in web or React Native/Expo. Not for scoring
+  (find-animation-opportunities), auditing (review-animations), stutter/motion systems
+  (ui-motion), full loops (polish-animations), 2.5D stories (parallax-story), or video (motion-film).
 compatibility: >-
   Requires source access, project gates, and a target web browser or React Native/Expo
   runtime for verification. Motion-reference catalogs, ui-motion, and review-animations are
@@ -46,8 +45,9 @@ animating the right thing with the wrong ingredients.
 ## Sequence
 
 1. **Gate.** If the request is empty, names a missing path or ledger row, or asks for an
-   out-of-scope timeline film, stop and report without editing files (route timeline films to
-   `motion-film`). From a ledger row, purpose and tier are settled; confirm the cited code
+   out-of-scope timeline film or multi-plane 2.5D scroll story, stop and report without editing
+   files (route timeline films to `motion-film` and 2.5D scroll stories to `parallax-story`). From
+   a ledger row, purpose and tier are settled; confirm the cited code
    still matches, and stop with a report on drift. From a direct request, name the purpose and
    the frequency tier first:
    - **Valid purposes:** `feedback`, `spatial continuity`, `state legibility`,

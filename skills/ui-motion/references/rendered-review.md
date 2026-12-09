@@ -11,7 +11,10 @@ Use this for the running application after reading its own verification contract
    speed. Check pending, success, error/retry, and long
    content where they exist. Repeat or reverse it before the transition completes. Inspect the
    actual handoff, including outgoing content; endpoint screenshots cannot expose a blank
-   intermediate state, delayed action, or stranded layer.
+   intermediate state, delayed action, or stranded layer. For scroll-driven stages, expose
+   deterministic progress hooks (`?p=<0..1>&screenshot=1&reducedMotion=1`) and inspect
+   pre-boundary frames (`start - 0.001` and `start`) alongside mid-transition stops to catch
+   unclipped pre-wipe flashes and culling pops.
    For gestures, exercise the pointer/touch input, cancellation, snap/inertia policy, scroll
    arbitration, drag-versus-tap cancellation, and linked-visual tracking defined in
    reference to interaction (`references/reference-to-motion.md`, linked from `SKILL.md`). Record the input and engine used;

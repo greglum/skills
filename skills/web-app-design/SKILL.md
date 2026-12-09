@@ -1,11 +1,11 @@
 ---
 name: web-app-design
 description: >-
-  Design, build, redesign, or audit a web app from references, or derive/apply a surface DESIGN.md.
-  Audits edit nothing. Not for reusable palettes/fonts (design-system-craft), generative UI
+  Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md.
+  Audits edit nothing. Not for palettes/fonts (design-system-craft), generative UI
   (bounded-generative-ui), AI-slop (deslop-ui), width fit (fit-surface), diagrams/cutaways
-  (diagram-design, system-anatomy), or motion (ui-motion, animate).
-compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
+  (diagram-design, system-anatomy), 2.5D stories (parallax-story), or motion (ui-motion, animate).
+compatibility: Reference search, draft briefs, variant-board HTML, and verify_visual_evidence.py use Python 3.10+ (zero network); scripts/pixel_contrast.mjs uses Node.js 18+ (zero deps); scripts/check-variant-browser.mjs uses Node.js 18+ plus Playwright and axe-core. App checks use the destination rig; without it, mark visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion skip when absent.
 ---
 
 # Web app design
@@ -122,6 +122,7 @@ affected journey and conditions.
 
 Compare the render with the brief and chosen references, and read [rendered
 checks](references/rendered-checks.md) when running visual, geometry, or accessibility checks.
+When text overlays photography, gradients, or layered imagery, audit rendered PNG contrast with `node <skill-dir>/scripts/pixel_contrast.mjs`.
 When packaging before/after captures with source hashes, check them with `python3 -B -I <skill-dir>/scripts/verify_visual_evidence.py`.
 Use installed `web-design-guidelines` for source review, `deslop-ui` for generic UI tells,
 `ui-motion` for interaction motion review, or `fit-surface` for a broad width and data-state

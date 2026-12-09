@@ -21,5 +21,8 @@ is copied verbatim.
 
 ## Recheck trigger
 
+Verified `skills/deep-research/SKILL.md` unchanged on December 8, 2026 at
+`482f4ef68d6faf4daca4443aca7a63d073f8f21d` (byte-identical to `6a5e3641`).
+
 Recheck when `google-gemini/demolab` adds scripts or evaluation fixtures to `skills/deep-research/`,
 or when this catalog changes subagent or session-artifact conventions.

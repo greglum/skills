@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-08",
   "description": "Running watchlist of upstream Tier 1-2 skill repos, platform specs, and evaluators.",
   "include": ["upstream-watchlist-specialists.json"],
   "ignored_repos": [
@@ -19,6 +19,7 @@
   ],
   "repos": [
     {"repo":"google/skills","tier":1,"category":"official-vendor","license":"Apache-2.0","rights_mode":"original-synthesis","last_reviewed_sha":"10c799ee69bc","last_reviewed_date":"2026-11-27","last_observed_sha":"10c799ee69bc","last_observed_date":"2026-11-27","notes":"Google official skills (migrate-to-rust, gerrit, Cloud)"},
+    {"repo":"google-gemini/demolab","tier":1,"category":"official-vendor","license":"Apache-2.0","rights_mode":"original-synthesis","last_reviewed_sha":"482f4ef68d6f","last_reviewed_date":"2026-12-08","last_observed_sha":"482f4ef68d6f","last_observed_date":"2026-12-08","notes":"DemoLab: deep-research, gemini-frontend-design, nano-banana-parallax (2.5D stage, RGBA bleed/spine, pixel-contrast QA)"},
     {"repo":"mattpocock/skills","tier":1,"category":"engineering","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"bbadaa631c37","last_reviewed_date":"2026-11-27","last_observed_sha":"bbadaa631c37","last_observed_date":"2026-11-27","notes":"to-spec, to-tickets, tdd, diagnosing-bugs, domain-modeling, prototype, handoff"},
     {"repo":"cursor/plugins","tier":1,"category":"engineering","license":"MIT","rights_mode":"original-synthesis","subpath":"pstack","last_reviewed_sha":"9e278fe4d4ec","last_reviewed_date":"2026-11-27","last_observed_sha":"9e278fe4d4ec","last_observed_date":"2026-11-27","notes":"Lauren Tan pstack (reframe, tdd, architect, migrate-callers, statechart)"},
     {"repo":"poteto/how","tier":1,"category":"engineering","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"b1ef42969ea7","last_reviewed_date":"2026-04-14","last_observed_sha":"b1ef42969ea7","last_observed_date":"2026-11-27","notes":"Lauren Tan architecture explanation skill"},

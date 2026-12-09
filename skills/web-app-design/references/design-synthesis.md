@@ -67,7 +67,12 @@ overlay. A matching headline is insufficient if the example, action, or section 
 behind an intro or several screens of repeated explanation. Keep supporting proof near the
 claim it supports and preserve direct access to the promised task.
 
-A campaign for one offer can prioritize one action. A homepage, portfolio, or reference hub
+A campaign for one offer can prioritize one action. Let `Operate` and `Read` formats (dashboards,
+consoles, docs, blogs, news, utility tools, resumes) open directly into live content rather than
+pushing articles or controls below a `100vh` marketing banner. On hero-led `Persuade` or
+`Experience` pages, let the hero bleed cleanly to `y = 0` behind a borderless header (adding clear
+surface separation once scrolled), keep supporting hero copy concise, and avoid defaulting to a
+`50/50` split hero padded with a 3-4 column KPI strip. A homepage, portfolio, or reference hub
 may serve several legitimate intents; give them a clear hierarchy rather than forcing a
 sales funnel, invented proof, or mandatory FAQ into the page. Validate reachability and
 comprehension separately from any unmeasured conversion claim.
@@ -138,8 +143,8 @@ browser coverage limits. Recheck feature support when targets or the feature cha
 
 Check these non-obvious failure traps when carrying the design direction across screens:
 
-- **Tabular alignment and wrapping:** align comparable numbers with tabular numerals where supported; verify long, missing, and translated strings rather than tuning only to a short English fixture.
-- **Composited contrast on translucent surfaces:** inspect actual composited colors in both light and dark themes when translucent badges, pills, or banners overlap background layers (an opaque pair that clears 4.5:1 can drop below AA at a 10% to 25% tint); express statuses with text or labels as well as color.
+- **Tabular alignment and wrapping:** align comparable numbers with `font-variant-numeric: tabular-nums` on the body font instead of introducing a 3rd monospace font solely for prices, timers, or counts (reserve monospace for code, docs, or terminals); keep consecutive body paragraphs and bullet lists at one consistent body scale without `< 13px` text above the fold; verify long, missing, and translated strings rather than tuning only to a short English fixture.
+- **Composited contrast on translucent surfaces:** inspect actual composited colors in both light and dark themes when translucent badges, pills, or banners overlap background layers (an opaque pair that clears 4.5:1 can drop below AA at a 10% to 25% tint); compose clean negative space behind hero photography rather than applying muddy full-screen dark scrims, never guess external image URLs or hardcode machine-local paths, and express statuses with text or labels as well as color.
 - **Row and popover precision:** match control heights across a shared row, keep scroll boundaries inside their owner, anchor popovers to moving triggers, and verify hover, focus, active, disabled, and pending states on changed controls.
 - **Input preservation on failure:** keep user input on save failure, focus the first invalid field, preserve scroll position on refresh, and drive completion states from actual operation state rather than a timer.
 - **AI and agent state hierarchy:** skip spinners for sub-1s or optimistic updates; distinguish generic waiting labels from inspectable reasoning steps or known-layout skeletons; keep tool-call cards and human approval/permission prompts explicit instead of reusing generic alert dialogs; keep at most one live animated indicator per message or panel; prefer semantic tokens that flip under `.dark` over scattered raw `dark:` overrides; never commit paid component-registry tokens (such as `AFFECTUI_TOKEN`) to source.
@@ -155,7 +160,7 @@ Check these non-obvious failure traps when carrying the design direction across 
 | Detail/workbench | The object and its useful context | Master/detail, panels and long-content layouts | Back/context preservation, permissions, overflowing content and overlays |
 | Chat/assistant | Reading, composing, responding, tool calls, and approvals | Real multi-turn conversations, reasoning traces, and artifact workflows | Drafts, streaming/cancel/error, waiting vs reasoning states, long code/tables, scroll position and input focus |
 | Landing/pricing | Understand the offer, assess trust, choose a next step | Relevant website composition, pricing and CTA examples | Truthful claims, meaningful links, narrow layout, accessible motion and forms |
-| Expressive experience | An explicitly requested brand or interactive story | Relevant motion/3D/shader references | Loading, reduced motion, keyboard, fallback and measured performance |
+| Expressive experience | An explicitly requested brand or interactive story (route multi-plane 2.5D scroll stories to `parallax-story`) | Relevant motion/3D/shader references | Loading, reduced motion, keyboard, fallback and measured performance |
 
 On working and reading surfaces, a reference contributes type, palette, density, and one
 signature move, not its layout wholesale. Choose a pattern because it handles the content and
@@ -258,4 +263,6 @@ Observed November 25, 2026 (original synthesis; no upstream prose copied): surfa
 preservation draw on `Nutlope/hallmark` at `04977e15f3` (MIT); originality evidence categories
 draw on `MengTo/Skills` `audit-reference-originality` at `a5b1d3d28b` (MIT); AI/agent state
 hierarchy and semantic-token notes draw on `flohoeller/affectui` at `f5cced0134` (MIT free
-tier) and `BoardUI/boardui` at `c87984b6bb` (MIT free tier).
+tier) and `BoardUI/boardui` at `c87984b6bb` (MIT free tier); opening-format fit, tabular-numerals
+font discipline, and hero negative-space guidance informed by `google-gemini/demolab`
+`gemini-frontend-design` (`482f4ef68d6f`, Apache-2.0, observed December 8, 2026).

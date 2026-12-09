@@ -10,7 +10,8 @@ kind of surface needs beyond a tidy screenshot.
   viewport; visual novelty alone does not establish improvement. Label agent judgment as
   such rather than claiming user-tested comprehension.
 - **Geometry.** Measure wrapping, overflow, alignment, and sticky/overlay geometry from the
-  DOM. Exercise long labels, realistic row counts, and narrow widths where supported. For phone
+  DOM, capturing scrolled below-the-fold sections at true desktop viewport height (not only screen
+  one) to confirm sustained hierarchy and clean scrolled fixed-header separation. Exercise long labels, realistic row counts, and narrow widths where supported. For phone
   widths (~390px or 320px), set viewport metrics through Playwright/CDP (`viewport`,
   `setViewportSize`, or `Emulation.setDeviceMetricsOverride`) rather than Chromium CLI
   `--window-size` alone, which can clamp layout near 500px and crop instead of triggering mobile
@@ -18,7 +19,17 @@ kind of surface needs beyond a tidy screenshot.
 - **Accessibility.** Measure the composited contrast of each surface and text pair in use
   (including translucent tinted badges and banners, muted/tertiary labels, and input placeholders)
   across both light and dark themes, and report any pair under 4.5:1 for body text, even one the
-  design contract specifies. Check visible focus. Run axe-core through the existing UI test setup or available
+  design contract specifies. When text sits over photography, gradients, or layered visuals, run
+  `node <skill-dir>/scripts/pixel_contrast.mjs --image <png> [--bg-image <bg-png>] (--boxes <json> | --region 'label|color|x0,y0,x1,y1[|fontSize[|fontWeight]]')`.
+  Supply a glyph-hidden background capture via `--bg-image` whenever available so 100% of
+  background pixels are audited without foreground color masking (`--image` alone runs as a
+  fail-closed estimate that flags `INCONCLUSIVE` if masking hides failing pixels). Provide
+  `deviceScaleFactor: 1` CSS pixel boxes (or `0..1` normalized coordinates); on full-bleed or
+  hero imagery overlays, check `1440x900` (`16:10`), short-height `1366x768` (`16:9`), and
+  `390x844` mobile so median contrast, worst-15% pixels, `3x2` sub-cells, bottom-30% last-line
+  clearance over horizons or foreground props, and background luminance variance (`bg_std <= 0.20`)
+  are measured directly.
+  Check visible focus. Run axe-core through the existing UI test setup or available
   browser tooling. Exercise keyboard navigation, overlay dismissal and focus return, forms, and
   primary actions; automated accessibility checks do not prove usability.
 - **Visual-evidence receipts.** When recording before/after screenshot bundles against changed
@@ -34,7 +45,9 @@ kind of surface needs beyond a tidy screenshot.
   Real pointer and keyboard checks still decide behavior.
 - **Load position.** A fresh load starts at the top (`scrollY` 0) unless the route restores
   position by design; an offset points to a component that scrolls itself into view.
-- **Motion and input.** Exercise the applicable normal and reduced-motion paths. Check touch
+- **Motion and input.** Exercise the applicable normal and reduced-motion paths. On scroll-driven
+  pages, expose deterministic `?p=<0..1>&screenshot=1` (and `?reducedMotion=1`) hooks for repeatable
+  inspection. Check touch
   or pointer input when those interactions are in scope; a small viewport alone does not prove
   touch behavior.
 - **Matching a supplied image.** When the task is to match an image or mockup, measure it
@@ -54,4 +67,9 @@ viewport documentation; form recovery cycle and visual-evidence receipt verifica
 v1.4.0 (`uizze-visual-verification.md` and `verify-visual-evidence.mjs`, Apache-2.0); muted/tertiary
 and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT);
 public metadata and share-card checks informed by `ibelick/skills` `fixing-metadata` (`aa3806d98178`,
-MIT, observed December 6, 2026). Recheck when target browser automation behavior changes.
+MIT, observed December 6, 2026); pixel-level imagery contrast auditing (`scripts/pixel_contrast.mjs`,
+Apache-2.0 zero-dep Node.js 18+ stdlib adaptation paired with `scripts/LICENSE-APACHE-2.0.txt`
+and original `scripts/png_codec.mjs` using exact IEC 61966-2-1 `0.04045` threshold), `1366x768`
+last-line clearance, below-the-fold true-viewport captures, and deterministic `?p=<0..1>&screenshot=1`
+hooks informed by `google-gemini/demolab` (`482f4ef68d6f`, Apache-2.0, observed December 8, 2026).
+Recheck when target browser automation behavior changes.

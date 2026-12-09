@@ -30,6 +30,11 @@ SHARED = {
         "scripts/inventory.py",
         "scripts/test_inventory.py",
     ),
+    ("web-app-design", "parallax-story"): (
+        "scripts/png_codec.mjs",
+        "scripts/pixel_contrast.mjs",
+        "scripts/LICENSE-APACHE-2.0.txt",
+    ),
 }
 
 PER_BUNDLE = {"SKILL.md", "agents/openai.yaml", "references/sources.md", "LICENSE", "SOURCE.md"}
