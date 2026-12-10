@@ -88,6 +88,7 @@
       "handoff",
       "harden-skill",
       "harness-health",
+      "improvement-waves",
       "jedi-council",
       "learn-taste",
       "local-offload",
@@ -247,6 +248,11 @@
     ],
     "harden-skill": [
       "agent-evals"
+    ],
+    "improvement-waves": [
+      "orchestrate-agents",
+      "jedi-council",
+      "loop-engineering"
     ],
     "loop-engineering": [
       "agent-evals"

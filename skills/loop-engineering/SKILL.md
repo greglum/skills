@@ -1,14 +1,21 @@
 ---
 name: loop-engineering
-description: Run a bounded improve-review-verify loop for iterative code, benchmark, or prompt/tool harness optimization with fixed acceptance and stop rules. Not for architecture convergence (converge-architecture), paired stats (compare-experiments), scored baselines (codebase-metrics), agent eval suites (agent-evals), or skill audits (harden-skill).
+description: >-
+  Run a bounded improve-review-verify loop for code, benchmark, or prompt/tool harness
+  optimization with fixed acceptance and stop rules. Not for advisor-led waves
+  (improvement-waves), architecture convergence (converge-architecture), paired stats
+  (compare-experiments), baselines (codebase-metrics), evals (agent-evals), or skill
+  audits (harden-skill).
 compatibility: Uses the repository's existing measurement and check tools. Independent reviewers are optional unless the repository requires them. Without execution access, return the loop contract and mark iterations and measured acceptance unrun. Installs no scheduler, framework or service.
 ---
 
 # Loop engineering
 
 Make each iteration earn the next. Reuse the repository's task record, checks and review
-workflow; an improvement loop does not need another scheduler or agent framework. For a
-frozen eight-dimension quality baseline or scored workshop, route to `codebase-metrics`; for
+workflow; an improvement loop does not need another scheduler or agent framework. For
+advisor-led multi-wave swarms covering cleanup, simplification, optimization, and enhancements
+until consecutive clean waves, route to explicit `improvement-waves`; for a frozen
+eight-dimension quality baseline or scored workshop, route to `codebase-metrics`; for
 building binary rubrics, isolated blind trials, calibrated cross-model judges, or capability x
 regression feature maps, route to `agent-evals`; for auditing and behavior-testing a catalog or
 local skill, direct the user to `harden-skill`.

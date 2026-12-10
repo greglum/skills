@@ -1,6 +1,6 @@
 ---
 name: orchestrate-agents
-description: Coordinate parallel implementation and independent review across agent models and providers. Use for a requested swarm, cross-provider delegation, or advisor-led work with distinct owners. Not for architecture convergence (converge-architecture), frontier councils (jedi-council), improvement loops (loop-engineering), or scoring (codebase-metrics).
+description: Coordinate parallel implementation and independent review across agent models and providers. Use for a requested swarm, cross-provider delegation, or advisor-led work with distinct owners. Not for multi-wave improvement (improvement-waves), councils (jedi-council), fixed-metric loops (loop-engineering), or convergence (converge-architecture).
 compatibility: Requires native delegation or a supported cross-provider task runner. Report when a selected model cannot run and continue independent authorized work.
 ---
 
@@ -10,7 +10,7 @@ For evaluation or brief-only planning, use read-only discovery, show the propose
 
 1. Record the objective, base revision, allowed actions, required checks and stop conditions. Separate implementation, independent review, adversarial verification and the advisor's decisions. The parent owns integration.
 2. Split independent work by ownership. Give each writer exclusive paths or a managed checkout based on the correct revision. A managed checkout built from a commit omits uncommitted local work; when writers must build on it, share the workspace and give each writer strictly disjoint paths. Give reviewers an exact source and read-only scope. Keep independent verdicts separate until each reviewer reports.
-3. Discover callable provider, account, model and effort combinations. Honor the requested model for its role. A listed model can still fail at launch. Read [model routing](references/model-routing.md) for dated role defaults and a recheck procedure.
+3. Discover callable provider, account, model and effort combinations. Honor the requested model for its role. A listed model can still fail at launch. Read [model routing](references/model-routing.md) for vendor-agnostic capability bands, role defaults, and live catalog resolution.
 4. Use native delegation for compatible same-provider work and the harness's supported runner for cross-provider work, explicit settings or managed isolation. Request no higher permission mode than the parent holds; a runner can refuse the escalation at launch, so omit the mode or match the parent's. Fill available slots with useful independent work. Order dependent work and share no mutable runtime without deliberate sequencing. A worker needs authority for the exact external target.
 
 ## Brief and collect
