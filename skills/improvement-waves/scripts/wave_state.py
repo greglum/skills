@@ -165,9 +165,9 @@ def _cmd_record(args: argparse.Namespace) -> int:
 
     if mode == "delegated" and blocker is None and not wave_data["advisor"]["fresh"]:
         raise ValueError("delegated wave requires advisor.fresh == true (or record hard_blocker)")
-    if not wave_data["items_implemented"] and blocker is None and wave_data["base_rev"] != wave_data["end_rev"]:
+    if not wave_data["items_implemented"] and wave_data["base_rev"] != wave_data["end_rev"]:
         raise ValueError(
-            f"non-blocked wave with no implemented items requires unchanged revision "
+            f"wave with no implemented items requires unchanged revision "
             f"(base_rev {wave_data['base_rev']!r} != end_rev {wave_data['end_rev']!r})"
         )
 

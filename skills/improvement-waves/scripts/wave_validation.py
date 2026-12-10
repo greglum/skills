@@ -203,6 +203,9 @@ def validate_wave_payload(payload: Any, state: dict[str, Any]) -> dict[str, Any]
     overlap = {i["id"] for i in norm_impl} & {i["id"] for i in norm_tier2}
     if overlap:
         raise ValueError(f"same wave cannot list item(s) in both items_implemented and pending_tier2: {sorted(overlap)}")
+    already_impl_tier2 = {i["id"] for i in norm_tier2} & {item["id"] for item in state["implemented_items"]}
+    if already_impl_tier2:
+        raise ValueError(f"pending_tier2 cannot reference already-implemented item(s): {sorted(already_impl_tier2)}")
 
     council_runs = payload.get("council_runs", [])
     if not isinstance(council_runs, list):

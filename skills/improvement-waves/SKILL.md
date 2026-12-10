@@ -81,11 +81,13 @@ specific model vendors or versions unless the user explicitly requested them.
 - If running in default `delegated` mode and a required fresh advisor or blind reviewer becomes
   unavailable mid-run, do not fake freshness, self-approve, or leave unreviewed slices marked as
   landed in `items_implemented`. If slices were already integrated before a reviewer outage,
-  either revert them cleanly back to `base_rev` (recording them in `items_reverted` with
-  `items_implemented: []`) or move them onto a separate unmerged branch/patch referenced in
-  `open_material_items` (with `items_implemented: []`). Then record `hard_blocker` naming the
-  unavailable lane so `wave_state.py` stops cleanly with `BLOCKED` and the missing lane marked
-  unavailable.
+  remove all current-wave edits from the active checkout (reverting back to `base_rev` via
+  `items_reverted` or moving them onto a separate unmerged branch/patch leaving the active
+  checkout at `end_rev == base_rev`, referenced in `open_material_items` with
+  `items_implemented: []`). If any current-wave slice remains in the active checkout, list it in
+  `items_implemented` and re-run gates and blind review on that final `end_rev`. Then record
+  `hard_blocker` naming the unavailable lane so `wave_state.py` stops cleanly with `BLOCKED`
+  and the missing lane marked unavailable.
 
 ## Phase 0: Freeze baseline and wave state
 
@@ -162,9 +164,10 @@ For each wave `N`:
      tree, re-run affected repository gates and obtain fresh blind re-review on the updated delta.
      Bind `end_rev` (tree content digest or clean worktree commit SHA), `gates_passed`, and
      `blind_review_passed` strictly to that **final post-fix / post-revert state** before
-     recording the wave. If a required blind reviewer becomes unavailable after integration, revert
-     or isolate the unreviewed slices (`items_implemented: []`) and record `hard_blocker` so the
-     wave ends as `BLOCKED` rather than recording unreviewed edits.
+     recording the wave. If a required blind reviewer becomes unavailable after integration, remove
+     all current-wave edits from the active checkout (`end_rev == base_rev`, `items_implemented: []`)
+     before recording `hard_blocker` so the wave ends as `BLOCKED`; if any slice remains in the
+     active checkout, list it in `items_implemented` and complete gates and blind review first.
 5. **Record Wave & Enforce Stop Gate:**
    - Write `$state_dir/wave-N.json` matching [wave protocol and rubrics](references/wave-protocol.md)
      (chaining `base_rev` from the prior wave's `end_rev` and keeping `end_rev == base_rev` on clean

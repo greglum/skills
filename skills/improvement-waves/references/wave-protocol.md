@@ -50,7 +50,7 @@ Pass one JSON file per wave to `python3 -B -I <skill-dir>/scripts/wave_state.py 
 Required keys and invariants enforced by `wave_state.py`:
 
 - `wave` (int): 1-based sequential wave index (`len(waves) + 1`).
-- `base_rev`, `end_rev` (non-empty strings): tree content digests (or clean worktree commit SHAs) bound strictly to the final verified pre- and post-wave states (including post-fix / post-revert refreshes). Wave 1 `base_rev` must equal `state.base_rev`; Wave `N > 1` `base_rev` must equal Wave `N - 1`'s `end_rev`. Any non-blocked wave with zero `items_implemented` (clean, fully reverted, or open-only) requires `base_rev == end_rev`.
+- `base_rev`, `end_rev` (non-empty strings): tree content digests (or clean worktree commit SHAs) bound strictly to the final verified pre- and post-wave states (including post-fix / post-revert refreshes). Wave 1 `base_rev` must equal `state.base_rev`; Wave `N > 1` `base_rev` must equal Wave `N - 1`'s `end_rev`. Any wave with zero `items_implemented` (clean, fully reverted, open-only, or `BLOCKED`) requires `base_rev == end_rev`.
 - `audit_lens` (non-empty string): orthogonal focus used by the Advisor (must be distinct from every prior lens in `clean_streak_lenses`).
 - `advisor` (object): `{ "fresh": true, "capability_tier": "flagship|apex|host-sequential", "effort": "medium|high|xhigh", "requested_model": "...", "executed_model": "..." }`. `delegated` mode requires `fresh: true` (unless recording `hard_blocker`), `capability_tier` in `{"flagship", "apex"}`, and `effort` in `{"medium", "high", "xhigh"}`; `sequential` mode also permits `"host-sequential"` and `fresh: false`.
 - `advisor_attests_clean` (bool): explicit attestation that zero unresolved material Tier 0, Tier 1, or Tier 2-authorized opportunities remain in scope under `audit_lens`. Cannot be `true` if `items_implemented`, `items_reverted`, `open_material_items`, or `hard_blocker` is non-empty.
@@ -60,7 +60,7 @@ Required keys and invariants enforced by `wave_state.py`:
 - `items_reverted` (list of strings or objects with `id`): slices reverted during the wave.
 - `open_material_items` (optional list of `{ "id": "...", "summary": "..." }`, default `[]`): unresolved in-scope Tier 0/1 material items left open at wave close; prevents clean-wave increment and advances `stall_streak` when nothing landed.
 - `items_rejected` (list of objects): `{ "id": "...", "reason": "..." }` (added to `rejected_ids` to prevent oscillation).
-- `pending_tier2` (list of objects): `{ "id": "...", "summary": "..." }` (unapproved One-Way Doors parked for user decision; cannot overlap `items_implemented` in the same wave).
+- `pending_tier2` (list of objects): `{ "id": "...", "summary": "..." }` (unapproved One-Way Doors parked for user decision; cannot overlap `items_implemented` in the same wave or reference IDs already in `implemented_items`).
 - Optional: `self_review_disclosed` (bool, default `false`), `council_runs` (list of objects/strings summarizing `jedi-council` invocations), `hard_blocker` (string or `null`).
 - Terminal lock: once `state.verdict` leaves `CONTINUE` (`CONVERGED`, `CONVERGED_WITH_PENDING_DECISIONS`, `CONVERGED_SEQUENTIAL_UNVERIFIED`, `STALLED`, `BUDGET_REACHED`, or `BLOCKED`), further `record` calls fail closed.
 

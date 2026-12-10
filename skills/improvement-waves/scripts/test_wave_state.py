@@ -207,8 +207,8 @@ class WaveStateTests(unittest.TestCase):
         self.assertEqual(json.loads(blk.stdout)["verdict"], "BLOCKED")
 
         self.init_state("--force", "--delegation-mode", "delegated")
-        blk_rev = self.record_wave(
-            "blk_reviewer.json",
+        blk_rev_dirty = self.record_wave(
+            "blk_reviewer_dirty.json",
             _wave_payload(
                 1,
                 base_rev="rev-0",
@@ -216,7 +216,23 @@ class WaveStateTests(unittest.TestCase):
                 fresh=True,
                 advisor_attests_clean=False,
                 blind_review_passed=False,
-                open_material_items=[{"id": "unrev-1", "summary": "Isolated unreviewed branch"}],
+                open_material_items=[{"id": "unrev-1", "summary": "Unreverted change"}],
+                hard_blocker="Independent blind reviewer unavailable after integration",
+            ),
+        )
+        self.assertEqual(blk_rev_dirty.returncode, 1)
+        self.assertIn("unchanged revision", blk_rev_dirty.stderr)
+
+        blk_rev = self.record_wave(
+            "blk_reviewer.json",
+            _wave_payload(
+                1,
+                base_rev="rev-0",
+                end_rev="rev-0",
+                fresh=True,
+                advisor_attests_clean=False,
+                blind_review_passed=False,
+                open_material_items=[{"id": "unrev-1", "summary": "Isolated unreviewed branch off active checkout"}],
                 hard_blocker="Independent blind reviewer unavailable after integration",
             ),
         )
@@ -499,6 +515,19 @@ class WaveStateTests(unittest.TestCase):
             ).returncode,
             1,
         )
+        r2_park_impl = self.record_wave(
+            "w2_park_impl.json",
+            _wave_payload(
+                2,
+                base_rev="rev-1",
+                end_rev="rev-1",
+                audit_lens="lens-a",
+                pending_tier2=[{"id": "item-1", "summary": "Park already implemented"}],
+            ),
+        )
+        self.assertEqual(r2_park_impl.returncode, 1)
+        self.assertIn("already-implemented", r2_park_impl.stderr)
+
         r2 = self.record_wave(
             "w2_ok.json",
             _wave_payload(

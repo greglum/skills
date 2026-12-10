@@ -19,6 +19,6 @@ Wave Loop (execute continuously without pausing between waves):
 4. Review & Verify: Integrate on parent, run full repo build/lint/test gates, pass distinct-family blind review (fix blockers up to 2 cycles or cleanly revert failing slices), and record the wave state. Re-run affected gates and obtain fresh blind re-review after any review fix or slice reversion before binding the final wave state.
 
 Stop Condition:
-- Do not stop until a fresh Read-Only Advisor, auditing under a rotated orthogonal lens with passing repository gates, finds zero remaining material opportunities for cleanup, simplification, optimization, or enhancement across 2 consecutive clean waves (or until 2 consecutive non-clean waves land zero items [`STALLED`], an explicit `--max-waves` budget is reached, or a hard blocker occurs).
+- Do not stop until a fresh Read-Only Advisor, auditing under a rotated orthogonal lens with passing repository gates, finds zero remaining material opportunities for cleanup, simplification, optimization, or enhancement across 2 consecutive clean waves (or until 2 consecutive non-clean waves land zero items while leaving reverted slices or open material items [`STALLED`], an explicit `--max-waves` budget is reached, or a hard blocker occurs).
 - End with terminal status, landed improvements by axis, lane/council receipts (requested vs executed tier/model), separate PASS/FAIL/UNAVAILABLE/NOT RUN gate receipts, and any parked Tier 2 Decision Packets.
 ```
