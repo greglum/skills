@@ -50,6 +50,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
 | [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find and verify other instances of an already confirmed defect. | Automatic |
 | [`find-docs`](../skills/find-docs/SKILL.md) | Resolve uncertain technical behavior against exact-version primary documentation. | Automatic |
+| [`find-feature-opportunities`](../skills/find-feature-opportunities/SKILL.md) | Find evidence-backed feature gaps in existing code: dormant data, half-built workflows, unused charts, backend/AI gaps, and role gaps. | By name |
 | [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct contracts and semantic models, apply formal lenses, and blindly falsify minimal redesign options. | By name |
 | [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
 | [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |

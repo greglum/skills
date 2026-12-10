@@ -25,7 +25,7 @@ Install from the root [Quick install](../README.md#quick-install) section, then 
 
 ## Companion site
 
-- [greglum.com/learn/skills](https://greglum.com/learn/skills): walkthroughs, step-by-step mechanics, install guides, and a synced web snapshot (use [catalog.md](catalog.md) for all 115 current skills between site syncs)
+- [greglum.com/learn/skills](https://greglum.com/learn/skills): walkthroughs, step-by-step mechanics, install guides, and a synced web snapshot (use [catalog.md](catalog.md) for all 116 current skills between site syncs)
 - [Public repo to better skill](https://greglum.com/learn/public-repo-to-better-skill): how outside research becomes better skills
 - [greglum.com/learn](https://greglum.com/learn): broader AI engineering guides and reasoning
 

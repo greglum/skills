@@ -26,6 +26,7 @@
       "domain-modeling",
       "find-bug-variants",
       "find-docs",
+      "find-feature-opportunities",
       "first-principles-audit",
       "fit-surface",
       "global-code-review",
@@ -229,6 +230,11 @@
     ],
     "distribution-draft": [
       "deslop"
+    ],
+    "find-feature-opportunities": [
+      "design-interview",
+      "to-spec",
+      "to-tickets"
     ],
     "first-principles-audit": [
       "axiomatic-design",

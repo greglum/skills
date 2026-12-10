@@ -95,6 +95,7 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Frame vague build ideas in expert terms | [reframe](../skills/reframe/SKILL.md) |
 | Run pre-spec requirements or design-tree interview | [design-interview](../skills/design-interview/SKILL.md) |
 | Design deep modules or audit shallow seams | [architect-modules](../skills/architect-modules/SKILL.md) |
+| Find evidence-backed feature opportunities in an existing codebase | [find-feature-opportunities](../skills/find-feature-opportunities/SKILL.md) |
 | Run a first-principles semantic and minimal-redesign audit | [first-principles-audit](../skills/first-principles-audit/SKILL.md) |
 | Build throwaway UI variants or logic sandbox | [prototype](../skills/prototype/SKILL.md) |
 | Break a spec into vertical-slice tickets | [to-tickets](../skills/to-tickets/SKILL.md) |

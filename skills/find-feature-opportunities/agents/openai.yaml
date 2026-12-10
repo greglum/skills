@@ -1,0 +1,6 @@
+interface:
+  display_name: "Find Feature Opportunities"
+  short_description: "Find evidence-backed feature gaps in an existing codebase"
+  default_prompt: "Use $find-feature-opportunities to sweep this repository for dormant data, half-built workflows, unused charts, unsurfaced backend capabilities, and role gaps, and return a ranked ledger."
+policy:
+  allow_implicit_invocation: false

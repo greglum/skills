@@ -38,6 +38,7 @@
         "./skills/domain-modeling",
         "./skills/find-bug-variants",
         "./skills/find-docs",
+        "./skills/find-feature-opportunities",
         "./skills/first-principles-audit",
         "./skills/fit-surface",
         "./skills/global-code-review",
