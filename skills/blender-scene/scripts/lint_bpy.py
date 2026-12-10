@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 from pathlib import Path
+import re
 import sys
 
 LOCALIZED_NODE_NAMES = {
@@ -35,6 +37,15 @@ RENAMED_BSDF_SOCKETS = {
 }
 
 EEVEE_ENUMS = {"BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"}
+DEPRECATED_GLTF_53_KWARGS = {
+    "export_image_add_webp": "export_image_add_compressed_images / export_compressed_images_type",
+    "export_image_webp_fallback": "export_compressed_images_fallback",
+    "at_collection_center": "collection_center_mode",
+}
+SCENE_COMPOSITOR_ATTRS = {"node_tree", "use_nodes"}
+SCENE_OWNERS = {"scene", "sc"}
+ARMATURE_LAYER_OWNERS = {"arm", "armature", "bone", "pose_bone", "edit_bone"}
+SOCKET_ID_RE = re.compile(r"^Socket_\d+$")
 BIND_FUNCS = {
     "bind",
     "serve",
@@ -89,13 +100,17 @@ def restores_object_mode(stmts: list[ast.stmt]) -> bool:
     return False
 
 
-def is_hasattr_fcurves_guard(test: ast.expr) -> bool:
+def is_hasattr_guard(test: ast.expr, attr_names: set[str]) -> bool:
     for sub in ast.walk(test):
         if isinstance(sub, ast.Call):
             chain = attr_chain(sub.func)
-            if chain == ["hasattr"] and len(sub.args) >= 2 and str_const(sub.args[1]) == "fcurves":
+            if chain == ["hasattr"] and len(sub.args) >= 2 and str_const(sub.args[1]) in attr_names:
                 return True
     return False
+
+
+def is_hasattr_fcurves_guard(test: ast.expr) -> bool:
+    return is_hasattr_guard(test, {"fcurves"})
 
 
 def contains_wildcard_literal(node: ast.AST) -> bool:
@@ -120,6 +135,9 @@ class BpyLinter(ast.NodeVisitor):
         self.findings: list[dict] = []
         self.eevee_guard_depth = 0
         self.fcurves_guard_depth = 0
+        self.compositor_guard_depth = 0
+        self.socket_guard_depth = 0
+        self.gltf_guard_depth = 0
         self.mode_restore_depth = 0
         self.channelbag_vars: set[str] = set()
 
@@ -141,11 +159,18 @@ class BpyLinter(ast.NodeVisitor):
         guards_fcurves = handler_catches(node, {"AttributeError", "ImportError"}) or (
             small_try and handler_catches(node, {"Exception"})
         )
+        guards_compat = handler_catches(node, {"AttributeError", "KeyError", "TypeError", "ValueError"}) or (
+            small_try and handler_catches(node, {"Exception"})
+        )
         restores_mode = restores_object_mode(node.finalbody)
         if guards_eevee:
             self.eevee_guard_depth += 1
         if guards_fcurves:
             self.fcurves_guard_depth += 1
+        if guards_compat:
+            self.compositor_guard_depth += 1
+            self.socket_guard_depth += 1
+            self.gltf_guard_depth += 1
         if restores_mode:
             self.mode_restore_depth += 1
         for stmt in node.body:
@@ -158,6 +183,10 @@ class BpyLinter(ast.NodeVisitor):
             self.eevee_guard_depth -= 1
         if guards_fcurves:
             self.fcurves_guard_depth -= 1
+        if guards_compat:
+            self.compositor_guard_depth -= 1
+            self.socket_guard_depth -= 1
+            self.gltf_guard_depth -= 1
         for stmt in node.orelse:
             self.visit(stmt)
         for stmt in node.finalbody:
@@ -165,15 +194,36 @@ class BpyLinter(ast.NodeVisitor):
 
     def visit_If(self, node: ast.If) -> None:
         self.visit(node.test)
-        guarded = is_hasattr_fcurves_guard(node.test)
-        if guarded:
+        guarded_fc = is_hasattr_guard(node.test, {"fcurves"})
+        guarded_comp = is_hasattr_guard(node.test, {"compositing_node_group", "node_tree", "use_nodes"})
+        guarded_sock = is_hasattr_guard(node.test, {"properties"})
+        if guarded_fc:
             self.fcurves_guard_depth += 1
+        if guarded_comp:
+            self.compositor_guard_depth += 1
+        if guarded_sock:
+            self.socket_guard_depth += 1
         for stmt in node.body:
             self.visit(stmt)
-        if guarded:
+        if guarded_fc:
             self.fcurves_guard_depth -= 1
+        if guarded_comp:
+            self.compositor_guard_depth -= 1
+        if guarded_sock:
+            self.socket_guard_depth -= 1
         for stmt in node.orelse:
             self.visit(stmt)
+
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            if alias.name == "bgl" or alias.name.startswith("bgl."):
+                self.add("removed-bgl", node, "bgl module was removed in Blender 4.0+/5.x; use the gpu module")
+        self.generic_visit(node)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        if node.module == "bgl" or (node.module and node.module.startswith("bgl.")):
+            self.add("removed-bgl", node, "bgl module was removed in Blender 4.0+/5.x; use the gpu module")
+        self.generic_visit(node)
 
     def visit_Subscript(self, node: ast.Subscript) -> None:
         key = str_const(node.slice)
@@ -190,6 +240,12 @@ class BpyLinter(ast.NodeVisitor):
                 "renamed-bsdf-socket",
                 node,
                 f"direct inputs[{key!r}] fails in Blender 4.0+; use inputs.get({modern!r}) or inputs.get({key!r})",
+            )
+        if key and SOCKET_ID_RE.match(key) and self.socket_guard_depth == 0:
+            self.add(
+                "deprecated-geometry-socket-id",
+                node,
+                f"direct modifier socket subscript [{key!r}] changed in Blender 5.2+; probe hasattr(..., 'properties') or use mod.properties.inputs",
             )
         self.generic_visit(node)
 
@@ -208,11 +264,20 @@ class BpyLinter(ast.NodeVisitor):
                         node,
                         f"unguarded engine = {val!r} breaks between Blender 4.x and 5.x; probe RNA or wrap in try/except",
                     )
+        if val == "FAST":
+            for target in node.targets:
+                chain = attr_chain(target)
+                if chain and chain[-1] == "solver":
+                    self.add(
+                        "deprecated-boolean-fast",
+                        node,
+                        "Boolean solver 'FAST' was renamed to 'FLOAT' in Blender 5.0+",
+                    )
         self.generic_visit(node)
 
     def visit_Attribute(self, node: ast.Attribute) -> None:
+        chain = attr_chain(node.value)
         if node.attr == "fcurves" and self.fcurves_guard_depth == 0:
-            chain = attr_chain(node.value)
             is_channelbag = (
                 is_channelbag_call(node.value)
                 or any("channelbag" in part.lower() for part in chain)
@@ -223,6 +288,33 @@ class BpyLinter(ast.NodeVisitor):
                     "deprecated-action-fcurves",
                     node,
                     "direct .fcurves access fails in Blender 5.0+ slotted actions; use action_get_channelbag_for_slot with fallback",
+                )
+        if node.attr in SCENE_COMPOSITOR_ATTRS and self.compositor_guard_depth == 0:
+            if chain and chain[-1].lower() in SCENE_OWNERS:
+                self.add(
+                    "deprecated-scene-compositor",
+                    node,
+                    f"scene.{node.attr} was removed in Blender 5.0+; probe hasattr(scene, 'compositing_node_group')",
+                )
+        if node.attr in {"use_auto_smooth", "calc_normals_split"}:
+            self.add(
+                "removed-auto-smooth",
+                node,
+                f".{node.attr} was removed in Blender 4.1+/5.x; use shade_smooth_by_angle or corner_normals",
+            )
+        if node.attr == "sculpt_tool":
+            self.add(
+                "deprecated-sculpt-headless",
+                node,
+                ".sculpt_tool was replaced by .sculpt_brush_type in Blender 5.0+",
+            )
+        if node.attr == "layers" and chain:
+            lowered = {part.lower() for part in chain}
+            if lowered & ARMATURE_LAYER_OWNERS and not (lowered & {"loops", "verts", "edges", "faces", "bm", "bmesh"}):
+                self.add(
+                    "removed-armature-layers",
+                    node,
+                    "armature/bone .layers was replaced by bone collections (arm.collections) in Blender 4.0+/5.x",
                 )
         self.generic_visit(node)
 
@@ -236,17 +328,32 @@ class BpyLinter(ast.NodeVisitor):
                     node,
                     f"node lookup nodes.get({key!r}) breaks on localized Blender; match by node.type instead",
                 )
-        if chain[-2:] == ["object", "mode_set"] and self.mode_restore_depth == 0:
-            mode_arg = None
+        if chain[-2:] == ["object", "mode_set"]:
+            mode_arg = str_const(node.args[0]) if node.args else None
             for kw in node.keywords:
                 if kw.arg == "mode":
                     mode_arg = str_const(kw.value)
-            if mode_arg != "OBJECT":
+            if mode_arg == "SCULPT":
+                self.add(
+                    "deprecated-sculpt-headless",
+                    node,
+                    "Sculpt Mode operators crash in headless Blender (-b); avoid mode_set(mode='SCULPT') in headless scripts",
+                )
+            elif self.mode_restore_depth == 0 and mode_arg != "OBJECT":
                 self.add(
                     "unguarded-mode-set",
                     node,
                     "bpy.ops.object.mode_set without try/finally restoring OBJECT mode can leave the scene stuck",
                 )
+        if chain[-2:] == ["export_scene", "gltf"] and self.gltf_guard_depth == 0:
+            for kw in node.keywords:
+                if kw.arg in DEPRECATED_GLTF_53_KWARGS:
+                    replacement = DEPRECATED_GLTF_53_KWARGS[kw.arg]
+                    self.add(
+                        "deprecated-gltf-53",
+                        node,
+                        f"glTF export kwarg {kw.arg!r} changed in Blender 5.3; probe RNA or use {replacement}",
+                    )
         is_bind_call = bool(chain and chain[-1] in BIND_FUNCS)
         host_kw_wildcard = any(
             kw.arg in {"host", "address", "bind_address"} and contains_wildcard_literal(kw.value)
@@ -274,22 +381,54 @@ def lint_source(source: str) -> dict:
     return {"status": status, "findings": linter.findings}
 
 
+EXIT_CODES = {"PASS": 0, "FAIL": 1, "ERROR": 2}
+
+
+def lint_file(target: Path) -> dict:
+    try:
+        report = lint_source(target.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as exc:
+        report = {"status": "ERROR", "error": str(exc), "findings": []}
+    report["file"] = str(target)
+    return report
+
+
+def _raise_walk_error(exc: OSError) -> None:
+    raise exc
+
+
+def _collect_python_files(root: Path) -> list[Path]:
+    found: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root, onerror=_raise_walk_error):
+        dirnames[:] = sorted(name for name in dirnames if name != "__pycache__")
+        base = Path(dirpath)
+        for name in sorted(filenames):
+            if name.endswith(".py"):
+                found.append(base / name)
+    return sorted(found)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("script", type=Path, help="Path to Blender Python (.py) script")
+    parser.add_argument("script", type=Path, help="Blender Python (.py) script, or a directory linted recursively")
     args = parser.parse_args(argv)
     try:
         target = args.script.resolve(strict=True)
-        if not target.is_file():
-            raise ValueError(f"target is not a file: {target}")
-        source = target.read_text(encoding="utf-8")
-    except (OSError, ValueError) as exc:
+        if target.is_file():
+            report = lint_file(target)
+            print(json.dumps(report, indent=2))
+            return EXIT_CODES[report["status"]]
+        files = _collect_python_files(target)
+    except OSError as exc:
         print(json.dumps({"status": "ERROR", "error": str(exc)}, indent=2))
         return 2
-    report = lint_source(source)
-    report["file"] = str(target)
-    print(json.dumps(report, indent=2))
-    return {"PASS": 0, "FAIL": 1, "ERROR": 2}[report["status"]]
+    if not files:
+        print(json.dumps({"status": "ERROR", "error": f"no .py files under {target}"}, indent=2))
+        return 2
+    reports = [lint_file(path) for path in files]
+    status = max((r["status"] for r in reports), key=EXIT_CODES.__getitem__)
+    print(json.dumps({"status": status, "directory": str(target), "files": reports}, indent=2))
+    return EXIT_CODES[status]
 
 
 if __name__ == "__main__":

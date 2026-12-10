@@ -9,9 +9,11 @@ Exit 0: PASS, 1: FAIL, 2: invalid invocation or UNAVAILABLE.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,6 +40,8 @@ _FBX = {
     "use_mesh_modifiers": True,
     "mesh_smooth_type": "FACE",
     "add_leaf_bones": False,
+    "use_triangles": True,
+    "use_tspace": True,
     "path_mode": "COPY",
     "embed_textures": True,
     "axis_forward": "-Z",
@@ -85,7 +89,15 @@ CARRIES = {
     "usdz": {"shape_keys"},
 }
 SCALE = {"print": 1000.0}
-OPTIONAL = {"export_meshopt_compression_enable"}
+OPTIONAL = {
+    "export_meshopt_compression_enable",
+    "export_image_add_compressed_images",
+    "export_compressed_images_type",
+    "export_compressed_images_fallback",
+    "collection_center_mode",
+    "use_tspace",
+    "use_triangles",
+}
 IMPORTERS = {
     ".glb": "import_scene.gltf",
     ".gltf": "import_scene.gltf",
@@ -168,6 +180,53 @@ def _op(path: str):
     return getattr(getattr(bpy.ops, module), name)
 
 
+def _parse_set_override(raw: str) -> tuple[str, object]:
+    if "=" not in raw:
+        raise ValueError(f"--set expects KEY=VALUE, got {raw!r}")
+    key, val = raw.split("=", 1)
+    key = key.strip()
+    if not key:
+        raise ValueError(f"--set expects non-empty KEY, got {raw!r}")
+    low = val.strip().lower()
+    if low == "true":
+        return key, True
+    if low == "false":
+        return key, False
+    try:
+        return key, int(val)
+    except ValueError:
+        pass
+    try:
+        return key, float(val)
+    except ValueError:
+        return key, val
+
+
+@contextlib.contextmanager
+def _revealed_objects(objs):
+    saved = []
+    try:
+        for obj in objs:
+            try:
+                hidden = obj.hide_get()
+            except RuntimeError:
+                hidden = None
+            saved.append((obj, hidden, obj.hide_viewport, obj.hide_select, obj.hide_render))
+            obj.hide_viewport = False
+            obj.hide_select = False
+            obj.hide_render = False
+            if hidden:
+                obj.hide_set(False)
+        yield
+    finally:
+        for obj, hidden, hv, hs, hr in reversed(saved):
+            if hidden is not None:
+                obj.hide_set(hidden)
+            obj.hide_viewport = hv
+            obj.hide_select = hs
+            obj.hide_render = hr
+
+
 def export_asset(path: str | Path, preset: str, objects=None, force: bool = False, **overrides) -> dict:
     """Export selected or visible objects using an engine preset."""
     out_path = Path(path).resolve()
@@ -176,44 +235,81 @@ def export_asset(path: str | Path, preset: str, objects=None, force: bool = Fals
     ext, op, kw = PRESETS[preset]
     if not str(out_path).lower().endswith(ext):
         raise ValueError(f"preset {preset!r} writes {ext} files")
+    explicit = objects is not None
     objs = ep.resolve_objects(objects)
+    if explicit and not objs:
+        raise ValueError("no matching objects to export")
     view = bpy.context.view_layer
-    view.update()
     keep = ([o for o in view.objects if o.select_get()], view.objects.active)
-    for obj in view.objects:
-        obj.select_set(obj in objs)
-    view.objects.active = objs[0] if objs else None
     out_path.parent.mkdir(parents=True, exist_ok=True)
     args = dict(kw, **overrides)
-    known = _op(op).get_rna_type().properties.keys()
+    known = set(_op(op).get_rna_type().properties.keys())
+    unknown_overrides = sorted(k for k in overrides if k not in known)
+    if unknown_overrides:
+        raise ValueError(f"unsupported override(s) for {op}: {', '.join(unknown_overrides)}")
     skipped = sorted(k for k in kw if k in OPTIONAL and k not in known and k not in overrides)
     for k in skipped:
         del args[k]
-    embed = ext == ".fbx" and args.get("embed_textures")
-    tmp = tempfile.TemporaryDirectory() if embed else None
-    swaps, copies = ep.pack_unsaved_images(objs, tmp.name) if embed else ([], {})
-    named = ep.name_packed_images() if embed else []
-    try:
-        _op(op)(filepath=str(out_path), **args)
-    finally:
-        for img, old in named:
-            img.filepath_raw = old
-        for node, img in swaps:
-            node.image = img
-        for img, cp in copies.items():
-            name = cp.name
-            bpy.data.images.remove(cp)
-            img.name = name
-        if tmp:
-            tmp.cleanup()
+    selected_objs = []
+    with _revealed_objects(objs):
+        view.update()
+        view_set = set(view.objects)
+        missing_in_view = [o.name for o in objs if o not in view_set]
+        if explicit and missing_in_view:
+            raise RuntimeError(f"object(s) not in active view layer: {', '.join(missing_in_view)}")
         for obj in view.objects:
-            obj.select_set(obj in keep[0])
-        view.objects.active = keep[1]
+            obj.select_set(obj in objs)
+        selected_objs = [o for o in objs if o in view_set and o.select_get()]
+        unselected = [o.name for o in objs if o in view_set and not o.select_get()]
+        if explicit and unselected:
+            raise RuntimeError(f"object(s) could not be selected for export: {', '.join(unselected)}")
+        if not selected_objs:
+            raise RuntimeError("no selectable objects to export")
+        view.objects.active = selected_objs[0]
+        embed = ext == ".fbx" and args.get("embed_textures")
+        tmp = tempfile.TemporaryDirectory() if embed else None
+        swaps, copies = ep.pack_unsaved_images(selected_objs, tmp.name) if embed else ([], {})
+        named = ep.name_packed_images() if embed else []
+        try:
+            with tempfile.TemporaryDirectory(prefix=".export_", dir=str(out_path.parent)) as stage_dir:
+                staged_path = Path(stage_dir) / out_path.name
+                op_res = _op(op)(filepath=str(staged_path), **args)
+                if not isinstance(op_res, (set, frozenset)) or "FINISHED" not in op_res:
+                    raise RuntimeError(f"export operator {op} failed or cancelled: {op_res!r}")
+                if not staged_path.is_file() or staged_path.stat().st_size <= 0:
+                    raise RuntimeError(f"export operator {op} produced empty or missing output: {staged_path.name}")
+                for sibling in sorted(Path(stage_dir).iterdir()):
+                    if sibling == staged_path:
+                        continue
+                    dest = out_path.parent / sibling.name
+                    if dest.exists():
+                        if not force:
+                            raise FileExistsError(f"refusing to overwrite {dest} (pass --force)")
+                        if dest.is_dir() and not dest.is_symlink():
+                            shutil.rmtree(dest)
+                        else:
+                            dest.unlink()
+                    shutil.move(str(sibling), str(dest))
+                os.replace(staged_path, out_path)
+        finally:
+            for img, old in named:
+                img.filepath_raw = old
+            for node, img in swaps:
+                node.image = img
+            for img, cp in copies.items():
+                name = cp.name
+                bpy.data.images.remove(cp)
+                img.name = name
+            if tmp:
+                tmp.cleanup()
+            for obj in view.objects:
+                obj.select_set(obj in keep[0])
+            view.objects.active = keep[1]
     return {
         "path": str(out_path),
         "preset": preset,
         "bytes": out_path.stat().st_size,
-        "objects": [o.name for o in objs],
+        "objects": [o.name for o in selected_objs],
         "packed_unsaved_images": sorted(img.name for img in copies),
         "skipped_settings": skipped,
         "blender": bpy.app.version_string,
@@ -325,6 +421,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lods", help="Comma-separated decimate ratios for first target object (e.g. 0.5,0.25)")
     parser.add_argument("--collision", help="Collision spec <engine> or <engine>:<shape> (e.g. unreal:convex)")
     parser.add_argument("--extra-maps-dir", type=Path, help="Export Metallic/Roughness PNG sidecars into dir")
+    parser.add_argument("--set", dest="overrides", action="append", default=[], help="Override preset option KEY=VALUE")
     parser.add_argument("--round-trip", action="store_true", help="Re-import exported asset and verify parity")
     parser.add_argument("--inspect", type=Path, help="Inspect an existing asset file")
     parser.add_argument("--json", type=Path, help="Write JSON output to this path")
@@ -366,9 +463,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.extra_maps_dir:
                 engine_name = args.preset.split("_")[0]
                 result["extra_maps"] = ep.export_extra_maps(export_objs or names, args.extra_maps_dir, engine=engine_name, force=args.force)
-            result["export"] = export_asset(args.out, args.preset, objects=export_objs, force=args.force)
+            overrides = dict(_parse_set_override(item) for item in args.overrides)
+            result["export"] = export_asset(args.out, args.preset, objects=export_objs, force=args.force, **overrides)
             if args.round_trip:
-                rt = round_trip(args.out, objects=export_objs, preset=args.preset)
+                rt = round_trip(args.out, objects=export_objs, preset=args.preset, **overrides)
                 result["round_trip"] = rt
                 result["pass"] = rt["pass"]
             else:

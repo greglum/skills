@@ -34,13 +34,21 @@ For single-image reconstruction, unseen surfaces may be plausible completions. S
 selected asset and its generator/weight revision and input identity in the existing asset
 ledger. Apply the production rights checks (`references/production.md`) before use.
 
-For GLB files, run `python3 -B -I scripts/inspect_glb.py <asset.glb>` from this bundle's folder and
-keep its JSON inventory with the asset record. It reads only that file and reports declared
-extensions, images, skins, morph primitives and animations. Check required extensions against
-the actual target loader and account for listed external resources; a GLB can still depend
-on separate files. `INSPECTED` confirms inventory extraction, not glTF validity, complete
-resources, usable deformation, appearance or readiness. Use the project's existing glTF
-validator for structural/resource checks and continue the scene checks below.
+### GLB handoff
+
+- Deliver glTF 2.0 GLB in Y-up metres. Record the source, scale, pivot, required extensions,
+  and any external files the asset needs. Check required extensions in the target loader.
+- Require zero errors from the project's glTF validator. If installed, `@gltf-transform/cli`
+  provides `gltf-transform validate <asset.glb>` and `gltf-transform inspect <asset.glb>`.
+  Keep the inspect counts for meshes, uploaded vertices, and materials with the asset record.
+  The local `python3 -B -I scripts/inspect_glb.py <asset.glb>` adds an inventory of extensions,
+  images, skins, morph primitives, and animations. Its `INSPECTED` status covers metadata only.
+- Keep the approved film and render assets in core glTF unless the target loader explicitly
+  supports the required decoder. Compress a copy. A tested lightweight local renderer rejected
+  `EXT_meshopt_compression` and `KHR_mesh_quantization` together even though validation passed.
+  Record the loader and version, then recheck compatibility after changes.
+- Keep the project's renderer. Use a local 3D routing skill for binary selection and commands
+  when one is present.
 
 Import it into the target scene and check scale, orientation, origin, silhouette, normals,
 material and texture bindings, and geometry cost under the shot's actual camera and light.
@@ -53,6 +61,44 @@ reusing the asset across a series. Keep any repair and the accepted asset with t
 
 **Ready:** the imported asset supports its assigned shot, including required motion and the
 existing measured render budget. Geometry generation alone does not establish that result.
+
+## Check framing before rendering
+
+Export or author a schema 1 JSON contract from the intended shot. Run this from the skill
+folder and keep the JSON report with the shot. Pass `-` or omit the path to read from stdin.
+
+```sh
+python3 -B -I scripts/check_scene_contract.py <contract.json
+```
+
+- Set `schema` to `1`, `frame` to `{width, height, fps}`, and `up` to `Y` or `Z`.
+- Each `cameras` entry needs a unique `name`, `focal_mm`, `sensor_mm`, `sensor_fit`, and
+  `keys` of `{t, position, target}`. Use an unshifted perspective camera with world up.
+  Supply `sensor_mm` for the fitted axis: Blender and vork read `sensor_width` for `AUTO` and
+  `HORIZONTAL`, and `sensor_height` only for `VERTICAL`. `HORIZONTAL` fits width, `VERTICAL`
+  fits height, and `AUTO` fits width in landscape and height in square or portrait frames.
+- Each `subjects` entry needs a unique `name`, an optional `camera` (may be omitted or `null`
+  when one camera exists), a `role` (`hero`, `title`,
+  or `support`), and `keys` of `{t, bbox_min, bbox_max}`. Use world-space axis-aligned
+  bounds that enclose the subject at each key. Bake deformations or non-linear motion to keys.
+- Keys use strictly increasing seconds from zero or later. The gate samples output frame
+  times from zero through the last key and every authored key. It interpolates linearly
+  and holds track endpoints.
+- Set only the reviewed `limits` (`pitch_deg` and `focal_mm` as inclusive `[min, max]`,
+  `max_screen_speed` as a nonnegative number) and `safe_zones` (`action` for hero and `title`
+  for title). Each safe zone is a centered fraction of both dimensions, such as `0.90`.
+
+Read the report for camera pitch and focal length, subject bounds in normalized coordinates
+with origin at the top left, and the smallest centered frame fraction containing the projected
+corners. Screen speeds are peak corner and center displacement per second in normalized frame
+coordinates. A point needs positive depth at both samples to contribute a speed measurement.
+`behind_camera` counts corners at or behind the camera plane across samples. Exit `0` is PASS,
+`1` is FAIL, and `2` means invalid input. The report gives metric verdicts only for declared
+limits and zones with measurements; behind-camera corners fail that role's declared safe zone,
+and undeclared limits emit no verdict. Missing measurements use `null`.
+
+**Ready:** the geometry gate passes. Review the rendered shot for occlusion, lighting, text
+legibility, and motion between samples.
 
 ## Convert interaction into authored time
 

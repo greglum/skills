@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "description": "Running watchlist of upstream Tier 1-2 skill repos, platform specs, and evaluators.",
   "include": ["upstream-watchlist-specialists.json"],
   "ignored_repos": [
@@ -15,7 +15,7 @@
     "ahujasid/mcp-for-blender","paper-design/shaders","Tonejs/Tone.js","stumpy-dev/stumpy","deepcharles/ruptures","khundman/telemanom",
     "TheDatumOrg/TSB-AD","temporalio/sdk-python","swiftlang/swift","swiftlang/swift-book","swiftlang/swift-testing","mdn/content",
     "johnthagen/min-sized-rust","git-town/git-town","ezyang/ghstack","DataDog/system-tests","feyninc/chonkie","FlagOpen/FlagEmbedding",
-    "unclecode/crawl4ai","firecrawl/firecrawl"
+    "unclecode/crawl4ai","firecrawl/firecrawl","sanchez-kim/trellis-silicon"
   ],
   "repos": [
     {"repo":"google/skills","tier":1,"category":"official-vendor","license":"Apache-2.0","rights_mode":"original-synthesis","last_reviewed_sha":"10c799ee69bc","last_reviewed_date":"2026-11-27","last_observed_sha":"10c799ee69bc","last_observed_date":"2026-11-27","notes":"Google official skills (migrate-to-rust, gerrit, Cloud)"},

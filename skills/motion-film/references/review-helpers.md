@@ -84,9 +84,12 @@ copied from the output being inspected. Exit 0 is `PASS`, 1 is `FAIL`, 2 is `UNA
   deliverables or multi-angle/delayed-audio tracks need the project's verifier.
 - Uses `duration_ts * time_base` for stream lengths and never substitutes container length for
   missing stream duration (reporting `UNAVAILABLE` instead).
-- Metadata agreement does not prove constant frame cadence, decoded picture quality, sync,
-  loudness, captions, or target playback. Verify audio channel layout and actual preview
-  playback in the target environment, since metadata alone cannot prove audible playback.
+- Metadata agreement alone does not prove constant frame cadence, decoded picture quality, sync,
+  loudness, captions, or target playback. Pass `--check-cadence` (`--cadence-tolerance` default
+  `0.35`) to check decoded video frame presentation timestamps for monotonic step consistency, and
+  pass `--require-faststart` to verify ISO BMFF `moov` appears before `mdat` for progressive web
+  streaming (`UNAVAILABLE` on non-MP4/MOV containers). Verify audio playback in the target
+  environment as well.
 - Check installed FFmpeg CLI options after tool upgrades: FFmpeg 9 removed
   `-filter_complex_script` (use `-/filter_complex <file>`; observed October 23, 2026; recheck
   when upgrading FFmpeg or running custom filter-script pipelines).
@@ -111,9 +114,25 @@ that still frames and container probes miss. Exit 0 is `PASS`, 1 is `FAIL`, 2 is
   flags 1 to `--blink-max-frames` (default `2`) transient dips or flashes exceeding both
   neighboring frames by `--blink-threshold` (default `20.0`), catching unready frames around hard
   cuts without flagging clean brightness step-changes.
-- **Post-encode audio true peak (`--check-audio-peak`):** runs `ebur128=peak=true` on the
-  final encoded file and fails when true peak exceeds `--max-true-peak` (default `-1.0` dBTP),
-  catching AAC intersample peak clipping introduced after mixing.
+- **Post-encode audio (`--check-audio-peak`, `--check-silence`):** runs `ebur128=peak=true`
+  and fails when true peak exceeds `--max-true-peak` (default `-1.0` dBTP), catching AAC
+  intersample peak clipping introduced after mixing. Silent tracks pass by default under bare
+  `--check-audio-peak` for backward compatibility; pass `--fail-on-silent`, `--min-lufs`,
+  `--max-lufs`, and `--max-lra` to enforce delivery loudness and non-silent audio bounds, and
+  pass `--check-silence` (`--silence-db` default `-55.0`, `--min-silence-sec` default `1.5`) to
+  fail unexpected dead air outside declared `--allow-hold` windows.
+
+## Remap cues after narration re-voicing
+
+```sh
+python3 -B -I <motion-film>/scripts/retime_words.py \
+  --scratch scratch-words.json --final final-words.json --cues cues.json --out timemap.json
+```
+
+- [`retime_words.py`](../scripts/retime_words.py) computes a monotone longest-common-subsequence
+  piecewise `timemap` from scratch word timestamps to final word timestamps, remaps cue times,
+  and fails (exit `1`) when matched word coverage falls below `--min-coverage` (`0.6`) or any
+  unmatched stretch exceeds `--max-unmatched-sec` (`2.0`).
 
 ## Check motion dynamism and seamless loop QA
 

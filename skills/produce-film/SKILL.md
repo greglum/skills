@@ -1,19 +1,20 @@
 ---
 name: produce-film
 description: >-
-  Coordinate end-to-end film production across optional 3D assets (blender-scene), hand-drawn
-  SVG scenes (svg-illustration), timeline build and motion QA (motion-film), short-clip
-  cutdowns (repurpose-long-video), and covers (thumbnail-production). Explicit only
-  (/produce-film or $produce-film). Never auto-invokes distribution-draft; hands off social
-  copy explicitly. Arguments: scope (full, assets-and-film, film-only, repurpose, plan-only)
-  and max-workers=N. Not for a standalone film edit (motion-film) or standalone cover
-  (thumbnail-production).
+  Coordinate end-to-end film production across optional direction (creative-direction),
+  3D/SVG/SFX/music assets (blender-scene, svg-illustration, sound-design, music-production),
+  build/grade/overlays (motion-film, video-color-grade, text-overlay), cutdowns
+  (repurpose-long-video), and covers (thumbnail-production). Explicit only (/produce-film or
+  $produce-film). Never auto-invokes distribution-draft. Arguments: scope (full, assets-and-film,
+  film-only, repurpose, plan-only) and max-workers=N. Not for standalone edits (motion-film,
+  thumbnail-production).
 disable-model-invocation: true
 compatibility: >-
-  Requires motion-film; optional stages require blender-scene, svg-illustration,
-  repurpose-long-video, or thumbnail-production when selected. Installing this bundle alone
-  does not install companions. Missing companions mark only dependent stages unavailable or
-  blocked without installing them. Never commits, publishes, or authorizes paid takes.
+  Requires motion-film; optional stages use creative-direction, blender-scene, svg-illustration,
+  sound-design, music-production, video-color-grade, text-overlay, repurpose-long-video, or
+  thumbnail-production when installed. Installing this bundle alone leaves missing optional stages
+  unavailable or blocked without auto-installing companions. Never commits, publishes, or
+  authorizes paid takes.
 ---
 
 # Produce film
@@ -72,7 +73,9 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
 1. **Bind the brief and master clock.**
    - Read repository instructions, existing film briefs, brand tokens, and cleared asset
      records. Record thesis, audience, delivery formats, fps, dimensions, duration budget,
-     audio/caption scope, and numeric process cap (`max-workers`).
+     audio/caption scope, and numeric process cap (`max-workers`). When visual direction is still
+     open before committing scenes, run optional pre-production via `creative-direction` (lock one
+     lighting world and palette direction before freezing the brief).
    - Write or freeze the shared cue sheet or `timing.json` (seconds and derived frame indices)
      before dispatching asset or scene stages so picture, 3D/SVG elements, and sound share one
      clock.
@@ -84,23 +87,46 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      `blender-scene` (`#1-bind-target-units-and-safety-boundary` through `#6-gate-export-and-hand-off`,
      including `#3-write-version-portable-bpy-scripts-and-lint-them` and
      `#4-import-ground-and-license-external-assets`) with units, pivot rules, clearance
-     constraints, and target format.
+     constraints, and target format (consult a local 3D routing skill if the environment provides
+     one for alternate authoring paths or a lightweight local renderer). Keep 3D asset handoffs
+     for local film renderers as validated uncompressed core glTF (Y-up metres `.glb`, `0`
+     validation errors) because compressed extensions (`EXT_meshopt_compression`,
+     `KHR_mesh_quantization`) fail lightweight scene loaders; never overwrite approved
+     uncompressed source exports if separate compressed copies are made for another target.
    - **Hand-drawn or animated SVG scenes:** when the brief needs original vector art or living
      line-art components, invoke `svg-illustration` (`#1-pin-the-look-and-scope` through
      `#6-hand-off`, including `#3-enforce-the-svg-file-contract`,
      `#4-add-seekable-motion-animated-components-only`, and
      `#5-run-static-lint-and-zoomed-inspection`) with `viewBox`, palette, `id` prefix, and
      deterministic clock contract.
-   - Run disjoint 3D and SVG asset tasks in parallel up to `max-workers`, each with its own
+   - **Custom SFX and UI/motion audio kits:** when the film needs standalone synthesized or
+     cleared foley/cue stems (`kit.lock.json` onset/peak metadata), invoke `sound-design` before
+     mixing in Phase 3.
+   - **Background music beds and stems:** search the portable music library first (or generate,
+     audit, and register a cleared bed) via `music-production`, passing an exported clip and
+     license provenance receipt into Phase 3.
+   - Run disjoint 3D, SVG, and audio asset tasks in parallel up to `max-workers`, each with its own
      distinct folder and brief. Record every asset path, license, attribution, and lint receipt
      in the state file before Phase 3.
 
-3. **Build, verify motion, and blind-critique the film (skipped for `repurpose`, `plan-only`).**
+3. **Build, verify motion, grade/overlay, and blind-critique the film (skipped for `repurpose`, `plan-only`).**
+   - When deterministic 33x33 `.cube` LUT grading (`video-color-grade`) or HTML/CSS
+     lower-third/badge PNGs (`text-overlay`) are requested, prepare or validate those optional
+     artifacts and pass them alongside cleared assets.
    - Invoke `motion-film` (`#1-resolve-the-brief-and-owner` through
      `#6-finish-the-requested-delivery`, including `#2-ground-the-story`,
      `#3-write-the-scene-contract`, `#4-build-seekable-motion`, and
      `#5-review-the-rendered-film`) passing the brief, frozen clock, cleared assets, and
      Phase 2 outputs.
+   - **Pre-render scene contract JSON gate (3D, GLB, tactile, and cutaway scenes):** separate from
+     `motion-film`'s `#3-write-the-scene-contract` storyboard, after camera staging and blocking
+     settle on 3D/GLB/cutaway scenes, extract the numeric `schema: 1` contract
+     (`dump_scene_contract.py` for `.blend` scenes or the renderer's contract extractor) with
+     explicit `hero`/`title` subject roles and explicit `safe_zones` or `limits` ("no declared
+     limit means no verdict": treat empty `checks` as measurement-only, not a pass). Run
+     `check_scene_contract.py` before full-resolution renders or final encodes and fix framing
+     (`safe_zones`), `pitch_deg`, `focal_mm`, `max_screen_speed`, or behind-camera failures at the
+     owning asset or scene stage before final rendering.
    - Enforce reviewer separation: the agent that built the scenes or renders never runs the
      blind critique. Pass only rendered contact sheets, consecutive cut strips, motion-check
      outputs (`check_motion.py`), and encoded probe receipts (`probe_export.py`) to a fresh
@@ -129,8 +155,9 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      voice approvals, and any playback/listening checks only a person can confirm.
    - Report the stage table (using the Run state statuses), artifact paths (brief, clock,
      assets, master video, cutdowns, covers, captions), asset licenses, and exact validator
-     receipts (`lint_bpy.py`, `lint_svg.py`, `check_motion.py`, `probe_export.py`) labeled
-     `passed`, `failed`, `blocked`, `unavailable`, `not run`, or `skipped`.
+     receipts (`lint_bpy.py`, `lint_svg.py`, `check_scene_contract.py`, `check_motion.py`,
+     `probe_export.py`) labeled `passed`, `failed`, `blocked`, `unavailable`, `not run`, or
+     `skipped`.
    - When social post copy is requested, do not invoke `distribution-draft` automatically;
      supply the handoff packet from [the handoff contract](references/handoff.md) and tell the
      user to invoke `/distribution-draft` (Claude Code) or `$distribution-draft` (Codex).

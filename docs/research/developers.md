@@ -3,6 +3,17 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Motion, Design, Audio, and 3D Suite, December 9, 2026
+
+[Assessment](2026-12-09-motion-design-3d-suite.md). Original wording, Playwright verifier, and Python stdlib helpers only; zero external prose or code bundled.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| Meng To (`MengTo/Skills`, `threeui.com`, `youtu.be/aSYzO2FGMpU`) | MIT pin `6f5ed48224e2` (Dec 8, 2026); SwiftUI/WKWebView bridge reference, idle-frame invariant (`interactive-3d`), word-anchor retiming (`retime_words.py`), decoded cadence/faststart (`probe_export.py`), 3-state progress captures (`web-app-design`); external demo media/fonts/GSAP excluded | New commits past `6f5ed48224e2` or Three.js WebGPU/WebKit shifts |
+| `achimala/dream-loop` | MIT pin `9bddb901f7d0` (Sep 9, 2026); locked-capture target convergence, blind dual judge & plateau loop (`match-visual-target`); `preview-server.py` and `fal-batch.mjs` rejected | Commits past `9bddb901f7d0` |
+| `EL4CTEO/blender-skills` & `rust-blender-mcp` | MIT pin `6a3a46fe136f` (`v1.4.3`, Dec 7, 2026) and Apache-2.0 `a54655ba1d94` (`v0.5.5`, evaluated only); Blender 5.x AST rules, material/skin/UV gates, look-dev reference, export guards (`blender-scene`) | Commits past `6a3a46fe136f` or Blender 5.3+ release changes |
+| `Leonxlnx/earshot` & `deeplethe/solid-glass` | MIT pins `7a7f7c5c70d4` (`v1.0.0`, Nov 20, 2026) and `6e8903e494a1` (Oct 16, 2026); `sound-design` (`audit_audio.py`, PyPI collision warning), opt-in film audio bounds (`check_motion.py`), smoky HUD glass legibility (`resource-index.md`) | Commits past `7a7f7c5c70d4` or `6e8903e494a1` |
+
 ## Google Gemini DemoLab (`google-gemini/demolab`), December 8, 2026
 
 [Assessment](2026-12-08-google-gemini-demolab.md). Original wording and Python stdlib tooling in `web-app-design`. The standalone

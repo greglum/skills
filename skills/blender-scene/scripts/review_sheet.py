@@ -27,7 +27,7 @@ except ImportError:
     Matrix = None
     Vector = None
 
-MODES = ("silhouette", "matcap", "wire", "normals")
+MODES = ("silhouette", "matcap", "wire", "normals", "random", "material")
 WIRE_FACE_LIMIT = 250000
 
 
@@ -117,7 +117,8 @@ def _setup_scene(objs, res: int):
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.resolution_x = scene.render.resolution_y = res
     scene.render.resolution_percentage = 100
-    scene.render.image_settings.media_type = "IMAGE"
+    if hasattr(scene.render.image_settings, "media_type"):
+        scene.render.image_settings.media_type = "IMAGE"
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "Standard"
     scene.display.shading.show_cavity = False
@@ -161,6 +162,14 @@ def _set_mode(scene, world, mode: str, objs, wires, culling: bool) -> None:
         for wire in wires:
             wire.color = (0.02, 0.02, 0.02, 1.0)
         world.color = (0.25, 0.25, 0.25)
+    elif mode == "random":
+        shading.light, shading.color_type = "STUDIO", "RANDOM"
+        shading.studio_light = "Default"
+        world.color = (0.18, 0.18, 0.18)
+    elif mode == "material":
+        shading.light, shading.color_type = "STUDIO", "MATERIAL"
+        shading.studio_light = "Default"
+        world.color = (0.18, 0.18, 0.18)
     if culling and mode != "silhouette":
         world.color = (1.0, 0.0, 1.0)
 

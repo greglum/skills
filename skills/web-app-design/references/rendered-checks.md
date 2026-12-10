@@ -57,7 +57,12 @@ kind of surface needs beyond a tidy screenshot.
   touch behavior.
 - **Matching a supplied image.** When the task is to match an image or mockup, measure it
   first, then record reference value, rendered value, delta, and pass, fix, or uncertain for
-  each feature.
+  each feature. For multi-iteration visual refinement against a locked target image or concept
+  render with blind dual judging, hand off the iterative loop to `match-visual-target`.
+- **Three-state progress captures.** When sharing before/after UI evidence of an interactive
+  change, capture a comparable triplet at identical viewport, DPR, and revision: `before`,
+  `input/active` (hover, drag, focus, or mid-transition state), and settled `result`. Note any
+  transient state that still needs a short recording rather than a still.
 - **Metadata and share cards.** On public or shareable pages, verify one metadata owner per
   route (no duplicate title, description, canonical, or robots tags), agreement between canonical
   URL and `og:url`, absolute Open Graph/Twitter image URLs, `noindex` on staging or preview

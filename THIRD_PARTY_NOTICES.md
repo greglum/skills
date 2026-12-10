@@ -76,6 +76,52 @@ provider-agnostic asset sourcing, pure-stdlib PNG encoding/decoding, IEC 61966-2
 `0.04045` sRGB linearization threshold, background-only contrast capture, symlink/non-overwrite
 and local-only network isolation safety guards, and refusal of installed Google Chrome on macOS.
 
+## skills/blender-scene (Blender 4.x/5.x runtime, QA, and look-dev updates)
+
+Original Python implementations and reference synthesis informed by
+[EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) (`v1.4.3`, revision
+`6a3a46fe136f`, MIT License, observed 2026-12-09) for Blender 4.x/5.x `bpy` compatibility checks,
+material/skin/UV mesh gates, export selectability/triangulation options, and PBR look-dev
+references. [EL4CTEO/rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp) (`v0.5.5`,
+revision `a54655ba1d94`, Apache-2.0 License) was evaluated as an external bridge reference only and
+is not bundled.
+
+## skills/interactive-3d, skills/motion-film, and skills/match-visual-target
+
+Original skill workflows, stdlib scripts (`target_loop.py`, `retime_words.py`, decoded cadence, and
+faststart box ordering), and WebGL/WKWebView guidance informed by:
+
+- [MengTo/Skills](https://github.com/MengTo/Skills) (revision `6f5ed48224e2`, MIT License, observed
+  2026-12-09; note bundled demo media, fonts, and GSAP runtimes in that archive carry separate
+  terms and were not copied).
+- [achimala/dream-loop](https://github.com/achimala/dream-loop) (revision `9bddb901f7d0`, MIT
+  License, observed 2026-12-09) for fixed-capture visual target convergence and blind comparison
+  patterns.
+
+## skills/sound-design and skills/web-app-design
+
+- Original WAV/FFmpeg audio verification (`audit_audio.py`) and role-based cue-timing guidance
+  informed by [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (`v1.0.0`, revision
+  `7a7f7c5c70d4`, MIT License, observed 2026-12-09).
+- Overlay glass legibility notes informed by [deeplethe/solid-glass](https://github.com/deeplethe/solid-glass)
+  (revision `6e8903e494a1`, MIT License, observed 2026-12-09). Zero external prose, audio, shaders,
+  or code from these projects is bundled.
+
+## skills/blender-scene, skills/motion-film, skills/interactive-3d, skills/match-visual-target, and skills/produce-film (2026-12-09 3D and motion toolchain upgrade)
+
+Original MIT-licensed scripts in `skills/` (`skills/motion-film/scripts/check_scene_contract.py`,
+Python standard library only; `skills/blender-scene/scripts/dump_scene_contract.py`, Blender `bpy`
+and `mathutils` plus Python standard library; and `skills/blender-scene/scripts/silhouette_holes.py`,
+Python standard-library `zlib`, `struct`, `json`, and `argparse` standalone PNG reader with an
+optional Blender `bpy` `--dump-alpha` render mode) and tool-neutral workflow guidance for scene-contract
+checking, uncompressed core glTF handoffs, alpha-silhouette inspection, and deterministic render
+flags. Zero new external dependencies or bundled third-party code were added to `skills/`. External
+tools audited or benchmarked separately (`vork 0.6.3` / `0.9.1`, `@gltf-transform/cli 4.5.1`,
+`agentcad v0.8.5`, `Blender 5.2.3 LTS` GPL-3.0, `Angelo 2.3.0` GPL-3.0 read-only DMG audit,
+`HyperFrames 0.10.29` Apache-2.0, and `TRELLIS.2` via `sanchez-kim/trellis-silicon` Stage 0) are not
+bundled; zero code was copied from GPL-3.0 Angelo (static read-only inspection of Angelo's
+`managed_policy.py` documented macOS update-policy behavior only).
+
 ## License: humanizer
 
 ```text

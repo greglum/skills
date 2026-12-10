@@ -299,6 +299,109 @@ class CheckMotionUnitTests(unittest.TestCase):
             self.assertEqual(res_short.returncode, 2, res_short.stdout + res_short.stderr)
             self.assertEqual(json.loads(res_short.stdout)["checks"]["cut_blinks"]["status"], "UNAVAILABLE")
 
+    def test_audio_ebur128_lra_and_silencedetect_parsers_and_validation(self):
+        lra_stderr = (
+            "[Parsed_ebur128_0 @ 0x1] Summary:\n"
+            "  Integrated loudness:\n    I:         -16.5 LUFS\n"
+            "  Loudness range:\n    LRA:         6.4 LU\n"
+            "  True peak:\n    Peak:       -1.5 dBFS\n"
+        )
+        metrics = check_motion.parse_ebur128(lra_stderr)
+        self.assertEqual(metrics["lra_lu"], 6.4)
+        self.assertEqual(metrics["integrated_lufs"], -16.5)
+
+        silence_stderr = (
+            "[silencedetect @ 0x1] silence_start: 1.0\n"
+            "[silencedetect @ 0x1] silence_end: 3.0 | silence_duration: 2.0\n"
+        )
+        silences = check_motion.parse_silencedetect(silence_stderr)
+        self.assertEqual(silences, [{"start": 1.0, "end": 3.0, "duration": 2.0}])
+
+        for bad_args in (
+            ["--min-lufs", "-10", "--max-lufs", "-20"],
+            ["--max-lra", "-1"],
+            ["--min-silence-sec", "0"],
+            ["--max-lufs", "nan"],
+        ):
+            res = subprocess.run(
+                [sys.executable, str(SCRIPT), str(SCRIPT), *bad_args],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 2, bad_args)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for live audio loudness and silence checks")
+    def test_live_ffmpeg_audio_silent_fail_lufs_lra_and_silence_hold(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            silent_mp4 = Path(tmp) / "silent.mp4"
+            tone_mp4 = Path(tmp) / "tone_gap.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "testsrc2=s=64x64:d=1.0:r=10",
+                    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+                    "-t", "1.0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(silent_mp4),
+                ],
+                check=True,
+            )
+            res_default = subprocess.run(
+                [sys.executable, str(SCRIPT), str(silent_mp4), "--skip-freezes", "--check-audio-peak"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_default.returncode, 0, res_default.stdout + res_default.stderr)
+
+            res_strict = subprocess.run(
+                [sys.executable, str(SCRIPT), str(silent_mp4), "--skip-freezes", "--fail-on-silent"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_strict.returncode, 1, res_strict.stdout + res_strict.stderr)
+            self.assertEqual(json.loads(res_strict.stdout)["checks"]["audio_peak"]["status"], "FAIL")
+
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error",
+                    "-f", "lavfi", "-i", "testsrc2=s=64x64:d=3.0:r=10",
+                    "-f", "lavfi", "-i", "sine=f=440:r=48000:d=1.0",
+                    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono:d=1.2",
+                    "-f", "lavfi", "-i", "sine=f=440:r=48000:d=0.8",
+                    "-filter_complex", "[1:a]volume=2.0[a1];[3:a]volume=2.0[a3];[a1][2:a][a3]concat=n=3:v=0:a=1[a]",
+                    "-map", "0:v", "-map", "[a]", "-t", "3.0",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(tone_mp4),
+                ],
+                check=True,
+            )
+            res_silence_fail = subprocess.run(
+                [
+                    sys.executable, str(SCRIPT), str(tone_mp4), "--skip-freezes",
+                    "--min-lufs", "-28.0", "--max-lufs", "-6.0", "--max-lra", "25.0",
+                    "--check-silence", "--min-silence-sec", "0.8",
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_silence_fail.returncode, 1, res_silence_fail.stdout + res_silence_fail.stderr)
+            self.assertEqual(json.loads(res_silence_fail.stdout)["checks"]["audio_silence"]["status"], "FAIL")
+
+            res_silence_hold = subprocess.run(
+                [
+                    sys.executable, str(SCRIPT), str(tone_mp4), "--skip-freezes",
+                    "--min-lufs", "-28.0", "--max-lufs", "-6.0", "--max-lra", "25.0",
+                    "--check-silence", "--min-silence-sec", "0.8", "--allow-hold", "0.9:2.3",
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_silence_hold.returncode, 0, res_silence_hold.stdout + res_silence_hold.stderr)
+
+            res_lufs_fail = subprocess.run(
+                [
+                    sys.executable, str(SCRIPT), str(tone_mp4), "--skip-freezes",
+                    "--min-lufs", "-8.0", "--max-lufs", "-4.0",
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_lufs_fail.returncode, 1, res_lufs_fail.stdout + res_lufs_fail.stderr)
+            self.assertEqual(json.loads(res_lufs_fail.stdout)["checks"]["audio_peak"]["status"], "FAIL")
+
 
 if __name__ == "__main__":
     unittest.main()

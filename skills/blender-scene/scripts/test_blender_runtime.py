@@ -9,7 +9,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
@@ -153,6 +155,120 @@ class OfflineBlenderToolsTests(unittest.TestCase):
                     self.assertEqual(res.returncode, 2)
                     self.assertIn("refusing to overwrite", res.stdout)
 
+    def test_export_asset_cancelled_with_force_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            existing = Path(tmp) / "hero.glb"
+            existing.write_bytes(b"ORIGINAL_GLB")
+
+            class FakeObj:
+                def __init__(self, name):
+                    self.name = name
+                    self.hide_viewport = False
+                    self.hide_select = False
+                    self.hide_render = False
+                    self._hidden = False
+                    self._selected = False
+
+                def hide_get(self):
+                    return self._hidden
+
+                def hide_set(self, val):
+                    self._hidden = bool(val)
+
+                def select_get(self):
+                    return self._selected
+
+                def select_set(self, val):
+                    self._selected = bool(val)
+
+            hero = FakeObj("Hero")
+
+            class FakeViewLayer:
+                objects = type("ViewObjs", (), {"__iter__": lambda s: iter([hero]), "active": None})()
+
+                def update(self):
+                    return None
+
+            fake_bpy = types.SimpleNamespace(
+                app=types.SimpleNamespace(version_string="5.2.3"),
+                context=types.SimpleNamespace(view_layer=FakeViewLayer()),
+            )
+            fake_op = types.SimpleNamespace(
+                get_rna_type=lambda: types.SimpleNamespace(
+                    properties={"filepath": None, "export_format": None, "use_selection": None, "export_yup": None, "export_apply": None}
+                )
+            )
+
+            def cancelled_op(**kwargs):
+                return {"CANCELLED"}
+
+            fake_op.__call__ = cancelled_op
+            caller = lambda **kwargs: {"CANCELLED"}
+            caller.get_rna_type = fake_op.get_rna_type
+
+            with (
+                patch.object(export_engine, "bpy", fake_bpy),
+                patch.object(export_engine.ep, "resolve_objects", return_value=[hero]),
+                patch.object(export_engine, "_op", return_value=caller),
+            ):
+                with self.assertRaises(RuntimeError) as ctx:
+                    export_engine.export_asset(existing, "godot", objects=["Hero"], force=True)
+            self.assertIn("cancelled", str(ctx.exception).lower())
+            self.assertEqual(existing.read_bytes(), b"ORIGINAL_GLB")
+
+    def test_review_sheet_setup_scene_guards_missing_media_type(self):
+        class ImgSettings4x:
+            file_format = "PNG"
+
+        class ImgSettings5x:
+            file_format = "PNG"
+            media_type = "VIDEO"
+
+        for settings, expect_attr in ((ImgSettings4x(), False), (ImgSettings5x(), True)):
+            with self.subTest(expect_attr=expect_attr):
+                fake_scene = types.SimpleNamespace(
+                    collection=types.SimpleNamespace(objects=types.SimpleNamespace(link=lambda o: None)),
+                    render=types.SimpleNamespace(engine="", resolution_x=0, resolution_y=0, resolution_percentage=0, image_settings=settings),
+                    view_settings=types.SimpleNamespace(view_transform=""),
+                    display=types.SimpleNamespace(shading=types.SimpleNamespace(show_cavity=True)),
+                    world=None,
+                    camera=None,
+                )
+                fake_bpy = types.SimpleNamespace(
+                    data=types.SimpleNamespace(
+                        scenes=types.SimpleNamespace(new=lambda n: fake_scene),
+                        worlds=types.SimpleNamespace(new=lambda n: types.SimpleNamespace()),
+                        cameras=types.SimpleNamespace(new=lambda n: object()),
+                        objects=types.SimpleNamespace(new=lambda n, d: object()),
+                    )
+                )
+                with patch.object(review_sheet, "bpy", fake_bpy):
+                    review_sheet._setup_scene([], 256)
+                self.assertEqual(hasattr(settings, "media_type"), expect_attr)
+                if expect_attr:
+                    self.assertEqual(settings.media_type, "IMAGE")
+
+    def test_evaluate_gate_record_new_material_skin_and_uv_rows(self):
+        findings = [
+            ("data_map_srgb", ["Hero"], "Hero: Roughness uses sRGB"),
+            ("skin_unweighted", ["Hero"], "Hero: 2 verts unweighted"),
+            ("uv_oob", ["Hero"], "Hero: 10% UVs out of bounds"),
+            ("uv_zero_area", ["Hero"], "Hero: 1 zero-area UV face"),
+        ]
+        roblox = audit_mesh.evaluate_gate_record("roblox", findings)
+        self.assertFalse(roblox["pass"])
+        self.assertEqual(len(roblox["errors"]), 3)
+        self.assertEqual(len(roblox["warnings"]), 1)
+
+        render = audit_mesh.evaluate_gate_record("render", findings)
+        self.assertFalse(render["pass"])
+        self.assertEqual(len(render["errors"]), 1)
+        self.assertEqual(render["warnings"], [])
+
+        print_prof = audit_mesh.evaluate_gate_record("print", findings)
+        self.assertTrue(print_prof["pass"])
+        self.assertEqual(print_prof["warnings"], [])
+
 
 def _probe_blender() -> tuple[str | None, str]:
     blender = shutil.which("blender")
@@ -195,7 +311,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 mat = bpy.data.materials.new("Mat")
 mat.use_nodes = True
 
-def make_cube(name, loc=(0.0, 0.0, 0.5), scale=(1.0, 1.0, 1.0), invert=False):
+def make_cube(name, loc=(0.0, 0.0, 0.5), scale=(1.0, 1.0, 1.0), invert=False, hidden=False):
     me = bpy.data.meshes.new(name + "_Mesh")
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -209,12 +325,17 @@ def make_cube(name, loc=(0.0, 0.0, 0.5), scale=(1.0, 1.0, 1.0), invert=False):
     obj.location = loc
     obj.scale = scale
     obj.data.materials.append(mat)
+    if hidden:
+        obj.hide_set(True)
+        obj.hide_viewport = True
+        obj.hide_select = True
     return obj
 
 make_cube("CleanCube", loc=(0.0, 0.0, 0.5))
 make_cube("FloatingCube", loc=(5.0, 0.0, 0.5))
 make_cube("NegScaleCube", loc=(0.0, 0.0, 0.5), scale=(-1.0, 1.0, 1.0))
 make_cube("InvertedCube", loc=(0.0, 0.0, 0.5), invert=True)
+make_cube("HiddenCube", loc=(0.0, 0.0, 0.5), hidden=True)
 bpy.ops.wm.save_as_mainfile(filepath={str(cls.blend_file)!r})
 """,
             encoding="utf-8",
@@ -285,7 +406,7 @@ bpy.ops.wm.save_as_mainfile(filepath={str(cls.blend_file)!r})
                 "--views",
                 "front,threequarter",
                 "--modes",
-                "silhouette,matcap,wire",
+                "silhouette,matcap,wire,random,material",
                 "--res",
                 "128",
                 "--culling",
@@ -296,6 +417,8 @@ bpy.ops.wm.save_as_mainfile(filepath={str(cls.blend_file)!r})
         self.assertTrue((out_dir / "review_sheet.png").is_file())
         self.assertTrue((out_dir / "review_sheet_legend.txt").is_file())
         self.assertTrue((out_dir / "matcap_front.png").is_file())
+        self.assertTrue((out_dir / "random_front.png").is_file())
+        self.assertTrue((out_dir / "material_front.png").is_file())
 
         res_overwrite = self._run_blender(
             SCRIPTS / "review_sheet.py",
@@ -342,6 +465,19 @@ bpy.ops.wm.save_as_mainfile(filepath={str(cls.blend_file)!r})
         )
         self.assertEqual(res_overwrite.returncode, 2)
         self.assertIn("refusing to overwrite", res_overwrite.stdout)
+
+        hidden_glb = Path(self.tmp_dir.name) / "hidden_godot.glb"
+        hidden_json = Path(self.tmp_dir.name) / "hidden_report.json"
+        res_hidden = self._run_blender(
+            SCRIPTS / "export_engine.py",
+            ["--preset", "godot", "--objects", "HiddenCube", "--out", str(hidden_glb), "--round-trip", "--json", str(hidden_json)],
+            blend=self.blend_file,
+        )
+        self.assertEqual(res_hidden.returncode, 0, res_hidden.stdout + res_hidden.stderr)
+        hidden_report = json.loads(hidden_json.read_text(encoding="utf-8"))
+        self.assertTrue(hidden_report["pass"], hidden_report)
+        self.assertEqual(hidden_report["export"]["objects"], ["HiddenCube"])
+        self.assertTrue(hidden_report["round_trip"]["pass"], hidden_report["round_trip"])
 
 
 if __name__ == "__main__":

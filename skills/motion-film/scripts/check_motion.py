@@ -27,7 +27,10 @@ FREEZE_START_RE = re.compile(r"freeze_start:\s*([0-9]+(?:\.[0-9]+)?)")
 FREEZE_END_RE = re.compile(r"freeze_end:\s*([0-9]+(?:\.[0-9]+)?)")
 FREEZE_DUR_RE = re.compile(r"freeze_duration:\s*([0-9]+(?:\.[0-9]+)?)")
 INTEGRATED_RE = re.compile(r"I:\s*(-?[0-9]+(?:\.[0-9]+)?|-inf)\s*LUFS", re.IGNORECASE)
+LRA_RE = re.compile(r"LRA:\s*(-?[0-9]+(?:\.[0-9]+)?)\s*LU\b", re.IGNORECASE)
 TRUE_PEAK_RE = re.compile(r"Peak:\s*(-?[0-9]+(?:\.[0-9]+)?|-inf)\s*dBFS", re.IGNORECASE)
+SILENCE_START_RE = re.compile(r"silence_start:\s*(-?[0-9]+(?:\.[0-9]+)?)")
+SILENCE_END_RE = re.compile(r"silence_end:\s*(-?[0-9]+(?:\.[0-9]+)?)\s*\|\s*silence_duration:\s*([0-9]+(?:\.[0-9]+)?)")
 NOISE_RE = re.compile(r"^-?[0-9]+(?:\.[0-9]+)?(?:dB)?$")
 
 
@@ -98,17 +101,44 @@ def parse_ebur128(stderr: str) -> dict:
     summary_idx = stderr.rfind("Summary:")
     section = stderr[summary_idx:] if summary_idx != -1 else stderr
     integrated_matches = INTEGRATED_RE.findall(section)
+    lra_matches = LRA_RE.findall(section)
     peak_matches = TRUE_PEAK_RE.findall(section)
     integrated_raw = integrated_matches[-1].lower() if integrated_matches else None
+    lra_raw = lra_matches[-1] if lra_matches else None
     peak_raw = peak_matches[-1].lower() if peak_matches else None
     integrated = None if (integrated_raw is None or integrated_raw == "-inf") else float(integrated_raw)
+    lra_lu = float(lra_raw) if lra_raw is not None else None
     silent = peak_raw == "-inf"
     true_peak = None if (peak_raw is None or silent) else float(peak_raw)
     return {
         "integrated_lufs": integrated,
+        "lra_lu": lra_lu,
         "true_peak_dbtp": true_peak,
         "silent_track": silent,
     }
+
+
+def parse_silencedetect(stderr: str) -> list[dict]:
+    intervals: list[dict] = []
+    current_start: float | None = None
+    for line in stderr.splitlines():
+        m_start = SILENCE_START_RE.search(line)
+        if m_start:
+            current_start = float(m_start.group(1))
+            continue
+        m_end = SILENCE_END_RE.search(line)
+        if m_end:
+            intervals.append(
+                {
+                    "start": current_start,
+                    "end": float(m_end.group(1)),
+                    "duration": float(m_end.group(2)),
+                }
+            )
+            current_start = None
+    if current_start is not None:
+        intervals.append({"start": current_start, "end": None, "duration": None})
+    return intervals
 
 
 def read_exact(stream: io.BufferedIOBase, size: int) -> bytes:
@@ -243,30 +273,33 @@ def extract_boundary_frame(media: Path, *, last: bool) -> tuple[int, int, bytes]
     return selected
 
 
-def run_freezes(media: Path, noise: str, min_duration: float, allowed_holds: list[tuple[float, float]]) -> dict:
-    cmd = [
-        "ffmpeg", "-v", "info", "-nostdin", "-protocol_whitelist", "file",
-        "-i", str(media), "-map", "0:v:0",
-        "-vf", f"freezedetect=n={noise}:d={min_duration}",
-        "-f", "null", "-",
-    ]
+def _run_ffmpeg_info(media: Path, stream_map: str, filter_flag: str, filter_expr: str, label: str) -> tuple[str | None, dict | None]:
+    cmd = ["ffmpeg", "-v", "info", "-nostdin", "-protocol_whitelist", "file", "-i", str(media), "-map", stream_map, filter_flag, filter_expr, "-f", "null", "-"]
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
-        return {"status": "UNAVAILABLE", "error": f"freezedetect timed out or failed: {exc}"}
+        return None, {"status": "UNAVAILABLE", "error": f"{label} timed out or failed: {exc}"}
     if result.returncode != 0:
-        return {"status": "UNAVAILABLE", "error": result.stderr[-600:].strip()}
-    intervals = parse_freezedetect(result.stderr)
+        return None, {"status": "UNAVAILABLE", "error": result.stderr[-600:].strip()}
+    return result.stderr, None
+
+
+def _filter_unplanned_intervals(media: Path, intervals: list[dict], allowed_holds: list[tuple[float, float]]) -> list[dict]:
     media_duration = probe_duration(media) if any(iv["end"] is None for iv in intervals) else None
     if media_duration is not None:
         for iv in intervals:
             if iv["end"] is None and iv["start"] is not None:
                 iv["end"] = round(media_duration, 6)
                 iv["duration"] = round(media_duration - iv["start"], 6)
-    unplanned = [
-        iv for iv in intervals
-        if not is_allowed_hold(iv, allowed_holds, media_duration=media_duration)
-    ]
+    return [iv for iv in intervals if not is_allowed_hold(iv, allowed_holds, media_duration=media_duration)]
+
+
+def run_freezes(media: Path, noise: str, min_duration: float, allowed_holds: list[tuple[float, float]]) -> dict:
+    stderr, err = _run_ffmpeg_info(media, "0:v:0", "-vf", f"freezedetect=n={noise}:d={min_duration}", "freezedetect")
+    if err is not None:
+        return err
+    intervals = parse_freezedetect(stderr or "")
+    unplanned = _filter_unplanned_intervals(media, intervals, allowed_holds)
     return {
         "status": "FAIL" if unplanned else "PASS",
         "noise": noise,
@@ -276,33 +309,59 @@ def run_freezes(media: Path, noise: str, min_duration: float, allowed_holds: lis
     }
 
 
-def run_audio_peak(media: Path, max_true_peak: float) -> dict:
-    cmd = [
-        "ffmpeg", "-v", "info", "-nostdin", "-protocol_whitelist", "file",
-        "-i", str(media), "-map", "0:a:0",
-        "-af", "ebur128=peak=true",
-        "-f", "null", "-",
-    ]
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        return {"status": "UNAVAILABLE", "error": f"ebur128 timed out or failed: {exc}"}
-    if result.returncode != 0:
-        return {"status": "UNAVAILABLE", "error": result.stderr[-600:].strip()}
-    metrics = parse_ebur128(result.stderr)
+def run_audio_peak(
+    media: Path,
+    max_true_peak: float,
+    *,
+    fail_on_silent: bool = False,
+    min_lufs: float | None = None,
+    max_lufs: float | None = None,
+    max_lra: float | None = None,
+) -> dict:
+    stderr, err = _run_ffmpeg_info(media, "0:a:0", "-af", "ebur128=peak=true", "ebur128")
+    if err is not None:
+        return err
+    metrics = parse_ebur128(stderr or "")
+    failures: list[str] = []
     if metrics["silent_track"]:
-        return {
-            "status": "PASS",
-            "max_true_peak_dbtp": max_true_peak,
-            **metrics,
-        }
+        if fail_on_silent:
+            failures.append("silent track")
+        if min_lufs is not None or max_lufs is not None:
+            failures.append("integrated loudness unavailable on silent track")
+        payload = {"status": "FAIL" if failures else "PASS", "max_true_peak_dbtp": max_true_peak, **metrics}
+        if failures:
+            payload["failures"] = failures
+        return payload
     peak = metrics["true_peak_dbtp"]
     if peak is None:
         return {"status": "UNAVAILABLE", "error": "could not parse ebur128 true peak from ffmpeg output", **metrics}
+    if peak > max_true_peak:
+        failures.append(f"true_peak_dbtp {peak} exceeds {max_true_peak}")
+    lufs, lra = metrics["integrated_lufs"], metrics["lra_lu"]
+    if min_lufs is not None and (lufs is None or lufs < min_lufs):
+        failures.append(f"integrated_lufs {lufs} below {min_lufs}")
+    if max_lufs is not None and (lufs is None or lufs > max_lufs):
+        failures.append(f"integrated_lufs {lufs} exceeds {max_lufs}")
+    if max_lra is not None and (lra is None or lra > max_lra):
+        failures.append(f"lra_lu {lra} exceeds {max_lra}")
+    payload = {"status": "FAIL" if failures else "PASS", "max_true_peak_dbtp": max_true_peak, **metrics}
+    if failures:
+        payload["failures"] = failures
+    return payload
+
+
+def run_silence_check(media: Path, silence_db: float, min_sec: float, allowed_holds: list[tuple[float, float]]) -> dict:
+    stderr, err = _run_ffmpeg_info(media, "0:a:0", "-af", f"silencedetect=n={silence_db}dB:d={min_sec}", "silencedetect")
+    if err is not None:
+        return err
+    intervals = parse_silencedetect(stderr or "")
+    unplanned = _filter_unplanned_intervals(media, intervals, allowed_holds)
     return {
-        "status": "PASS" if peak <= max_true_peak else "FAIL",
-        "max_true_peak_dbtp": max_true_peak,
-        **metrics,
+        "status": "FAIL" if unplanned else "PASS",
+        "noise_db": silence_db,
+        "min_duration": min_sec,
+        "detected_silences": intervals,
+        "unplanned_silences": unplanned,
     }
 
 
@@ -340,6 +399,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--loop-max-mean-delta", type=float, default=2.0, help="mean RGB delta threshold treating lossy endpoints as duplicate (default 2.0)")
     parser.add_argument("--check-audio-peak", action="store_true", help="measure post-encode integrated loudness and true peak via ebur128")
     parser.add_argument("--max-true-peak", type=float, default=-1.0, help="maximum allowed true peak in dBTP (default -1.0)")
+    parser.add_argument("--fail-on-silent", action="store_true", help="fail when audio track is digitally silent")
+    parser.add_argument("--min-lufs", type=float, default=None, help="optional minimum integrated loudness in LUFS")
+    parser.add_argument("--max-lufs", type=float, default=None, help="optional maximum integrated loudness in LUFS")
+    parser.add_argument("--max-lra", type=float, default=None, help="optional maximum loudness range in LU")
+    parser.add_argument("--check-silence", action="store_true", help="detect unexpected silent audio spans outside --allow-hold")
+    parser.add_argument("--silence-db", type=float, default=-55.0, help="silencedetect floor in dB (default -55.0)")
+    parser.add_argument("--min-silence-sec", type=float, default=1.5, help="minimum silent audio stretch in seconds (default 1.5)")
     parser.add_argument("--check-cut-blinks", action="store_true", help="detect 1-2 frame transient luma dips or flashes via signalstats")
     parser.add_argument("--blink-threshold", type=float, default=20.0, help="minimum YAVG excursion beyond both neighbors to flag a blink (default 20.0)")
     parser.add_argument("--blink-max-frames", type=int, default=2, help="maximum consecutive frames treated as a transient blink (default 2)")
@@ -354,6 +420,17 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("--loop-max-mean-delta must be finite and non-negative")
         if not math.isfinite(args.max_true_peak):
             raise ValueError("--max-true-peak must be finite")
+        for flag, val in (("--min-lufs", args.min_lufs), ("--max-lufs", args.max_lufs), ("--max-lra", args.max_lra)):
+            if val is not None and not math.isfinite(val):
+                raise ValueError(f"{flag} must be finite")
+        if args.min_lufs is not None and args.max_lufs is not None and args.min_lufs > args.max_lufs:
+            raise ValueError("--min-lufs cannot exceed --max-lufs")
+        if args.max_lra is not None and args.max_lra < 0:
+            raise ValueError("--max-lra must be non-negative")
+        if not math.isfinite(args.silence_db):
+            raise ValueError("--silence-db must be finite")
+        if not math.isfinite(args.min_silence_sec) or args.min_silence_sec <= 0:
+            raise ValueError("--min-silence-sec must be positive")
         if not math.isfinite(args.blink_threshold) or args.blink_threshold <= 0:
             raise ValueError("--blink-threshold must be a finite positive number")
         if args.blink_max_frames < 1:
@@ -373,8 +450,24 @@ def main(argv: list[str] | None = None) -> int:
         checks["freezes"] = run_freezes(media, args.noise, args.min_freeze, allowed_holds)
     if args.check_loop_seam:
         checks["loop_seam"] = run_loop_seam(media, max_mean_delta=args.loop_max_mean_delta)
-    if args.check_audio_peak:
-        checks["audio_peak"] = run_audio_peak(media, args.max_true_peak)
+    want_audio_peak = (
+        args.check_audio_peak
+        or args.fail_on_silent
+        or args.min_lufs is not None
+        or args.max_lufs is not None
+        or args.max_lra is not None
+    )
+    if want_audio_peak:
+        checks["audio_peak"] = run_audio_peak(
+            media,
+            args.max_true_peak,
+            fail_on_silent=args.fail_on_silent,
+            min_lufs=args.min_lufs,
+            max_lufs=args.max_lufs,
+            max_lra=args.max_lra,
+        )
+    if args.check_silence:
+        checks["audio_silence"] = run_silence_check(media, args.silence_db, args.min_silence_sec, allowed_holds)
     if args.check_cut_blinks:
         checks["cut_blinks"] = run_cut_blinks(
             media,

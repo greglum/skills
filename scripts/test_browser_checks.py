@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SKILLS = ("diagram-design", "fit-surface", "web-app-design")
+SKILLS = ("diagram-design", "fit-surface", "interactive-3d", "web-app-design")
 
 
 class BrowserSelectionChecks(unittest.TestCase):
@@ -45,8 +45,15 @@ class BrowserSelectionChecks(unittest.TestCase):
         env["MOCK_LAUNCH_LOG"] = str(marker)
         if configured is not None:
             env["CHROME_PATH"] = str(configured)
-        script = "check-variant-browser.mjs" if skill == "web-app-design" else "check-browser.mjs"
-        arguments = [str(self.mock), str(self.mock), str(output)] if skill == "web-app-design" else [str(self.mock), str(output)]
+        if skill == "web-app-design":
+            script = "check-variant-browser.mjs"
+            arguments = [str(self.mock), str(self.mock), str(output)]
+        elif skill == "interactive-3d":
+            script = "check-webgl-browser.mjs"
+            arguments = [str(self.mock), str(self.mock), str(output)]
+        else:
+            script = "check-browser.mjs"
+            arguments = [str(self.mock), str(output)]
         result = subprocess.run(
             [self.node, str(REPO / "skills" / skill / "scripts" / script), *arguments],
             env=env, text=True, capture_output=True, check=False,

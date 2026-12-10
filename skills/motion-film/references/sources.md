@@ -159,3 +159,16 @@ Original implementation and synthesis informed by Julien Thibeaut's MIT-licensed
 - `references/app-films.md` and `references/render-review.md` add pre-scroll capture settling,
   sticky-bar height filtering (<30% viewport), deterministic recording-texture seeking, and
   gliding camera motion across hard cuts. Recheck if FFmpeg `signalstats` metadata output changes.
+
+## Word-anchor narration retiming, decoded cadence, and audio bounds (December 9, 2026)
+
+Original Python standard-library implementations informed by MIT-licensed upstream projects
+(observed December 9, 2026; zero upstream prose or code copied):
+
+- `MengTo/Skills` (`6f5ed48224e2`, MIT, Dec 8, 2026): `html-reel` `timemap.py` and `release-threeui-demo`
+  `verify_master.py` informed `scripts/retime_words.py` (monotone LCS word-anchor retiming with
+  unmatched-span guard) and `scripts/probe_export.py` (`--check-cadence` decoded timestamp interval
+  checks and `--require-faststart` ISO BMFF `moov` < `mdat` box ordering).
+- `Leonxlnx/earshot` (`7a7f7c5c70d4`, MIT, Nov 20, 2026): informed opt-in `--fail-on-silent`,
+  `--min-lufs`/`--max-lufs`, `--max-lra`, and `--check-silence` bounds in `scripts/check_motion.py`.
+  Recheck when upstream word-alignment schemas or FFmpeg `ebur128`/`ffprobe` frame fields change.

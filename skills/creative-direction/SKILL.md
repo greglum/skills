@@ -1,6 +1,10 @@
 ---
 name: creative-direction
-description: "Run structured creative direction with seeded wildcard cards, mutually exclusive concept directions, role-tagged moodboards, and a brand identity spec. Not for token/type kits (design-system-craft), web app UI (web-app-design), film pacing (motion-film), or SVG coding (svg-illustration)."
+description: >-
+  Run structured creative direction with seeded wildcard cards, mutually exclusive concept
+  directions, role-tagged moodboards, and a brand identity spec. Not for UI/tokens
+  (design-system-craft, web-app-design), target-image iteration (match-visual-target), film
+  builds (motion-film), or SVG coding (svg-illustration).
 compatibility: "Requires Python 3.10+ for scripts/wildcard.py (standard library only, no network or external dependencies)."
 ---
 

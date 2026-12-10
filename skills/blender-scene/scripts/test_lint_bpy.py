@@ -1,6 +1,7 @@
 """Planted-defect unit tests for blender-scene/scripts/lint_bpy.py."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -97,6 +98,25 @@ class LintBpyTests(unittest.TestCase):
         self.assertIn("unguarded-mode-set", rules)
         self.assertIn("wildcard-bind", rules)
 
+    def test_planted_blender5_breaking_patterns_fail_and_guarded_pass(self):
+        cases = [
+            ("deprecated-scene-compositor", "scene.node_tree.nodes.clear()\n", "if hasattr(scene, 'compositing_node_group'):\n    ng = scene.compositing_node_group\n"),
+            ("deprecated-geometry-socket-id", "mod['Socket_2'] = 1.0\n", "if hasattr(mod, 'properties'):\n    mod.properties.inputs.Socket_2.value = 1.0\n"),
+            ("removed-auto-smooth", "mesh.use_auto_smooth = True\n", "bpy.ops.object.shade_smooth_by_angle()\n"),
+            ("deprecated-boolean-fast", "mod.solver = 'FAST'\n", "mod.solver = 'FLOAT'\n"),
+            ("removed-bgl", "import bgl\n", "import gpu\n"),
+            ("deprecated-sculpt-headless", "bpy.ops.object.mode_set(mode='SCULPT')\n", "bpy.ops.object.mode_set(mode='OBJECT')\n"),
+            ("removed-armature-layers", "armature.layers[0] = True\n", "armature.collections['FK'].is_visible = True\nbm.loops.layers.uv.verify()\n"),
+            ("deprecated-gltf-53", "bpy.ops.export_scene.gltf(filepath='a.glb', export_image_add_webp=True)\n", "bpy.ops.export_scene.gltf(filepath='a.glb', collection_center_mode='WORLD_ORIGIN')\n"),
+        ]
+        for rule, bad, good in cases:
+            with self.subTest(rule=rule):
+                bad_report = lint_bpy.lint_source(bad)
+                self.assertEqual(bad_report["status"], "FAIL", bad_report)
+                self.assertIn(rule, {f["rule"] for f in bad_report["findings"]})
+                good_report = lint_bpy.lint_source(good)
+                self.assertNotIn(rule, {f["rule"] for f in good_report["findings"]})
+
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             good = Path(tmp) / "good.py"
@@ -109,6 +129,27 @@ class LintBpyTests(unittest.TestCase):
             bad.write_text("def broken(:\n", encoding="utf-8")
             res_err = subprocess.run([sys.executable, str(SCRIPT), str(bad)], capture_output=True, text=True, check=False)
             self.assertEqual(res_err.returncode, 2, res_err.stdout + res_err.stderr)
+
+            (Path(tmp) / "nested").mkdir()
+            (Path(tmp) / "nested" / "fails.py").write_text("curves = action.fcurves\n", encoding="utf-8")
+            bad.unlink()
+            res_dir = subprocess.run([sys.executable, str(SCRIPT), tmp], capture_output=True, text=True, check=False)
+            self.assertEqual(res_dir.returncode, 1, res_dir.stdout + res_dir.stderr)
+            dir_report = json.loads(res_dir.stdout)
+            self.assertEqual([r["status"] for r in dir_report["files"]], ["PASS", "FAIL"])
+
+            locked = Path(tmp) / "locked"
+            locked.mkdir()
+            (locked / "bad.py").write_text("curves = action.fcurves\n", encoding="utf-8")
+            (Path(tmp) / "nested" / "fails.py").unlink()
+            locked.chmod(0o000)
+            try:
+                if os.geteuid() != 0:
+                    res_locked = subprocess.run([sys.executable, str(SCRIPT), tmp], capture_output=True, text=True, check=False)
+                    self.assertEqual(res_locked.returncode, 2, res_locked.stdout + res_locked.stderr)
+                    self.assertEqual(json.loads(res_locked.stdout)["status"], "ERROR")
+            finally:
+                locked.chmod(0o755)
 
 
 if __name__ == "__main__":

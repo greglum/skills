@@ -2,7 +2,9 @@
 
 Read when a web brief calls for deformable objects, tearing, foil, embossing, or another
 material interaction. Extend the app's existing scene and state owners. These are design
-and implementation checks, not a bundled simulator or a measured material model.
+and implementation checks, not a bundled simulator or a measured material model. For general
+real-time Three.js, React Three Fiber, WebGL/WebGPU scenes, scroll-3D worlds, or hybrid macOS
+SwiftUI `WKWebView` 3D shells, route to `interactive-3d`.
 
 ## Turn the visual brief into invariants
 

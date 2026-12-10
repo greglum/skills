@@ -1,6 +1,10 @@
 ---
 name: parallax-story
-description: Build or verify scroll-driven 2.5D parallax stories with authentic or optionally generated layers, RGBA cleanup, one-way wipes, and pixel-contrast QA. Use web-app-design for general UI, animate or ui-motion for app motion, motion-film for video, and system-anatomy for cutaway geometry.
+description: >-
+  Build or verify scroll-driven 2.5D parallax stories with layered plates, RGBA cleanup, one-way
+  wipes, and pixel-contrast QA. Not for general UI or motion (web-app-design, animate,
+  ui-motion), real-time WebGL/Three.js 3D (interactive-3d), cutaways (system-anatomy), or video
+  (motion-film).
 compatibility: Layer cleanup, alpha inspection, and pixel-contrast checks need Node.js 18.11+ for noninterlaced 8-bit PNGs. Packed, 16-bit, interlaced, and supported non-PNG inputs need FFmpeg. Input files are capped at 256 MiB. Automated multi-viewport capture (scripts/qa_parallax.mjs) uses existing Playwright and Chromium (never installed Google Chrome on macOS); optional WebP export uses cwebp or ffmpeg. Missing optional tools leave affected checks UNAVAILABLE.
 ---
 

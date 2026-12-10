@@ -46,7 +46,10 @@ Done when the affected target, supported environment and responsible owner are e
 
 Keep recoverable failures visible to the caller. Use the project's error and optional-value
 contracts rather than turning failure into an empty success, forced unwrap or `try?` without
-a stated policy. Preserve cleanup on both success and failure.
+a stated policy. Preserve cleanup on both success and failure. When hosting an interactive
+Three.js/WebGL scene inside a macOS SwiftUI `WKWebView`, own persistent state and actor/task
+lifecycles in Swift, keep web assets offline via `WKURLSchemeHandler`, and coordinate the JS/scene
+bridge contract with `interactive-3d` and launch-latency checks with `half-bounce-launch`.
 
 For asynchronous work or isolation diagnostics, read [concurrency](references/concurrency.md)
 before changing task boundaries or annotations. Fix the actual state-transfer boundary;

@@ -45,9 +45,13 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Set creative direction | [creative-direction](../skills/creative-direction/SKILL.md) | [svg-illustration](../skills/svg-illustration/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | Ranked concepts, tagged references, hex/type spec |
 | Grade video and LUTs | [video-color-grade](../skills/video-color-grade/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md) | Baked .cube LUTs, 3x3 grid, Rec.709 wipe showreel |
 | Render text overlays | [text-overlay](../skills/text-overlay/SKILL.md) | [thumbnail-production](../skills/thumbnail-production/SKILL.md), [motion-film](../skills/motion-film/SKILL.md) | Transparent PNGs with metadata, ffmpeg safe-zone check |
-| Build 3D assets in Blender | [blender-scene](../skills/blender-scene/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | Linted bpy script, grounded imports, turnarounds, export |
+| Build 3D assets in Blender | [blender-scene](../skills/blender-scene/SKILL.md) | [interactive-3d](../skills/interactive-3d/SKILL.md), [motion-film](../skills/motion-film/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | Linted bpy script, material/UV/skin gates, turnarounds, verified export |
+| Build real-time WebGL/WebGPU or Mac 3D | [interactive-3d](../skills/interactive-3d/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md), [match-visual-target](../skills/match-visual-target/SKILL.md), [sound-design](../skills/sound-design/SKILL.md) | Zero settled idle frames, WebGL/WebKit checks, offline bundle/bridge verified |
+| Converge UI or 3D scene to a target image | [match-visual-target](../skills/match-visual-target/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md), [interactive-3d](../skills/interactive-3d/SKILL.md) | Locked viewport/state manifest, blind dual-judge scorecard, plateau receipt |
+| Design or audit sound effects and UI earcons | [sound-design](../skills/sound-design/SKILL.md) | [animate](../skills/animate/SKILL.md), [interactive-3d](../skills/interactive-3d/SKILL.md), [motion-film](../skills/motion-film/SKILL.md) | Cleared sources/`CREDITS.md`, `audit_audio.py` peak/LUFS/cue check, spectrogram |
+| Search, compose, or loop background music | [music-production](../skills/music-production/SKILL.md) | [sound-design](../skills/sound-design/SKILL.md), [motion-film](../skills/motion-film/SKILL.md) | Portable UCS/FLAC library search first, LUFS/peak/seam QA, verified provenance |
 | Create or animate SVG art | [svg-illustration](../skills/svg-illustration/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | SVG/palette lint, scoped IDs, zoom and reduced motion |
-| Make a film | [motion-film](../skills/motion-film/SKILL.md) | Production and export refs | Full render, freeze/seam checks, audio, checked exports |
+| Make a film | [motion-film](../skills/motion-film/SKILL.md) | [music-production](../skills/music-production/SKILL.md), [sound-design](../skills/sound-design/SKILL.md), production and export refs | Full render, freeze/seam/cadence/faststart checks, audio, checked exports |
 | Trace change blast radius | [graph-engineering](../skills/graph-engineering/SKILL.md) | Source checks; [diagram-design](../skills/diagram-design/SKILL.md) | Source-tied dependency paths, gaps, graph synced |
 | Learn an unfamiliar industry | [learn-domain](../skills/learn-domain/SKILL.md) | [extract-documents](../skills/extract-documents/SKILL.md) | Cited primer and glossary, evidenced SME questions |
 | Profile dataset or database | [map-data-source](../skills/map-data-source/SKILL.md) | [telemetry-contract](../skills/telemetry-contract/SKILL.md) | Exact-count grain, scored joins, grounded dictionary |
@@ -116,5 +120,19 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review changes, commits, or PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md) |
+
+## Media and 3D routing
+
+Pick the primary owner by deliverable, then pull in specialists only for secondary layers:
+
+| Deliverable / job | Primary skill | Optional specialists |
+| --- | --- | --- |
+| Live interactive 3D web app or Three.js scroll world | [interactive-3d](../skills/interactive-3d/SKILL.md) | [blender-scene](../skills/blender-scene/SKILL.md) (`.glb` props), [sound-design](../skills/sound-design/SKILL.md) (audio cues), [match-visual-target](../skills/match-visual-target/SKILL.md) (look-dev iteration) |
+| Native macOS SwiftUI + WKWebView 3D shell | [interactive-3d](../skills/interactive-3d/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md) (actors/bridge), [half-bounce-launch](../skills/half-bounce-launch/SKILL.md) (cold start), [sound-design](../skills/sound-design/SKILL.md) |
+| Authored 3D meshes, rigs, PBR/UVs, look-dev, or GLB/FBX/USDZ | [blender-scene](../skills/blender-scene/SKILL.md) | [creative-direction](../skills/creative-direction/SKILL.md) (palette/lighting), [interactive-3d](../skills/interactive-3d/SKILL.md) (web integration) |
+| Encoded film, launch video, narrated demo, or loop export | [motion-film](../skills/motion-film/SKILL.md) or explicit [produce-film](../skills/produce-film/SKILL.md) | [music-production](../skills/music-production/SKILL.md), [sound-design](../skills/sound-design/SKILL.md), [video-color-grade](../skills/video-color-grade/SKILL.md), [text-overlay](../skills/text-overlay/SKILL.md), [repurpose-long-video](../skills/repurpose-long-video/SKILL.md), [thumbnail-production](../skills/thumbnail-production/SKILL.md) |
+| Visual refinement loop against a locked target image | [match-visual-target](../skills/match-visual-target/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md), [interactive-3d](../skills/interactive-3d/SKILL.md), [thumbnail-production](../skills/thumbnail-production/SKILL.md) |
+| Background music bed, lo-fi/reggae track, or loop library lookup | [music-production](../skills/music-production/SKILL.md) | [sound-design](../skills/sound-design/SKILL.md), [motion-film](../skills/motion-film/SKILL.md) |
+| UI earcons, 3D audio cues, or standalone SFX kit | [sound-design](../skills/sound-design/SKILL.md) | [animate](../skills/animate/SKILL.md), [interactive-3d](../skills/interactive-3d/SKILL.md), [motion-film](../skills/motion-film/SKILL.md) |
 
 See [workflow composition and lifecycle](workflow-composition.md) for combining multi-stage workflows, the self-improving skill loop, and PR lifecycle handoffs.

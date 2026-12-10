@@ -1,6 +1,10 @@
 ---
 name: system-anatomy
-description: Create or audit a source-grounded interactive anatomy, cutaway, or isometric explainer of a system or mechanism. Use when parts, layers, and user-controlled state changes teach how it works. Not for architecture graphs (diagram-design), timeline videos (motion-film), SVG art (svg-illustration), 2.5D stories (parallax-story), or 3D renders (blender-scene).
+description: >-
+  Create or audit a source-grounded interactive anatomy, cutaway, or isometric explainer of a
+  mechanism using layered parts and state controls. Not for diagrams/SVG (diagram-design,
+  svg-illustration), real-time 3D/renders (interactive-3d, blender-scene), 2.5D stories
+  (parallax-story), or video (motion-film).
 compatibility: The optional offline slider-crank example builder needs Node.js 18+. Without Node, author the figure using the project's existing tools; the mechanism guidance does not require the bundled example or a graphics library. Optional companions (deslop, deslop-ui, ui-motion) are skipped with manual review when absent.
 ---
 

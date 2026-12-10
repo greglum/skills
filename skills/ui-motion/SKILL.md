@@ -1,10 +1,10 @@
 ---
 name: ui-motion
 description: >-
-  Diagnose or fix existing app motion: loading continuity, overlays, gestures, studio tuning,
-  or frame stutter, with rendered checks. Preserve tokens and state. New motion:
-  find-animation-opportunities then animate; diff audit: review-animations; layout fit:
-  fit-surface; redesign: web-app-design; 2.5D stories: parallax-story; video: motion-film.
+  Diagnose or fix app motion (loading continuity, overlays, gestures, studio tuning, frame
+  stutter) with rendered checks while preserving tokens and state. Not for new motion/audits
+  (find-animation-opportunities, animate, review-animations), UI layout (fit-surface,
+  web-app-design), 3D/parallax (interactive-3d, parallax-story), or video.
 compatibility: >-
   Requires source access and project gates. Rendered checks and frame tracing optionally use a
   running web app, browser automation, axe-core or the repo UI test rig, a visual animation

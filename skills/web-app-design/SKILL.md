@@ -1,10 +1,10 @@
 ---
 name: web-app-design
 description: >-
-  Design, build, redesign, or audit a web app from references, or derive/apply a surface DESIGN.md.
-  Audits edit nothing. Not for reusable palettes/fonts (design-system-craft), generative UI
-  (bounded-generative-ui), AI-slop (deslop-ui), width fit (fit-surface), diagrams/cutaways
-  (diagram-design, system-anatomy), or motion (ui-motion, animate).
+  Design, build, redesign, or audit a web app UI from references or a DESIGN.md. Audits edit
+  nothing. Not for token/generative UI (design-system-craft, bounded-generative-ui), audits
+  (deslop-ui, fit-surface), interactive 3D (interactive-3d), visual loops (match-visual-target),
+  diagrams (diagram-design, system-anatomy), or motion (animate, ui-motion).
 compatibility: Reference search, draft briefs, variant-board HTML, verify_visual_evidence.py, and check_pixel_contrast.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 
@@ -87,7 +87,9 @@ reference choices the implementation will carry forward.
 ## 4. Build a working slice, then carry the language through
 
 For deformable objects, tearing, foil, embossing, or other tactile 3D interactions, read
-[tactile 3D surfaces](references/tactile-3d.md) before choosing topology or shader mechanics.
+[tactile 3D surfaces](references/tactile-3d.md) before choosing topology or shader mechanics; route
+general real-time Three.js, WebGL, WebGPU, and hybrid macOS `WKWebView` 3D scenes to
+`interactive-3d`.
 For multi-plane 2.5D scroll storytelling sites, read [layered parallax storytelling](references/layered-parallax.md)
 before generating or compositing scene plates. Use installed `parallax-story` for the full
 build workflow, RGBA preparation, and automated chapter captures.
@@ -133,7 +135,8 @@ WCAG sign-off requires `--strict-min` passing over the whole box or checking eve
 only as first-pass screening, and verify outermost 1px edge contact plus `alpha == 255` opaque wipe
 bands with `python3 -B -I <skill-dir>/scripts/check_pixel_contrast.py`.
 Use installed `web-design-guidelines` for source review, `deslop-ui` for generic UI tells,
-`ui-motion` for interaction motion review, or `fit-surface` for a broad width and data-state
+`ui-motion` for interaction motion review, `match-visual-target` for multi-iteration refinement
+against a locked target image, or `fit-surface` for a broad width and data-state
 pass when available; otherwise verify directly. In implementation mode, fix the largest
 confirmed hierarchy, geometry, or interaction mismatch, then recheck the affected conditions.
 Run required source/build gates and the closest meaningful existing tests. If source or build

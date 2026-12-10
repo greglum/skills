@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import os
 
 try:
     import bmesh
@@ -46,7 +48,31 @@ GATE = {
     "material_slots": ("warn", "warn", None, "warn"),
     "tri_budget": (None, None, None, "error"),
     "origin": ("warn", None, None, "warn"),
+    "data_map_srgb": ("error", "error", None, "error"),
+    "basecolor_noncolor": ("warn", "warn", None, "warn"),
+    "missing_texture": ("error", "error", None, "error"),
+    "skin_unweighted": ("error", None, None, "error"),
+    "skin_over4": ("warn", None, None, "error"),
+    "uv_oob": ("warn", None, None, "error"),
+    "uv_zero_area": ("warn", None, None, "warn"),
+    "uv_overlap": ("warn", None, None, "warn"),
 }
+
+DATA_MAP_INPUTS = {
+    "Roughness",
+    "Metallic",
+    "Normal",
+    "Alpha",
+    "Specular IOR Level",
+    "Coat Weight",
+    "Coat Roughness",
+    "Transmission Weight",
+    "Subsurface Weight",
+    "Anisotropic",
+    "Sheen Weight",
+    "IOR",
+}
+DATA_NODE_TYPES = {"NORMAL_MAP", "BUMP", "DISPLACEMENT", "VECTOR_DISPLACEMENT"}
 
 
 def plural(count: int, noun: str) -> str:
@@ -418,3 +444,136 @@ def samples_image(tree, seen=None) -> bool:
         nd.type == "TEX_IMAGE" or (nd.type == "GROUP" and samples_image(nd.node_tree, seen))
         for nd in tree.nodes
     )
+
+
+def _socket_targets(sock, depth: int = 4) -> set[tuple[str, str]]:
+    out: set[tuple[str, str]] = set()
+    for link in sock.links:
+        node = link.to_node
+        out.add((node.type, link.to_socket.name))
+        if depth > 0 and node.type not in DATA_NODE_TYPES and node.type != "BSDF_PRINCIPLED":
+            for output in node.outputs:
+                out |= _socket_targets(output, depth - 1)
+    return out
+
+
+def _iter_tex_images(tree, seen=None):
+    seen = seen if seen is not None else set()
+    if tree is None or tree.as_pointer() in seen:
+        return
+    seen.add(tree.as_pointer())
+    for node in tree.nodes:
+        if node.type == "TEX_IMAGE":
+            yield node
+        elif node.type == "GROUP" and node.node_tree:
+            yield from _iter_tex_images(node.node_tree, seen)
+
+
+def material_texture_issues(obj, mats) -> list[tuple[str, list[str], str]]:
+    """Inspect active material image textures for missing files and color-space mismatches."""
+    issues: list[tuple[str, list[str], str]] = []
+    name = obj.name
+    seen_mats = set()
+    for mat in mats:
+        if mat is None or mat.as_pointer() in seen_mats or not mat.node_tree:
+            continue
+        seen_mats.add(mat.as_pointer())
+        for node in _iter_tex_images(mat.node_tree):
+            img = node.image
+            if img is None:
+                continue
+            if img.source == "FILE" and not img.packed_file and img.filepath:
+                resolved = Path(bpy.path.abspath(img.filepath))
+                if not resolved.exists():
+                    issues.append(("missing_texture", [name], f"{name}: material {mat.name} missing texture file {img.filepath!r}"))
+            targets = _socket_targets(node.outputs["Color"]) if "Color" in node.outputs else set()
+            data_uses = sorted(
+                {sock for ntype, sock in targets if ntype == "BSDF_PRINCIPLED" and sock in DATA_MAP_INPUTS}
+                | {ntype.lower() for ntype, _ in targets if ntype in DATA_NODE_TYPES}
+            )
+            cs_settings = getattr(img, "colorspace_settings", None)
+            is_data = bool(getattr(cs_settings, "is_data", False)) or getattr(cs_settings, "name", "") in {"Non-Color", "Raw", "Linear"}
+            if data_uses and not is_data:
+                issues.append(("data_map_srgb", [name], f"{name}: {mat.name} image {img.name} feeds {data_uses} but uses {getattr(cs_settings, 'name', 'sRGB')} instead of Non-Color"))
+            if is_data and ("BSDF_PRINCIPLED", "Base Color") in targets:
+                issues.append(("basecolor_noncolor", [name], f"{name}: {mat.name} image {img.name} is Non-Color while driving Base Color"))
+    return issues
+
+
+def skin_weight_issues(obj) -> list[tuple[str, list[str], str]]:
+    """Check armature-deformed mesh vertices for unweighted vertices or >4 bone weights."""
+    arm_mod = next((m for m in obj.modifiers if m.type == "ARMATURE" and m.object and m.object.data), None)
+    if arm_mod is None or not obj.vertex_groups:
+        return []
+    deform_names = {b.name for b in arm_mod.object.data.bones if b.use_deform}
+    group_ids = {g.index for g in obj.vertex_groups if g.name in deform_names}
+    unweighted = 0
+    over4 = 0
+    for vert in obj.data.vertices:
+        weights = [g for g in vert.groups if g.group in group_ids and g.weight > 1e-4]
+        if not weights:
+            unweighted += 1
+        elif len(weights) > 4:
+            over4 += 1
+    issues: list[tuple[str, list[str], str]] = []
+    if unweighted:
+        issues.append(("skin_unweighted", [obj.name], f"{obj.name}: {plural(unweighted, 'vertex')} with zero deform weights"))
+    if over4:
+        issues.append(("skin_over4", [obj.name], f"{obj.name}: {plural(over4, 'vertex')} with more than 4 bone influences"))
+    return issues
+
+
+def uv_quality_issues(obj_name: str, bm) -> list[tuple[str, list[str], str]]:
+    """Check active UV map for out-of-bounds loops, zero-area UV faces, and coarse UV island overlap."""
+    uv_layer = bm.loops.layers.uv.active
+    if uv_layer is None or not bm.faces:
+        return []
+    oob_loops = 0
+    total_loops = 0
+    zero_area = 0
+    grid_n = 128
+    owner = np.full((grid_n, grid_n), -1, dtype=np.int64) if np is not None else None
+    overlap = np.zeros((grid_n, grid_n), dtype=bool) if np is not None else None
+    step = max(1, len(bm.faces) // 30000)
+    for face in list(bm.faces)[::step]:
+        pts = [loop[uv_layer].uv for loop in face.loops]
+        for p in pts:
+            total_loops += 1
+            if p.x < -1e-4 or p.y < -1e-4 or p.x > 1.0001 or p.y > 1.0001:
+                oob_loops += 1
+        area2 = sum(pts[i].x * pts[(i + 1) % len(pts)].y - pts[(i + 1) % len(pts)].x * pts[i].y for i in range(len(pts)))
+        if abs(area2) < 1e-12:
+            zero_area += 1
+            continue
+        if owner is not None:
+            xs = [p.x for p in pts]
+            ys = [p.y for p in pts]
+            x0, x1 = max(0, int(min(xs) * grid_n)), min(grid_n, int(max(xs) * grid_n) + 1)
+            y0, y1 = max(0, int(min(ys) * grid_n)), min(grid_n, int(max(ys) * grid_n) + 1)
+            if x0 >= x1 or y0 >= y1:
+                continue
+            cx, cy = np.meshgrid((np.arange(x0, x1) + 0.5) / grid_n, (np.arange(y0, y1) + 0.5) / grid_n, indexing="ij")
+            inside = np.zeros(cx.shape, dtype=bool)
+            for idx in range(1, len(pts) - 1):
+                tri = (pts[0], pts[idx], pts[idx + 1])
+                edges = [
+                    (tri[(k + 1) % 3].x - tri[k].x) * (cy - tri[k].y) - (tri[(k + 1) % 3].y - tri[k].y) * (cx - tri[k].x)
+                    for k in range(3)
+                ]
+                inside |= ((edges[0] >= 0) & (edges[1] >= 0) & (edges[2] >= 0)) | ((edges[0] <= 0) & (edges[1] <= 0) & (edges[2] <= 0))
+            win = owner[x0:x1, y0:y1]
+            overlap[x0:x1, y0:y1] |= inside & (win >= 0) & (win != face.index)
+            win[inside & (win < 0)] = face.index
+    issues: list[tuple[str, list[str], str]] = []
+    if oob_loops:
+        pct = 100.0 * oob_loops / max(total_loops, 1)
+        issues.append(("uv_oob", [obj_name], f"{obj_name}: {pct:.1f}% of UV loops lie outside [0, 1]"))
+    if zero_area:
+        issues.append(("uv_zero_area", [obj_name], f"{obj_name}: {plural(zero_area, 'zero-area UV face')}"))
+    if owner is not None:
+        used = int((owner >= 0).sum())
+        if used > 0:
+            ov_pct = 100.0 * int(overlap.sum()) / used
+            if ov_pct > 5.0:
+                issues.append(("uv_overlap", [obj_name], f"{obj_name}: ~{ov_pct:.1f}% UV island overlap"))
+    return issues

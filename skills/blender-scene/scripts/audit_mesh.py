@@ -199,8 +199,12 @@ def deliverable(
                 findings.append(("no_uv", [name], f"{name}: no UV map, and a material samples an image texture"))
             else:
                 findings.append(("no_uv_flat", [name], f"{name}: no UV map (textures and lightmaps need one)"))
+        else:
+            findings.extend(mc.uv_quality_issues(name, bm))
         if not mats or None in mats:
             findings.append(("material_slots", [name], f"{name}: no material or an empty material slot"))
+        findings.extend(mc.material_texture_issues(obj, mats))
+        findings.extend(mc.skin_weight_issues(obj))
         lo = Vector([min(c[k] for c in box[name]) for k in range(3)])
         hi = Vector([max(c[k] for c in box[name]) for k in range(3)])
         pad = (hi - lo).length * 0.05

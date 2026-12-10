@@ -114,10 +114,14 @@
       "design-system-craft",
       "find-animation-opportunities",
       "fit-surface",
+      "interactive-3d",
+      "match-visual-target",
+      "music-production",
       "parallax-story",
       "polish-animations",
       "prototype",
       "review-animations",
+      "sound-design",
       "svg-illustration",
       "text-overlay",
       "ui-motion",
@@ -129,10 +133,13 @@
       "creative-direction",
       "deslop",
       "distribution-draft",
+      "match-visual-target",
       "motion-film",
+      "music-production",
       "produce-film",
       "repurpose-long-video",
       "social-research",
+      "sound-design",
       "svg-illustration",
       "text-overlay",
       "thumbnail-production",
@@ -254,6 +261,10 @@
       "jedi-council",
       "loop-engineering"
     ],
+    "interactive-3d": [
+      "match-visual-target",
+      "web-app-design"
+    ],
     "loop-engineering": [
       "agent-evals"
     ],
@@ -285,9 +296,14 @@
       "ui-motion"
     ],
     "produce-film": [
+      "creative-direction",
       "blender-scene",
       "svg-illustration",
+      "music-production",
+      "sound-design",
       "motion-film",
+      "video-color-grade",
+      "text-overlay",
       "repurpose-long-video",
       "thumbnail-production"
     ],

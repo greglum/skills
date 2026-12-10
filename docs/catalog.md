@@ -62,6 +62,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
 | [`improvement-waves`](../skills/improvement-waves/SKILL.md) | Run vendor-agnostic, advisor-led continuous improvement waves with parallel swarms, blind review, and Jedi Council decisions until consecutive clean waves. | By name |
+| [`interactive-3d`](../skills/interactive-3d/SKILL.md) | Build, optimize, or verify real-time Three.js, React Three Fiber, WebGL/WebGPU scenes, and hybrid macOS WKWebView shells. | Automatic |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`jedi-council`](../skills/jedi-council/SKILL.md) | Convene a multi-model frontier council to settle reversible decisions under standing approval and implement directly. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts, verify intent, revise in isolation, and land PRs. | By name |
@@ -71,9 +72,11 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`local-offload`](../skills/local-offload/SKILL.md) | Offload logs, multi-file reads, diffs, PR dumps, and UI captures to disk-first local model MCP tools cleanly. | Automatic |
 | [`loop-engineering`](../skills/loop-engineering/SKILL.md) | Run bounded improve, review, and verify iterations against fixed acceptance conditions. | Automatic |
 | [`map-data-source`](../skills/map-data-source/SKILL.md) | Survey unfamiliar files or a SQLite database, prove grain and keys, score joins, and write an evidence-backed data dictionary. | Automatic |
+| [`match-visual-target`](../skills/match-visual-target/SKILL.md) | Iteratively converge UI, 3D scenes, or keyframes toward a locked target image via blind dual judges and plateau rules. | Automatic |
 | [`migrate-to-rust`](../skills/migrate-to-rust/SKILL.md) | Port legacy code to safe Rust with A/B parity, PGO benchmarks, and ledgers. | Automatic |
 | [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch PR events and independently assess CI, reviews, and readiness. | Automatic |
 | [`motion-film`](../skills/motion-film/SKILL.md) | Create and check films, with rendered, audio, export, and editable-handoff proof. | Automatic |
+| [`music-production`](../skills/music-production/SKILL.md) | Search, compose, loop, and verify background music and stems using UCS/FLAC cards (`qmd`, `ffmpeg`, local synths/AI). | Automatic |
 | [`observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Instrument services with structured logs, bounded RED/USE metrics, traces, alerts, and runbooks. | Automatic |
 | [`onboard-data`](../skills/onboard-data/SKILL.md) | Sequence domain learning and data mapping for a new project, then merge their open questions. | By name |
 | [`orchestrate-agents`](../skills/orchestrate-agents/SKILL.md) | Assign cross-provider workers, independent reviewers and an advisor with clear ownership and checkable evidence. | Automatic |
@@ -108,6 +111,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports comment-only audit or cleanup scopes. | Automatic |
 | [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources or research the catalog and apply supported improvements. | By name |
 | [`social-research`](../skills/social-research/SKILL.md) | Research public posts and comments for outliers and source-backed audience questions. | Automatic |
+| [`sound-design`](../skills/sound-design/SKILL.md) | Synthesize, curate, and audit UI earcons, 3D audio cues, and cleared SFX kits (`WAV`, `ebur128`, waveform/spectrogram QA). | Automatic |
 | [`state-machine-audit`](../skills/state-machine-audit/SKILL.md) | Trace implicit state, check risky transitions, and draw a source-backed statechart. | Automatic |
 | [`svg-illustration`](../skills/svg-illustration/SKILL.md) | Create, animate, or audit hand-crafted SVG spot illustrations and living line-art components with static SVG linting. | Automatic |
 | [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create or audit an interactive anatomy, cutaway, or spatial explanation grounded in source. | Automatic |

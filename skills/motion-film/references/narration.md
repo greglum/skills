@@ -70,7 +70,9 @@ script is locked after the claim check.
      alignment used spoken form. Fall back to checked phrase-level cues (with word highlights
      disabled) when word timing cannot resolve.
    - Land each on-screen beat by looking up the exact spoken word rather than spacing beats
-     evenly, so re-voicing fails loudly instead of drifting from speech.
+     evenly, so re-voicing fails loudly instead of drifting from speech. When re-voicing shifts
+     word timing over an unchanged picture lock, run `scripts/retime_words.py` to generate a
+     monotone `timemap` from scratch-to-final word JSON timestamps and catch long unmatched spans.
    - Keep paid takes outside the worktree, listen to every re-voiced line, preserve the
      source manifest identity, and verify track-to-scene time conversion. Missing or
      mismatched required narration blocks narrated acceptance.
@@ -80,9 +82,12 @@ script is locked after the claim check.
 3. **Loudness, mix, sound effects, and music.**
    - Follow the owner's loudness, mastering, and disclosure rules (or record the destination's
      target; web/streaming commonly normalize near -14 to -16 LUFS integrated, <= -1 dBTP).
-   - Measure the final mix (such as two-pass EBU R128), then re-measure the encoded
-     deliverable because lossy encoders (AAC) can raise true peak by several dB; leave
-     headroom or re-limit and re-measure.
+   - Measure the final mix (two-pass EBU R128), then re-measure the encoded deliverable with
+     `scripts/check_motion.py --check-audio-peak --fail-on-silent` (plus optional `--min-lufs`,
+     `--max-lufs`, `--max-lra`, and `--check-silence` outside declared `--allow-hold` windows)
+     because lossy encoders (AAC) can raise true peak by several dB; leave headroom or re-limit.
+     For authoring custom SFX cues or inspecting standalone WAV stems, use the `sound-design` skill.
+     For searching, generating, or loop-exporting background music beds, use `music-production`.
    - Installations, hosted/paid fallbacks, and provider spend require authority for that
      target and scope.
    - Duck music ~9 to 12 dB under speech and confirm in the final-mix transcript. Give every
