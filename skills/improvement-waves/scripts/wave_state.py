@@ -24,13 +24,13 @@ if sys.version_info < (3, 10):
 MAX_JSON_BYTES = 1024 * 1024
 ALLOWED_AXES = ("cleanup", "simplification", "optimization", "enhancement")
 ALLOWED_DOOR_TYPES = ("tier0", "tier1", "tier2_authorized")
+DELEGATION_MODES = ("delegated", "sequential")
+ADVISOR_TIERS_DELEGATED = ("flagship", "apex")
+ADVISOR_TIERS_SEQUENTIAL = ("flagship", "apex", "host-sequential")
+ALLOWED_ADVISOR_EFFORTS = ("medium", "high", "xhigh")
 VALID_VERDICTS = (
-    "CONTINUE",
-    "CONVERGED",
-    "CONVERGED_WITH_PENDING_DECISIONS",
-    "STALLED",
-    "BUDGET_REACHED",
-    "BLOCKED",
+    "CONTINUE", "CONVERGED", "CONVERGED_WITH_PENDING_DECISIONS",
+    "CONVERGED_SEQUENTIAL_UNVERIFIED", "STALLED", "BUDGET_REACHED", "BLOCKED",
 )
 _OPEN_FLAGS = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
 
@@ -46,6 +46,10 @@ def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, Any]:
             raise ValueError(f"duplicate JSON key: {key!r}")
         out[key] = val
     return out
+
+
+def _reject_json_constant(token: str) -> Any:
+    raise ValueError(f"nonstandard JSON constant not allowed: {token}")
 
 
 def _ensure_regular_destination(path: Path) -> None:
@@ -85,19 +89,21 @@ def _read_json_file(path: Path) -> Any:
     if len(raw) > MAX_JSON_BYTES:
         raise ValueError(f"JSON file exceeds {MAX_JSON_BYTES} bytes: {path}")
     try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_constant=_reject_json_constant)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"invalid JSON in {path}: {exc}") from exc
 
 
 def _atomic_write_json(path: Path, data: dict[str, Any]) -> None:
     _ensure_regular_destination(path)
+    raw = (json.dumps(data, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    if len(raw) > MAX_JSON_BYTES:
+        raise ValueError(f"serialized state exceeds {MAX_JSON_BYTES} bytes limit")
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, indent=2) + "\n"
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(text)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(raw)
         os.replace(tmp_name, path)
     finally:
         if os.path.lexists(tmp_name):
@@ -157,30 +163,28 @@ def _validate_state(data: Any) -> dict[str, Any]:
         raise ValueError("state must be a JSON object with schema_version == 1")
     for key in ("scope", "base_rev"):
         _require_non_empty_str(data.get(key), f"state.{key}")
-    verdict = _require_non_empty_str(data.get("verdict"), "state.verdict")
-    if verdict not in VALID_VERDICTS:
-        raise ValueError(f"state.verdict {verdict!r} must be one of {VALID_VERDICTS}")
+    if _require_non_empty_str(data.get("delegation_mode"), "state.delegation_mode") not in DELEGATION_MODES:
+        raise ValueError(f"state.delegation_mode must be one of {DELEGATION_MODES}")
+    if _require_non_empty_str(data.get("verdict"), "state.verdict") not in VALID_VERDICTS:
+        raise ValueError(f"state.verdict must be one of {VALID_VERDICTS}")
     _require_int(data.get("required_clean_waves"), "state.required_clean_waves", minimum=1)
     if data.get("max_waves") is not None:
         _require_int(data.get("max_waves"), "state.max_waves", minimum=1)
     axes = data.get("axes")
     if not isinstance(axes, list) or not axes or not all(isinstance(a, str) and a in ALLOWED_AXES for a in axes):
         raise ValueError("state.axes must be a non-empty list of valid axes")
-    _require_int(data.get("clean_streak"), "state.clean_streak", minimum=0)
-    _require_int(data.get("stall_streak"), "state.stall_streak", minimum=0)
-
+    for k in ("clean_streak", "stall_streak"):
+        _require_int(data.get(k), f"state.{k}", minimum=0)
     lenses = data.get("clean_streak_lenses")
     if not isinstance(lenses, list) or not all(isinstance(x, str) and x.strip() for x in lenses):
         raise ValueError("state.clean_streak_lenses must be a list of non-empty strings")
-    last_lens = data.get("last_clean_lens")
-    if last_lens is not None and (not isinstance(last_lens, str) or not last_lens.strip()):
-        raise ValueError("state.last_clean_lens must be null or a non-empty string")
+    if data.get("last_clean_lens") is not None:
+        _require_non_empty_str(data.get("last_clean_lens"), "state.last_clean_lens")
     rejected = data.get("rejected_ids")
     if not isinstance(rejected, dict) or not all(
         isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip() for k, v in rejected.items()
     ):
         raise ValueError("state.rejected_ids must map non-empty IDs to non-empty reasons")
-
     _validate_str_records(data.get("implemented_items"), "state.implemented_items", ("id", "axis", "summary", "door_type"), check_wave=True)
     _validate_str_records(data.get("pending_tier2"), "state.pending_tier2", ("id", "summary"), check_wave=True)
     waves = data.get("waves")
@@ -192,9 +196,9 @@ def _validate_state(data: Any) -> dict[str, Any]:
         _require_int(w.get("wave"), f"state.waves[{idx}].wave", minimum=1)
         for k in ("base_rev", "end_rev", "audit_lens", "verdict_after"):
             _require_non_empty_str(w.get(k), f"state.waves[{idx}].{k}")
-        for bk in ("is_clean", "gates_passed", "blind_review_passed"):
+        for bk in ("is_clean", "advisor_attests_clean", "gates_passed", "blind_review_passed", "self_review_disclosed"):
             _require_bool(w.get(bk), f"state.waves[{idx}].{bk}")
-        for lk in ("items_implemented", "items_reverted"):
+        for lk in ("items_implemented", "items_reverted", "open_material_items"):
             if not isinstance(w.get(lk), list):
                 raise ValueError(f"state.waves[{idx}].{lk} must be a list")
     return data
@@ -233,6 +237,23 @@ def _validate_implemented_items(raw_impl: Any, state: dict[str, Any]) -> list[di
     return norm_impl
 
 
+def _validate_advisor(advisor: Any, delegation_mode: str) -> dict[str, Any]:
+    if not isinstance(advisor, dict):
+        raise ValueError("advisor must be an object")
+    tier = _require_non_empty_str(advisor.get("capability_tier"), "advisor.capability_tier").lower()
+    allowed_tiers = ADVISOR_TIERS_DELEGATED if delegation_mode == "delegated" else ADVISOR_TIERS_SEQUENTIAL
+    if tier not in allowed_tiers:
+        raise ValueError(f"advisor.capability_tier {tier!r} must be one of {allowed_tiers} in {delegation_mode} mode")
+    effort = _require_non_empty_str(advisor.get("effort"), "advisor.effort").lower()
+    if effort not in ALLOWED_ADVISOR_EFFORTS:
+        raise ValueError(f"advisor.effort {effort!r} must be one of {ALLOWED_ADVISOR_EFFORTS}")
+    norm: dict[str, Any] = {"fresh": _require_bool(advisor.get("fresh"), "advisor.fresh"), "capability_tier": tier, "effort": effort}
+    for opt_key in ("requested_model", "executed_model"):
+        if opt_key in advisor and advisor[opt_key] is not None:
+            norm[opt_key] = _require_non_empty_str(advisor[opt_key], f"advisor.{opt_key}")
+    return norm
+
+
 def _validate_wave_payload(payload: Any, state: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("wave input must be a JSON object")
@@ -246,37 +267,29 @@ def _validate_wave_payload(payload: Any, state: dict[str, Any]) -> dict[str, Any
         raise ValueError(f"wave {wave_num} base_rev {base_rev!r} must match prior revision {expected_base!r}")
     end_rev = _require_non_empty_str(payload.get("end_rev"), "end_rev")
     audit_lens = _require_non_empty_str(payload.get("audit_lens"), "audit_lens").lower()
+    norm_advisor = _validate_advisor(payload.get("advisor"), state["delegation_mode"])
 
-    advisor = payload.get("advisor")
-    if not isinstance(advisor, dict):
-        raise ValueError("advisor must be an object")
-    norm_advisor: dict[str, Any] = {
-        "fresh": _require_bool(advisor.get("fresh"), "advisor.fresh"),
-        "capability_tier": _require_non_empty_str(advisor.get("capability_tier"), "advisor.capability_tier"),
-        "effort": _require_non_empty_str(advisor.get("effort"), "advisor.effort"),
-    }
-    for opt_key in ("requested_model", "executed_model"):
-        if opt_key in advisor and advisor[opt_key] is not None:
-            norm_advisor[opt_key] = _require_non_empty_str(advisor[opt_key], f"advisor.{opt_key}")
-
+    attests_clean = _require_bool(payload.get("advisor_attests_clean"), "advisor_attests_clean")
     gates_passed = _require_bool(payload.get("gates_passed"), "gates_passed")
     blind_review_passed = _require_bool(payload.get("blind_review_passed"), "blind_review_passed")
-    norm_impl = _validate_implemented_items(payload.get("items_implemented"), state)
+    self_review_disclosed = _require_bool(payload["self_review_disclosed"], "self_review_disclosed") if "self_review_disclosed" in payload else False
 
+    norm_impl = _validate_implemented_items(payload.get("items_implemented"), state)
     raw_reverted = payload.get("items_reverted")
     if not isinstance(raw_reverted, list):
         raise ValueError("items_reverted must be a list")
-    norm_reverted: list[str] = []
-    for idx, item in enumerate(raw_reverted):
-        if isinstance(item, str):
-            norm_reverted.append(_require_non_empty_str(item, f"items_reverted[{idx}]"))
-        elif isinstance(item, dict):
-            norm_reverted.append(_require_non_empty_str(item.get("id"), f"items_reverted[{idx}].id"))
-        else:
-            raise ValueError(f"items_reverted[{idx}] must be a string or object with id")
-
+    norm_reverted = [
+        _require_non_empty_str(item if isinstance(item, str) else item.get("id") if isinstance(item, dict) else None, f"items_reverted[{idx}]")
+        for idx, item in enumerate(raw_reverted)
+    ]
+    norm_open = _validate_str_records(payload.get("open_material_items", []), "open_material_items", ("id", "summary"))
     norm_rejected = _validate_str_records(payload.get("items_rejected"), "items_rejected", ("id", "reason"))
     norm_tier2 = _validate_str_records(payload.get("pending_tier2"), "pending_tier2", ("id", "summary"))
+
+    overlap = {i["id"] for i in norm_impl} & {i["id"] for i in norm_tier2}
+    if overlap:
+        raise ValueError(f"same wave cannot list item(s) in both items_implemented and pending_tier2: {sorted(overlap)}")
+
     council_runs = payload.get("council_runs", [])
     if not isinstance(council_runs, list):
         raise ValueError("council_runs must be a list")
@@ -284,12 +297,14 @@ def _validate_wave_payload(payload: Any, state: dict[str, Any]) -> dict[str, Any
     if raw_blocker is not None and not isinstance(raw_blocker, str):
         raise ValueError("hard_blocker must be a string or null")
     hard_blocker = raw_blocker.strip() or None if isinstance(raw_blocker, str) else None
+    if attests_clean and (norm_impl or norm_reverted or norm_open or hard_blocker is not None):
+        raise ValueError("advisor_attests_clean == true contradicts non-empty implemented, reverted, open_material_items, or hard_blocker")
 
     return {
-        "wave": wave_num, "base_rev": base_rev, "end_rev": end_rev, "audit_lens": audit_lens,
-        "advisor": norm_advisor, "gates_passed": gates_passed, "blind_review_passed": blind_review_passed,
-        "items_implemented": norm_impl, "items_reverted": norm_reverted,
-        "items_rejected": norm_rejected, "pending_tier2": norm_tier2,
+        "wave": wave_num, "base_rev": base_rev, "end_rev": end_rev, "audit_lens": audit_lens, "advisor": norm_advisor,
+        "advisor_attests_clean": attests_clean, "gates_passed": gates_passed, "blind_review_passed": blind_review_passed,
+        "self_review_disclosed": self_review_disclosed, "items_implemented": norm_impl, "items_reverted": norm_reverted,
+        "open_material_items": norm_open, "items_rejected": norm_rejected, "pending_tier2": norm_tier2,
         "council_runs": council_runs, "hard_blocker": hard_blocker,
     }
 
@@ -300,25 +315,21 @@ def _cmd_init(args: argparse.Namespace) -> int:
     scope = _require_non_empty_str(args.scope, "--scope")
     base_rev = _require_non_empty_str(args.base_rev, "--base-rev")
     axes = _parse_axes(args.axes)
-
     state_path = Path(args.state)
     _ensure_regular_destination(state_path)
     if os.path.lexists(state_path) and not args.force:
         raise ValueError(f"{state_path} already exists; pass --force to overwrite")
 
-    state: dict[str, Any] = {
-        "schema_version": 1,
-        "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "scope": scope, "base_rev": base_rev, "required_clean_waves": req_clean, "max_waves": max_waves,
-        "axes": axes, "clean_streak": 0, "clean_streak_lenses": [], "last_clean_lens": None,
+    state = {
+        "schema_version": 1, "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "scope": scope, "base_rev": base_rev, "delegation_mode": args.delegation_mode,
+        "required_clean_waves": req_clean, "max_waves": max_waves, "axes": axes,
+        "clean_streak": 0, "clean_streak_lenses": [], "last_clean_lens": None,
         "stall_streak": 0, "verdict": "CONTINUE", "waves": [], "implemented_items": [],
         "rejected_ids": {}, "pending_tier2": [],
     }
     _atomic_write_json(state_path, state)
-    print(json.dumps({
-        "ok": True, "state": str(state_path), "verdict": state["verdict"],
-        "required_clean_waves": req_clean, "max_waves": max_waves, "axes": axes,
-    }))
+    print(json.dumps({"ok": True, "state": str(state_path), "verdict": state["verdict"], "delegation_mode": args.delegation_mode, "required_clean_waves": req_clean, "max_waves": max_waves, "axes": axes}))
     return 0
 
 
@@ -328,45 +339,59 @@ def _cmd_record(args: argparse.Namespace) -> int:
     if state["verdict"] != "CONTINUE":
         raise ValueError(f"wave ledger already reached terminal verdict {state['verdict']!r}; cannot record more waves")
     wave_data = _validate_wave_payload(_read_json_file(Path(args.input)), state)
-    is_clean = not wave_data["items_implemented"] and not wave_data["items_reverted"] and wave_data["hard_blocker"] is None
+    mode, blocker = state["delegation_mode"], wave_data["hard_blocker"]
+
+    if mode == "delegated" and blocker is None and not wave_data["advisor"]["fresh"]:
+        raise ValueError("delegated wave requires advisor.fresh == true (or record hard_blocker)")
+
+    is_clean = (
+        wave_data["advisor_attests_clean"] and not wave_data["items_implemented"]
+        and not wave_data["items_reverted"] and not wave_data["open_material_items"] and blocker is None
+    )
 
     if is_clean:
         if wave_data["base_rev"] != wave_data["end_rev"]:
-            raise ValueError(
-                f"clean wave requires unchanged revision (base_rev {wave_data['base_rev']!r} != end_rev {wave_data['end_rev']!r})"
-            )
-        if not wave_data["advisor"]["fresh"] or not wave_data["gates_passed"]:
-            raise ValueError("clean wave requires advisor.fresh == true and gates_passed == true")
+            raise ValueError(f"clean wave requires unchanged revision (base_rev {wave_data['base_rev']!r} != end_rev {wave_data['end_rev']!r})")
+        if not wave_data["gates_passed"]:
+            raise ValueError("clean wave requires gates_passed == true")
         if wave_data["audit_lens"] in state["clean_streak_lenses"]:
-            raise ValueError(
-                f"clean wave must rotate audit_lens across active streak (repeated {wave_data['audit_lens']!r})"
-            )
+            raise ValueError(f"clean wave must rotate audit_lens across active streak (repeated {wave_data['audit_lens']!r})")
         clean_streak_lenses = [*state["clean_streak_lenses"], wave_data["audit_lens"]]
         clean_streak, last_clean_lens, stall_streak = len(clean_streak_lenses), clean_streak_lenses[-1], 0
     else:
-        if wave_data["items_implemented"] and (not wave_data["gates_passed"] or not wave_data["blind_review_passed"]):
-            raise ValueError("wave with implemented items requires gates_passed == true and blind_review_passed == true")
+        if wave_data["items_implemented"]:
+            if not wave_data["gates_passed"]:
+                raise ValueError("wave with implemented items requires gates_passed == true")
+            if mode == "delegated" and not wave_data["blind_review_passed"]:
+                raise ValueError("delegated wave with implemented items requires blind_review_passed == true")
+            if mode == "sequential" and not (wave_data["blind_review_passed"] or wave_data["self_review_disclosed"]):
+                raise ValueError("sequential wave with implemented items requires blind_review_passed or self_review_disclosed")
         clean_streak_lenses, clean_streak, last_clean_lens = [], 0, None
         stall_streak = (
             state["stall_streak"] + 1
-            if not wave_data["items_implemented"] and wave_data["items_reverted"] and wave_data["hard_blocker"] is None
+            if not wave_data["items_implemented"] and (wave_data["items_reverted"] or wave_data["open_material_items"]) and blocker is None
             else 0
         )
 
+    existing_tier2 = {entry["id"]: entry for entry in state["pending_tier2"]}
     for item in wave_data["items_implemented"]:
         state["rejected_ids"].pop(item["id"], None)
+        existing_tier2.pop(item["id"], None)
         state["implemented_items"].append({"wave": wave_data["wave"], **item})
     for item in wave_data["items_rejected"]:
         state["rejected_ids"][item["id"]] = item["reason"]
-    existing_tier2 = {entry["id"]: entry for entry in state["pending_tier2"]}
     for item in wave_data["pending_tier2"]:
         existing_tier2[item["id"]] = {"wave": wave_data["wave"], **item}
     state["pending_tier2"] = list(existing_tier2.values())
 
-    if wave_data["hard_blocker"] is not None:
+    if blocker is not None:
         verdict = "BLOCKED"
     elif clean_streak >= state["required_clean_waves"]:
-        verdict = "CONVERGED_WITH_PENDING_DECISIONS" if state["pending_tier2"] else "CONVERGED"
+        verdict = (
+            "CONVERGED_SEQUENTIAL_UNVERIFIED"
+            if mode == "sequential"
+            else ("CONVERGED_WITH_PENDING_DECISIONS" if state["pending_tier2"] else "CONVERGED")
+        )
     elif stall_streak >= 2:
         verdict = "STALLED"
     elif state["max_waves"] is not None and wave_data["wave"] >= state["max_waves"]:
@@ -374,49 +399,41 @@ def _cmd_record(args: argparse.Namespace) -> int:
     else:
         verdict = "CONTINUE"
 
-    wave_data["is_clean"] = is_clean
-    wave_data["verdict_after"] = verdict
+    wave_data["is_clean"], wave_data["verdict_after"] = is_clean, verdict
     state["waves"].append(wave_data)
-    state["clean_streak"] = clean_streak
-    state["clean_streak_lenses"] = clean_streak_lenses
-    state["last_clean_lens"] = last_clean_lens
-    state["stall_streak"] = stall_streak
-    state["verdict"] = verdict
+    state["clean_streak"], state["clean_streak_lenses"] = clean_streak, clean_streak_lenses
+    state["last_clean_lens"], state["stall_streak"], state["verdict"] = last_clean_lens, stall_streak, verdict
     _atomic_write_json(state_path, state)
-
     print(json.dumps({
-        "ok": True, "verdict": verdict, "wave": wave_data["wave"], "is_clean": is_clean,
-        "clean_streak": clean_streak, "required_clean_waves": state["required_clean_waves"],
-        "stall_streak": stall_streak, "implemented_total": len(state["implemented_items"]),
-        "pending_tier2_count": len(state["pending_tier2"]), "rejected_count": len(state["rejected_ids"]),
+        "ok": True, "verdict": verdict, "delegation_mode": mode, "wave": wave_data["wave"], "is_clean": is_clean,
+        "clean_streak": clean_streak, "required_clean_waves": state["required_clean_waves"], "stall_streak": stall_streak,
+        "implemented_total": len(state["implemented_items"]), "pending_tier2_count": len(state["pending_tier2"]),
+        "rejected_count": len(state["rejected_ids"]),
     }))
     return 0
 
 
 def _md_cell(value: Any) -> str:
-    text = " ".join(str(value).split())
-    return text.replace("|", "\\|").replace("`", "\\`")
+    return " ".join(str(value).split()).replace("|", "\\|").replace("`", "\\`")
 
 
 def _format_markdown(state: dict[str, Any]) -> str:
     lines = [
-        "# Improvement Waves Status",
-        "",
-        f"- **Verdict:** `{_md_cell(state['verdict'])}`",
+        "# Improvement Waves Status", "",
+        f"- **Verdict:** `{_md_cell(state['verdict'])}` (mode `{_md_cell(state['delegation_mode'])}`)",
         f"- **Scope:** `{_md_cell(state['scope'])}` (base `{_md_cell(state['base_rev'])}`)",
         f"- **Waves recorded:** {len(state['waves'])} (clean streak {state['clean_streak']}/{state['required_clean_waves']}, stall streak {state['stall_streak']})",
         f"- **Totals:** {len(state['implemented_items'])} implemented, {len(state['pending_tier2'])} pending Tier 2, {len(state['rejected_ids'])} rejected",
     ]
     if state["waves"]:
         lines.extend([
-            "",
-            "| Wave | Lens | Clean | Implemented | Reverted | Gates | Blind Review | Verdict |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |",
+            "", "| Wave | Lens | Clean | Impl | Rev | Open | Gates | Blind | Verdict |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ])
         for w in state["waves"]:
             lines.append(
                 f"| {w['wave']} | `{_md_cell(w['audit_lens'])}` | {w['is_clean']} | "
-                f"{len(w['items_implemented'])} | {len(w['items_reverted'])} | "
+                f"{len(w['items_implemented'])} | {len(w['items_reverted'])} | {len(w['open_material_items'])} | "
                 f"{w['gates_passed']} | {w['blind_review_passed']} | `{_md_cell(w['verdict_after'])}` |"
             )
     if state["pending_tier2"]:
@@ -431,14 +448,14 @@ def _cmd_status(args: argparse.Namespace) -> int:
     if args.format == "markdown":
         print(_format_markdown(state))
     else:
+        keys = (
+            "verdict", "delegation_mode", "scope", "base_rev", "clean_streak",
+            "required_clean_waves", "clean_streak_lenses", "last_clean_lens", "stall_streak", "waves", "pending_tier2",
+        )
         print(json.dumps({
-            "ok": True, "verdict": state["verdict"], "scope": state["scope"], "base_rev": state["base_rev"],
-            "waves_count": len(state["waves"]), "clean_streak": state["clean_streak"],
-            "required_clean_waves": state["required_clean_waves"],
-            "clean_streak_lenses": state["clean_streak_lenses"], "last_clean_lens": state["last_clean_lens"],
-            "stall_streak": state["stall_streak"], "implemented_total": len(state["implemented_items"]),
+            "ok": True, "waves_count": len(state["waves"]), "implemented_total": len(state["implemented_items"]),
             "pending_tier2_count": len(state["pending_tier2"]), "rejected_count": len(state["rejected_ids"]),
-            "waves": state["waves"], "pending_tier2": state["pending_tier2"],
+            **{k: state[k] for k in keys},
         }, indent=2))
     return 0
 
@@ -447,31 +464,27 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Track and enforce improvement-waves convergence state.")
     sub = parser.add_subparsers(dest="command", required=True)
     p_init = sub.add_parser("init", help="Initialize a new wave state file.")
-    p_init.add_argument("--state", required=True, help="Path to wave state JSON.")
     p_init.add_argument("--scope", required=True, help="Target scope label or path.")
     p_init.add_argument("--base-rev", required=True, help="Baseline revision or content digest.")
+    p_init.add_argument("--delegation-mode", choices=DELEGATION_MODES, default="delegated", help="Delegation mode.")
     p_init.add_argument("--required-clean-waves", type=int, default=2, help="Consecutive clean waves needed to converge.")
     p_init.add_argument("--max-waves", type=int, default=None, help="Optional hard cap on wave count.")
     p_init.add_argument("--axes", default=",".join(ALLOWED_AXES), help="Comma-separated allowed improvement axes.")
     p_init.add_argument("--force", action="store_true", help="Overwrite an existing state file.")
     p_rec = sub.add_parser("record", help="Validate and record one completed wave.")
-    p_rec.add_argument("--state", required=True, help="Path to wave state JSON.")
     p_rec.add_argument("--input", required=True, help="Path to wave input JSON.")
     p_stat = sub.add_parser("status", help="Inspect current wave state.")
-    p_stat.add_argument("--state", required=True, help="Path to wave state JSON.")
     p_stat.add_argument("--format", choices=("json", "markdown"), default="json", help="Output format.")
+    for sub_p in (p_init, p_rec, p_stat):
+        sub_p.add_argument("--state", required=True, help="Path to wave state JSON.")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
+    args = build_parser().parse_args(argv)
+    handlers = {"init": _cmd_init, "record": _cmd_record, "status": _cmd_status}
     try:
-        if args.command == "init":
-            return _cmd_init(args)
-        if args.command == "record":
-            return _cmd_record(args)
-        return _cmd_status(args)
+        return handlers[args.command](args)
     except (InputReadError, OSError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
         return 2

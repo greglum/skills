@@ -20,21 +20,23 @@ compatibility: >-
 # Improvement waves
 
 Invocation guard: Run this workflow only when the user explicitly names `/improvement-waves`,
-`$improvement-waves`, or `improvement-waves`. If selected implicitly, stop without running and
-ask the user to invoke it by name.
+`/<pack>:improvement-waves` (such as `/agent-meta:improvement-waves`), `$improvement-waves`,
+or `improvement-waves`. If selected implicitly, stop without running and ask the user to invoke
+it by name.
 
 Drive vendor- and model-agnostic, advisor-led continuous improvement waves across four axes
 (**cleanup**, **simplification**, **optimization**, and **new features/enhancements**), looping
 through discovery, implementation, blind review, and verification until a fresh read-only advisor
-confirms zero material opportunities across **2 consecutive clean waves** (or a configured bound
-is reached).
+attests zero remaining unresolved material opportunities across **2 consecutive clean waves**
+(or a configured bound is reached).
 
 ## Modes, authority, and hard boundaries
 
 - **Modes:** Default mode runs continuous waves until `required_clean_waves` (default `2`)
   consecutive clean waves pass. Supported modifiers: target path or subsystem scope,
   `--required-clean-waves N`, `--max-waves N`, `--axes <comma-list>`, `--worktree` (isolated
-  Git worktree), and `audit-only` / `plan-only` (run Wave 1 evaluation only and stop before edits).
+  Git worktree), `--delegation-mode sequential`, and `audit-only` / `plan-only` (run Wave 1
+  evaluation only and stop before edits).
 - **Split-door authority (aligned with `jedi-council`):**
   - **Tier 0 (trivial / unambiguous):** Execute directly without convening a council.
   - **Tier 1 (reversible local or branch work):** Architecture forks, feature or optimization
@@ -65,14 +67,21 @@ specific model vendors or versions unless the user explicitly requested them.
 | Role | Band and effort | Isolation and ownership |
 | --- | --- | --- |
 | **Coordinator (Parent)** | Active host model | Owns wave ledger, `occupied_paths`, integration, native gates, and final report. |
-| **Read-Only Advisor** | `flagship` or `apex` at **medium** effort | Launched **fresh each wave**, strictly read-only. Evaluates discovery findings, filters by materiality, and audits clean waves. |
+| **Read-Only Advisor** | `flagship` or `apex` at **medium** effort | Launched **fresh each wave**, strictly read-only. Evaluates discovery findings, filters by materiality, attests `advisor_attests_clean`, and audits clean waves. |
 | **Discovery & Implementation Swarm** | `workhorse` (or `flagship` for complex slices) | Parallel workers across strictly disjoint `owned_paths` or isolated worktrees, rotated across authorized providers and accounts. |
 | **Independent Blind Reviewers** | `workhorse` or `flagship` (**distinct family** from implementer) | Fresh read-only context with zero author rationales; verifies diff, contracts, tests, and regressions. |
 | **Decision Council (`jedi-council`)** | 3+ distinct frontier families at uniform band | Convened on genuine Tier 1 forks, priority deadlocks, `>= 2` failed attempts, or Tier 2 Decision Packets. |
 
-If multi-provider or fresh subagents are unavailable in the host, run bounded sequential passes,
-keep findings separated from author rationales, and mark independent review or family
-heterogeneity unavailable rather than claiming cross-family verification.
+**Delegation fallback and unavailability rules:**
+- If fresh subagents or independent cross-family reviewers are unavailable from the start, initialize
+  the ledger with `--delegation-mode sequential`, run bounded sequential passes, disclose
+  self-review (`self_review_disclosed: true` on implementation waves, `capability_tier: "host-sequential"`
+  if needed), and expect terminal verdict `CONVERGED_SEQUENTIAL_UNVERIFIED` (never claim independent
+  verification or cross-family `CONVERGED`).
+- If running in default `delegated` mode and a required fresh advisor or blind reviewer becomes
+  unavailable mid-run, do not fake freshness or self-approve; record `hard_blocker` naming the
+  unavailable lane so `wave_state.py` stops cleanly with `BLOCKED` and the missing lane marked
+  unavailable.
 
 ## Phase 0: Freeze baseline and wave state
 
@@ -80,7 +89,10 @@ Resolve `<skill-dir>` from this `SKILL.md` path.
 
 1. Record `HEAD` SHA, current branch, `git status --porcelain`, repository controls (`AGENTS.md`,
    `CLAUDE.md`, `REVIEW.md`, file-size/hook caps), and `occupied_paths` (uncommitted edits or
-   sibling worktree paths not created by this workflow). If `--worktree` is requested, create
+   sibling worktree paths not created by this workflow). Compute the baseline content digest
+   `base_rev` (either the committed `HEAD` SHA when working on a clean worktree commit, or the
+   tree hash of a temporary Git index copy containing `HEAD`, tracked edits, and non-ignored
+   untracked files without touching the user's real index). If `--worktree` is requested, create
    one dedicated worktree off the verified base branch.
 2. Run the repository's native build, type, lint, and test checks to capture baseline status
    (`PASS`, `FAIL`, `UNAVAILABLE`, or `NOT RUN`). A failing baseline is a constraint to report or
@@ -91,12 +103,12 @@ Resolve `<skill-dir>` from this `SKILL.md` path.
    python3 -B -I <skill-dir>/scripts/wave_state.py init \
      --state "$state_dir/state.json" \
      --scope <scope> \
-     --base-rev <head-sha> \
-     --required-clean-waves 2
+     --base-rev <base-digest-or-sha>
    ```
-   Pass `--max-waves <N>` or `--axes <list>` when requested. If Python 3.10+ is unavailable,
-   maintain an equivalent markdown wave log in `$state_dir/wave-log.md` and report script checks
-   as `UNAVAILABLE`.
+   Pass `--required-clean-waves <N>` (defaults to `2`), `--max-waves <N>`, `--axes <list>`, or
+   `--delegation-mode sequential` when applicable. If Python 3.10+ is unavailable, maintain an
+   equivalent markdown wave log in `$state_dir/wave-log.md` and report script checks as
+   `UNAVAILABLE`.
 
 ## Phase 1: Continuous improvement waves
 
@@ -112,12 +124,15 @@ For each wave `N`:
      explicit-only `find-feature-opportunities` when requested). Prefer `local-offload` for
      oversized log/diff/multi-file reading when available.
    - Pass scout findings, current diff/revision, `rejected_ids`, and `pending_tier2` to a **fresh
-     Read-Only Advisor** (`flagship` or `apex`, **medium** effort).
+     Read-Only Advisor** (`flagship` or `apex`, **medium** effort; `fresh: true` required in
+     `delegated` mode).
    - **Materiality & Clean-Wave Anti-Rubber-Stamp Rule:** The Advisor filters candidates against
      the Materiality Bar in [wave protocol and rubrics](references/wave-protocol.md) and rejects
-     cosmetic churn, speculative wrappers, or unmeasured guesses. Whenever a wave proposes **zero**
-     material items, the Advisor must still conduct a full pass with `base_rev == end_rev` under an
-     `audit_lens` not yet used in the current clean streak (`clean_streak_lenses`).
+     cosmetic churn, speculative wrappers, or unmeasured guesses. Record any unresolved Tier 0/1
+     material items left open at wave close in `open_material_items`. A clean wave requires
+     `advisor_attests_clean: true` (zero remaining unresolved Tier 0/1/2-authorized material items),
+     `open_material_items: []`, `base_rev == end_rev`, and an `audit_lens` not yet used in
+     `clean_streak_lenses`.
    - In `audit-only` / `plan-only` mode, stop after Wave 1 evaluation and report proposed items.
 2. **Decide (Triage & Jedi Council):**
    - Classify each surviving item by door type (`tier0`, `tier1`, `tier2_authorized`,
@@ -138,6 +153,11 @@ For each wave `N`:
      author, passing only original task requirements, current source/diff, and repo rules.
    - Fix confirmed blockers (max 2 review-fix cycles per wave); if a slice still fails gates or
      breaks invariants, revert that slice cleanly (`items_reverted`) rather than forcing it.
+   - **Post-fix / post-revert refresh:** Whenever review fixes or slice reversions modify the
+     tree, re-run affected repository gates and obtain fresh blind re-review on the updated delta.
+     Bind `end_rev` (tree content digest or clean worktree commit SHA), `gates_passed`, and
+     `blind_review_passed` strictly to that **final post-fix / post-revert state** before
+     recording the wave.
 5. **Record Wave & Enforce Stop Gate:**
    - Write `$state_dir/wave-N.json` matching [wave protocol and rubrics](references/wave-protocol.md)
      (chaining `base_rev` from the prior wave's `end_rev` and keeping `end_rev == base_rev` on clean
@@ -149,25 +169,26 @@ For each wave `N`:
      ```
    - Act strictly on `verdict`:
      - `CONTINUE`: advance immediately to wave `N + 1` with a fresh Advisor context.
-     - `CONVERGED` or `CONVERGED_WITH_PENDING_DECISIONS`: proceed to Phase 2.
+     - `CONVERGED`, `CONVERGED_WITH_PENDING_DECISIONS`, or `CONVERGED_SEQUENTIAL_UNVERIFIED`:
+       proceed to Phase 2.
      - `STALLED`, `BUDGET_REACHED`, or `BLOCKED`: stop looping cleanly and proceed to Phase 2.
 
 ## Phase 2: Final verification and report
 
-1. Re-run full repository gates on the clean final tree (`HEAD` + uncommitted wave changes, or
-   worktree branch `HEAD` if committed under explicit authorization) and generate the summary:
+1. Re-run full repository gates on the clean final tree (`end_rev` matching the final recorded
+   wave) and generate the summary:
    ```sh
    python3 -B -I <skill-dir>/scripts/wave_state.py status \
      --state "$state_dir/state.json" \
      --format markdown
    ```
 2. Report:
-   - Terminal `verdict`, total waves, consecutive clean waves achieved, and rotated `audit_lens`
-     entries.
+   - Terminal `verdict`, `delegation_mode`, total waves, consecutive clean waves achieved, and
+     rotated `audit_lens` entries.
    - Landed improvements grouped by axis (`cleanup`, `simplification`, `optimization`,
-     `enhancement`), plus any reverted or rejected items (`rejected_ids`).
+     `enhancement`), plus any reverted, open, or rejected items (`rejected_ids`).
    - Lane and council receipts: requested vs executed capability band, family/model (and effort),
-     and any failover routes.
+     and any failover routes or unavailable lanes.
    - Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` receipts for baseline gates, blind
      reviews, and final gates.
    - Any parked `pending_tier2` Decision Packets and exact next authorized actions (such as review,
