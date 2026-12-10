@@ -61,6 +61,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
 | [`iac-teardown`](../skills/iac-teardown/SKILL.md) | Preflight traps and execute safe Terraform or OpenTofu stack decommissioning and cross-stack state migrations. | By name |
+| [`improvement-waves`](../skills/improvement-waves/SKILL.md) | Run vendor-agnostic, advisor-led continuous improvement waves with parallel swarms, blind review, and Jedi Council decisions until consecutive clean waves. | By name |
 | [`ios-ui-check`](../skills/ios-ui-check/SKILL.md) | Verify native iOS journeys, Dynamic Type, contrast, and VoiceOver with distinct runtime evidence. | Automatic |
 | [`jedi-council`](../skills/jedi-council/SKILL.md) | Convene a multi-model frontier council to settle reversible decisions under standing approval and implement directly. | Automatic |
 | [`land-dirty-work`](../skills/land-dirty-work/SKILL.md) | Inspect uncommitted dirty work across checkouts, verify intent, revise in isolation, and land PRs. | By name |

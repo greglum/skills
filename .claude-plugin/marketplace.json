@@ -106,6 +106,7 @@
         "./skills/handoff",
         "./skills/harden-skill",
         "./skills/harness-health",
+        "./skills/improvement-waves",
         "./skills/jedi-council",
         "./skills/learn-taste",
         "./skills/local-offload",

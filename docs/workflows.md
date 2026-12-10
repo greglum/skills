@@ -112,6 +112,7 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Recover and land dirty work across worktrees | [land-dirty-work](../skills/land-dirty-work/SKILL.md) |
 | Coordinate multi-wave housekeeping PRs | [repo-housekeeping](../skills/repo-housekeeping/SKILL.md) |
 | Run continuous day-one architectural convergence rounds in a worktree | [converge-architecture](../skills/converge-architecture/SKILL.md) |
+| Run advisor-led continuous improvement waves across cleanup, optimization, and enhancements | [improvement-waves](../skills/improvement-waves/SKILL.md) |
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review changes, commits, or PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md) |

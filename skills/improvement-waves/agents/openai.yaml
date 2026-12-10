@@ -1,0 +1,6 @@
+interface:
+  display_name: "Improvement Waves"
+  short_description: "Advisor-led multi-wave continuous improvement swarms"
+  default_prompt: "Use $improvement-waves to run vendor-agnostic, advisor-led continuous improvement waves (cleanup, simplification, optimization, enhancements) with parallel worker swarms, blind review, and Jedi Council decisions until 2 consecutive clean waves."
+policy:
+  allow_implicit_invocation: false

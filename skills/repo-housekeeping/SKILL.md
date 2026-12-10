@@ -5,8 +5,8 @@ description: >-
   Explicit only (/repo-housekeeping or $repo-housekeeping). Orchestrates preflight_housekeeping.py,
   retro-guardrails, retro-verification, encode-correction, simplify-code, state-machine-audit,
   tune-tests, and blind reviews while keeping live tests, security, legal, a11y, and cost checks
-  intact. Not for single-step retro, land-dirty-work, repository-cleanup, delete-comment,
-  delete-first, or land-pr.
+  intact. Not for improvement-waves, single-step retro, land-dirty-work, repository-cleanup,
+  delete-comment, delete-first, or land-pr.
 disable-model-invocation: true
 compatibility: >-
   Requires Git, Python 3.10+ (for scripts/preflight_housekeeping.py), and the target repository's
