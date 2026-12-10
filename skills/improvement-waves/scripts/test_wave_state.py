@@ -206,6 +206,23 @@ class WaveStateTests(unittest.TestCase):
         self.assertEqual(blk.returncode, 0, blk.stderr)
         self.assertEqual(json.loads(blk.stdout)["verdict"], "BLOCKED")
 
+        self.init_state("--force", "--delegation-mode", "delegated")
+        blk_rev = self.record_wave(
+            "blk_reviewer.json",
+            _wave_payload(
+                1,
+                base_rev="rev-0",
+                end_rev="rev-1",
+                fresh=True,
+                advisor_attests_clean=False,
+                blind_review_passed=False,
+                open_material_items=[{"id": "unrev-1", "summary": "Isolated unreviewed branch"}],
+                hard_blocker="Independent blind reviewer unavailable after integration",
+            ),
+        )
+        self.assertEqual(blk_rev.returncode, 0, blk_rev.stderr)
+        self.assertEqual(json.loads(blk_rev.stdout)["verdict"], "BLOCKED")
+
     def test_open_material_items_and_clean_attestation_guards(self) -> None:
         self.init_state()
         r_contra = self.record_wave(
@@ -328,6 +345,35 @@ class WaveStateTests(unittest.TestCase):
             self.record_wave("w1_mut.json", _wave_payload(1, base_rev="rev-0", end_rev="rev-1", advisor_attests_clean=True)).returncode,
             1,
         )
+        self.assertEqual(
+            self.record_wave(
+                "w1_unrev_chg.json",
+                _wave_payload(
+                    1,
+                    base_rev="rev-0",
+                    end_rev="rev-1",
+                    advisor_attests_clean=False,
+                    gates_passed=False,
+                    blind_review_passed=False,
+                ),
+            ).returncode,
+            1,
+        )
+        self.assertEqual(
+            self.record_wave(
+                "w1_rev_chg.json",
+                _wave_payload(
+                    1,
+                    base_rev="rev-0",
+                    end_rev="rev-1",
+                    advisor_attests_clean=False,
+                    gates_passed=False,
+                    blind_review_passed=False,
+                    items_reverted=["slice-a"],
+                ),
+            ).returncode,
+            1,
+        )
         r_ok = self.record_wave("w1_ok.json", _wave_payload(1, base_rev="rev-0", end_rev="rev-0"))
         self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
         self.assertEqual(json.loads(r_ok.stdout)["verdict"], "CONVERGED")
@@ -352,6 +398,17 @@ class WaveStateTests(unittest.TestCase):
             ),
         )
         self.assertEqual(r1.returncode, 0, r1.stderr)
+        r2_wrong_door = self.record_wave(
+            "w2_wrong_door.json",
+            _wave_payload(
+                2,
+                base_rev="rev-1",
+                end_rev="rev-2",
+                items_implemented=[{"id": "t2-resolved", "axis": "enhancement", "summary": "Bypass door", "door_type": "tier1"}],
+            ),
+        )
+        self.assertEqual(r2_wrong_door.returncode, 1)
+        self.assertIn("tier2_authorized", r2_wrong_door.stderr)
         r2 = self.record_wave(
             "w2.json",
             _wave_payload(
@@ -502,6 +559,15 @@ class WaveStateTests(unittest.TestCase):
         r_nan = self.run_cli("record", "--state", str(self.state), "--input", str(nan_path))
         self.assertEqual(r_nan.returncode, 1)
         self.assertIn("nonstandard JSON constant", r_nan.stderr)
+
+        inf_path = self.root / "inf_float.json"
+        inf_path.write_text(
+            json.dumps(_wave_payload(2, base_rev="rev-1", end_rev="rev-1")).replace('"council_runs": []', '"council_runs": [1e999]'),
+            encoding="utf-8",
+        )
+        r_inf = self.run_cli("record", "--state", str(self.state), "--input", str(inf_path))
+        self.assertEqual(r_inf.returncode, 1)
+        self.assertIn("non-finite JSON float", r_inf.stderr)
 
         self.assertEqual(self.run_cli("status", "--state", str(self.root / "missing.json")).returncode, 2)
         self.assertEqual(

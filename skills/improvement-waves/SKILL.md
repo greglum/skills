@@ -79,7 +79,11 @@ specific model vendors or versions unless the user explicitly requested them.
   if needed), and expect terminal verdict `CONVERGED_SEQUENTIAL_UNVERIFIED` (never claim independent
   verification or cross-family `CONVERGED`).
 - If running in default `delegated` mode and a required fresh advisor or blind reviewer becomes
-  unavailable mid-run, do not fake freshness or self-approve; record `hard_blocker` naming the
+  unavailable mid-run, do not fake freshness, self-approve, or leave unreviewed slices marked as
+  landed in `items_implemented`. If slices were already integrated before a reviewer outage,
+  either revert them cleanly back to `base_rev` (recording them in `items_reverted` with
+  `items_implemented: []`) or move them onto a separate unmerged branch/patch referenced in
+  `open_material_items` (with `items_implemented: []`). Then record `hard_blocker` naming the
   unavailable lane so `wave_state.py` stops cleanly with `BLOCKED` and the missing lane marked
   unavailable.
 
@@ -87,13 +91,14 @@ specific model vendors or versions unless the user explicitly requested them.
 
 Resolve `<skill-dir>` from this `SKILL.md` path.
 
-1. Record `HEAD` SHA, current branch, `git status --porcelain`, repository controls (`AGENTS.md`,
-   `CLAUDE.md`, `REVIEW.md`, file-size/hook caps), and `occupied_paths` (uncommitted edits or
-   sibling worktree paths not created by this workflow). Compute the baseline content digest
-   `base_rev` (either the committed `HEAD` SHA when working on a clean worktree commit, or the
-   tree hash of a temporary Git index copy containing `HEAD`, tracked edits, and non-ignored
-   untracked files without touching the user's real index). If `--worktree` is requested, create
-   one dedicated worktree off the verified base branch.
+1. If `--worktree` is requested, create or select the dedicated worktree off the verified base
+   branch first so every baseline measurement runs on the target checkout. Then record `HEAD` SHA,
+   current branch, `git status --porcelain`, repository controls (`AGENTS.md`, `CLAUDE.md`,
+   `REVIEW.md`, file-size/hook caps), and `occupied_paths` (uncommitted edits or sibling worktree
+   paths not created by this workflow). Compute the baseline content digest `base_rev` (either the
+   committed `HEAD` SHA when working on a clean worktree commit, or the tree hash of a temporary
+   Git index copy containing `HEAD`, tracked edits, and non-ignored untracked files inside the
+   target checkout without touching the real index).
 2. Run the repository's native build, type, lint, and test checks to capture baseline status
    (`PASS`, `FAIL`, `UNAVAILABLE`, or `NOT RUN`). A failing baseline is a constraint to report or
    fix explicitly, never something to hide.
@@ -157,7 +162,9 @@ For each wave `N`:
      tree, re-run affected repository gates and obtain fresh blind re-review on the updated delta.
      Bind `end_rev` (tree content digest or clean worktree commit SHA), `gates_passed`, and
      `blind_review_passed` strictly to that **final post-fix / post-revert state** before
-     recording the wave.
+     recording the wave. If a required blind reviewer becomes unavailable after integration, revert
+     or isolate the unreviewed slices (`items_implemented: []`) and record `hard_blocker` so the
+     wave ends as `BLOCKED` rather than recording unreviewed edits.
 5. **Record Wave & Enforce Stop Gate:**
    - Write `$state_dir/wave-N.json` matching [wave protocol and rubrics](references/wave-protocol.md)
      (chaining `base_rev` from the prior wave's `end_rev` and keeping `end_rev == base_rev` on clean
