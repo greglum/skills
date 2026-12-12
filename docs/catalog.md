@@ -17,6 +17,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
+| [`audit-web-ui`](../skills/audit-web-ui/SKILL.md) | Find defects across web routes, states, themes and viewports, then plan or verify requested repairs. | By name |
 | [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |

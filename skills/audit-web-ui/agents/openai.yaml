@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit Web UI"
+  short_description: "Find web UI defects and verify requested repairs"
+  default_prompt: "Use $audit-web-ui audit-only to check this app against its own UI rules and report confirmed defects, coverage and gaps."
+policy:
+  allow_implicit_invocation: false

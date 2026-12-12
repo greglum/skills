@@ -19,6 +19,7 @@
         "./skills/app-verifier",
         "./skills/architect-modules",
         "./skills/audit-ai-code",
+        "./skills/audit-web-ui",
         "./skills/axiomatic-design",
         "./skills/break-ui",
         "./skills/client-parity",
@@ -128,6 +129,7 @@
       "strict": false,
       "skills": [
         "./skills/animate",
+        "./skills/audit-web-ui",
         "./skills/blender-scene",
         "./skills/bounded-generative-ui",
         "./skills/break-ui",
