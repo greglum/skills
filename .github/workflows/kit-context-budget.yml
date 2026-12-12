@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   budget:
-    uses: greglum/workflow-kit/.github/workflows/context-budget.yml@f44ec79d183cc078f7765ae0e661b116565933c1 # v1.2.6
+    uses: greglum/workflow-kit/.github/workflows/context-budget.yml@bf4cb3355333f1666db08dc713dc29ea4613e200 # v1.2.8
     permissions:
       contents: read
     with:

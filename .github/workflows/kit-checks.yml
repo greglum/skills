@@ -18,13 +18,13 @@ concurrency:
 
 jobs:
   security:
-    uses: greglum/workflow-kit/.github/workflows/security.yml@f44ec79d183cc078f7765ae0e661b116565933c1 # v1.2.6
+    uses: greglum/workflow-kit/.github/workflows/security.yml@bf4cb3355333f1666db08dc713dc29ea4613e200 # v1.2.8
     permissions:
       contents: read
       security-events: write
 
   codeql:
-    uses: greglum/workflow-kit/.github/workflows/codeql.yml@f44ec79d183cc078f7765ae0e661b116565933c1 # v1.2.6
+    uses: greglum/workflow-kit/.github/workflows/codeql.yml@bf4cb3355333f1666db08dc713dc29ea4613e200 # v1.2.8
     permissions:
       contents: read
       security-events: write
@@ -32,7 +32,7 @@ jobs:
       languages: '["actions","javascript-typescript","python"]'
 
   hygiene:
-    uses: greglum/workflow-kit/.github/workflows/hygiene.yml@f44ec79d183cc078f7765ae0e661b116565933c1 # v1.2.6
+    uses: greglum/workflow-kit/.github/workflows/hygiene.yml@bf4cb3355333f1666db08dc713dc29ea4613e200 # v1.2.8
     permissions:
       issues: write
       pull-requests: write
