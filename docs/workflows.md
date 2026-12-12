@@ -30,7 +30,7 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Audit or speed up tests | [tune-tests](../skills/tune-tests/SKILL.md) | Target suite and gates | Timings/medians (`timing_budget.py`), coverage kept |
 | Find design/color references | [web-app-design](../skills/web-app-design/SKILL.md), [reference tool](../skills/web-app-design/references/design-reference-tool.md) | Design owners and rendered checks | Source-traced draft, contrast computed, rules kept |
 | Build a portable palette, typeface, or theme | [design-system-craft](../skills/design-system-craft/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md) | Measured color roles, font proof, matching public exports |
-| Build or improve a web UI | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md) | Layout, focus, accessibility, actions checked live |
+| Build or improve a web UI | [web-app-design](../skills/web-app-design/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md) for layout, [deslop-ui](../skills/deslop-ui/SKILL.md) for polish, or name [audit-web-ui](../skills/audit-web-ui/SKILL.md) for defects across routes | Layout, focus, accessibility, actions checked live |
 | Build a 2.5D scroll parallax story | [parallax-story](../skills/parallax-story/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md), [deslop-ui](../skills/deslop-ui/SKILL.md), [ui-motion](../skills/ui-motion/SKILL.md) | Anchored RGBA borders, wipe spines, viewport/boundary captures, pixel-contrast QA |
 | Stress-test UI edge states | [break-ui](../skills/break-ui/SKILL.md) | [fit-surface](../skills/fit-surface/SKILL.md) for responsive layout sweeps | Schema worst-case toggle, empty/one/1k states, fix report |
 | Fuzz UI action sequences for state bugs | [ui-property-fuzz](../skills/ui-property-fuzz/SKILL.md) | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md), [tdd](../skills/tdd/SKILL.md) | Property specs, 1-minimal failing trace (`shrink_trace.py`), repro handoff |
@@ -100,6 +100,7 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Run pre-spec requirements or design-tree interview | [design-interview](../skills/design-interview/SKILL.md) |
 | Design deep modules or audit shallow seams | [architect-modules](../skills/architect-modules/SKILL.md) |
 | Find evidence-backed feature opportunities in an existing codebase | [find-feature-opportunities](../skills/find-feature-opportunities/SKILL.md) |
+| Audit an existing web UI for defects and verify requested fixes | [audit-web-ui](../skills/audit-web-ui/SKILL.md) |
 | Run a first-principles semantic and minimal-redesign audit | [first-principles-audit](../skills/first-principles-audit/SKILL.md) |
 | Build throwaway UI variants or logic sandbox | [prototype](../skills/prototype/SKILL.md) |
 | Break a spec into vertical-slice tickets | [to-tickets](../skills/to-tickets/SKILL.md) |

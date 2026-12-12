@@ -7,6 +7,7 @@
       "app-verifier",
       "architect-modules",
       "audit-ai-code",
+      "audit-web-ui",
       "axiomatic-design",
       "break-ui",
       "client-parity",
@@ -104,6 +105,7 @@
     ],
     "design-and-motion": [
       "animate",
+      "audit-web-ui",
       "blender-scene",
       "bounded-generative-ui",
       "break-ui",
@@ -188,6 +190,9 @@
       "design-interview",
       "domain-modeling",
       "graph-engineering"
+    ],
+    "audit-web-ui": [
+      "fit-surface"
     ],
     "axiomatic-design": [
       "diagram-design",
