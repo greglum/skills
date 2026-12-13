@@ -13,7 +13,10 @@
       "client-parity",
       "cloud-ops-audit",
       "codebase-metrics",
+      "continue-pr",
+      "contribute-upstream",
       "converge-architecture",
+      "create-pr",
       "deep-research",
       "delete-comment",
       "delete-first",
@@ -21,6 +24,7 @@
       "design-interview",
       "deslop",
       "deslop-ui",
+      "diagnose-ci-failures",
       "diagnosing-bugs",
       "diagram-design",
       "docs-sync",
@@ -40,12 +44,16 @@
       "local-offload",
       "loop-engineering",
       "migrate-to-rust",
+      "monitor-pr",
       "observability-and-instrumentation",
       "postgres-investigate",
       "property-testing",
       "prototype",
       "reconcile-migration",
       "reframe",
+      "refresh-worktrees",
+      "repository-cleanup",
+      "resolve-merge-conflicts",
       "review-integration",
       "review-pending-changes",
       "review-pr",
@@ -65,10 +73,14 @@
     ],
     "git-and-pr": [
       "acp",
+      "audit-ai-code",
       "continue-pr",
+      "contribute-upstream",
       "create-pr",
       "diagnose-ci-failures",
+      "diagnosing-bugs",
       "dream-queue",
+      "find-bug-variants",
       "guided-review",
       "land-dirty-work",
       "land-pr",
@@ -77,7 +89,9 @@
       "refresh-worktrees",
       "repository-cleanup",
       "resolve-merge-conflicts",
-      "review-pr"
+      "review-pending-changes",
+      "review-pr",
+      "tdd"
     ],
     "agent-meta": [
       "agent-evals",
@@ -217,6 +231,18 @@
     ],
     "continue-pr": [
       "monitor-pr"
+    ],
+    "contribute-upstream": [
+      "audit-ai-code",
+      "continue-pr",
+      "create-pr",
+      "diagnose-ci-failures",
+      "diagnosing-bugs",
+      "find-bug-variants",
+      "monitor-pr",
+      "resolve-merge-conflicts",
+      "review-pending-changes",
+      "tdd"
     ],
     "create-pr": [
       "monitor-pr"
