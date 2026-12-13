@@ -18,8 +18,9 @@ refs, full SHAs and complete merge-base diff. Exclude unrelated work and private
 
 1. Recheck rules, duplicate searches, claims, base, head, gates and live inventory
    before pushing and again before creating. Stop on drift, incomplete evidence,
-   or failed required gates. Check for automatic merge effects. Apply the new-PR
-   budget and same-day limit to openings. A repair uses its existing slot.
+   or failed required gates. Check for automatic merge effects. For a new PR, stop
+   if no slot remains or another PR was submitted today. An approved repair
+   uses its existing slot.
 2. Push only the approved commit to the verified fork branch with an explicit
    refspec. Never force a rejected push. Verify the remote SHA. For a repair,
    confirm the existing PR now points there and skip creation. On denial, report

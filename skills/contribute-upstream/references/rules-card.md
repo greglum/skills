@@ -50,7 +50,8 @@ the supplied search or its equivalent with the verified upstream and viewer:
 repo:OWNER/REPO is:pr author:LOGIN
 ```
 
-Search all states, paginate, and compare unique PR numbers with the reported total.
+Search all states and paginate. Match unique PR numbers to the author search’s
+result count. The repository-wide total includes other authors.
 Split capped results into disjoint date ranges. Check drafts, states, merge dates
 and heads directly. Reconcile known PRs and refresh the helper before publication.
 Search can lag. Report a provisional count separately if the inventory still
