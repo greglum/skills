@@ -40,6 +40,23 @@ first contribution in the same run. Count planned picks against available slots.
 Refresh before each publication. A snapshot reserves nothing. Coordinate concurrent
 publishers or stop if the remaining capacity is uncertain.
 
+## Recover a moving count
+
 Exit 2 means invalid input, incomplete inventory or tool failure. Report the JSON
-error. Without the helper, reproduce the same complete paginated inventory and
+error. If only the repository PR count changed, discard the partial pages. Run
+the supplied search or its equivalent with the verified upstream and viewer:
+
+```text
+repo:OWNER/REPO is:pr author:LOGIN
+```
+
+Search all states and paginate. Match unique PR numbers to the author search’s
+result count. The repository-wide total includes other authors.
+Split capped results into disjoint date ranges. Check drafts, states, merge dates
+and heads directly. Reconcile known PRs and refresh the helper before publication.
+Search can lag. Report a provisional count separately if the inventory still
+disagrees. Never infer zero or grant a slot from incomplete results. A changed
+account or repository requires rebinding before any fallback.
+
+Without the helper, reproduce the same complete paginated inventory and
 calculation through a read-only connector. Never infer zero from missing evidence.

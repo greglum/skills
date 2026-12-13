@@ -3,6 +3,31 @@
 Start with open PRs. Give each URL, head, CI, review, conflicts, labels, unresolved
 requests and proposed action. Show the cap calculation and recent submission dates.
 
+## Assess a repair
+
+- Pin the live fork head, current upstream tip and merge base separately. Check
+  local worktrees for unpublished fixes. Compare the original diff and tests with
+  current callers and tests, including tests outside the original diff. Compare
+  inputs and outputs before calling another PR a duplicate. An assertion about
+  old behavior alone does not establish maintainer intent.
+- Separate requested changes from observations. Distinguish failing CI from
+  missing checks, skipped jobs and workflows awaiting maintainer approval. Record
+  the blocking actor. A green run can still have unresolved review threads.
+- Label source inspection, local reproduction and third-party reports separately.
+  For a reported slowdown, compare the same workload and build settings on both
+  revisions. Label smaller proxies and noisy comparisons as inconclusive.
+- Rank actionable review requests and confirmed failures first. For each conflict,
+  name the behavior to preserve and the smallest check that proves it. Wait when
+  only the maintainer can act. Explain what would unblock each deferred row.
+- After selection, run the regression on the current base, then alongside upstream
+  regressions on the repair. Check docs, schema and runtime together. Run
+  path-specific gates even if the ordinary suite passes. Compare the repaired
+  diff against current upstream and the original intent. Record any changed tests.
+  If the remote head is not an ancestor of the repair, flag the history rewrite
+  and stop before pushing. Do not silently replace a PR.
+
+## Screen new work
+
 Look for help requests, accepted issues, roadmap invitations and small failures in
 current behavior. Trace a reachable example to source and an existing contract.
 Search upstream issues and PRs across all authors and states by symptom, alternate
