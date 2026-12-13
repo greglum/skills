@@ -28,6 +28,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
+| [`contribute-upstream`](../skills/contribute-upstream/SKILL.md) | Tend open PRs, rank small upstream fixes and publish approved contributions within a PR budget. | By name |
 | [`converge-architecture`](../skills/converge-architecture/SKILL.md) | Converge a codebase toward its day-one target architecture across closed-loop refactoring rounds in an isolated worktree. | By name |
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`creative-direction`](../skills/creative-direction/SKILL.md) | Diverge with seeded wildcard cards, lock mutually exclusive concepts, assemble moodboards, and write a brand identity spec. | Automatic |

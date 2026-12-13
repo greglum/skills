@@ -113,6 +113,7 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Clean comments, ADRs, ratchets | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Run full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Coordinate film production end to end | [produce-film](../skills/produce-film/SKILL.md) |
+| Contribute to a repository you do not maintain | [contribute-upstream](../skills/contribute-upstream/SKILL.md) |
 | Take branch work or dirty paths to merged | [land-pr](../skills/land-pr/SKILL.md) |
 | Recover and land dirty work across worktrees | [land-dirty-work](../skills/land-dirty-work/SKILL.md) |
 | Coordinate multi-wave housekeeping PRs | [repo-housekeeping](../skills/repo-housekeeping/SKILL.md) |
