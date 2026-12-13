@@ -26,6 +26,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit cloud alerts, reconcile live spend and free-tier cliffs against IaC, and check cost parity. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
+| [`collect-reference`](../skills/collect-reference/SKILL.md) | Deconstruct one inspiration link, clip, or still into a rights-checked reference card with jobs, adopt and avoid notes, and labeled moments. | By name |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
 | [`continue-pr`](../skills/continue-pr/SKILL.md) | Recover inherited work or reassess an old PR before continuing it. | Automatic |
 | [`contribute-upstream`](../skills/contribute-upstream/SKILL.md) | Tend open PRs, rank small upstream fixes and publish approved contributions within a PR budget. | By name |

@@ -14,6 +14,10 @@ HASH_DIRECTIVES = (
     "noqa", "type: ignore", "pragma: no cover", "ruff:", "pylint:", "mypy:",
     "pyright:", "fmt:", "isort:", "shellcheck", "-*-", "coding:",
 )
+EXACT_HASH_DIRECTIVES = (
+    "actionlint:ignore", "actionlint:ignore-next-line",
+    "actionlint-ignore", "actionlint-ignore-next-line",
+)
 SLASH_DIRECTIVES = ("eslint-disable", "@ts-", "prettier-ignore", "biome-ignore")
 BLOCK_DIRECTIVES = ("eslint-disable", "istanbul ignore", "c8 ignore", "v8 ignore")
 
@@ -79,12 +83,20 @@ def _matches_directive(body: str, prefixes: tuple[str, ...]) -> bool:
     return False
 
 
+def _matches_exact_token(body: str, tokens: tuple[str, ...]) -> bool:
+    for token in tokens:
+        if body == token or (body.startswith(token) and body[len(token)] in (" ", "\t")):
+            return True
+    return False
+
+
 def is_exempt_comment(text: str, line: int, kind: str) -> bool:
     """Return True when a comment is a line-1 shebang or an allowed tool directive."""
     if kind in ("py", "sh") and line == 1 and text.startswith("#!"):
         return True
     if kind in ("py", "sh"):
-        return _matches_directive(text[1:].lstrip(), HASH_DIRECTIVES)
+        body = text[1:].lstrip()
+        return _matches_exact_token(body, EXACT_HASH_DIRECTIVES) or _matches_directive(body, HASH_DIRECTIVES)
     if text.startswith("//"):
         return _matches_directive(text[2:].lstrip(), SLASH_DIRECTIVES)
     if text.startswith("/*"):

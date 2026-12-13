@@ -31,3 +31,29 @@ warm, cool, or generic on its own.
 - Annotate each surviving reference (3 to 6 items max) with:
   - **Adopt:** the single attribute it owns (`light`, `palette`, `material`, `silhouette`, `type`).
   - **Avoid:** one explicit anti-reference describing what must not leak in from that sample.
+
+## Motion grammar
+
+Add this section when the identity will move (film, product animation, interface). Write
+values, not adjectives. Mark each value `measured` (read from a reference), `estimated`, or
+`proposed`.
+
+| Field | Rule |
+| --- | --- |
+| Holds | Shortest readable hold for a title and for a payoff, in seconds or frames |
+| Eases | Named curves for enter, exit, and emphasis, with control points or durations |
+| Transitions | The two or three allowed types (cut, mask, shared object, fade) and one that is banned |
+| Pacing beats | Rhythm of the main sequence: setup, change, payoff, with approximate seconds for each |
+| Never | One motion the brand must not use, such as bounce on data or full-screen whip pans |
+
+## Diagram grammar
+
+Add this section when the identity includes diagrams, system maps, or explainers.
+
+| Field | Rule |
+| --- | --- |
+| Line weight | Stroke widths for structure, connection, and emphasis, in px at the stated viewBox |
+| Node shapes | Which shape means which kind of thing, and the corner radius |
+| Label rules | Font role, size floor, placement against the node, and maximum words per label |
+| Color use | Which spec roles may carry meaning, and a note that color never carries it alone |
+| Never | One diagram habit to refuse, such as unlabeled arrows or decorative gradients on nodes |

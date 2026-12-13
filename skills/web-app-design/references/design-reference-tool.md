@@ -84,11 +84,26 @@ in the actual product before accepting a draft direction.
 
 ## Design-reference-library MCP
 
-Observed **2026-11-20** (query guidance refined **2026-11-25**). When a local
-`design-reference-library` MCP server is available, use `get_preferences` for the confirmed
-project scope, `search_references` for the open design question, and `get_reference` to inspect
-relevant cards and previews. Frame each search around one concrete design decision in the
-product's own vocabulary rather than a generic style keyword, treat a no-match result honestly
-instead of retrying synonyms to force a hit, and separate study-only screenshots from
-redistributable assets before reusing any material. Recheck tool names and parameters when the
-MCP server schema changes.
+Observed **2026-12-06** (earlier notes: 2026-11-20, query guidance 2026-11-25). Recheck when
+the server's tool schema changes. When a local `design-reference-library` MCP server is
+available, read its tool schema first, because parameters differ between versions.
+
+- **Collections.** The newer library schema has four collections: `editorial-layout`,
+  `interaction-motion`, `explainer-film`, and `graphic-system`. The server connected on
+  2026-12-06 listed only the first two and had no `job`, `applies`, or `knownScopes` fields,
+  so the four-collection claim, the filters below, and `knownScopes` were not confirmed
+  against a live server. Use a collection or filter only when the connected schema lists it.
+- **Filters.** Where present, `search_references` takes a `job` filter (what the card helps
+  decide, such as timing or typography) and preferences take an `applies` filter (such as
+  `web` or `film`). Frame one design decision per search in the product's own vocabulary.
+- **Scopes.** Read the project's scope slug from the repository's own docs, not from memory
+  or from this skill. Where the server reports `knownScopes`, pick from that list. With no
+  slug, `get_preferences` returns global preferences only. An unknown slug is a lookup
+  mistake to fix, not a reason to guess another one.
+- **Use.** Call `get_preferences` for confirmed rules, `search_references` for the open
+  question, and `get_reference` with `includePreview` to inspect a card's image before making
+  any visual claim. Treat a no-match result honestly instead of retrying synonyms to force a
+  hit. Separate study-only screenshots from redistributable assets before reusing material.
+- **Adding cards.** A reference worth keeping goes through `collect-reference` (explicit
+  only), and a pattern across cards becomes a preference only after the user confirms it
+  (`learn-taste`).

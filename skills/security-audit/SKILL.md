@@ -121,7 +121,9 @@ policy; a source assertion that restates the patch is not exploit prevention pro
 Search bounded sibling paths when the same invariant may fail there.
 
 Review the final diff independently, including failure handling, races, availability, cost,
-and compatibility effects. Run required gates on the final code. A passing local check does
+and compatibility effects. Before recommending or applying a patch, evaluate three separate
+risk dimensions: impact if the fix is wrong, likelihood of breaking existing callers, and
+whether automated checks actually guard that behavior. Run required gates on the final code. A passing local check does
 not prove deployment or live enforcement. Use distinct remediation states: **open**,
 **fixed locally**, **merged**, and **verified deployed**, each with its evidence.
 

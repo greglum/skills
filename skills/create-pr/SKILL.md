@@ -62,7 +62,10 @@ report that and finish without creating a PR; commits alone do not prove a usefu
   purpose, and observed validation. Follow the repository's template; otherwise lead with the
   concrete user problem and resulting behavior, followed by implementation details that help
   readers understand the change, observed validation, material risks, and excluded work. Keep
-  titles grounded in the change; quantify benefits only when measured.
+  titles grounded in the change; quantify benefits only when measured. Before publishing,
+  especially on public repositories, verify every PR body section excludes local home or
+  machine paths, temporary directory paths, and internal run or session IDs without corrupting
+  literal code snippets or hashes.
 - **Reversibility and blast radius:** State in one line whether the change is easily
   reversible or a one-way door, and its blast radius, judging reversibility by what a revert
   cannot undo (data written in a new shape, anything sent or deployed, and deletions).

@@ -15,9 +15,11 @@ start an author/reviewer loop or authorize fixes, thread resolution, or further 
    reconciliation too. If reuse cannot be justified, inspect the affected scope again.
 3. Reconcile each prior finding as unresolved, fixed, dismissed with a reason, or unverifiable.
    Verify fixes in the current committed code. A resolved thread alone does not prove a fix.
-   Keep unresolved findings visible under the same identity. Reopen a dismissed finding only
-   with new evidence or a change that worsens it; explain the difference. Report new defects
-   separately and group equivalent instances by their failed invariant.
+   Keep unresolved findings visible under the same identity even when edits above shift line
+   numbers, and never count positive verification notes ("checked" or "sound") as open findings.
+   Reopen a dismissed finding only with new evidence or a change that worsens it; explain the
+   difference. Report new defects separately and group equivalent instances by their failed
+   invariant.
 4. Apply the normal coverage, instruction, threshold and freshness gates to the current PR.
    State reused and newly inspected evidence separately. Missing coverage, unresolved material
    findings or stale endpoints still prevent unconditional approval. Reaching a round limit

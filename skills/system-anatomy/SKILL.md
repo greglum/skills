@@ -17,7 +17,9 @@ is an explanatory choice, not evidence that software has that physical structure
 ## 1. Bind the subject and delivery
 
 Read the destination's instructions, design tokens, documentation index, and existing work.
-Identify the audience, the question they should be able to answer, and the output surface.
+Optionally, when a `design-reference-library` MCP is available, search its `graphic-system`
+collection for part shapes, line weight, and label rules, and cite the card IDs you use. If
+the MCP or collection is absent, say so and continue with the project's own style. Identify the audience, the question they should be able to answer, and the output surface.
 Inspect the current figure before changing it. Preserve unrelated edits. For an audit, report
 findings and proposed fixes without editing the deliverables.
 

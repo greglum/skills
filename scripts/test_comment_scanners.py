@@ -19,6 +19,22 @@ class LineIndexTests(unittest.TestCase):
                         self.assertEqual((finding.line, finding.is_inline), (2, True))
         self.assertEqual(comment_scanners.scan_js("/* a\nb\n")[0].standalone_lines, 2)
 
+    def test_actionlint_hash_directives_exempted_and_prose_flagged(self):
+        source = (
+            "#!/bin/sh\n"
+            "# actionlint:ignore-next-line shellcheck -- reason\n"
+            "# actionlint:ignore runner-label\n"
+            "# actionlint-ignore-next-line\n"
+            "# actionlint-ignore\tshellcheck\n"
+            "# actionlint reports this, so keep it\n"
+            "# actionlint:ignored by hand earlier\n"
+            "# actionlint:ignore-custom\n"
+            "echo ok\n"
+        )
+        findings = comment_scanners.scan_text(source, "sh")
+        self.assertEqual([f.line for f in findings if f.exempt], [1, 2, 3, 4, 5])
+        self.assertEqual([f.line for f in findings if not f.exempt], [6, 7, 8])
+
 
 if __name__ == "__main__":
     unittest.main()

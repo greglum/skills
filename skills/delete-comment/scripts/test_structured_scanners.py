@@ -362,6 +362,24 @@ class StructuredScannerTests(unittest.TestCase):
             self.assertEqual(code, 0, err.getvalue())
             self.assertIn("Ratchet check passed.", out.getvalue())
 
+    def test_actionlint_directives_exempted_and_prose_flagged(self) -> None:
+        source = (
+            "jobs:\n"
+            "  ci:\n"
+            "    # actionlint:ignore-next-line shellcheck -- reason\n"
+            "    runs-on: ubuntu-latest\n"
+            "    # actionlint:ignore runner-label\n"
+            "    # actionlint-ignore-next-line\n"
+            "    # actionlint-ignore\tshellcheck\n"
+            "    # actionlint reports this, so keep it\n"
+            "    # actionlint:ignored by hand earlier\n"
+            "    # actionlint:ignore-custom\n"
+            "    steps: []\n"
+        )
+        hits = structured_scanners.scan_yaml("ci.yml", source)
+        self.assertEqual([h.line for h in hits if h.exempted], [3, 5, 6, 7])
+        self.assertEqual([h.line for h in hits if not h.exempted], [8, 9, 10])
+
 
 if __name__ == "__main__":
     unittest.main()
