@@ -10,8 +10,8 @@ disable-model-invocation: true
 Invocation guard: run only when the user explicitly names `/create-pr`, `$create-pr`, or `create-pr` (Antigravity and GitHub Copilot included).
 If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
-Deliver a PR for the requested committed change. Reuse the user's authority to create it
-and push the identified head branch. Preserve dirty and staged work; creating a PR does
+Deliver a PR for the requested committed change. Verify which actions the user
+authorized for the identified branch and base. Preserve dirty and staged work; creating a PR does
 not authorize committing that work, rewriting history, merging, or adding reviewers.
 
 ## Inputs
@@ -49,6 +49,13 @@ Track every changed path, including deletes, renames, modes, generated files, lo
 and binaries. Inspect their material effects in bounded batches. If the PR diff is empty,
 report that and finish without creating a PR; commits alone do not prove a useful change.
 
+Before proposing a push, check for an open PR from the exact head repository
+and branch. If it already targets the intended base, return its URL without
+another creation request. If an update was authorized, continue through the
+applicable gates and verify the existing PR after the push. Skip creation.
+If a push would also change a different PR, resolve that scope before pushing.
+An incomplete lookup blocks publication.
+
 ## 2. Verify gates and prepare content
 
 - **Gates and evidence:** Run required repository gates against the exact selected head SHA within the authorized scope before drafting the PR title or body, or record
@@ -77,6 +84,10 @@ temp directory) with actual newlines and literal text.
 
 ## 3. Publish the exact selected head
 
+Reuse explicit authorization for each action and target, including a single
+reply covering both push and creation. Honor separate stops when requested.
+If the exact commit is already on the remote branch, skip the push.
+
 Recheck local HEAD, branch, selected targets, and gate results. Reassess any change that would
 publish an unreviewed commit. Push only to the identified head repository and branch, using
 an explicit refspec. Verify the remote branch's full SHA equals the selected head afterward.
@@ -88,8 +99,7 @@ push, pull/rebase, reset, or change destinations as recovery. Preserve existing 
 
 ## 4. Create once and verify
 
-Query open PRs in the resolved base repository by the exact head repository/owner and
-branch. Check the base and head identities of each match. If a matching PR already exists,
+Repeat the exact PR lookup immediately before creation. If a matching PR already exists,
 return its verified URL and state instead of duplicating it. Do not change its metadata
 unless updating that PR is authorized. An inaccessible query is not evidence of absence.
 

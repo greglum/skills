@@ -24,7 +24,12 @@ requests and proposed action. Show the cap calculation and recent submission dat
   path-specific gates even if the ordinary suite passes. Compare the repaired
   diff against current upstream and the original intent. Record any changed tests.
   If the remote head is not an ancestor of the repair, flag the history rewrite
-  and stop before pushing. Do not silently replace a PR.
+  and stop before pushing. Prefer a local integration that preserves both histories.
+- Compare unexplained failures with the unchanged base using the same toolchain.
+  Check the CI environment before changing code to fix a local dependency mismatch.
+  If a queued check stalls, verify its state and continue independent checks.
+  Count replacement evidence only for the exact checks it ran. Keep required
+  gates and machine scheduling rules intact.
 
 ## Screen new work
 

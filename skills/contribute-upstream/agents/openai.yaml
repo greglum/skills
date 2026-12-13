@@ -1,6 +1,6 @@
 interface:
   display_name: "Contribute Upstream"
   short_description: "Tend open PRs and rank small upstream fixes"
-  default_prompt: "Use $contribute-upstream to check this project's rules and my PR budget, then rank contributions for my approval."
+  default_prompt: "Use $contribute-upstream with a three-PR cap. Choose actionable repairs and at most one eligible small fix locally. Group proposed remote actions for my approval."
 policy:
   allow_implicit_invocation: false
