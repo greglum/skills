@@ -124,14 +124,17 @@
       "bounded-generative-ui",
       "break-ui",
       "client-parity",
+      "collect-reference",
       "creative-direction",
+      "design-system-craft",
       "deslop",
       "deslop-ui",
-      "design-system-craft",
       "find-animation-opportunities",
       "fit-surface",
       "interactive-3d",
+      "learn-taste",
       "match-visual-target",
+      "motion-film",
       "music-production",
       "parallax-story",
       "polish-animations",
@@ -145,10 +148,12 @@
     ],
     "film-and-content": [
       "blender-scene",
+      "collect-reference",
       "content-marketing",
       "creative-direction",
       "deslop",
       "distribution-draft",
+      "learn-taste",
       "match-visual-target",
       "motion-film",
       "music-production",
@@ -405,6 +410,10 @@
       "ui-motion",
       "deslop-ui",
       "fit-surface"
+    ],
+    "collect-reference": [
+      "motion-film",
+      "learn-taste"
     ]
   }
 }

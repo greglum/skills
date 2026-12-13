@@ -6,7 +6,7 @@ description: >-
   a catalog-wide research round. Invoke /skill-research or $skill-research with URLs, a
   focus, skills, or a date window. Not for version-specific API/CLI docs lookup (find-docs),
   auditing and evidence-testing one skill (harden-skill), or peer/audience social research
-  (social-research).
+  (social-research). Not for single inspiration references (collect-reference).
 disable-model-invocation: true
 compatibility: URL assessments need web search and source retrieval. The public X helper needs Python 3.10+; without it, use the documented HTTP routes. If retrieval or search is unavailable, keep claims provisional. Catalog sweeps can use GitHub CLI or blobless clones; optional workers can be replaced by sequential reads.
 ---

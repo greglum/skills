@@ -31,7 +31,7 @@ looks generated through decoration.
 | V10 | Rainbow side tabs and colored left borders on every card | Active-state color applied everywhere with no budget | Color only where it encodes state; the rest neutral |
 | V11 | A colored dot beside every status | "Status equals dot" pattern-matched from dev tools | A labelled pill or plain text; a dot only with a label and a single meaning |
 | V12 | Bounce, pulse, scale, or glow on every hover | Motion read as delight | Motion only where it explains a change; reduced-motion honored |
-| V13 | Icon stamps: an icon in a tinted rounded square before every heading | The generated feature-card default | Icon only when it disambiguates; otherwise the heading alone |
+| V13 | Repeated icon stamps before readable headings or menu labels | Each icon repeats text, adding scan work | Remove the marks that add no meaning; keep familiar action cues and status distinctions |
 | V14 | Stock photography or 3D clay illustration with no relation to the data | Filler | Real content, a real chart, or space |
 | V15 | Template chrome: eyebrow kickers, non-interactive chips/badges (pill or square-bordered), synthetic `"LIVE"`/`"SCROLL"` cues, rotated edge text, arrow-glued CTAs | Page-builder furniture repeated without interactivity or meaning | Start directly with `h1`/`h2`; use plain type hierarchy for metadata and reserve badges for status cells or live controls |
 | V16 | Single italic word inside a roman heading, or hand-drawn macOS traffic-light window chrome around a card | Editorial-template and SaaS-mockup shorthand | Set the heading uniformly or break lines; use a real screenshot instead of fake window chrome |

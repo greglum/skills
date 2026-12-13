@@ -9,3 +9,9 @@ Ideas restated in original prose; no upstream text or code copied.
 PR creation. Preserve our exact repository/head checks, explicit invocation and publication
 boundaries. No mandatory model attribution, ready-for-review default, or automatic rebase.
 Recheck when upstream workflow, repository templates or GitHub creation behavior changes.
+
+Observed November 28, 2026:
+[`garrytan/gstack`](https://github.com/garrytan/gstack/tree/5bf787370cab), MIT, original synthesis.
+Informed public-repo PR body leak checks for local home paths, temporary directories, and
+internal run IDs across every PR body section while keeping literal code snippets and hashes
+intact. Recheck when PR sanitization gates or hosting rules change.

@@ -83,3 +83,10 @@ Original prose only; no upstream text or code copied: private localhost UI serve
 one-time CLI launch ticket over reusable command-line secrets), pre-truncation secret redaction
 after ReDoS input caps, and content-addressed human review gates for unredacted media/exports.
 Recheck if browser Fetch Metadata or local-server threat models change.
+
+Reviewed November 28, 2026. [`openai/plugins`](https://github.com/openai/plugins/tree/981b02c0c440)
+(`NONE`, strict `ideas-only`, zero upstream text or code copied) informed separating patch
+impact if wrong, caller regression likelihood, and automated test protection during
+remediation review. [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector/tree/636e4293e81c)
+(Apache-2.0, original synthesis) prompted UTF-8 BOM-tolerant decoding in `sarif_review.py`
+while hashing raw input bytes. Recheck on patch-review workflow or SARIF parser changes.

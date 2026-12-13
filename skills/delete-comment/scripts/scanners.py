@@ -30,6 +30,10 @@ DIRECTIVE_PREFIXES = (
     "clippy::", "rustfmt::skip", "clang-format off", "clang-format on", "noinspection",
     "yamllint", "checkov:", "tfsec:", "trivy:", "tflint-ignore:", "sqlfluff:",
 )
+EXACT_TOKEN_DIRECTIVES = (
+    "actionlint:ignore", "actionlint:ignore-next-line",
+    "actionlint-ignore", "actionlint-ignore-next-line",
+)
 
 
 @dataclass
@@ -61,6 +65,9 @@ def split_lf_lines(text: str) -> list[str]:
 def is_directive(body: str) -> bool:
     """Return True when stripped comment body starts with a recognized tool directive."""
     lowered = body.lstrip().lower()
+    for token in EXACT_TOKEN_DIRECTIVES:
+        if lowered == token or (lowered.startswith(token) and lowered[len(token)] in (" ", "\t")):
+            return True
     for prefix in DIRECTIVE_PREFIXES:
         if prefix.endswith((":", "-", " ", "=")):
             if lowered.startswith(prefix):

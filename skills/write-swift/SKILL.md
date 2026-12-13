@@ -40,6 +40,9 @@ backing private and detach it before mutation; a computed setter that forwards t
 object still mutates both copies. Keep public API and stored-data compatibility within the
 requested scope. Do not introduce a protocol or type erasure for one concrete use.
 
+For Apple app extensions, audio or speech capture, Accessibility delivery, or signing-dependent device
+checks, read [native Apple apps](references/native-apple-apps.md) before choosing the target or check.
+
 Done when the affected target, supported environment and responsible owner are explicit.
 
 ## Implement at the owner

@@ -291,7 +291,7 @@ def main(argv=None):
             content = stream.read(MAX_BYTES + 1)
         if len(content) > MAX_BYTES:
             raise InvalidSarif("input exceeds the 20 MiB local-reader limit")
-        log = json.loads(content.decode("utf-8"), object_pairs_hook=unique_object,
+        log = json.loads(content.decode("utf-8-sig"), object_pairs_hook=unique_object,
                          parse_constant=invalid_constant, parse_float=finite_float)
         ledger = review_log(log)
         ledger["source_file"] = str(args.input)

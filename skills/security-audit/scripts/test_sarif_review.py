@@ -233,6 +233,20 @@ class SarifReviewTests(unittest.TestCase):
             self.assertFalse(error_ledger["complete"])
             self.assertIn("20 MiB", error_ledger["error"])
 
+    def test_cli_reads_utf8_bom_sarif_and_preserves_raw_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "bom.sarif"
+            raw_bytes = b"\xef\xbb\xbf" + json.dumps(scan()).encode("utf-8")
+            source.write_bytes(raw_bytes)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([str(source)])
+            ledger = json.loads(output.getvalue())
+            self.assertEqual(code, 0)
+            self.assertTrue(ledger["complete"])
+            self.assertEqual(ledger["result_count"], 1)
+            self.assertEqual(ledger["source_sha256"], hashlib.sha256(raw_bytes).hexdigest())
+
 
 if __name__ == "__main__":
     unittest.main()

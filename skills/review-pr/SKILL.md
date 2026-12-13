@@ -86,7 +86,7 @@ Keep a coverage ledger for every changed path and its status:
 - Track renamed/deleted originals, type and executable-mode changes, symlinks, submodules, generated sources, lockfiles, and binary artifacts.
 - Record the inspection depth per path: `diff only`, `complete file and relevant owners`, `artifact consistency`, or `not inspected` (an inventory, matching blob hashes, or clean diff check does not establish semantic review).
 - Where line review does not fit an artifact, inspect its source-of-truth or contract impact and state the limitation.
-- Review very large PRs in bounded batches rather than silently sampling.
+- Review very large PRs in disjoint path slices that share no file and together cover every changed file, rather than aborting at a size ceiling or silently sampling.
 - Report missing objects, truncated content, or unresolved artifact coverage as explicit gaps blocking unconditional approval while completing independent checks.
 
 ## Step 4: Multi-Perspective Review

@@ -31,6 +31,14 @@ a title reveal or a transition. When the design-reference-library MCP is availab
 confirmed project preferences and search for that visual decision. Open relevant cards and
 cite their IDs in the reference spec. Check timing against the original clip.
 
+When the library has an `explainer-film` collection, search it for explainer structure and
+filter preferences by `applies: film`. If the collection or filter is absent, say so and use
+the references the user supplied. To keep a studied reference for later films, hand it to
+`collect-reference` (explicit only, tell the user to run it). Give it the source link, the
+rights value, the contact-sheet `manifest.json`, and your spec with its measured, estimated,
+and proposed labels. It accepts those inputs and returns a checked card; no original clip goes
+into the library.
+
 1. Sample the clip at 2 frames a second for an overview sheet. Then extract every frame
    around the key event, from a few frames before it starts until it settles. The overview
    finds the event; the consecutive frames show how it moves.

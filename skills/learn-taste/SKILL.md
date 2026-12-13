@@ -70,6 +70,11 @@ boundaries and defaults remain consistent without contradictions, and for catalo
 follow [skill refinement](references/skill-refinement.md) to pick `SKILL.md`, dated
 `references/`, or bundled `scripts/` plus a planted-defect test.
 
+When the lesson is a visual or motion style pattern that several reference cards support
+(from `collect-reference` or an existing library), follow
+[style library promotion](references/style-library.md). Keep inferred style patterns open as
+proposals until the user confirms them.
+
 Apply supported edits when documentation or skill maintenance is within the request. When a
 candidate falls outside authorized edit scope, surface it with these fields instead of
 editing: `lesson`, `scope`, `target owner`, `evidence`, and `proposed wording`. Read-only

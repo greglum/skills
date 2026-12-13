@@ -35,11 +35,16 @@ required behavior.
    Keep narrow display fonts off long text and label fallbacks. Build desktop and web files from the
    same source. Inspect the exact glyph coverage, shape composed and decomposed test words, and
    confirm the browser painted the intended font using the tools and provenance in `references/checks.md`.
-3. **Export from one source.** New CSS, design token JSON, and public rules share an owner.
+3. **Assign icon roles when in scope.** Compare search, disclosure, external links, file actions,
+   and statuses from candidate sets on the actual surfaces. Test at the smallest used size in both
+   themes. Record the selected family, weight, size tiers, license, and permitted exceptions in the
+   project's design rules. Establish which icons change with state, keep accessible button names,
+   and verify the bundled cost of named imports.
+4. **Export from one source.** New CSS, design token JSON, and public rules share an owner.
    Generated files include the same license and build location. A public DESIGN.md explains role
    choices, handling of states, type use, and one concrete example. Publish a deliberate public
    document if the internal spec contains names or plans a visitor should never see.
-4. **Review use.** Compare a live sample in both themes. Exercise keyboard focus, readable text,
+5. **Review use.** Compare a live sample in both themes. Exercise keyboard focus, readable text,
    320px reflow, reduced motion when present, and one downstream import or download. When shipping a
    component kit or Tailwind tokens, verify showcase coverage and token lint contracts per
    `references/checks.md`. Use agents for independent variants and critique. Keep machine

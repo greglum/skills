@@ -103,6 +103,11 @@ belongs. CSS, native controls, and installed libraries come before new runtimes.
 on a browser feature whose support may vary or removing an existing fallback, read the
 [browser support check](references/design-synthesis.md#browser-support-check).
 
+Use the existing icon family for controls. Keep a visible label for unfamiliar actions and an
+accessible name for every icon-only control. Hide the glyph from assistive technology when the
+control already names it. Where an icon only repeats a heading, badge, or label, remove it and
+compare the rendered result. Keep official brand marks separate from interface symbols.
+
 Make the slice usable end to end, then extend the language across the requested scope,
 checking the non-obvious traps in [craft guidance](references/design-synthesis.md#craft-that-survives-real-content)
 and [surface requirements](references/design-synthesis.md#fit-the-surface-to-its-job). When
