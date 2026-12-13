@@ -86,8 +86,14 @@ def inventory(repo, budget, repo_cap):
         current = (login, upstream["id"], history["totalCount"])
         if not login or upstream["nameWithOwner"].casefold() != repo.casefold():
             raise ValueError("Verify signed-in account and canonical upstream")
-        if identity is not None and current != identity:
-            raise ValueError("Account, repository or PR count changed during pagination")
+        if identity is not None:
+            if current[:2] != identity[:2]:
+                raise ValueError("Account or repository changed during pagination. Rebind before retrying.")
+            if current[2] != identity[2]:
+                raise ValueError(
+                    "PR count changed during pagination. Discard partial results. "
+                    f"Search repo:{repo} is:pr author:{login} across all states."
+                )
         identity = current
         for pr in history["nodes"]:
             if pr["id"] in seen:

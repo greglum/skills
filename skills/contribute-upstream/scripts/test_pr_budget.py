@@ -60,6 +60,16 @@ class BudgetTest(unittest.TestCase):
             with self.subTest(args=args):
                 self.assertEqual(self.run_cli(replies, *args)["budget"]["remaining"], remaining)
 
+    def test_only_count_drift_offers_an_author_search(self):
+        first = page([row(1, "MERGED")], 2, "more")
+        more = page([row(2, "CLOSED")], 3)
+        for login, expected in [("dev", True), ("other", False)]:
+            with self.subTest(login=login):
+                more["viewer"]["login"] = login
+                data = self.run_cli({"first": first, "more": more}, status=2)
+                self.assertEqual(set(data), {"error"})
+                self.assertEqual("repo:org/project is:pr author:dev" in data["error"], expected)
+
     def test_partial_or_inconsistent_inventory_returns_only_an_error(self):
         for response in [page([], 1), page([row(1, "OPEN"), row(1, "OPEN")], 2),
                          page([row(2, "OPEN")], 1), {"repository": None}]:
