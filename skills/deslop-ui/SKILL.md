@@ -24,6 +24,7 @@ audit, and as the first pass over any screen. **Edit** applies the fixes; use it
 fix, deslop, modernize, or sharpen.
 
 Optional companion skills (`fit-surface` for geometry collection, `deslop` for copy rewrites,
+`declutter-ui` for stacked navigation and facts repeated across one screen,
 and `frontend-design` or repository UI audit skills) help when available; when absent,
 read the design owners and audit geometry, copy, and UI directly without installing helpers.
 Resolve bundled scripts from this skill's directory and targets from the destination repository.

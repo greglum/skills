@@ -17,6 +17,7 @@
       "contribute-upstream",
       "converge-architecture",
       "create-pr",
+      "declutter-ui",
       "deep-research",
       "delete-comment",
       "delete-first",
@@ -126,6 +127,7 @@
       "client-parity",
       "collect-reference",
       "creative-direction",
+      "declutter-ui",
       "design-system-craft",
       "deslop",
       "deslop-ui",
@@ -251,6 +253,10 @@
     ],
     "create-pr": [
       "monitor-pr"
+    ],
+    "declutter-ui": [
+      "deslop-ui",
+      "fit-surface"
     ],
     "delete-first": [
       "simplify-code"
