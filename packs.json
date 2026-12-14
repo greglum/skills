@@ -50,6 +50,7 @@
       "property-testing",
       "prototype",
       "reconcile-migration",
+      "refine-dataviz",
       "reframe",
       "refresh-worktrees",
       "repository-cleanup",
@@ -139,6 +140,7 @@
       "parallax-story",
       "polish-animations",
       "prototype",
+      "refine-dataviz",
       "review-animations",
       "sound-design",
       "svg-illustration",
@@ -351,6 +353,10 @@
     ],
     "prune-agent-context": [
       "encode-correction"
+    ],
+    "refine-dataviz": [
+      "deslop-ui",
+      "fit-surface"
     ],
     "refresh-worktrees": [
       "repository-cleanup"

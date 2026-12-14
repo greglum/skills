@@ -93,6 +93,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`prune-agent-context`](../skills/prune-agent-context/SKILL.md) | Audit agent-facing text, replace enforceable rules with code/lints/tests, and prune prose via blinded A/B/C ablations. | By name |
 | [`reconcile-metric`](../skills/reconcile-metric/SKILL.md) | Trace a disputed aggregate to source records and recalculate it independently. | Automatic |
 | [`reconcile-migration`](../skills/reconcile-migration/SKILL.md) | Plan, rehearse, or audit a data migration and reconcile tables, columns, key hashes, and drop rules. | Automatic |
+| [`refine-dataviz`](../skills/refine-dataviz/SKILL.md) | Improve the charts, KPI tiles, and dashboards already in a web, desktop, or mobile app inside its own chart library: right form per question, curated color, every data state, proved by captures. | Automatic |
 | [`reframe`](../skills/reframe/SKILL.md) | Teach engineering terms and analogies for vague build asks, then rewrite. | By name |
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
 | [`repo-housekeeping`](../skills/repo-housekeeping/SKILL.md) | Coordinate a multi-wave, sub-agent-backed repository housekeeping sweep in verifiable PR steps. | By name |
