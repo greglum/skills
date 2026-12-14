@@ -1,0 +1,7 @@
+interface:
+  display_name: "Refine Dataviz"
+  short_description: "Improve the charts, KPI tiles, and dashboards already in an app"
+  default_prompt: "Use $refine-dataviz to audit this app's charts and KPI tiles against its users' workflows, then propose the smallest fixes inside its own chart library."
+
+policy:
+  allow_implicit_invocation: true

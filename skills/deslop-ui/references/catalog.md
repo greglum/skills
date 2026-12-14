@@ -47,7 +47,7 @@ looks generated through decoration.
 | S4 | Uniform everything: every section the same height, gap, and shape | No hierarchy of importance | The primary task gets the height and width; secondary readings fold |
 | S5 | Generic sidebar plus top bar that could belong to any SaaS | The layout mean | Navigation named in the product's vocabulary, grouped by the user's jobs |
 | S6 | A `100vh` marketing hero band on a working screen | Marketing pattern blocking live work | Open directly in the workspace behind a one-line masthead with the actions the user came for |
-| S7 | Decorative charts: a sparkline or donut that answers no question | Chart as texture | Charts that answer a named question, with the axis and unit, or none |
+| S7 | Decorative charts: a sparkline or donut that answers no question | Chart as texture | Charts that answer a named question, with the axis and unit, or none; run `refine-dataviz` for a full chart and KPI pass when it is installed |
 | S8 | Bento grid for its own sake | Apple marketing shorthand | A grid that follows reading order and data relationships |
 | S9 | Logo soup, fake testimonial carousels, "trusted by" rows | Landing-page filler | Remove, or one verifiable proof |
 | S10 | Modal for everything | Easiest container to generate | Inline edit, a drawer for a record, a modal only for a decision |
