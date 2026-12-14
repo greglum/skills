@@ -1,0 +1,7 @@
+interface:
+  display_name: "Declutter UI"
+  short_description: "Cut stacked tabs, repeated facts, and excess chrome screen by screen"
+  default_prompt: "Use $declutter-ui to audit this app's screens for stacked navigation, repeated facts and actions, and excess chrome, then propose the smallest fixes."
+
+policy:
+  allow_implicit_invocation: true

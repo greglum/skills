@@ -54,6 +54,7 @@ looks generated through decoration.
 | S11 | Numbered 01/02/03 markers on content that is not a sequence | Order implied for decoration | Numbers only for steps or real order |
 | S12 | Hand-rolled ARIA widget roles (`div`/`span`/`button role="listbox"`, `"menu"`, `"dialog"`, `"tablist"`, `"tree"`, `"switch"`) outside primitives when a primitive library is installed | Reinvented keyboard, focus, and overlay edge cases | Compose the installed primitive library or its app-owned wrapper instead |
 | S13 | Hand-rolled chat scroll-follow hooks (`useStickToBottom`, custom `ResizeObserver` `scrollTop` math) when chat primitives ship | Streaming anchor jumps and scroll-away regressions | Reuse the design system's scroll-anchoring chat primitive (such as `MessageScroller`) |
+| S14 | Stacked switching layers (a tab strip under a tab strip, a third view switcher in one toolbar) or the same count repeated in a header, summary strip, and chart headline | Each component generated in isolation, never read as one screen | One switcher per level and each fact once per screen; run `declutter-ui` for the whole-screen pass when it is installed |
 
 ## Conceptual
 

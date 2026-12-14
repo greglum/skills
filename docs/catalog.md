@@ -34,6 +34,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`create-pr`](../skills/create-pr/SKILL.md) | Create a PR after checking the repository, head, base, push destination, and existing PRs. | By name, Codex only |
 | [`creative-direction`](../skills/creative-direction/SKILL.md) | Diverge with seeded wildcard cards, lock mutually exclusive concepts, assemble moodboards, and write a brand identity spec. | Automatic |
 | [`deep-research`](../skills/deep-research/SKILL.md) | Run bounded multi-agent research across non-overlapping primary sources and synthesize a cited report. | Automatic |
+| [`declutter-ui`](../skills/declutter-ui/SKILL.md) | Cut stacked tabs and switchers, repeated facts and actions, and excess chrome, one whole screen at a time, on web, desktop, or mobile. | Automatic |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive comments, move decisions to ADRs, and set up a comment-ban ratchet. | By name |
 | [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
 | [`deprecation-and-migration`](../skills/deprecation-and-migration/SKILL.md) | Retire legacy APIs or features, run expand/contract schema rollouts, or migrate internal callers cleanly. | Automatic |
