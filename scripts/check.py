@@ -440,4 +440,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print("Usage: check.py\n\n" + __doc__)
+        sys.exit(0)
     sys.exit(main())
