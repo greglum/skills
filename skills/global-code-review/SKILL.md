@@ -171,5 +171,5 @@ Stay on how the code is written. Out of scope here:
 
 - Whether the change implements what an issue asked for, or defects in it. Use
   `review-pr`.
-- Diagnosing a bug the change introduced. Use `diagnosing-bugs`.
+- Diagnosing a bug the change introduced. Suggest `diagnosing-bugs` for a separate investigation.
 - Rewriting the code. Report findings; applying fixes is a separate step.

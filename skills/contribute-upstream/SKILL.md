@@ -74,7 +74,7 @@ each require the user to name them explicitly. Other hosts use the same checks b
    conflicts against current intent. Choose routine implementation, test and
    recovery steps without prompting. Escalate material trade-offs the evidence
    cannot settle.
-   Use `diagnosing-bugs` and `tdd` or reproduce the failure, show a failing check,
+   Reproduce the failure, show a failing check,
    apply the smallest fix and rerun it. Use `find-bug-variants` or inspect sibling
    callers for the same cause. Defer independent problems. Review with
    `review-pending-changes`, `audit-ai-code` or inspect the full diff for regressions,

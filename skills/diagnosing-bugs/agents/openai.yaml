@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnose Bugs"
+  short_description: "Isolate a hard bug with a reproducible failure"
+policy:
+  allow_implicit_invocation: false
