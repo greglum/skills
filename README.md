@@ -15,7 +15,7 @@ Each skill is a `SKILL.md` plus on-demand references and zero-dependency checks.
 
 ## Quick install
 
-Install one skill or one pack. The catalog has 126 skills. Full symlink troubleshooting is in the [docs hub](docs/README.md#install-details).
+Start with one skill for a specific task. The catalog has 126 skills. Full symlink troubleshooting is in the [docs hub](docs/README.md#install-details).
 
 ```bash
 npx skills add greglum/skills --skill <name>
@@ -23,7 +23,7 @@ npx skills add greglum/skills --skill <name>
 
 Leave off `--skill` to browse and pick. Works in Claude Code, Codex, Cursor, Antigravity, Copilot, OpenCode, and other Agent Skills hosts.
 
-In Claude Code:
+For a whole pack in Claude Code, check its [members](packs.json) first.
 
 ```text
 /plugin marketplace add greglum/skills
@@ -42,7 +42,7 @@ python3 scripts/install.py --dry-run --only fit-surface,guided-review
 python3 scripts/install.py --only fit-surface,guided-review
 ```
 
-`--harness claude`, `--harness codex`, `--harness antigravity`, or `--harness all`. The default, `both`, links Codex and Claude Code. Use `--pack` for a curated group.
+`--harness claude`, `--harness codex`, `--harness antigravity`, or `--harness all`. The default, `both`, links Codex and Claude Code. Use `--pack` for a group. Omitting both selection flags installs the full catalog for the selected harnesses.
 
 | Agent | Install | Skill path | Invoke |
 | --- | --- | --- | --- |

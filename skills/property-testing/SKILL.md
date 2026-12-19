@@ -32,10 +32,10 @@ maintenance value under the repository's test-value bar:
   wrappers, or tests that mock out the behavior they claim to verify. Use a
   concise unit or integration slice instead.
 
-Hand off adjacent work to its dedicated skill when installed:
+For adjacent work, check which skills are installed and respect their invocation modes.
 
-- Vertical-slice red-green feature or fix work: `tdd`
-- Root-cause isolation from a single failing reproduction: `diagnosing-bugs`
+- Vertical-slice red-green feature or fix work: `tdd` on request
+- Root-cause isolation from a single failing reproduction: `diagnosing-bugs` on request
 - Suite-wide speedups, timing budgets, or pruning live tests: `tune-tests`
 - Threat modeling, exploit verification, or SARIF triage: `security-audit`
 
@@ -94,8 +94,7 @@ its cause before changing production code:
    an internal helper). Build a constructive valid generator or test the public
    validation boundary instead.
 3. **Real implementation defect**: valid inputs break a real contract requirement.
-   Fix the implementation cleanly, or hand off complex failure isolation to
-   `diagnosing-bugs`.
+   Isolate the cause before fixing it. Use `diagnosing-bugs` only on request.
 
 Decide deliberately whether to pin a minimized deterministic regression seed or
 explicit example case alongside the property:

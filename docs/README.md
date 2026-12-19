@@ -31,12 +31,12 @@ Install from the root [Quick install](../README.md#quick-install) section, then 
 
 ## Install details
 
-`scripts/install.py` links each skill from your clone into your harness skill folders, so keep the clone in one place. It warns about companions listed in [`packs.json`](../packs.json) and does not install skills you did not name. It does not edit provider settings, credentials, or Git hooks. An identical directory in `~/.agents/skills` is archived before linking. Differing copies, real files in `~/.claude/skills` or `~/.gemini/config/skills`, and links to another clone are reported and left untouched.
+`scripts/install.py` links each skill from your clone into your harness skill folders, so keep the clone in one place. Without `--only` or `--pack`, a normal install selects the entire catalog. Combining these flags installs the union of both selections. Missing companions in [`packs.json`](../packs.json) produce warnings. Narrowing a selection leaves existing links in place. It does not edit provider settings, credentials, or Git hooks. An identical directory in `~/.agents/skills` is archived before linking. Differing copies, real files in `~/.claude/skills` or `~/.gemini/config/skills`, and links to another clone are reported and left untouched.
 
 ```bash
 python3 scripts/install.py --list-packs
-python3 scripts/install.py --dry-run --pack engineering,data
-python3 scripts/install.py --pack engineering,data --only fit-surface
+python3 scripts/install.py --dry-run --only fit-surface
+python3 scripts/install.py --only fit-surface
 ```
 
 After `git pull`, repeat the dry run for the skills you linked. To preview removal of links whose skills left the catalog:

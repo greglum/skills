@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test-Driven Development"
+  short_description: "Build or fix behavior in test-first cycles"
+policy:
+  allow_implicit_invocation: false
