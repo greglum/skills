@@ -1,10 +1,14 @@
 ---
 name: audit-ai-code
-description: "Audit AI-assisted changes before commit for AI defects (extra seams, mirrored state, failure leaks, races, unverified names); --fix if asked. Not for dead code (delete-first), refactors (simplify-code), standards (global-code-review), unchanged source (review-source), security-audit, state-machine-audit, or defect reviews (review-pr, review-pending-changes)."
+description: "Audit AI-assisted changes before commit for AI defects (extra seams, mirrored state, failure leaks, races, unverified names); --fix if asked. Explicit-only (/audit-ai-code or $audit-ai-code). Not for dead code (delete-first), refactors (simplify-code), standards (global-code-review), unchanged source (review-source), security-audit, state-machine-audit, or defect reviews (review-pr, review-pending-changes)."
+disable-model-invocation: true
 compatibility: Requires Git and read access to the target files and repository standards (such as AGENTS.md). Report mode is read-only; applying fixes with --fix requires write access and an explicitly authorized current-worktree target. Runs the repository's existing checks after edits; report missing checks as unavailable.
 ---
 
 # Audit AI code
+
+Invocation guard: run only when the user explicitly names `/audit-ai-code`, `$audit-ai-code`, or `audit-ai-code` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
 Find recurring structural defects that AI-assisted code introduces into changed scope, report confirmed findings, and apply the smallest fix only when explicitly asked (`--fix`). Defer stack-specific rules, canonical helper lists, and verification gates to the repository's `AGENTS.md` and local standards.
 

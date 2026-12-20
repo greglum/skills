@@ -38,8 +38,8 @@ Gather facts from the current conversation and read-only workspace or Git inspec
    - **Unverified:** list unrun, skipped, filtered/mocked, stale, or unavailable checks (due to missing tools, offline sandbox, or missing credentials) with the reason.
 5. **Artifact pointers:** list existing specs, plans, ADRs, commits, diff ranges, PR URLs, logs, and issue keys by exact path, SHA, or URL. Do NOT copy or duplicate their body text; note only why each pointer matters and its current state.
 6. **Suggested skills:** separate recommendations into:
-   - **Automatic skills:** skills the next agent may select when relevant (for example `continue-pr`, `docs-sync`, `review-source`, `audit-ai-code`, `graph-engineering`, `app-verifier`).
-   - **Explicit `/skill` recommendations:** explicit-only workflows requiring user confirmation and explicit invocation (for example `/to-tickets`, `/reframe`, `/design-interview`, `/harden-skill`, `/create-pr`, `/land-pr`).
+   - **Automatic skills:** skills the next agent may select when relevant (for example `continue-pr`, `docs-sync`, `review-source`, `graph-engineering`, `app-verifier`).
+   - **Explicit `/skill` recommendations:** explicit-only workflows requiring user confirmation and explicit invocation (for example `/audit-ai-code`, `/global-code-review`, `/to-tickets`, `/reframe`, `/design-interview`, `/harden-skill`, `/create-pr`, `/land-pr`).
    Note that suggestions are advisory; the receiving agent skips any skill not installed in its harness.
 7. **Next action:** name one concrete first move for the receiving session (or the exact blocking question to ask the user first), followed by ordered next steps and stop conditions.
 

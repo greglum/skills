@@ -1,8 +1,12 @@
 ---
 name: global-code-review
-description: "Review a diff against user-named and repo coding standards and check for over-engineering, even without repo rules. Not for spec fit, refactors (simplify-code), AI tells (audit-ai-code), unchanged source (review-source), deletion (delete-first), tours (guided-review), or defect reviews (review-pr, review-pending-changes, review-recent-commits)."
+description: "Review a diff against user-named and repo coding standards and check for over-engineering, even without repo rules. Explicit-only (/global-code-review or $global-code-review). Not for spec fit, refactors (simplify-code), AI tells (audit-ai-code), unchanged source (review-source), deletion (delete-first), tours (guided-review), or defect reviews (review-pr, review-pending-changes, review-recent-commits)."
+disable-model-invocation: true
 compatibility: Requires Git. Reads the user's standards file when one is named; without one, says so and continues with the repository's documented standards only, without inventing rules.
 ---
+
+Invocation guard: run only when the user explicitly names `/global-code-review`, `$global-code-review`, or `global-code-review` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
 Review a committed range or uncommitted diff against a standards set assembled from two layers:
 
