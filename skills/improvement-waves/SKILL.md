@@ -126,9 +126,9 @@ For each wave `N`:
 
 1. **Evaluate (Discovery Swarm + Fresh Read-Only Advisor):**
    - Fan out parallel read-only scouts across relevant improvement axes and route specialist
-     inspections to catalog owners (`review-source`, `audit-ai-code`, `delete-first`,
-     `simplify-code`, `tune-tests`, `state-machine-audit`, `security-audit`, `docs-sync`, and
-     explicit-only `find-feature-opportunities` when requested). Prefer `local-offload` for
+     inspections to catalog owners (`review-source`, `audit-ai-code`, `tune-tests`,
+     `state-machine-audit`, `security-audit`, `docs-sync`, and explicit-only `delete-first`,
+     `simplify-code`, or `find-feature-opportunities` when requested). Prefer `local-offload` for
      oversized log/diff/multi-file reading when available.
    - Pass scout findings, current diff/revision, `rejected_ids`, and `pending_tier2` to a **fresh
      Read-Only Advisor** (`flagship` or `apex`, **medium** effort; `fresh: true` required in

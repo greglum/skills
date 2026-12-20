@@ -8,8 +8,8 @@ Every proposed item must cite concrete `path:line` evidence, an owning layer, a 
 
 | Axis | Qualifying material improvements | Reject as non-qualifying churn |
 | --- | --- | --- |
-| **cleanup** | Proven dead code or unused exports (`delete-first`), stale/misleading comments or drifted docs (`docs-sync`), orphaned configs, resource-lifetime leaks (open handles, timers, temp files), duplicate helpers beside canonical owners. | Formatting-only diffs, moving files without reducing coupling, deleting code with unproven external/dynamic callers. |
-| **simplification** | Removing redundant abstractions, single-caller seams, duplicated logic (3+ real call sites or clear single-owner consolidation via `simplify-code`), or shallow pass-through wrappers. | Splitting code just to shrink line counts without hiding complexity, speculative generic factories, preference-only renames. |
+| **cleanup** | Proven dead code or unused exports (explicit-only `delete-first` when requested), stale/misleading comments or drifted docs (`docs-sync`), orphaned configs, resource-lifetime leaks (open handles, timers, temp files), duplicate helpers beside canonical owners. | Formatting-only diffs, moving files without reducing coupling, deleting code with unproven external/dynamic callers. |
+| **simplification** | Removing redundant abstractions, single-caller seams, duplicated logic (3+ real call sites or clear single-owner consolidation via explicit-only `simplify-code` when requested), or shallow pass-through wrappers. | Splitting code just to shrink line counts without hiding complexity, speculative generic factories, preference-only renames. |
 | **optimization** | Eliminating N+1 queries, unbounded scans, redundant allocations/renders, cold-start/runtime bottlenecks, user-visible latency or slow/flaky test suites (`tune-tests`, `compare-experiments`) backed by matched measurements. | Micro-optimizations on cold paths without measurement, speculative caching that adds stale-state risk, skipping required checks. |
 | **enhancement** | High-leverage user-requested capabilities, dormant half-built workflows (`find-feature-opportunities` when invoked explicitly), missing failure-path resilience, trust-boundary validation, liveness/deadlock fixes, or high-value non-vacuous test coverage clearing the repository's test-economy bar (`tdd`, `review-source`). | Unrequested scope creep, speculative flags ahead of a second value, low-value snapshot/mock-behavior tests, vacuous assertions. |
 
@@ -34,8 +34,8 @@ Delegate specialized inspections and fixes to their owning catalog skills rather
 | --- | --- | --- |
 | Swarm dispatch & live routing | `orchestrate-agents` | Disjoint path ownership, account rotation, failover, lane receipts |
 | Tier 1 forks & Tier 2 packets | `jedi-council` | Multi-family isolated proposals, blind peer review, Condorcet/Borda tally |
-| Dead code & overbuilt layers | `delete-first` | Blind refutation before deleting code or unused layers |
-| Behavior-preserving cleanup | `simplify-code` | Consolidate owners and clarify control flow without breaking contracts |
+| Dead code & overbuilt layers (Explicit-only) | `delete-first` | Blind refutation before deleting code or unused layers when requested |
+| Behavior-preserving cleanup (Explicit-only) | `simplify-code` | Consolidate owners and clarify control flow without breaking contracts when requested |
 | Unchanged source & AI diff audit | `review-source`, `audit-ai-code`, `global-code-review` | Defect discovery, AI tendency checks (`T1`-`T11`), standards compliance |
 | Enhancement discovery (read-only) | `find-feature-opportunities` | Explicit-only sweep of dormant data, half-built flows, and role gaps |
 | Concurrency & security boundaries | `state-machine-audit`, `security-audit` | Lifecycle/async race modeling and trust-boundary threat checks |

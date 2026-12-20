@@ -1,10 +1,14 @@
 ---
 name: delete-first
-description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never in feature/bug work. Not for premises (first-principles-audit), refactors or comments (simplify-code, delete-comment), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), IaC (iac-teardown), tests (tune-tests), or branches (repository-cleanup).
+description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never in feature/bug work. Explicit-only (/delete-first or $delete-first). Not for premises (first-principles-audit), refactors or comments (simplify-code, delete-comment), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), IaC (iac-teardown), tests (tune-tests), or branches (repository-cleanup).
+disable-model-invocation: true
 compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 
 # Delete first
+
+Invocation guard: run only when the user explicitly names `/delete-first`, `$delete-first`, or `delete-first` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
 Scope the pass strictly to the target the user named (a module, directory, PR, or whole
 repository). Never run this pass during ordinary feature or bug work. When the requested scope
@@ -148,8 +152,8 @@ succeed. Do not commit, push or open a PR unless the user asked.
 ## 6. Simplify what remains
 
 Now that the cuts exist, rescan the touched paths and newly orphaned callees for indirection,
-flags, branches, and parameters that only served the deleted parts. Use `simplify-code` in dry-run mode when it is
-available; otherwise do this pass by hand, preserving behavior. Each result is a new
+flags, branches, and parameters that only served the deleted parts. Use `simplify-code` (`/simplify-code`, `$simplify-code`, or by name) in dry-run mode when
+explicitly requested and available in the session; otherwise do this pass by hand, preserving behavior. Each result is a new
 candidate: send it through step 4 before applying it. Then stop.
 
 ## 7. Prove

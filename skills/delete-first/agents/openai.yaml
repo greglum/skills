@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delete First"
+  short_description: "Cut dead code or overbuilt layers via blind refutation"
+  default_prompt: "Use $delete-first to audit the named scope for dead code and overbuilt layers using blind refutation; propose cuts unless changes were requested."
+policy:
+  allow_implicit_invocation: false
