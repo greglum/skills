@@ -2,7 +2,7 @@
 name: deslop
 description: Remove AI tells from prose in docs, READMEs, and i18n or UI copy strings (plain-language, de-AI), keeping facts intact. Audits report without editing. Not for UI layouts (deslop-ui), doc drift (docs-sync), social drafting, or code refactoring (simplify-code).
 license: MIT
-compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). scripts/preserve.py needs Python 3.10+ and the standard library. Vale, optional prose-rewrite or prose-rubric skills, and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
+compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). scripts/preserve.py needs Python 3.10+ and the standard library. Vale and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
 metadata:
   version: "1.0.0"
 ---
@@ -18,12 +18,11 @@ use it when asked to check, scan, or audit, and as the first pass over UI copy i
 **Edit** applies the rewrite; use it when asked to fix, rewrite, simplify, humanize, or
 deslop. An audit ends with an offer to edit.
 
-When available, use optional prose-rewrite or prose-rubric skills alongside Vale through
-`scripts/lint.sh` (mechanical style checks) and `scripts/tells.sh` (the bundled mechanical
-grep subset; optional external skills supplement semantic review). Resolve bundled scripts
-from this skill's directory and target paths from the destination repository. Check helper
-availability first. If a helper is missing, continue direct prose review against the user's
-voice and project rules, and name its check as unrun. Do not install tools or invent
+Run Vale through `scripts/lint.sh` (mechanical style checks) alongside `scripts/tells.sh`
+(the bundled mechanical grep subset), plus direct semantic prose review. Resolve bundled
+scripts from this skill's directory and target paths from the destination repository. Check
+helper availability first. If Vale is missing, continue direct prose review against the
+user's voice and project rules, and name its check as unrun. Do not install tools or invent
 external evaluation results. On a cold Vale cache, `scripts/lint.sh` fails closed unless
 `--sync` is passed after confirming network download authority for Vale style packages. Read
 [sources and Vale notes](references/sources.md) only when reviewing upstream provenance or
@@ -51,17 +50,16 @@ Vale rule configuration.
    before list. In audit mode, pair this with a read for patterns `tells.sh` cannot grep
    (forced triads, repeated openings, one-line closers), skip Steps 3 through 6, and jump
    directly to Step 7.
-3. **Rewrite** with an optional prose-rewrite skill if available, or direct prose judgment: mark tells strongest first, draft,
+3. **Rewrite** with direct prose judgment: mark tells strongest first, draft,
    check the five survivors (a not-X-but-Y contrast, a one-line closer, a dash,
    a triad, a bold label), then write the final text. A bold label earns its place when
    it states a claim ("Keys stay private"), not when it names a topic followed by
    fragments. Do not swap tells for telegraphic fragments, dropped articles or verbs,
    or arrows standing in for sentences. Prose changes only. For
    UI copy, apply [references/ui-copy.md](references/ui-copy.md) alongside.
-4. **Check** with an optional prose-rubric skill if available, or direct prose review:
-   confirm clear language, preserved facts, and accurate meaning. A fail means fix the draft
-   and check again. When no external rubric skill is available, report the direct check
-   without claiming an external rubric passed.
+4. **Check** with direct prose review: confirm clear language, preserved facts, and accurate
+   meaning. A fail means fix the draft and check again. Report the direct check without
+   claiming an external evaluation passed.
 5. **Re-run step 2.** Give each remaining hit a disposition: fixed, or kept with
    the reason. Reasons that hold: a domain or product word, a quoted example, a
    claim-form heading or label ("Releases are verified"), a state adjective
