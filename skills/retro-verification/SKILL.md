@@ -165,6 +165,11 @@ Keep the report under 150 lines:
 6. Watched, unattributed or rejected items, one line each.
 7. The next decision for the user.
 
+For review escapes, the report's verified fix and introducing-change pairs (traced from
+`escapes.json`) can seed a separate, user-started run: Claude Code's `/eval-builder` to tune
+`REVIEW.md`, or `agent-evals` paired code-review evals that match each with a healthy PR and track
+Recall and Noise across models. This skill runs neither.
+
 Label each number as measured, source-reported or estimated. Save the report in `reports/` and update
 the ledger only on a tracked run. Set `last_sha` to the collector's `coverage.marker_advance` only
 when it is not null and `find_escapes.py` reported no gaps, and set `completed_at` on every completed

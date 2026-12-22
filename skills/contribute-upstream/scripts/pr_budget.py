@@ -133,7 +133,7 @@ class Parser(argparse.ArgumentParser):
 def main():
     parser = Parser(description=__doc__)
     parser.add_argument("repo")
-    parser.add_argument("--budget", type=int, default=3)
+    parser.add_argument("--budget", type=int, default=5)
     parser.add_argument("--repo-cap", type=int)
     try:
         print(json.dumps(inventory(**vars(parser.parse_args()))))

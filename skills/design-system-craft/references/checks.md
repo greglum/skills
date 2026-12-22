@@ -8,6 +8,14 @@ a build or interchange contract.
   shows why roles and palette ramps serve different jobs. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
   sets a 4.5:1 AA floor for ordinary text and 3:1 for qualifying large text and required non-text
   boundaries. Those ratios do not measure a whole page's accessibility.
+- **Composited blend-mode contrast:** Added December 15, 2026. A declared foreground color is not
+  the painted color under `mix-blend-mode`, so a static checker or `axe-core` result is not proof.
+  Scope additive modes such as `plus-lighter` to dark themes and set `isolation: isolate` on the
+  colored container so the blend cannot reach the page behind it. Declare an opaque color first and
+  apply the blend inside `@supports (mix-blend-mode: plus-lighter)`. On light themes, override to
+  `mix-blend-mode: normal` with an opaque color. In the rendered page, sample solid glyph pixels
+  (not anti-aliased edges) and the background behind them (capture again with the text hidden), then
+  compute the ratio at the lowest-contrast gradient stops and states. Name the browsers sampled.
 - [Glyphs spacing](https://glyphsapp.com/learn/spacing) puts spacing before pair fixes.
   [Google Fonts build tools](https://googlefonts.github.io/gf-guide/build.html) support editable
   UFO, Glyphs, or designspace sources. A single code-authored cut can use

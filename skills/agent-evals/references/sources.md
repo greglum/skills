@@ -10,6 +10,7 @@ Observed December 6, 2026. Original synthesis and standalone zero-dependency imp
 - NIST/CAISI, SWE-bench Verified/Pro, Poolside AI, and Berkeley RDI coding-agent evaluation audits: git-history (`git log`) future-commit leakage, held-out test tampering / reward hacking, outbound network air-gapping, and trajectory auditing.
 - OpenAI, Eval-Driven Development and trace grading guidance (2025-2026): treating the full model + harness + tools stack as the evaluated unit and converting trace failure clusters into permanent automated evals.
 - Promptfoo, Inspect AI (UK AISI), and Harbor evaluation harness patterns: sandboxed execution isolation, CI quality gates, and reproducible trial receipts.
+- Anthropic, Claude Code [`/eval-builder`](https://code.claude.com/docs/en/eval-builder) (observed December 15, 2026): replaying bug-introducing and healthy past PRs through `/code-review`, per-bug recall by majority of trials, noise as comments per healthy-PR review, and `REVIEW.md` tuning with a held-out split.
 
 ## Intentional departures
 

@@ -114,11 +114,29 @@ def _eval_git_config(
             state["hooks_path"] = val
 
 
+def _dispatcher_gate(home: Path | HomeBoundary, directory: tuple[str, ...]) -> bool:
+    """Recognize the shared Bash dispatcher's guarded call without executing hook code."""
+    with _boundary_ctx(home) as hb:
+        dispatcher = hb.read_file_contained((*directory, "_dispatch"))
+        if not dispatcher or not dispatcher[2] & 0o111:
+            return False
+        active = _active_hook_lines(dispatcher[0].decode("utf-8", errors="replace"))
+        guard = 'if [ "$hook" = "pre-commit" ]; then'
+        call = '"$hooks_dir/check-staged-size" || exit $?'
+        lines = active.splitlines()
+        if (guard, call) not in zip(lines, lines[1:]):
+            return False
+        gate = hb.read_file_contained((*directory, "check-staged-size"))
+        return bool(gate and gate[2] & 0o111 and gate[0].strip())
+
+
 def _inspect_hooks(
     pre_commit_raw: bytes,
     pre_commit_mode: int,
     pre_commit_label: str,
     pre_push_info: tuple[bytes, int, str] | None,
+    home: Path | HomeBoundary,
+    directory: tuple[str, ...],
 ) -> dict[str, Any]:
     if not (pre_commit_mode & 0o111):
         return {
@@ -156,6 +174,17 @@ def _inspect_hooks(
             }
         push_note = "pre-push checked"
 
+    if pc_active == 'exec "$(dirname "$0")/_dispatch" "pre-commit" "$@"':
+        try:
+            valid = _dispatcher_gate(home, directory)
+        except OSError as exc:
+            return {"check": "global_hooks", "status": "fail", "detail": f"dispatcher error: {exc}"}
+        return {
+            "check": "global_hooks",
+            "status": "pass" if valid else "fail",
+            "detail": f"{pre_commit_label} via _dispatch ({push_note}): "
+                      + ("size gate found" if valid else "missing executable dispatcher, guarded call or size gate"),
+        }
     if "check-staged-size" not in pc_active:
         return {
             "check": "global_hooks",
@@ -235,7 +264,7 @@ def check_global_hooks(home: Path | HomeBoundary, explicit_hooks_path: str | Non
                 pp_info = (pp_raw, pp_mode, str(pre_push))
             except OSError as exc:
                 return {"check": "global_hooks", "status": "fail", "detail": f"pre-push error: {exc}"}
-        return _inspect_hooks(pc_raw, pc_mode, str(pre_commit), pp_info)
+        return _inspect_hooks(pc_raw, pc_mode, str(pre_commit), pp_info, hooks_dir, ())
 
     with _boundary_ctx(home) as hb:
         kind, payload = _resolve_git_hooks_dir(hb)
@@ -267,4 +296,4 @@ def check_global_hooks(home: Path | HomeBoundary, explicit_hooks_path: str | Non
                 pp_info = (pp_loaded[0], pp_loaded[2], "/".join(pp_rel))
         except OSError as exc:
             return {"check": "global_hooks", "status": "fail", "detail": f"pre-push error: {exc}"}
-        return _inspect_hooks(pc_raw, pc_mode, "/".join(pc_rel), pp_info)
+        return _inspect_hooks(pc_raw, pc_mode, "/".join(pc_rel), pp_info, hb, hooks_rel)

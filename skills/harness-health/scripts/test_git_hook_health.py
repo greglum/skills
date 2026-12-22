@@ -21,6 +21,28 @@ class GitHookHealthTests(unittest.TestCase):
         pre_commit.write_text("#!/bin/sh\n\"$(dirname \"$0\")/check-staged-size\" || exit 1\n", encoding="utf-8")
         os.chmod(pre_commit, 0o755)
 
+    def test_dispatch_requires_pre_commit_branch_and_executable_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            home = Path(td)
+            hooks = home / "hooks"
+            self._make_valid_hooks(hooks)
+            (home / ".gitconfig").write_text("[core]\n hooksPath = ~/hooks\n")
+            (hooks / "pre-commit").write_text('exec "$(dirname "$0")/_dispatch" "pre-commit" "$@"\n')
+            dispatcher = hooks / "_dispatch"
+            gate = hooks / "check-staged-size"
+            gate.write_text("#!/bin/sh\nexit 1\n")
+            for event, mode, expected in [
+                ("pre-push", 0o755, "fail"), ("pre-commit", 0o644, "fail"), ("pre-commit", 0o755, "pass")
+            ]:
+                dispatcher.write_text(
+                    f'if [ "$hook" = "{event}" ]; then\n  "$hooks_dir/check-staged-size" || exit $?\nfi\n'
+                )
+                dispatcher.chmod(0o755)
+                gate.chmod(mode)
+                for path in (None, str(hooks)):
+                    with self.subTest(event=event, mode=mode, path=path):
+                        self.assertEqual(chh.check_global_hooks(home, path)["status"], expected)
+
     def test_outside_fifo_and_malformed_include_never_opened_by_git_startup(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

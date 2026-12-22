@@ -29,7 +29,7 @@ fails, and `2` on invalid CLI arguments or missing/unreadable `--home`.
    (requiring every referenced file and hooks directory to stay inside `--home`) or inspects an
    explicitly supplied `--hooks-path` directory; warns on relative `core.hooksPath`; runs static
    non-comment heuristic checks on `pre-commit` (`check-staged-size` or third-party hook-manager
-   overwrite); and checks `pre-push` when present.
+   overwrite), including the shared `_dispatch` wrapper, its pre-commit branch and executable size gate. It checks `pre-push` when present.
 2. **Broken skill symlinks (`skill_symlinks`):** Scans shared and per-harness skill folders
    (`~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`,
    `~/.gemini/config/skills`) without looping, failing on dangling directory or entry symlinks.

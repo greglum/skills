@@ -123,6 +123,16 @@ python3 -B <skill-dir>/scripts/eval_kit.py feature-map \
 
 **Done when:** the feature map accounts for every slice, lane, alert, harness error, and graduation candidate with exact command and exit-code receipts.
 
+## Paired code-review evals
+
+Use this pattern to measure a code-review harness (any model or tool) on a repository's own history:
+
+1. **Mine pairs:** trace bug fixes and reverts to the PRs that introduced them, and confirm each attribution. Match each with a healthy negative-control PR (similar area, size, and era; no known follow-up fix).
+2. **Freeze the pre-fix view (Stage 2):** give the reviewer only the base commit and the introducing PR's diff as merged. Strip later history, comments, and links that reveal the fix, and keep the fix outside the workspace as the answer key.
+3. **Grade blind (Stages 1 and 3):** per known bug, one binary check: did a comment identify this defect? Run `k` trials and fix the hit rule (for example, a majority) before the first run.
+4. **Score both sides:** **Recall** is known bugs caught out of all known bugs. **Noise** is comments per review of a healthy PR; relabel any comment confirmed as a real bug and leave it out of the count. Recall alone rewards a reviewer that flags everything.
+5. **Tune (Stage 4):** turn misses and false positives into one change at a time to the review rules (for example `REVIEW.md`), re-run the same pairs, and confirm on held-out pairs when the set is large enough to split.
+
 ## Completion report
 
 Lead with the verdict (`PASS`, `FAIL`, `INCONCLUSIVE`, or `OFFLINE_PLAN_ONLY`), `rubric_sha256`, and any silent regressions or leaks caught. Include:
