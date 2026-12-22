@@ -34,6 +34,20 @@ content or material risk changes, renew approval only for affected actions.
 After interruption, read back what already happened and resume at the first
 unfinished authorized action. Never repeat an uncertain write blindly.
 
+## Publishing from a fork
+
+If the session cannot display a required approval, preserve the commit and
+draft. Report the blocked step and resume in a session that supports approval.
+Do not change rules or use another tool to bypass a denial.
+
+Verify the fork's push URL separately from the upstream fetch URL. A combined
+push-and-create tool can select the upstream repository even after a separate
+push to a fork. Check the branch's tracking ref, branch push remote and
+`remote.pushDefault`. Use an explicit fork refspec and verify the remote SHA.
+For a new topic branch, `git push --set-upstream` with the verified fork and
+refspec records the destination. Preserve intentional tracking on existing
+branches. Use a client that can identify the fork head and upstream base.
+
 ## After approval
 
 1. Recheck rules, duplicate searches, claims, base, head, gates and live inventory

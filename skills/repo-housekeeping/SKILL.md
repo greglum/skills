@@ -129,9 +129,8 @@ and add missing integration/E2E checks directly (or via `encode-correction`):
 - **Required proof:** Prove in an isolated scratch copy (never mutating live dirty trees) that each
   upgraded test/E2E check fails when the real production bug is injected, and compare baseline vs
   post-change test timing under matching host load (`host_load`).
-- Do not delete or weaken live-behavior tests without explicit user approval; report any remaining
-  implementation-pinned removal candidates as read-only proposals with replacement proof (only
-  invoking `tune-tests` `Prune` mode when the user explicitly approves specific candidate IDs).
+- In authorized cleanup, trim or consolidate redundant tests under the applicable test policy.
+  Preserve distinct regression and contract coverage and required checks. Keep uncertain cases.
 
 ## Wave 4: Gates, blind two-reviewer swarm, and clean delivery
 
