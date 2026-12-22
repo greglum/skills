@@ -53,8 +53,8 @@ Wave 3: Audit tests & upgrade misleading mocks (PR 3)
   integration or browser E2E race checks.
 - Prove in an isolated scratch copy that every replacement fails when the real production bug is
   injected, and compare baseline vs post-change test timing under quiet host load.
-- Do not delete or weaken live-behavior tests without explicit approval; list remaining
-  implementation-pinned test candidates as read-only proposals with replacement proof.
+- In authorized cleanup, trim or consolidate redundant tests under the applicable test policy.
+  Preserve distinct regression and contract coverage and required checks. Keep uncertain cases.
 
 Wave 4: Gates, blind two-reviewer swarm & serial delivery
 - Keep one coherent group per branch/PR. Before merging any PR, run all native checks and local CI

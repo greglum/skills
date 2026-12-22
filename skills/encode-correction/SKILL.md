@@ -68,11 +68,11 @@ options in order, stopping at the first that preserves the repository's contract
 Explain why higher levels do not fit. Reuse the existing owner; a second policy table, hook,
 framework, or CI job needs a concrete gap. Apply coherent caller migrations when architecture
 is the fix. Preserve authorization, privacy, concurrency, error handling, and accessibility.
-Test removal or weakening requires the repository's explicit approval, even when upstream
-guidance suggests deleting weak tests.
+Follow the applicable test policy. During authorized cleanup, trim redundant checks while
+preserving the regression proof, distinct contracts and required gates. Keep uncertain cases.
 
-Done when each selected class has one enforcement owner and a reviewable change or an
-evidence-backed reason to leave it alone.
+Give each selected class one enforcement owner and a reviewable change, or document
+why the evidence supports leaving it alone.
 
 ## 3. Prove prevention and preservation
 

@@ -55,7 +55,7 @@ class BudgetTest(unittest.TestCase):
 
     def test_merge_credit_and_lower_limits(self):
         replies = {"first": page([row(1, "MERGED"), row(2, "OPEN")], 2), "2": DETAIL}
-        for args, remaining in [((), 2), (("--repo-cap", "2"), 1),
+        for args, remaining in [((), 4), (("--repo-cap", "2"), 1),
                                 (("--budget", "1", "--repo-cap", "4"), 0), (("--repo-cap", "0"), 0)]:
             with self.subTest(args=args):
                 self.assertEqual(self.run_cli(replies, *args)["budget"]["remaining"], remaining)

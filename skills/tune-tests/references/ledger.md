@@ -27,7 +27,7 @@ MC/DC flip pairs so switching `and`/`or` stays green; the test restates types, c
 styles, or copy; it reruns a gate the repository already runs; it only exercises a seam that
 exists for tests. For a test with positive assertions, ask whether it would still pass if every
 function it imports returned nothing; if so, mark it `REPAIR` or `NEEDS INPUT`. Absence and
-denial checks are exempt, and `REMOVE` still needs named overlap evidence plus break-code proof.
+denial checks are exempt, so check what their absence assertions protect.
 
 Keep regardless of rarity when the test is an incident-linked production regression test (while
 the behavior stays live) or is the only check of authorization, security, destructive operations,
@@ -45,9 +45,8 @@ For a survivor, identify a reachable behavior difference and the assertion that 
 before proposing a test. Record a suspected equivalent mutant with its location, reasoning,
 and unresolved assumptions in Evidence; keep the raw survivor count visible. Separate runner
 or compile failures from demonstrated behavioral detection according to the tool's actual
-classification. A score alone proves neither dead code nor removal safety. Apply the test
-value policy to resulting repairs or additions; removal and consolidation retain their
-existing approval boundary.
+classification. A score alone proves neither dead code nor removal safety. Follow the applicable test
+policy for additions, repairs, consolidation and removal.
 
 [Stryker's equivalent-mutant guidance](https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/)
 and [outcome definitions](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
@@ -60,9 +59,8 @@ no text copied. Recheck for the selected tool/version and runner before relying 
 - **SPEED:** keep, with a named behavior-preserving speedup.
 - **REPAIR:** the intended contract is valuable but the assertion is vacuous, flaky, or fails
   for the wrong reason. Name the fix at its owner.
-- **CONSOLIDATE:** move distinct assertions into another suite or table. Any dropped test
-  declaration needs approval like a removal.
-- **REMOVE:** below the bar, with named overlap evidence.
+- **CONSOLIDATE:** move distinct assertions into another suite or table. Preserve distinct cases.
+- **REMOVE:** fully redundant, vacuous or exclusive to deleted behavior. State why.
 - **NEEDS INPUT:** intent, relevance, or replacement coverage cannot be proven.
 
 ## Ledger row
@@ -77,14 +75,8 @@ no text copied. Recheck for the selected tool/version and runner before relying 
 | Disposition | One of the above, with the exact change |
 | Evidence | Timing, coverage, mutation, or history behind the call |
 | Validation | Command that proves the change |
-| Approval | User wording and date, for REMOVE and CONSOLIDATE only |
 
-Total each disposition and confirm the totals cover every in-scope test.
-
-## Approval record
-
-Quote the user's words, list the IDs they map to, and list exclusions. Example: "drop the
-duplicate formatter tests but keep the date ones" maps to T-03 and T-04; T-05 excluded.
+In audit mode, total each disposition and confirm the totals cover every in-scope test.
 
 ## Timing record
 

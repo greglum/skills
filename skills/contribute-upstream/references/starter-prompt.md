@@ -6,7 +6,7 @@ ledger and wait for my picks.” To narrow the search, add an area, label or iss
 ```text
 Run $contribute-upstream (/contribute-upstream in Claude Code) on this repository.
 
-Focus: Use your judgment. Cap my open PRs at 3 including drafts, subject to stricter limits.
+Focus: Use your judgment. Cap my open PRs at 5 per repository including drafts (use --repo-cap 3 for a project with a three-PR limit), subject to stricter limits.
 In Codex, use review-pending-changes before committing and create-pr for approved new PRs.
 Use subagents for independent work when useful. Keep integration, verification and approvals with the lead agent.
 

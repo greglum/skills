@@ -29,7 +29,12 @@ required behavior.
    and status to named roles before choosing values. Try the palette in perceptual space, constrain
    for the target gamut, and measure the exported values in the supported themes. Pair roles with
    every surface where they occur, including hover and graphics. Measure composited results for
-   transparent or photo-backed text. Record an intentional failing pair to prove the checker works.
+   transparent or photo-backed text, and for `mix-blend-mode` text such as `plus-lighter` over dark
+   saturated or gradient surfaces. There, put `isolation: isolate` on the colored container, verify
+   contrast from sampled pixels (static checkers and `axe-core` cannot prove blended colors), ship an
+   opaque fallback with the blend behind `@supports`, and override to normal blending with an opaque
+   color on light themes, where additive blending washes text toward white. Record an intentional
+   failing pair to prove the checker works.
 2. **Draw and prove type.** Write a specimen with difficult pairs and real language samples. Shape
    original editable outlines, set spacing before kerning, and declare the supported characters.
    Keep narrow display fonts off long text and label fallbacks. Build desktop and web files from the

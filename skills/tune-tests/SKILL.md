@@ -1,6 +1,6 @@
 ---
 name: tune-tests
-description: "Audit, speed up, or prune an existing test suite while keeping failure detection (read-only audit by default; live pruning needs approval). Not for test-first slices (tdd), invariant fuzzing (property-testing), app recipes (app-verifier), dead code (delete-first), or escaped defects (retro-verification)."
+description: "Audit, speed up, or prune an existing test suite while keeping failure detection (read-only audit by default). Not for test-first slices (tdd), invariant fuzzing (property-testing), app recipes (app-verifier), dead code (delete-first), or escaped defects (retro-verification)."
 compatibility: Uses the destination repository's existing test runner and measurement tools. Optional bundled timing_budget.py needs Python 3.10+ stdlib only. Read runner setup and side effects before execution; no dependency or service installation is implied. Missing timing, coverage or mutation evidence remains unavailable or unrun, rather than an inferred pass.
 ---
 
@@ -21,11 +21,10 @@ Pick the mode and scope:
   need applicable authority; isolate the measurement or report it unrun when that is missing.
 - **Speed:** "make it faster", "too slow". Edit tests without changing what they assert.
   Delete nothing.
-- **Prune:** remove, trim, or consolidate tests. Live-code test removals always require a
-  ledger proposal and explicit approval (see [Step 5](#5-prune-prune-mode) for the dead-code
-  cleanup exception).
-- **Scope:** defaults to the test files or directories the request names; if none are named,
-  identify the primary suite from repository instructions and confirm before any mutating step.
+- **Prune:** remove, trim or consolidate tests within authorized scope. Follow stricter
+  repository rules. No separate approval is needed for routine in-scope cleanup.
+- **Scope:** use the requested files, directories or behavior. Ask before editing only if the
+  target is unclear or the applicable policy requires it.
   Tracing bugs that escaped passing checks belongs to `retro-verification`, deleting dead
   production code belongs to `delete-first`, and recording app-launch recipes belongs to
   `app-verifier`. Route missing new feature/behavior tests to the nearest suite owner or
@@ -41,14 +40,19 @@ Done when mode, scope, command, and policy (or "none found") are recorded.
 
 ## 2. Measure the baseline
 
-Run the narrowest command that owns the scope. Record exit code, test count, wall time, and CPU
+Run the narrowest command that owns the scope. Record failures separately. For pruning,
+capture exit status, discovery count and available coverage, then go to step 5. Skip scoring
+and the ledger unless the user or repository requires them. Never use failure or flakiness
+as a reason to remove a test.
+
+For audit and speed work, record exit code, test count, wall time, and CPU
 time (the runner's report, or a time wrapper). Collect per-file setup and per-test durations to
 rank where time goes (use `python3 <skill>/scripts/timing_budget.py --map <tmp>/map.json [--over] <tmp>/pass.log [<tmp>/rerun-*.log]`
 when checking category budgets and 3x rerun medians for slow files). For parallel runs, inspect
 the longest worker or shard's assigned work, including setup, serial files and retries. Compare
 that with measured wall time. Collect coverage or mutation results where the repository has them.
 
-Record baseline failures apart. A flaky or failing test is a defect to root-cause at its
+A flaky or failing test is a defect to root-cause at its
 owner. It is not evidence for removal, skip, or quarantine.
 
 Done when the baseline numbers, their machine and load conditions, and failures are written.
@@ -61,11 +65,11 @@ coherent group a stable ID. Score it on regression likelihood, impact, unique de
 reliability or maintenance cost, using the repository's threshold when it has one. Name the
 check that would catch the same regression if this test were gone.
 
-Never propose removing the only check for a reachable harmful failure, and never propose
-removing an incident-linked production regression test while the behavior remains live. Removal
-or moving a slower duplicate down a layer requires named overlap evidence and break-code proof:
-temporarily break the behavior in a scratch copy and confirm a remaining faster test fails before
-restoring the scratch change. Flag spec-violating or duplicated test mocks (such as synchronous
+Keep the only check for a reachable harmful failure and live incident regressions.
+For duplicates, identify the surviving check. When moving coverage across layers or replacing
+an implementation-pinned check, break the behavior in a scratch copy and confirm the remaining
+test fails for the intended reason. Restore the scratch change. Keep uncertain cases.
+Flag spec-violating or duplicated test mocks (such as synchronous
 stubs that hide deferred browser events or real error states) as audit defects to replace with
 a faithful shared test harness or integration and end-to-end coverage.
 
@@ -108,31 +112,17 @@ and outcomes, and the scoped suite passes.
 
 ## 5. Prune (prune mode)
 
-Present the ledger's removal candidates as a short list with IDs, exact cases, overlap
-evidence, and coverage tradeoffs. Then stop. Removal of tests covering still-live code is its
-own approval boundary.
+Read the affected tests and identify what each assertion protects. For duplicates, name the
+surviving check. Follow the [overlap proof](references/test-layers.md#break-code-proof-for-deduplication)
+when replacing implementation-pinned tests or moving coverage to a faster layer. Preserve
+live incident regressions. Keep uncertain cases. Remove redundant or vacuous checks,
+consolidate repeated cases and trim unnecessary setup. Preserve every distinct failure case.
+When deleting dead code, remove only tests and fixtures exclusive to that code. Follow any
+stricter repository approval rules.
 
-Exception for dead-code cleanup: when a change deletes proven-dead production code, tests or
-fixtures that exclusively exercise that dead code may be removed automatically in the same
-change without a separate pruning approval, unless repository policy requires approval for
-every test removal. Inspect every case in the affected test file first
-and preserve any assertion covering still-live behavior.
-
-The user may approve in plain English ("all except the parser ones"). Map that to IDs
-yourself and echo the mapping. Approving the skill, a directory, a goal, or a quota approves
-no item. New candidates and unresolved items stay unapproved. Ask when the selection is
-ambiguous.
-
-Before applying, recheck HEAD and the evidence. Changed evidence needs a revised proposal.
-Prove that any proposed replacement check actually catches the target regression (for example via a
-mutation or historical failure replay) before proposing removal of an implementation-pinned unit test.
-Apply only approved IDs. Re-run the suite and coverage or mutation, and compare test discovery
-before and after. Revert any prune edit that breaks remaining assertions, drops test discovery
-counts beyond the approved IDs, or causes an unexpected coverage or mutation regression, and
-report the failure.
-
-Done when every removal carries an approval ID (or dead-code cleanup record) and the before
-and after evidence is recorded.
+Run the scoped suite again. Compare discovery and available coverage or mutation results.
+Account for intentional removals. Undo your affected edit and report any lost assertion,
+unexpected discovery drop or unexplained regression.
 
 ## Never
 
@@ -142,8 +132,7 @@ privacy, legal compliance, accessibility, or cost-bound invariants. This skill a
 
 ## Finish
 
-Report the ledger with every in-scope test dispositioned: kept, sped up, proposed for
-removal, removed with its approval ID, or removed alongside proven-dead code in the same
-change. Include exact post-edit commands and exit codes, measured timings with conditions,
+Summarize what stayed, changed or remains uncertain. Include the audit ledger in audit mode.
+Report commands and exit codes, measured timings with conditions,
 coverage or mutation before and after, discovery-count comparisons, and failed, unavailable,
 and unrun checks reported separately.

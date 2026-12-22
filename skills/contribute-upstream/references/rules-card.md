@@ -24,10 +24,11 @@ user or guess a model identity. Block affected work when permission is unclear.
 Run from the target checkout with the installed skill's absolute path.
 
 ```sh
-python3 -B -I <skill-dir>/scripts/pr_budget.py OWNER/REPO --budget 3
+python3 -B -I <skill-dir>/scripts/pr_budget.py OWNER/REPO --budget 5
 ```
 
-Replace 3 with the user's nonnegative limit. Add `--repo-cap N` for a documented
+Replace 5 with the user's nonnegative limit. For a project with a lower
+limit, add `--repo-cap N` for a documented
 open cap, including zero. Apply rate limits and other restrictions separately.
 Verify the returned viewer and upstream. Inspect open (including drafts), merged
 and closed-unmerged lists. Null checks or reviews and unknown conflicts need live

@@ -1,7 +1,7 @@
 ---
 name: delete-first
 description: Cut dead code or overbuilt layers via blind refutation; propose unless asked. Never in feature/bug work. Not for premises (first-principles-audit), refactors or comments (simplify-code, delete-comment), bugs (review-source), AI diffs (audit-ai-code), standards (global-code-review), IaC (iac-teardown), tests (tune-tests), or branches (repository-cleanup).
-compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing live-code tests, features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
+compatibility: Needs Git, source access and the repository's own checks. Independent read-only subagents are needed to clear cuts; without them the audit still runs, but refutation is reported as unavailable and nothing is applied. Removing features, contracts, security checks, data or migrations needs explicit approval. `simplify-code` and a harness advisor are optional; without `simplify-code`, the lead does the post-cut pass by hand.
 ---
 
 # Delete first
@@ -105,9 +105,9 @@ short. Classify each candidate once:
 These are always Decide:
 
 - user-visible behavior, or a public, wire, URL or command contract
-- an edit that deletes or rewrites a test, assertion or fixture covering still-live code. Tests and
-  fixtures that only exercise the dead code may go with it, unless repository policy requires
-  approval to remove tests.
+- loss of meaningful regression or contract coverage, or test changes that need approval under
+  repository rules. In authorized cleanup, follow the applicable test policy. Trim redundant
+  tests and fixtures only when distinct live cases remain covered. Keep uncertain cases.
 - a security check or other guardrail
 - data, a migration, or retained records and evidence
 - a surface shared with another repository, a template or published components
