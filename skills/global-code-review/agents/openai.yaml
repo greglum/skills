@@ -1,5 +1,6 @@
 interface:
   display_name: "Global Code Review"
   short_description: "Review a diff against your own coding standards"
+  default_prompt: "Use $global-code-review to review this diff against my coding standards and check for over-engineering."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

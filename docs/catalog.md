@@ -16,7 +16,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
-| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
+| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | By name |
 | [`audit-web-ui`](../skills/audit-web-ui/SKILL.md) | Find defects across web routes, states, themes and viewports, then plan or verify requested repairs. | By name |
 | [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
@@ -57,7 +57,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`find-feature-opportunities`](../skills/find-feature-opportunities/SKILL.md) | Find evidence-backed feature gaps in existing code: dormant data, half-built workflows, unused charts, backend/AI gaps, and role gaps. | By name |
 | [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct contracts and semantic models, apply formal lenses, and blindly falsify minimal redesign options. | By name |
 | [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
-| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
+| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | By name |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and blast radius for read-only impact questions or verified edits. | Automatic |
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
 | [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |

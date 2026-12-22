@@ -36,7 +36,7 @@ Delegate specialized inspections and fixes to their owning catalog skills rather
 | Tier 1 forks & Tier 2 packets | `jedi-council` | Multi-family isolated proposals, blind peer review, Condorcet/Borda tally |
 | Dead code & overbuilt layers | `delete-first` | Blind refutation before deleting code or unused layers |
 | Behavior-preserving cleanup | `simplify-code` | Consolidate owners and clarify control flow without breaking contracts |
-| Unchanged source & AI diff audit | `review-source`, `audit-ai-code`, `global-code-review` | Defect discovery, AI tendency checks (`T1`-`T11`), standards compliance |
+| Unchanged source & AI diff audit | `review-source`; explicit-only `audit-ai-code`, `global-code-review` | Defect discovery, AI tendency checks (`T1`-`T11`) and standards compliance when requested |
 | Enhancement discovery (read-only) | `find-feature-opportunities` | Explicit-only sweep of dormant data, half-built flows, and role gaps |
 | Concurrency & security boundaries | `state-machine-audit`, `security-audit` | Lifecycle/async race modeling and trust-boundary threat checks |
 | Optimization & metric loops | `loop-engineering`, `compare-experiments` | Fixed contracts and matched-condition measurement |
