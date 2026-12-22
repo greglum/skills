@@ -4,7 +4,7 @@ description: >-
   Build, optimize, or verify real-time interactive 3D web apps and scroll scenes in Three.js,
   React Three Fiber, WebGL, or WebGPU, including hybrid macOS SwiftUI WKWebView wrappers. Not for
   Blender asset authoring (blender-scene), 2.5D PNG parallax (parallax-story), DOM UI layout
-  (web-app-design), or video renders (motion-film).
+  (web-app-design), or video renders (motion-film, code-film).
 compatibility: >-
   scripts/check-webgl-browser.mjs requires Node.js 18.13+ and Playwright with bundled Chromium or
   CHROME_PATH (never installed Google Chrome). Native macOS WKWebView verification requires Xcode

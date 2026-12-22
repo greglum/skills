@@ -29,6 +29,18 @@ generate a sheet via `scripts/audit_audio.py ... --sheet out.png` and inspect it
   sample-rate cutoffs, 50/60 Hz hum bars, unintentional high-frequency screech (above 6 kHz), or
   spectral tearing at edit splices.
 
+## Offline procedural Foley kits (`scripts/synth_foley.py`)
+
+Use `scripts/synth_foley.py` when a UI or film timeline needs deterministic, zero-dependency Foley
+stems without external downloads. It requires `schema: 1` input with `cues[]` (`id`, `kind`,
+`duration_ms` in `[20, 15000]`, `gain_db` in `[-60, -1]`) across the six built-in kinds (`tap`,
+`click`, `confirm`, `whoosh`, `impact`, `room_tone`), stages into a private temporary directory,
+refuses existing output directories, and emits mono 48 kHz PCM16 WAVs plus `kit.lock.json`
+(`schema: 1`, `seed`, `sample_rate`, `channels`, and per-cue `id`, `kind`, `file`, `sha256`,
+`duration_ms`, `onset_ms`, `peak_ms`, `end_ms`, and `peak_dbfs`) measured through `audit_audio.py`.
+Pass `kit.lock.json` directly into `motion-film` (`mix_timeline_audio.py`) so transitions land on
+each cue's measured `peak_ms` rather than byte zero.
+
 ## Commercial clearing and dependency safety
 
 - **Licenses:** prefer original procedural code or verified **CC0** / permissive royalty-free stems.

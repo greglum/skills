@@ -34,6 +34,17 @@ Leave clear margins around platform chrome:
 Keep titles, lower thirds, prices, and logos inside the central safe band so one
 master overlay passes across Reels, Shorts, and TikTok without collision.
 
+### Caption and title typography hygiene
+
+- **Balanced one- or two-line captions:** split multi-word captions into balanced lines of near-equal
+  width before shrinking font size so short hanging orphan lines do not widen boxes unnecessarily.
+- **Proportional font fitting:** scale font size proportionally to fit `maxWidth` rather than
+  horizontally squashing glyph advance widths.
+- **Minimum readable sizes and ink bounds:** hold a readable size floor (body >= 2.6% of short
+  side, ~28 px at 1080p) and verify measured glyph ink bounds (`actualBoundingBox` / `getBoundingClientRect`
+  projected through any active transform) stay inside the declared safe zone rather than relying on
+  nominal font metrics alone.
+
 ## Storefronts, hero frames, and banners
 
 | Placement | Ratio | Pixels | Notes |

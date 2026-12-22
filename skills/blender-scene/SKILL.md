@@ -4,7 +4,7 @@ description: >-
   Build, audit, render, and export 3D assets, rigs, and scenes in Blender via headless bpy or
   verified live MCP. Delivers linted scripts, mesh/material/UV gates, multi-angle review sheets,
   and engine-checked GLB/FBX/USDZ exports. Not for real-time web 3D (interactive-3d), video
-  (motion-film), CAD, or cutaways (system-anatomy).
+  (motion-film, code-film), CAD, or cutaways (system-anatomy).
 compatibility: >-
   lint_bpy.py, silhouette_holes.py on PNGs, and pure-Python checks need Python 3.10+ (stdlib
   only). audit_mesh.py, review_sheet.py, export_engine.py, dump_scene_contract.py, and

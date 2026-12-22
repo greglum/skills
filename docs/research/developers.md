@@ -3,6 +3,14 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## kaomei/explainer-video (Code Film, Foley, and Timeline Audio), December 12, 2026
+
+[Assessment](2026-12-12-kaomei-explainer-video.md). Original wording, Python stdlib helpers, and Node/Canvas stage, layout QA, and export scripts only; zero upstream prose, code, or media bundled.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| [`kaomei/explainer-video`](https://github.com/kaomei/explainer-video) | MIT pin `dde4483be8b1` (2026-12-06); clean-room synthesis in `code-film`, `motion-film` (`mix_timeline_audio.py`), `sound-design` (`synth_foley.py`), `creative-direction`, `interactive-3d`, `text-overlay`, `system-anatomy`, and `produce-film`; Chrome-first discovery, single-pass `loudnorm`, fabricated ingest taglines and missing BGM keys, native plugin manifests, and `ui://` MCP Apps rejected | New commits past `dde4483be8b1` or FFmpeg/Chromium headless capture contract changes |
+
 ## Motion, Design, Audio, and 3D Suite, December 9, 2026
 
 [Assessment](2026-12-09-motion-design-3d-suite.md). Original wording, Playwright verifier, and Python stdlib helpers only; zero external prose or code bundled.

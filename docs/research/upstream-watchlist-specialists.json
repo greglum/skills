@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "description": "Tier 3 specialized upstream skill repositories included by upstream-watchlist.json.",
   "repos": [
     {"repo":"scenario-labs/skills","tier":3,"category":"video-media","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"3c4d18cd0be2","last_reviewed_date":"2026-11-27","last_observed_sha":"3c4d18cd0be2","last_observed_date":"2026-11-27","notes":"Scenario 3D, Blender, color grading, overlays"},
@@ -37,6 +37,7 @@
     {"repo":"EL4CTEO/rust-blender-mcp","tier":3,"category":"video-media","license":"Apache-2.0","rights_mode":"ideas-only","last_reviewed_sha":"a54655ba1d94","last_reviewed_date":"2026-12-09","last_observed_sha":"a54655ba1d94","last_observed_date":"2026-12-09","notes":"Rust Blender MCP bridge reference (not bundled)"},
     {"repo":"achimala/dream-loop","tier":3,"category":"ui-motion","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"9bddb901f7d0","last_reviewed_date":"2026-12-09","last_observed_sha":"9bddb901f7d0","last_observed_date":"2026-12-09","notes":"Visual target convergence workflow (match-visual-target)"},
     {"repo":"Leonxlnx/earshot","tier":3,"category":"video-media","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"7a7f7c5c70d4","last_reviewed_date":"2026-12-09","last_observed_sha":"7a7f7c5c70d4","last_observed_date":"2026-12-09","notes":"Synthesized SFX kits and acoustic/spectrogram QA (sound-design)"},
-    {"repo":"deeplethe/solid-glass","tier":3,"category":"ui-motion","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"6e8903e494a1","last_reviewed_date":"2026-12-09","last_observed_sha":"6e8903e494a1","last_observed_date":"2026-12-09","notes":"Smoky edge-legible glass styling tokens"}
+    {"repo":"deeplethe/solid-glass","tier":3,"category":"ui-motion","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"6e8903e494a1","last_reviewed_date":"2026-12-09","last_observed_sha":"6e8903e494a1","last_observed_date":"2026-12-09","notes":"Smoky edge-legible glass styling tokens"},
+    {"repo":"kaomei/explainer-video","tier":3,"category":"video-media","license":"MIT","rights_mode":"original-synthesis","last_reviewed_sha":"dde4483be8b1","last_reviewed_date":"2026-12-12","last_observed_sha":"dde4483be8b1","last_observed_date":"2026-12-12","notes":"Deterministic Canvas/DOM/Three.js explainer films, CTM layout QA, WebP trailers, Foley and ducking pipeline (code-film, motion-film, sound-design)"}
   ]
 }

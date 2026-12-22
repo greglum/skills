@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "description": "Running watchlist of upstream Tier 1-2 skill repos, platform specs, and evaluators.",
   "include": ["upstream-watchlist-specialists.json"],
   "ignored_repos": [

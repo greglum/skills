@@ -38,6 +38,14 @@ worlds, or GPU performance governors.
 - **WebGPU (`three/webgpu`):** avoid mixing legacy `EffectComposer` GLSL passes (`onBeforeCompile`)
   with `WebGPURenderer`; author cross-backend shaders with TSL nodes, replace `EffectComposer`
   with node `RenderPipeline`, and verify both WebGPU and WebGL2 fallback paths.
+- **Zero-HDRI procedural look-dev:** when external `.hdr` probes are absent or bloated, build studio
+  softbox reflections with `PMREMGenerator.fromScene` (explicitly disposing the temporary scene,
+  softbox meshes/materials, and `PMREMGenerator` right after generation), drive `paper`, `concrete`,
+  and `brushed` roughness/bump `<canvas>` textures with deterministic seeds marked linear
+  (`THREE.NoColorSpace`), batch repeating architectural trim via `InstancedMesh`, project anchored
+  2D HUD callouts cleanly with `Vector3.project(camera)`, and dispose every geometry, material,
+  texture, render target, and renderer on unmount. Reserve `preserveDrawingBuffer: true` strictly
+  for offline frame-capture harnesses; leave it off in live interactive web scenes.
 
 ## 3. Scroll worlds, cameras, and optical glass checks
 
