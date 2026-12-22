@@ -23,18 +23,6 @@ skills batch.
   The sample supplies no controlled baseline, end-to-end build duration or verified
   tool attribution. Audio and the intervening frames were outside the inspection.
   [Original attachment](https://x.com/thegreatest_sv/status/2118770137646162218/video/1)
-- **Quote.** Read the evidence-bearing sections from secondary extraction of the
-  June 3, 2026 Article. Its headline claims a sale, but the fact-check section
-  describes the dollar figure as an estimate of output value. Neither establishes
-  a sale, a repeatable delivery time or the quoted pricing. The direct reader
-  returned 403 for the quote. The two skill links establish the projects exist.
-  The Drive file, embedded media, prompt examples, design galleries, account
-  setup, pricing and deployment instructions were deferred. None is needed to
-  verify the seven tools' capabilities, and no independent transaction record was
-  available. Replies and profile links are outside scope.
-  [Quoted post](https://x.com/thegreatest_sv/status/2062248524486492308),
-  [Anthropic frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design),
-  [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 
 ## Capability comparison
 
@@ -49,7 +37,6 @@ apply to catalog ownership, with coverage scoped to the outcome in each row.
 | [21st.dev Magic MCP](https://github.com/21st-dev/magic-mcp/tree/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55), Sep 9, ISC. Component, preview and service rights are separate. | `src/index.ts` proxies stdio messages to the hosted MCP endpoint. The current service supports catalog discovery and retrieval, with hosted generation gated separately. The repo is compatibility code. [Current service guide](https://21st.dev/mcp) | The existing 21st.dev reference already covered stack fit, item rights and permissions. It omitted the legacy proxy and current destination. The bundled `design_reference.py` reads local recipes and offers no hosted search or generation. **Adopt** the reference correction without integrating the service. |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp/tree/404be8eb89abecff77a55152b6d843d140c78372), Nov 6, Apache-2.0. | The package exposes browser navigation, accessibility snapshots, actions and session options. Assertions and traces are distinct capabilities. A successful click does not verify the resulting state. [Playwright assertions](https://playwright.dev/docs/test-assertions) | `app-verifier/references/record-shape.md` already requires retrying readiness assertions, user-visible end states, console and network evidence. `fit-surface/scripts/collect-surface.mjs` ships a geometry probe for a supplied browser page. **Retain** the existing verification procedure and project-owned browser rig. |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/0b37364dc0a88a804c6d73d3335e776adc7f33c4), Nov 6, Apache-2.0. | `src/tools/network.ts` exposes request listings and details. `src/tools/performance.ts` records traces and can fetch CrUX field data using trace URLs. The README documents separate usage statistics and update checks. | `web-app-design/references/rendered-checks.md` asks for performance evidence and `app-verifier` records failures. Neither ships reusable browser tracing. **Gap** for reproducible diagnostics when a project has no capture recipe. See the scoped follow-up below. |
-| [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills/tree/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62), Oct 27. README declares MIT, with no separate license file at the pinned root. | React best practices ships a framework-specific rule set. The Web Design Guidelines skill fetches a [living rule file](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md), whose current contents can differ from the pinned wrapper. A review rule set provides leads, with runtime acceptance still separate. | `review-source` and `deslop-ui` cover source and UI review with distinct evidence; the catalog does not ship the same React rule inventory. **Reject** a duplicated rule bundle and the claim that applying it proves production readiness. |
 | [Webstudio](https://github.com/webstudio-is/webstudio/tree/44f0956579fc2a370aa2d9a4909e33474aa051e1), Nov 6, AGPL-3.0-or-later core. The optional animation package has a proprietary EULA. | A visual builder with CMS connections and independently hosted outputs. The CLI package declares the export entry point. The self-hosting docs distinguish dynamic export from static export, which drops features such as webhook forms and dynamic pages. [Export limits](https://docs.webstudio.is/university/self-hosting) | `web-app-design` generates a standalone variant review and guides source changes. It has no visual page editor, CMS binding or website export. **Reject** owning a second site-builder runtime in the catalog. |
 
 ## Claims checked independently

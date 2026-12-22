@@ -75,5 +75,4 @@ Use this checklist before finalizing Stage 2 code and tests:
 ## Provenance and Recheck Trigger
 
 - Workflow, PGO staircase, and SoA design concepts adapted from `google/skills` `migrate-to-rust` (`10c799ee69bc`, Apache-2.0, observed 2026-11-27).
-- Boundary isolation, concurrency, panic/DoS, and async checklist concepts informed by `trailofbits/skills` `rust-review` (`149d7b21f406`, CC-BY-SA-4.0, observed 2026-11-27; high-level checklist concepts only, original prose).
 - **Recheck trigger**: re-verify `RUSTFLAGS` profile flags (`-Cprofile-generate`, `-Cprofile-use`), `llvm-profdata` discovery under `rustc --print sysroot`, and `Cargo.toml` release defaults whenever upgrading Rust toolchains or targeting non-LLVM codegen backends.

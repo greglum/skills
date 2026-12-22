@@ -59,8 +59,6 @@ Original synthesis observed November 25, 2026. No upstream code, assets, or pros
   `references/verify.md`, `references/matching.md`, `scripts/clip.ts`, `scripts/capture.ts`
   (open-stroke limbs, planted-foot gait, day/night `currentColor` inversion, `?debug` stepping,
   VFR time-resampling and period/overlay measurement).
-- `MengTo/Skills` at `a5b1d3d28b` (MIT, 2026-11-25): `agent-skills/illustration/README.md`
-  (SVG file contract, scoped ID prefixes, palette linting, zoomed vector inspection).
 - `rough-stuff/rough` at `56a2762171` (MIT, 2023-11-20): sketchy SVG/Canvas primitive concepts
   (roughness, bowing, hachure fills).
 - W3C WAI WCAG 2.2.2 (Pause, Stop, Hide) and `prefers-reduced-motion` guidance for animated SVG

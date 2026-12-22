@@ -87,4 +87,4 @@ Follow these five steps in order and make zero repository edits during the audit
 
    Done when the summary and receipts are delivered, no repository file changed, and the user has been asked to choose.
 
-See [provenance and departures](references/deep-modules.md#source-note) for upstream sources.
+See [provenance and departures](references/deep-modules.md#source-note) for its source.

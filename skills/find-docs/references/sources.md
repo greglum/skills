@@ -23,14 +23,6 @@ Do not install tooling or request escalation merely to perform documentation loo
 
 ## Google Developer Knowledge
 
-Reviewed November 14, 2026. Draws on the Apache-2.0
-[Developer Knowledge skill](https://github.com/google/skills/blob/e3c591afe426ea585e4c21799e5199d6d47cd1be/skills/developers/retrieving-developer-knowledge/SKILL.md)
-and the [official tool guide](https://developers.google.com/knowledge/mcp#server-capabilities).
-Local departures from `google/skills`: original prose throughout, subordinate to local repo
-and Context7 sources, explicit fallthrough to official public web sources when unavailable or
-stale, and living-page reuse rights marked unassessed.
-Recheck when Google changes the tool names or source coverage.
-
 When the Google Developer Knowledge MCP tools are already connected and authorized:
 
 1. Search with `search_documents`.

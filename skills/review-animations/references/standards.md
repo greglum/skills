@@ -93,17 +93,8 @@ cannot replace layout; opacity cannot replace hiding semantics; the project's mo
 outranks fixed values; lifecycle ownership is a standard of its own. Recheck when the
 project's motion standards or upstream skill revisions change.
 
-The gesture distinction was checked against [Motion's drag guide](https://motion.dev/docs/react-drag)
-and [Jakub Krehel's swipe example](https://jakub.kr/work/drag-gesture), observed October 23,
-2026. No upstream code, thresholds or article prose copied. Publication dates and article
-redistribution rights were not established. Local departure: review the product's gesture
-contract rather than imposing either example's physics. Recheck when the gesture primitive
-or upstream drag guides change.
-
-Usage-based token matching, open/close asymmetry versus reversible symmetric swaps, hover
-property coverage, and inline/Tailwind scan scope were synthesized in original prose after
-inspecting [transitions.dev](https://github.com/Jakubantalik/transitions.dev/tree/ec4d48f5aa)
-(`transitions-polish` and `agent/README.md`, observed November 25, 2026; custom Transitions.dev
-license restricts redistributing recipes/skills as a competing pack while tooling is MIT).
-No upstream recipes, token tables, or prose were copied; project motion tokens remain the
-authority. Recheck when project motion standards or upstream terms change.
+The gesture distinction was checked against [Motion's drag guide](https://motion.dev/docs/react-drag),
+observed October 23, 2026. No outside code, thresholds or article prose copied. Publication dates
+and article redistribution rights were not established. Review the product's gesture contract
+rather than imposing that example's physics. Recheck when the gesture primitive or the drag
+guide changes.

@@ -103,5 +103,3 @@ Report the final result concisely:
 - Target mode used (draft-only, authorized local directory, or authorized issue tracker)
 - Ordered list of emitted tickets with sequence/ID, title, `Blocked by` edges, and verified path or URL
 - Readback verification separated into **passed**, **failed**, **unavailable**, and **not run** checks, plus any open blockers or unemitted items
-
-See [provenance](references/ticket-templates.md#provenance) for upstream source notes.

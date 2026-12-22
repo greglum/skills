@@ -9,14 +9,9 @@ owned disjoint 17-skill groups; the parent alone integrated, revised shared docs
 
 All 51 findings received a fresh owner-level check. Implemented 32 owners, retained 15 that
 already meet the proposed design, and deferred 4 extensions without a demonstrated demand or
-chosen execution contract. The [complete outcome table](2026-11-04-implementation/outcomes.md)
-links per-skill evidence, changed paths, checks, unrun dimensions and next actions.
+chosen execution contract. The [outcome notes](2026-11-04-implementation/outcomes.md)
+record the totals and review corrections.
 
-The [earlier Greenfield assessment](2026-11-04-greenfield-catalog.md) remains the historical
-proposal/source baseline, not proof that its larger rebuild ideas are implemented. This
-round adds no skill name, public split, generic framework, scanner/backend, provider,
-subscription, native installation or website change. There is no claim of general quality,
-speed, cost or automatic-selection improvement.
 
 ## Working improvements
 

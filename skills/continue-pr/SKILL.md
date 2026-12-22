@@ -97,5 +97,5 @@ Finish line:
   above plus exact final head/base SHAs, changes made, contributor credit, publication state,
   any `monitor-pr` handoff state, and any remaining decision.
 
-Read [sources](references/sources.md) only when checking upstream inspiration, Git doc
-citations, or recheck triggers.
+Read [sources](references/sources.md) only when checking Git doc citations or
+recheck triggers.

@@ -71,12 +71,3 @@ Lay out every scene inside a unified `16:9` coordinate stage before sourcing pla
   area against actual glyphs rather than relying on `min_ratio_xy` alone; keep `--screen-composite`
   as screening only). Check `1440x900`, `1366x768`, `390x844`, reduced motion, and wipe seams
   (`start - 0.001`, `start`, `25%`, `50%`, `95%`) alongside raw base plates.
-
-## Provenance
-
-Independent synthesis and original stdlib Python tooling (`png_decode.py`,
-`check_pixel_contrast.py`) informed by Google Gemini DemoLab's Apache-2.0
-[`nano-banana-parallax`](https://github.com/google-gemini/demolab/blob/482f4ef/skills/nano-banana-parallax/SKILL.md)
-and [`prompt-recipes.md`](https://github.com/google-gemini/demolab/blob/482f4ef/skills/nano-banana-parallax/references/prompt-recipes.md)
-(`482f4ef`, observed December 8, 2026); `@google/genai` Nano Banana 3 API asset generation stays
-outside this portable catalog.

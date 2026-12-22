@@ -24,8 +24,7 @@ Embedded article videos were not played. The article includes an unfilled image 
 All eleven substantive GitHub destinations in Part 5 were resolved, their complete source
 trees inventoried without truncation, and selected implementation paths inspected at pinned
 revisions. Fifty-three source files were retrieved; retrieval does not mean every line was
-reviewed. The [resource ledger](2026-10-26-video-review-resources.md) records each revision,
-rights, inspected path, functional result and limit. This goes beyond the prior
+reviewed. This goes beyond the prior
 [README-level assessment](2026-10-25-claude-production-studio.md).
 
 The named `spec.md`, `data.json`, `story.md`, `Scene.tsx`, `timing.ts` and `final.mp4` are
@@ -60,7 +59,7 @@ controlled comparison established that this loop improves video quality or catch
 | Article Parts 2/6: query visibility means the number is checked | [Anthropic announcement](https://claude.com/resources/articles/dashboards-and-motion), October 8, documents queries and refresh timestamps, not correctness | Unsupported inference. Retain existing metric-definition, checked-snapshot and reconciliation rules |
 | Article Parts 1/6: nothing downstream becomes stale | [Motion guide](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion), editing/export sections, documents separate MP4 download | No automatic exported-file refresh established. Existing revision/export checks remain necessary |
 | Article: available native studio features | Same official announcement and guide describe Motion beta on Team/Enterprise and separate Dashboards/Docs/Slides/Design | Supported as documented availability, not this account's entitlement or a required film stack |
-| Article Part 5: an open-source/free stack, plus Mort1d as an index | Pinned licenses and actual template/tool sources in the resource ledger | Overbroad. Remotion has special terms; GSAP is not MIT; Remotion-skills reuse rights unresolved; Mort1d ships a toolkit |
+| Article Part 5: an open-source/free stack, plus Mort1d as an index | Pinned licenses and actual template/tool sources were read | Overbroad. Remotion has special terms; GSAP is not MIT; Remotion-skills reuse rights unresolved; Mort1d ships a toolkit |
 | Post: a loop makes video trustworthy; article: a taste/pipeline pair supplies most quality | [Anthropic evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), January 9, task/trial/grader definitions and grader limitations; no matched film trial found | Unverified comparative or comprehensive guarantee. Named checks and actual review matter, not iteration count or a score |
 
 The primary manuals and source code establish mechanisms, not comparative effectiveness.

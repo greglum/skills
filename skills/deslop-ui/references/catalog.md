@@ -4,13 +4,9 @@ Named patterns, grouped by layer. Each names the tell, why it reads as generated
 decision that replaces it.
 
 Sources and provenance:
-- Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md) skill (`ca45fc496a3436251f191354091d557da31c15b5`), Apache-2.0, observed 2026-10-28 (earlier local read `41bbe19` on 2026-10-07).
-- Floor vs. Reflex gate tiering, heading italic-accent/fake-chrome/dead-form tells, and before/after wiring preservation informed by `Nutlope/hallmark` at `04977e15f3` (MIT, observed 2026-11-25) and stale-waiver auditing informed by `pbakaus/impeccable` at `2fc5e1459e` (Apache-2.0, observed 2026-11-25). No upstream prose or detector rules copied.
 - Conceptual framing and tell categories informed by the Fountain Institute's seven tells (Humble), SmoothUI's "AI design slop" notes, Agrawal's design-anti-slop three-layer catalog, and GenDesigns' fifteen mistakes (read 2026-09-25; original URLs and licenses were not recorded at initial capture, and no upstream text is bundled).
-- Source-scanner checks for inert controls, missing data-view state markers, and conflicting action labels were informed by UIZZE's `anti-ui-slop` v1.4.0 `count-finish.mjs` (Apache-2.0, observed 2026-11-25 at `https://uizze.com/.well-known/skills/anti-ui-slop/scripts/count-finish.mjs`), and hand-rolled widget role and chat scroll-follow tells (`S12`, `S13`) were informed by `vercel-labs/ui` (`e60608700278`, Apache-2.0, observed 2026-12-02) and `shadcn-ui/ui` (`4233ed1caded`, MIT, observed 2026-12-02); implemented in original prose and Perl/shell inside `scripts/ui-tells.sh` with no upstream code copied.
-- Manual review additions (`SKILL.md` runtime-path checks and catalog updates for `V1`, `V15`, `S2`, `S6`, and `C2`) were informed by `ibelick/skills` `improve-ui` (`aa3806d98178`, MIT, observed 2026-12-06) and `google-gemini/demolab` (`482f4ef`, Apache-2.0, observed 2026-12-08) in original prose only (outside `scripts/ui-tells.sh`).
 - Local departures: all pattern tables and acceptance checks are original catalog prose; preserves the target repository's design system and tokens, rejects universal aesthetic bans, and treats justified brand choices as kept.
-- Recheck trigger: recheck upstream `frontend-design` or re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
+- Recheck trigger: re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
 
 A page pops through hierarchy, one confident accent, real numbers, and purposeful space; it
 looks generated through decoration.

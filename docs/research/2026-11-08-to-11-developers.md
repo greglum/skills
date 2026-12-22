@@ -15,19 +15,14 @@
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
-| Emil Kowalski | [Assessment](2026-11-09-ai-for-ui.md). MIT source at 715c1807. Shared drag progress in original words. Site demo rights unestablished. | New source revision or a change to the app's gesture owner |
 | W3C and WAI contributors | [Assessment](2026-11-09-ai-for-ui.md). Pointer cancellation, alternatives to dragging, and essential versus decorative motion. | Browser input or accessibility contract changes |
 | Motion maintainers | [Assessment](2026-11-09-ai-for-ui.md). Derived motion values as an implementation example. | Installed driver or version changes |
 
 ## Five agent-skills repositories, November 8, 2026
 
-[Assessment](2026-11-08-brucky-agent-skills.md). Original wording and source comparison.
-
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
 | Brucky / `@danikkk_wqs` | X post used to locate five repositories. Text recovered through FxEmbed. Post and video rights unestablished | Changed post or a decision that needs the video |
-| Matt Pocock | MIT `4ae2317d`, test-first, spec and review workflows already represented locally | Changed workflow or evidence of a local miss |
-| Addy Osmani and contributors | MIT `301b02b1`, engineering pack, lexical routing runner and Claude plugin fixtures | Approved native selection trial or change to the host trace |
 | Cloudflare / Grant Bourzikas | MIT `c1c8a8c1`, audit contracts and validators. Fleet scale is a separate first-party report | A recurring consumer needs validated audit records |
 | Steph Ango and Obsidian contributors | MIT `3ccff533`, native Markdown, CLI, Bases and JSON Canvas. Existing personal workflow uses the same pin | A vault task needs one of the other formats |
 | Google Elephant-Goldfish Model contributors | Apache-2.0 `e9e1f06a`, independent reader method informed the local spec check | Paired trial or changed reviewer permissions |

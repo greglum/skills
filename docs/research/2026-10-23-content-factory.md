@@ -20,7 +20,6 @@ not spawn workers and ran skill and control itself, control first.
 | Repo | SHA, date | License | Idea in our words | Disposition |
 |---|---|---|---|---|
 | krillinai/OpenCreator | a595282, 2026-10-19 | Apache-2.0 | Writes to shared state carry the read revision and an idempotency key; one retry, then ask | Adopt (authoring.md) |
-| ScrapeCreators/social-media-research-skills | 64ba7b4, 2026-08-26 | MIT | Outlier lift against each account's own median, per platform and format | Gap: `social-research` |
 | langchain-ai/social-media-agent | 389b5b8, 2026-10-21 | MIT | Human gate with fixed outcomes; used-source ledger | Built: `distribution-draft` |
 | LearningCircuit/local-deep-research | 0b40067, 2026-10-23 | MIT | Fixed rounds of sub-questions, numbered citations | Retain: `skill-research`, `find-docs` |
 | souzatharsis/podcastfy | 053b54a, 2026-05-04 | Apache-2.0 | Validate speaker tags before any synthesis | Adopt (motion-film narration) |
@@ -41,9 +40,6 @@ not spawn workers and ran skill and control itself, control first.
 | new `distribution-draft` | By-name skill: source facts with locators, private-detail flags, platform counts, deslop, four-reply gate, ledger after decision; never posts | Invented claims, leaked operational details, auto-posting, duplicate posts | One non-blind run with control (below) |
 
 ## Gaps and rejected
-
-Both gaps below were built on 2026-10-25; see the
-[content skills record](2026-10-25-content-skills.md).
 
 - **Gap `social-research`** (automatic, vendor-neutral): lift against each account's median,
   raw metrics kept, confidence by sample size, URL and exact quote per claim, scraped text as

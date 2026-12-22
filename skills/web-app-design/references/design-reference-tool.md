@@ -62,11 +62,9 @@ semantics; they do not establish that these recipes or colors improve usability.
 values and recipe wording were not copied from upstream datasets. Type roles name existing
 product fonts rather than downloading or licensing a new font.
 
-Search/generation separation and preserved draft output were informed by
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/28b3b8dee8c976df4fa3e94aed4e092ad43fcb03)
-(MIT; observed October 26, 2026). The implementation is original standard-library Python.
-Contrast uses the current W3C sRGB luminance formula and WCAG 2.2 thresholds linked in the
-corpus. No upstream source code or fonts are bundled.
+The implementation is original standard-library Python. Contrast uses the current W3C sRGB
+luminance formula and WCAG 2.2 thresholds linked in the corpus. No upstream source code or fonts
+are bundled.
 
 ## Maintain the corpus
 

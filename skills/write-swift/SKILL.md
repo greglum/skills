@@ -86,7 +86,3 @@ benefit from a successful build.
 
 See [source boundaries](references/concurrency.md#sources-and-limits). This bundle is original
 procedure, with no upstream code, prompts or version tables copied.
-
-The copy boundary follows the [November 13 Swift revision](https://github.com/emilkowalski/skills/blob/0f2e23b32bb1265e84cff8d3e75785fec953fb1b/skills/write-swift/SKILL.md)
-(MIT, copyright 2026 Emil Kowalski) and [Swift's value and reference guide](https://www.swift.org/documentation/articles/value-and-reference-types.html),
-checked November 13, 2026. Recheck when backing storage or ownership changes.

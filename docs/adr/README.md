@@ -18,7 +18,7 @@ Repository checks (`scripts/check_comments.py`) enforce a zero-new-comment ratch
 3. [0003: Reuse harden-skill's Dependency-Free YAML Frontmatter Parser in Catalog Checks](./0003-zero-dependency-shared-frontmatter-parser.md)
 4. [0004: Maintain Python 3.10 Standard-Library Compatibility Across Catalog Scripts](./0004-python-310-compatibility-floor.md)
 5. [0005: Preserve Installed Copies, Deduplicate Symlinked Harness Roots, and Support Direct Single-Harness Installs](./0005-installer-symlink-safety-and-harness-layout.md)
-6. [0006: Use Ordered Regex Heuristics as Verifiable Leads and Ordered Deny-by-Default Redaction](./0006-ponytail-heuristic-cues-and-redaction-boundaries.md)
+6. [0006: Use Ordered Regex Heuristics as Verifiable Leads and Ordered Deny-by-Default Redaction](./0006-heuristic-cues-and-redaction-boundaries.md)
 7. [0007: Deduplicate Claude Events Globally and Parse Codex Completed User Items Without Double-Counting](./0007-session-transcript-dedup-and-parsing-invariants.md)
 8. [0008: Probe Blocked Directories via scandir() Because macOS Sandboxes Permit stat()](./0008-macos-sandbox-directory-listing-probe.md)
 9. [0009: Keep deslop/tells.sh Limited to Short Pattern Keywords and Track Third-Party Attribution](./0009-deslop-third-party-licensing-boundary.md)

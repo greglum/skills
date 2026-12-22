@@ -48,10 +48,7 @@ Route by the actual deliverable before writing `bpy` code (and if the environmen
 - Record the deliverable: asset type (prop, costume, environment, full scene), target consumer
   (`motion-film`, `interactive-3d` / Three.js, game engine, or standalone render), coordinate units
   (metres, real-world dimensions, rest pose / pivot origin), render engine, and export format
-  (`.blend`, `.glb`, `.usdz`, or image turnaround). For heavy multi-step UV/retopo/baking/rigging
-  workflows beyond core scene scripting, you may consult the optional pinned MIT companion
-  `EL4CTEO/blender-skills` (`6a3a46fe136f`), then finish with `blender-scene` QA and round-trip
-  export (never run its global npm installer unasked).
+  (`.blend`, `.glb`, `.usdz`, or image turnaround).
 - Probe Blender availability, version, engines, GPU devices, and color transform instead of
   guessing:
 

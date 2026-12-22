@@ -54,7 +54,6 @@ model, service, voice, dependency, generated output or downloaded asset.
 | --- | --- | --- | --- |
 | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server/tree/0b499f095c4ca145eee07b09137641c037d58449) `0b499f095c4ca145eee07b09137641c037d58449` | README tool/authentication tables; web search and fetch, not verified YouTube niche analytics | MIT | R1: existing research owner; no provider switch |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp/tree/f264a6cbd1f630894da0f368df00f8aae50140e0) `f264a6cbd1f630894da0f368df00f8aae50140e0` | README subtitle options and licensing; downloads available/manual or automatic subtitles, not universal transcription | Unlicense source; release bundles can carry other licenses | R1: cleared-source intake; no peer-content copying |
-| [anthropics/skills](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44) `dbd4588f9e1033efb41dad4bef2f7947c8993d44` | README skill examples and disclaimer; no specific retention-tested Shorts writer identified | Per-skill terms; many Apache-2.0, document skills source-available | R2: retain current script/brief owner |
 | [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp/tree/febcd90ece59c3416d7c55fd3723cea46bcaa59d) `febcd90ece59c3416d7c55fd3723cea46bcaa59d` | README scene/code tool map, security and telemetry; terms file retrieved, not a full runtime/data-flow audit | MIT code; service/assets and opt-in content terms separate | G1: scene bridge absent; arbitrary Python and default usage telemetry affect any future trial |
 | [Tencent-Hunyuan/Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a) `f8db63096c8282cb27354314d896feba5ba6ff8a` | README two stages/hardware; complete minimal_demo.py: shape, paint, GLB export; license sections 1-5 | Custom Tencent community terms, territory restrictions; example header still says noncommercial | A2/G1: qualify mesh; resolve exact component notices before a trial |
 | [blender/blender](https://github.com/blender/blender/tree/6a59fc3155bbd9fa4e2a1ffac2a54ae5a325c16c) `6a59fc3155bbd9fa4e2a1ffac2a54ae5a325c16c` | README pipeline and COPYING declaration only; no engine source or benchmark review | GPL family; bundled components retain their terms | G1; X2: no universal one-minute claim verified |
@@ -124,13 +123,6 @@ below close procedural omissions only, not G1-G3.
   without a demonstrated project need. No claim that those tools cannot be useful.
 - **G1-G3, gap (3):** the missing execution machinery above. Concrete project/runtime choices
   are the next step; this URL alone does not justify owning all twelve systems.
-
-Both changes follow writing-for-agents and Ponytail: extend the responsible conditional
-references, preserve invocation/authority, and add no new skill, dependency or maintained test.
-Source notes remain inside the installable bundle. Research navigation and the author registry
-link this report. README links the reusable film checks rather than the internal report because
-public source archives exclude docs/research; creating an archive-broken research list would
-reverse the current public-documentation contract.
 
 ## Validation
 

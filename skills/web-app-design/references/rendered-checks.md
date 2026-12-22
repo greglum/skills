@@ -73,11 +73,8 @@ kind of surface needs beyond a tidy screenshot.
 Source notes observed **2026-11-25**, **2026-11-27**, **2026-12-06**, and **2026-12-08**: narrow-viewport emulation guidance
 verified against Chromium DevTools Protocol `Emulation.setDeviceMetricsOverride` and Playwright
 viewport documentation; form recovery cycle and visual-evidence receipt verification
-(`scripts/verify_visual_evidence.py`, original stdlib Python) informed by UIZZE's `anti-ui-slop`
-v1.4.0 (`uizze-visual-verification.md` and `verify-visual-evidence.mjs`, Apache-2.0); muted/tertiary
-and placeholder contrast reminder informed by `Leonxlnx/taste-skill` (`v2.5.3` notes, MIT);
-public metadata and share-card checks informed by `ibelick/skills` `fixing-metadata` (`aa3806d98178`,
-MIT, observed December 6, 2026); rendered WCAG contrast metrics, spatial sub-cells, bottom-30%
+(`scripts/verify_visual_evidence.py`, original stdlib Python); muted/tertiary
+and placeholder contrast reminder;
+public metadata and share-card checks; rendered WCAG contrast metrics, spatial sub-cells, bottom-30%
 checks, and CSS Color 4 `<canvas>` probing (`scripts/check_pixel_contrast.py` and `scripts/png_decode.py`,
-original stdlib Python) informed by `google-gemini/demolab` `nano-banana-parallax` (`482f4ef`, Apache-2.0,
-observed December 8, 2026). Recheck when target browser automation behavior changes.
+original stdlib Python). Recheck when target browser automation behavior changes.

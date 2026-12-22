@@ -142,9 +142,3 @@ existing skill if a repeatable gap remains. Schedule only after explicit request
   original synthesis of the cited ideas and the existing local rules. If directly
   adapting HAEGONG profiles later, carry attribution and change notices required
   by [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-## All 20 projects: pinned source inventory
-
-The [pinned project inventory](2026-10-23-grok-project-inventory.md) records all
-20 source inspections and adoption decisions. It does not certify every file,
-template, dependency, external integration, or bot.

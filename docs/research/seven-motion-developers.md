@@ -6,7 +6,6 @@ Last reviewed in the [assessment](2026-10-26-seven-motion-repositories.md); orig
 | --- | --- | --- | --- |
 | HeyGen | HyperFrames at 165744ed, Apache-2.0 | Imported timeline clock and explicit callback policy; renderer/editor gap | Adapter or render contract changes |
 | Remotion maintainers | remotion at 1c5244bd, Remotion License | Independent Lottie integration and frame-order evidence; retain renderer routing | Installed integration, frame semantics or terms change |
-| Remotion skill maintainers | skills at 30d4553e, no root license found | Retain version-matched creation/Studio/render guidance; no copied recipes | Skills or compatible runtime changes |
 | Motion / Matt Perry | motion at 136f8542, MIT per metadata/README | Retain live UI motion ownership; library not bundled | Runtime or delivery target changes |
 | Airbnb / Bodymovin | lottie-web at bede03d2, MIT license read | Imported asset units, subframe policy and loading-event limits | Player, asset or fps changes |
 | GreenSock / Jack Doyle | GSAP at 13e2b790, custom standard license | Seek callback behavior; no runtime or builder copied | Seek policy, adapter or terms changes |

@@ -56,16 +56,6 @@ target project's design owner and its platform guidelines remain the authority.
 - MotherDuck, "Vibecoding dashboards" (2026). https://motherduck.com/blog/vibecoding-dashboards-best-practices/
 - Foundey, "AI slop vs craft redesigns" (2026). https://foundey.com/blog/ai-slop-vs-craft-redesigns
 
-## Similar skills reviewed (none bundled)
-
-- Anthropic's `dataviz` skill bundled with Claude Code: strongest for building a new chart;
-  this skill defers to it for mark-level craft.
-- OpenAI `openai/plugins` data visualization skills: simplest truthful view, mobile first.
-- abdiraimov-otabek/dashboard-design-skill, wshobson/agents kpi-dashboard-design, and
-  d7mtg/dashboard-design (Few's mistakes) informed the KPI and layout rules.
-- Gap this skill fills: a bounded pass over charts that already exist in an app, on any
-  platform, inside its own library, proved with captures.
-
 ## Algorithms in scripts
 
 - WCAG 2.2 relative luminance and contrast ratio.

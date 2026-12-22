@@ -9,17 +9,7 @@ delivered separately. Shared and unrelated worktrees were preserved.
 
 ## Coverage and method
 
-- [Creative, UI, and distribution](2026-11-05-catalog-sweep/creative.md), 15 owners.
-- [Engineering](2026-11-05-catalog-sweep/engineering.md), 15 owners.
-- [Git and review workflows](2026-11-05-catalog-sweep/workflow.md), 15 owners.
-- [Remaining owners and platforms](2026-11-05-catalog-sweep/platform.md), seven owners.
-- [Known-source pin triage](2026-11-05-catalog-sweep/known-sources.md), 41 default branches,
-  seven changed pins, and four additional comparisons in the workflow ledger.
-- [Caldo source intake and pin](2026-11-05-untangle-codebase.md), recovered from the
-  previous task-owned checkout at the same base.
-
-The per-owner ledgers record primary-source sections, access and rights, compared local
-paths, and lane recommendations. The table below records final decisions. Dated source
+The table below records final decisions. Dated source
 checks focused on November 4 and 5, with older primary sources where relevant. The
 default-branch pass inventories the pinned repositories in scope and does not enumerate
 each historical author's other projects. Only original procedures and code entered the

@@ -116,9 +116,6 @@ bug in live code:
   contract-tested fakes, Run/File/Test cost tiering, bug-pinning pattern, 3x rerun median
   budget reporting (adapted into runner-agnostic Python `timing_budget.py`), and `browser.md`
   3s per-test budget, HTTP arrangement, and flake verification rules.
-- [`guard-skills` `test-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/test-guard/SKILL.md),
-  MIT, observed November 25, 2026: ban on match-anything matchers, never mocking value objects,
-  MC/DC pairs on compound conditions, and treating production regression tests as sacred.
 
 All guidance here uses original prose and code. Recheck if the repository's test framework or
 contract rules change.

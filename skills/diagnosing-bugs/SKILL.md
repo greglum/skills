@@ -82,7 +82,3 @@ Complete these checks before finishing:
   attach both receipts to the PR when PR writes are authorized; otherwise report them for the
   user to attach.
 - Hand off confirmed sibling-defect hunts to `find-bug-variants` when available and requested, supplying the confirmed seed, violated invariant, triggering condition, and source location (if unavailable, report the confirmed seed and mark the sibling sweep unrun).
-
-## Provenance
-
-Original synthesis of `mattpocock/skills` (`https://github.com/mattpocock/skills`, `diagnosing-bugs`, commit `bbadaa631c37`, MIT), `obra/superpowers` (`https://github.com/obra/superpowers`, `systematic-debugging`, commit `22f0b463e7a5`, MIT), and `warpdotdev/common-skills` (`https://github.com/warpdotdev/common-skills`, `reproduce-bug-report`, commit `8792394ff1b6`, MIT), observed 2026-11-27. Recheck when any upstream debugging skill updates or on new repro-loop failure modes.

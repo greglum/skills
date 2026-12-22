@@ -8,19 +8,12 @@ license text in [LICENSE](LICENSE)). Observed October 2026; exact upstream commi
 recorded only as an installer folder hash, with newest upstream commit checked
 `5c89081d4bbeb3d039a42093653f90bb698d780e`.
 
-Local departures: delivers a single conversation-derived spec without a separate interview,
-Linear/Slack/GitHub automation, or unrequested tracker creation; adds `Decision Budget`,
-`Testing Decisions`, optional `AI system contracts`, and comprehension handoff review.
-Recheck upstream `mattpocock/skills` if adopting new template sections or tracker integrations.
-
 ## Research-to-design source
 
 Observed October 24, 2026. The added research handoff guidance is original procedure informed
 by HumanLayer's Apache-2.0 source at `2f66a45b186d88488fa356862be0117db1ccae9f`:
 
 - [Workflow phases](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/docs/explanation/workflow-phases.md): current-state research, desired-state design, and verifiable slices.
-- [Technical design](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/riptide-rpi-claude-plugin/skills/create-tdd/SKILL.md): system boundaries before code shape; keep resolved decisions coherent.
-- [Structure outline](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/riptide-rpi-claude-plugin/skills/create-structure-outline/SKILL.md): each phase produces a result that can be checked without waiting for the next phase.
 
 No upstream text, template, code, or asset was copied. This bundle keeps `to-spec` as one
 conversation-derived spec, with no required interview, Linear integration, named worker,

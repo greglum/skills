@@ -57,21 +57,9 @@ complete performance, playback or listening review.
 
 ## Sources and limits
 
-Original wording, curated November 3, 2026. Source ideas were reviewed at these revisions:
-
-- [zhangzhangco, plan-camera-shots](https://github.com/zhangzhangco/film-production-skills/blob/47b2a6a432235e716fa2aa0d08eefae76fdb34fd/skills/plan-camera-shots/SKILL.md)
-  and its field guide: spatial baselines, dominant action, executable camera paths and
-  targeted continuity checks. Repository LICENSE is MIT, copyright 2026 zhangzhangco.
-  Retained the useful direction without its shared JSON envelopes or a seven-skill pipeline.
-- [Maurice Holda / Nagacash, character-continuity](https://github.com/Nagacash/character-continuity-skill/blob/97757802b607dbd1c1e850aca3ed1b1c9f362624/skills/character-continuity/SKILL.md)
-  and `references/continuity-sheet.md`: compare with accepted identity, track prop changes
-  and story order, and plan unseen reverse-angle space. The entrypoint declares CC-BY-4.0
-  while the root LICENSE declares MIT. No text, templates, scripts or media copied;
-  resolve that discrepancy before vendoring. Fixed take counts, duration recipes, and
-  provider capability claims were not adopted.
-
+Original wording, curated November 3, 2026.
 No external runner, model, paid service or authentication is installed by these instructions.
-The sources do not establish local generation capability or measured quality gains.
-Recheck when changing the production method, conditioning interface, reference assets or
-source revision. Static catalog validation and a single illustrative film cannot establish
+They do not establish local generation capability or measured quality gains.
+Recheck when changing the production method, conditioning interface, or reference
+assets. Static catalog validation and a single illustrative film cannot establish
 general character continuity or a behavioral improvement over a no-skill control.

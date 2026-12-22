@@ -120,18 +120,14 @@ the opacity at the endpoints, including during overshoot. Keep these visual valu
 from dismissal and focus state. In reduced motion, preserve any tracking needed to operate
 the control and remove decorative travel and bounce under the project's policy.
 
-This distinction is informed by [Jakub Krehel's swipe example](https://jakub.kr/work/drag-gesture)
-and [Motion's drag guide](https://motion.dev/docs/react-drag), observed October 23, 2026.
+This distinction is informed by [Motion's drag guide](https://motion.dev/docs/react-drag), observed October 23, 2026.
 Publication dates and article reuse rights were not established. No example code or thresholds
 are copied; the destination and inertia policy belong to the product.
 
-The shared progress rule draws on Emil Kowalski's
-[gestures, Linked values](https://github.com/emilkowalski/skills/blob/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/gestures/SKILL.md#linked-values),
-MIT, copyright 2026 Emil Kowalski, reviewed November 9, 2026. Recheck when the gesture
+Recheck when the gesture
 primitive or reduced-motion policy changes.
 
-The single release owner follows up on the [November 13 gesture revision](https://github.com/emilkowalski/skills/blob/0f2e23b32bb1265e84cff8d3e75785fec953fb1b/skills/gestures/SKILL.md)
-(same license). In [Motion v14.9.1](https://github.com/motiondivision/motion/blob/v14.9.1/packages/motion-dom/src/gestures/drag/VisualElementDragControls.ts),
+In [Motion v14.9.1](https://github.com/motiondivision/motion/blob/v14.9.1/packages/motion-dom/src/gestures/drag/VisualElementDragControls.ts),
 turning off `dragMomentum` zeros release velocity but leaves bounds and snap behavior.
 Check the installed primitive before assuming its momentum flag disables the whole settle.
 
@@ -219,7 +215,3 @@ When the project uses Motion (`motion/react`), avoid these runtime pitfalls:
 - **Match `LazyMotion` features to component capabilities:** With `<LazyMotion>` and `m.*`
   elements, `domAnimation` silently omits `drag` and shared `layoutId` behavior; load `domMax`
   whenever a tree uses gestures or shared-layout projection.
-
-Runtime checks synthesized in original prose from `jakubkrehel/skills` `better-motion`
-(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026). No
-upstream recipe code copied.

@@ -5,11 +5,6 @@
 The [source registry](quiet-video-launch-developers.md) records reviewed authors, rights,
 dispositions and recheck triggers for the Treg, Jev and platform-guidance review.
 
-## Elaya design sources, October 26, 2026
-
-The [source registry](elaya-design-developers.md) records reviewed authors, rights,
-dispositions and recheck triggers from the [assessment](2026-10-26-elaya-design-skills.md).
-
 ## Thumbnail production and skill boundaries, October 26, 2026
 
 The [source registry](thumbnail-modularity-developers.md) records authors, rights,
@@ -20,32 +15,15 @@ dispositions and recheck triggers for the thumbnail harvest and catalog modulari
 The [source registry](seven-motion-developers.md) records reviewed authors, rights and
 recheck triggers from the [assessment](2026-10-26-seven-motion-repositories.md).
 
-## ub-mode and metric interpretation, October 26, 2026
-
-The [source registry](ub-mode-developers.md) records authors, rights, dispositions and
-recheck triggers from the [assessment](2026-10-26-ub-mode.md).
-
 ## AI video stack sources, October 26, 2026
 
 The [source registry](ai-video-stack-developers.md) updates all ten repository maintainers
 and corroborating sources from the [assessment](2026-10-26-ai-video-stack.md).
 
-## Oliver UI sources, October 25, 2026
-
-The [source registry](oliver-ui-developers.md) records the reviewed authors, dispositions
-and recheck triggers from the [assessment](2026-10-25-oliver-ui-repositories.md).
 ## Owned catalog machinery, October 26, 2026
 
 The [fourteen-source registry](owned-machinery-developers.md) records primary pins, rights,
 inspection depth and dispositions from the [research and build](2026-10-26-owned-catalog-machinery.md).
-
-## tstack and PR lifecycle sources, October 25, 2026
-
-| Author or maintainer | Source and rights | Disposition and last review | Recheck trigger |
-| --- | --- | --- | --- |
-| Theo Browne (t3dotgg) | tstack at `7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd`, MIT; all nine skills, metadata and watcher | [Assessment](2026-10-25-tstack.md): adopt bounded continuation, monitoring and PR-writing ideas; reject provider/authority defaults; no copied code/text | Relevant upstream skill or watcher revision |
-| GitHub CLI and documentation maintainers | CLI 2.96.0 tagged source/local help, current API/check/protection manuals; no source copied | [Assessment](2026-10-25-tstack.md#claims-checked-independently): corroborate interfaces and readiness limits, not quality | CLI/API or repository protection/queue contract changes |
-| Git project documentation maintainers | Current push/range-diff manuals; linked prose rights not assessed | [Assessment](2026-10-25-tstack.md#claims-checked-independently): explicit expected-head leases and patch-series comparison limits | Git/history policy changes |
 
 ## AI system design sources, October 25, 2026
 
@@ -76,18 +54,7 @@ the source or destination repository contracts change.
 | Erik Schluntz and Barry Zhang, Anthropic | Building effective agents, 2024-12-19; living evaluator-optimizer/stopping sections; reuse rights not established | Bounded actionable feedback adopted in original prose; recheck changed guidance or contradictory trial evidence. |
 | Microsoft GraphRAG maintainers | Living query overview, local/global methods; page reuse rights not established | Retain question-dependent retrieval, no Graphify performance corroboration. Recheck when selecting a retrieval implementation. |
 
-[Round report](2026-10-25-graph-engineering.md) records coverage, decisions and limits.
 
-
-## Review convergence sources, October 25, 2026
-
-The [source registry](osmani-review-developers.md) records authors, source depth, rights,
-dispositions and recheck triggers from the [assessment](2026-10-25-osmani-code-review.md).
-
-## Ten design skills, refreshed October 26, 2026
-
-The [source registry](ten-design-developers.md) records reviewed authors and dispositions from the
-[assessment](2026-10-25-ten-design-skills.md) and [revision refresh](2026-10-26-ten-design-refresh.md).
 
 ## Jake Moran, speech editing and frame feedback, October 25, 2026
 
@@ -109,22 +76,10 @@ triggers from the [assessment](2026-10-25-shorts-animator.md).
 The [workflow source registry](thorsten-agent-developers.md) records the reviewed authors,
 dispositions and recheck triggers for the [assessment](2026-10-25-thorsten-agent-workflow.md).
 
-## Content skills sources, October 25, 2026
-
-[Build record](2026-10-25-content-skills.md). ScrapeCreators (64ba7b4, MIT) and Brandon Chin's
-youtube-outliers (e353727, MIT) informed `social-research`; Anil Matcha's AI YouTube Shorts
-Generator (70c5fa9, MIT) informed `repurpose-long-video`. Ideas restated, no code copied.
-Recheck when an upstream changes its scoring or selection method.
-
 ## Twenty motion sources, October 25, 2026
 
 The [maintainer registry](twenty-motion-developers.md) records all twenty source maintainers,
 dispositions and recheck triggers from the [assessment](2026-10-25-twenty-motion-repositories.md).
-
-## Motion Video Kit, October 25, 2026
-
-The [source registry](motion-video-kit-developers.md) records reviewed maintainers,
-dispositions and recheck triggers from the [assessment](2026-10-25-motion-video-kit.md).
 
 ## Eight code-film sources, October 25, 2026
 
@@ -135,16 +90,6 @@ disposition and recheck trigger to the [assessment](2026-10-25-eight-video-repos
 
 The [marketing source registry](marketing-developers.md) records reviewed maintainers,
 rights, adopted ideas and recheck triggers.
-
-## Archify sources, October 25, 2026
-
-The [Archify author registry](archify-developers.md) records the source maintainers,
-dispositions, evidence limits and recheck triggers.
-
-## Dev-team stack sources, October 25, 2026
-
-The [Dev-team stack author registry](dev-team-developers.md) records the source maintainers,
-dispositions, evidence limits and recheck triggers.
 
 ## Production-studio sources, refreshed October 26, 2026
 

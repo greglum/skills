@@ -115,8 +115,5 @@ Once the user confirms the Statement of Intent with an explicit `"yes"`:
 
 ## Provenance
 
-Original synthesis observed November 27, 2026, combining complementary methods from:
-
-- `mattpocock/skills` (`https://github.com/mattpocock/skills`, `grilling` and `grill-me`, commit `bbadaa631c37`, MIT, observed 2026-11-27): dependency-tree frontier batching, `"yes"`-aligned defaults, and separating repo fact-finding from user decisions.
-- `addyosmani/agent-skills` (`https://github.com/addyosmani/agent-skills`, `interview-me`, commit `e997ac5b9a74`, MIT, observed 2026-11-27): calibrated hypothesis/confidence opening, single-question guesses, convention/buzzword probing, 3-question predictability stopping check, 6-line Statement of Intent with explicit out-of-scope gate, hollow-yes rejection, and terminal stop rule.
-- Recheck when either upstream interview skill updates or handoff targets change.
+Adapted in part from `interview-me` in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+(commit `e997ac5b9a74`, MIT, observed 2026-11-27).

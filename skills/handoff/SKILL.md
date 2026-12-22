@@ -128,7 +128,3 @@ Report concisely to the user after readback verification:
 - Exact path of the written handoff file (or chat fallback reason)
 - Readback and redaction verification result
 - Key state summary: branch and `HEAD` SHA, any `do not overwrite` dirty files, verified vs unverified check summary, immediate `Next action`, and any explicit `/skill` command for the user to confirm
-
-## Provenance
-
-Conceptual workflow adapted from `mattpocock/skills` (`https://github.com/mattpocock/skills`, `handoff`, commit `bbadaa631c37`, MIT License, observed `2026-11-27`). Recheck when upstream `handoff` guidance updates. This is an original portable synthesis adding explicit-only invocation guards, non-authority boundaries, dirty-file ownership tracking, verified-vs-unverified check separation, automatic-vs-explicit skill recommendations, and readback verification.

@@ -193,10 +193,5 @@ Once the user settles the design question:
 
 ## Provenance
 
-Adapted from `emilkowalski/skills` (`https://github.com/emilkowalski/skills`, `prototype`,
-commit `64eb3deb9a5f`, MIT License, observed 2026-11-27) and `mattpocock/skills`
-(`https://github.com/mattpocock/skills`, `prototype`, commit `bbadaa631c37`, MIT License,
-observed 2026-11-27). Original synthesis merging divergent UI variants behind a neutral
-instant switcher with standalone zero-build state-model sandboxes under explicit-only
-controls, omitting upstream persona preambles and unbundled skill references. Recheck when
-either upstream `prototype` skill updates.
+Adapted in part from the `prototype` skill in [emilkowalski/skills](https://github.com/emilkowalski/skills)
+(commit `64eb3deb9a5f`, MIT License, Copyright (c) 2026 Emil Kowalski, observed 2026-11-27).

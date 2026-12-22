@@ -69,13 +69,9 @@ result, command and exit receipts, and coverage limits agree on the same revisio
 
 ## Sources
 
-Original procedure. Lauren Tan's Pstack
-[verification workflow](https://github.com/cursor/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/create-formal-verification-skill/SKILL.md)
-and [statechart tool](https://github.com/cursor/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/statechart/SKILL.md)
-informed source mapping and counterexample replay. Local departures: tool-agnostic
-lightweight checks, source-first transition mapping, and explicit authorization gates
-instead of requiring a specific formal-verification toolchain. Inspected November 8, 2026 under the
-[pinned MIT license](https://github.com/cursor/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/LICENSE).
-[W3C SCXML](https://www.w3.org/TR/scxml/) describes transition selection and parallel states.
-[Newcombe et al.](https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf) separate
-checking designs from testing production code. Recheck these boundaries when a tool changes.
+Original procedure. Local departures: tool-agnostic lightweight checks, source-first transition
+mapping, and explicit authorization gates instead of requiring a specific formal-verification
+toolchain. [W3C SCXML](https://www.w3.org/TR/scxml/) describes transition selection and parallel
+states. [Newcombe et al.](https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf)
+separate checking designs from testing production code. Recheck these boundaries when a tool
+changes.

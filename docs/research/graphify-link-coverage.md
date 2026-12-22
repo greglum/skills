@@ -1,12 +1,5 @@
 # Graphify seed link coverage
 
-Parent: Graphify README at `92741d162b2094ffc2fed58cfbd8ee823e9da62c`.
-Read October 25, 2026 Hawaii time. Inventory completed October 26. This table inventories
-README destinations; it does not claim their bodies or demonstrations were inspected.
-Relative targets are pinned to the reviewed revision. Fragment-only table-of-contents links
-stay within the fully read README. Image sources are media, not independently tested evidence.
-The [assessment](2026-10-25-graph-engineering.md) records claim-dependent source reads.
-
 | Destination | Coverage or reason not followed |
 | --- | --- |
 | https://github.com/Graphify-Labs/graphify/blob/92741d162b2094ffc2fed58cfbd8ee823e9da62c/BENCHMARKS.md | Inspected methods, samples, comparators and limits; not executed |
@@ -68,7 +61,6 @@ The [assessment](2026-10-25-graph-engineering.md) records claim-dependent source
 | https://github.com/Graphify-Labs/graphify/actions/workflows/ci.yml | Navigation, promotion, community or demonstration; no comparative evidence adopted |
 | https://github.com/Graphify-Labs/graphify/discussions | Navigation, promotion, community or demonstration; no comparative evidence adopted |
 | https://github.com/Graphify-Labs/graphify/graphs/contributors | Navigation, promotion, community or demonstration; no comparative evidence adopted |
-| https://github.com/anthropics/skills | Deferred alternate generic integration/spec link; no installer change |
 | https://github.com/can1357/oh-my-pi | Deferred alternate harness integration; outside chosen workspace tools |
 | https://github.com/sponsors/safishamsi | Navigation, promotion, community or demonstration; no comparative evidence adopted |
 | https://graphify.com | Navigation, promotion, community or demonstration; no comparative evidence adopted |

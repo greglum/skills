@@ -18,4 +18,4 @@ Investigate broad topics, technical or market surveys, and multi-angle questions
 
 ## Provenance
 
-See [adaptation sources](references/sources.md) for upstream inspiration and local departures.
+See [sources](references/sources.md) for local design choices and recheck triggers.

@@ -94,10 +94,8 @@ product's fit or accessibility.
 
 ## Sources
 
-Original implementation after inspecting Impeccable's
-[detector interface](https://github.com/pbakaus/impeccable/blob/ade37830fee364c1457f9ada479470296f80dbbb/crates/detect/src/cli.rs)
-and [measurement gates](https://github.com/pbakaus/impeccable/blob/ade37830fee364c1457f9ada479470296f80dbbb/crates/core/src/checks/measures.rs),
-Apache-2.0, observed October 26, 2026. No upstream code or rule catalog copied.
-Independent contracts: [MDN scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth)
-and [WAI target-size exceptions](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum),
-observed October 26, 2026. Recheck on a browser geometry change or a reproduced missed condition.
+No upstream code or rule catalog copied. Independent contracts: [MDN
+scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) and [WAI
+target-size exceptions](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum),
+observed October 26, 2026. Recheck on a browser geometry change or a reproduced missed
+condition.

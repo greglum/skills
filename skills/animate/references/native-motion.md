@@ -67,12 +67,6 @@ interaction; it does not install packages or migrate the app's architecture.
 
 ## Sources and limits
 
-Original procedure; no upstream code or wording copied. The native runtime and gesture
-questions were assessed against Emil Kowalski's
-[animate-expo](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/animate-expo/SKILL.md),
-MIT, copyright 2026 Emil Kowalski. Local departures retain existing runtimes, SDK constraints,
-platform navigation and static reduced-motion policies; no universal timings are imported.
-
 Official documentation checked November 4, 2026:
 
 - React Native, [native driver and caveats](https://reactnative.dev/docs/animations#using-the-native-driver)

@@ -61,11 +61,3 @@ explicit `CHROME_PATH`, rejecting installed Google Chrome. It checks synthetic f
 offline export, no-script comparison, keyboard controls, narrow/wide light/dark geometry,
 focus and axe results. Its artifacts prove that fixture only, not your screenshots' quality
 or the design's effect on real users. Keep browser evidence outside the repository.
-
-## Source scope
-
-Original implementation; no upstream code, prompts or media copied. The review-board idea
-was assessed against [gstack's design comparison](https://github.com/garrytan/gstack/tree/d9b0d60082cca70d41522206b4301d790236f451/design/src),
-MIT, observed October 27, 2026. This tool deliberately omits generation, feedback servers,
-galleries, uploads and provider choice. Recheck the local contract if capture metadata,
-review export or supported image formats change.

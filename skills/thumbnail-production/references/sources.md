@@ -18,10 +18,5 @@ Read this when auditing provenance, source dates, or adaptation boundaries for
 
 ## Multi-reference checks
 
-- Reference-role checks informed by Scenario Inc.'s MIT
-  [multi-reference workflow](https://github.com/scenario-labs/skills/blob/7f4b801c7248d51b093ec365aceb114bd06139e6/skills/scenario-multi-reference/SKILL.md)
-  and Google's [composition and style examples](https://blog.google/products-and-platforms/products/gemini/image-generation-prompting-tips/),
-  observed November 2, 2026. Original synthesis; no prompts, code, or images copied. Google's
-  page rights were not assessed.
 - No universal reference count, ordering rule, or measured benefit is established.
 - Recheck trigger: recheck on tool or input-contract changes; blind/control evaluation unrun.

@@ -1,27 +1,11 @@
 # Owned content marketing: implementation and pilot
 
-October 25, 2026. Branch `feat/content-marketing`, base `main` at
-`65fd797b34c0e5b9342b985aa3722b61a1d10055`. Greg requested review, refinement and merge of the
-[Portlock assessment](2026-10-25-portlock-youtube-ideas.md), plus an owned skill if it would
-serve marketing greglum.com work and driving traffic to YouTube and LinkedIn. Greg selected
-developers and AI builders as the first audience. This request authorizes repository delivery;
-it does not authorize marketing publication, site deployment, account changes or paid calls.
-
 Built `content-marketing`: a portable local campaign package and measurement workflow.
 Its advantage for this task is an owned-content brief, usable link routes and reproducible
 measurement without a paid scraper. No measured traffic advantage or general model-performance
 advantage is established. Competitor discovery and transcript collection remain unimplemented.
 
 ## Evidence and choice of owner
-
-The original source is Brandon Chin's MIT-licensed
-[YouTube Outliers](https://github.com/BrandonChin827/youtube-outliers-claude-code/tree/e353727aa0a6f3083feae1ba986405d22e890af8),
-version 1.2.0, revision `e353727aa0a6f3083feae1ba986405d22e890af8`, committed September 28, 2026.
-The assessment records selected implementation coverage, rights, 43 matching Git blob hashes,
-source/local capability comparison and synthetic reproductions. The source implements useful
-scoring/history/exports, but applies a generic view curve, computes range counts after a cap
-and permits incomplete analysis through its renderer. These findings justify design departures,
-not a claim that its live service is broken.
 
 A fresh design for our stated goal starts with work Greg owns and can demonstrate. It needs
 one campaign contract joining public proof, channel briefs, CTA routes and later observations.

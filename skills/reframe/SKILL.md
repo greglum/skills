@@ -119,9 +119,3 @@ files.
   - Updating project glossaries, ADRs, or domain types in the codebase: `domain-modeling`.
   - Interactive multi-turn requirements discovery: `design-interview` (`/design-interview`, `$design-interview`, or plain name).
   - Turning the rewritten brief and conversation into an implementation spec: `to-spec`.
-
-## Provenance
-
-Adapted from Lauren Tan, `cursor/plugins` (`https://github.com/cursor/plugins`, `pstack/skills/reframe`, commit `9e278fe4d4ec`, MIT
-License, observed 2026-11-27); original synthesis preserving read-only behavior and
-honest citation verification limits. Recheck when `pstack/skills/reframe` updates.

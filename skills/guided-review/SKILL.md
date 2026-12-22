@@ -105,4 +105,4 @@ unset unless the human supplied completion evidence for this exact snapshot. Rev
 invalidate prior completion for affected chapters and dependent contracts. A requested
 approval, comment, fix, or merge still follows the owning workflow and existing authority.
 
-Provenance and upstream inspiration: see [sources](SOURCE.md).
+Provenance: see [sources](SOURCE.md).

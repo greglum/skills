@@ -27,10 +27,6 @@ database provenance, and skill evaluation. Supporting code and remaining referen
 inventoried, not exhaustively audited line by line. This is a portfolio assessment, not a
 security certification or a behavioral benchmark of every bundle.
 
-The existing [content evaluation record](2026-10-25-content-skills.md) supplies limited paired
-evidence for two skills. Other retain/merge judgments below are source-based recommendations.
-Skill age and organic invocation frequency were not established. Recent import dates do not
-prove original authorship dates, and an unused skill was not inferred from an absent trace.
 
 ## The public value test
 
@@ -164,12 +160,6 @@ ten retirement proposals pass their comparison and migration checks.
 
 ## Evidence against deleting useful specialists
 
-The [October 25 content evaluation](2026-10-25-content-skills.md#validation) records one
-`social-research` run and one control on 19 synthetic posts and two threads. The control
-mixed formats, included the candidate in its own baseline, and called a below-threshold item
-a standout. The skill retained cohort and threshold discipline. This is useful retention
-evidence for the method, although a single synthetic run does not establish a pass rate or
-real campaign results.
 
 The same record reports only modest gain for `repurpose-long-video`; no actual render or
 reframe trial ran. Its selection script and editing contract still supply a distinct job.

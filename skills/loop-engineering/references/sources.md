@@ -20,10 +20,6 @@ change, or when a controlled trial contradicts the procedure.
 
 Observed October 29, 2026, Pacific/Honolulu. Original synthesis; no upstream text or code adapted.
 
-- [Lever](https://github.com/github/lever/tree/f859d0aa2be96981157ee0480655c84877e3cd98),
-  GitHub, Inc., MIT, revision dated October 28, 2026. `find-the-loop` steps 3-7,
-  `templates/loop-card.md` and `experiment-arms` steps 8-12 inform unchanged-run
-  variation, matched work, visible failures and confirmation of combined changes.
 - [NIST confirmation runs](https://itl.nist.gov/div898/handbook/pri/section4/pri46.htm),
   NIST/SEMATECH e-Handbook, section 5.4.6, living page. Supports confirming selected
   settings in comparable conditions. Reuse rights unassessed; no copied content.

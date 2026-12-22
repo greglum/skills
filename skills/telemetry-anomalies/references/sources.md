@@ -51,19 +51,6 @@ See the platform section of `references/methods.md` (linked from `SKILL.md`). Bi
 against official documentation on 2026-11-20. Google documentation pages are living pages; no
 text was copied.
 
-## Agent skills
-
-- google/skills, `bigquery-ai-ml` skill, <https://github.com/google/skills>, revision
-  `bf80eb9187dc3479b27e6a14ec02eaa098045e12` (2026-11-20), Apache-2.0. Idea: the function
-  chooser separates point anomalies from sustained shifts. Departure: the chooser here is by
-  fault class and starts with physics residuals. Its usage-attribution instructions are not
-  carried over.
-- K-Dense-AI/scientific-agent-skills, `timesfm-forecasting` skill,
-  <https://github.com/K-Dense-AI/scientific-agent-skills>, revision
-  `ec59a29a03d5c40f73ab40878df04860bc00e876` (2026-11-16), MIT.
-  Idea: a forecast interval miss is not an anomaly probability. Departure: stated in the
-  chooser; no forecasting code ships here.
-
 ## Recheck triggers
 
 Recheck an entry when its library publishes a major release or license change, when a

@@ -2,15 +2,12 @@
 
 ## Catalog sweep, November 5, 2026
 
-[Assessment and full source ledger](2026-11-05-catalog-sweep.md). The per-owner
-ledgers name reviewed maintainers and rights boundaries. The known-source ledger records
-41 checked repository pins, and the workflow lane records four additional historical
-comparisons. Recheck the particular source, license, and execution contract before
-adapting a new implementation. No upstream code, prompts or assets were imported.
+[Assessment](2026-11-05-catalog-sweep.md). Recheck the source, license, and execution
+contract before adapting a new implementation. No upstream code, prompts or assets were
+imported.
 
 ## untangle-codebase, November 5, 2026
 
-[Assessment](2026-11-05-untangle-codebase.md). Original procedure and synthesis.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |

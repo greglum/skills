@@ -12,8 +12,6 @@ preserving user-controlled motion.
 
 ## Teardown boundaries, October 30, 2026
 
-See the [assessment](2026-10-30-teardown-boundaries.md) for inspected paths and decisions.
-No upstream code, prompts or assets were copied; no skill behavior changed.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
@@ -35,8 +33,6 @@ See the [assessment](2026-10-29-evals-harness.md) for coverage and decisions.
 
 ## Lever capability follow-up, October 29, 2026
 
-[Build and iteration](2026-10-29-lever-capability-build.md) records source pins, coverage and limits.
-All new code and fixtures are original; no upstream implementation, prompt or transcript copied.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
@@ -55,7 +51,6 @@ All new code and fixtures are original; no upstream implementation, prompt or tr
 
 ## GitHub Lever, October 29, 2026
 
-See the [assessment](2026-10-29-lever.md) for source coverage, pins and decisions.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |
@@ -88,18 +83,6 @@ See the [assessment](2026-10-29-openfilm.md) for source coverage and limits.
 | OpenFilm contributors | MIT source at a pinned revision; original saved-edit binding refinement; trademarks and external assets remain separate | Selector identity, save behavior, renderer or license changes |
 | Remotion maintainers | Official flickering guide corroborates frame-order independence and readiness; living-page rights unestablished, no copied content | Render model or capture conditions change |
 | Karissa Rae McKelvey, Scott Jenson, Eileen Wagner, Blaine Cook and Martin Kleppmann / Ink & Switch | Upwelling's semantic merge limitations; living-page rights unestablished, no copied material | Handoff or merge mechanism changes |
-
-## Grim Prompter, October 29, 2026
-
-See the [assessment](2026-10-29-grim-prompter.md) for source coverage and decisions.
-
-| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
-| --- | --- | --- |
-| RoundtableSpace / 0xMarioNawfal | Full post, discovery and claims only; rights unknown | Changed post or independent evaluation |
-| Jim Manico / Grim Prompter | MIT pin; original control-evidence, baseline-review and tool-authority synthesis; no copied material | Source, contract, license or bounded trial |
-| OWASP contributors | Threat-model maintenance, assumptions and validation; original synthesis | Guidance or local review failures |
-| MCP specification contributors | 2025-11-25 tool discovery, updates and enforcement boundary | Protocol or client changes |
-| Invariant Labs | April 2025 primary tool-poisoning experiments; no payload reuse | Current client evidence or threat surface changes |
 
 ## MotionClone and browser recovery, October 28, 2026
 

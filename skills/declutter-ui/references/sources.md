@@ -36,16 +36,6 @@ target project's design owner and its platform guidelines remain the authority.
   within a subtree, breadcrumbs beyond two levels, document tab views are not section
   navigation. https://learn.microsoft.com/windows/apps/design/basics/navigation-basics
 
-## Similar agent skills reviewed
-
-- `pbakaus/impeccable` distill and critique commands (observed December 2026): a taxonomy of
-  complexity sources and severity-ranked critique re-run after fixes. Ideas only.
-- Vercel web interface guidelines and `web-design-guidelines` skill: file and line findings;
-  deep-linkable tabs and filters; designed empty, sparse, dense, and error states. Ideas only.
-- Anthropic `frontend-design` skill: aesthetic direction; kept as a separate concern.
-- Gap observed: no widely installed skill targeted stacked switching layers or the same fact
-  repeated within one screen, which is this skill's focus.
-
 ## Field lessons
 
 Working rules distilled from a consolidation of a production web app's navigation and

@@ -19,11 +19,3 @@ its last child's time.
   consumed on the critical path. A result past that bound needs a work, cache, or error check.
 - Report median and range with the run count and conditions. A difference inside run-to-run
   noise is inconclusive. No speed claim survives lost failure detection.
-
-## Source
-
-Informed by pstack's
-[benchmark checklist](https://github.com/cursor/plugins/blob/9d76bcab133aefcccb16121d7be874e6aa823729/pstack/skills/benchmark-checklist/SKILL.md),
-MIT, Lauren Tan, observed October 10, 2026. Original local procedure. Keeps this skill's
-run count and test-preservation contract, and permits honestly labeled out-of-box comparisons.
-Recheck when the runner, workload, or measurement harness changes.

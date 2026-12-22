@@ -199,6 +199,4 @@ Watch for these red flags:
 
 ## Provenance
 
-- **addyosmani/agent-skills** (`https://github.com/addyosmani/agent-skills`, `deprecation-and-migration`, commit `e997ac5b9a74`, MIT, observed `2026-11-27`): adopted code-as-liability framing, Hyrum's Law reminder, decision gate, advisory/compulsory modes with Churn Rule, strangler/adapter/flag patterns, expand/contract phases, zombie triage, and checklists. Departures: added Lane 2 same-wave migration, moved SQL/templates to `references/expand-contract.md`, and rewrote all prose and examples.
-- **Lauren Tan, cursor/plugins** (`https://github.com/cursor/plugins`, `pstack/skills/principle-migrate-callers-then-delete-legacy-apis`, commit `9e278fe4d4ec`, MIT, observed `2026-11-27`): adopted same-wave internal caller migration, deleting legacy APIs without shims, and dropping pre-refactor-only tests. Departures: bounded as Lane 2 with an explicit check against deploy skew and external consumers.
-- **Recheck trigger:** Review upstream commits when updating schema rules, codemod automation, or deprecation gates.
+- **Recheck trigger:** Review this guidance when updating schema rules, codemod automation, or deprecation gates.

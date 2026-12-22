@@ -16,11 +16,10 @@ recorded on the PR rather than editing the evidence after its gate run.
 
 ## Source coverage and limits
 
-The supplied [Lauren Tan post](https://x.com/poteto/status/2114626630429913383)
-links to [Ron Minsky's Bug Bash talk](https://www.youtube.com/watch?v=rUYP4C29yCw),
-*Now more than ever: building reliable software in the age of agents*.
-Direct X web retrieval returned 403; a browser recovered the exact post and its
-YouTube link. This is not the earlier pstack talk returned by broad searches.
+The supplied [Lauren Tan post](https://x.com/poteto/status/2114626630429913383) links to [Ron
+Minsky's Bug Bash talk](https://www.youtube.com/watch?v=rUYP4C29yCw), *Now more than ever:
+building reliable software in the age of agents*. Direct X web retrieval returned 403; a browser
+recovered the exact post and its YouTube link.
 
 YouTube displayed Antithesis and Jane Street, premiere May 14, 2026, duration
 1:06:19. A source researcher read all 2,006 exported English auto-caption lines,

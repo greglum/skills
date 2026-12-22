@@ -9,20 +9,6 @@ accounted for, with pinned README/license checks and official operational docs. 
 rules: existing film owners cover the supported lessons. Custom rights, hardware conditions
 and successor routes qualify the list. No installation, model run or quality comparison.
 
-## 2026-10-24: Roundtable five agent skills
-
-[Assessment](2026-10-24-roundtable-five-skills.md). Complete post and all five repository
-links inspected, with benchmark methods and independent evaluation/compression/accessibility
-checks. Five existing owners retained; no skill edits, installation or local performance claim.
-
-## 2026-10-24: Buzzoni's skills ecosystem list
-
-[Assessment](2026-10-24-buzzoni-skills-ecosystem.md). Full 32-entry article recovered;
-all named substantive destinations accounted for through bounded document inspection or
-explicit access/depth limits. Independent skill-effectiveness and security papers checked.
-No skill edits; three discovery leads. Corrected the trending-project versus trending-skill
-distinction. No installation, runtime trial or local productivity claim.
-
 ## 2026-10-24: AI design bookmarks
 
 [Assessment](2026-10-24-ai-design-bookmarks.md). Full seed text recovered; all 17 destinations
@@ -63,14 +49,6 @@ assessment pair. No measured usability or agent-quality gain claimed.
 transcript, core and plugin source boundaries, open-source customization, and catalog
 structure. Interactive whiteboard unavailable; PNG overview reached with detailed labels
 unverified. No installation or runtime trial.
-
-## 2026-10-23: Grok workflow patterns
-
-[Assessment](2026-10-23-grok-workflow-review.md),
-[20-project source inventory](2026-10-23-grok-project-inventory.md), and
-[manual pilot proposal](2026-10-23-agent-team-pilot.md). Source observations remain dated
-October 23; the October 24 editorial review does not repeat those inspections or establish
-runtime acceptance, cross-harness execution, or measured savings.
 
 ## 2026-10-23: motion studios
 
