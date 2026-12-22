@@ -91,5 +91,5 @@ Report the on-call questions answered, modified or reviewed files (none in audit
 
 ## Provenance
 
-- Local adaptation: original prose and examples; added explicit `compatibility` fallback; mapped exclusions and handoffs to `diagnosing-bugs`, `telemetry-contract`, `telemetry-anomalies`, `cloud-ops-audit`, and `security-audit`; removed nonexistent upstream links; extracted details to `references/signals-and-runbooks.md`.
-- Recheck trigger: recheck upstream `observability-and-instrumentation` past `e997ac5b9a74` on catalog syncs, OpenTelemetry or ECS `source.*` spec changes, or sibling scope changes.
+- Original prose and examples; added explicit `compatibility` fallback; mapped exclusions and handoffs to `diagnosing-bugs`, `telemetry-contract`, `telemetry-anomalies`, `cloud-ops-audit`, and `security-audit`; extracted details to `references/signals-and-runbooks.md`.
+- Recheck trigger: recheck on OpenTelemetry or ECS `source.*` spec changes, or sibling scope changes.

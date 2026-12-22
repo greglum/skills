@@ -1,8 +1,8 @@
 # PR lifecycle source context
 
-`takeover` and `modernize` informed intent recovery, current-architecture reassessment,
-contributor preservation and conceptual conflicts after a clean rebase. Our continuation
-combines these related branches without introducing an end-to-end publication grant.
+This workflow recovers intent, reassesses the current architecture, preserves
+contributors, and looks for conceptual conflicts after a clean rebase. It grants no end-to-end
+publication authority.
 
 [Git push](https://git-scm.com/docs/git-push), `--force-with-lease` section, supports an explicit
 expected remote value; a tracking-ref-only lease can be weakened by background fetches.

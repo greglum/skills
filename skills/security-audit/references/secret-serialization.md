@@ -57,3 +57,8 @@ attribute sinks:
   regression test and assert the credential value is absent.
 - Exclude placeholder literals in test fixtures unless tests pass real credentials or test the
   production sink itself.
+
+## Provenance
+
+Adapted from [`getsentry/skills` `secret-serialization`](https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/secret-serialization/SKILL.md),
+Apache-2.0, commit `a582c51ee29d0f35e6ac321340796f77d43da733`, observed November 25, 2026.

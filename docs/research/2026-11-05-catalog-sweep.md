@@ -9,10 +9,7 @@ delivered separately. Shared and unrelated worktrees were preserved.
 
 ## Coverage and method
 
-- [Git and review workflows](2026-11-05-catalog-sweep/workflow.md), 15 owners.
-
-The per-owner ledgers record primary-source sections, access and rights, compared local
-paths, and lane recommendations. The table below records final decisions. Dated source
+The table below records final decisions. Dated source
 checks focused on November 4 and 5, with older primary sources where relevant. The
 default-branch pass inventories the pinned repositories in scope and does not enumerate
 each historical author's other projects. Only original procedures and code entered the

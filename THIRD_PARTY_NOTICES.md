@@ -45,6 +45,9 @@ spring forms in `skills/animate/references/defaults.md` reuse that project's pub
 MIT License, Copyright (c) 2026 Emil Kowalski; the license text follows under
 "License: emilkowalski/skills".
 
+`skills/prototype` also adapts wording from that project's `prototype` skill at revision
+`64eb3deb9a5f`, under the same license.
+
 ## skills/blender-scene, skills/video-color-grade, skills/creative-direction, skills/text-overlay, skills/motion-film
 
 Runtime Blender gates/export scripts, pure-stdlib Rec.709 LUT grading and Lab matching, seeded

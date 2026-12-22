@@ -1,9 +1,8 @@
 # PR lifecycle source context
 
-`babysit-pr`, `full-stop` and `leaving-pr-comments` informed single-owner monitoring,
-explicit handoff, independent readiness checks and response-before-resolution ordering.
-The bundled watcher is original code. It does not adapt upstream's hardcoded review-bot gate,
-100-thread ceiling, or readiness verdict. No provider, attribution banner or mutation grant.
+This workflow uses single-owner monitoring, explicit handoff, independent readiness checks,
+and a response before resolution. The bundled watcher is original code. It has no hardcoded review-bot gate,
+100-thread ceiling, attribution banner, or mutation grant.
 
 [GitHub CLI checks](https://cli.github.com/manual/gh_pr_checks) and
 [API pagination](https://cli.github.com/manual/gh_api), GitHub CLI project, living manuals,

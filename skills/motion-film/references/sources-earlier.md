@@ -40,7 +40,3 @@ no editor or ASR bundled:
   Adobe [frame comparison](https://helpx.adobe.com/uk/premiere/desktop/edit-projects/compare-edits-to-source-clips/compare-edits-to-clips-in-the-program-monitor.html)
   (Jan 21, 2026), and [color matching](https://helpx.adobe.com/premiere/desktop/correct-color/add-color-effects/match-color-between-shots.html)
   (Aug 18, 2026): verbatim vs cleaned speech transcripts, matching source-frame comparisons.
-
-### November 6 video-editing toolkit review
-
-Recheck when ASR mode, detector, editor save contract, or timeline changes.

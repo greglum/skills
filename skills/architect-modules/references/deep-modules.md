@@ -170,9 +170,7 @@ Build a self-contained HTML5 document using:
 
 ## Source note
 
-Original synthesis drawing conceptual ideas from:
-
-Local departures: unifies design-before-code sketching and deepening audits under one explicit-only
+Original synthesis. It unifies design-before-code sketching and deepening audits under one explicit-only
 skill, adds explicit read-only gating before user selection, includes direct fallbacks when companion
 skills (`graph-engineering`, `design-interview`, `domain-modeling`) are absent, and removes all
 external CDN dependencies from optional HTML deepening reports in favor of self-contained inline CSS

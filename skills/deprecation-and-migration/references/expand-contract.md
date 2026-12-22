@@ -199,4 +199,4 @@ Watch for these red flags:
 
 ## Provenance
 
-- **Recheck trigger:** Review upstream commits when updating schema rules, codemod automation, or deprecation gates.
+- **Recheck trigger:** Review this guidance when updating schema rules, codemod automation, or deprecation gates.

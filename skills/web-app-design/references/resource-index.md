@@ -106,16 +106,6 @@ were not established. Recheck the selected item before use.
 | [Motionin](https://www.motionin.design/) | A requested expressive section needs a prompt/spec reference | Its FAQ describes section prompts/specs and a separate studio service; do not assume a complete website or accepted runtime output from one prompt |
 | [Collect UI](https://collectui.com/) | Broader website/interface inspiration is useful | Current homepage describes curated designs; it does not establish captured production flows. For shipped-screen and flow research, start with [Mobbin](https://mobbin.com/) |
 
-## Design tooling references
-
-Observed **2026-10-26** (refreshed **2026-11-25**). Consult these when the task needs machinery
-beyond visual inspiration. Source inspection establishes the interfaces below; none of these
-external tools were run locally. These are research options, not required installs or
-replacements for project design owners.
-
-| Reference | Use when | Material limit |
-| --- | --- | --- |
-
 ## Agentic UI and motion registries
 
 Observed **2026-11-25**. Source and homepage text were inspected; none were installed or run.

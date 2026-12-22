@@ -190,3 +190,8 @@ Once the user settles the design question:
   question settled and verdict in the implementation issue or commit note).
 - Remove or archive the throwaway `.html` sandbox off `main`: delete it once captured, or
   commit it only to an authorized throwaway branch with a pointer from the implementation issue.
+
+## Provenance
+
+Adapted in part from the `prototype` skill in [emilkowalski/skills](https://github.com/emilkowalski/skills)
+(commit `64eb3deb9a5f`, MIT License, Copyright (c) 2026 Emil Kowalski, observed 2026-11-27).

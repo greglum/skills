@@ -11,11 +11,6 @@ when new evidence changes its disposition.
 | --- | --- | --- |
 | `Leonxlnx/earshot` & `deeplethe/solid-glass` | MIT pins `7a7f7c5c70d4` (`v1.0.0`, Nov 20, 2026) and `6e8903e494a1` (Oct 16, 2026); `sound-design` (`audit_audio.py`, PyPI collision warning), opt-in film audio bounds (`check_motion.py`), smoky HUD glass legibility (`resource-index.md`) | Commits past `7a7f7c5c70d4` or `6e8903e494a1` |
 
-## Design skills tier list (8 repositories), December 6, 2026
-
-| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
-| --- | --- | --- |
-
 ## Vercel UI SDK and shadcn, December 2, 2026
 
 [Assessment](2026-12-02-vercel-ui-sdk-and-shadcn.md). Original wording and Python/shell implementations only; no upstream text or code copied.

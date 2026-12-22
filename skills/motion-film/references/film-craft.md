@@ -57,10 +57,9 @@ complete performance, playback or listening review.
 
 ## Sources and limits
 
-Original wording, curated November 3, 2026. Source ideas were reviewed at these revisions:
-
+Original wording, curated November 3, 2026.
 No external runner, model, paid service or authentication is installed by these instructions.
-The sources do not establish local generation capability or measured quality gains.
-Recheck when changing the production method, conditioning interface, reference assets or
-source revision. Static catalog validation and a single illustrative film cannot establish
+They do not establish local generation capability or measured quality gains.
+Recheck when changing the production method, conditioning interface, or reference
+assets. Static catalog validation and a single illustrative film cannot establish
 general character continuity or a behavioral improvement over a no-skill control.

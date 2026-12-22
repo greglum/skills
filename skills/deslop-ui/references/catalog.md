@@ -6,7 +6,7 @@ decision that replaces it.
 Sources and provenance:
 - Conceptual framing and tell categories informed by the Fountain Institute's seven tells (Humble), SmoothUI's "AI design slop" notes, Agrawal's design-anti-slop three-layer catalog, and GenDesigns' fifteen mistakes (read 2026-09-25; original URLs and licenses were not recorded at initial capture, and no upstream text is bundled).
 - Local departures: all pattern tables and acceptance checks are original catalog prose; preserves the target repository's design system and tokens, rejects universal aesthetic bans, and treats justified brand choices as kept.
-- Recheck trigger: recheck upstream `frontend-design` or re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
+- Recheck trigger: re-verify public catalog sources if updating pattern classes or adding new automated scanner rules.
 
 A page pops through hierarchy, one confident accent, real numbers, and purposeful space; it
 looks generated through decoration.

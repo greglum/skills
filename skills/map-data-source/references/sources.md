@@ -24,9 +24,6 @@ key, a join trap or drift.
 
 ## Agent skills
 
-| Source | Revision | License | Idea restated (lane) | Local departure |
-| --- | --- | --- | --- | --- |
-
 Research found no existing skill that ships tools for grain and key inference, join
 discovery by value overlap, drift across multi-file drops, or re-checking dictionary claims.
 That is a search result as of the observation date, not a proof.

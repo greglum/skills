@@ -40,7 +40,6 @@ false finding the traps should have caught, or when browser scrollbar behavior c
 
 ## October 11 component stress review
 
-Departures: use an existing harness first, retain DOM measurements and affected-state rechecks,
+Use an existing harness first, retain DOM measurements and affected-state rechecks,
 and follow the requested audit or edit scope. No mandatory scratch route, full suite import,
-fixed 320px product floor, or one-look limit. Recheck if fixture plumbing hides failures or
-upstream changes the scenario method.
+fixed 320px product floor, or one-look limit. Recheck if fixture plumbing hides failures.

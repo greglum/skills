@@ -17,9 +17,6 @@ work. Trials used a read-only website snapshot of main at
 
 ## Claims and dispositions
 
-| Candidate | Upstream mechanism and evidence | Local result |
-| --- | --- | --- |
-
 The smallest useful catalog addition is one distinct audit entry. It uses local source,
 the nearest test seam and Mermaid. The release ships the reusable procedure. The source
 review and website findings stay in this private research index.

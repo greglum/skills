@@ -122,10 +122,6 @@ Report concrete verification evidence rather than assertions alone:
 
 ## Provenance
 
-Original synthesis drawing conceptual workflow ideas from:
-
-- Recheck when upstream TDD skills update or when testing guidance conflicts with `tune-tests`.
-
-Observed November 27, 2026; local integration adds repository test-economy alignment,
+Original synthesis, November 27, 2026. It includes repository test-economy alignment,
 impractical-test fallback rules, explicit authority boundaries, and whole-suite gate
-reporting.
+reporting. Recheck when testing guidance conflicts with `tune-tests`.

@@ -1,9 +1,6 @@
 # Validation and implementation outcomes
 
-November 4, 2026. Base `4fc370754e709518d3b2e32fe1395fa84d8642e4`. All 51 prior decisions were revalidated. Implemented 32 owners, retained 15 already-covered outcomes and deferred 4 unproven extensions. An implemented owner can retain a broader unbuilt project-specific capability; see its detailed limits. Source/code/fixture proof is distinct from native selection or measured skill benefit.
-
-| Skill | Result | Record |
-| --- | --- | --- |
+November 4, 2026. Base `4fc370754e709518d3b2e32fe1395fa84d8642e4`. All 51 prior decisions were revalidated. Implemented 32 owners, retained 15 already-covered outcomes and deferred 4 unproven extensions. An implemented owner can retain a broader unbuilt project-specific capability. Source/code/fixture proof is distinct from native selection or measured skill benefit.
 
 ## Review corrections
 
