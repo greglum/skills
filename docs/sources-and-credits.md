@@ -23,7 +23,7 @@ Source notes stay beside each skill they inform. Adapted text and values retain 
 
 Thank you to the authors of these projects. Their ideas informed the skills listed beside them.
 The skills use original wording and code unless [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
-says otherwise. A listing does not mean the author reviewed or endorsed this repository.
+or a credit in the skill itself says otherwise. A listing does not mean the author reviewed or endorsed this repository.
 
 Some skills also follow the structure of another project's workflow, rewritten here:
 `domain-modeling`, `handoff`, and `to-tickets` from `mattpocock/skills`; `reframe` from Lauren Tan's
