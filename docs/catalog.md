@@ -43,7 +43,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
 | [`design-system-craft`](../skills/design-system-craft/SKILL.md) | Design System Craft by Greg Lum. Make shareable palettes, fonts, and theme files. | Automatic |
 | [`diagnose-ci-failures`](../skills/diagnose-ci-failures/SKILL.md) | Triage failing PR CI checks from provider tools or gh logs into an ordered fix plan before edits. | Automatic |
-| [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Isolate hard bugs via red repro loops and falsifiable hypotheses before edits. | Automatic |
+| [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Isolate hard bugs via red repro loops and falsifiable hypotheses before edits. | By name |
 | [`diagram-design`](../skills/diagram-design/SKILL.md) | Create or redraw static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |
 | [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Prepare source-backed LinkedIn and X drafts for human review; never posts them. | By name |
 | [`docs-sync`](../skills/docs-sync/SKILL.md) | Audit or update project documentation against current source, commands, plans, and ownership. | Automatic |
@@ -120,7 +120,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`state-machine-audit`](../skills/state-machine-audit/SKILL.md) | Trace implicit state, check risky transitions, and draw a source-backed statechart. | Automatic |
 | [`svg-illustration`](../skills/svg-illustration/SKILL.md) | Create, animate, or audit hand-crafted SVG spot illustrations and living line-art components with static SVG linting. | Automatic |
 | [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create or audit an interactive anatomy, cutaway, or spatial explanation grounded in source. | Automatic |
-| [`tdd`](../skills/tdd/SKILL.md) | Build or fix test-first with vertical-slice red-green cycles at public seams. | Automatic |
+| [`tdd`](../skills/tdd/SKILL.md) | Build or fix test-first with vertical-slice red-green cycles at public seams. | By name |
 | [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |
