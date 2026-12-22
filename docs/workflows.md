@@ -10,13 +10,12 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Prepare a repo for agents | [agent-readiness](../skills/agent-readiness/SKILL.md) | Project owners and native gates | Evidenced plan, local edits, existing work kept, checks |
 | Build, isolate, or calibrate AI agent evals | [agent-evals](../skills/agent-evals/SKILL.md) | [loop-engineering](../skills/loop-engineering/SKILL.md), [compare-experiments](../skills/compare-experiments/SKILL.md), [jedi-council](../skills/jedi-council/SKILL.md) for pre-lock eval-architecture forks | Binary rubric, clean isolation audit, calibrated judge, pass@k/pass^k, feature map |
 | Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement selected fix in owner | Fixed profile scores, source evidence, matched measures |
-| Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) | [graph-engineering](../skills/graph-engineering/SKILL.md), [simplify-code](../skills/simplify-code/SKILL.md) | FR/DP tables, filled matrix, shape verdict, above-diagonal coupling ledger, ranked refactors |
+| Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) | [graph-engineering](../skills/graph-engineering/SKILL.md), explicit [simplify-code](../skills/simplify-code/SKILL.md) | FR/DP tables, filled matrix, shape verdict, above-diagonal coupling ledger, ranked refactors |
 | Understand and review a diff | [guided-review](../skills/guided-review/SKILL.md) | explicit [global-code-review](../skills/global-code-review/SKILL.md), specialized review | Reading order tied to revision and independent findings |
 | Audit security or threats | [security-audit](../skills/security-audit/SKILL.md) | Repo remediation workflow | Source reproduction or proof with open limits stated |
 | Audit cloud alerts or spend | [cloud-ops-audit](../skills/cloud-ops-audit/SKILL.md) | [iac-teardown](../skills/iac-teardown/SKILL.md), [security-audit](../skills/security-audit/SKILL.md), [docs-sync](../skills/docs-sync/SKILL.md) | Traced alerts, reconciled spend/cliffs, parity checked |
 | Diagnose database behavior | [postgres-investigate](../skills/postgres-investigate/SKILL.md) | [reconcile-metric](../skills/reconcile-metric/SKILL.md) | Plans, locks, or source rows explaining symptom |
-| Audit repo for dead code | [delete-first](../skills/delete-first/SKILL.md) | Repository checks | Refuted candidates, verified cuts, cited owners |
-| Simplify or stop repeats | [simplify-code](../skills/simplify-code/SKILL.md), [encode-correction](../skills/encode-correction/SKILL.md) | Explicit [audit-ai-code](../skills/audit-ai-code/SKILL.md), existing checks and blind refutation | Clean code, behavior kept, or checked guardrail |
+| Prevent repeat defects | [encode-correction](../skills/encode-correction/SKILL.md) | Existing checks and blind refutation | Verified guardrail |
 | Audit or update docs | [docs-sync](../skills/docs-sync/SKILL.md) | Repository doc gates | Source-checked claims, stale docs fixed |
 | Review current source | [review-source](../skills/review-source/SKILL.md) | Stack contract refs | Evidenced findings and open limits |
 | Find other instances of a confirmed defect | [find-bug-variants](../skills/find-bug-variants/SKILL.md) | Check each candidate against the original cause | Verified matches and ruled-out cases |
@@ -116,6 +115,8 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Review a diff against user and repo coding standards | [global-code-review](../skills/global-code-review/SKILL.md) |
 | Audit AI-assisted changes for AI-authoring defects | [audit-ai-code](../skills/audit-ai-code/SKILL.md) |
 | Clean comments, ADRs, ratchets | [delete-comment](../skills/delete-comment/SKILL.md) |
+| Audit repo for dead code or overbuilt layers | [delete-first](../skills/delete-first/SKILL.md) |
+| Simplify code while preserving behavior (or comment-only cleanup) | [simplify-code](../skills/simplify-code/SKILL.md) |
 | Run full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Coordinate film production end to end | [produce-film](../skills/produce-film/SKILL.md) |
 | Contribute to a repository you do not maintain | [contribute-upstream](../skills/contribute-upstream/SKILL.md) |

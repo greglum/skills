@@ -1,0 +1,6 @@
+interface:
+  display_name: "Simplify Code"
+  short_description: "Simplify code preserving behavior; comment-only mode"
+  default_prompt: "Use $simplify-code to simplify code in the named files or directories while preserving behavior, or run a comment-only audit or cleanup."
+policy:
+  allow_implicit_invocation: false

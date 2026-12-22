@@ -36,7 +36,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`deep-research`](../skills/deep-research/SKILL.md) | Run bounded multi-agent research across non-overlapping primary sources and synthesize a cited report. | Automatic |
 | [`declutter-ui`](../skills/declutter-ui/SKILL.md) | Cut stacked tabs and switchers, repeated facts and actions, and excess chrome, one whole screen at a time, on web, desktop, or mobile. | Automatic |
 | [`delete-comment`](../skills/delete-comment/SKILL.md) | Audit and delete non-directive comments, move decisions to ADRs, and set up a comment-ban ratchet. | By name |
-| [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | Automatic |
+| [`delete-first`](../skills/delete-first/SKILL.md) | Remove dead code and overbuilt layers in the requested scope using blind refutation. | By name |
 | [`deprecation-and-migration`](../skills/deprecation-and-migration/SKILL.md) | Retire legacy APIs or features, run expand/contract schema rollouts, or migrate internal callers cleanly. | Automatic |
 | [`design-interview`](../skills/design-interview/SKILL.md) | Interview the user through underspecified ideas or design trees before specs. | By name |
 | [`deslop`](../skills/deslop/SKILL.md) | Edit prose and interface copy for AI writing patterns while preserving meaning. | Automatic |
@@ -113,7 +113,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`review-recent-commits`](../skills/review-recent-commits/SKILL.md) | Review selected Git history against repository rules and the current state. | By name, Codex only |
 | [`review-source`](../skills/review-source/SKILL.md) | Audit named current source, including unchanged files, with stack-specific source contract references. | Automatic |
 | [`security-audit`](../skills/security-audit/SKILL.md) | Model threats, triage SARIF scanner reports, verify security boundaries, and remediate confirmed findings when requested. | Automatic |
-| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports comment-only audit or cleanup scopes. | Automatic |
+| [`simplify-code`](../skills/simplify-code/SKILL.md) | Simplify code while preserving behavior; supports comment-only audit or cleanup scopes. | By name |
 | [`skill-research`](../skills/skill-research/SKILL.md) | Vet linked sources or research the catalog and apply supported improvements. | By name |
 | [`social-research`](../skills/social-research/SKILL.md) | Research public posts and comments for outliers and source-backed audience questions. | Automatic |
 | [`sound-design`](../skills/sound-design/SKILL.md) | Synthesize, curate, and audit UI earcons, 3D audio cues, and cleared SFX kits (`WAV`, `ebur128`, waveform/spectrogram QA). | Automatic |

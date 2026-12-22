@@ -1,10 +1,14 @@
 ---
 name: simplify-code
-description: Simplify code in named files or directories, even unchanged code, preserving behavior, or do lightweight comment cleanup/audit. Recursive, filtered, shallow, or dry-run passes. Not for dead code (delete-first), comment bans/ADRs (delete-comment), AI defects (audit-ai-code), standards (global-code-review), or prose (deslop).
+description: Simplify code in named files or directories, even unchanged code, preserving behavior, or do lightweight comment cleanup/audit. Recursive, filtered, shallow, or dry-run passes. Explicit-only (/simplify-code or $simplify-code). Not for dead code (delete-first), comment bans/ADRs (delete-comment), AI defects (audit-ai-code), standards (global-code-review), or prose (deslop).
+disable-model-invocation: true
 compatibility: Uses source access and the destination repository's existing checks. No specific language, framework or additional analyzer is required. If equivalent old/new behavior cannot be checked with available tools, report preservation unverified rather than substituting a lint pass.
 ---
 
 # Simplify code
+
+Invocation guard: run only when the user explicitly names `/simplify-code`, `$simplify-code`, or `simplify-code` (Antigravity and GitHub Copilot included).
+If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
 Cover the requested scope completely. A clean file can finish with no changes. For a directory,
 track each file as changed, already clear, excluded, or blocked, in bounded batches, so a large
