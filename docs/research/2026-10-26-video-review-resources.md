@@ -11,16 +11,10 @@ No upstream software was installed or executed, and no code, prompts or assets w
 | Resource | Pinned revision | Commit date UTC | Rights inspected |
 | --- | --- | --- | --- |
 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | [`57ce8de725442ea5410e9190f191580d653607c1`](https://github.com/remotion-dev/remotion/tree/57ce8de725442ea5410e9190f191580d653607c1) | 2026-10-26T11:24:44Z | Special Remotion License; not a blanket MIT grant |
-| [remotion-dev/skills](https://github.com/remotion-dev/skills) | [`6c67adcd9cdbe6eb84d76342da89b225f9161cb2`](https://github.com/remotion-dev/skills/tree/6c67adcd9cdbe6eb84d76342da89b225f9161cb2) | 2026-10-22T15:31:16Z | No root license found in complete tree; reuse rights unresolved |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | [`ff0a56340b768f1b7ff8c3bd0ffa32c9f2c07853`](https://github.com/heygen-com/hyperframes/tree/ff0a56340b768f1b7ff8c3bd0ffa32c9f2c07853) | 2026-10-26T11:20:07Z | Apache-2.0 code |
-| [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/herk-edit-kit) | [`10511e5af86fc47756ea89803b397422e2d89284`](https://github.com/nateherkai/herk-edit-kit/tree/10511e5af86fc47756ea89803b397422e2d89284) | 2026-10-14T12:51:10Z | MIT code; AIS brand/example exception |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | [`cacf983b27c58a102acd77d72edfa4092b77a770`](https://github.com/motiondivision/motion/tree/cacf983b27c58a102acd77d72edfa4092b77a770) | 2026-10-26T08:34:01Z | MIT core; premium offerings separate |
 | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | [`bede03d25d232826e0c9dca1733d542d8a7754fb`](https://github.com/airbnb/lottie-web/tree/bede03d25d232826e0c9dca1733d542d8a7754fb) | 2024-11-19T12:25:21Z | MIT code; animation assets separate |
 | [greensock/GSAP](https://github.com/greensock/GSAP) | [`13e2b790546426a1a2e0e9b409f3f8dc6d6611f2`](https://github.com/greensock/GSAP/tree/13e2b790546426a1a2e0e9b409f3f8dc6d6611f2) | 2026-04-13T13:08:30Z | Linked Standard License; terms page unavailable |
-| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | [`f9a8a041b85185ee4881b3471d3415e939aac772`](https://github.com/LottieFiles/motion-design-skill/tree/f9a8a041b85185ee4881b3471d3415e939aac772) | 2026-05-18T11:30:13Z | MIT |
-| [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | [`3d83d987d658601d8a1269eb691622bdcd427335`](https://github.com/Barty-Bart/motion-graphics/tree/3d83d987d658601d8a1269eb691622bdcd427335) | 2026-10-13T09:42:02Z | MIT code; fonts/icons/SFX carry separate notices |
-| [howseen-ai/claude-motion-design](https://github.com/howseen-ai/claude-motion-design) | [`3d90d349ef3fdde9b7e89de4df4a2159c9e8697f`](https://github.com/howseen-ai/claude-motion-design/tree/3d90d349ef3fdde9b7e89de4df4a2159c9e8697f) | 2026-10-02T07:21:26Z | MIT code; externally fetched media separate |
-| [Mort1d/motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills) | [`7f0c3714dc81bea52644a5287c6350345009e579`](https://github.com/Mort1d/motion-graphics-skills/tree/7f0c3714dc81bea52644a5287c6350345009e579) | 2026-09-30T04:06:22Z | MIT code; bundled fonts under OFL |
 
 ## Delivered capability versus local coverage
 
@@ -83,13 +77,6 @@ no local preview/render, GPU adapter trial, cloud deployment, installer or depen
 Template galleries and the optional cloud catalog remain outside this focused source path.
 
 ## 4. HyperFrames Student Kit, now Herk Edit Kit
-
-The supplied GitHub destination resolves to `nateherkai/herk-edit-kit`. Read its complete
-README and actual MIT file, including the AIS brand/example exception. Inspected edit-video,
-mistake-review flow, EDL review construction and beat-sync validation. The workflow separates
-silence trimming, reviewed mistake decisions, retimed transcripts, graphic beats and encoded
-review. The EDL tool creates original/edited review playback; cue validation resolves scene
-starts against transcript anchors with explicit failure/unresolved exits.
 
 The kit also documents optional paid transcription/generation. Their credentials and content
 transfers are separate choices; a no-key starter is not proof that every workflow stays local.

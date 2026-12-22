@@ -1,11 +1,5 @@
 # Owned design search, rendered evidence and security-scan review
 
-Observed October 26, 2026, Pacific/Honolulu. Base `main` at
-`cc63e26579301ef13a33ae2ffe4950ddda5fa17b`, with uncommitted changes in the isolated
-`skills-ten-design-refresh-20261026` worktree. This extends the
-[earlier revision refresh](2026-10-26-ten-design-refresh.md) after the user requested broader
-comparative research, parallel investigation and significant working additions.
-
 ## Delivered outcome
 
 Three original tools extend existing owners, keeping the catalog at 45 skills:
@@ -16,11 +10,6 @@ Three original tools extend existing owners, keeping the catalog at 45 skills:
    metadata, structured review observations and explicit partial coverage. deslop-ui reuses it.
 3. **security-audit:** an offline SARIF 2.1.0 reader that preserves scanner candidates and
    execution gaps in a source-hashed JSON ledger.
-
-The first two close useful portions of G1/G2 from the ten-design assessment. They do not
-claim parity with UI UX Pro Max's large dataset or Impeccable's detector/live subsystem.
-The SARIF tool adds a non-design use case. No extra skill name, service, provider, account,
-package installation, token system, scanner, hook or automatic source-edit service was added.
 
 ## Authority, ownership and method
 
@@ -54,32 +43,22 @@ three adoptions, the relevant standards and the completed local implementations.
 
 | Source | Selected implementation inspected | Consequence |
 | --- | --- | --- |
-| UI UX Pro Max | `src/ui-ux-pro-max/scripts/search.py`, selected core and generator/persistence, palette/type/product samples | Real searchable data and persisted recommendations; implement an original smaller task corpus, not industry-style assertions or stale framework advice |
 | Radix Colors | Selected light/dark scales, license and maintainer issue 41 | Useful scale reference; a palette label is not exact WCAG role-pair evidence |
 | Adobe Leonardo | `packages/contrast-colors/lib/{color,theme}.js` selected sections | Adaptive contrast-target generation is real machinery; larger than current lookup/check slice |
 | Style Dictionary | README and `lib/utils/references/resolveReferences.js` | Token compilation/reference resolution already has an external owner; no second compiler built |
-| Impeccable | `crates/detect/src/{cli,project_tokens}.rs`, `crates/core/src/{browser/mod,checks/measures}.rs`, selected live entry | Structured detection and live state are real capabilities; implement a read-only measurement primitive, not a broad port |
 | axe-core | README and API selected sections | Keep accessibility rule execution with the established engine and retain incomplete outcomes |
 | Pa11y | `lib/pa11y.js`, action/runner/cleanup README sections | Existing browser orchestration is preferable to a new launcher when it fits the destination |
 | webhint | Problem type and JSON formatter | Structured location/rule/context contracts help review; no formatter code copied |
 | Anthropic skills | Complete webapp-testing server helper; earlier named design/testing body reads remain tied to their unchanged pin | Do not rebuild a general lifecycle wrapper when the destination runner owns it |
 | Vercel agent-skills | README and web-design-guidelines body | External rules can change independently from repository HEAD; retain maintained source-review owner |
 | Microsoft Playwright | Server plugin and webserver guide selected sections; Context7 v1.61.1 evaluate docs plus installed v1.62.1 API declarations | Reuse browser and process machinery; installed API/run checks decide our integration |
-| Trail of Bits skills | SARIF skill, helper lines 1-220, variant-analysis and README | Runnable report processing is missing locally; original bounded reader avoids copying share-alike implementation |
-| Obra Superpowers | Verification-before-completion, selected brainstorming and README | Blanket workflow import conflicts with current approval and proof-reuse rules; no import |
 | GitHub Awesome Copilot | Bug-receipt contract and validator selected sections | Real artifact validation exists; a new receipt contract needs a consuming workflow first |
-
-Fourteen repository dispositions: **3 adopt, 8 retain, 2 gap, 1 reject**, at the scopes above.
-The three adoption sources are UI UX Pro Max, Impeccable and Trail of Bits. Retain means the
-stated existing/external owner is suitable, not that our implementation has every feature.
-Additional functional gaps below stay explicit even for adoption sources.
 
 ## Claims and independent checks
 
 | Claim | Evidence and limits | Verdict and implementation effect |
 | --- | --- | --- |
 | More skills stop apps looking generic | Sources deliver methods, datasets or tools; no inspected matched output study establishes this for our products | Unverified comparative benefit. Build checkable capabilities without claiming improved design quality |
-| Search and draft generation provide useful reusable machinery | UI UX Pro Max separates domain/stack retrieval, generation, no-match and persistence; generation ignores stack mode | Supported source interface. Our tool covers stable task recipes, not maintained stack guidance |
 | An accessible palette guarantees body-text contrast | [Radix issue 41](https://github.com/radix-ui/colors/issues/41) explains its APCA choice. Exact opaque amber pair `#ab6400` on `#fefbe9` computes to 4.432952188282118:1 | Mixed claim: different target models. [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) requires 4.5:1 normal text without rounding to pass. Implement exact pair checking, not palette certification |
 | Small controls automatically violate WCAG | [WAI target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) includes spacing, equivalent, inline and other exceptions | Contradicted blanket rule. Report dimensions as review leads, not conformance defects |
 | Scroll extents establish content loss | [MDN scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) measures hidden content extent, including some pseudo-elements | Partial evidence. Separate intended scroll from clipping; product meaning and reachability need review |
@@ -213,10 +192,6 @@ are preferable to scattered procedures that imply unavailable implementation.
   gaps, but the expanded user request justified implementing working slices and broader
   non-design capability now. The capability-comparison workflow already requires this;
   no duplicate research rule was added.
-- One worker's source path for Impeccable measurement helpers was wrong; the parent corrected
-  the 404 using the actual `crates/core/src/checks/measures.rs` path before relying on it.
-  Independent semantic review also found correctness cases that the builder's first tests
-  missed. Worker conclusions were not counted without source/implementation verification.
 - Direct Chrome startup failed in the restricted sandbox. An approved local test used a fresh
   temporary profile. The first fixture also exposed a JavaScript evaluate-string mismatch;
   the exported self-contained function and installed API resolved it. These are recorded

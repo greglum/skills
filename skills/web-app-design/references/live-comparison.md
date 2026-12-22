@@ -36,15 +36,3 @@ This fallback is self-contained and does not require another installed bundle.
 Done when the question has an evidence-backed answer or an explicit unresolved observation,
 with repeatable replay and no production exposure. This is a procedural recipe, not a
 bundled live-app generator or proof of skill effectiveness.
-
-## Provenance
-
-Original synthesis, observed November 4, 2026 (pan/zoom canvas contracts added December 6, 2026).
-Compared with [Emil Kowalski's prototype](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/prototype/SKILL.md)
-(MIT, copyright 2026 Emil Kowalski), Julien Thibeaut's [`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
-`create-canvas` and `component-canvas` (`aa3806d98178`, MIT, observed December 6, 2026;
-corroborated by MDN `overscroll-behavior-x` and W3C CSS Scoping `@font-face` Shadow DOM notes),
-and the available prototype skill's project-native UI workflow. No picker or canvas code copied.
-Departure: no global arrow listeners, unbounded URL index, mandatory variant count or production
-experimental route. Recheck on changes to the target router, state owner, build gating or replay
-lifecycle; app/browser evidence remains task-specific.

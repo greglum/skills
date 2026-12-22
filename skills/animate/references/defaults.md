@@ -74,17 +74,8 @@ guidance ([emilkowalski/skills](https://github.com/emilkowalski/skills/tree/64eb
 `64eb3deb9a5f` and earlier `2d228630ba1446365f614a108cb8252f1feda202`, MIT License, Copyright
 2026 Emil Kowalski; observed October 11, 2026, updated November 27, 2026) and the iOS-style
 drawer curve it cites. Size-scaled entrance scales (`0.96-0.97` vs `0.98-0.99`), exit asymmetry,
-and critically damped `bounce: 0` defaults are informed in original prose by Jakub Krehel's
-[jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
-(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026) and
-Emil Kowalski's `apple-design` (`64eb3deb9a5f`).
+and critically damped `bounce: 0` defaults follow the same source's `apple-design` guidance.
 Local departures: the bands are ranges, the project's own tokens outrank every fallback,
 scale cannot replace layout, opacity cannot replace hiding semantics, and no universal
 spring mandate is imported. Recheck when the project's motion tokens, target runtimes, or
 upstream skill defaults change.
-
-The living illustration recipe generalizes the idle-life method of
-[rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f)
-(MIT License, Copyright 2026 rossark0; observed October 23, 2026). Local departure: extracts
-only the single-clock pure-function loop rules without bundling engine code or project
-assets. Recheck when the target rendering owner or upstream guidance changes.

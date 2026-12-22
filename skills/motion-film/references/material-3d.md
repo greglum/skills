@@ -181,9 +181,7 @@ platform changes. No film render, listening pass, or paired skill evaluation was
 
 ## Imported-asset evidence
 
-The offline inventory was added November 2, 2026, after inspecting Scenario Inc.'s MIT
-[export toolkit](https://github.com/scenario-labs/skills/blob/7f4b801c7248d51b093ec365aceb114bd06139e6/skills/dcc/blender/scenario-blender-export/scripts/bx_export.py),
-`glb_summary`. The local implementation is original, dependency-free and read-only. Its
+The offline inventory was added November 2, 2026. The local implementation is original, dependency-free and read-only. Its
 container parsing follows [glTF 2.0, section 4](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification);
 the [Khronos validator](https://github.com/KhronosGroup/glTF-Validator) documents the broader
 validation it does not replace. Living references observed that date, reuse rights not

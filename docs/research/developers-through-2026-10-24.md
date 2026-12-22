@@ -8,14 +8,6 @@ The [cinematic author registry](cinematic-developers.md) records the eleven revi
 authors/maintainers and dispositions. Exact revisions and limits remain in the
 [assessment](2026-10-24-cinematic-repositories.md).
 
-## Roundtable five-skill sources, October 24, 2026
-
-The [source registry](roundtable-developers.md) retains the reviewed authors, dispositions and recheck triggers.
-
-## Buzzoni ecosystem sources, October 24, 2026
-
-The [source registry](buzzoni-developers.md) retains the reviewed authors, dispositions and recheck triggers.
-
 ## AI design bookmark sources, October 24, 2026
 
 The [source registry](ai-design-bookmark-developers.md) records reviewed authors, rights
@@ -64,21 +56,11 @@ source licenses, and limits. These entries approve no installation or data conne
 | David Crawshaw and Philip Zeyliger | [Essay](https://blog.exe.dev/devtools-must-be-open-source), [Shelley](https://blog.exe.dev/customizing-shelley) | Adopt maintained patch identity and preview/update/rollback distinction | Actual customization or update target changes |
 | Bold Software | [Shelley](https://github.com/boldsoftware/shelley), [meat](https://github.com/boldsoftware/meat) | Document customization ownership; retain complete-diff review | Source-aware update or review-coverage contract changes |
 
-## Grok workflow sources, October 23, 2026
-
-The [source inventory](2026-10-23-grok-project-inventory.md) holds the 20 reviewed repositories,
-exact revisions, sampled files, and dispositions. Keep that source registry in one place.
-The [assessment](2026-10-23-grok-workflow-review.md) also cites the originating article,
-supporting tools, and official platform documentation. Recheck each relevant snapshot and
-license before adopting code, prompts, a service, or a provider integration. Editorial review
-on October 24 did not refresh the repository inspections.
-
 ## Earlier source rounds
 
 | Author / repo | License | Last reviewed | Drawn on |
 |---|---|---|---|
 | krillinai/OpenCreator | Apache-2.0 | [2026-10-23](2026-10-23-content-factory.md) at a595282 | Revision-checked, idempotent worker writes |
-| ScrapeCreators/social-media-research-skills | MIT | [2026-10-23](2026-10-23-content-factory.md) at 64ba7b4 | Nothing yet; `social-research` gap |
 | langchain-ai/social-media-agent | MIT | [2026-10-23](2026-10-23-content-factory.md) at 389b5b8 | Gate outcomes and source ledger in `distribution-draft` |
 | LearningCircuit/local-deep-research | MIT | [2026-10-23](2026-10-23-content-factory.md) at 0b40067 | Nothing; covered |
 | souzatharsis/podcastfy | Apache-2.0 | [2026-10-23](2026-10-23-content-factory.md) at 053b54a | Speaker check before synthesis |
@@ -99,9 +81,7 @@ The [source index](sources.md) links the decisions and evidence.
 | Anthropic, Diane Sarkis | [Agent architecture](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) | Adopt bounded independent work into film production; retain one integrator | Harness or delegation contract changes |
 | Anthropic | [Opus 5.5](https://www.anthropic.com/claude-opus-5-5), [Claude Motion](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion) | Record model/product distinctions; no model prescription | Model release, access or export change |
 | Matt Perry and Motion | [Studio](https://motion.dev/magazine/introducing-motion-studio), [drag](https://motion.dev/docs/react-drag) | Adopt source round trip and optional inertia | Editor/runtime change or new gesture contract |
-| Jakub Krehel | [Swipe guide](https://jakub.kr/work/drag-gesture), [AI workflow](https://jakub.kr/work/using-ai-as-a-design-engineer) | Adopt interaction-specific snap policy; keep older model attribution | Guide changes or a demonstrated gesture defect |
 | Remotion maintainers | [Interactivity](https://www.remotion.dev/docs/studio/interactivity-best-practices), [skills](https://www.remotion.dev/docs/ai/skills) | Extend editable handoff verification; retain installed-version routing | Installed version or promised editability changes |
-| HeyGen | [HyperFrames pinned workflow](https://github.com/heygen-com/hyperframes/blob/aa4b53533414e5669caf6a9910c499143bbe0465/skills/hyperframes/SKILL.md) | Adopt preservation across human/editor/agent handoffs | Upstream workflow or project source owner changes |
 | Abdullatif | [Motion Director pinned skill](https://github.com/abdullatif06/claude-motion-director/blob/07c162e7b93ce58affecf99b0517e3c6d047e7ea/SKILL.md) | Retain production gates already owned; reject numeric score gates and imposed look | New process invariant or runnable comparison |
 
 Living documentation and articles are cited as observed today unless a publication date is

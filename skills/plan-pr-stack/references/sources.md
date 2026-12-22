@@ -3,11 +3,6 @@
 Observed October 30, 2026 UTC. Original implementation and prose. No upstream code,
 prompt, template, media or benchmark dataset copied.
 
-- GitHub Lever, [landing-plan and planner](https://github.com/github/lever/tree/f859d0aa2be96981157ee0480655c84877e3cd98/skills/landing-plan),
-  MIT. Inspected dependency/overlap/wave construction and output. Informed the distinct
-  planning outcome. This implementation requires explicit overlap ordering and keeps unknowns,
-  full repository identities and unresolved external dependencies visible. It omits automatic
-  PR mutation, readiness verdicts and illustrative timing estimates.
 - Edward Z. Yang and ghstack contributors,
   [README, structure and design constraints](https://github.com/ezyang/ghstack/blob/68d401f6f6e7afef25df79666e787f442a0b41b0/README.md),
   MIT verified at the same pin. Its synthetic base/head/orig branches show why generic branch

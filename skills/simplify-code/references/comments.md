@@ -67,14 +67,3 @@ retained, deferred constraints, and behavior-fix proposals separately. Give exac
 only when measured, never a deletion quota. Separate passed, failed, unavailable, and unrun
 checks. An audit finishes with this reviewable inventory. An edit finishes when semantic
 preservation and required checks pass, or its remaining blocker is explicit.
-
-## Provenance
-
-This branch preserves the catalog's original comment-review method, informed by Lauren Tan's
-pstack at `c86f349b102feb91f1966f8a6a60882a4e601b50`, observed October 13, 2026:
-[entry point](https://github.com/cursor/plugins/blob/c86f349b102feb91f1966f8a6a60882a4e601b50/pstack/skills/no-comments/SKILL.md),
-[worker](https://github.com/cursor/plugins/blob/c86f349b102feb91f1966f8a6a60882a4e601b50/pstack/agents/comment-sicko.md),
-and [MIT license](https://github.com/cursor/plugins/blob/c86f349b102feb91f1966f8a6a60882a4e601b50/pstack/LICENSE).
-No upstream prose, agent, or implementation is bundled. Recheck after source, comment-tooling,
-or destination preservation-policy changes. Structural checks do not prove cleanup safety
-across languages; use each destination's tools and existing gates.

@@ -239,7 +239,7 @@ Create ten realistic queries:
 
 Install the user's other skills, or present their names and descriptions, alongside the target;
 a lone skill saturates because nothing competes for the query. Record each probe run in one of
-four outcome states (adapted in original prose from `google/skill-reach`, commit `6568a121`):
+four outcome states:
 `fired` when the trace proves this skill's `SKILL.md` was loaded, `not fired` when a valid run
 completed without loading it, `error` for a timeout, crash, or empty trace (never count an error
 as a `not fired` miss), and `inconclusive` when too few valid non-error runs remain to score.
@@ -287,11 +287,6 @@ and report the exact location. Never silently add eval artifacts to the target r
   graders thoughtfully", observed October 29, 2026, Pacific/Honolulu; reuse rights
   unestablished, original paraphrase only): regression/capability separation and flexible
   process checks.
-- [`marekkirejczyk/skills`](https://github.com/marekkirejczyk/skills/tree/eebf0afe28e1)
-  (`refactor-evals` and `eval-report`, commit `eebf0afe28e1`, MIT License, observed
-  November 27, 2026; original prose synthesis): single-requirement case splitting, boundary
-  pairs, both-ways expectation proof, 4-way red-case verdict taxonomy, and static HTML eval
-  summary reporting.
 
 - Rohit (`@rohit4verse`), 5-step eval stack (December 5, 2026) and NIST/SWE-bench git-history
   isolation findings (observed December 6, 2026; original synthesis): single-commit git snapshot

@@ -42,9 +42,6 @@ Observed November 4, 2026. Original synthesis, not copied API recipes:
   Swift project: group lifetime, throwing results and cancellation semantics.
 - [Swift Testing migration guide](https://github.com/swiftlang/swift-testing/blob/main/Sources/Testing/Testing.docc/MigratingFromXCTest.md),
   Swift project: coexistence and version-dependent assertion interoperability.
-- [Emil Kowalski, write-swift](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/write-swift/SKILL.md),
-  MIT, copyright 2026 Emil Kowalski: discovery lead for a Swift-specific owner. No fixed
-  toolchain table, build-setting mandate or upstream code adopted.
 
 Official links above are living source pages. Their revision identity was not pinned and
 reuse rights were not independently established; no prose or code is redistributed from

@@ -93,8 +93,6 @@ cannot replace layout; opacity cannot replace hiding semantics; the project's mo
 outranks fixed values; lifecycle ownership is a standard of its own. Recheck when the
 project's motion standards or upstream skill revisions change.
 
-The gesture distinction was checked against [Motion's drag guide](https://motion.dev/docs/react-drag)
-and [Jakub Krehel's swipe example](https://jakub.kr/work/drag-gesture), observed October 23,
 2026. No upstream code, thresholds or article prose copied. Publication dates and article
 redistribution rights were not established. Local departure: review the product's gesture
 contract rather than imposing either example's physics. Recheck when the gesture primitive

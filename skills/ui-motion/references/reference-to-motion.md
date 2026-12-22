@@ -49,8 +49,8 @@ when upstream terms, licenses, or APIs change.
 | --- | --- | --- |
 | See a finished result with its creator's prompt | [Prompt Motion](https://prompt-motion.com/), [Oneshotted](https://oneshotted.io/) | Many examples are films or staged UI; creator labels and popularity do not prove working controls |
 | Inspect scroll, text, menu, or WebGL choreography | [Motion Prompts](https://motionprompts.dev/developers/) | Inspect the selected item's dependencies and composition conflicts; its components have noncommercial terms |
-| Understand purpose, feel, and interruption | [Emil Kowalski](https://animations.dev/), [his skills](https://github.com/emilkowalski/skills) | Product tokens and reduced-motion policy take precedence over course or skill defaults |
-| Use an already approved animation engine | [Motion AI Kit](https://motion.dev/docs/ai-kit), [GSAP skills](https://github.com/greensock/gsap-skills) | Reading docs differs from installing a skill, MCP, runtime, or premium integration |
+| Understand purpose, feel, and interruption | [Animations on the Web](https://animations.dev/) | Product tokens and reduced-motion policy take precedence over course or skill defaults |
+| Use an already approved animation engine | [Motion AI Kit](https://motion.dev/docs/ai-kit) | Reading docs differs from installing a skill, MCP, runtime, or premium integration |
 | Inspect a focused component pattern | [Motion Primitives](https://motion-primitives.com/), [Animate UI](https://animate-ui.com/) | Reuse accessible component ownership; check the selected source and installed dependency versions |
 | Author an interactive animated asset | [Rive](https://rive.app/docs/), [LottieFiles](https://developers.lottiefiles.com/) | The asset/player is an optional implementation; semantic app state and fallback still belong to the UI |
 

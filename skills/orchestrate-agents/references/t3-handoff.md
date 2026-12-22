@@ -22,4 +22,4 @@ Read the task record and reconcile completed, active, blocked, and cancelled lan
 
 See [T3 host orchestration instructions](https://github.com/pingdotgg/t3code/blob/main/packages/provider-core/src/server/orchestrationInstructions.ts) and [T3 context transfer](https://github.com/pingdotgg/t3code/blob/main/docs/orchestration-v2/thread-lineage-and-context-transfer.md).
 
-The brief-only stop and resume checks draw on [Copybook’s MIT-licensed standalone coordinator](https://github.com/Heyvhuang/copybook-skills/tree/25e0f98415098366601cfd9e0b37d8e5ae387cb7/standalone/coordinator), reviewed November 25, 2026. This skill uses T3’s completion signals and the parent’s permission ceiling.
+This skill uses T3’s completion signals and the parent’s permission ceiling.

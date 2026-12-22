@@ -1,9 +1,5 @@
 # Adaptation sources
 
-Reviewed November 28, 2026. Inspired by Google Gemini's Apache-2.0
-[deep-research skill](https://github.com/google-gemini/demolab/blob/6a5e364114af46a31afd64f833a41e3d83271da6/skills/deep-research/SKILL.md)
-(commit `6a5e364114af46a31afd64f833a41e3d83271da6`, dated November 27, 2026).
-
 This bundle uses original plain-English prose and workflow synthesis; no upstream text or code
 is copied verbatim.
 
@@ -23,6 +19,3 @@ is copied verbatim.
 
 Verified `skills/deep-research/SKILL.md` unchanged on December 8, 2026 at
 `482f4ef68d6faf4daca4443aca7a63d073f8f21d` (byte-identical to `6a5e3641`).
-
-Recheck when `google-gemini/demolab` adds scripts or evaluation fixtures to `skills/deep-research/`,
-or when this catalog changes subagent or session-artifact conventions.

@@ -39,4 +39,3 @@ Use the existing launch recipe or the app-verifier skill when the deliverable is
 - [Apple accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app)
 - [Apple VoiceOver testing](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app)
 - [Apple guidance on materials](https://developer.apple.com/design/human-interface-guidelines/materials) and [SwiftUI SDK updates](https://developer.apple.com/documentation/updates/swiftui)
-- [SwiftUI Pro](https://github.com/twostraws/swiftui-agent-skill) and [iOS agentic audit skills](https://github.com/mwd1234/ios-agentic-skills) are external examples of source findings and audit playbooks. The procedure here is original.

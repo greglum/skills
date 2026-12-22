@@ -73,14 +73,5 @@ or duplicated contract), document the exception reason and a concrete revisit tr
 
 ## Provenance
 
-- Marek Kirejczyk, [`dont-repeat-yourself`](https://github.com/marekkirejczyk/skills/blob/0d977fe33af334385d781767db0b1b5757ec3446/skills/dont-repeat-yourself/SKILL.md)
-  and [`self-documented-code`](https://github.com/marekkirejczyk/skills/blob/0d977fe33af334385d781767db0b1b5757ec3446/skills/self-documented-code/SKILL.md),
-  MIT, observed November 25, 2026: 5-point semantic-equivalence check, high-stakes ask-gate,
-  caller-example tests before migrating callers, subject helper co-location, vocabulary tables,
-  dictionary sync, external-contract freeze, and rename-before-comments ordering.
-- [`guard-skills` `clean-code-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/clean-code-guard/SKILL.md),
-  MIT, observed November 25, 2026: simplicity floor, re-deriving rather than copy-modifying,
-  and revisit triggers on rule exceptions.
-
 Original prose only; no upstream text or code copied. Recheck when refactoring or naming policy
 changes.

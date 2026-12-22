@@ -23,20 +23,6 @@ answers, and trigger tests with the user's installed skills and siblings competi
 Single runs per arm on one model. Measured outcome gains over a no-skill control were small;
 the clearest difference was process: skill arms ran the bundled, rerunnable checkers.
 
-## Data onboarding research
-
-Two lanes: existing skills (34 repositories pinned by clone) and published methods. No source
-shipped machinery for grain and key inference, value-overlap join discovery, multi-file drops
-with drift, claim re-checking, SME question generation or a cited domain primer. Formats came
-from GoogleCloudPlatform/data-agent-kit-plugin `curate-context` at `716f429` (Apache-2.0; a
-"no description in source" marker and open questions) and openai/plugins
-`create-data-context` at `981b02c` (marked proprietary; idea only: an evidence register and
-coverage labels). Methods: Kimball's grain declaration, Rostin et al. 2009 on foreign keys
-from value inclusion, Gebru et al. datasheets, Data Package Table Schema, Wretblad et al.
-2024 on generated column descriptions, Koesten et al. 2021 on how people engage with data,
-and BEAVER (arXiv 2409.02038) on what agents lack with unfamiliar enterprise data. Details
-and pins are in each bundle's `references/sources.md`, labeled as research-lane pins.
-
 ## Added skills
 
 | Skill | Machinery | Proof |

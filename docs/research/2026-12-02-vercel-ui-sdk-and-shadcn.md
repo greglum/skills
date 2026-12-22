@@ -1,7 +1,6 @@
 # Vercel UI SDK, shadcn skills, and @shadcn/lint review
 
 - **Date:** 2026-12-02
-- **Watchlist:** [upstream-watchlist.json](upstream-watchlist.json)
 - **Registry entries:** [sources.md](sources.md#2026-12-02-vercel-ui-sdk-shadcn-skills-and-shadcnlint) and [developers.md](developers.md#vercel-ui-sdk-and-shadcn-december-2-2026)
 
 ## 1. Sources checked

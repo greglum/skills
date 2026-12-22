@@ -88,8 +88,3 @@ An input/usage/tool failure exits 2. A failure after the new output directory wa
 leaves its partial files and `failure.json` for diagnosis, without a success edit list.
 Interruptions can leave partial files without that failure record. Preserve the directory
 and rerun only into a new path. Recheck the original source identity before resuming.
-
-## Provenance
-
-Source provenance, Clipify comparison details, and recheck triggers live in
-`references/sources.md` (linked from `SKILL.md`).

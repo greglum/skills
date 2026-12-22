@@ -59,26 +59,11 @@ editor changes, scene integration and gesture behavior. A separate studio or Opu
    Studio editability depends on source structure. Our addition verifies an editable handoff
    through save, fresh reopen and requested output. Match the installed version before using
    any current markup API. Exact page revision and redistribution rights not established.
-7. **HeyGen, [HyperFrames workflow](https://github.com/heygen-com/hyperframes/blob/aa4b53533414e5669caf6a9910c499143bbe0465/skills/hyperframes/SKILL.md)**,
-   pinned `aa4b53533414e5669caf6a9910c499143bbe0465`, commit October 22 at 22:35 UTC.
-   Parent read the skill and Apache-2.0 license at that revision. Its history-aware workflow
-   reinforces retaining user edits before further agent work. Keep engine-specific clip,
-   registry and media contracts with HyperFrames; do not impose them on Remotion or live UI.
 8. **Abdullatif, [Motion Director](https://github.com/abdullatif06/claude-motion-director/blob/07c162e7b93ce58affecf99b0517e3c6d047e7ea/SKILL.md)**,
    pinned `07c162e7b93ce58affecf99b0517e3c6d047e7ea`, commit September 29 at 00:59 UTC.
    Parent read skill and MIT license at that revision. Brief, scene and render gates are
    already covered. Reject its numerical self-score gate, mandatory review count and fixed
    aesthetic exclusions. No text or code adapted.
-9. **Jakub Krehel, [Drag gestures on the web](https://jakub.kr/work/drag-gesture)**,
-   with official [Motion drag](https://motion.dev/docs/react-drag) and
-   [gesture docs](https://motion.dev/docs/react-gestures), observed today.
-   No absolute publication dates established. The position-threshold swipe disables momentum;
-   this directly contradicts our prior universal velocity rule. Adopt the policy distinction,
-   scroll ownership and cancellation checks, without copying code or thresholds.
-10. **Jakub Krehel, [Using AI as a design engineer](https://jakub.kr/work/using-ai-as-a-design-engineer)**
-    and [skills](https://jakub.kr/skills), checked by the catalog worker. Publication dates
-    unverified. Useful experiment/state/variant practice is already covered. The AI article
-    names Opus 4.5; it must not be presented as an Opus 5.5 workflow.
 
 For proprietary articles and living documentation, no open redistribution license was
 established. All changes are original procedure; no upstream prompts, media or code copied.

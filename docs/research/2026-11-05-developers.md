@@ -10,7 +10,6 @@ adapting a new implementation. No upstream code, prompts or assets were imported
 
 ## untangle-codebase, November 5, 2026
 
-[Assessment](2026-11-05-untangle-codebase.md). Original procedure and synthesis.
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |
 | --- | --- | --- |

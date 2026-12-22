@@ -75,8 +75,7 @@ areas, and retired or excluded areas (with sources).
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Burnup on project page | Visualization | `ProjectView.tsx:88` shows only current totals | `snapshots` table, installed chart lib | Weekly scope vs done lines | S |
 
-Scope is S, M, or L, as an estimate. Below the table, give each row short implementation notes in
-Ponytail style: **Build** (the smallest change that works) and **Skip** (what to leave out and
+Scope is S, M, or L, as an estimate. Below the table, give each row short implementation notes: **Build** (the smallest change that works) and **Skip** (what to leave out and
 why). Name the files to touch and the check that proves it works.
 
 **Rejected or deferred candidates:** `file:line`, what was considered, and the gate that rejected

@@ -39,7 +39,6 @@ means the files named below, not every file in each tree.
 | [Episode repository](https://github.com/ai-that-works/ai-that-works/tree/327d980819817d63d98cb1114eb4e6d2df9d0209/2026-08-25-software-factory-design-patterns) | Directory, README, metadata | `327d980819817d63d98cb1114eb4e6d2df9d0209`; notes, transcript, whiteboard assets; no runnable factory implementation in the episode folder |
 | [Whiteboard](https://app.excalidraw.com/s/7wpIFUaymM3/1mDgSQIX9Ql) and episode PNG | Interactive link attempted; GitHub image preview reached | Interactive board UNAVAILABLE; PNG overview visible, detailed labels unverified; source-resolution download timed out |
 | [Customizing Shelley](https://blog.exe.dev/customizing-shelley) | Complete linked article | Philip Zeyliger, July 22, 2026; no local trial |
-| [Shelley customization skill](https://github.com/boldsoftware/shelley/blob/7d6e6396fb179129f60bda0bb4909ab38bf97384/skills/builtin/customizing-shelley/SKILL.md) | Full skill, independently rechecked in browser | `7d6e6396fb179129f60bda0bb4909ab38bf97384`; no commands executed |
 | [meat.dev](https://meat.dev/) and [source](https://github.com/boldsoftware/meat/tree/f39f41dfe7b5b37a12b35fdfbaecc7e779855bd3) | Landing page, README, provider contract | `f39f41dfe7b5b37a12b35fdfbaecc7e779855bd3`; worker source review only |
 
 Navigation, pricing, Discord, release downloads, author profiles, the Shelley article's
@@ -135,11 +134,6 @@ view cannot replace the original diff or required review. No adoption follows fr
 example alone.
 
 ## Harvest into current owners
-
-The RPI [phase explanation](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/docs/explanation/workflow-phases.md),
-[technical design](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/riptide-rpi-claude-plugin/skills/create-tdd/SKILL.md),
-and [structure outline](https://github.com/humanlayer/humanlayer/blob/2f66a45b186d88488fa356862be0117db1ccae9f/apps/riptide-rpi-claude-plugin/skills/create-structure-outline/SKILL.md)
-support selective adoption. Their artifact precedence cannot override task authority.
 
 | Decision | Owner and resulting change |
 | --- | --- |

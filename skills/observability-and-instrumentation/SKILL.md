@@ -91,6 +91,5 @@ Report the on-call questions answered, modified or reviewed files (none in audit
 
 ## Provenance
 
-- Source: `addyosmani/agent-skills` (`https://github.com/addyosmani/agent-skills`), `observability-and-instrumentation`, verified commit `e997ac5b9a74`, license MIT, observed `2026-11-27`.
 - Local adaptation: original prose and examples; added explicit `compatibility` fallback; mapped exclusions and handoffs to `diagnosing-bugs`, `telemetry-contract`, `telemetry-anomalies`, `cloud-ops-audit`, and `security-audit`; removed nonexistent upstream links; extracted details to `references/signals-and-runbooks.md`.
 - Recheck trigger: recheck upstream `observability-and-instrumentation` past `e997ac5b9a74` on catalog syncs, OpenTelemetry or ECS `source.*` spec changes, or sibling scope changes.

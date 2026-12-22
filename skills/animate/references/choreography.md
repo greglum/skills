@@ -28,14 +28,13 @@ and controls remain usable on normal, interrupted, and reduced-motion paths.
 
 ## Sources and limits
 
-Original synthesis informed by [Emil Kowalski's choreograph](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/choreograph/SKILL.md)
-(MIT, copyright 2026 Emil Kowalski), observed November 4, 2026. No source recipe copied.
-[Motion's presence modes](https://motion.dev/docs/react-animate-presence#mode) independently
-document simultaneous, sequential, and layout-removal options. They are alternatives whose
-applicability depends on geometry and the installed version, not a required dependency.
-[W3C's interaction-animation guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions)
-supports disabling nonessential movement. These living references were read November 4,
-2026; publication dates and redistribution rights were not established.
+No source recipe copied. [Motion's presence
+modes](https://motion.dev/docs/react-animate-presence#mode) independently document simultaneous,
+sequential, and layout-removal options. They are alternatives whose applicability depends on
+geometry and the installed version, not a required dependency. [W3C's interaction-animation
+guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions) supports
+disabling nonessential movement. These living references were read November 4, 2026; publication
+dates and redistribution rights were not established.
 
 Departure: no universal ban on uniform stagger, no mandatory fade, fixed duration, duplicated
 interactive view, or action gated by decorative completion. Recheck when the source, product

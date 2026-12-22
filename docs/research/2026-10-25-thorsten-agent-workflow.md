@@ -158,12 +158,6 @@ reported separately; no installation follows from this authority.
 
 ## Process lessons and recheck triggers
 
-The [Roundtable round](2026-10-24-roundtable-five-skills.md#process-lessons) and
-[AI-design round](2026-10-24-ai-design-bookmarks.md) both recovered primary X text through the
-browser after reader failure. Roundtable said the generic intake instruction already covered
-recovery. The user's correction exposes the remaining defect: a generic suggestion did not
-curate the concrete successful path. That repeated lesson and direct correction justify this
-immediate shared-owner refinement. The steps are conditional; incident history stays here.
 
 Broad combined reads produced truncated output; narrower reads recovered the decisive text.
 Exact-ID search found an aggregator, demonstrating why a search hit cannot replace primary

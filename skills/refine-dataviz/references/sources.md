@@ -60,9 +60,6 @@ target project's design owner and its platform guidelines remain the authority.
 
 - Anthropic's `dataviz` skill bundled with Claude Code: strongest for building a new chart;
   this skill defers to it for mark-level craft.
-- OpenAI `openai/plugins` data visualization skills: simplest truthful view, mobile first.
-- abdiraimov-otabek/dashboard-design-skill, wshobson/agents kpi-dashboard-design, and
-  d7mtg/dashboard-design (Few's mistakes) informed the KPI and layout rules.
 - Gap this skill fills: a bounded pass over charts that already exist in an app, on any
   platform, inside its own library, proved with captures.
 

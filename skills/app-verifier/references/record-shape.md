@@ -72,12 +72,9 @@ and streaming can continue after a view is usable. Capture application console e
 failed requests during the journey, with their origin and effect; an empty console alone
 does not prove success.
 
-This refinement was checked against Anthropic's
-[webapp-testing](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/webapp-testing/SKILL.md)
-(Apache-2.0) and Playwright's
+This refinement was checked against Playwright's
 [v1.63.0 readiness guidance](https://github.com/microsoft/playwright/blob/v1.63.0/docs/src/api/params.md),
-observed October 25, 2026. We retain observable readiness rather than the upstream skill's
-mandatory `networkidle` wait. Recheck against the destination's installed runner version.
+observed October 25, 2026. We retain observable readiness rather than a mandatory `networkidle` wait. Recheck against the destination's installed runner version.
 
 ## Reuse a native recipe
 
@@ -99,8 +96,3 @@ observed November 4, 2026, sections Run and verify your app and Run your checks 
 commit. Living-page reuse rights were not established; original guidance only. Native feature
 availability is host/version-specific and was not trialed here. Recheck the installed host and
 project recipe before reuse; this branch adds no launcher or automatic recipe conversion.
-
-Observed November 25, 2026: port-listener PID/command verification and before/after fix capture
-ideas draw on [`rstack` `evidence-driven-testing`](https://github.com/michaelshimeles/rstack/blob/8ad39442fd64cf2b407249024c5310dda90f6283/evidence-driven-testing/SKILL.md)
-(no root license file; original wording only, no upstream code or scripts imported). Recheck
-if capture hygiene practices change.

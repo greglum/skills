@@ -39,7 +39,3 @@
 
 <Prerequisite issue keys or URLs, or "None (ready to start)"; omit if set via native dependency links>
 ```
-
-## Provenance
-
-Conceptual workflow adapted from `mattpocock/skills` (`https://github.com/mattpocock/skills`, `to-tickets`, commit `bbadaa631c37`, MIT License, observed 2026-11-27). Recheck when upstream ticket-slicing guidance updates. This is an original portable synthesis that removes proprietary setup-skill dependencies, enforces explicit write and tracker confirmation rules, grounds slices in `GLOSSARY.md` and `docs/adr/`, and verifies created ticket paths or issue links on readback.

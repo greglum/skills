@@ -1,11 +1,5 @@
 # Implement the mechanism path in system-anatomy
 
-October 30, 2026. Follows the [Teardown boundary assessment](2026-10-30-teardown-boundaries.md).
-Greg authorized implementation, review, refinement, push, merge and task-owned cleanup.
-Base: `74546b5d794d70d509650c6fb7f4a3d9899d1b4c` on `origin/main`.
-Worktree: `teardown-assessment/skills`; branch: `feat/system-anatomy-mechanisms`.
-This session owns the branch and its implementation/navigation/research changes. Unrelated
-changes in the installed main checkout remain outside the change.
 
 ## Result and boundaries
 

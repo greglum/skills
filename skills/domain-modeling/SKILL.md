@@ -77,7 +77,3 @@ Conclude only when:
 - Code drift surfaced with `file:line` pointers is either resolved in domain types or listed explicitly as open or out of scope.
 - Native typecheck and test receipts report **Passed**, **Failed**, **Unavailable**, and **Not run** separately.
 - Qualifying ADRs (or choices intentionally skipped by the three-part gate) and any open boundary questions for the user are stated clearly.
-
-## Provenance
-
-Derived from `mattpocock/skills` (`https://github.com/mattpocock/skills`, `domain-modeling`, commit `bbadaa631c37`, MIT License, observed 2026-11-27); original synthesis adding illegal-state type modeling and repository-portable ADR alignment. Recheck when upstream domain-modeling guidance updates.

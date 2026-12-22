@@ -200,12 +200,8 @@ Review the actual token changes and unresolved findings; unchanged finding count
 that accepted values were preserved. Export success does not establish source validity, visual
 fidelity or design intent.
 
-Provenance: original synthesis after reviewing Julien Thibeaut's MIT-licensed `ibelick/skills`
-([`create-design-md`](https://github.com/ibelick/skills/blob/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/create-design-md/SKILL.md)
-and [`extract-taste`](https://github.com/ibelick/skills/blob/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste/SKILL.md),
-pin `aa3806d98178`, observed December 6, 2026; superseded earlier `ibelick/ui-skills` pin
-`59193a75432e` from October 25, 2026). No upstream text, schema or implementation is bundled.
-Recheck when the project's documentation contract or selected source changes.
+No upstream text, schema or implementation is bundled. Recheck when the project's documentation
+contract or selected source changes.
 
 ## Applying a design contract
 
@@ -250,17 +246,3 @@ Adapt this to the task rather than filling every blank by assumption:
 
 The request specifies a result and boundaries. It does not require an external builder,
 marketplace package, purchased prompt, or a new design system.
-
-## Provenance
-
-Observed November 25, 2026 (original synthesis; no upstream prose copied): surface modes
-(`Persuade`, `Operate`, `Read`, `Experience`) and refinement-vs-redesign boundaries draw on
-`pbakaus/impeccable` at `2fc5e1459e` (Apache-2.0); hero-first verification and before/after
-preservation draw on `Nutlope/hallmark` at `04977e15f3` (MIT); originality evidence categories
-draw on `MengTo/Skills` `audit-reference-originality` at `a5b1d3d28b` (MIT); AI/agent state
-hierarchy and semantic-token notes draw on `flohoeller/affectui` at `f5cced0134` (MIT free
-tier) and `BoardUI/boardui` at `c87984b6bb` (MIT free tier). Additional synthesis observed
-December 8, 2026: opening-format fit, 3-step body type discipline, non-button selection controls,
-benefit-led copy, and palette-reflex avoidance informed by `google-gemini/demolab`
-[`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/482f4ef/skills/gemini-frontend-design/SKILL.md)
-(`482f4ef`, Apache-2.0; original wording only).

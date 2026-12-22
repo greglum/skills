@@ -126,7 +126,3 @@ and checks separated into **passed**, **failed**, **unavailable**, and **unrun**
 command and exit-code receipts for every gate executed. Include per-file or named-group
 coverage and any proposed directory map for full-tree audits, and stay within the Section 1
 scope rules. Never claim a command works because its spelling matches source.
-
-Failure-path sample checks, source-backed claim discipline, and docstring-contract checks
-draw on [`guard-skills` `docs-guard`](https://github.com/amElnagdy/guard-skills/blob/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee/skills/docs-guard/SKILL.md)
-(MIT, observed November 25, 2026; original wording only).

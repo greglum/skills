@@ -190,13 +190,3 @@ Once the user settles the design question:
   question settled and verdict in the implementation issue or commit note).
 - Remove or archive the throwaway `.html` sandbox off `main`: delete it once captured, or
   commit it only to an authorized throwaway branch with a pointer from the implementation issue.
-
-## Provenance
-
-Adapted from `emilkowalski/skills` (`https://github.com/emilkowalski/skills`, `prototype`,
-commit `64eb3deb9a5f`, MIT License, observed 2026-11-27) and `mattpocock/skills`
-(`https://github.com/mattpocock/skills`, `prototype`, commit `bbadaa631c37`, MIT License,
-observed 2026-11-27). Original synthesis merging divergent UI variants behind a neutral
-instant switcher with standalone zero-build state-model sandboxes under explicit-only
-controls, omitting upstream persona preambles and unbundled skill references. Recheck when
-either upstream `prototype` skill updates.

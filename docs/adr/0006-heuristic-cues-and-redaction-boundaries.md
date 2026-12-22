@@ -9,7 +9,7 @@ Session history and friction analyzers run offline with Python's standard librar
 
 ## Decision
 
-Follow the Ponytail principle by using explicit, ordered English regex cues whose matches are treated as candidate leads for verification rather than semantic ground truth. For --locate redaction views, split JSON/markup punctuation into word boundaries first and apply ordered redaction patterns (URLs and keyed secrets before generic paths) before token-level deny-by-default rules.
+Use explicit, ordered English regex cues whose matches are treated as candidate leads for verification rather than semantic ground truth. For --locate redaction views, split JSON/markup punctuation into word boundaries first and apply ordered redaction patterns (URLs and keyed secrets before generic paths) before token-level deny-by-default rules.
 
 ## Consequences
 

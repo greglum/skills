@@ -160,12 +160,3 @@ function rubberband(overshoot, dimension, coeff = 0.55) {
 - **Reduced motion.** Under `prefers-reduced-motion: reduce`, keep the direct 1:1 tracking
   needed to operate a control, strip elastic overshoot and long travel, and swap decorative
   movement for a brief opacity crossfade.
-
-## Provenance
-
-Synthesized in original prose from web-translated fluid interface principles in Emil Kowalski's
-[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/64eb3deb9a5f) `apple-design`
-(`64eb3deb9a5f`, MIT License, Copyright 2026 Emil Kowalski; observed November 27, 2026). Local
-departures: project design tokens, primitive ownership, and accessibility rules govern; pointer-down
-is used only for non-destructive press feedback while semantic actions remain on normal activation.
-Recheck when project motion tokens, pointer primitives, or upstream defaults change.

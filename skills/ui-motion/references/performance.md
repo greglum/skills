@@ -76,14 +76,5 @@ or implementation mode.
    reduced motion, and the semantic final state through rendered review (`references/rendered-review.md`, linked from `SKILL.md`).
    Report the measured difference and remaining device coverage, not a universal frame-rate claim.
 
-For attribution and browser/library references, see `references/sources.md` (linked from `SKILL.md`). Runtime `will-change`,
-`LazyMotion`, and reduced-motion JS boundary notes also draw on original synthesis from Jakub Krehel's
-[jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/672ae44ace6a) `better-motion`
-(`672ae44ace6a`, MIT License, Copyright 2026 Jakub Krehel; observed November 27, 2026); blur ceiling,
-scroll-timeline, and View Transitions interruption boundaries draw on Julien Thibeaut's
-[`ibelick/skills`](https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571)
-`fixing-motion-performance` (`aa3806d98178`, MIT, observed December 6, 2026); scroll-driven fixed
-stage, `decoding="async"` omission, active high-res texture cap, and `filter: none` teardown rules
-draw on `google-gemini/demolab` `nano-banana-parallax` (`482f4ef68d6f`, Apache-2.0, observed
-December 8, 2026). Recheck if Motion
-runtime APIs or browser compositor behavior changes.
+For attribution and browser/library references, see `references/sources.md` (linked from
+`SKILL.md`). Recheck if Motion runtime APIs or browser compositor behavior changes.

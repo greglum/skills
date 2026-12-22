@@ -121,4 +121,3 @@ Report exact commands run, exit codes, separate `PASS`, `FAIL`, `UNAVAILABLE`, a
 ## Provenance
 
 - Adapted from `google/skills` (`https://github.com/google/skills`, `migrate-to-rust`, commit `10c799ee69bc`, Apache-2.0, observed 2026-11-27), re-authored with portable workspace rules, external-code confirmation gates, bounded 5-iteration ledgers, strict NaN/Inf parity checks, and optional offline HTML reporting. Recheck when `google/skills` `migrate-to-rust` updates.
-- Conceptual unsafe/FFI, concurrency, panic-DoS, and async reliability checklist ideas adapted from `trailofbits/skills` (`https://github.com/trailofbits/skills`, `rust-review`, commit `149d7b21f406`, CC-BY-SA-4.0, observed 2026-11-27; high-level ideas only, zero copied upstream headings, text, or code). Recheck when `trailofbits/skills` `rust-review` updates.

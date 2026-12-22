@@ -1,15 +1,5 @@
 # Motion references and reusable campaigns
 
-November 14, 2026. Focused local harvest of eigen's November 13 roundup and its quoted
-October 13 article. One parent research lane. Skills base
-`33a46c9003841db0135297b4929d495924806d94`, confirmed against remote main.
-Edited the isolated `research/eigen-motion-20261114` checkout so the primary skills
-checkout stays intact. The subsequent release batch carries the independently reviewed
-[November 13 Emil corrections](2026-11-13-emil-skill-corrections.md) from that checkout.
-The design reference library's local and remote main were at
-`18e11f9716fb37feb046e339933554b2ea0e7401`. Existing untracked cards were outside this round.
-The design library's one new file is a link-only card. Both changes are local.
-
 ## Source coverage
 
 - [November 13 post](https://x.com/e1genqq/status/2121340063254556890). Direct X fetch returned
@@ -22,15 +12,6 @@ The design library's one new file is a link-only card. Both changes are local.
   from the public media URL. Inspected ten stills spanning about 20 seconds. Columns of showreel
   cards change positions while the title stays fixed at the bottom. Frame samples establish
   composition and relative positions. Playback, audio, exact timing and interaction were unrun.
-- [Quoted Article](https://x.com/i/article/2109996653650354178), October 13. Read the extracted
-  outline and prose through the ending. Inspected entity types and link destinations, with
-  the variant, typography and preflight sections read for adoption. Embedded examples
-  2103273003555402193, 2105031774904766641, 2103340253570285823, 2103465246014746943,
-  2103923805098070477, 2103703135902740699 and 2104014659615392078, attached Article media
-  and its full code examples were deferred. Their creator-specific claims and example
-  implementation are outside the adopted guidance. The substantive package links
-  [Remotion](https://github.com/remotion-dev/remotion), [Remotion Skills](https://github.com/remotion-dev/skills)
-  and [HyperFrames](https://github.com/heygen-com/hyperframes) were inspected.
 - Repository landing pages and README descriptions were the coverage boundary for the 18
   direct links below. No execution, comparative benchmark, latest-version compatibility,
   full source audit or redistribution clearance is inferred from that inspection.
@@ -50,7 +31,6 @@ license before reusing either.
 | Author or maintaining project | Evidence inspected and drawn on | Recheck when |
 | --- | --- | --- |
 | eigen | Post, sampled clip, Article sections 4, 6C and 8. Link-only visual reference and candidate film checks | Source changes or a specific motion sequence is adapted |
-| [Remotion Skills](https://github.com/remotion-dev/skills) | An actual agent skill repository. Existing film guidance routes to maintained project skills | Project chooses a Remotion version |
 | [Remotion](https://github.com/remotion-dev/remotion) | [v4.0.540 props docs](https://github.com/remotion-dev/remotion/blob/596c2ed0cd3b274065bc1ef76eb82241bd6dbf19/packages/docs/docs/passing-props.mdx), resolved with version-scoped Context7, and [license](https://www.remotion.dev/docs/license) | Renderer version or use changes |
 | [HeyGen HyperFrames](https://github.com/heygen-com/hyperframes) | HTML timelines, readiness and seek in [runtime docs](https://github.com/heygen-com/hyperframes/tree/main/packages/core/src/runtime). Renderer and checks already maintained upstream | A project uses HyperFrames and needs a version-specific check |
 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | TypeScript explainer editor and renderer. [Video export](https://motioncanvas.io/docs/rendering/video/) needs the FFmpeg exporter for that path | A project needs its editor or sequence export |

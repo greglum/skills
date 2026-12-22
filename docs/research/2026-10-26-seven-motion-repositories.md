@@ -55,8 +55,6 @@ No upstream code, prompts, presets, media or prose were copied.
 | [motiondivision/motion](https://github.com/motiondivision/motion/tree/136f854291ad3c325dfa257d28912c4849ba2e9b) | `136f854291ad3c325dfa257d28912c4849ba2e9b`, 2026-10-26 | 34,567 | MIT per repository metadata/README; live JS, React and Vue motion; separate paid offerings |
 | [airbnb/lottie-web](https://github.com/airbnb/lottie-web/tree/bede03d25d232826e0c9dca1733d542d8a7754fb) | `bede03d25d232826e0c9dca1733d542d8a7754fb`, 2024-11-19 | 32,284 | MIT license read; JSON animation playback, not a film encoder |
 | [greensock/GSAP](https://github.com/greensock/GSAP/tree/13e2b790546426a1a2e0e9b409f3f8dc6d6611f2) | `13e2b790546426a1a2e0e9b409f3f8dc6d6611f2`, 2026-04-13 | 29,778 | Custom standard no-charge license; header and linked terms inspected; timeline library |
-| [remotion-dev/skills](https://github.com/remotion-dev/skills/tree/30d4553ecd46fbc5212fd0ff006ae43af522158b) | `30d4553ecd46fbc5212fd0ff006ae43af522158b`, 2026-10-26 | 5,748 | No root license in inspected tree; do not assume redistribution rights; creation, markup, Studio and render guidance |
-| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill/tree/f9a8a041b85185ee4881b3471d3415e939aac772) | `f9a8a041b85185ee4881b3471d3415e939aac772`, 2026-05-18 | 2,534 | MIT license read; UI motion direction, timing, choreography and recipes |
 
 The pasted figures sum correctly to **245,166**. The fetched counts sum to **245,850**.
 No historical star snapshot was verified; the difference does not refute the supplied total.

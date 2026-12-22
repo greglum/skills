@@ -21,12 +21,6 @@ library recipes. The skill discovers each value from the target repository.
 
 ## October 11 mobile review
 
-Reviewed [mobile-native](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/mobile-native/SKILL.md)
-and [break-ui](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/break-ui/SKILL.md),
-MIT, copyright 2026 Emil Kowalski. The worst-case content method was already covered by
-the state matrix. Added original guidance for browser chrome, keyboard, safe areas, and
-physical-device evidence to the existing box-measurement workflow.
-
 Cross-checked [MDN VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport)
 and [touch-action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action)
 on October 11, 2026. These are mutable technical references, not bundled text or code.
@@ -46,31 +40,7 @@ false finding the traps should have caught, or when browser scrollbar behavior c
 
 ## October 11 component stress review
 
-Reviewed Jakub Krehel's [break](https://github.com/jakubkrehel/skills/blob/c0588bb6d654eb725046f0bf9deec338c34891ab/skills/break/SKILL.md),
-[scenario axes](https://github.com/jakubkrehel/skills/blob/c0588bb6d654eb725046f0bf9deec338c34891ab/skills/break/scenarios.md),
-and [state-machine](https://github.com/jakubkrehel/skills/blob/c0588bb6d654eb725046f0bf9deec338c34891ab/skills/state-machine/SKILL.md).
-MIT, copyright 2026 Jakub Krehel. Original local guidance adopts applicability-based case
-selection, sibling pressure, fixture-delivery verification, and stable pending states. No
-upstream text or implementation is bundled.
-
 Departures: use an existing harness first, retain DOM measurements and affected-state rechecks,
 and follow the requested audit or edit scope. No mandatory scratch route, full suite import,
 fixed 320px product floor, or one-look limit. Recheck if fixture plumbing hides failures or
 upstream changes the scenario method.
-
-## November 27, 2026 collision, font, broken-media, and empty-region checks
-
-Added original browser geometry checks (`element-collision`, `font-load-failure`, `broken-media`,
-and `empty-region`) to `scripts/collect-surface.mjs` and unit tests in `scripts/test_fit_surface.mjs`
-after reviewing [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/d1a2bb41d927)
-(`d1a2bb41d927` / `v2.5.4` notes, MIT, observed 2026-11-25 to 2026-11-27). Original
-implementation only; excludes positioned overlays, unreferenced unloaded fonts, and small decorative blocks. Recheck when DOM coverage contracts change.
-
-## December 6, 2026 cold-cache and post-interaction layout-shift rules
-
-Extended `references/measuring.md` (`Stability`) after reviewing Emil Kowalski's
-[`fix-layout-shift`](https://github.com/emilkowalski/skills/tree/f2a50de0df80/skills/fix-layout-shift)
-(`f2a50de0df80`, MIT, Copyright 2026 Emil Kowalski, observed December 6, 2026), corroborated by
-MDN and web.dev Layout Instability API (`LayoutShift`, `hadRecentInput`, cross-origin iframe, and
-compositor `transform` boundaries). Original prose only; no upstream `shifts.cjs` runner or
-catalog prose copied. Recheck when browser LayoutShift API or network throttling behavior changes.

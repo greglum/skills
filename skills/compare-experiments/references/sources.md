@@ -3,13 +3,6 @@
 Observed October 30, 2026. All local prose and code are original. No upstream code, prompt,
 fixture, media or license text was adapted.
 
-- GitHub Lever contributors, [experiment arms](https://github.com/github/lever/tree/f859d0aa2be96981157ee0480655c84877e3cd98/skills/experiment-arms),
-  revision `f859d0aa2be96981157ee0480655c84877e3cd98`, committed October 28, 2026,
-  MIT. Inspected arm statistics, CI driver/metrics, adapter, find-the-loop and Loop Card.
-  Useful mechanisms: unchanged controls, paired effects, visible failed attempts, a practical
-  bar fixed before treatment and composed-change confirmation. Its CI collector is external
-  writing machinery and is not included. Its analyzer's nominal intervals do not establish
-  corrected many-arm evidence; unmatched A/A rounds can yield a zero reported floor.
 - David Peter and hyperfine contributors, [README](https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md),
   revision `c5161524980522320c7d3425e714cc0965a869a5`, committed October 12, 2026,
   MIT or Apache-2.0. README and benchmark/output source excerpts describe repeated command

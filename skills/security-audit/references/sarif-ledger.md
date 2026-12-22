@@ -56,14 +56,12 @@ array is interpretable, but does not establish application safety or complete sc
 
 ## Source and checks
 
-Original standard-library implementation. No Trail of Bits code or prose was copied.
-Research leads were inspected at
-[Trail of Bits 196a907](https://github.com/trailofbits/skills/blob/196a9073ab10d35bacf111f945e02c00b2c6883a/plugins/static-analysis/skills/sarif-parsing/resources/sarif_helpers.py)
-(root CC BY-SA 4.0, observed October 26, 2026). Semantics were checked against
-[OASIS SARIF 2.1.0 plus Errata 01](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html),
-sections 3.4.5, 3.20.14, 3.27.6-10 and 3.54.2. Recheck when adding another SARIF version or
-an unsupported feature. The [bundled synthetic example](../examples/scanner-report.sarif) demonstrates
-the supported input shape.
+Original standard-library implementation. Semantics were checked against [OASIS SARIF 2.1.0 plus
+Errata
+01](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html),
+sections 3.4.5, 3.20.14, 3.27.6-10 and 3.54.2. Recheck when adding another SARIF version or an
+unsupported feature. The [bundled synthetic example](../examples/scanner-report.sarif)
+demonstrates the supported input shape.
 
 ```sh
 python3 -m unittest discover -s scripts -p 'test_sarif_review.py'

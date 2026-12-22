@@ -6,31 +6,6 @@ verified against GitHub on 2026-11-20.
 
 ## Skills and plugins
 
-- GoogleCloudPlatform/data-agent-kit-plugin, curate-context,
-  <https://github.com/GoogleCloudPlatform/data-agent-kit-plugin>, revision
-  `716f429da2671acbb1faaa3944948ff9e86c5cd4`, Apache-2.0. Idea: items the sources do not
-  support go to a list of open questions instead of into the context. Departure: here they
-  stay in the primer as `Open` claims tied to a ranked question, and a checker enforces the
-  tie.
-- anthropics/knowledge-work-plugins, data-context-extractor,
-  <https://github.com/anthropics/knowledge-work-plugins>, revision
-  `0e0fcacddcc892eb92a1b7873ff9d68159c47571`, Apache-2.0. Idea: a short fixed set of analyst
-  interview questions. Departure: the standard prompts here are adapted to the domain and
-  ranked with evidence-driven questions by decision impact.
-- mattpocock/skills, domain-modeling, <https://github.com/mattpocock/skills>, revisions
-  `abeeaf95660ba9e8b7c753eb38f441ca707a8823` (2026-11-20) and `2b7ab8c9471f` (observed
-  2026-11-26), MIT. Ideas: choose one term per concept, list synonyms to avoid, and bold
-  other glossary terms referenced inside a definition to express relationships inline.
-  Departure: applied to an outside subject rather than a codebase, and the checker flags an
-  avoided synonym wherever it appears; codebase terms and ADRs stay with each project's own
-  codebase documentation.
-- openai/plugins, gather-business-context and create-data-context,
-  <https://github.com/openai/plugins>, revision `981b02c0c44058b595f3b4180002c3ae3c806d40`,
-  no SPDX license (marked proprietary in research). Idea only, no text: rank sources, keep
-  conflicts visible with a named person to resolve them, keep an evidence register, and label
-  coverage. Departure: evidence lives in per-claim status tags, and conflicts become ranked
-  questions that name the decision they unblock.
-
 Research found no skill that builds a cited primer or turns data anomalies into an expert
 question list, and found formats but no checker. That is a search result as of the
 observation date, not a proof.

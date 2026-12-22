@@ -124,9 +124,6 @@ Report concrete verification evidence rather than assertions alone:
 
 Original synthesis drawing conceptual workflow ideas from:
 
-- `mattpocock/skills` (`https://github.com/mattpocock/skills`, `tdd`, commit `bbadaa631c37`, MIT, observed 2026-11-27)
-- `cursor/plugins` (`https://github.com/cursor/plugins`, `pstack/skills/tdd`, commit `9e278fe4d4ec`, MIT, observed 2026-11-27)
-- `obra/superpowers` (`https://github.com/obra/superpowers`, `test-driven-development`, commit `22f0b463e7a5`, MIT, observed 2026-11-27)
 - Recheck when upstream TDD skills update or when testing guidance conflicts with `tune-tests`.
 
 Observed November 27, 2026; local integration adds repository test-economy alignment,

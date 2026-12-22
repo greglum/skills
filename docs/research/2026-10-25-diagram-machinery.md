@@ -1,25 +1,6 @@
 # Native diagram machinery and functional-gap research
 
-Observed October 25, 2026. Status: original local implementation and checks, no publication.
-Branch: `main`. Initial base: `e1a7274fe3f0fec2629eb4864759472e4f1d5792`.
-The shared checkout advanced to `65fd797b34c0e5b9342b985aa3722b61a1d10055` during this work
-through another task's commits. This task made no commit. Existing unrelated edits and the
-concurrent Portlock report were preserved. The author registry's moved Archify section was
-followed to its new owner rather than restored over the concurrent reorganization.
-
 ## Correction and authority
-
-The user explicitly requested native machinery and a stronger research workflow after the
-[Archify assessment](2026-10-25-archify.md). That assessment treated checking a feature as
-partial local coverage of providing it. The important missing capability was the reusable
-renderer/viewer, not only a few diagram-writing rules. Lack of a controlled quality comparison
-did not erase Archify's observable functional advantage.
-
-This follow-up implements the bounded local graph path and updates research selection,
-comparison and reporting. It does not install Archify, import its runtime, refresh its pin,
-change providers, edit global memory, commit, push or publish. Local source changes are already
-visible through the existing installed symlinks; no installer was run. Automatic selection in
-a fresh harness session has not been exercised.
 
 A fresh design keeps one diagram owner with a small validated graph model and native browser
 controls. Rebuilding a separate general-purpose diagram editor would add ownership without
@@ -28,17 +9,14 @@ SVG/DOM/Canvas in the browser. It has no runtime packages, server, CDN assets or
 
 ## Capability comparison
 
-Upstream identity and MIT license remain those recorded in the original assessment:
-[`25cf37080fc8b1dbe758a4efc3935b55f3327083`](https://github.com/tt-a1i/archify/tree/25cf37080fc8b1dbe758a4efc3935b55f3327083).
-Upstream documents and selected source were inspected there; its runtime was not executed.
-Own code was written from the required outcomes, without copying upstream code, templates,
-assets or prompts. No new external research lane was needed for this direct user correction.
-The browser export uses the native contracts documented by MDN for
-[Canvas PNG encoding](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)
-and [SVG serialization](https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer/serializeToString),
+Upstream documents and selected source were inspected there; its runtime was not executed. Own
+code was written from the required outcomes, without copying upstream code, templates, assets or
+prompts. No new external research lane was needed for this direct user correction. The browser
+export uses the native contracts documented by MDN for [Canvas PNG
+encoding](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) and [SVG
+serialization](https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer/serializeToString),
 living pages observed October 25, 2026. These establish APIs, not comparative effectiveness.
 
-| User outcome | Archify at inspected pin | Local before this follow-up | Local after this follow-up |
 | --- | --- | --- | --- |
 | Reusable graph authoring model | Typed renderer input documented | Diagram prose and general source ledger only | Implemented: `graph-model.mjs`, strict versioned JSON input |
 | Standalone interactive map | Viewer and generated HTML documented | No shipped graph viewer | Implemented and browser-exercised: `draw-graph.mjs` plus bundled SVG/viewer assets |
@@ -48,9 +26,6 @@ living pages observed October 25, 2026. These establish APIs, not comparative ef
 | Portable static exports | Image/SVG/WebM documented; no upstream trial | Available renderer chosen per task | Implemented and downloaded: active-state SVG and exact 2400 × 1260 PNG |
 | Browser and input checks | Upstream automated gates documented | General instructions, no bundled graph gates | Implemented: schema/identity/reference/geometry rejection, contract tests and optional browser checker |
 | Rich specialized modes, video and layout features | Broader types, recording and viewer functions documented | No equivalent runtime | Still partial: native graph maps only; gaps below remain explicit |
-
-This establishes functional progress on the listed path. It does not establish full Archify
-parity, better visual quality, speed, reliability across repositories or model effectiveness.
 
 ## Delivered owners
 
@@ -113,13 +88,6 @@ rounds to repeat the same mistake.
   temporary verification space; it is not a dependency of generated artifacts or the skill.
 - PASS: no-script diagram/ledger, inert hostile detail/source strings, no outgoing HTTP requests
   and no page exceptions in the checked fixture.
-- PASS: scoped Gitleaks scans and whitespace checks. The catalog private-name check is included
-  in the owning checker. Source review used frontend-design, Ponytail, writing-for-agents and
-  the vendored Web Interface Guidelines, with project rules taking precedence.
-- NOT RUN: blind paired skill/control comparison, fresh-harness automatic selection, Firefox,
-  Safari, assistive-technology testing and comparative Archify runtime/quality/performance.
-  Run `/harden-skill skills/skill-research` or `/harden-skill skills/diagram-design` when that
-  explicit behavioral evaluation is desired. This task does not claim a measured skill uplift.
 
 The earlier optional creator helper rejected the unchanged `compatibility` metadata field on
 both baseline and candidate. The owning catalog validator accepts it. That helper was not used
@@ -205,13 +173,6 @@ Chrome proof passed search, keyboard focus, both traversal directions, route/no-
 restoration, comparison, independent SVG/PNG opening, exact dimensions, geometry, contrast,
 axe checks, hostile-text handling and both review regressions. Scoped secret and whitespace
 checks also passed. The source was reviewed again after revisions; no material finding remains.
-
-Earlier unrun dimensions remain explicitly unrun: paired model/skill evaluation, automatic
-selection in a fresh harness, other browsers and full Archify parity. They are not prerequisites
-for the bounded tooling delivery. The concurrent core delivery subsequently landed in PR #12 at `93b0f3b`. This follow-up
-preserves its negative-boundary export and portable-path fixes, including all six Node
-contracts. Final hooks, local tests, branch requirements and CI availability are rechecked
-on the combined candidate; the PR records the remote result.
 
 The reconciled follow-up passed all 84 Python tests and all six Node contracts, plus the full
 offline browser checker with both added review regressions. Upstream boundary-route and

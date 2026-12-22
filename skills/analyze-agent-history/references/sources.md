@@ -5,7 +5,6 @@ No upstream prompts, implementation or transcript data copied. Fixtures are synt
 
 | Primary source and immutable revision | Read and consequence | Rights |
 | --- | --- | --- |
-| [GitHub Lever](https://github.com/github/lever/tree/f859d0aa2be96981157ee0480655c84877e3cd98) | prompt-mirror procedure and miner: extraction and model analysis are different privacy boundaries; counts are not verified mistakes | MIT, GitHub Inc. |
 | [OpenAI Codex](https://github.com/openai/codex/blob/c9750d7f50052b29f53def02b5cf2160ae49a3d9/codex-rs/protocol/src/protocol.rs) | `UserMessageEvent`, `SessionSource`, `ThreadSource`, `SessionMeta`: source/subagent/internal distinctions, parent/fork/history fields; native user event text | Apache-2.0; LICENSE inspected |
 | [Copilot SDK](https://github.com/github/copilot-sdk/blob/e22b95e6ead5e1de7e9a68d3087b8d28dc5f364a/nodejs/src/generated/session-events.ts) | `StartData`, `UserMessageData`, event agent IDs; source, autopilot, displayed versus transformed content. SDK README send options confirm omitted source and user/system/agent provenance | MIT, GitHub Inc.; LICENSE inspected |
 | [Backpass](https://github.com/kunchenguid/backpass/tree/0c864ce29e355590a4ccea6eea79e5c3147b302b) | README, Codex/Claude discovery adapters and interaction classifier: separate interactive evidence, typed-role versus harness context, and distinct-session corroboration. Broader proposal/model pipeline not reviewed or reused | MIT, Kun Chen; LICENSE inspected |

@@ -78,11 +78,9 @@ and interaction checks pass on the actual output; requested exports have their o
 
 ## Provenance
 
-Original implementation of standard slider-crank geometry, with original code and prose.
-[Teardown](https://github.com/elvarofficial/teardown/tree/e7e668cd44f48ba79a3c575e9f55c7e194d26eef),
-MIT, observed October 30, 2026, supplied the capability comparison and shared-model example.
-This bundle includes no upstream code, prompts, geometry, fonts or media. Independent checks drew on
-[NASA's modeling definitions](https://public.ksc.nasa.gov/mns/ms-definitions/) and
-[verification guidance](https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html).
-Living-page reuse rights remain unknown; this procedure uses original words.
-Recheck when the mechanism, intended use, equations, runtime or source revision changes.
+Original implementation of standard slider-crank geometry, with original code and prose. This
+bundle includes no upstream code, prompts, geometry, fonts or media. Independent checks drew on
+[NASA's modeling definitions](https://public.ksc.nasa.gov/mns/ms-definitions/) and [verification
+guidance](https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html). Living-page reuse
+rights remain unknown; this procedure uses original words. Recheck when the mechanism, intended
+use, equations, runtime or source revision changes.

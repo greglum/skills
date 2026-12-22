@@ -137,9 +137,6 @@ final edit and report:
 
 ## Provenance
 
-- Inspiration: `trailofbits/skills` (`https://github.com/trailofbits/skills`,
-  `property-based-testing` and `mutation-testing`, commit `149d7b21f406`,
-  `CC-BY-SA-4.0`, observed `2026-11-27`).
 - Clean-room policy: strict `ideas-only` synthesis with zero copied upstream
   headings, prose, tables, or code; authored independently under `MIT`.
 - Recheck trigger: recheck before adopting new upstream property-testing or

@@ -71,17 +71,3 @@ Report what changed and why, which files needed no changes (coverage totals for 
 and separate `passed`, `failed`, `unavailable`, and `unrun` checks with command and exit-code
 receipts. Finish when every included file is accounted for and the required checks pass, or
 name the specific evidence or decision still needed.
-
-## Source note
-
-The Git history check draws on the Tips section of Maze's
-[untangle-codebase](https://github.com/caldoai/skills/blob/f3cf47774975a7d9fca45730babf4ff7ad765ada/skills/untangle-codebase/SKILL.md)
-([MIT](https://github.com/caldoai/skills/blob/f3cf47774975a7d9fca45730babf4ff7ad765ada/LICENSE),
-observed November 5, 2026) and the
-[ROSE study](https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf).
-The deduplication, naming, and simplicity-floor reference draws on
-[marekkirejczyk/skills](https://github.com/marekkirejczyk/skills/tree/0d977fe33af334385d781767db0b1b5757ec3446)
-(MIT) and [guard-skills](https://github.com/amElnagdy/guard-skills/tree/95a54f2e366aafa0c2fd5fb7ee7e9c18e6779bee)
-(MIT), observed November 25, 2026 (details in [deduplication and naming](references/dedup-and-naming.md)).
-The check uses existing Git history and current source, with no bundled analyzer. Recheck if
-a tool replaces manual patch inspection or a trial finds the step leads to false ownership moves.

@@ -194,13 +194,6 @@ The following are assessment criteria, not authorization to implement anything:
 6. Can the experiment stay isolated and reversible until that evidence exists? Preserving a
    prototype is compatible with declining to adopt, extend or distribute it now.
 
-The evidence supports retaining the existing native runtime and project gates while treating
-the skill catalog as a portable expertise layer. It also leaves room for justified standalone
-utilities and, where required by a separate product, external orchestration. None of the
-sources establish that skills-only is always sufficient, that gstack's popularity is
-architectural proof, or that an external runtime is always wasteful. Any Proofline separation
-must be based on its current source and product contract, not this literature alone.
-
 ## Coverage and limits
 
 - Primary standard and vendor documentation were read at the cited URLs on October 27, 2026.

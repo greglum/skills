@@ -8,12 +8,6 @@ paid operation, dependency installation or production deployment is part of this
 
 ## Integration ownership and method
 
-The parent owns integration on `delivery/emil-gaps-cleanup-20261104`. Three subagents reviewed
-disjoint cleanup groups against frozen main and all live PR pages, then built isolated
-native/Swift/portfolio patches and reviewed each other's work. Shared main was not used as
-a writer. Active or changed content must be rechecked before cleanup, not inferred disposable
-from age, a closed PR or branch name.
-
 A complete Git inventory, live branch heads, all PR pages, branch protection and rulesets
 were retained privately. Main requires PRs and a real local-ci status; protection is unchanged.
 Merged squash heads were matched to exact PRs and inspected against current source. Stashes
@@ -30,7 +24,6 @@ are distinct evidence.
 
 | Outcome | Responsible owner | Result and boundary |
 | --- | --- | --- |
-| Coordinate group motion and safely remove existing animation | animate and ui-motion | [Emil refresh](2026-11-04-emil-skills-refresh.md): three bounded refinements, no runtime import |
 | React Native/Expo motion | animate native branch | New conditional reference bypasses browser APIs/defaults; version, driver, gesture cancellation, reduced motion and native evidence requirements |
 | Swift implementation | write-swift | New standalone original procedure, conditional concurrency/testing reference, compiler/deployment and state/task ownership; no framework migration or future-version table |
 | Live variant comparison | web-app-design | Existing installed prototype already supplies variants; catalog extension adds a self-contained replay/reset and production-exclusion recipe, with optional routing to that owner |

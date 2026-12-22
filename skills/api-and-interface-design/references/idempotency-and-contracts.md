@@ -261,5 +261,3 @@ Watch for these red flags in reviews:
 - [ ] Naming, unions, input/output split, and branded IDs are consistent.
 - [ ] Mutating endpoints enforce atomic idempotency (intent key, payload guard, explicit in-flight policy, 3-outcome tracking, full-chain TTL) or document non-retryability.
 - [ ] Available linters, typecheckers, or tests pass; report unrun checks explicitly.
-
-Provenance: adapted from `addyosmani/agent-skills` (`https://github.com/addyosmani/agent-skills`, `api-and-interface-design`, commit `e997ac5b9a74`, MIT, observed `2026-11-27`) with original prose, user-suggested explicit `architect-modules` handoff, and non-HTTP parity. Recheck when upstream updates or sibling boundaries shift.

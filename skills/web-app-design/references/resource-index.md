@@ -19,7 +19,6 @@ own design owners.
 | A visual direction is underspecified | [DESIGNmd](https://designmd.ai/what-is-design-md), [Refero Styles](https://styles.refero.design/), [Kage](https://kage.design/) | Concrete principles mapped to existing tokens; observed versus inferred values |
 | A public page lacks character | [Minimal Gallery](https://minimal.gallery/), [Land-book](https://land-book.com/), [Awwwards](https://www.awwwards.com/) | Composition, typography, imagery and content rhythm |
 | A compatible component needs an implementation reference | [shadcn/ui](https://ui.shadcn.com/docs), [21st.dev](https://21st.dev/), [Shadcnblocks](https://www.shadcnblocks.com/) | Specific source, license, dependency/version fit and state contract |
-| Interaction feedback feels rough | [60fps](https://60fps.design/), [MicroKit](https://microkit.co/), [Kinetics](https://kinetics.colorion.co/), [Motion Primitives](https://github.com/ibelick/motion-primitives/blob/main/README.md), [SmoothUI](https://smoothui.dev/) | Trigger, continuity, interruption, final state and reduced-motion alternative |
 | A requested expressive effect needs research | [Landing Love](https://www.landing.love/), [Anime.js](https://animejs.com/), [Three.js](https://threejs.org/manual/pages/installation.html) | Purpose, rendering host, fallback, lifecycle and measured app cost |
 | Illustration would explain an empty state or feature | [Kitbitz](https://kitbitz.art/), [3dicons](https://3dicons.co/) | A coherent kit, exact item rights, useful meaning and delivery cost |
 
@@ -66,7 +65,6 @@ All rows below observed **2026-10-05** (item 19 MCP/proxy rechecked **2026-11-06
 | 20b | [UI SDK (`vercel-labs/ui`)](https://github.com/vercel-labs/ui/tree/aba5a0ef85cc) | Headless cross-framework UI behaviors and primitives (`Apache-2.0`, observed 2026-12-02 at `0.1.0-beta.23`, `aba5a0ef85cc`) for React, Vue, Svelte, Solid, Angular, and Web Components, plus `@ui-sdk/core/testing` (`checkPattern`) and `@ui-sdk/*/agent` / WebMCP bridge; verify beta stability and `foundation/*` exports (`createSpans`, `createInlineEdit`, `createTreeReorder`, `createVirtualizer`) before adoption. |
 | 21 | [Aceternity UI](https://ui.aceternity.com/) | Selective animated blocks; separates free components from paid team/lifetime blocks; check license and bundle cost. |
 | 22 | [Magic UI](https://magicui.design/) | Bounded effects and marketing blocks; free `MIT` core and commercial Pro (`magicui.design/license`) are separate. |
-| 23 | [Motion Primitives](https://github.com/ibelick/motion-primitives/blob/main/README.md) | Layout continuity details (`MIT` in repo `LICENCE.md`); README labels it beta; inspect source and dependencies. |
 | 24 | [Uiverse](https://uiverse.io/) | Isolated CSS/HTML elements (`MIT` in Galaxy repo; site Terms text empty in check); supply native semantics and state yourself. |
 | 25 | [SmoothUI](https://smoothui.dev/) | Animated React/shadcn blocks (`MIT`); accessibility matrix is vendor-reported; verify keyboard/focus locally. |
 | 26 | [Shadcnblocks](https://www.shadcnblocks.com/) | Compatible shells and sections; bespoke commercial license/terms govern free and paid blocks; check before copying. |
@@ -81,7 +79,7 @@ All rows below observed **2026-10-05**.
 | 28 | [MicroKit](https://microkit.co/) | Small React/CSS control interactions (`MIT` first-party repo); adapted third-party examples carry separate acknowledgements. |
 | 29 | [Liquid Glass by Sam Asante](https://github.com/samasante/liquid-glass) | Headless React optical lens (`MIT`); SVG/WebGL refraction differs across browsers (`BROWSERS.md`); verify image rights and GPU cost. |
 | 30 | [Anime.js](https://animejs.com/) | DOM/SVG timelines ([GitHub](https://github.com/juliangarnier/anime)); match versioned API and existing motion owners; verify bundle cost locally. |
-| 31 | [Three.js](https://threejs.org/manual/pages/installation.html) | Genuine 3D/spatial scenes (`MIT`); own responsive canvas sizing and explicit GPU texture/geometry disposal (see also [mesh3d.gallery](https://mesh3d.gallery/about) for Three.js showcase discovery and [ThreeUI](https://threeui.com/) `MengTo/threeui` `68802d542807` for MIT/Pro Three.js component bundles; verify item-level terms). |
+| 31 | [Three.js](https://threejs.org/manual/pages/installation.html) | Genuine 3D/spatial scenes (`MIT`); own responsive canvas sizing and explicit GPU texture/geometry disposal (see also [mesh3d.gallery](https://mesh3d.gallery/about) for Three.js showcase discovery and [ThreeUI](https://threeui.com/) for MIT/Pro Three.js component bundles; verify item-level terms). |
 | 32 | [Shadertoy](https://www.shadertoy.com/view/MsdBzX) | Procedural shader ideas; terms page was unreachable (`terms`), and authors set per-shader licenses (often noncommercial); check rights first. |
 | 33 | [The Book of Shaders](https://thebookofshaders.com/00/) | Fragment shader fundamentals; freely readable text states all rights reserved; treat as learning material only. |
 | 34 | [Three.js Journey](https://threejs-journey.com/) | Optional paid 3D/WebGPU course; only select intro lessons are free, and course content rights are separate. |
@@ -117,10 +115,6 @@ replacements for project design owners.
 
 | Reference | Use when | Material limit |
 | --- | --- | --- |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/28b3b8dee8c976df4fa3e94aed4e092ad43fcb03) | Palette, typography or stack advice needs searchable data and persisted recommendations | MIT source; font and asset rights remain separate. Search can return no match. Stack retrieval is separate from design-system generation; check applicability to the installed stack before adopting advice |
-| [Impeccable](https://github.com/pbakaus/impeccable/tree/2fc5e1459e) | A confirmed design-review need calls for a 62-rule Rust static/browser detector (`--sarif`, `--report-unused-ignores`) or live browser variants | Apache-2.0 source (v4.11.1, Nov 26, 2026 UTC). Downloads a self-contained engine binary and installs edit hooks on some paths; live mode's copy-edit Apply can invoke local `codex`/`claude` with sandbox and approval bypass unless `IMPECCABLE_LIVE_COPY_AGENT=chat` or `off` is set. Inspect telemetry (`DO_NOT_TRACK=1`) and hooks before authorized use |
-| [Hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3) | A new landing-page workflow wants Floor/Reflex/Finish browser linting (`sloplint.mjs`), dealt theme materials, or Wikimedia Commons photo attribution | MIT source (v2.0.0, Nov 11, 2026). Browser checks need Puppeteer/Chrome; Wikimedia photo entries carry per-image CC0/CC-BY licenses rather than stock-site terms. Opinionated house rules (eyebrow/word caps) may conflict with an app's existing `DESIGN.md` |
-| [Meng To Skills](https://github.com/MengTo/Skills/tree/6f5ed48224e2) | Reference-study workflows (SwiftUI/WKWebView Three.js bridge, GPU/idle budgets, monotone narration retiming, optical glass checks, visual target scorecards) | MIT source (277 skills, Dec 8, 2026; `third-party` assets such as GSAP, Geist fonts, and cloud frames carry separate licenses); broad showcase catalog with uneven verification depth across individual folders; inspect rights and scripts before adapting |
 
 ## Agentic UI and motion registries
 
@@ -153,15 +147,12 @@ would shrink or disappear. For motion, watch the full sequence and check that th
 reduced-motion view communicates the same point. Give informative imagery an equivalent in
 accessible text. Keep purely decorative images out of the screen reader flow.
 
-Observed November 23, 2026. Benji Taylor's [Stageshow 1.1.1 source](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
-is an optional React kit with scripted cursor scenes and capture checks. Use the project's
-existing components and tooling when they fit. The kit is MIT and its
-[asset notices](https://github.com/benjitaylor/skills/blob/299140fafd08df55a9c234e610c3f64af3f45531/stageshow/NOTICE.md)
-limit reuse of third-party marks and icons. No code or assets were imported or run. Recheck
-stack fit, asset rights, and capture requirements before adoption. Independent references cover
-[product framing](https://design.morningstar.com/systems/marketing/product-illustration),
-[image alternatives](https://www.w3.org/WAI/tutorials/images/), and
-[actual app use in App Store submissions](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots/).
+Observed November 23, 2026. Use the project's existing components and tooling when they fit. No
+code or assets were imported or run. Recheck stack fit, asset rights, and capture requirements
+before adoption. Independent references cover [product
+framing](https://design.morningstar.com/systems/marketing/product-illustration), [image
+alternatives](https://www.w3.org/WAI/tutorials/images/), and [actual app use in App Store
+submissions](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots/).
 
 ## 21st.dev Magic proxy and request boundary
 

@@ -106,17 +106,6 @@ Original synthesis observed November 25, 2026. No upstream code or prose copied:
   headless `blender -b --factory-startup -P` costume workflow and clearance checks.
 - Blender official CLI documentation (headless `-b`, `--factory-startup`, left-to-right option
   evaluation).
-- Julien Thibeaut's MIT-licensed `ibelick/skills` (`aa3806d98178`, observed 2026-12-06,
-  `photographing-software`), corroborated by Khronos PBR Neutral tone-mapping docs: emissive
-  display shading with Fresnel reflection, neutral/linear-to-knee tone mapping over filmic
-  S-curves for UI legibility, low bloom on light UIs, and keystone-free tilted-lid camera pitch.
-- `EL4CTEO/blender-skills` at `6a3a46fe136f` (`v1.4.3`, MIT, observed 2026-12-09):
-  `blender-core/references/api-changes-5x.md`, `blender-core/scripts/env_report.py`,
-  `blender-asset-qa/scripts/qa_check.py`, `review_shots.py`, `blender-export-pipelines/scripts/export_asset.py`,
-  `blender-pbr-materials`, `blender-lighting-lookdev`, `blender-rendering`, and `blender-game-optimization`.
-  Informed original Blender 5.x AST lint rules, material/skin-weight/UV gate rows, `media_type`
-  4.x/5.x guard, `random`/`material` sheet views, hidden-object reveal and `--set` export overrides,
-  PBR/look-dev reference guidance, and target naming/budget tables.
 - `EL4CTEO/rust-blender-mcp` at `a54655ba1d94` (`v0.5.5`, Apache-2.0, observed 2026-12-09,
   reference only, zero code copied): local socket token handshake, `--read-only` / `--exec` policy
   tiers, and native extension install authorization notes.

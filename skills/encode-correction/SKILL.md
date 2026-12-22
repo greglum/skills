@@ -126,5 +126,5 @@ change or disposition, bad/good proof, existing violations, and remaining judgme
 State the reviewed revision, exact check commands with exit codes (distinguishing PASS,
 FAIL, UNAVAILABLE, and NOT RUN), completed run count, and delivery state.
 
-Read [pstack /correct adaptation](references/provenance.md) only when checking upstream
+Read [provenance notes](references/provenance.md) only when checking upstream
 provenance or local departures.

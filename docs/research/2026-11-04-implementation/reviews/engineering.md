@@ -14,8 +14,6 @@ The scorer adds one concrete task/harness profile without changing the default p
 
 The metadata gate reuses the inspector's existing recognized fields and enforces the authoring guide's model/effort preservation rule. Compatible optional metadata remains accepted. Its test covers both refusal and valid metadata. Conditional maintainer-suite discovery adds the private snapshot-preservation tests and leaves public archives using the same portable verification entrypoint.
 
-Native verification reuse stays within the existing record, preserves fixture and process ownership, and does not authorize generator commits or dependency installation. The integration boundary ledger distinguishes declaration, supplied capture and runtime proof. Structural-query guidance retains the known seed and checks safe lookalikes instead of adopting broad sanitizer names or template confidence. Trail of Bits' pinned root license header is CC BY-SA4.0; the change is original procedural guidance, with no copied template/code. Other changes preserve explicit action scope, partial evidence and current invocation/naming contracts.
-
 The scanner-only security route remains bounded to supplied reports/affected source and does not claim whole-system coverage. The Decision Budget change correctly leaves routine implementation choices to repository rules while preserving material product/contract/authority decisions. No test deletion, provider change, service setup, new backend, launcher or scheduler was found.
 
 ## Independent checks

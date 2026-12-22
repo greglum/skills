@@ -26,11 +26,6 @@ diagram record leaves browser checks separate. Those remain with their owners an
 expand this round. Scratch state outside the repository records the base, exact initial dirty
 paths and hashes, source statuses and dispositions.
 
-Unrelated pending work: diagram machinery, Archify and Portlock reports, curation/workflow
-navigation, and research-workflow changes. Preserve all of it. This round changes only the
-film genre/provenance references, this report, its author registry, and additive links in
-README and the research indices. No commit, push, merge, install or publication authority.
-
 ## Source ledger
 
 Every row is a supplied seed. Dates are commit dates, not the date a video was produced.
@@ -173,7 +168,6 @@ No claim of exhaustive recursive review or runtime safety is made.
 Recheck claimed speed, cost and quality only with a matched task, measured full production
 cost and rendered outputs. Recheck functional gaps when a concrete production brief identifies
 which capability to own. Publication remains local and uncommitted.
-
 
 ## Delivery review
 

@@ -122,5 +122,3 @@ Format findings using [the output template](references/output-and-sources.md#out
 ## Completion
 
 Report mode finishes when every changed and in-scope untracked file is checked, confirmed findings (with immediate `T2` disclosure if any) and coverage limits are reported, and no files were modified. `--fix` mode finishes when confirmed in-scope fixes are applied (or halted and reverted on failure), required repository gates pass with command and exit-code receipts, and any unverified limits are stated.
-
-See [source note](references/output-and-sources.md#source-note) for provenance.

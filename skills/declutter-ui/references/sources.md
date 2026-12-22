@@ -38,8 +38,6 @@ target project's design owner and its platform guidelines remain the authority.
 
 ## Similar agent skills reviewed
 
-- `pbakaus/impeccable` distill and critique commands (observed December 2026): a taxonomy of
-  complexity sources and severity-ranked critique re-run after fixes. Ideas only.
 - Vercel web interface guidelines and `web-design-guidelines` skill: file and line findings;
   deep-linkable tabs and filters; designed empty, sparse, dense, and error states. Ideas only.
 - Anthropic `frontend-design` skill: aesthetic direction; kept as a separate concern.

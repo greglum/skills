@@ -45,16 +45,11 @@ repository observations, not measured outcomes. No repository is adopted as a ne
 | Source and maintainer | Observed role and limit | Disposition |
 | --- | --- | --- |
 | [Remotion engine](https://github.com/remotion-dev/remotion), Remotion | React source supports creation and automation; separate license terms apply | Retain existing renderer routing |
-| [Remotion skills](https://github.com/remotion-dev/skills), Remotion | README routes creation, markup, preview, rendering and editability | Retain `motion-film` and its Remotion reference |
 | [HyperFrames](https://github.com/heygen-com/hyperframes), HeyGen | Documents plan, seekable HTML, preview and render pipeline | Retain film pipeline; no installer run |
 | [Student Kit](https://github.com/nateherkai/hyperframes-student-kit), Nate Herk | Redirects to Herk Edit Kit; overview lists transcript cuts, retiming and review; optional external services need credits | Retain film timeline/narration contracts; no bodies/scripts audited |
 | [Motion](https://github.com/motiondivision/motion), Motion division | Web/UI animation library and live editor | Retain `animate`/`ui-motion`; not an export engine adoption |
 | [Lottie Web](https://github.com/airbnb/lottie-web), Airbnb | Exported-animation playback; asset complexity still matters | Retain existing-runtime choice |
 | [GSAP](https://github.com/greensock/GSAP), GreenSock | Animation library with timelines and optional plugins | Retain existing-runtime choice |
-| [Motion Design Skill](https://github.com/LottieFiles/motion-design-skill), LottieFiles | README identifies timing/choreography for UI | Retain relevant craft rules, not wholesale film policy |
-| [Motion Graphics](https://github.com/Barty-Bart/motion-graphics), Barty-Bart | README includes transcript-timed graphics and several distinct film styles | Retain cue/narration and genre owners |
-| [Claude Motion Design](https://github.com/howseen-ai/claude-motion-design), howseen-ai | Explicit-time HTML capture and encoding pipeline | Retain deterministic-time/render checks |
-| [Motion Graphics Skills](https://github.com/Mort1d/motion-graphics-skills), Mort1d | Production skill with planning, footage, soundtrack and render output | Reject its description as a skills index |
 
 ## Claim checks and independent evidence
 

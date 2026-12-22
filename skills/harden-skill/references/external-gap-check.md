@@ -14,7 +14,7 @@ Queries leave the machine. Send **only public, generic terms** (generic workflow
 
 Cap external research per skill at **at most 5 peer skills and 10 primary-file fetches** (and in `portfolio` mode, group skills by shared domain category with at most 1 search round per category, skipping thin referral wrappers that delegate to a canonical `SKILL.md` body).
 
-1. **Exact-name and category lookup:** Search public Agent Skills directories (`skills.sh`, `skills.rest`, GitHub `SKILL.md` repositories) and recent primary engineering write-ups for:
+1. **Exact-name and category lookup:** Search public Agent Skills directories and recent primary engineering write-ups for:
    - exact-name peers, including git history or deletion/simplification commits where authors documented why a heavyweight workflow failed in practice;
    - the top 3 to 5 same-category peers by adoption, maintenance, or architectural rigor.
 2. **Primary-source verification:** Read the actual peer `SKILL.md`, script, or protocol files directly before citing any pattern. Never rely solely on search snippets or registry summaries.

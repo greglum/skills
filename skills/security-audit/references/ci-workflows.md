@@ -52,9 +52,3 @@ Report HIGH findings only after reading the complete workflow YAML, checking `if
 permissions blocks, and existing mitigations, and supplying all five elements: entry point,
 payload, execution mechanism, concrete impact, and a concise PoC sketch. Mark partially traced
 paths as needing validation rather than asserting exploitation.
-
-## Provenance
-
-Adapted from [`getsentry/skills` `gha-security-review`](https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/gha-security-review/SKILL.md),
-Apache-2.0, pinned commit `a582c51ee29d0f35e6ac321340796f77d43da733` (2026-11-14, observed
-November 25, 2026). Original synthesis only; no upstream text copied.
