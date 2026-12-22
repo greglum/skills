@@ -52,9 +52,10 @@ script is locked after the claim check.
 1. **Caption rules and grouping.**
    - Keep captions faithful to speech; include meaningful non-speech sound and identify
      speakers when unclear from picture, omitting incidental noise.
-   - Group words 3 to 5 at a time for conversational narration, breaking at a sentence end or
-     ~150 ms pause; hold each group at least 0.7 s at <= 17 characters/s, avoiding 1 to 3
-     frame gaps and trailing-silence words.
+   - Group words 3 to 5 at a time for conversational narration, splitting balanced one- or two-line
+     phrases of near-equal width before resizing text, breaking at a sentence end or ~150 ms
+     pause; hold each group at least 0.7 s at <= 17 characters/s, avoiding 1 to 3 frame gaps and
+     trailing-silence words.
    - With multiple synthetic voices, confirm every line carries one valid speaker before
      generating takes.
 
@@ -81,7 +82,10 @@ script is locked after the claim check.
 3. **Loudness, mix, sound effects, and music.**
    - Follow the owner's loudness, mastering, and disclosure rules (or record the destination's
      target; web/streaming commonly normalize near -14 to -16 LUFS integrated, <= -1 dBTP).
-   - Measure the final mix (two-pass EBU R128), then re-measure the encoded deliverable with
+   - Mix picture-locked voice, music, and `sound-design` `kit.lock.json` cues deterministically
+     with `scripts/mix_timeline_audio.py` (peak-aligned at `at_ms - peak_ms`, voice-activity
+     ducking `-9` to `-12` dB, and two-pass EBU R128 `loudnorm` with post-normalization `ebur128`
+     acceptance checks), then re-measure the encoded deliverable with
      `scripts/check_motion.py --check-audio-peak --fail-on-silent` (plus optional `--min-lufs`,
      `--max-lufs`, `--max-lra`, and `--check-silence` outside declared `--allow-hold` windows)
      because lossy encoders (AAC) can raise true peak by several dB; leave headroom or re-limit.
@@ -108,9 +112,10 @@ script is locked after the claim check.
      changes word timings. Distinguish generated, reused, transcribed, and listened-to takes
      in the report.
 
-A placeholder or silent fallback can support local picture work, not complete a narrated
-film or establish listening quality. Keep the source and successful captures, and name
-missing audio work when provider access or an approved voice is unavailable.
+A placeholder or silent fallback (including offline system speech marked explicitly as
+scratch timing) can support local picture work, not complete a narrated film or establish
+listening quality. Keep the source and successful captures, and name missing audio work when
+provider access or an approved voice is unavailable.
 
 ## Alignment evidence
 

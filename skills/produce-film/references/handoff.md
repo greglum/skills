@@ -20,7 +20,7 @@ Each invoked stage returns:
   `KHR_mesh_quantization` on local film renderer inputs because lightweight scene loaders reject
   them) / `.blend`, `.svg`, `.wav` stems with `kit.lock.json`, deterministic `.cube` LUTs, or
   rendered PNG overlays and preview stills
-- `check_receipts`: `lint_bpy.py`, `lint_svg.py`, `audit_audio.py`, optional glTF validation,
+- `check_receipts`: `lint_bpy.py`, `lint_svg.py`, `synth_foley.py` / `audit_audio.py`, optional glTF validation,
   pre-render `schema: 1` scene contract JSON (for 3D, GLB, tactile, and cutaway scenes:
   `dump_scene_contract.py` or renderer extractor with `hero`/`title` roles and explicit
   `safe_zones`/`limits` -> `check_scene_contract.py` between camera/blocking and final encode), or
@@ -36,8 +36,9 @@ Each invoked stage returns:
 `motion-film` returns:
 - `master_path`: encoded master video path plus container/codec/fps/dimensions/duration
 - `source_revision`: repo commit or snapshot ID and editable project path
-- `check_receipts`: `check_scene_contract.py`, `probe_export.py`, `check_motion.py`,
-  `contact_sheet.py`, and blind critique verdicts (`passed`, `failed`, `unavailable`, `not run`)
+- `check_receipts`: `check_layout.mjs` (when `code-film` is used), `mix_timeline_audio.py`,
+  `check_scene_contract.py`, `probe_export.py`, `check_motion.py`, `contact_sheet.py`, and blind
+  critique verdicts (`passed`, `failed`, `unavailable`, `not run`)
 - `opening_payoff`: settled title, one-sentence thesis, and opening visual payoff
 - `cleared_assets`: asset IDs and stills cleared for covers or cutdowns
 - `unresolved`: unrun listening, playback, or platform checks

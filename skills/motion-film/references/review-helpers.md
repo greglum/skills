@@ -134,6 +134,35 @@ python3 -B -I <motion-film>/scripts/retime_words.py \
   and fails (exit `1`) when matched word coverage falls below `--min-coverage` (`0.6`) or any
   unmatched stretch exceeds `--max-unmatched-sec` (`2.0`).
 
+## Mix timeline audio and master loudness
+
+```sh
+python3 -B -I <motion-film>/scripts/mix_timeline_audio.py timeline.json --out mix.wav \
+  --target-lufs -16 --true-peak -1.5 --lra 11 --duck-db -10
+```
+
+- [`mix_timeline_audio.py`](../scripts/mix_timeline_audio.py) verifies input stems and `kit.lock.json`
+  SHA-256 digests safely, aligns Foley cues by measured `peak_ms`, applies speech-activity ducking
+  (`-9` to `-12` dB) on music, runs two-pass FFmpeg `loudnorm`, remeasures the staged master with
+  `ebur128`, and preserves existing files unless `--force` succeeds after acceptance.
+
+```json
+{
+  "schema": 1,
+  "duration_ms": 4000,
+  "voice": "voice.wav",
+  "music": { "path": "music.wav", "offset_ms": 0, "gain_db": -6.0 },
+  "kit": "kit/kit.lock.json",
+  "events": [
+    { "cue": "ui_tap", "at_ms": 1250, "gain_db": -3.0 }
+  ]
+}
+```
+
+- `duration_ms` must be in `[400, 1800000]` (matching the EBU R128 minimum 400 ms gating block).
+  `voice` and `music` accept a relative path string or `{ "path", "offset_ms", "gain_db" }`.
+  `events[]` aligns each cue's measured `peak_ms` from `kit.lock.json` onto `at_ms`.
+
 ## Check motion dynamism and seamless loop QA
 
 ```sh

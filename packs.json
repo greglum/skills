@@ -126,6 +126,7 @@
       "bounded-generative-ui",
       "break-ui",
       "client-parity",
+      "code-film",
       "collect-reference",
       "creative-direction",
       "declutter-ui",
@@ -152,6 +153,7 @@
     ],
     "film-and-content": [
       "blender-scene",
+      "code-film",
       "collect-reference",
       "content-marketing",
       "creative-direction",
@@ -233,6 +235,10 @@
       "iac-teardown",
       "security-audit",
       "docs-sync"
+    ],
+    "code-film": [
+      "motion-film",
+      "text-overlay"
     ],
     "content-marketing": [
       "thumbnail-production",
@@ -341,6 +347,7 @@
     ],
     "produce-film": [
       "creative-direction",
+      "code-film",
       "blender-scene",
       "svg-illustration",
       "music-production",

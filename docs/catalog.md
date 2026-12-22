@@ -24,6 +24,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`break-ui`](../skills/break-ui/SKILL.md) | Stress-test UI components with schema-backed worst-case data behind a dev-only toggle. | Automatic |
 | [`client-parity`](../skills/client-parity/SKILL.md) | Audit and align dual client surfaces on search ranking, feature gates, shortcuts, async races, and refresh state. | Automatic |
 | [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit cloud alerts, reconcile live spend and free-tier cliffs against IaC, and check cost parity. | Automatic |
+| [`code-film`](../skills/code-film/SKILL.md) | Build, seek-verify, and render deterministic HTML/Canvas/WebGL code-driven explainers to BT.709 MP4 and 3-act WebP. | Automatic |
 | [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | Automatic |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`collect-reference`](../skills/collect-reference/SKILL.md) | Deconstruct one inspiration link, clip, or still into a rights-checked reference card with jobs, adopt and avoid notes, and labeled moments. | By name |

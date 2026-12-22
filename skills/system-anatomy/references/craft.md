@@ -19,6 +19,12 @@ labels to explain direction, ownership, concurrency and delayed completion. A pi
 transport; a shared axle can imply coupling. Reject the metaphor if these implications conflict
 with source. Unknown or absent evidence must remain visually distinct from success.
 
+Write a brief **causal-mapping and metaphor-failure check** beside each figure: what real entity
+each moving part stands for, what input triggers the visible consequence, and where the physical
+analogy breaks down so readers never confuse visual staging with actual system coupling. Anchor
+architectural cutaways with readable scale cues (floor tile seams, door jambs, fixtures, or
+instrumentation sightline cones) that establish proportion without obscuring the mechanism.
+
 For a broad application, begin with an overview and a focused inspection panel. Do not put
 every file or class into one mechanical scene. Reuse an existing architecture ledger and
 link to technical detail; preserve the actual system and entity names across both views.

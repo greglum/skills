@@ -148,6 +148,7 @@
         "./skills/bounded-generative-ui",
         "./skills/break-ui",
         "./skills/client-parity",
+        "./skills/code-film",
         "./skills/collect-reference",
         "./skills/creative-direction",
         "./skills/declutter-ui",
@@ -180,6 +181,7 @@
       "strict": false,
       "skills": [
         "./skills/blender-scene",
+        "./skills/code-film",
         "./skills/collect-reference",
         "./skills/content-marketing",
         "./skills/creative-direction",

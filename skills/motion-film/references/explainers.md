@@ -14,6 +14,15 @@ still come from the owner and the main procedure.
   extra element competes with the idea.
 - Show a concrete instance before the general rule. Use a metaphor only when it maps the
   mechanism more accurately than the real thing; otherwise show the real thing.
+- **Opening hooks (sourced only):** pick one structure that exposes the tension immediately
+  without inventing numbers:
+  1. **Price or metric paradox:** juxtapose the visible headline figure with its true unit cost.
+  2. **Divergence gap:** start two curves at one shared baseline before showing where they split.
+  3. **Myth redaction:** state the common assumption, strike the false premise, and reveal the
+     actual cause.
+  4. **Scale shock:** anchor a familiar unit beside the full magnitude on one continuous scale.
+  5. **Chokepoint or fourth-wall cut:** zoom into the single bottleneck or tear away a flat slide
+     into the physical mechanism.
 - Reorder the source material into a teaching sequence. Following the article's paragraph
   order is the common failure.
 
@@ -45,7 +54,11 @@ Follow `SKILL.md` (`## 2. Ground the story`, `## 3. Write the scene contract`),
 `references/narration.md`, and `references/timing.md` for sourced numbers, single terminology,
 single focal action, narration anchoring, and reading holds; add only these explainer rules:
 
-- Keep on-screen labels to at most two lines at once.
+- Keep on-screen labels to at most two lines at once, following a strict type budget: at most
+  one primary phrase or number plus one short guide per beat, removing decorative `01 / MODULE`
+  eyebrow pills unless depicting a real terminal or instrument HUD.
+- Run a **two-second text-hidden comprehension check** on key beats: hide all text for 2 s and
+  confirm lighting, scale, and physical motion still show the tension before keeping the shot.
 - Transform persistent objects into their next role across scenes (for example, dot to node or
   label to axis) rather than replacing them, and track each transform in the storyboard.
 - Reframe between ideas, not during reading. Settle without bounce unless the owner's motion
@@ -57,5 +70,7 @@ single focal action, narration anchoring, and reading holds; add only these expl
 
 For a new film with no settled look, anchor to the owner's brand, product, and real screens
 before drawing. Compare a few directions as real stills of the same key scene, side by side,
-and record the choice and why in the film's existing brief or decision record. Pick and
-continue unless the user asked to choose; an established look needs no exploration pass.
+and record the choice and why in the film's existing brief or decision record. When building a
+short animated preview card for a multi-act explainer, sample three distinct beats (opening
+setup, core mechanism, and payoff) rather than looping only the title card. Pick and continue
+unless the user asked to choose; an established look needs no exploration pass.

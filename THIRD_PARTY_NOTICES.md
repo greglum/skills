@@ -122,6 +122,17 @@ tools audited or benchmarked separately (`vork 0.6.3` / `0.9.1`, `@gltf-transfor
 bundled; zero code was copied from GPL-3.0 Angelo (static read-only inspection of Angelo's
 `managed_policy.py` documented macOS update-policy behavior only).
 
+## skills/code-film, skills/motion-film, skills/sound-design, and companion refinements (2026-12-12)
+
+Original clean-room Node modules (`skills/code-film/assets/stage/` and `skills/code-film/scripts/`),
+Python standard-library scripts (`skills/sound-design/scripts/synth_foley.py` and
+`skills/motion-film/scripts/mix_timeline_audio.py`), and workflow references across
+`skills/code-film`, `skills/motion-film`, `skills/sound-design`, `skills/creative-direction`,
+`skills/interactive-3d`, `skills/text-overlay`, `skills/system-anatomy`, and `skills/produce-film`,
+informed by [`kaomei/explainer-video`](https://github.com/kaomei/explainer-video) (revision
+`dde4483be8b1276cc06ebeeaae5a454604dfe6f8`, MIT License, observed 2026-12-12). Zero upstream prose,
+code, fonts, or media assets from that repository are bundled.
+
 ## License: humanizer
 
 ```text

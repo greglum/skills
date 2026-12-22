@@ -44,7 +44,14 @@ values, not adjectives. Mark each value `measured` (read from a reference), `est
 | Eases | Named curves for enter, exit, and emphasis, with control points or durations |
 | Transitions | The two or three allowed types (cut, mask, shared object, fade) and one that is banned |
 | Pacing beats | Rhythm of the main sequence: setup, change, payoff, with approximate seconds for each |
+| Physical cause | Concrete object, force, or state change that triggers motion (avoid unmotivated UI slides) |
+| Visible consequence | Observable change in scale, mass, containment, or light that proves the point on screen |
+| Material response | How matte paper, stone, metal, or glass surfaces catch shadows and specular highlights during motion |
+| Lighting progression | Intentional shifts in sun angle, key intensity, or cyclorama exposure within one coherent lighting world |
+| Type budget | Strict cap per beat (one primary phrase or number plus one short guide; ban decorative eyebrow clutter) |
 | Never | One motion the brand must not use, such as bounce on data or full-screen whip pans |
+
+For explainer and product films, verify the motion grammar with a two-second text-hidden comprehension check: hide all labels for 2 seconds and confirm lighting, scale, and physical cause still communicate the scene's central tension.
 
 ## Diagram grammar
 

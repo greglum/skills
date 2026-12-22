@@ -1,20 +1,16 @@
 ---
 name: produce-film
 description: >-
-  Coordinate end-to-end film production across optional direction (creative-direction),
-  3D/SVG/SFX/music assets (blender-scene, svg-illustration, sound-design, music-production),
-  build/grade/overlays (motion-film, video-color-grade, text-overlay), cutdowns
-  (repurpose-long-video), and covers (thumbnail-production). Explicit only (/produce-film or
-  $produce-film). Never auto-invokes distribution-draft. Arguments: scope (full, assets-and-film,
-  film-only, repurpose, plan-only) and max-workers=N. Not for standalone edits (motion-film,
-  thumbnail-production).
+  Coordinate end-to-end film production across direction, custom 3D/SVG/SFX/music assets,
+  code-film or motion-film builds, grades, overlays, cutdowns, and covers. Explicit only
+  (/produce-film or $produce-film). Never auto-invokes distribution-draft. Arguments: scope
+  (full, assets-and-film, film-only, repurpose, plan-only), max-workers=N.
 disable-model-invocation: true
 compatibility: >-
-  Requires motion-film; optional stages use creative-direction, blender-scene, svg-illustration,
-  sound-design, music-production, video-color-grade, text-overlay, repurpose-long-video, or
-  thumbnail-production when installed. Installing this bundle alone leaves missing optional stages
-  unavailable or blocked without auto-installing companions. Never commits, publishes, or
-  authorizes paid takes.
+  Requires motion-film. Optional stages use creative-direction, blender-scene, svg-illustration,
+  sound-design, music-production, code-film, video-color-grade, text-overlay,
+  repurpose-long-video, and thumbnail-production when installed. Uninstalled companions stay
+  unavailable or blocked; never installs, commits, publishes, or authorizes paid takes.
 ---
 
 # Produce film
@@ -100,8 +96,8 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      `#5-run-static-lint-and-zoomed-inspection`) with `viewBox`, palette, `id` prefix, and
      deterministic clock contract.
    - **Custom SFX and UI/motion audio kits:** when the film needs standalone synthesized or
-     cleared foley/cue stems (`kit.lock.json` onset/peak metadata), invoke `sound-design` before
-     mixing in Phase 3.
+     cleared foley/cue stems (`kit.lock.json` SHA-256 and `onset_ms`/`peak_ms`/`end_ms` metadata),
+     invoke `sound-design` (`synth_foley.py` and `audit_audio.py`) before mixing in Phase 3.
    - **Background music beds and stems:** search the portable music library first (or generate,
      audit, and register a cleared bed) via `music-production`, passing an exported clip and
      license provenance receipt into Phase 3.
@@ -113,6 +109,13 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
    - When deterministic 33x33 `.cube` LUT grading (`video-color-grade`) or HTML/CSS
      lower-third/badge PNGs (`text-overlay`) are requested, prepare or validate those optional
      artifacts and pass them alongside cleared assets.
+   - **Code-authored explainer scenes (optional `code-film`):** when the brief calls for a
+     pure-code Canvas, DOM, or Three.js explainer rendered in `16:9` and `9:16`, run `code-film`
+     (requiring its `check_layout.mjs` dual-aspect layout, safe-zone, and seek-determinism
+     receipt and `render_code_film.mjs` output) before final audio mixing and `motion-film` QA.
+   - **Audio mixing & timeline mastering (`motion-film`):** run `mix_timeline_audio.py` to place
+     verified `kit.lock.json` cues on `peak_ms`, apply `-9` to `-12` dB voice ducking, and execute
+     two-pass EBU R128 mastering before muxing and running `check_motion.py` / `probe_export.py`.
    - Invoke `motion-film` (`#1-resolve-the-brief-and-owner` through
      `#6-finish-the-requested-delivery`, including `#2-ground-the-story`,
      `#3-write-the-scene-contract`, `#4-build-seekable-motion`, and
@@ -155,7 +158,8 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      voice approvals, and any playback/listening checks only a person can confirm.
    - Report the stage table (using the Run state statuses), artifact paths (brief, clock,
      assets, master video, cutdowns, covers, captions), asset licenses, and exact validator
-     receipts (`lint_bpy.py`, `lint_svg.py`, `check_scene_contract.py`, `check_motion.py`,
+     receipts (`lint_bpy.py`, `lint_svg.py`, `synth_foley.py`, `audit_audio.py`,
+     `check_layout.mjs`, `mix_timeline_audio.py`, `check_scene_contract.py`, `check_motion.py`,
      `probe_export.py`) labeled `passed`, `failed`, `blocked`, `unavailable`, `not run`, or
      `skipped`.
    - When social post copy is requested, do not invoke `distribution-draft` automatically;

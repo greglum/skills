@@ -6,10 +6,9 @@ description: >-
   background music or music library lookup (music-production), video encoding or narration pacing
   (motion-film), UI motion (animate, ui-motion), or 3D scenes (interactive-3d).
 compatibility: >-
-  scripts/audit_audio.py uses Python 3.10+ stdlib for WAV analysis and requires ffmpeg/ffprobe for
-  compressed formats, EBU R128 LUFS/LRA, silence intervals, and waveform/spectrogram sheets.
-  Optional Leonxlnx/earshot CLI synthesis requires user install approval from GitHub; never run
-  pip install earshot from PyPI.
+  Python 3.10+ stdlib runs synth_foley.py and WAV audits; ffmpeg/ffprobe are needed for
+  compressed files, EBU R128 loudness, silence spans, and spectrogram sheets. Optional
+  Leonxlnx/earshot CLI synthesis requires GitHub install approval (never bare pip install earshot).
 ---
 
 # Sound Design
@@ -34,10 +33,16 @@ Done when the cue table lists role, host target, duration budget, and mute/acces
 
 ## 2. Select a cleared synthesis or stem source
 
-- **Procedural synthesis (default when zero-dep):** synthesize UI earcons, subtle tonal chimes,
-  filtered noise sweeps, and gentle ambient beds using stdlib `wave`/`math`/`struct` offline WAV
-  rendering or runtime `WebAudio` graphs. Apply 3 to 10 ms fade-in and fade-out ramps on every
-  cue so waveforms start and end cleanly at zero crossing.
+- **Procedural synthesis (default when zero-dep):** synthesize deterministic 48 kHz mono PCM16
+  kits (`tap`, `click`, `confirm`, `whoosh`, `impact`, `room_tone`) plus `kit.lock.json` using the
+  bundled stdlib generator, or author custom WebAudio graphs:
+
+  ```sh
+  python3 -B -I <skill-dir>/scripts/synth_foley.py kit.json --out build/sfx-kit --seed 42
+  ```
+
+  Apply 3 to 10 ms fade-in and fade-out ramps on every cue so waveforms start and end cleanly at
+  zero crossing.
 - **Cleared stem libraries:** use Freesound CC0, Mixkit, or documented commercial/GDC packs when
   acoustic realism (foley, room tone, footsteps) is needed. Never ship unlicensed captures,
   share-alike/non-commercial derivatives in proprietary builds, or unattributed CC-BY assets. Record
@@ -83,6 +88,7 @@ python3 scripts/audit_audio.py path/to/mix.mp3 --max-true-peak -1.0 --min-lufs -
   (`<= -1.0 dBTP`), and expected `cues` onset/peak/end offsets in JSON output.
 - If a check returns `UNAVAILABLE` (exit `2`, for example when `ffmpeg` is missing for compressed
   input, LUFS/LRA, or `--sheet`), report the gap honestly rather than assuming pass.
-- Hand picture-locked stems to `motion-film` when integrating into a narrated timeline or launch
-  video; route background music search, generation, and seamless loops to `music-production`;
-  coordinate interactive WebAudio triggers with `animate` or `interactive-3d`.
+- Hand picture-locked stems and `kit.lock.json` to `motion-film` (`mix_timeline_audio.py`) when
+  integrating into a narrated timeline or launch video; route background music search, generation,
+  and seamless loops to `music-production`; coordinate interactive WebAudio triggers with `animate`
+  or `interactive-3d`.
