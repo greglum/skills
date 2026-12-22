@@ -4,6 +4,8 @@ Portable [Agent Skills](https://agentskills.io/) for software engineering, code 
 
 Each skill is a `SKILL.md` plus on-demand references and zero-dependency checks. This repository stays lean: it holds the portable skills, scripts, and tests. Longer walkthroughs, mechanics, examples, and deeper reasoning live on the companion site.
 
+Coding agents now include many general-purpose skills of their own. This catalog is shifting toward the specific workflows I still use. If your agent already does a job well, use its built-in version. Many ideas here came from other people's work, credited in [Inspiration](docs/sources-and-credits.md#inspiration).
+
 ## Repo and website
 
 | Where | What you get |
