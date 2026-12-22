@@ -76,4 +76,4 @@ Both scripts emit JSON (`{ schema: 1, status, artifacts, metrics, findings }`) o
 - [archetypes.md](references/archetypes.md): 3-act structure, dual-aspect (`16:9` and `9:16`) safe-zone geometry, and kinetic readability budgets.
 - [payload.md](references/payload.md): Zero-fabrication payload grounding rules and source-citation requirements.
 - [capture.md](references/capture.md): Deterministic clock API, optional Three.js setup, CTM verification, FFmpeg BT.709 flags, and 3-act WebP encoding.
-- [sources.md](references/sources.md): Primary technical standards, upstream architectural synthesis notes, and recheck triggers.
+- [sources.md](references/sources.md): Primary technical standards.

@@ -11,12 +11,6 @@ upstream prose, prompts, or code copied:
   (automated freeze detection, frame-N duplicate loop-seam check, post-AAC true-peak check),
   hero minimum pixel-width measurement, closed-form spring damping ratios, and shared
   `timing.json` clock.
-- `heygen-com/hyperframes` at `c143250d6d` (Apache-2.0, Nov 26, 2026 UTC): `.agents/skills/seam-craft/SKILL.md`
-  (opaque `#root` stage-ground white-flash guard) and `FRAME.md` presets (translating web
-  `DESIGN.md` atoms into `cqw` frame units).
-- `Forward-Future/scarlet` at `fcb077e0ee` (MIT, Nov 26, 2026 UTC): `skills/dialogue-pass/SKILL.md`
-  and `skills/frame-screen/SKILL.md` (lip-sync pre-check, ~50 ms join padding, avoiding <1 s
-  stutter fragments, tight screen framing without micro-reframe twitches, fixed camera corner).
 - `JDhruv14/line-art-animation` at `c43d698913` (MIT, Nov 10, 2026): `references/matching.md`
   (VFR `-vf fps=N` time resampling).
 - `xinntao/Real-ESRGAN` at `a4abfb2979` (BSD-3-Clause, Apr 2, 2024) plus independent video

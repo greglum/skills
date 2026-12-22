@@ -11,7 +11,7 @@ are report file and line at that date. "Owner" is where the rule now lives.
 | --- | --- | --- |
 | Broad batched reads clip output; cap each read, save long responses, reread clipped ranges | 2026-10-24-video-use.md:141, about 25 more | `skill-research/references/lanes.md`, Read cheaply |
 | Guessed upstream paths return 404; list the pinned tree first | 2026-10-25-twenty-motion-repositories.md:173, 2026-10-29-openfilm.md:132 | `lanes.md`, Read cheaply |
-| A sandbox network refusal is a route restriction, not a dead host | 2026-10-24-cinematic-repositories.md:195, 2026-11-04-hyperframes-refresh.md:157 | `lanes.md`, Blocked hosts |
+| A sandbox network refusal is a route restriction, not a dead host | 2026-10-24-cinematic-repositories.md:195 | `lanes.md`, Blocked hosts |
 | Worktree creation hits the Git-metadata sandbox; never take over another session's checkout | 2026-10-26-owned-catalog-machinery.md:40, 2026-11-20 | `skill-research/SKILL.md`, step 1 |
 | A loosely named destination ("my skills repo") needs resolving before binding | 2026-11-20 | `SKILL.md`, step 1 (mandatory-failure class: wrong or public repository) |
 | Rounds split lanes by topic, not the four standard lanes | 2026-10-23-content-factory.md:6, 2026-10-29-ai-video-four-repos.md:28, 2026-11-20 | `lanes.md`, Lane presets |

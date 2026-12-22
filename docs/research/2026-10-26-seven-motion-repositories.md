@@ -31,7 +31,7 @@ Inherited open items are actual renderer/editor/ASR machinery and paired/runtime
 They remain open. A fresh catalog would retain one film owner, separate live UI motion
 owners, and project-owned renderers. Seven new wrapper skills would duplicate that structure.
 
-Source scope: Remotion, Motion, GSAP, Remotion skills and LottieFiles READMEs were read in full.
+Source scope: Remotion, Motion, GSAP and LottieFiles READMEs were read in full.
 For lottie-web, inspected README through the start of contributors, including controls,
 events, assets, renderer settings and support limits; funding and contributor lists deferred.
 For HyperFrames, inspected README through the start of the Frame.md gallery; later gallery,
@@ -64,8 +64,7 @@ GSAP's [linked standard terms](https://gsap.com/community/standard-license/), ob
 include restrictions involving competing visual animation builders. Remotion's pinned root
 license distinguishes free eligibility from company licensing and restricts derivative resale.
 This is a source classification, not clearance for a particular product. HyperFrames' root
-license does not replace dependency, asset or service terms. Remotion skills' root listing
-contains no license file; no wider legal conclusion is inferred from that bounded inspection.
+license does not replace dependency, asset or service terms.
 
 ## Claims and independent research
 
@@ -80,7 +79,6 @@ identifier available; its query was discovery only. Exact semantics use pinned 5
 | AI video does not require a video model | The two renderer READMEs and HyperFrames comparison describe browser frames encoded to video; this does not cover every desired shot or generated asset | Supported for programmatic motion graphics; retain project renderer selection |
 | Remotion is the engine everything else sits on | HyperFrames README and [comparison implementation](https://github.com/heygen-com/hyperframes/blob/165744edc07447aea6f6f93aaeb48abc965e5212/docs/guides/hyperframes-vs-remotion.mdx) distinguish HTML/GSAP seeking from React frames; Motion, GSAP and Lottie are independent libraries | Contradicted as a dependency claim; reject a mandatory combined stack |
 | Music-synced promos are a ready outcome | HyperFrames README lists media/audio production and rendering; no supplied demo or rendered trial inspected | Documented capability, audiovisual quality unverified; local render/editor gaps remain |
-| Skills take an empty project to a finished render | Remotion skills README names create, Studio and render paths; markup guidance does not itself supply the runtime | Supported workflow scope, no guarantee every run completes; retain routing |
 | The smallest repo matters most and guarantees good taste | LottieFiles entrypoint is inspectable guidance, with no controlled comparison of this stack | Opinion / unverified causal claim; reject popularity as quality evidence |
 | All taste prescriptions should transfer | LottieFiles requires ambient/secondary layers and disallows opacity-only important changes; existing UI owner preserves reduced-motion alternatives. [W3C 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions) supports disabling nonessential interaction motion | Mixed; retain useful role-based craft, reject blanket ambient/travel requirements |
 | A working imported player will capture correctly | lottie-web distinguishes frame/time seeks and optional subframes; GSAP suppresses seek callbacks by default. HyperFrames adapter explicitly enables them. Remotion's [flickering guide](https://www.remotion.dev/docs/flickering) independently requires frame-order independence | Unsupported inference; A1 makes the boundary concrete |
@@ -164,7 +162,7 @@ changes and delivery evidence; the earlier test counts above describe the initia
 
 Large combined reads clipped useful output. Subsequent reads used smaller ranges and fetched
 source results were retained in session scratch; source coverage above states the exact limits.
-A guessed GSAP/Remotion-skills LICENSE path returned 404; root listings and linked licensing
+A guessed GSAP LICENSE path returned 404; root listings and linked licensing
 were checked instead. No worker lane or comparative runtime claim was used.
 Earlier reports already own intake, capability comparison and output budgeting; this round
 adds no duplicate research policy.

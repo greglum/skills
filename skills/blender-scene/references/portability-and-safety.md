@@ -89,7 +89,7 @@ or compatible servers):
 
 ## Sources and recheck triggers
 
-Original synthesis observed November 25, 2026. No upstream code or prose copied:
+Observed November 25, 2026, with later additions dated below:
 
 - `ahujasid/mcp-for-blender` at `a5a8acf2c6` (MIT, 2026-11-18): `README.md`,
   `src/blender_mcp/guides/scene.md`, `src/blender_mcp/guides/bpy.md`,
@@ -106,6 +106,8 @@ Original synthesis observed November 25, 2026. No upstream code or prose copied:
   headless `blender -b --factory-startup -P` costume workflow and clearance checks.
 - Blender official CLI documentation (headless `-b`, `--factory-startup`, left-to-right option
   evaluation).
+- `EL4CTEO/blender-skills` at `6a3a46fe136f` (`v1.4.3`, MIT, observed 2026-12-09): parts of the mesh
+  checks in `mesh_checks.py` and `audit_mesh.py` are adapted from its `qa_check.py`.
 - `EL4CTEO/rust-blender-mcp` at `a54655ba1d94` (`v0.5.5`, Apache-2.0, observed 2026-12-09,
   reference only, zero code copied): local socket token handshake, `--read-only` / `--exec` policy
   tiers, and native extension install authorization notes.

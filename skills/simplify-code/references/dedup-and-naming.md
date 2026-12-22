@@ -73,5 +73,7 @@ or duplicated contract), document the exception reason and a concrete revisit tr
 
 ## Provenance
 
-Original prose only; no upstream text or code copied. Recheck when refactoring or naming policy
+Adapted in part from `dont-repeat-yourself` and `self-documented-code` in
+[marekkirejczyk/skills](https://github.com/marekkirejczyk/skills) (commit `0d977fe33af3`, MIT,
+observed November 25, 2026). Recheck when refactoring or naming policy
 changes.

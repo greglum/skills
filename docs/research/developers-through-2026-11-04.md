@@ -42,16 +42,6 @@ source bodies or implementation.
 
 [Implementation and source boundaries](2026-11-04-validated-implementation.md) revalidates the Greenfield registry. Original code/procedures only; bundle notes retain primary pins, rights and recheck triggers. No upstream implementation adopted.
 
-## HyperFrames refresh, November 4, 2026
-
-[Assessment](2026-11-04-hyperframes-refresh.md). Original procedural refinements only.
-
-| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
-| --- | --- | --- |
-| HeyGen / HyperFrames maintainers | Apache-2.0 source at 73e65e2c7826ba1e33382f1f09d66f4e115e3aaa; reverse/matching and bounded measure/media paths; no copied code or media | CLI, billing, provider, timing or license change |
-| FFmpeg contributors | Official ffprobe documentation and scene detector implementation; timing and heuristic limits, no copied code | Decoder or timestamp mapping change |
-| Holly Xiao / HeyGen | July 2026 update, media-library section; same vendor evidence chain, living-page rights unknown | Catalog or service terms change |
-
 ## Scenario media and Blender review, November 2, 2026
 
 | Author or maintainer | Drawn on and rights boundary | Recheck trigger |

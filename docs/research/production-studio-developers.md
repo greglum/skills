@@ -5,8 +5,7 @@ The Spider 2.0 paper row remains the October 25 observation.
 
 [Original assessment](2026-10-25-claude-production-studio.md) records the October 25 entrypoint
 review. Earlier film provenance remains historical; new pins apply only to the refresh below.
-The [October 26 refresh](2026-10-26-video-review-loop.md) and
-[resource ledger](2026-10-26-video-review-resources.md) record exact new repository pins,
+The [October 26 refresh](2026-10-26-video-review-loop.md) records exact new repository pins,
 actual license files, selected implementation depth and unresolved terms. All refreshed
 rows below use that review; source inspection does not imply an installed or tested runtime.
 

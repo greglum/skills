@@ -170,7 +170,9 @@ Build a self-contained HTML5 document using:
 
 ## Source note
 
-Original synthesis. It unifies design-before-code sketching and deepening audits under one explicit-only
+Adapted in part from `improve-codebase-architecture` and `codebase-design` in
+[mattpocock/skills](https://github.com/mattpocock/skills) (commit `bbadaa631c37`, MIT, observed
+2026-11-27). This version unifies design-before-code sketching and deepening audits under one explicit-only
 skill, adds explicit read-only gating before user selection, includes direct fallbacks when companion
 skills (`graph-engineering`, `design-interview`, `domain-modeling`) are absent, and removes all
 external CDN dependencies from optional HTML deepening reports in favor of self-contained inline CSS

@@ -64,5 +64,5 @@ existing fit matrix only with applicable mobile conditions; preserve audit mode 
 | Status bar tint | Scheme-matched `theme-color` meta tags matching top chrome | Single static `theme-color` across light and dark |
 
 Read `references/sources.md` (linked from `SKILL.md`) for provenance and platform references
-when updating this method. Local departures: project design tokens and accessibility/zoom rules
+when updating this method. Project design tokens and accessibility/zoom rules
 govern; omit `overscroll-behavior: none` on document pages where pull-to-refresh is desired.

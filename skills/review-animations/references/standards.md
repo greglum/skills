@@ -98,11 +98,3 @@ observed October 23, 2026. No outside code, thresholds or article prose copied. 
 and article redistribution rights were not established. Review the product's gesture contract
 rather than imposing that example's physics. Recheck when the gesture primitive or the drag
 guide changes.
-
-Usage-based token matching, open/close asymmetry versus reversible symmetric swaps, hover
-property coverage, and inline/Tailwind scan scope were synthesized in original prose after
-inspecting [transitions.dev](https://github.com/Jakubantalik/transitions.dev/tree/ec4d48f5aa)
-(`transitions-polish` and `agent/README.md`, observed November 25, 2026; custom Transitions.dev
-license restricts redistributing recipes/skills as a competing pack while tooling is MIT).
-No upstream recipes, token tables, or prose were copied; project motion tokens remain the
-authority. Recheck when project motion standards or upstream terms change.

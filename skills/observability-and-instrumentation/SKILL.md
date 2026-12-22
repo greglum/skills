@@ -91,5 +91,6 @@ Report the on-call questions answered, modified or reviewed files (none in audit
 
 ## Provenance
 
-- Original prose and examples; added explicit `compatibility` fallback; mapped exclusions and handoffs to `diagnosing-bugs`, `telemetry-contract`, `telemetry-anomalies`, `cloud-ops-audit`, and `security-audit`; extracted details to `references/signals-and-runbooks.md`.
+- Adapted in part from `observability-and-instrumentation` in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (commit `e997ac5b9a74`, MIT, observed 2026-11-27).
+- Local changes: added explicit `compatibility` fallback; mapped exclusions and handoffs to `diagnosing-bugs`, `telemetry-contract`, `telemetry-anomalies`, `cloud-ops-audit`, and `security-audit`; extracted details to `references/signals-and-runbooks.md`.
 - Recheck trigger: recheck on OpenTelemetry or ECS `source.*` spec changes, or sibling scope changes.

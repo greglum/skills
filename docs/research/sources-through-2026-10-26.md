@@ -64,8 +64,7 @@ runtime versus skill-evaluation limits are explicit.
 
 ## 2026-10-26: Video review loop and eleven-resource refresh
 
-[Assessment](2026-10-26-video-review-loop.md) and
-[pinned resource ledger](2026-10-26-video-review-resources.md). Recovered the exact post and
+[Assessment](2026-10-26-video-review-loop.md). Recovered the exact post and
 full linked article, pinned all eleven repository trees and inspected selected tools/licenses.
 Added original paired-frame extraction and reference-conformance checks to motion-film.
 Three machinery gaps remain. The post's video is unavailable; agent behavior/control and

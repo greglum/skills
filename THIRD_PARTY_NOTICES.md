@@ -45,8 +45,25 @@ spring forms in `skills/animate/references/defaults.md` reuse that project's pub
 MIT License, Copyright (c) 2026 Emil Kowalski; the license text follows under
 "License: emilkowalski/skills".
 
-`skills/prototype` also adapts wording from that project's `prototype` skill at revision
-`64eb3deb9a5f`, under the same license.
+`skills/prototype` and `skills/break-ui` also adapt wording from that project's `prototype` and
+`break-ui` skills at revision `64eb3deb9a5f`, under the same license.
+
+## Other skills with adapted passages
+
+These skills adapt short passages or code from the projects below. Each skill names its source.
+
+| Skill | Source and revision | License |
+| --- | --- | --- |
+| `api-and-interface-design`, `design-interview`, `observability-and-instrumentation` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `e997ac5b9a74` | MIT, Copyright (c) 2025 Addy Osmani |
+| `architect-modules` | [mattpocock/skills](https://github.com/mattpocock/skills) `bbadaa631c37` | MIT, Copyright (c) 2026 Matt Pocock |
+| `blender-scene` mesh checks | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) `6a3a46fe136f` | MIT, Copyright (c) 2026 EL4CTEO |
+| `simplify-code` | [marekkirejczyk/skills](https://github.com/marekkirejczyk/skills) `0d977fe33af3` | MIT, Copyright (c) 2026 Marek Kirejczyk |
+| `web-app-design` canvas rules | [ibelick/skills](https://github.com/ibelick/skills) `aa3806d98178` | MIT, Copyright (c) 2026 Julien Thibeaut |
+| `deep-research` | [google-gemini/demolab](https://github.com/google-gemini/demolab) `6a5e364114af` | Apache-2.0, text under "License: google-gemini/demolab" |
+| `security-audit` secret serialization | [getsentry/skills](https://github.com/getsentry/skills) `a582c51ee29d` | Apache-2.0, same license text |
+
+For the MIT rows, the permission and warranty text under "License: emilkowalski/skills" applies
+with the copyright line shown in the table.
 
 ## skills/blender-scene, skills/video-color-grade, skills/creative-direction, skills/text-overlay, skills/motion-film
 

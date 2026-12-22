@@ -36,3 +36,9 @@ This fallback is self-contained and does not require another installed bundle.
 Done when the question has an evidence-backed answer or an explicit unresolved observation,
 with repeatable replay and no production exposure. This is a procedural recipe, not a
 bundled live-app generator or proof of skill effectiveness.
+
+## Provenance
+
+The canvas rules are adapted in part from `create-canvas` and `component-canvas` in
+[ibelick/skills](https://github.com/ibelick/skills) (commit `aa3806d98178`, MIT, observed
+December 6, 2026).

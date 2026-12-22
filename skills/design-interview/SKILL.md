@@ -112,3 +112,8 @@ Once the user confirms the Statement of Intent with an explicit `"yes"`:
    - persist an intent note (such as `docs/intent/<topic>.md` or a scratch note) only if the user explicitly asks to write one,
    - break down a finalized spec into tickets (suggest `to-tickets` via `/to-tickets`, `$to-tickets`, or plain name if available) once a spec exists.
 3. **STOP THE TURN IMMEDIATELY.** Do not edit repository files, write intent or spec documents, run side-effecting commands, or start implementation in this turn. Hand control back to the user to choose the next step.
+
+## Provenance
+
+Adapted in part from `interview-me` in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+(commit `e997ac5b9a74`, MIT, observed 2026-11-27).

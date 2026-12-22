@@ -1,7 +1,7 @@
 # Redraws and topology changes
 
 Read for imported diagrams, before/after views, graph exploration checks, or changes to
-this skill's upstream basis.
+this skill's method.
 
 ## Redraw a supplied figure
 
@@ -41,9 +41,8 @@ behavior.
 
 ## Provenance
 
-Adopted ideas: semantic fidelity, overview/detail splits, transformation ledgers, stable
-identities, and verification of the delivered export. Local departures: compact procedures,
-project-owned design choices, offline defaults, no shared profiles and an original local graph
-renderer rather than imported upstream runtime. Recheck source and dependency licenses before copying upstream
-material or adding imports, motion, remote assets, or executable helpers. Popularity and the
-upstream pin are provenance, not evidence that a generated artifact passed validation.
+This skill uses semantic fidelity, overview/detail splits, transformation ledgers, stable
+identities, and verification of the delivered export, with compact procedures, project-owned
+design choices, offline defaults and an original local graph renderer. Recheck source and
+dependency licenses before adding outside material, imports, motion, remote assets, or executable
+helpers.

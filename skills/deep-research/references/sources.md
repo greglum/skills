@@ -1,7 +1,8 @@
 # Adaptation sources
 
-This bundle uses original plain-English prose and workflow synthesis; no upstream text or code
-is copied verbatim.
+Adapted in part from the Apache-2.0 `deep-research` skill in
+[google-gemini/demolab](https://github.com/google-gemini/demolab) (commit
+`6a5e364114af46a31afd64f833a41e3d83271da6`, dated November 27, 2026).
 
 ## Local departures
 

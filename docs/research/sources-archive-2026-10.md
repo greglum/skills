@@ -42,7 +42,6 @@ record. Its source changes were already merged; no new film or provider claim fo
 contrastive harness trials, with user-authorized full-access execution and retained host limits.
 Project runtime proof and skill-effectiveness evidence remain separate.
 
-
 ## 2026-10-29: X source-recovery correction
 
 [Correction and live checks](2026-10-29-x-source-recovery.md). Added public embed and optional
@@ -53,13 +52,6 @@ truncation and two Articles. Canonical integration is checked separately from wo
 ## 2026-11-04: Validated implementation and toolkit sync
 
 [Implementation](2026-11-04-validated-implementation.md). Revalidated51 skills:32 refined,15 retained,4 extensions deferred. Added local clip export, extraction reconciliation and runtime-receipt import; preserved scoring/evidence guards and fixed four reviewer-reproduced boundaries. Private exact-head delivery precedes a one-way public snapshot. Native selection and general benefit remain unrun.
-
-## 2026-11-04: HyperFrames skills refresh
-
-[Assessment](2026-11-04-hyperframes-refresh.md). Recovered the official post body and
-inspected a pinned reverse/media implementation. Refined reconstruction scope and visible
-caption/text matching in motion-film. Three tooling gaps remain. No installation, paid
-operation or upstream runtime trial. Private delivery is tracked by the exact-head receipt.
 
 ## 2026-10-30: Teardown mechanism implementation
 
