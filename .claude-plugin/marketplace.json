@@ -99,6 +99,7 @@
         "./skills/land-dirty-work",
         "./skills/land-pr",
         "./skills/monitor-pr",
+        "./skills/performance-prs",
         "./skills/plan-pr-stack",
         "./skills/refresh-worktrees",
         "./skills/repository-cleanup",

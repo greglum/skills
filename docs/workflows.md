@@ -81,6 +81,7 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Look up exact docs | [find-docs](../skills/find-docs/SKILL.md) | Current repo implementation | Primary docs matching exact version in use |
 | Research a broad topic across primary sources | [deep-research](../skills/deep-research/SKILL.md) | [find-docs](../skills/find-docs/SKILL.md) or [learn-domain](../skills/learn-domain/SKILL.md) if narrower scope fits | 2-sentence summary, cited primary-source report, conflicts and unresolved gaps |
 | Resume or reassess a PR | [continue-pr](../skills/continue-pr/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Intent, architecture fit, credit, verification |
+| Find and ship performance fixes | [performance-prs](../skills/performance-prs/SKILL.md) | [monitor-pr](../skills/monitor-pr/SKILL.md) for follow-up | Measured gains and separate PRs, or reasons to skip |
 | Plan PR stack merge order | [plan-pr-stack](../skills/plan-pr-stack/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Snapshot waves, open deps, overlap decisions |
 | Watch CI and PR reviews | [monitor-pr](../skills/monitor-pr/SKILL.md) | Authorized fixes and gates | Resumable events, independent readiness, stopped |
 | Triage failing PR CI checks | [diagnose-ci-failures](../skills/diagnose-ci-failures/SKILL.md) | [monitor-pr](../skills/monitor-pr/SKILL.md), [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | Categorized logs, file:line causes, ordered fix plan |

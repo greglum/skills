@@ -87,6 +87,7 @@
       "land-dirty-work",
       "land-pr",
       "monitor-pr",
+      "performance-prs",
       "plan-pr-stack",
       "refresh-worktrees",
       "repository-cleanup",
