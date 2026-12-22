@@ -238,19 +238,19 @@ metadata: # tags and notes
             ["https://en.wikipedia.org/wiki/Foo_(bar)"],
         )
         adversarial = "[" * 20000 + "text" + "]" * 20000
-        start = time.monotonic()
+        start = time.process_time()
         self.assertEqual(INSPECTOR.extract_markdown_links(adversarial), [])
-        self.assertLess(time.monotonic() - start, 0.5)
+        self.assertLess(time.process_time() - start, 0.5)
 
         repeated_empty = "[](x" * 6000
-        start = time.monotonic()
+        start = time.process_time()
         self.assertEqual(INSPECTOR.extract_markdown_links(repeated_empty), [])
-        self.assertLess(time.monotonic() - start, 0.05)
+        self.assertLess(time.process_time() - start, 0.05)
 
         repeated_angle = "[](<" * 6000 + ">"
-        start = time.monotonic()
+        start = time.process_time()
         self.assertEqual(INSPECTOR.extract_markdown_links(repeated_angle), [])
-        self.assertLess(time.monotonic() - start, 0.05)
+        self.assertLess(time.process_time() - start, 0.05)
 
     def test_codex_sidecar_same_indent_tools_and_unquoted_colon_space(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -337,17 +337,17 @@ metadata: # tags and notes
                 self.assertIn("unsafe-remote-pipe", codes(report, "warning"))
 
             distinct_ticks = " ".join("`" * i for i in range(1, 500))
-            start = time.monotonic()
+            start = time.process_time()
             stripped = INSPECTOR._strip_inline_code(distinct_ticks)
-            self.assertLess(time.monotonic() - start, 0.2)
+            self.assertLess(time.process_time() - start, 0.2)
             self.assertEqual(stripped, distinct_ticks)
             self.assertEqual(INSPECTOR._strip_inline_code("`a` ``b `c` d`` ```unmatched"), "    " + " " * 11 + " ```unmatched")
             self.assertEqual([INSPECTOR._strip_inline_code(t) for t in ("\\``x` y", "`a\\` b")], ["\\`    y", "     b"])
             for n in (1000, 4000):
                 lin = write_skill(root, f"lin-{n}", f"name: lin-{n}\ndescription: L.", "`a` <!--x-->" * n + "<!-- you must -->\n")
-                start = time.monotonic()
+                start = time.process_time()
                 self.assertIn("html-comment-instruction", codes(INSPECTOR.inspect(lin), "warning"))
-                self.assertLess(time.monotonic() - start, n / 16000)
+                self.assertLess(time.process_time() - start, n / 16000)
 
 
 if __name__ == "__main__":

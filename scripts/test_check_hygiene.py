@@ -197,10 +197,10 @@ class HygieneChecks(unittest.TestCase):
 
     def test_leak_errors_linear_on_long_atless_and_adversarial_lines(self):
         p = Path("SKILL.md")
-        started = time.monotonic()
+        started = time.process_time()
         for line in ("a" * 100_000, "a." * 50_000, "a" * 50_000 + "@" + "a." * 10_000 + "1"):
             self.assertEqual(leak_errors(p, line, 1), [])
-        self.assertLess(time.monotonic() - started, 1.0)
+        self.assertLess(time.process_time() - started, 1.0)
         self.assertTrue(leak_errors(p, "a" * 50_000 + " user@realcorp.io", 1))
 
     def test_symlink_loops_report_cleanly_instead_of_raising(self):
