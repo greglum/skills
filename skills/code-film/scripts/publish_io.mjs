@@ -1,5 +1,9 @@
 import {
   chmodSync,
+  closeSync,
+  constants,
+  fstatSync,
+  openSync,
   linkSync,
   lstatSync,
   mkdirSync,
@@ -42,6 +46,7 @@ export function assertSafeForceDir(absDir, displayPath = absDir) {
   }
   if (dirEntries.length === 0) return;
 
+  let reportStat;
   for (const name of dirEntries) {
     if (!CODE_FILM_REPORT_FILES.has(name)) {
       throw new StageError(
@@ -64,26 +69,29 @@ export function assertSafeForceDir(absDir, displayPath = absDir) {
         `Refusing --force directory replacement with non-file report entry ${name} alongside report.json: ${displayPath}`,
       );
     }
+    if (name === 'report.json') reportStat = entryStat;
   }
 
-  const reportPath = join(absDir, 'report.json');
-  let st;
-  try {
-    st = lstatSync(reportPath);
-  } catch {
+  if (!reportStat) {
     throw new StageError(
       'UNSAFE_FORCE_DIR',
       `Refusing --force replacement of non-empty directory without a prior code-film report.json: ${displayPath}`,
     );
   }
-  if (st.isSymbolicLink() || !st.isFile()) {
-    throw new StageError('UNSAFE_FORCE_DIR', `Refusing --force directory replacement with invalid report.json: ${displayPath}`);
-  }
   let parsed;
+  let fd;
   try {
-    parsed = JSON.parse(readFileSync(reportPath, 'utf8'));
-  } catch {
+    fd = openSync(join(absDir, 'report.json'), constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
+    const opened = fstatSync(fd);
+    if (!opened.isFile() || opened.dev !== reportStat.dev || opened.ino !== reportStat.ino) {
+      throw new StageError('UNSAFE_FORCE_DIR', `Report changed during inspection: ${displayPath}`);
+    }
+    parsed = JSON.parse(readFileSync(fd, 'utf8'));
+  } catch (cause) {
+    if (cause instanceof StageError) throw cause;
     throw new StageError('UNSAFE_FORCE_DIR', `Refusing --force directory replacement with unreadable report.json: ${displayPath}`);
+  } finally {
+    if (fd !== undefined) closeSync(fd);
   }
   if (!parsed || typeof parsed !== 'object' || parsed.schema !== 1 || !parsed.metrics || typeof parsed.metrics !== 'object') {
     throw new StageError('UNSAFE_FORCE_DIR', `Refusing --force replacement of directory not owned by code-film: ${displayPath}`);

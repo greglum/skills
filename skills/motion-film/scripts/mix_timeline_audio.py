@@ -538,6 +538,7 @@ def _remeasure_master(staged_wav: Path) -> dict:
 
 
 def _publish_staged_file(staged_wav: Path, out_path: Path, force: bool) -> None:
+    staged_wav.chmod(0o600)
     if force:
         os.replace(staged_wav, out_path)
         return
@@ -547,7 +548,7 @@ def _publish_staged_file(staged_wav: Path, out_path: Path, force: bool) -> None:
         raise MixError("OUTPUT_EXISTS", f"output path already exists: {out_path}") from exc
     except OSError:
         try:
-            fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except FileExistsError as exc:
             raise MixError("OUTPUT_EXISTS", f"output path already exists: {out_path}") from exc
         with os.fdopen(fd, "wb") as dst:

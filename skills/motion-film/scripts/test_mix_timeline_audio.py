@@ -141,6 +141,17 @@ def _make_fake_subprocess(*, pass1_stderr: str | None = None, pass2_stderr: str 
 
 
 class MixTimelineAudioTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "posix", "POSIX file modes")
+    def test_copy_fallback_keeps_audio_private(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            staged = Path(directory) / "staged.wav"
+            out = Path(directory) / "out.wav"
+            staged.write_bytes(b"audio")
+            with mock.patch.object(os, "link", side_effect=OSError("no hard links")):
+                mix_timeline_audio._publish_staged_file(staged, out, False)
+            self.assertEqual(out.read_bytes(), b"audio")
+            self.assertEqual(out.stat().st_mode & 0o777, 0o600)
+
     def test_peak_alignment_overlap_and_voice_ducking_samples(self) -> None:
         sr = 48000
         total_frames = sr * 2

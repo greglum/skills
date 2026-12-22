@@ -14,7 +14,7 @@ import {
   unlinkSync,
   writeSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { userInfo } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 
 const SLEEP_VIEW = new Int32Array(new SharedArrayBuffer(4));
@@ -53,9 +53,7 @@ function canonicalDirKey(dirPath) {
 }
 
 function ensureLockRoot() {
-  const uid = typeof process.getuid === 'function' ? process.getuid() : 'default';
-  const baseDir = process.platform === 'win32' ? process.env.ProgramData || tmpdir() : '/tmp';
-  const root = join(realpathSync(baseDir), `code-film-publish-locks-${uid}`);
+  const root = join(realpathSync(userInfo().homedir), '.code-film-publish-locks');
   try {
     mkdirSync(root, { mode: 0o700, recursive: false });
   } catch (err) {

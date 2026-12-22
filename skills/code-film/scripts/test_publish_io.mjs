@@ -303,7 +303,7 @@ test('publish locks serialize cooperating processes across rollback, reap stale 
     mkdirSync(staleDir);
     const staleLockDir = getPublishLockPath(staleDir);
     mkdirSync(staleLockDir, 0o700);
-    writeFileSync(join(staleLockDir, 'owner-999999999-1-dead01.json'), JSON.stringify({ pid: 999999999, createdAt: 1 }));
+    writeFileSync(join(staleLockDir, 'owner-999999999-1-dead01.json'), JSON.stringify({ pid: 999999999, createdAt: 1 }), { flag: 'wx', mode: 0o600 });
     const staleStaged = join(staleDir, 's.mp4');
     const staleDest = join(staleDir, 'd.mp4');
     writeFileSync(staleStaged, 'OK_AFTER_REAP');
@@ -316,7 +316,7 @@ test('publish locks serialize cooperating processes across rollback, reap stale 
     busyLockDir = getPublishLockPath(busyDir);
     mkdirSync(busyLockDir, 0o700);
     const busyOwner = join(busyLockDir, `owner-${process.pid}-1-cafe01.json`);
-    writeFileSync(busyOwner, JSON.stringify({ pid: process.pid, createdAt: Date.now() }));
+    writeFileSync(busyOwner, JSON.stringify({ pid: process.pid, createdAt: Date.now() }), { flag: 'wx', mode: 0o600 });
     assert.throws(
       () => withPublishLocks([join(busyDir, 'out.mp4')], () => {}, 60),
       err => err?.reasonCode === 'OUTPUT_LOCKED',
@@ -329,7 +329,7 @@ test('publish locks serialize cooperating processes across rollback, reap stale 
     const pausedLockDir = getPublishLockPath(pausedDir);
     mkdirSync(pausedLockDir, 0o700);
     const staleOwner = join(pausedLockDir, 'owner-999999999-1-dead02.json');
-    writeFileSync(staleOwner, JSON.stringify({ pid: 999999999, createdAt: 1 }));
+    writeFileSync(staleOwner, JSON.stringify({ pid: 999999999, createdAt: 1 }), { flag: 'wx', mode: 0o600 });
     withPublishLocks([join(pausedDir, 'out.mp4')], () => {
       assert.throws(() => unlinkSync(staleOwner), err => err?.code === 'ENOENT');
       assert.throws(() => rmdirSync(pausedLockDir), err => err?.code === 'ENOTEMPTY' || err?.code === 'EEXIST');
@@ -463,7 +463,7 @@ test('forced publishStagedDir serializes with inner file publishers and unreadab
     unreadableLockDir = getPublishLockPath(unreadableDir);
     mkdirSync(unreadableLockDir, 0o700);
     const ownerPath = join(unreadableLockDir, 'owner-999999999-1-beef01.json');
-    writeFileSync(ownerPath, JSON.stringify({ pid: 999999999, createdAt: 1 }));
+    writeFileSync(ownerPath, JSON.stringify({ pid: 999999999, createdAt: 1 }), { flag: 'wx', mode: 0o600 });
     chmodSync(ownerPath, 0o000);
     ownerPathToRestore = ownerPath;
     utimesSync(ownerPath, new Date(1000), new Date(1000));

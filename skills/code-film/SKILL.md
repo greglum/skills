@@ -23,6 +23,8 @@ Build deterministic, code-driven explainer scenes in HTML and Canvas 2D (plus op
 
 Use a trusted local Playwright installation and a reviewed stage in a dedicated directory containing only the files needed for the film. Both commands execute the supplied module and stage code. The loopback server exposes the stage directory during capture. Request filtering helps keep renders reproducible but cannot isolate untrusted code.
 
+Publication requires a writable account home. Processes running as the same user share locks in `~/.code-film-publish-locks` even when their temporary directories differ. Finish any running exports before upgrading because earlier versions used a different lock directory.
+
 ## Non-negotiable rules
 
 1. **Deterministic pure `seekTo(t)` clock.** Render every visual, transform, particle, and caption from `t` and a per-frame seeded PRNG (`createStage` / `mixSeed`). Never depend on `Date.now()`, `performance.now()`, CSS transitions, or unseeded `Math.random()`.
