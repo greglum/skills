@@ -39,10 +39,9 @@ Apply these checks to the merged script:
    the scene (`references/timing.md` holds reading windows and eases).
 8. **Read it aloud** at normal speed with a timer. Fix every stumble and second-breath line.
    Keep display spelling separate from phonetic respellings needed for pronunciation.
-9. **Check the prose.** Run the catalog's `deslop` skill, then review against `humanizer`
-   ([blader/humanizer](https://github.com/blader/humanizer), if installed separately) because
-   short spoken lines can pass scanners and still sound generated. If either skill is
-   unavailable, report that check as unrun.
+9. **Check the prose.** Run the catalog's `deslop` skill, then do a direct read-through for
+   spoken naturalness because short spoken lines can pass scanners and still sound generated.
+   If `deslop` is unavailable, report that check as unrun.
 
 Done when the one-sentence takeaway is recorded, every said/shown row is matched or
 deliberately cut, the read-aloud time fits the budget, prose checks are resolved, and the

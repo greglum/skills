@@ -1,6 +1,7 @@
 ---
 name: diagnosing-bugs
 description: Isolate hard bugs and performance regressions via fast red repro loops, minimization, and falsifiable hypotheses before editing. Not for finding sibling clones after cause is known (find-bug-variants), CI PR log triage (diagnose-ci-failures), PostgreSQL query/lock tuning (postgres-investigate), or read-only audits (review-source).
+disable-model-invocation: true
 compatibility: Uses repository source and available local test, CLI, browser, debugger, or profiler tools. Needs an environment or captured artifact that reproduces the failure; without runnable access, reports tested attempts and exact missing evidence rather than guessing fixes.
 ---
 

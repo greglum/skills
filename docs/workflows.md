@@ -11,15 +11,14 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Build, isolate, or calibrate AI agent evals | [agent-evals](../skills/agent-evals/SKILL.md) | [loop-engineering](../skills/loop-engineering/SKILL.md), [compare-experiments](../skills/compare-experiments/SKILL.md), [jedi-council](../skills/jedi-council/SKILL.md) for pre-lock eval-architecture forks | Binary rubric, clean isolation audit, calibrated judge, pass@k/pass^k, feature map |
 | Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement selected fix in owner | Fixed profile scores, source evidence, matched measures |
 | Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) | [graph-engineering](../skills/graph-engineering/SKILL.md), explicit [simplify-code](../skills/simplify-code/SKILL.md) | FR/DP tables, filled matrix, shape verdict, above-diagonal coupling ledger, ranked refactors |
-| Understand and review a diff | [guided-review](../skills/guided-review/SKILL.md) | [global-code-review](../skills/global-code-review/SKILL.md), specialized review | Reading order tied to revision and independent findings |
+| Understand and review a diff | [guided-review](../skills/guided-review/SKILL.md) | explicit [global-code-review](../skills/global-code-review/SKILL.md), specialized review | Reading order tied to revision and independent findings |
 | Audit security or threats | [security-audit](../skills/security-audit/SKILL.md) | Repo remediation workflow | Source reproduction or proof with open limits stated |
 | Audit cloud alerts or spend | [cloud-ops-audit](../skills/cloud-ops-audit/SKILL.md) | [iac-teardown](../skills/iac-teardown/SKILL.md), [security-audit](../skills/security-audit/SKILL.md), [docs-sync](../skills/docs-sync/SKILL.md) | Traced alerts, reconciled spend/cliffs, parity checked |
 | Diagnose database behavior | [postgres-investigate](../skills/postgres-investigate/SKILL.md) | [reconcile-metric](../skills/reconcile-metric/SKILL.md) | Plans, locks, or source rows explaining symptom |
-| Isolate hard bugs | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | [find-bug-variants](../skills/find-bug-variants/SKILL.md) for clones | Red repro, ranked hypotheses, verified root-cause fix |
-| Audit AI changes or stop repeats | [audit-ai-code](../skills/audit-ai-code/SKILL.md), [encode-correction](../skills/encode-correction/SKILL.md) | Explicit [simplify-code](../skills/simplify-code/SKILL.md), existing checks and blind refutation | Clean code, behavior kept, or checked guardrail |
+| Prevent repeat defects | [encode-correction](../skills/encode-correction/SKILL.md) | Existing checks and blind refutation | Verified guardrail |
 | Audit or update docs | [docs-sync](../skills/docs-sync/SKILL.md) | Repository doc gates | Source-checked claims, stale docs fixed |
 | Review current source | [review-source](../skills/review-source/SKILL.md) | Stack contract refs | Evidenced findings and open limits |
-| Build or fix test-first | [tdd](../skills/tdd/SKILL.md) | [tune-tests](../skills/tune-tests/SKILL.md) for existing suites | Seam notes, red-before/green-after proof, gates |
+| Find other instances of a confirmed defect | [find-bug-variants](../skills/find-bug-variants/SKILL.md) | Check each candidate against the original cause | Verified matches and ruled-out cases |
 | Verify domain invariants & mutants | [property-testing](../skills/property-testing/SKILL.md) | [tdd](../skills/tdd/SKILL.md), [tune-tests](../skills/tune-tests/SKILL.md) | Constructive generators, non-vacuous checks, scoped mutants |
 | Port legacy code to Rust | [migrate-to-rust](../skills/migrate-to-rust/SKILL.md) | Cargo, clippy, PGO gates | Safe build, A/B parity, bounded ledger |
 | Shape domain terms and types | [domain-modeling](../skills/domain-modeling/SKILL.md) | [to-spec](../skills/to-spec/SKILL.md) | Updated glossary, type invariants, selective ADRs |
@@ -96,6 +95,8 @@ or naming the skill in Antigravity) and respect harness restrictions.
 
 | Explicit request | Skill |
 | --- | --- |
+| Build or fix test-first | [tdd](../skills/tdd/SKILL.md) |
+| Isolate hard bugs | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) |
 | Vet linked sources or research catalog | [skill-research](../skills/skill-research/SKILL.md) |
 | Frame vague build ideas in expert terms | [reframe](../skills/reframe/SKILL.md) |
 | Run pre-spec requirements or design-tree interview | [design-interview](../skills/design-interview/SKILL.md) |
@@ -111,6 +112,8 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Prune agent-facing text to code and prove remaining prose via blinded ablation | [prune-agent-context](../skills/prune-agent-context/SKILL.md) |
 | Preflight and run safe IaC stack teardown | [iac-teardown](../skills/iac-teardown/SKILL.md) |
 | Review client/API integration contracts | [review-integration](../skills/review-integration/SKILL.md) |
+| Review a diff against user and repo coding standards | [global-code-review](../skills/global-code-review/SKILL.md) |
+| Audit AI-assisted changes for AI-authoring defects | [audit-ai-code](../skills/audit-ai-code/SKILL.md) |
 | Clean comments, ADRs, ratchets | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Audit repo for dead code or overbuilt layers | [delete-first](../skills/delete-first/SKILL.md) |
 | Simplify code while preserving behavior (or comment-only cleanup) | [simplify-code](../skills/simplify-code/SKILL.md) |

@@ -1,6 +1,7 @@
 ---
 name: tdd
 description: "Build features or fix bugs test-first with vertical-slice red-green cycles at public seams. Not for auditing, speeding up, or pruning existing suites (tune-tests), whole-domain invariant fuzzing (property-testing), root-cause investigation when a bug's repro is unknown (diagnosing-bugs), or domain glossaries (domain-modeling)."
+disable-model-invocation: true
 compatibility: "Requires the destination repository's test runner and write access to authorized source and test paths; installs no test frameworks, dependencies, or hooks without authorization. When automated test infrastructure is unavailable or adding a new test is impractical, falls back to the closest deterministic behavioral check and reports skipped checks explicitly."
 ---
 
@@ -23,7 +24,7 @@ Route neighboring jobs to their dedicated owners when installed:
 
 - Auditing, speeding up, or pruning existing suites: `tune-tests`.
 - Investigating a bug whose root cause or minimal repro is unknown: `diagnosing-bugs` (if
-  installed; diagnose before writing a regression test).
+  requested; diagnose before writing a regression test).
 - Whole-domain invariant or property generation: `property-testing` (if installed).
 - Building or updating a project domain glossary: `domain-modeling` (if installed).
 - Tracing other instances of a confirmed defect: `find-bug-variants`.

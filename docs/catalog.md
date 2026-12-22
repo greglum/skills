@@ -16,7 +16,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | Automatic |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
-| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | Automatic |
+| [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | By name |
 | [`audit-web-ui`](../skills/audit-web-ui/SKILL.md) | Find defects across web routes, states, themes and viewports, then plan or verify requested repairs. | By name |
 | [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
@@ -43,7 +43,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`deslop-ui`](../skills/deslop-ui/SKILL.md) | Review and improve repetitive layouts, generic copy, and other AI-looking UI patterns. | Automatic |
 | [`design-system-craft`](../skills/design-system-craft/SKILL.md) | Design System Craft by Greg Lum. Make shareable palettes, fonts, and theme files. | Automatic |
 | [`diagnose-ci-failures`](../skills/diagnose-ci-failures/SKILL.md) | Triage failing PR CI checks from provider tools or gh logs into an ordered fix plan before edits. | Automatic |
-| [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Isolate hard bugs via red repro loops and falsifiable hypotheses before edits. | Automatic |
+| [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Isolate hard bugs via red repro loops and falsifiable hypotheses before edits. | By name |
 | [`diagram-design`](../skills/diagram-design/SKILL.md) | Create or redraw static diagrams or searchable graph maps with tracing, comparison, and export. | Automatic |
 | [`distribution-draft`](../skills/distribution-draft/SKILL.md) | Prepare source-backed LinkedIn and X drafts for human review; never posts them. | By name |
 | [`docs-sync`](../skills/docs-sync/SKILL.md) | Audit or update project documentation against current source, commands, plans, and ownership. | Automatic |
@@ -57,7 +57,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`find-feature-opportunities`](../skills/find-feature-opportunities/SKILL.md) | Find evidence-backed feature gaps in existing code: dormant data, half-built workflows, unused charts, backend/AI gaps, and role gaps. | By name |
 | [`first-principles-audit`](../skills/first-principles-audit/SKILL.md) | Reconstruct contracts and semantic models, apply formal lenses, and blindly falsify minimal redesign options. | By name |
 | [`fit-surface`](../skills/fit-surface/SKILL.md) | Measure and fix a web surface across viewports, chrome, themes, and content states. | Automatic |
-| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | Automatic |
+| [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | By name |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and blast radius for read-only impact questions or verified edits. | Automatic |
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
 | [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |
@@ -120,7 +120,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`state-machine-audit`](../skills/state-machine-audit/SKILL.md) | Trace implicit state, check risky transitions, and draw a source-backed statechart. | Automatic |
 | [`svg-illustration`](../skills/svg-illustration/SKILL.md) | Create, animate, or audit hand-crafted SVG spot illustrations and living line-art components with static SVG linting. | Automatic |
 | [`system-anatomy`](../skills/system-anatomy/SKILL.md) | Create or audit an interactive anatomy, cutaway, or spatial explanation grounded in source. | Automatic |
-| [`tdd`](../skills/tdd/SKILL.md) | Build or fix test-first with vertical-slice red-green cycles at public seams. | Automatic |
+| [`tdd`](../skills/tdd/SKILL.md) | Build or fix test-first with vertical-slice red-green cycles at public seams. | By name |
 | [`telemetry-anomalies`](../skills/telemetry-anomalies/SKILL.md) | Detect, calibrate and score anomalies in multichannel sensor telemetry at event level against a false-alarm budget. | Automatic |
 | [`telemetry-contract`](../skills/telemetry-contract/SKILL.md) | Check sensor data against a declared contract for units, rates, ranges, saturation, timestamps and ingest lag. | Automatic |
 | [`temporal-validation`](../skills/temporal-validation/SKILL.md) | Plan and audit leakage-safe validation for time-ordered or grouped data, with baselines on the same folds. | Automatic |

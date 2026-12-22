@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit AI Code"
+  short_description: "Audit changed code for AI-authoring defects before commit"
+  default_prompt: "Use $audit-ai-code to audit changed code for AI-authoring defects (report-only unless --fix is asked)."
+policy:
+  allow_implicit_invocation: false
