@@ -11,15 +11,9 @@ compatibility: Uses the repository's existing measurement and check tools. Indep
 
 # Loop engineering
 
-Make each iteration earn the next. Reuse the repository's task record, checks and review
-workflow; an improvement loop does not need another scheduler or agent framework. For
-advisor-led multi-wave swarms covering cleanup, simplification, optimization, and enhancements
-until consecutive clean waves, route to explicit `improvement-waves`; for a frozen
-eight-dimension quality baseline or scored workshop, route to `codebase-metrics`; for
-building binary rubrics, isolated blind trials, calibrated cross-model judges, or capability x
-regression feature maps, route to `agent-evals`; for visual refinement loops converging toward
-a locked target image or render with blind judges, route to `match-visual-target`; for auditing
-and behavior-testing a catalog or local skill, direct the user to `harden-skill`.
+Reuse the repository's task record, checks and review workflow; an improvement loop does not
+need another scheduler or agent framework. To audit and behavior-test a catalog or local
+skill, direct the user to `harden-skill`.
 
 ## Freeze the contract
 
@@ -48,9 +42,8 @@ When improving prompts, skills, tools or coordination around an agent, use
 confirm their composition and bound transfer claims.
 
 Before executing, identify the existing collector and command runner for each check, including
-its input/output artifacts, side effects and failure status. Reuse the task record and native
-runner; this procedure does not supply an executor. Leave an unavailable collector or runner
-explicit rather than add a scheduler or fabricate an observation.
+its input/output artifacts, side effects and failure status. Leave an unavailable
+collector or runner explicit rather than add a scheduler or fabricate an observation.
 
 **Ready:** another reader can decide pass, fail or unknown from the contract and artifacts,
 and every check has an identified collector or explicit unavailable status.
@@ -71,8 +64,6 @@ and every check has an identified collector or explicit unavailable status.
    verification. Store accepted corrections with their owner and recheck trigger; generated
    answers fed back into the loop or task record remain attributed claims until independently
    verified.
-
-**Ready:** the iteration has an inspectable result and evidence tied to its exact content.
 
 ## Stop or continue
 

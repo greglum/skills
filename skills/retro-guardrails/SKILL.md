@@ -50,10 +50,9 @@ Use the first for a tracked run, the second for a requested window, and the thir
 tracked run.
 
 Read `coverage` first and report `gaps` and `limits`. Exit 1 from `collect_history.py` or
-`retro_state.py` is a hard failure (such as a non-git directory, invalid ref, or missing Python
-3.10+); stop the run and report the exact error without writing ledger or marker state. Exit 2 means
-either a CLI usage error (invalid flags or bounds, printed to stderr without a JSON `coverage`
-payload, which stops the run as a failure) or an evidence gap (JSON output with `coverage.gaps`).
+`retro_state.py`, or exit 2 without a JSON `coverage` payload (a CLI usage error), is a hard failure:
+stop and report the exact error without writing ledger or marker state. Exit 2 with JSON is an
+evidence gap listed in `coverage.gaps`.
 Keep "no reviews exist" apart from "reviews were unavailable". The local ref may be
 stale, so state how you checked freshness, or say you did not. Read later files from
 `coverage.head` with `git show`, because the checkout may differ.
@@ -90,10 +89,9 @@ Then read at most 20 diffs, largest risk first, using `--stat` before a full dif
 unread. Look for reverts, fixes of recent work, paths with repeated fixes, fixes inside merged
 branches (`side_commits`), applied review findings, the same cleanup repeated, corrected doc drift, a
 check widened soon after it landed, rework inside one change, and simplicity debt: dead code, one-line
-forwarders and layers with one caller removed by hand more than once. Agent context
-(`retro-agent-context`), session friction (`retro-agent-friction`), verification escapes
-(`retro-verification`), raw session feedback (`analyze-agent-history`), and distilling accepted
-lessons into guidance (`learn-taste`) belong to their own skills when installed.
+forwarders and layers with one caller removed by hand more than once. Leave agent context
+(`retro-agent-context`), session friction (`retro-agent-friction`) and verification escapes
+(`retro-verification`) to those skills when installed.
 
 Group incidents by the same failed invariant. Commits that share copied text are one incident.
 Discard bot noise and preferences.

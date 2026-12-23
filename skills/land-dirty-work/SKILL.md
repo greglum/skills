@@ -1,6 +1,6 @@
 ---
 name: land-dirty-work
-description: "Inspect uncommitted dirty work across checkouts and worktrees, prove actual intent from diffs, tests, and docs without guessing, revise defects to repository standards, verify gates and independent review in isolation, and land clean PRs to the default branch. Invoke explicitly with $land-dirty-work or /land-dirty-work. Not for read-only Codex pending review (review-pending-changes), already-branched PR merging (land-pr), stale committed branches or stashes (repository-cleanup), clean worktree updates (refresh-worktrees), or resuming an open PR (continue-pr)."
+description: "Recover uncommitted work across checkouts and worktrees into clean, verified PRs: prove intent from diffs, tests, and docs, revise in isolation, gate, review, and land. Invoke explicitly with $land-dirty-work or /land-dirty-work. Not for read-only Codex pending review (review-pending-changes), already-branched PR merging (land-pr), stale committed branches or stashes (repository-cleanup), clean worktree updates (refresh-worktrees), or resuming an open PR (continue-pr)."
 disable-model-invocation: true
 compatibility: Requires Git 2.x, Python 3.10+, and repository verification tools. PR creation and merges require gh or an equivalent PR CLI; without remote access, prepares verified local topic branches and reports pending delivery steps. Optional companion land-pr is not required; when absent, verify and merge using matching exact-head checks.
 ---
@@ -14,7 +14,7 @@ Never speculate about unfinished intent, never run `git stash`, `git reset --har
 ## 1. Read-only discovery
 
 1. Record the requested target (`--repo <path>` or `--repos-root <dir>`) and active session authority (audit-only, PR-ready isolated branches, or explicit merge).
-2. For scheduled or shared runs, serialize execution with `flock` (or acquire an atomic TTL lease lock `os.O_CREAT | os.O_EXCL` carrying `run_id`, UTC `started_at`, and `ttl_minutes`, never relying on a transient child `os.getpid()`). Keep scheduled sweeps in a 3-phase airlock: deterministic `0`-token scan/queue prep outside the agent sandbox -> single-cluster isolated sandboxed author + blind independent reviewer -> deterministic `0`-token bare-repo verifier and draft-PR publisher.
+2. For scheduled or shared runs, first read the [3-phase airlock](references/intent-and-safety.md#multi-repo-sweep-ordering-3-phase-airlock-and-idempotency) and [lease rules](references/intent-and-safety.md#concurrency-locks-and-atomic-lease-hygiene), and serialize execution with `flock` or the atomic TTL lease described there. No single context may hold live filesystem access, untrusted diffs, and push credentials together.
 3. Run this bundle's parallel read-only scanner from any location, resolving the script path relative to this bundle:
 
    ```sh
@@ -27,8 +27,9 @@ Never speculate about unfinished intent, never run `git stash`, `git reset --har
 5. Apply sweep guards before mutating or cloning:
    - Skip worktrees with `recently_modified: true` (`stale_minutes < min_stale_minutes`, falling back to `.git/index` mtime when dirty paths are missing or deleted) or matching live `pgrep`/`lsof`/session activity as `ACTIVE_SESSION_SKIP`.
    - Skip worktrees matching `dirty_fingerprint` in prior automation ledgers or open PR bodies/markers (`<!-- dirty-fingerprint: <fp> -->`) as `ALREADY_OPEN_PR`, plus redundant `duplicate_of_worktree` copies (preferring named/default branches; note `clean_worktrees_omitted` and exact `*_count` / `omitted_paths_count` totals).
-   - For `heavily_behind: true` worktrees (`>= 50` commits behind `<default>`), verify whether those changes already landed on `<remote>/<default>` before creating a branch.
-   - Verify `likely_scratch_only: true` artifacts (logs, temp files, IDE workspace UI noise) with proof rather than landing them as code PRs.
+   - For `heavily_behind: true` worktrees (`>= 50` commits behind `<default>`), check `git log` and remote PR history for whether those changes already landed on `<remote>/<default>` before creating a branch.
+   - Verify `likely_scratch_only: true` artifacts (untracked `.log`, `.tmp`, `.orig`, `.rej`, IDE workspace noise) with proof, then mark them `SCRATCH_OR_DISPOSABLE`.
+   - Process dirty default branches (`on_default_branch: true`) before feature branches.
 
 ## 2. Prove intent from evidence
 
@@ -60,7 +61,7 @@ Never mutate a live dirty checkout while reviewing, splitting, or revising work.
 
 1. Create an isolated clean clone off verified `<remote>/<default>` (`git clone --reference-if-able <live> --dissociate <origin_url>` so sandbox runs never borrow live `.git/config`/hooks) and branch `auto/dirty-<YYYYMMDD-HHMM>-<slug>` (never ship from `main` or `master`). When refreshing an existing clone inside the isolated work directory, clear it safely via Python `shutil.rmtree` inside `WORK/` and re-clone.
 2. Import only vetted regular files and `git diff --no-ext-diff --no-textconv --binary HEAD` hunks belonging to one logical cluster (refuse symlinks, secrets, and nested gitignored checkouts inside meta-repos). Stage newly imported files inside the isolated clone before running tracked-doc link or hygiene checkers.
-3. Review against repository `AGENTS.md`, coding standards, simplicity, and AI-authoring defect checks (no speculative wrappers, duplicated truth, swallowed errors, unguarded numeric boundaries, or stale comments). Apply only minimal revisions required to complete and harden the verified intent.
+3. Review against repository `AGENTS.md` and coding standards. Apply only the minimal revisions required to complete and harden the verified intent.
 4. Run every required repository check and test suite on the isolated head. Record exact commands and exit codes, keeping `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` distinct.
 
 ## 4. Independent review
@@ -71,7 +72,7 @@ Run a fresh read-only independent review over the exact `<base>...HEAD` diff (st
 
 1. Within explicit push/PR authority, fetch the isolated branch into a trusted bare clone (never run publisher `git` commands inside an agent-writable tree), verify protected-path blocklists, leak scans, review approval on exact SHA, and push a draft or review-ready PR embedding `<!-- dirty-fingerprint: <fp> -->`, reconstructed intent evidence, included/excluded dirty paths, gate receipts, and review verdict.
 2. Merge only when explicitly authorized, after high-risk disclosure, with `land-pr` (when installed) or matching exact-head checks, clean base overlap checks, and post-merge commit verification.
-3. **Live checkout protection:** Leave live dirty checkouts completely untouched under scheduled or PR-only authority; perform post-merge live checkout cleanup only via an explicit manual reconcile step after verifying 100% landed on `<remote>/<default>`, archiving diffs and untracked files under `0700`/`0600` permissions outside the repo, checking for diverged hunks (refusing destructive reset when live hunks differ), and never running `git clean -x`.
+3. **Live checkout protection:** Leave live dirty checkouts completely untouched under audit-only, scheduled, or PR-only authority. Clean one up only in an explicit manual reconcile that follows [the backup and divergence checks](references/intent-and-safety.md#protecting-and-backing-up-live-checkouts). Never run `git clean -x`.
 
 ## 6. Finish
 

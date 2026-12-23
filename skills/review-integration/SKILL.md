@@ -10,9 +10,8 @@ compatibility: Requires source access. Discover the actual client, server and sc
 Invocation guard: run only when the user explicitly names `/review-integration`, `$review-integration`, or `review-integration` (Antigravity and GitHub Copilot included).
 If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
-Identify real problems in the client-API integration layer. Report only issues with
-demonstrable impact on development velocity, type safety, data consistency, or
-maintainability, and a reachable input or caller.
+Find client-API integration problems that have a reachable input or caller and a demonstrable
+impact on development velocity, type safety, data consistency, or maintainability.
 
 Keep this review read-only unless the user also authorizes fixes. Read applicable repository
 instructions and bind the requested feature, paths, and revision before examining contracts.
@@ -42,8 +41,6 @@ or blocked. Follow shared contracts and callers beyond a named file when needed
 to understand it; keep any fixes within the authorized scope. Work in bounded
 batches for a large request and keep remaining paths visible. A partial sample
 cannot support a clean full-scope verdict.
-
-Ready: every scoped integration point is inventoried with an owner or named block.
 
 ## 2. Assess
 
@@ -95,8 +92,6 @@ When the stack is unclear:
 | No TypeScript types found | Inspect the actual contract mechanisms; report only a proven mismatch |
 | Mixed stack (multiple backends) | Analyze each integration point separately |
 
-Ready: each scoped entity has a boundary ledger and every applicable focus area is checked or marked unavailable.
-
 ## 3. Report
 
 For each finding, provide:
@@ -116,10 +111,11 @@ Constraints:
 - Client validation gives feedback and server validation protects the trust boundary; keep
   both when they serve these distinct roles. Consolidation must preserve authorization,
   tenant scope, input validation, and backward compatibility for other API consumers.
-- Some transformations are intentional.
+- Some transformations are intentional. A single camelCase to snake_case layer is standard
+  convention, not a finding.
 - Account for other API consumers and compatibility before recommending a response change.
 
-### Good Finding
+### Example finding
 
 | Field | Value |
 |-------|-------|
@@ -129,11 +125,6 @@ Constraints:
 | Issue | User role stored as integer in DB, returned as integer by API, mapped to string enum in service via hardcoded lookup |
 | Impact | Mapping table in both backend and frontend. New role requires updating both or client shows "undefined" |
 | Fix | Find the owner of the role contract and coordinate a correction that preserves other consumers and supported versions |
-
-### Bad Finding (Don't Report)
-
-The client uses camelCase and the database snake_case. A single transformation layer is the
-standard convention.
 
 ## Completion
 

@@ -10,16 +10,8 @@ compatibility: "Requires Python 3.10+ for scripts/wildcard.py (standard library 
 
 # Creative Direction
 
-When asked for creative ideas without direction, models average toward predictable defaults. Even when told to "be original," they settle on the second most obvious cliché. Replace guessing with four deliberate phases: **prime**, **widen**, **choose**, and **lock board & spec**.
-
-## Quick reference
-
-| Phase | Action | Output / Script |
-| --- | --- | --- |
-| 1. Prime | Lock constraints, list both reflex clichés to ban, state what counts as a hit | Written hit criteria and constraints |
-| 2. Widen | Sample far domains via seeded operator cards instead of random brainstorming | `scripts/wildcard.py` |
-| 3. Choose | Define one open axis and 3-4 mutually exclusive positions on it, plus cuts | Ranked directions and eliminated candidates |
-| 4. Lock Board & Spec | Keep 3-6 role-tagged references in one lighting world; write exact brand spec | [Brand Identity Spec](references/brand-spec.md) |
+Work through four phases in order: prime, widen, choose, then lock the board and spec. Do not
+brainstorm from the prompt's noun phrases before Phase 1 and `wildcard.py`.
 
 Run the wildcard sampler from this skill directory or by full path:
 
@@ -51,24 +43,17 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 - Name **one open axis** first (e.g., spatial depth vs. flat schematic print, tactile craft vs. optical instrument, sparse signal vs. dense ledger).
 - Propose **3 or 4 directions** that sit meaningfully apart on that axis. Four color variations of the same layout are one direction, not four.
 - For each candidate, state: **title**, **one-sentence intent**, **where it wins**, **when it breaks**, and **what gets cut** if another wins.
-- Explicitly name **what you already eliminated** and why. Showing cuts proves range and stops rejected defaults from creeping back in.
+- Explicitly name **what you already eliminated** and why.
 - Force a decision: ask which direction leads and which single element (if any) to borrow from another, plus an explicit "none of these, push along X" escape hatch. Unattended, pick the option that scores highest against Phase 1's hit line, label it provisional, and continue.
 
 ## Phase 4: Lock moodboard and brand spec
 
-- **Trim the board to 3-6 references total.** Eighteen unsorted images contradict each other.
+- **Trim the board to 3-6 references total.**
 - **Keep moodboard intake clean and rights-safe:** inspect third-party references to summarize their layout, lighting, texture, and palette in one written Style Anchor sentence, and feed image files into generation tools only for your own rendered base plates or project-owned assets.
 - **Give every surviving item a single job:** `light`, `palette`, `material`, `silhouette`, `typography`, or `composition`, plus one explicit anti-reference ("use this metal texture; do not adopt its studio glare").
 - Search the reference library for each decision when available. Inspect previews, cite the cards used and record what to adopt or avoid.
 - **Enforce one lighting world** per board (never mix soft overcast sky with hard on-camera strobe in one direction).
 - When establishing a visual identity, complete [the brand identity spec](references/brand-spec.md) before drafting SVG logos (`svg-illustration`), web surfaces (`web-app-design`), 3D lookdev (`blender-scene`), graded film plates (`video-color-grade`), or composited type (`text-overlay`). Use the motion and diagram sections when the identity needs them.
-
-## Common mistakes
-
-- Brainstorming directly from the prompt's noun phrases without running Phase 1 or `wildcard.py`.
-- Presenting four minor palette swaps as "distinct concept directions."
-- Keeping an ambiguous reference on a board without naming the single attribute it owns.
-- Shipping an undirected middle-ground default (centered subject, flat front light, rounded sans-serif, gradient sheen) because an axis was left unnamed.
 
 ## Completion
 

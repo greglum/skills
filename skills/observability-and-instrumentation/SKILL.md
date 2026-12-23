@@ -7,19 +7,7 @@ compatibility: Works with repository source using the project's existing logging
 
 # Observability and instrumentation
 
-Instrument production paths alongside feature code so on-call responders can query failures directly. Read repository instructions and existing logging, metrics, and tracing modules first so new telemetry matches the stack. **Audit/review** requests inspect telemetry coverage, cardinality, redaction, and alert/runbook wiring without modifying files; **instrumentation** requests edit authorized paths only. Respect repository gates and never commit, push, deploy, or change infrastructure without explicit authorization.
-
-## Scope and sibling boundaries
-
-Use this skill when adding or reviewing telemetry for production services, endpoints, queues, retries, external integrations, alerts, or runbooks.
-
-Route adjacent tasks to their owners:
-
-- Isolate an active failure or latency regression now: `diagnosing-bugs`.
-- Validate sensor channels against a unit, rate, and timestamp contract: `telemetry-contract`.
-- Detect or score anomalies in valid sensor streams: `telemetry-anomalies`.
-- Audit cloud spend, free-tier cliffs, or cloud account alerts: `cloud-ops-audit`.
-- Review sensitive-data boundaries when masking or allowlist rules are uncertain: check whether `security-audit` is available and delegate that check (if unavailable, name `security-audit` and report that review as unrun).
+Read repository instructions and existing logging, metrics, and tracing modules first so new telemetry matches the stack. **Audit/review** requests inspect telemetry coverage, cardinality, redaction, and alert/runbook wiring without modifying files; **instrumentation** requests edit authorized paths only. Respect repository gates and never commit, push, deploy, or change infrastructure without explicit authorization.
 
 ## Instrumentation workflow
 
@@ -27,27 +15,21 @@ Load [signals, OpenTelemetry setup, and runbook templates](references/signals-an
 
 ### 1. Define 2 to 4 on-call questions first
 
-Before editing code, write down two to four questions an on-call engineer will ask when the feature fails or slows down. For an outbound webhook worker:
-
-1. What share of deliveries succeed on the first attempt vs after retries?
-2. When deliveries fail permanently, which error codes and target hosts fail most?
-3. Did downstream response time or queue wait age shift before failures spiked?
+Before editing code, write down two to four questions an on-call engineer will ask when the feature fails or slows down. For an outbound webhook worker: first-attempt vs after-retry success share, which error codes and target hosts fail permanently, and whether response time or queue age shifted first.
 
 Drop any signal that does not help answer one of these questions.
 
 ### 2. Choose the right signal
 
-- **Structured log (`log`)**: answers **why** one specific request or job failed (`requestId`, `errorCode`). Cost grows with traffic.
-- **Metric (`metric`)**: answers **that** something broke or slowed and **how often or fast** in aggregate. Cost stays fixed per label set.
-- **Trace (`trace`)**: answers **where** time or errors occurred across internal stages and downstream hops for one run. Usually head-sampled with error retention.
+Use a structured `log` for **why** one request or job failed (`requestId`, `errorCode`), a `metric` for **that** and **how often or fast** in aggregate, and a `trace` for **where** time or errors occurred across hops.
 
 ### 3. Emit structured JSON logs with correlation and entry points
 
 - Emit JSON objects with a stable snake_case `event` name and typed fields instead of interpolated strings.
-- Use consistent levels: `error` (broken invariant or unrecovered failure needing investigation), `warn` (degraded path handled by retry or fallback), `info` (lifecycle milestone), and `debug` (diagnostic detail off in production by default).
+- Use the [log levels](references/signals-and-runbooks.md#log-levels) consistently (`error`, `warn`, `info`, `debug`).
 - Create or accept a `requestId` at every system boundary, bind it to a child logger, and forward it on outbound HTTP headers and queue metadata.
 - When multiple entry points write to one log sink or run the same job (such as `scheduler`, `replay_endpoint`, and `cli`), set an explicit `entryPoint` field alongside `requestId` at startup and propagate both across HTTP and queue boundaries. Use `entryPoint`, not `source`, because Elastic Common Schema (ECS) reserves `source.*` for network fields; never guess entry points later from expiring scheduler or process logs.
-- Enforce a strict field allowlist so secrets, tokens, passwords, cookies, payment fields, and raw PII never reach logs or spans. Never log whole request bodies or raw header maps; hand off unclear sensitive-data cases to `security-audit` when available.
+- Enforce a strict field allowlist so secrets, tokens, passwords, cookies, payment fields, and raw PII never reach logs or spans. Never log whole request bodies or raw header maps; hand off unclear masking or allowlist rules to `security-audit`, or report that review as unrun when it is unavailable.
 
 See [structured logging and runLog patterns](references/signals-and-runbooks.md#structured-logging-and-runlog-patterns).
 
@@ -74,16 +56,9 @@ See [OpenTelemetry setup and manual spans](references/signals-and-runbooks.md#op
 - Alert on user-facing symptoms (`5xx` rate, `p99` latency, queue age), not isolated resource causes (CPU load, single pod restart), which belong on dashboards.
 - Keep two severities only: `page` (user impact now, act immediately) and `ticket` (degradation trend, act this week). Require an SLO or baseline threshold plus duration, require a real human action (delete self-healing noise), and link a runbook.
 - Add runbooks under `docs/runbooks/<alert-slug>.md` using a minimum three-line structure (what it means, first check, escalation path). Expand only when branching requires it, and update runbooks before closing incidents.
-- Verify live telemetry before finishing via fault injection in staging (or a local collector harness): locate an induced failure in JSON logs by `requestId` and `entryPoint` with zero leaked secrets, confirm bounded RED/USE series and `p95`/`p99` quantiles, trace one request across service and queue boundaries, and test-fire each alert to confirm routing and runbook links. If staging or a collector is unavailable, validate schemas, allowlists, and label bounds locally and report live checks as unrun.
+- Verify live telemetry before finishing via fault injection in staging (or a local collector harness), covering every item in [the pre-launch verification gate](references/signals-and-runbooks.md#pre-launch-telemetry-verification-gate). If staging or a collector is unavailable, validate schemas, allowlists, and label bounds locally and report live checks as unrun.
 
-See [runbooks and alert hygiene](references/signals-and-runbooks.md#runbook-template-and-alert-hygiene) and [the pre-launch verification gate](references/signals-and-runbooks.md#pre-launch-telemetry-verification-gate).
-
-## Anti-patterns to reject
-
-- Shipping retries, queues, or external API calls with no new telemetry.
-- String-interpolated logs, missing `requestId`, missing `entryPoint` on multi-entry sinks, or logged request bodies and secrets.
-- Unbounded metric labels (`userId`, raw URL, error text) or mean latency without histograms.
-- Paging on CPU/disk while user errors go unmonitored, or alerts without runbooks.
+See [runbooks and alert hygiene](references/signals-and-runbooks.md#runbook-template-and-alert-hygiene).
 
 ## Completion
 

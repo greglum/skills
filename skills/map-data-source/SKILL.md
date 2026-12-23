@@ -6,14 +6,9 @@ compatibility: Scripts need Python 3.10+ and only its standard library. They run
 
 # Map a data source
 
-Turn data nobody has explained yet into a source map, a data dictionary and a claims file.
-Every statement in them points to evidence: a count from the tools, a cited document or a
-named person. This skill describes data. It does not clean, model or load it.
-
-Without evidence, an agent glosses columns from their names, assumes a key without counting,
-trusts approximate distinct counts, double counts through a non-unique join, reads `-1` or
-`9999` as data, mixes event time with load time, profiles one file of a drop and misses
-drift in the others, and states guesses as facts. Each step below blocks one of these.
+Produce a source map, a data dictionary and a claims file. Every statement in them points to
+evidence: a count from the tools, a cited document or a named person. This skill describes
+data. It does not clean, model or load it.
 
 Run the tool as `python3 -B -I <skill-dir>/scripts/map_data.py <command> ...`. Exit 0 means done,
 1 means findings (check-claims only) and 2 means invalid input. On exit 2 (unsupported
@@ -64,7 +59,8 @@ subset of it, is listed with status `unique` and `null_rows` 0; if a subset is e
 grain sentence may be too wide. `unique_with_nulls` is not a clean key. In small tables, accidental unique
 sets appear; pick the one that matches the grain sentence, and say why. A column `named like
 an identifier but not unique` is a finding to report. Approximate profiles from other tools
-are leads, never proof. Read [methods](references/methods.md) for why grain comes first.
+are leads, never proof. [Methods](references/methods.md) has the same checks as SQL for data
+too large for the scripts.
 
 ## 4. Joins
 

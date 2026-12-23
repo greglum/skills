@@ -13,9 +13,8 @@ compatibility: >-
 
 # Sound Design
 
-Create clean, restrained, commercially cleared audio assets and cues for UI interactions,
-interactive 3D worlds, and standalone sound kits. Always optimize for listener comfort and
-semantic clarity; never assume sounds succeeded because an audio file exists on disk.
+Create restrained, commercially cleared cues and sound kits. An audio file on disk is not proof
+that a sound works; run the step 4 audit.
 
 ## 1. Define cue roles and where silence belongs
 
@@ -50,7 +49,7 @@ Done when the cue table lists role, host target, duration budget, and mute/acces
 - **Optional CLI catalog (`Leonxlnx/earshot`):** if already installed or user-approved to install
   via GitHub (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`), `earshot sfx`
   and `earshot kit` can render parameterizable cue kits and `kit.lock.json` onset/peak metadata.
-  **NEVER run bare `pip install earshot`**: the PyPI package named `earshot` is an unrelated
+  Never run bare `pip install earshot`: the PyPI package named `earshot` is an unrelated
   project.
 
 Done when every cue has an approved, commercially clear synthesis method or documented stem.

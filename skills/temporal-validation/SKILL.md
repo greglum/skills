@@ -12,10 +12,6 @@ plans and checks evaluation for tabular or time-series ML data splits. It does n
 models, change data or pick a model for you; for tool-using, coding, or web agent time-gated
 sandbox isolation and eval suites, route to `agent-evals`.
 
-Random splits on time-ordered data look better than the model will do in use. Rows from one
-session or event leak through shared conditions. A feature joined on event time can carry values the
-model would not have had yet. Fix these before reading any metric.
-
 ## 1. Write the temporal contract first
 
 Before touching data, write `contract.json` in the task's record using the
@@ -118,8 +114,8 @@ and exit codes for `temporal.py plan`, `temporal.py audit`, and `baseline.py`, t
 `regime_notes`, and limits. Spread across folds matters more than the mean. State what the audit
 cannot prove: it trusts the supplied availability times, and a synthetic fixture pass does not
 show that a real pipeline joins on availability time.
-Done when: every fold is accounted for with clean audit evidence, per-fold baseline comparisons,
-and command/exit-code receipts.
+Done when: every fold, including failed and skipped ones, has its audit result and baseline
+comparison or a stated reason.
 
 Read [sources and departures](references/sources.md) only when checking provenance or design
 departures.

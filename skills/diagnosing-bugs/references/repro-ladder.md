@@ -19,7 +19,7 @@ Pick the earliest rung that reliably reaches the broken behavior with low setup 
 
 ## Tightening latency, signal sharpness, and determinism
 
-Treat your reproduction command like an engineering tool. Once a slow or noisy loop reproduces the bug, refine three axes:
+Once a slow or noisy loop reproduces the bug, refine three axes:
 
 - **Speed:** Narrow test filters to a single case, skip unrelated boot tasks when a lower seam still reproduces faithfully, reuse prebuilt binaries, and keep immutable fixtures cached in a local temp folder. Target seconds, not minutes.
 - **Signal sharpness:** Assert directly on the reported symptom (specific exception class, field mismatch, missing DOM element, or latency ceiling). A generic nonzero exit check lets unrelated setup errors masquerade as the bug.
@@ -27,7 +27,7 @@ Treat your reproduction command like an engineering tool. Once a slow or noisy l
 
 ## Amplifying non-deterministic and concurrency bugs
 
-A bug that reproduces 1% of the time cannot drive fast hypothesis testing. Raise the failure rate until it triggers reliably (ideally >= 50% or within a short repeat batch):
+Raise the failure rate until it triggers reliably (ideally >= 50% or within a short repeat batch):
 
 - **Repeat batches:** Wrap the trigger in a 100x to 1000x loop and report the observed rate (`k / N` failures) with exact command parameters.
 - **Contention and concurrency:** Run multiple workers, threads, or async tasks simultaneously against the same shared key, row, file, or lock.
@@ -48,8 +48,6 @@ Use bisection when a regression appeared between a known-good state and a broken
 4. Once `git bisect` identifies a culprit commit, manually check out that commit and its parent (`<commit>^`) to confirm the parent passes and the culprit fails with the exact reported symptom. Run `git bisect reset` when done.
 
 ## Performance regression baseline protocol
-
-Never guess bottlenecks from reading code or rely on a single noisy timing run.
 
 1. **Declare workload conditions:** Record input size, cardinality, cold vs warm cache state, concurrency level, dataset shape, and machine/OS scheduling context.
 2. **Capture a baseline measurement first:** Discard initial warmup iterations when measuring steady-state throughput or latency (measure cold startup separately if startup is the reported defect). Run enough measured samples (`N >= 10` or until variance stabilizes) and report min, median, p95, max, sample count, and allocation/memory metrics when relevant.

@@ -6,10 +6,7 @@ compatibility: The bundled offline planner requires Python 3.10+. Live collectio
 
 # Plan a PR stack
 
-Return dependency waves with evidence for every edge and visible gaps. Use this for a set
-of stacked PRs; resuming or rebasing one PR belongs to `continue-pr`, watching live CI or
-reviews belongs to `monitor-pr`, and assessing merge readiness or landing belongs to
-`land-pr` or the repository's delivery workflow.
+Return dependency waves with evidence for every edge and visible gaps.
 
 1. Bind the target repository, selected PR numbers, observation time, and requested finish.
    Stop and report without collecting a snapshot if fewer than two PRs are in scope or if
@@ -43,9 +40,8 @@ reviews belongs to `monitor-pr`, and assessing merge readiness or landing belong
    and hand off to the repository's live review, checks, protection, and queue gates. Hand
    off actual landing to `land-pr` (explicitly invoked) or the repository's merge workflow.
 
-The bundled tool reads only its input file and writes JSON to `stdout`. It performs no Git or
-network operations. It does not infer semantic coupling, parse PR prose, judge reviews,
-validate test execution, restack branches, operate a merge queue, or estimate savings.
+The bundled tool does not infer semantic coupling, parse PR prose, judge reviews, validate test
+execution, restack branches, operate a merge queue, or estimate savings.
 
 Read [sources](references/sources.md) only when checking source provenance, intentional
 limits, or recheck triggers.

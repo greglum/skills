@@ -6,13 +6,8 @@ compatibility: Scripts need Python 3.10+ and only its standard library. They run
 
 # Telemetry contract
 
-Confirm that telemetry means what the analysis assumes before anyone fits, plots or ranks it.
-This skill reports contract violations. It does not repair data, find faults in valid data or
-design validation splits.
-
-A generic profile misses the costly errors here: a channel recorded in bar but read as kPa,
-a saturated sensor read as a real peak, zeros that are dropouts, a rate that drifts, a clock
-that runs backwards, and sensor time confused with ingest time.
+Report contract violations before anyone fits, plots or ranks the data. This skill does not
+repair data, find faults in valid data or design validation splits.
 
 1. **Find or write the contract.** Look for an owning spec, schema, data dictionary or
    pipeline assertion first. Each channel needs a name, unit, expected sample rate, physical
@@ -76,8 +71,7 @@ that runs backwards, and sensor time confused with ingest time.
    valid. Then give file-level time results: regressions, duplicates, gaps over the threshold,
    and lag range with negative and late counts. End with the contract status, what it rests on,
    and the limits below.
-   Done when: every channel and time check has exact distinct counts, decision-impact triage,
-   contract status, stated limits, and command/exit-code receipts.
+   Done when: every channel and time check is reported with these counts or as unchecked.
 
 ## Limits
 

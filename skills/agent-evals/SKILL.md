@@ -6,7 +6,7 @@ compatibility: Bundled CLI (scripts/eval_kit.py) needs Python 3.10+ stdlib only.
 
 # Agent evals
 
-Build evals that catch real agent failures, stay immune to hindsight and self-preference bias, and block silent regressions hidden behind aggregate averages. Treat the full agent stack (model + harness + tools + skills + retrieval) as the unit under test.
+Treat the full agent stack (model + harness + tools + skills + retrieval) as the unit under test.
 
 Enter at the stage the task needs, or run the full five-stage stack in order. Keep temporary eval sandboxes, transcripts, and sealed keys in an OS temp directory unless the user asks to commit a durable eval suite in the repository.
 
@@ -42,9 +42,9 @@ python3 -B <skill-dir>/scripts/eval_kit.py validate-rubric rubric.json
 Read [isolation and time travel](references/isolation.md) before launching any coding, RAG, or web agent trial.
 
 1. **Freeze the world before every trial:**
-   - **Coding tasks:** materialize a fresh single-commit checkout with future git history, remotes, tags, and reflogs stripped so the agent cannot run `git log` to read future fixes or tests. Keep held-out tests outside the workspace during execution and restore them from a clean read-only copy before grading to block test tampering.
-   - **Web, research, or forecasting tasks:** pin a full ISO-8601 UTC clock, seal direct outbound internet access, and serve both search and fetch from a point-in-time archive or frozen snapshot (never raw search date filters such as `before:` or `published_date`, which leak via in-place page edits, crawl-vs-publish drift, and live embeds). Run the three-mode leakage diagnostic (no-search, time-gated, live) and unit-test the time gate before and after a hard release timestamp.
-   - **Clean per-trial state:** spawn an isolated workspace, empty cache, and fresh per-trial temp directory so trial 1 cannot leak binaries or files into trial 2.
+   - **Coding tasks:** materialize a fresh single-commit checkout with future git history, remotes, tags, and reflogs stripped so `git log` cannot reveal future fixes or tests. Keep held-out tests outside the workspace during execution and restore them from a clean read-only copy before grading.
+   - **Web, research, or forecasting tasks:** pin a full ISO-8601 UTC clock, seal direct outbound internet access, and serve both search and fetch from a point-in-time archive or frozen snapshot, never raw search date filters such as `before:` or `published_date`, which leak. Run the three-mode leakage diagnostic (no-search, time-gated, live) and unit-test the time gate before and after a hard release timestamp.
+   - **Clean per-trial state:** give each trial its own workspace, empty cache, and temp directory.
 2. **Run multiple trials (`k = 3` to `5`):** single runs hide variance. Track both `pass@k` (capability: succeeds at least once in `k` tries) and `pass^k` (consistency: succeeds all `k` times in a row).
 3. **Audit isolation and strip variant labels before grading:**
 
@@ -109,7 +109,7 @@ python3 -B <skill-dir>/scripts/eval_kit.py score --trials trials.json --k 1,3
 
 Read [feature maps and lifecycle](references/feature-maps.md) for lane thresholds, saturation graduation, and production intake.
 
-Never ship on one aggregate accuracy average. Slice every run by capability, lane (`regression` vs. `capability`), latency, and token/USD cost:
+Never ship on one aggregate average. Slice every run by capability, lane, latency, and token/USD cost:
 
 ```sh
 python3 -B <skill-dir>/scripts/eval_kit.py feature-map \

@@ -1,18 +1,11 @@
 ---
 name: write-swift
-description: >-
-  Write or revise Swift code using the target toolchain, platform, and language mode
-  (actor isolation, async task ownership, cancellation, error handling). Not for
-  state-machine audits (state-machine-audit), iOS UI checks (ios-ui-check), macOS cold
-  launch (half-bounce-launch), or language migrations.
+description: Write or revise Swift code using the target toolchain, platform, and language mode (actor isolation, async task ownership, cancellation, error handling). Not for state-machine audits (state-machine-audit), iOS UI checks (ios-ui-check), macOS cold launch (half-bounce-launch), or language migrations.
 compatibility: Requires the project's Swift toolchain and build environment for compilation. Package checks can run without Apple UI tools; platform builds and device behavior require their own SDK and runner. Without them, report source-only findings and unrun checks.
 ---
 
 # Write Swift
 
-Deliver the requested Swift change with its existing owner and build contract. A greenfield
-choice starts with a concrete type and the least shared mutable state needed. An existing
-project's architecture and compatibility constraints decide whether that choice fits.
 For read-only audits of implicit state machines or statechart mapping without editing Swift
 code, use `state-machine-audit`.
 
@@ -79,8 +72,7 @@ and device behavior need their own applicable running-app checks.
 
 Finish when the requested behavior and required gates pass, or state the blocker. Report the
 toolchain/target, changed owner, exact build and test commands with exit codes, and separate
-passed, failed, unavailable, and unrun checks. Do not claim native selection or general skill
-benefit from a successful build.
+passed, failed, unavailable, and unrun checks.
 
 ## Sources
 

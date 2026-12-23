@@ -65,14 +65,10 @@ options in order, stopping at the first that preserves the repository's contract
    instruction owner only when an unenforced boundary must remain inline, and report that it
    remains unenforced.
 
-Explain why higher levels do not fit. Reuse the existing owner; a second policy table, hook,
-framework, or CI job needs a concrete gap. Apply coherent caller migrations when architecture
+Reuse the existing owner; a second policy table, hook, framework, or CI job needs a concrete gap. Apply coherent caller migrations when architecture
 is the fix. Preserve authorization, privacy, concurrency, error handling, and accessibility.
 Follow the applicable test policy. During authorized cleanup, trim redundant checks while
 preserving the regression proof, distinct contracts and required gates. Keep uncertain cases.
-
-Give each selected class one enforcement owner and a reviewable change, or document
-why the evidence supports leaving it alone.
 
 ## 3. Prove prevention and preservation
 
@@ -98,21 +94,15 @@ Run affected checks and the required delivery gates. Keep failed, unavailable, a
 checks distinct. Stop dependent delivery on a failure; continue safe diagnosis. Report the
 actual local or CI wiring, without inventing CI where none exists.
 
-Done when the old mistake is rejected, the correction passes, and required preservation
-checks pass, or the unresolved limit is explicit and dependent delivery is stopped.
-
 ## 4. Review and repeat within the requested bound
 
-Review the complete change against evidence, repository rules, and task intent. Use an
-independent reviewer when authorized and available; otherwise disclose self-review. Resolve
-confirmed findings, rerun affected checks after edits, and review the revised head. Do not
-repeat unchanged checks just to count a pass.
+Use an independent reviewer when authorized and available; otherwise disclose self-review.
+Resolve confirmed findings, rerun affected checks after edits, and review the revised head.
 
 When the user requests several runs, keep one worktree and record each run's base/head,
 examined evidence, classes, changes or no-change result, proof, and review outcome in the
-existing task record, or in the final report or session scratch notes when no task record
-exists. Each run reassesses current evidence. A clean run is a valid result; neither a quota
-of edits nor repeated speculation establishes a new class. Stop at the requested bound and
+existing task record or the final report. Each run reassesses current evidence. A clean run is
+a valid result; neither a quota of edits nor repeated speculation establishes a new class. Stop at the requested bound and
 report any unfinished work.
 
 Keep rule-to-enforcement links at the existing rule owner when they help future changes.

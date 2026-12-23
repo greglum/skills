@@ -1,20 +1,14 @@
 ---
 name: analyze-agent-history
-description: >-
-  Count repeated human corrections and coverage limits in Codex, Copilot, Claude Code, or
-  Antigravity transcripts or repo logs. Emits counts only, edits nothing. Not for general
-  retros (retro), commit retros (retro-guardrails), tool friction (retro-agent-friction),
-  code fixes (encode-correction), or rule updates (learn-taste).
+description: "Count repeated human corrections and coverage limits in Codex, Copilot, Claude Code, or Antigravity transcripts or repo logs. Emits counts only, edits nothing. Not for general retros (retro), commit retros (retro-guardrails), tool friction (retro-agent-friction), code fixes (encode-correction), or rule updates (learn-taste)."
 compatibility: Requires Python 3.10+, stdlib (with sqlite3) and git for --repo. Supports Codex rollout, Copilot session-event, Claude Code transcript, and Antigravity brain JSONL shapes; --repo reads ~/.claude/projects, ~/.codex/sessions, and ~/.gemini/antigravity. No install or model service is required.
 ---
 
 # Analyze agent history
 
 Turn selected history exports, or this repository's own sessions, into a text-free candidate
-ledger (`retro` redirects raw-session-feedback requests here rather than triaging them
-itself). A lexical cue
-can flag a request for inspection; it cannot establish that an agent made a mistake, that
-several messages describe distinct incidents, or that a person's prompts are good or bad.
+ledger. A lexical cue can flag a request for inspection; it cannot establish that
+an agent made a mistake, that several messages describe distinct incidents, or that a person's prompts are good or bad.
 
 ## Bind the input
 

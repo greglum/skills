@@ -19,10 +19,8 @@ repeat has a stated user reason, and the chrome around the content is no heavier
 needs. Nothing the user could do before is lost, and every claim rests on a rendered capture or
 a file and line.
 
-Noise is rarely one bad component. It is a tab strip under a tab strip, a count in the header
-that repeats the chart headline below it, four bordered bands before the first row of data.
-Each piece looks fine in isolation, so review the whole screen and the screens around it, not
-component by component.
+Judge the whole screen and the screens around it, not component by component: each piece of a
+noisy screen usually looks fine in isolation.
 
 Two modes. **Audit** changes nothing; use it when asked to review, audit, or check, and as the
 first pass over any screen. **Edit** applies the fixes; use it when asked to simplify, declutter,
@@ -73,9 +71,7 @@ consolidate, or fix. Edit mode does not authorize commits, pushes, merges, or de
    available) with a neutral prompt that names no expected problem; parent-verify each thing it
    raises. After merge, check the shipped build, not the branch: audit notes and branch
    captures can describe changes that never landed.
-7. **Report.** Navigation map and ledger summaries; findings by rule with evidence and verdict;
-   the parity checklist with each item checked; covered and uninspected cells; checks run with
-   results; owner decisions as short yes/no questions.
+7. **Report.** Follow the [report skeleton](references/ledger.md#report-skeleton).
 
 Where the project lets it, propose turning settled verdicts into checks so the noise does not
 return: navigation derived from one registry, a limit on visible switching layers, one primary
@@ -92,10 +88,9 @@ acceptance explicitly unverified.
 
 ## Companions
 
-Use `deslop-ui` for generic AI-looking visuals once structure is settled, `fit-surface` for
-overflow and width, `audit-web-ui` for keyboard and form defects, and `ios-ui-check` for native
-iOS assistive checks. When absent, do the checks those skills would add by hand or name them
-unrun.
+Use `deslop-ui` once structure is settled, `fit-surface` for overflow and width, `audit-web-ui`
+for keyboard and form defects, and `ios-ui-check` for native iOS assistive checks. When absent,
+do those checks by hand or name them unrun.
 
 ## Scripts
 

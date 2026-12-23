@@ -11,7 +11,6 @@ Run `$agent-readiness` in Codex, `/agent-readiness` in Claude Code, or `agent-re
 
 Make the repository easier to change correctly and easier to verify. The deliverable is a
 source-grounded plan with implemented, checked improvements, or an assessment when requested.
-More instructions, tests, agents, or tools are not measures of success.
 
 For an optimize or edit request, write the plan and continue through local implementation in the
 same run. An analyze, plan-only, or assessment-only request stays read-only: return the plan in
@@ -68,11 +67,10 @@ Done when the target revision, ownership, authority, and completion checks are e
 
 ## 2. Discover in bounded parallel lanes
 
-Use native subagents for independent questions that can reduce uncertainty. Give each scout
-the original request, repository path and revision, applicable instructions, one question,
-read-only scope, and a concise return contract: locations, observed behavior, missing proof,
-and proposed disposition. Adapt the number of lanes to available slots and repository size;
-use a small bounded swarm rather than recursive delegation. Inherit model and effort settings.
+Give each scout the original request, repository path and revision, applicable instructions, one
+question, read-only scope, and a return contract: locations, observed behavior, missing proof,
+and proposed disposition. Use a small bounded swarm sized to the repository, without recursive
+delegation. Inherit model and effort settings.
 
 Useful lanes, combined when small:
 
@@ -88,10 +86,9 @@ Useful lanes, combined when small:
 - **Coordination:** instruction routing across the requested harnesses, stale workflows,
   safe parallel edits, review independence, and evidence tied to the tested source.
 
-Scouts do not edit or start another swarm. The parent checks their claims against original
-source and actual commands before accepting them. A worker summary is a lead, not evidence.
-Unavailable commands stay unavailable; record the observed error rather than inferring a
-product defect. Distinguish source inspection, local execution, hosted checks, and live proof.
+The parent checks scout claims against original source and actual commands before accepting them.
+Record an unavailable command's observed error rather than inferring a product defect.
+Distinguish source inspection, local execution, hosted checks, and live proof.
 
 Done when every examined area has located evidence and a disposition: retain, improve,
 blocked, or outside scope. List unexamined areas; do not imply whole-repository coverage.
@@ -144,10 +141,9 @@ Done when every selected item has an owner, bounded scope, acceptance, and proof
   Workers return changed paths, exact checks and statuses, unresolved decisions, and the
   revision or baseline they read.
 - **Extend existing owners:** Trace callers and trust boundaries before changing behavior.
-  Keep valid examples close to the owner so the next agent can copy the right pattern. Extend
-  existing checks before adding a second checker, hook, policy table, verification framework,
-  or token system. Keep always-loaded instructions short and route conditional procedures to
-  their existing owner.
+  Extend existing checks before adding a second checker, hook, policy table, verification
+  framework, or token system. Keep always-loaded instructions short and route conditional
+  procedures to their existing owner.
 - **Follow repository change rules:** Keep move-only refactors separate from behavior changes
   where the repository requires it. Add tests only when they satisfy its test-value policy;
   retain existing tests and gates. A proposed new dependency or external service needs a

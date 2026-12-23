@@ -2,9 +2,9 @@
 name: web-app-design
 description: >-
   Design, build, redesign, or audit a web app UI from references or a DESIGN.md. Audits edit
-  nothing. Not for token/generative UI (design-system-craft, bounded-generative-ui), audits
-  (deslop-ui, fit-surface), interactive 3D (interactive-3d), visual loops (match-visual-target),
-  diagrams (diagram-design, system-anatomy), or motion (animate, ui-motion).
+  nothing. Not for tokens or model-chosen UI (design-system-craft, bounded-generative-ui),
+  AI-look or width audits (deslop-ui, fit-surface), 3D (interactive-3d), target images
+  (match-visual-target), diagrams (diagram-design, system-anatomy), motion (animate, ui-motion).
 compatibility: Reference search, draft briefs, variant-board HTML, verify_visual_evidence.py, and check_pixel_contrast.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 
@@ -12,10 +12,7 @@ compatibility: Reference search, draft briefs, variant-board HTML, verify_visual
 
 Deliver an interface with a clear visual direction that makes the user's actual task easier.
 
-Optional companion skills attach to specific steps when installed: `frontend-design` in Step 4
-for building the surface, `ui-motion` in Steps 4 and 5 for substantial interaction motion, and
-`web-design-guidelines`, `deslop-ui`, or `fit-surface` in Step 5 for source, slop, or broad
-width/state audits. Load only what the task needs; their absence does not block direct work.
+Load only the companion skills the task needs; their absence does not block direct work.
 Repository design owners and the user's brief take precedence over this directory.
 
 ## 1. Establish the product and scope
@@ -133,12 +130,12 @@ affected journey and conditions.
 Compare the render with the brief and chosen references, and read [rendered
 checks](references/rendered-checks.md) when running visual, geometry, or accessibility checks.
 When packaging before/after captures with source hashes, check them with `python3 -B -I <skill-dir>/scripts/verify_visual_evidence.py`.
-For text over photography, gradients, or layered plates, run box-region contrast screening on an
-sRGB text-hidden capture (passing `--units px --scale <dpr>` or per-box `scale`/`cropX`/`cropY`;
-WCAG sign-off requires `--strict-min` passing over the whole box or checking every
-`below_required_px` area against glyph coverage, not `min_ratio_xy` alone), use `--screen-composite`
-only as first-pass screening, and verify outermost 1px edge contact plus `alpha == 255` opaque wipe
-bands with `python3 -B -I <skill-dir>/scripts/check_pixel_contrast.py`.
+For text over photography, gradients, or layered plates, screen an sRGB text-hidden capture with
+`python3 -B -I <skill-dir>/scripts/check_pixel_contrast.py`. Pass `--units px --scale <dpr>` or
+per-box `scale`/`cropX`/`cropY`. WCAG sign-off requires `--strict-min` passing over the whole box
+or checking every `below_required_px` area against glyph coverage, not `min_ratio_xy` alone.
+`--screen-composite` is first-pass screening only. For layered plates, also verify outermost 1px
+edge contact and `alpha == 255` opaque wipe bands with the same script.
 Use installed `web-design-guidelines` for source review, `deslop-ui` for generic UI tells,
 `ui-motion` for interaction motion review, `match-visual-target` for multi-iteration refinement
 against a locked target image, or `fit-surface` for a broad width and data-state

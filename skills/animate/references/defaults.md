@@ -18,16 +18,14 @@ token file over hard-coding it in a component.
 Interface responses stay under about 300 ms. Exits run shorter and travel less than enters
 (for example, a dropdown opening in 200 to 250 ms closes around 150 ms, with modest exit travel
 such as 12px rather than full container height unless sliding off-screen conveys spatial direction).
-A shorter dropdown feels faster at the same work. After the first tooltip in a group opens, open
-its neighbors with no delay and no entrance.
+After the first tooltip in a group opens, open its neighbors with no delay and no entrance.
 
 ## Scale and origin
 
 - Small surfaces (tooltips, popovers, dropdowns) enter from `scale(0.96)` to `0.97`.
 - Large surfaces (modals, dialogs, drawers, panels) enter from `scale(0.98)` to `0.99` so scaling
   does not sweep across too much of the viewport, and exit with an even smaller scale shift (such
-  as `0.99`). Never animate from `scale(0)`.
-- Anchor popovers and menus to their trigger with `transform-origin`; center dialogs on screen.
+  as `0.99`).
 
 ## Easing
 
@@ -40,9 +38,8 @@ its neighbors with no delay and no entrance.
 | Constant motion (progress, marquee) | `linear` |
 
 Built-in `ease-out` is weak for deliberate motion. Never use a slow-start curve (`ease-in`)
-for an entrance or a response to input; it delays the frame the user is watching. When a
-curve outside this table is needed, take it from a published easing collection rather than
-inventing control points.
+for an entrance or a response to input. When a curve outside this table is needed, take it from a
+published easing collection rather than inventing control points.
 
 ## Springs
 

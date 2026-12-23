@@ -128,13 +128,12 @@ Exit codes:
 
 - `0`: `--validate` schema holds, or shrink mode wrote a 1-minimal failing trace
 - `1`: the original trace did not fail, so there is no bug to hand off
-- `2`: the trace, the CLI, or a candidate replay was invalid or timed out
+- `2`: the trace, the CLI, or a candidate replay was invalid or timed out (`--validate`
+  exits `2` when the schema does not hold)
 
-Done when exit `0` leaves JSON that still fails, every one-step deletion
-passes, the Markdown lists the remaining steps in order, and any shareable copy
-has secrets, tokens, cookies, and private URLs redacted across `action`,
-`target`, `value`, `url`, and nested `meta` (or exit `1` confirmed no violation
-to hand off).
+Done when exit `0` leaves JSON that still fails, every one-step deletion passes,
+and any shareable copy is redacted as above, or exit `1` confirmed there is no
+violation to hand off.
 
 ## 5. Hand off
 

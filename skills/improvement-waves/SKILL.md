@@ -24,16 +24,15 @@ Invocation guard: Run this workflow only when the user explicitly names `/improv
 or `improvement-waves`. If selected implicitly, stop without running and ask the user to invoke
 it by name.
 
-Drive vendor- and model-agnostic, advisor-led continuous improvement waves across four axes
-(**cleanup**, **simplification**, **optimization**, and **new features/enhancements**), looping
-through discovery, implementation, blind review, and verification until a fresh read-only advisor
-attests zero remaining unresolved material opportunities across **2 consecutive clean waves**
+Loop through discovery, implementation, blind review, and verification across four axes
+(**cleanup**, **simplification**, **optimization**, **enhancement**) until a fresh read-only
+advisor attests zero unresolved material opportunities across **2 consecutive clean waves**
 (or a configured bound is reached).
 
 ## Modes, authority, and hard boundaries
 
-- **Modes:** Default mode runs continuous waves until `required_clean_waves` (default `2`)
-  consecutive clean waves pass. Supported modifiers: target path or subsystem scope,
+- **Modes:** Default mode runs until `required_clean_waves` (default `2`) consecutive clean
+  waves pass. Modifiers: target path or subsystem scope,
   `--required-clean-waves N`, `--max-waves N`, `--axes <comma-list>`, `--worktree` (isolated
   Git worktree), `--delegation-mode sequential`, and `audit-only` / `plan-only` (run Wave 1
   evaluation only and stop before edits).
@@ -78,16 +77,13 @@ specific model vendors or versions unless the user explicitly requested them.
   self-review (`self_review_disclosed: true` on implementation waves, `capability_tier: "host-sequential"`
   if needed), and expect terminal verdict `CONVERGED_SEQUENTIAL_UNVERIFIED` (never claim independent
   verification or cross-family `CONVERGED`).
-- If running in default `delegated` mode and a required fresh advisor or blind reviewer becomes
-  unavailable mid-run, do not fake freshness, self-approve, or leave unreviewed slices marked as
-  landed in `items_implemented`. If slices were already integrated before a reviewer outage,
-  remove all current-wave edits from the active checkout (reverting back to `base_rev` via
-  `items_reverted` or moving them onto a separate unmerged branch/patch leaving the active
-  checkout at `end_rev == base_rev`, referenced in `open_material_items` with
-  `items_implemented: []`). If any current-wave slice remains in the active checkout, list it in
-  `items_implemented` and re-run gates and blind review on that final `end_rev`. Then record
-  `hard_blocker` naming the unavailable lane so `wave_state.py` stops cleanly with `BLOCKED`
-  and the missing lane marked unavailable.
+- If a required fresh advisor or blind reviewer becomes unavailable mid-run in default `delegated`
+  mode, do not fake freshness or self-approve. Take every unreviewed current-wave edit out of the
+  active checkout, either reverted (`items_reverted`) or moved to a separate unmerged branch/patch
+  referenced in `open_material_items`, so that `end_rev == base_rev` and `items_implemented: []`.
+  Any slice that stays must be listed in `items_implemented` with gates and blind review passed on
+  the final `end_rev`. Then record `hard_blocker` naming the unavailable lane so `wave_state.py`
+  stops with `BLOCKED`.
 
 ## Phase 0: Freeze baseline and wave state
 
@@ -119,24 +115,21 @@ Resolve `<skill-dir>` from this `SKILL.md` path.
 
 ## Phase 1: Continuous improvement waves
 
-Load [wave protocol and rubrics](references/wave-protocol.md) before Wave 1. Execute waves
-continuously without pausing between waves unless a Tier 2 hard blocker halts progress.
+Load [wave protocol and rubrics](references/wave-protocol.md) before Wave 1. Do not pause between
+waves unless a Tier 2 hard blocker halts progress.
 
 For each wave `N`:
 
 1. **Evaluate (Discovery Swarm + Fresh Read-Only Advisor):**
-   - Fan out parallel read-only scouts across relevant improvement axes and route specialist
-     inspections to catalog owners (`review-source`, `tune-tests`,
-     `state-machine-audit`, `security-audit`, `docs-sync`, and explicit-only `audit-ai-code`, `delete-first`,
-     `simplify-code`, or `find-feature-opportunities` when requested). Prefer `local-offload` for
-     oversized log/diff/multi-file reading when available.
+   - Fan out parallel read-only scouts across relevant axes, routing specialist inspections to the
+     owners in [companion skill routing](references/wave-protocol.md#3-companion-skill-routing).
+     Explicit-only owners run only when the user requested them.
    - Pass scout findings, current diff/revision, `rejected_ids`, and `pending_tier2` to a **fresh
      Read-Only Advisor** (`flagship` or `apex`, **medium** effort; `fresh: true` required in
      `delegated` mode).
-   - **Materiality & Clean-Wave Anti-Rubber-Stamp Rule:** The Advisor filters candidates against
-     the Materiality Bar in [wave protocol and rubrics](references/wave-protocol.md) and rejects
-     cosmetic churn, speculative wrappers, or unmeasured guesses. Record any unresolved Tier 0/1
-     material items left open at wave close in `open_material_items`. A clean wave requires
+   - The Advisor filters candidates against the
+     [Materiality Bar](references/wave-protocol.md#1-materiality-bar-four-improvement-axes). Record
+     unresolved Tier 0/1 material items in `open_material_items`. A clean wave requires
      `advisor_attests_clean: true` (zero remaining unresolved Tier 0/1/2-authorized material items),
      `open_material_items: []`, `base_rev == end_rev`, and an `audit_lens` not yet used in
      `clean_streak_lenses`.
@@ -144,9 +137,9 @@ For each wave `N`:
 2. **Decide (Triage & Jedi Council):**
    - Classify each surviving item by door type (`tier0`, `tier1`, `tier2_authorized`,
      `tier2_unapproved`). Park `tier2_unapproved` items in `pending_tier2` immediately.
-   - Execute `tier0` items directly. Convene `jedi-council` only when a wave faces a genuine
-     Tier 1 architectural/feature fork, competing priorities with real blast radius, or `>= 2`
-     failed attempts; implement the settled Tier 1 decision in the same wave.
+   - Execute `tier0` items directly. Convene `jedi-council` only for a genuine Tier 1 fork,
+     competing priorities with real blast radius, or `>= 2` failed attempts, and implement the
+     settled decision in the same wave.
 3. **Implement (Disjoint Parallel Swarm):**
    - Dispatch bounded slices via `orchestrate-agents` with explicit `owned_paths` (never overlap
      writers or touch `occupied_paths`), file-size/hook caps, and acceptance checks.
@@ -160,14 +153,11 @@ For each wave `N`:
      author, passing only original task requirements, current source/diff, and repo rules.
    - Fix confirmed blockers (max 2 review-fix cycles per wave); if a slice still fails gates or
      breaks invariants, revert that slice cleanly (`items_reverted`) rather than forcing it.
-   - **Post-fix / post-revert refresh:** Whenever review fixes or slice reversions modify the
-     tree, re-run affected repository gates and obtain fresh blind re-review on the updated delta.
-     Bind `end_rev` (tree content digest or clean worktree commit SHA), `gates_passed`, and
-     `blind_review_passed` strictly to that **final post-fix / post-revert state** before
-     recording the wave. If a required blind reviewer becomes unavailable after integration, remove
-     all current-wave edits from the active checkout (`end_rev == base_rev`, `items_implemented: []`)
-     before recording `hard_blocker` so the wave ends as `BLOCKED`; if any slice remains in the
-     active checkout, list it in `items_implemented` and complete gates and blind review first.
+   - **Post-fix / post-revert refresh:** after any review fix or reversion, re-run affected gates
+     and obtain fresh blind re-review on the updated delta. Bind `end_rev` (tree content digest or
+     clean worktree commit SHA), `gates_passed`, and `blind_review_passed` to that **final state**
+     before recording the wave. If a reviewer is lost after integration, follow the mid-run
+     unavailability rule above.
 5. **Record Wave & Enforce Stop Gate:**
    - Write `$state_dir/wave-N.json` matching [wave protocol and rubrics](references/wave-protocol.md)
      (chaining `base_rev` from the prior wave's `end_rev` and keeping `end_rev == base_rev` on clean

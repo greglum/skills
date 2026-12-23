@@ -16,10 +16,9 @@ worlds, or GPU performance governors.
   meshes) and keep per-asset web prop budgets realistic (`1k-10k` tris props, `10k-30k` hero,
   `1-2` materials per asset, `<= 2048` textures). Remember UV/hard-edge splits multiply GPU
   vertex counts 1.5-3x over Blender triangle counts.
-- **Texture residency & loaders:** compress separate copies with `meshopt`/`draco` and
-  WebP/`ktx2` textures only when the target WebGL/WebGPU loader declares the matching decoder
-  (never overwrite approved uncompressed source `.glb` exports); decode off the main thread when
-  needed; preserve geometry, material, and texture inspection metrics and report transfer bytes
+- **Texture residency & loaders:** follow the GLB handoff contract in `SKILL.md` for compressed
+  copies (`meshopt`/`draco` geometry, WebP/`ktx2` textures) and inspection metrics; decode off the
+  main thread when needed; report transfer bytes
   and resident GPU textures/targets separately from vertex count.
 
 ## 2. Lighting, tone mapping, shadows, and WebGPU migration

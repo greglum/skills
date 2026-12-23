@@ -24,8 +24,7 @@ the media probe. Work from a copy or by reference; never edit, re-encode over, o
 original. Read the destination's current format limits and the brief: clip count, duration
 range, target aspect, and audience.
 
-Done when rights are confirmed by the user, the source identity is recorded, count,
-duration range, and aspect are set, and the destination limits are cited with the date read.
+Done when the user has confirmed rights and the destination limits are cited with the date read.
 
 ## 2. Inventory the tools
 
@@ -36,8 +35,6 @@ a tool, calling a paid or hosted service, or choosing a provider needs the user'
 ask rather than pick. Check that the `motion-film` companion is available before
 caption/export work; if absent, continue independent steps and mark final export acceptance
 blocked. When a tool is missing, name the steps it blocks.
-
-Done when each later step has a named tool or is marked blocked, with the user told.
 
 ## 3. Transcribe with word timings
 
@@ -50,19 +47,14 @@ word. Spot-check word timings against the audio at several points. With only seg
 timings, selection can proceed, but cut points and captions stay provisional until word
 timings exist; say so in the report.
 
-Done when one merged, punctuated, source-time transcript exists and its spot checks agree
-with the audio.
-
 ## 4. Propose candidates
 
-Read each window and propose about twice the wanted count. A good candidate opens on its
+Read each window and propose at least twice the wanted count, or until the source is
+exhausted. A good candidate opens on its
 point, carries one complete idea, and resolves inside its span. Give each an id naming its
 window, start, end, a 0 to 100 score for fit to the brief, and a one-line reason naming the
 idea. Score fit, not predicted reach: promise no views or "virality". Write the candidates
 and transcript in the [selection input format](references/selection-input.md).
-
-Done when the candidate count is at least twice the wanted count or the source is
-exhausted, and every candidate has a score and a reason.
 
 ## 5. Select
 
@@ -90,9 +82,6 @@ rejects, a hypothetical presented as advice, a joke read as fact, a question the
 depends on, or a number whose condition sits outside the clip. Extend within the duration
 range to restore the context, or drop the clip. Record pass, extended, or dropped for each.
 
-Done when every kept clip has a recorded context verdict and none changes the speaker's
-meaning.
-
 ## 7. Reframe to the target aspect
 
 Plan a crop path per clip from sampled frames (several per second, and every shot cut).
@@ -108,8 +97,8 @@ the end. Fail any frame that cuts off a face, a gesture the speech refers to, or
 text the clip needs, such as a slide, code, or lower third. Also fail an identifiable
 person without the clearance from step 1. Fix the path or drop the clip.
 
-Done when every clip has a crop path summary and its frame review passes, with each fix
-or drop recorded.
+Done when every kept clip has a crop path summary and passes frame review; record each fix or
+drop.
 
 ## 8. Caption and export
 
@@ -150,8 +139,5 @@ checks when continuing to downstream owners:
 - **Campaign planning or link placement (`content-marketing`):** pass the handoff packet
   and verify current destination link rules before assuming clickable links. Nothing is posted
   or uploaded.
-
-Done when every delivered clip has an edit list entry and the report names every
-unverified check.
 
 [Sources and local departures](references/sources.md).

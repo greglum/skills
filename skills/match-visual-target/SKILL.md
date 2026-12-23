@@ -14,10 +14,6 @@ compatibility: >-
 
 # Match visual target
 
-Converge a rendered UI, 3D scene, SVG illustration, or still frame toward a locked visual target
-through comparable captures, fresh blind visual critique, blind A/B pairing, and plateau pivots.
-Coordinate code/benchmark iteration with `loop-engineering`.
-
 ## 1. Lock the target and rubric (target ladder)
 
 Acquire one concrete visual target before changing product code, following this order:
@@ -43,8 +39,6 @@ python3 -B -I <skill-dir>/scripts/target_loop.py lock \
 Read [critic rubric and capture contract](references/critic-rubric-and-capture.md) for rubric
 scale normalization, anchored 0-2 / 0-3 scoring bands, and `capture_contract.json` fields.
 
-Done when target SHA-256 digests, rubric criteria, bar, step, and noise margin are frozen.
-
 ## 2. Freeze the capture contract and baseline
 
 - Lock named camera/route views (`hero`, `detail`, `mobile`), exact viewport, DPR, theme, UI
@@ -61,7 +55,7 @@ Done when target SHA-256 digests, rubric criteria, bar, step, and noise margin a
 - Pair visual capture checks with separate runtime gates (zero console errors, working controls,
   zero idle frames for 3D) so a still frame never hides broken interaction.
 
-Done when baseline captures pass comparability and runtime health checks.
+Baseline captures must pass comparability and runtime health checks before Step 3.
 
 ## 3. Build one focused step and capture progress
 
@@ -73,7 +67,7 @@ Done when baseline captures pass comparability and runtime health checks.
   crawling, flicker, animation lag), capture a frame strip or short recording rather than
   repeating text descriptions.
 
-Done when comparable captures exist for every locked view.
+Capture every locked view each round.
 
 ## 4. Run fresh blind dual-judge critique and decide deterministically
 

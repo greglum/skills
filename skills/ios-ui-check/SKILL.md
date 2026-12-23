@@ -29,8 +29,6 @@ When you only have artifacts, tie each finding to its screen, source, and closes
 
 Name the route, state, settings, source revision or manifest, device and OS, command and exit status, and raw receipt. Keep source findings, automated audit output, observed simulator behavior, and on-device assistive testing distinct. Label each result pass, fail, unavailable, or unrun. Record each warning with its original appearance, text size, and control state when known. Keep the original finding and state where you could or could not reproduce it.
 
-For a scoring screen, a useful check is that the user can read the summary below the toolbar, choose a score, save, and reach feedback at the largest text size. Without a device VoiceOver run, the focus announcement remains unverified even if the UI test passes.
-
 Use the existing launch recipe or the app-verifier skill when the deliverable is a launch record. Use write-swift for the implementation. Add a regression test when the issue can cause loss of data or break a user action and the test is the simplest reliable proof. Apply fixes only within the requested scope.
 
 ## References

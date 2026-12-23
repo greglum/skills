@@ -8,8 +8,6 @@ compatibility: "Uses current conversation context and optional read-only Git or 
 
 # Handoff
 
-Package the current session into a concise, verifiable handoff document so a fresh agent can resume work without guesswork or silent assumptions.
-
 ## Invocation and authority guard
 
 Run this workflow ONLY when explicitly invoked via `/handoff` or `$handoff`, or when the user directly names `handoff`. If selected implicitly without explicit invocation, stop without writing files and tell the user how to invoke it explicitly.
@@ -123,8 +121,4 @@ After writing the file, read it back via file inspection to verify its exact pat
 
 ## Completion report
 
-Report concisely to the user after readback verification:
-
-- Exact path of the written handoff file (or chat fallback reason)
-- Readback and redaction verification result
-- Key state summary: branch and `HEAD` SHA, any `do not overwrite` dirty files, verified vs unverified check summary, immediate `Next action`, and any explicit `/skill` command for the user to confirm
+After readback, report the exact handoff path (or chat fallback reason), the readback and redaction result, branch and `HEAD` SHA, any `do not overwrite` files, the verified vs unverified summary, the `Next action`, and any explicit `/skill` command to confirm.

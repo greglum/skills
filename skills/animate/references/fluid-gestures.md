@@ -7,8 +7,6 @@ into one continuous owner.
 
 ## 1. Immediate press response and latency removal
 
-Direct manipulation breaks whenever visible feedback lags behind contact.
-
 - **Show visual press feedback on pointer-down, not release.** Waiting for `click` or pointer-up
   makes tappable controls feel sluggish. Keep semantic or destructive commits on normal
   activation (`click` / release), while keeping visual press state on `:active` or `pointerdown`.
@@ -99,10 +97,8 @@ Think of springs through two perceptual controls rather than raw physics coeffic
 - **Response (settle speed):** Typical UI settle response is `0.3s` to `0.4s`. A spring has no
   fixed duration; settle time follows distance, initial velocity, and response.
 
-Use **critically damped springs (`bounce: 0` / damping ratio `1.0`) as the default** for normal
-UI transitions, repositioned surfaces, and non-flick swaps. Reserve underdamped overshoot only
-for momentum releases, physical flicks, or explicit playful moments where kinetic energy entered
-the gesture.
+Default to critically damped for normal UI transitions, repositioned surfaces, and non-flick
+swaps. Reserve overshoot for momentum releases, physical flicks, or explicit playful moments.
 
 ```js
 import { animate } from "motion";
@@ -115,8 +111,6 @@ animate(el, { y: targetY }, { type: "spring", bounce: 0.2, duration: 0.4, veloci
 ```
 
 ## 5. Velocity handoff, momentum projection, and rubber-banding
-
-The seam between finger release and spring settle determines whether a gesture feels continuous.
 
 - **Hand off release velocity.** Compute velocity (`px/s`) from the recent sample window and pass
   it as the spring's initial velocity. Libraries expecting **normalized relative velocity**

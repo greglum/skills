@@ -19,7 +19,8 @@ is an explanatory choice, not evidence that software has that physical structure
 Read the destination's instructions, design tokens, documentation index, and existing work.
 Optionally, when a `design-reference-library` MCP is available, search its `graphic-system`
 collection for part shapes, line weight, and label rules, and cite the card IDs you use. If
-the MCP or collection is absent, say so and continue with the project's own style. Identify the audience, the question they should be able to answer, and the output surface.
+the MCP or collection is absent, say so and continue with the project's own style. Identify
+the audience, the question they should be able to answer, and the output surface.
 Inspect the current figure before changing it. Preserve unrelated edits. For an audit, report
 findings and proposed fixes without editing the deliverables.
 
@@ -42,7 +43,6 @@ It includes a runnable offline example; software metaphors do not need that bran
 Use the smallest fitting output: a standalone HTML figure with inline SVG and local controls,
 or a component in an existing app when requested. Prefer native browser features and installed
 project tools. New libraries, copied upstream kits and network resources are not prerequisites.
-Keep ordinary architecture diagrams with `diagram-design` and video delivery with `motion-film`.
 For a cutaway inside a multi-plane 2.5D site, use this skill for explanatory geometry and labels.
 Use `parallax-story` for scene layers, scroll behavior, and capture QA.
 
@@ -56,19 +56,18 @@ where the metaphor stops being faithful. Choose a cutaway, exploded assembly, in
 workspace, or layered view only when it explains those relationships. If spatial treatment
 adds no insight, use a simpler explainer and state that choice.
 
-Derive materials, visual hierarchy and meaningful details from the content and project design
-language. A queue might appear as a magazine of waiting items; an approval boundary must still
-be identified as a human decision. Labels and callouts are welcome when they reduce guesswork.
-A technical subject does not require an industrial machine, a medical subject does not require
-a body illustration, and a large part count does not establish craft.
+Derive materials and details from the content and project design language. An approval boundary
+must still be identified as a human decision. A technical subject does not require an industrial
+machine, a medical subject does not require a body illustration, and a large part count does
+not establish craft.
 
 Give the main subject a coherent silhouette and one focal relationship. Use consistent
-projection, thickness, light direction and support. Detail should reveal a role or behavior.
+projection, thickness, light direction and support.
 When a cutaway or isometric anatomy is requested, the figure must actually expose structure:
 layers, connected parts, openings or a mechanism whose geometry explains the subject. A row
 of cards with shadows and mechanical labels does not meet that brief. Keep the controls and
 inspection panel outside the main illustration; judge the illustration before adding polish.
-Separate explanatory parts from ornament; remove detail that obscures the mechanism. Keep
+Remove detail that obscures the mechanism. Keep
 unchanged identities stable when switching layers or states. A lifted part remains associated
 with its original place; separating it must not imply deletion, execution or a trust crossing.
 
@@ -113,8 +112,7 @@ install it; perform direct review and report the missing check.
 Use `diagram-design` for any separate static architecture diagrams or presentation exports;
 its source-fidelity and export rules apply to those artifacts, not as a ban on this figure's
 local interactive controls. Use available `frontend-design` and `web-design-guidelines` when
-building or auditing a surrounding web surface. This catalog does not include them; their
-absence does not block direct work. Do not copy their procedures into this skill.
+building or auditing a surrounding web surface; their absence does not block direct work.
 
 Render the assembled view and every meaningful selected, expanded, failure and reset state.
 Measure text bounds, overlap, page overflow, focus and contrast at the intended desktop size

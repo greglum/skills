@@ -14,10 +14,9 @@ metadata:
 # Deslop UI
 
 Outcome: every screen in scope looks like a person chose it for these users and this data.
-The repository's design system, tokens, and primitives stay the authority. With no
-constraint, a generator reaches for the most common default: a gradient, a glow, six
-identical cards. Replace each default with a decision grounded in this product's users, data,
-and register, and verify it on the rendered page.
+The repository's design system, tokens, and primitives stay the authority. Replace each
+generated default (a gradient, a glow, six identical cards) with a decision grounded in this
+product's users, data, and register, and verify it on the rendered page.
 
 Two modes, like `deslop`. **Audit** changes nothing; use it when asked to check, review, or
 audit, and as the first pass over any screen. **Edit** applies the fixes; use it when asked to
@@ -84,16 +83,17 @@ Resolve bundled scripts from this skill's directory and targets from the destina
 7. **Verify.** Run the repository's own checks (typecheck, lint, tests, its UI gates), rerun
    `scripts/ui-tells.sh` for the after list, and confirm contrast and focus on any element whose
    color or shape changed (the repository's accessibility checks, or measured computed colors).
-   Then get unprimed eyes: first prove each fix reached the render (a computed-style or pixel
-   difference on the changed element; a fix that changed nothing passes every static check; when
-   recording receipt bundles and optional `web-app-design` is installed, verify source hashes and
-   capture uniqueness using `web-app-design/scripts/verify_visual_evidence.py` under
-   `python3 -B -I`, or fall back to manual capture-uniqueness and SHA-256 source-hash checks and
-   mark the optional helper unavailable), then give every after capture, plus 2-4x crops of the changed areas, to a fresh subagent with
-   a neutral prompt that names no expected defect, when available. Parent-verify every candidate
-   against the design owner and observed behavior; record it as accepted, rejected, or
-   unverified. With no subagent available, write the strongest case that each changed screen is
-   still broken before accepting it.
+   - Prove each fix reached the render with a computed-style or pixel difference on the changed
+     element. A fix that changed nothing passes every static check.
+   - When recording receipt bundles, verify source hashes and capture uniqueness with
+     `web-app-design/scripts/verify_visual_evidence.py` under `python3 -B -I`. If
+     `web-app-design` is not installed, check capture uniqueness and SHA-256 source hashes by
+     hand and mark the helper unavailable.
+   - Give every after capture, plus 2-4x crops of the changed areas, to a fresh subagent with a
+     neutral prompt that names no expected defect. Parent-verify every candidate against the
+     design owner and observed behavior; record it as accepted, rejected, or unverified. With
+     no subagent available, write the strongest case that each changed screen is still broken
+     before accepting it.
 8. **Report.** Findings by layer with evidence and disposition (fixed, kept with reason, needs
    owner decision); requested/covered/uninspected cells; actual scanner counts and status
    (unavailable is not zero); the acceptance bar item by item; each check run with its result;

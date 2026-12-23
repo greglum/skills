@@ -70,9 +70,8 @@ or implementation mode.
    underlying operation or prevent its authoritative completion. Unsupported rendering or
    a disabled effect must leave the meaningful content and actions usable.
 4. **Prove the remedy.** Change the responsible layer, then repeat the same action, load,
-   content size, and recording conditions. Keep `will-change` hints scoped strictly to measured
-   animated properties (`transform, opacity`), verify any added hint removed the stutter or 1px
-   to 2px settle jump, and delete hints that do not help. Recheck interruption, reversal,
+   content size, and recording conditions. Delete any added `will-change` hint that did not remove
+   the stutter or settle jump. Recheck interruption, reversal,
    reduced motion, and the semantic final state through rendered review (`references/rendered-review.md`, linked from `SKILL.md`).
    Report the measured difference and remaining device coverage, not a universal frame-rate claim.
 

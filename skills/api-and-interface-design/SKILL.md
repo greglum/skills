@@ -20,16 +20,6 @@ Sibling boundaries:
 
 Check repo instructions and existing contracts first so new surfaces match local conventions. Define the explicit schema or types (OpenAPI, GraphQL SDL, Protobuf, CLI flags and exit codes, or SDK types) before writing handlers or persistence.
 
-```typescript
-interface PayoutAPI {
-  createPayout(input: CreatePayoutInput, idempotencyKey: string): Promise<Payout>;
-  listPayouts(params: ListPayoutsParams): Promise<PaginatedResult<Payout>>;
-  getPayout(id: PayoutId): Promise<Payout>;
-  updatePayout(id: PayoutId, input: UpdatePayoutInput): Promise<Payout>;
-  cancelPayout(id: PayoutId): Promise<void>;
-}
-```
-
 ## 2. Design for long-lived evolution
 
 - **Hyrum's Law**: With enough callers, any observable behavior (error phrasing, field order, page defaults, timing) becomes a dependency. Hide internal DB columns and stack traces. Plan retirement upfront and hand off live migrations to `deprecation-and-migration`.
@@ -93,4 +83,4 @@ Mandatory idempotency rules:
 
 ## Completion
 
-Verify schemas/types, uniform `APIError` mapping, trust-boundary validation, bounded list pagination, additive One-Version compatibility, naming/union conventions, and atomic idempotency (or documented non-retryability). Report modified files (none in audit mode) and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes for linters, typecheckers, contract validators, and tests. See [rationalizations, red flags, checklist, and provenance](references/idempotency-and-contracts.md#4-common-rationalizations-and-red-flags).
+Check the work against the [checklist, red flags, and provenance](references/idempotency-and-contracts.md#4-red-flags). Report modified files (none in audit mode) and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes for linters, typecheckers, contract validators, and tests.

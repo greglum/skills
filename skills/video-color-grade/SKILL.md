@@ -84,6 +84,4 @@ python3 -B -I <skill-dir>/scripts/build_showreel.py --renders renders --looks lo
 
 Deliver the graded MP4/PNG paths, `luts/*.cube` files, `grid.png`, and any `match.json` or
 showreel artifacts. Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` receipts with exact
-commands and exit codes (`lut_engine.py`, `match_reference.py`, `render_grade.py` with
-`frame_parity`, and `build_showreel.py`), keeping missing `ffmpeg`/`ffprobe` or skipped looks
-explicit. See [sources](references/sources.md) for adaptation provenance.
+commands and exit codes, and name any skipped looks. See [sources](references/sources.md) for adaptation provenance.

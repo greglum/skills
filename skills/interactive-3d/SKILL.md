@@ -13,9 +13,8 @@ compatibility: >-
 
 # Interactive 3D
 
-Build responsive, resource-bounded real-time 3D web experiences and hybrid macOS 3D shells that
-deliver smooth interaction without burning idle GPU. Preserve repository dependencies and existing
-state owners; installing a runtime or committing requires user authorization.
+Preserve repository dependencies and existing state owners; installing a runtime or committing
+requires user authorization.
 
 ## 1. Bind deliverable, renderer, and host contract
 
@@ -37,8 +36,6 @@ state owners; installing a runtime or committing requires user authorization.
   [macOS WKWebView 3D bridge](references/macos-wkwebview-bridge.md) first and coordinate Swift
   concurrency with `write-swift` and startup latency with `half-bounce-launch`.
 
-Done when renderer choice, host architecture, and target devices are recorded.
-
 ## 2. Design the contract and controls before shading
 
 - **Single shared contract first:** write one typed JSON message/event contract (`setState`,
@@ -53,8 +50,6 @@ Done when renderer choice, host architecture, and target devices are recorded.
   an automatic FPS/cost fallback (`>6 ms` capture cost or context loss -> CSS glass).
 - For visual polish against a locked concept or Blender look-dev render, hand off to
   `match-visual-target`. For interactive UI/3D tactile audio, hand off to `sound-design`.
-
-Done when the engine/UI contract, state owner, and fallback controls are defined.
 
 ## 3. Enforce zero-idle-frame and GPU discipline
 
@@ -76,8 +71,6 @@ passes, textures, or post-processing.
   renderer on unmount; handle `webglcontextlost`/`webglcontextrestored`; keep keyboard, touch, and
   `prefers-reduced-motion` alternatives usable.
 
-Done when idle rendering stops at rest, resources clean up, and reduced-motion works.
-
 ## 4. Verify in a real browser (and separately on native WebKit)
 
 Run the bundled Playwright WebGL/idle-frame verifier (never pointing `CHROME_PATH` at installed
@@ -94,8 +87,6 @@ node <interactive-3d>/scripts/check-webgl-browser.mjs /path/to/playwright/index.
 - **Strict surface separation:** Chromium or SwiftShader verification never proves Apple Silicon
   frame pacing or native macOS `WKWebView` / WebKit GPU behavior. Mark WebGPU or native WebKit
   verification separately (and report `UNAVAILABLE` whenever a headless GPU context is missing).
-
-Done when required source checks and browser/host probes pass or unverified limits are recorded.
 
 ## GLB handoff contract
 

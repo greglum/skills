@@ -1,6 +1,6 @@
 ---
 name: social-research
-description: Research public posts and comment threads from accounts, peers, or a niche to find what works and what audiences ask; writes a dated evidence record. For owned campaign measurement use content-marketing; for drafts, distribution-draft; for vetting linked sources into skills, skill-research.
+description: Research public posts and comment threads from accounts, peers, or a niche to find what works and what audiences ask; writes a dated evidence record. Not for owned campaign results (content-marketing), post drafts (distribution-draft), or vetting sources for skills (skill-research).
 compatibility: The bundled lift script needs Python 3.10 or newer and no third-party packages; it makes no network calls. Public pages need browsing; without it, work only from exports the user supplies. Needs no account, API key or paid service.
 ---
 
@@ -57,7 +57,7 @@ Mark a row `partial` when its count is incomplete or its age window had not elap
 `unavailable` when the value could not be read. Never fill a gap with zero or an estimate.
 
 Done when every row has a `url`, `observed_at`, `source` and `status`, and
-the record states the target sample against the sample actually obtained, with each gap named.
+the record states target against obtained sample, with each gap named.
 
 ## 3. Find outliers
 

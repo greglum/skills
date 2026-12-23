@@ -6,13 +6,8 @@ compatibility: The checker needs Python 3.10+ and only its standard library; it 
 
 # Learn a domain
 
-Make the user and the agent competent enough to ask good questions about a new subject, and
-show exactly how far each statement can be trusted. The output is four artifacts: a source
-map, a glossary, a primer and a ranked question list for subject-matter experts (SMEs).
-
-Without this method an agent tends to write a fluent primer from memory, present guesses as
-facts, swap a domain term for near-synonyms, treat what a source claims as proven, ask
-experts vague questions, and skip what newcomers usually get wrong.
+Produce four artifacts that show how far each statement can be trusted: a source map, a
+glossary, a primer and a ranked question list for subject-matter experts (SMEs).
 
 Write the artifacts in the formats in [formats](references/formats.md). Read it before
 [Sources](#2-sources). Put them where the project keeps docs, or in a `domain-notes/` folder
@@ -91,7 +86,7 @@ IDs are assigned and reused, which filters always apply, which metrics are offic
 owns them, and which mistakes newcomers make. Rank by the decision each answer unblocks and
 how much it changes that decision, never by how easy the question is to ask. When an expert
 can walk through a recent real case, ask for that: what happened, what they noticed and what
-they decided. Real cases surface the rules nobody writes down.
+they decided.
 
 ## 6. Check
 
@@ -128,12 +123,11 @@ data profile, and what it left uncovered.
 
 ## Boundaries
 
-This skill learns an outside subject. A codebase's own terminology, `CONTEXT.md` files and
-ADRs stay with the project's own codebase documentation. Version-specific API, CLI, or library
-docs belong to `find-docs`. Profiling tables, keys and codes belongs to `map-data-source`;
-this skill turns its unexplained findings into questions. Converting documents to text
-belongs to `extract-documents`. For combined domain learning and data mapping in one sequence,
-invoke `/onboard-data` or `$onboard-data`.
+A codebase's own terminology, `CONTEXT.md` files and ADRs stay with the project's own
+documentation. Version-specific API, CLI, or library docs belong to `find-docs`. Profiling
+tables, keys and codes belongs to `map-data-source`; this skill turns its unexplained findings
+into questions. For combined domain learning and data mapping, invoke `/onboard-data` or
+`$onboard-data`.
 
 Read [methods](references/methods.md) only when explaining the design rationale or adapting
 interview practices.

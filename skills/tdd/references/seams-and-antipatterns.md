@@ -21,12 +21,8 @@ When choosing candidate seams before writing tests:
 
 ## Vertical slicing vs. horizontal bulk testing
 
-Horizontal slicing writes every test up front before any implementation exists. That locks
-the suite into guessed function signatures, premature helper splits, and mock expectations
-derived from imagined internals. Later implementation changes then force widespread test
-rewrites, or tests pass against mocks without exercising real paths.
-
-Work in **vertical tracer-bullet slices** instead:
+Writing every test up front locks the suite into guessed signatures and mock expectations.
+Work in vertical slices instead:
 
 1. **Slice 1:** Pick the thinnest end-to-end path across one public seam. Write one failing
    test, watch it fail, implement the minimal path to pass, verify green.
@@ -47,8 +43,6 @@ drive one slice red-to-green at a time.
 - **Symptom:** Calling unexported/private methods, asserting how many times an internal
   helper ran, spying on internal class fields, or querying internal storage directly instead
   of reading through the public interface.
-- **Why it fails:** Refactoring internal structure without changing external behavior breaks
-  the suite, turning tests into friction against cleanup.
 - **Fix:** Assert solely on public return values, raised contract errors, or observable
   boundary effects (such as messages sent to an external port).
 
@@ -57,8 +51,6 @@ drive one slice red-to-green at a time.
 - **Symptom:** The test computes its expected output by running the same formula, helper, or
   conversion expression as the code under test, or copies current output into a snapshot
   without verifying correctness.
-- **Why it fails:** The test agrees with the implementation by construction and passes even
-  when the formula itself is wrong.
 - **Fix:** Derive expected values from an independent ground truth: a specification rule, a
   hand-worked calculation, a fixed reference literal, or an external domain invariant.
 
@@ -66,8 +58,6 @@ drive one slice red-to-green at a time.
 
 - **Symptom:** Replacing pure domain objects, data mappers, or sibling internal modules with
   stubs/mocks, leaving the test verifying mock wiring rather than real logic.
-- **Why it fails:** Stubs mask real integration defects, encode brittle call ordering, and
-  drift silently from the real collaborator's behavior.
 - **Fix:** Exercise real domain code and value objects directly. Isolate only genuine
   external I/O, non-deterministic clocks/randomness, network services, or slow OS hardware
   at their outer boundary using faithful fakes or contract-checked adapters. When setup
@@ -78,7 +68,6 @@ drive one slice red-to-green at a time.
 
 - **Symptom:** Changing expected values, relaxing strictness, adding retries/sleeps, or
   quarantining/skipping assertions simply to turn a failing run green.
-- **Why it fails:** The test stops guarding the contract and certifies buggy behavior.
 - **Fix:** Fix the production code when an assertion fails. Update an existing test only
   when the documented specification genuinely changed, and record the reason explicitly.
 

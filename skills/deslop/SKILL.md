@@ -16,7 +16,7 @@ the project's own checks still pass.
 Two modes. **Audit** reports tells with file:line and a proposed fix and changes nothing;
 use it when asked to check, scan, or audit, and as the first pass over UI copy in code.
 **Edit** applies the rewrite; use it when asked to fix, rewrite, simplify, humanize, or
-deslop. An audit ends with an offer to edit.
+deslop.
 
 Run Vale through `scripts/lint.sh` (mechanical style checks) alongside `scripts/tells.sh`
 (the bundled mechanical grep subset), plus direct semantic prose review. Resolve bundled
@@ -58,8 +58,7 @@ Vale rule configuration.
    or arrows standing in for sentences. Prose changes only. For
    UI copy, apply [references/ui-copy.md](references/ui-copy.md) alongside.
 4. **Check** with direct prose review: confirm clear language, preserved facts, and accurate
-   meaning. A fail means fix the draft and check again. Report the direct check without
-   claiming an external evaluation passed.
+   meaning.
 5. **Re-run step 2.** Give each remaining hit a disposition: fixed, or kept with
    the reason. Reasons that hold: a domain or product word, a quoted example, a
    claim-form heading or label ("Releases are verified"), a state adjective
@@ -68,9 +67,8 @@ Vale rule configuration.
 6. **Verify.** Run required project gates and relevant existing checks. Preserve
    snapshot/test update gates and render changed screens where applicable. Re-grep the required phrases
    and anchors from step 1. Run `python3 -I <skill>/scripts/preserve.py ORIGINAL REVISED` for each edited prose
-   file against its pre-edit text. Exit 0 means the number, URL, code, and caveat counts match.
-   Exit 1 means a checked token was added or removed; restore it, or record why the
-   removed token carried no fact or limit, then run the check again if edited.
+   file against its pre-edit text. On exit 1, restore the token, or record why the removed
+   token carried no fact or limit, then run the check again if edited.
    The checker is lexical: `semantic_reword_checked` stays false, so a passing run still needs
    the meaning check from step 4. Confirm `git diff` shows prose-only changes. If any gate,
    preserve check, or required-phrase grep fails after multi-file edits, repair or revert the
@@ -81,13 +79,8 @@ Vale rule configuration.
    line, quoted text, the tell, and a proposed fix, plus scanner counts/status, and offer
    the edit.
 
-## Completion
-
-Done when every available check passes or its remaining hits carry a disposition, required
-project gates pass, and you have delivered the Step 7 report. Unavailable helpers stay
-unrun, with a direct-review result and its limits; missing or failed scans leave their
-counts unavailable, never zero. In audit mode, done when the Step 7 audit report is
-delivered and offers the edit.
+Unavailable helpers stay unrun, with a direct-review result and its limits. Missing or failed
+scans leave their counts unavailable, never zero.
 
 ## Scripts
 

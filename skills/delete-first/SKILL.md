@@ -11,15 +11,12 @@ Invocation guard: run only when the user explicitly names `/delete-first`, `$del
 If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
 Scope the pass strictly to the target the user named (a module, directory, PR, or whole
-repository). Never run this pass during ordinary feature or bug work. When the requested scope
-is a small module, directory, or PR, keep it single-partition without fanning out across the
-rest of the repository; partition and fan out only when the requested target spans a whole
-repository or large subtree.
+repository). Never run this pass during ordinary feature or bug work.
 
 Ask what the product would need if it were built today, then find the rest. Work down the ladder:
 **delete**, then **simplify what remains**, then **simplify what should have been simple from the
-start**. Report optimization and automation ideas, but do not build them in this run. Live users
-depend on the result, so every cut carries proof, not confidence.
+start**. Report optimization and automation ideas, but do not build them in this run. Every cut
+carries proof, not confidence.
 
 ## Roles
 
@@ -173,5 +170,4 @@ than dozens, with the largest first. For a proposed retirement that needs approv
 registry entries, tests and other consumers that would need edits if approved. Then give
 candidate, Cut, Decide and Drop counts, Drop totals
 by reason, optimization and automation ideas, checks that passed, failed, were unavailable or did
-not run, partition totals with their statuses, and whether refutation ran. If little survived refutation, say so;
-never pad the result.
+not run, partition totals with their statuses, and whether refutation ran.

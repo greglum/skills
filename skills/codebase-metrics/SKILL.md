@@ -13,9 +13,6 @@ unresolved items) and hand repo restructuring or instruction-layout fixes back t
 (carrying target revision, frozen obligations/scores, affected owners, and unresolved items; if
 `agent-readiness` is unavailable, report the restructuring need without forcing it here).
 
-Route read-only defect sweeps to `review-source`, paired benchmark comparisons to
-`compare-experiments`, and bounded iteration loops to `loop-engineering`.
-
 Produce a reproducible eight-dimension baseline on the chosen profile and, when requested,
 improve the same scope against the same frozen criteria. Use numeric scores when requested; a
 local 0-10 rubric supports local acceptance decisions within the assessed scope.

@@ -52,8 +52,6 @@ check statuses without editing repository files.
    to write files (such as `sh -n`, `node --check`, or a Python `ast.parse`; `py_compile` writes
    bytecode) and record repository tests, linters, or type checks that may write as **Not run**.
    Never hide pre-existing failures behind comment edits.
-6. Phase check: Confirm target paths exist, scannable file count is nonzero, and baseline counts and
-   check statuses are recorded before classifying.
 
 ## 2. Inventory and classify every hit
 
@@ -63,9 +61,8 @@ Export the non-directive comment inventory with surrounding context:
 python3 -B -I <skill>/scripts/comment_audit.py inventory [paths...] --format text --context 2
 ```
 
-Add `--include-exempted` when auditing exempted tool directives for trailing prose. As in Step 1,
-stop without editing and report the diagnostic if `comment_audit.py` exits nonzero. Classify every
-hit into one of four categories:
+Add `--include-exempted` when auditing exempted tool directives for trailing prose. Handle a
+nonzero exit as in Step 1. Classify every hit into one of four categories:
 
 - **Tautology:** Repeats what the code already shows.
 - **Stale:** Contradicts current code or references removed behavior or dead code.
@@ -148,15 +145,11 @@ run `update-ratchet` only in Step 5, after diff and test checks pass.
 When a repository has dozens of files or hundreds of comments, split work across parallel
 subagents or a swarm when available:
 
-- **Partition cleanly:** Assign disjoint directories or modules so no two workers edit the same
-  file. Keep shared-copy sets under one owner.
-- **Separate roles:** Use read-only **auditors** to classify inventory batches into a scratch JSON
-  ledger, **implementers** (each in its own workspace or disjoint directory) to apply deletions
-  and draft ADRs/issues, and an independent **verifier** to check shared copies, run tests, and
-  enforce the ratchet.
+- **Partition cleanly:** Assign disjoint directories so no two workers edit the same file. Keep
+  shared-copy sets under one owner.
+- **Separate roles:** Read-only auditors classify, implementers apply deletions and draft
+  ADRs/issues, and an independent verifier checks shared copies, tests, and the ratchet.
 - **Keep scratch off the repo:** Write intermediate classification ledgers to an external scratch
   or ignored temp directory, never inside tracked repository files. Each ledger entry must include:
   `file`, `line`, `category`, `action`, `adr_or_issue_id`, `reason`.
-- **Sequential fallback:** When subagents or a swarm are unavailable, process files sequentially in
-  bounded directory batches using the same external scratch ledger schema before applying edits
-  and running final verification.
+- **Sequential fallback:** Without subagents, process bounded directory batches with the same ledger.
