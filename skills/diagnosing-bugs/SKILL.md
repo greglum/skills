@@ -7,7 +7,7 @@ compatibility: Uses repository source and available local test, CLI, browser, de
 
 # Diagnose bugs
 
-Find and prove the root cause before changing application behavior. Symptom patches, unverified guesses, and bundled refactors create rework and mask real defects.
+Find and prove the root cause before changing application behavior.
 
 ## Bind safety and context
 
@@ -21,7 +21,7 @@ Read project instructions, `GLOSSARY.md` (when present), relevant architecture d
 
 Construct one fast, unattended command that executes the real broken path and asserts on the user's exact symptom before forming fix theories or reading code to speculate. If you start explaining why the bug happens before this red command exists, stop immediately.
 
-1. Choose the tightest viable loop from [the reproduction ladder](references/repro-ladder.md): failing test, HTTP/API trace, CLI fixture check, headless browser script, captured trace replay, minimal isolated harness, property/fuzz loop, `git bisect run`, differential comparison, or structured human-in-the-loop (HITL) capture as a last resort.
+1. Choose the tightest viable loop from [the reproduction ladder](references/repro-ladder.md), which runs from a targeted failing test through `git bisect run` to structured human-in-the-loop (HITL) capture as a last resort.
 2. **Tighten the loop:** Cut runtime down to seconds, sharpen assertions so they fail only on the reported symptom rather than incidental setup noise, and pin non-deterministic factors (fixed seeds, injected clocks, isolated temp directories, ephemeral ports, recorded network responses).
 3. **Amplify intermittent bugs:** For races or rare flakes, boost failure frequency until the defect is debuggable (repeat loops, parallel contention, constrained pools, narrowed timeouts, or temporary `[DEBUG-<id>]` timing probes). Record the reproduction rate (`k / N` failures).
 4. **Stop when no loop is possible:** If local access, runtime dependencies, or permissions cannot trigger the bug, stop and report what you tried plus the specific missing environment access, redacted artifact (HAR, log dump, core dump, timestamped screen recording), or temporary instrumentation needed. Do not propose blind fixes without reproduction.
@@ -34,24 +34,24 @@ Run the Phase 1 command and confirm it produces the **exact failure mode** descr
 
 Strip unrelated inputs, flags, config keys, fixture rows, callers, and setup steps one at a time, rerunning the loop after each cut. Keep only load-bearing elements.
 
-**Phase 2 gate:** Every remaining piece of the reproduction is load-bearing (removing any single element makes the command pass). Do not proceed to hypotheses until both exact symptom match and minimization are verified.
+**Phase 2 gate:** The symptom matches exactly, and every remaining piece of the reproduction is load-bearing (removing any single element makes the command pass). Do not proceed to hypotheses until both exact symptom match and minimization are verified.
 
 ## Phase 3: Rank 3 to 5 falsifiable hypotheses
 
-Before testing any theory, list **3 to 5 ranked candidate causes** to avoid anchoring on the first plausible idea. Trace bad values backward along the call path to locate where invalid state enters, and check layer boundaries in multi-component flows (env/config propagation, serialization, async handoffs, persistence).
+Before testing any theory, list **3 to 5 ranked candidate causes**. Trace bad values backward along the call path to locate where invalid state enters, and check layer boundaries in multi-component flows (env/config propagation, serialization, async handoffs, persistence).
 
 State every hypothesis as a falsifiable prediction:
 
 `If <X> is the cause, changing <Y> yields <Z>.`
 
-Discard vague hunches that make no testable prediction. Present the ranked list to the user when interactive review can re-rank quickly; continue directly with rank 1 in unattended execution.
+Present the ranked list to the user when interactive review can re-rank quickly; continue directly with rank 1 in unattended execution.
 
 ## Phase 4: Probe one variable at a time
 
-Run experiments mapped 1-to-1 to Phase 3 predictions, altering only one variable per run so each observation decisively confirms or rules out that hypothesis. When working read-only (without edit authority), use non-writing inspection, debugger, or read-only probes only (write no `[DEBUG-<id>]` source edits), and stop after Phase 4 while still clearing any scratch artifacts per Phase 6.
+Run experiments mapped 1-to-1 to Phase 3 predictions, altering only one variable per run. When working read-only (without edit authority), use non-writing inspection, debugger, or read-only probes only (write no `[DEBUG-<id>]` source edits), and stop after Phase 4 while still clearing any scratch artifacts per Phase 6.
 
 - **Inspect before logging:** Attach a debugger or use REPL inspection first when supported. When print instrumentation is needed, place targeted logs at boundary transitions that distinguish hypotheses instead of dumping broad traces.
-- **Tag every probe:** Prefix every temporary log line or injected timing probe with a unique session token such as `[DEBUG-<id>]` (for example `[DEBUG-7c3a]`) so cleanup is verifiable with a single search.
+- **Tag every probe:** Prefix every temporary log line or injected timing probe with a unique session token such as `[DEBUG-<id>]` (for example `[DEBUG-7c3a]`).
 - **Performance regressions branch:** Measure before editing code. Capture a repeatable baseline (warmup runs, fixed iteration count, median and p95 latency, profiler trace, allocation profile, or non-mutating `EXPLAIN` plan) under declared workload and cache state, then bisect or test isolated factors against that baseline. Route PostgreSQL query plans, lock waits, connection saturation, or RLS issues to `postgres-investigate` when available.
 - **Three-strike architectural stop:** If 3 consecutive hypotheses or fix attempts fail, or each fix triggers new failures in another module, stop patching. Question underlying architecture assumptions (shared mutable state, lifecycle ownership, concurrency model, leaky boundaries) with the user before attempting a fourth fix.
 
@@ -65,7 +65,7 @@ When an honest seam exists:
 
 1. Convert the minimized Phase 2 repro into a failing regression test at that seam.
 2. Run the test and confirm it fails with the expected symptom. (If verifying a temporary fault injection or fixture delta, inspect `git diff` to prove the fault ran.)
-3. Apply the smallest root-cause fix at the layer where invalid state or timing originates. Avoid downstream symptom catchers and unrelated cleanups.
+3. Apply the smallest root-cause fix at the layer where invalid state or timing originates. Leave out unrelated cleanups.
 4. Confirm the regression test and relevant existing checks pass.
 5. Re-run the original **un-minimized** Phase 1 feedback loop to confirm the end-to-end symptom is resolved.
 

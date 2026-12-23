@@ -23,10 +23,8 @@ compatibility: >-
 Invocation guard: run only when the user explicitly names `/polish-animations`, `$polish-animations`, or `polish-animations` (Antigravity and GitHub Copilot included).
 If selected implicitly, stop without taking action and ask the user to invoke it by name.
 
-Explicit-only orchestrator (`/polish-animations` in Claude Code, `$polish-animations` in
-Codex) for `find-animation-opportunities`, `animate`, and `review-animations`. You are the
-parent: you bind scope, split work, recheck claims, and integrate. Workers execute the domain
-work through those skills without duplicating their procedures here.
+You are the parent of `find-animation-opportunities`, `animate`, and `review-animations`: bind
+scope, split work, recheck claims, and integrate. Workers do the domain work through those skills.
 
 Before each phase, check companion availability:
 - **Discover** requires `find-animation-opportunities` (`#procedure`, `#ledger-format`). If

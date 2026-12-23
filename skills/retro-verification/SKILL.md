@@ -47,17 +47,15 @@ python3 scripts/find_escapes.py --repo <repo> --days <n> --output <escapes.json>
 ```
 
 For a tracked run, pass `--since-sha <last_sha>` to both instead of `--days`; on the first tracked
-run add `--start-tracking` to the collector only. `find_escapes.py` also takes `--lookback-days`
+run add `--start-tracking` to the collector only. Pass the same `--ref` to both when the target is
+not the default branch. `find_escapes.py` also takes `--lookback-days`
 (default 90), `--max-fixes` and `--max-lines`.
 
-Read both `coverage` blocks first. Exit 1 from either script or `retro_state.py` is a fatal
-failure (such as a non-git repository, invalid `--ref`, or missing Python 3.10+); stop the run and
-report the blocker without creating or advancing tracking state. Exit 2 means either a CLI usage
-error (invalid flags or bounds, printed to stderr without a JSON `coverage` payload, which halts as a
-failure) or an evidence gap (JSON output with `coverage.gaps` and `limits`). Report every `gaps`
-and `limits` entry. Keep "no reviews exist" apart from "reviews were
-unavailable". The local ref may be stale, so state how you checked freshness, or say you did not.
-Read files from `coverage.head` with `git show`, because the checkout may differ.
+Read both `coverage` blocks first and report every `gaps` and `limits` entry. Exit 1 from either
+script or `retro_state.py`, or exit 2 without a JSON `coverage` payload (a CLI usage error), is a
+hard failure: stop and report it without creating or advancing tracking state. Exit 2 with JSON is
+an evidence gap. Keep "no reviews exist" apart from "reviews were unavailable". The local ref may
+be stale, so state how you checked freshness, or say you did not. Read files from `coverage.head` with `git show`, because the checkout may differ.
 
 - An empty window is a result. Run step 3, skip to step 8 and report it.
 - If the marker is rejected, report it. Rerun without the marker only when the user chooses a window,
@@ -139,14 +137,10 @@ Done when every group has a disposition and evidence.
 ## 7. Recommend
 
 Recommend at most three fixes, only for `confirmed` groups, strongest evidence first. Pick the fix
-type and handoff from [layers and miss modes](references/layers.md): a missing behavior or contract
-test goes to the nearest test suite owner or `encode-correction` ("Remove the opportunity at its
-owner", behavior test level; `tune-tests` audits, speeds, or prunes existing suites rather than
-authoring new tests), a gate, lane or mechanical rule goes to `encode-correction`, an escaped AI
-agent or tool-routing defect goes to `agent-evals` as a new binary regression case, and a review
-rubric item, rig scenario or independent-review requirement names its owner file. Each
-`encode-correction` handoff needs `source revision`, `finding ID`, `verified incidents`,
-`target owner`, and `unresolved limits`; all recommendations also need the fields in
+type and handoff from the table in [layers and miss modes](references/layers.md). An escaped AI agent
+or tool-routing defect goes to `agent-evals` as a new binary regression case. Do not send missing
+tests to `tune-tests`, which does not author new ones. Each `encode-correction` handoff needs
+`source revision`, `finding ID`, `verified incidents`, `target owner`, and `unresolved limits`; all recommendations also need the fields in
 [the ledger and report reference](references/ledger.md); for this
 skill the invariant is "<layer> catches <defect class>". A `candidate` may name a possible fix,
 marked unproven.

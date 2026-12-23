@@ -12,8 +12,7 @@ compatibility: Requires source read access to target guidance. Git history and r
 
 Carry a lesson into the next task by updating the guidance that task will use. At a
 checkpoint or wrap-up, run this alongside the primary workflow when the work reveals a
-reusable lesson. Start from work already in scope. A routine task with no such evidence
-needs no documentation pass.
+reusable lesson.
 
 ## 1. Find the lesson
 
@@ -84,16 +83,13 @@ preference, conflict, or scope decision remains unresolved.
 ## 3. Check the result
 
 Follow the normal entry point as a fresh reader and confirm `file:line` paths lead to the
-updated owner, agree with current source and gates, and preserve the example and its
-exception. Run applicable repository doc and validator gates; if an edit fails checks or
-conflicts with existing rules, revert or flag it rather than leaving a broken rule live.
+updated owner, which agrees with current source and gates and keeps its exceptions. Run
+applicable repository doc and validator gates; if an edit fails checks or conflicts with
+existing rules, revert or flag it rather than leaving a broken rule live.
 When a reusable skill needs behavioral comparison or trigger trials, tell the user to invoke
 `/harden-skill <path>` or `$harden-skill <path>` explicitly.
 
-Done when every changed guidance file has verified `file:line` reachability from its entry
-point and passing doc/validator gate receipts (or reverted/flagged edits and reported
-missing checks), and the report lists changed or surfaced owners, evidence, passed/failed/unrun
-check commands with exit codes, any unresolved decisions, and unverified live-selection or
-behavioral dimensions.
+Report changed or surfaced owners, evidence, passed/failed/unrun check commands with exit
+codes, unresolved decisions, and unverified live-selection or behavioral dimensions.
 
 For provenance, license, and adaptation limits, read [SOURCE.md](SOURCE.md).

@@ -80,10 +80,9 @@ grammar, and the roles of position, shape, color and type. Choose a composition 
 subject rather than pouring every view into identical cards, and use the project's visual
 language (presentation scale can differ from application chrome).
 
-Separate the main story from supporting detail. Keep technical caveats discoverable without
-making every figure read like a compliance checklist: put material uncertainty on the
-figure and keep the full evidence ledger beside it. Share typography and semantic encodings
-across a diagram set while giving each view the structure its question needs.
+Put material uncertainty on the figure and keep the full evidence ledger beside it. Share
+typography and semantic encodings across a diagram set while giving each view the structure
+its question needs.
 
 **Ready:** the main takeaway and reading path are apparent at reduced presentation size,
 and the composition reveals the system's relationships rather than merely listing components.

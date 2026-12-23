@@ -24,26 +24,17 @@ Run web search or page fetch only when network access is permitted and needed to
 public citation, sending public terms only and never private codebase identifiers, paths, or
 secrets.
 
-Turn an informal or underspecified build idea into exact computer-science and systems
-engineering terminology, cross-domain analogies, surfaced operational constraints, and a crisp
-rewritten brief.
-
 ## Ground in actual context first
 
-Before naming concepts or analogies, read the user's exact wording alongside any referenced
-files, types, entry points, and architecture constraints in the repository. Do not work from a
-generic paraphrase of the goal or assume what the codebase already does. Tie every concept
-you introduce back to specific phrases in the prompt or observed symbols and file paths in
-the workspace.
+Before naming concepts, read the user's exact wording and any referenced files, types, entry
+points, and architecture constraints. Tie every concept you introduce to a specific phrase in
+the prompt or an observed symbol or file path.
 
 If the user gives neither workspace context nor enough detail to tell what they want to build
 (for example, invoking `reframe` alone), ask one short clarifying question about what system
 or behavior they have in mind before running Steps 1 through 4.
 
 ## Workflow
-
-Work through these four steps in order. Keep prose concise and direct; omit padding and
-generic definitions that would not change what gets built.
 
 ### 1. Disambiguate candidate problem shapes
 
@@ -68,10 +59,9 @@ Present 8 to 12 canonical terms for the chosen problem shape, ordered strictly f
 to lowest architectural impact (concepts that alter core state, protocol, or boundaries first;
 local mechanisms later). Every entry must include:
 
-1. **Exact term**: the canonical word or phrase used in engineering practice or literature.
-2. **Plain meaning**: one clear sentence defining what it means without jargon recursion.
-3. **Where it maps**: the exact clause in the user's ask or the observed file/symbol in code
-   that this term names.
+1. **Exact term**: the canonical word or phrase.
+2. **Plain meaning**: one sentence without jargon recursion.
+3. **Where it maps**: the clause in the user's ask or the observed file/symbol it names.
 4. **Verified citation**: one real production system, algorithm, specification, or paper that
    uses the term in that exact sense, with a URL or bibliographic reference when available.
    - Verification rule: when network access is allowed, open or inspect each linked reference
@@ -96,26 +86,17 @@ names. For each field, state:
 
 ### 4. Surface unstated concerns and rewrite the brief
 
-1. **Unstated concerns**: list material engineering constraints, edge cases, and failure modes
-   omitted from the original description. Check relevant dimensions such as consistency and
-   staleness bounds, idempotency and duplicate delivery, backpressure and bounded queues,
-   concurrency and ordering, lifecycle and cancellation, partial-failure recovery, security or
-   authorization boundaries, and observability. Report only what actually threatens this build.
-2. **Rewritten build ask**: restate the user's original description cleanly using the canonical
-   terms from Steps 1 through 3 and the critical constraints identified above. Preserve the
-   user's real product goals without adding unrequested features or dropping stated requirements,
-   and distinguish observed codebase facts from assumptions about unstated intent.
+1. **Unstated concerns**: list the engineering constraints and failure modes the description
+   omits that actually threaten this build (for example staleness bounds, duplicate delivery,
+   backpressure, ordering, cancellation, partial-failure recovery, authorization boundaries,
+   observability).
+2. **Rewritten build ask**: restate the original description using the canonical terms from
+   Steps 1 through 3 and the critical constraints above. Do not add unrequested features or drop
+   stated requirements, and distinguish observed codebase facts from assumptions about intent.
 
-Done when the disambiguation (or tie-breaking question if tied), 8 to 12 ranked terms with
-verified or explicitly marked citations, 2 to 3 neighboring-field bridges with break points,
-material unstated concerns, and the rewritten brief are delivered without touching workspace
-files.
+## Next steps
 
-## Boundaries and next steps
-
-- Stay strictly read-only. Do not edit project glossaries, code, specs, or docs during `reframe`.
-- Hand off explicitly when the user wants follow-on work:
-  - Outside-industry, regulatory, or business-subject research from primary sources: `learn-domain`.
-  - Updating project glossaries, ADRs, or domain types in the codebase: `domain-modeling`.
-  - Interactive multi-turn requirements discovery: `design-interview` (`/design-interview`, `$design-interview`, or plain name).
-  - Turning the rewritten brief and conversation into an implementation spec: `to-spec`.
+- Outside-industry, regulatory, or business-subject research from primary sources: `learn-domain`.
+- Updating project glossaries, ADRs, or domain types in the codebase: `domain-modeling`.
+- Interactive multi-turn requirements discovery: `design-interview` (`/design-interview`, `$design-interview`, or plain name).
+- Turning the rewritten brief and conversation into an implementation spec: `to-spec`.

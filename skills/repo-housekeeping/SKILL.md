@@ -1,12 +1,6 @@
 ---
 name: repo-housekeeping
-description: >-
-  Coordinate a multi-wave, sub-agent-backed repository housekeeping sweep in verifiable PR steps.
-  Explicit only (/repo-housekeeping or $repo-housekeeping). Orchestrates preflight_housekeeping.py,
-  retro-guardrails, retro-verification, encode-correction, simplify-code, state-machine-audit,
-  tune-tests, and blind reviews while keeping live tests, security, legal, a11y, and cost checks
-  intact. Not for improvement-waves, single-step retro, land-dirty-work, repository-cleanup,
-  delete-comment, delete-first, or land-pr.
+description: "Coordinate a multi-wave, subagent-backed repository housekeeping sweep in verifiable PR steps. Explicit only (/repo-housekeeping or $repo-housekeeping). Runs a preflight, then static checks, state-machine, and test-harness waves with blind reviews, keeping security, legal, a11y, and cost checks intact. Not for general improvement waves (improvement-waves), branch or worktree sweeps (repository-cleanup), or dead-code removal (delete-first)."
 disable-model-invocation: true
 compatibility: >-
   Requires Git, Python 3.10+ (for scripts/preflight_housekeeping.py), and the target repository's
@@ -94,10 +88,8 @@ and `simplify-code` (`references/comments.md`: `## Bind and inspect`, `## Decide
   behavior test. Keep prose only when mechanical enforcement cannot fit (`learn-taste` or existing rule).
 - Delete comments that restate code or went stale after edits while preserving true constraint
   rationales. Leave repo-wide comment bans/ratchets to explicit `delete-comment` (`/delete-comment`, `$delete-comment`, or plain name).
-- Prefer target-language AST parsing over ad-hoc text regexes; strip comments and string literals,
-  anchor numeric delimiters, match normalized expressions by equality rather than substring, pin
-  child runtimes with explicit timeouts, and avoid crossing line/byte pre-commit caps (`near_cap_files`)
-  by splitting independent checks early.
+- Build checks to the playbook's Wave 1 proof checklist, and split independent checks before they
+  cross line/byte pre-commit caps (`near_cap_files`).
 - **Required proof:** Prove every new or hardened check fails on a real historical bad example (plus
   negative drift mutations) in an isolated scratch copy before trusting it.
 
@@ -109,11 +101,9 @@ Coordinate `state-machine-audit` across scoped state owners:
   CI-native ladder: (1) zero-dependency bounded explicit-state BFS/DFS explorer wired into the
   existing test runner -> (2) language-native verifier already in toolchain -> (3) TLA+/Quint only
   for distributed scope.
-- Never gate an invariant violation on a `pre-fix-*` flag; evaluate modeled guards uniformly so the
-  explorer genuinely exercises the fixed guard.
-- In real entry-point async replays, await an explicit execution witness (`requestAnimationFrame`
-  flush, dynamic `import()`, timer, or macrotask drain) before asserting post-cancel or post-reopen
-  invariants.
+- Apply the playbook's Wave 2 rules: evaluate modeled guards uniformly, never behind a `pre-fix-*`
+  flag, and await an explicit execution witness before asserting post-cancel or post-reopen
+  invariants in async replays.
 - Document covered files, bounds, assumptions, and recheck triggers inline, prove pre-fix
   counterexamples fail and bounded fixed states have zero violations, and match real entry points.
 

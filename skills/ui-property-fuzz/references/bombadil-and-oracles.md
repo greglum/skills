@@ -197,14 +197,6 @@ A trace is a JSON list. Each item is an object:
 ]
 ```
 
-```bash
-python3 -B -I <skill-dir>/scripts/shrink_trace.py --validate trace.json
-python3 -B -I <skill-dir>/scripts/shrink_trace.py --trace trace.json --timeout 30 --output shrunk.json --markdown repro.md --check-cmd python3 -B -I -c "<replay>" {trace}
-```
-
-Pass `--check-cmd` last; all following tokens are forwarded verbatim as the
-replay command. `--validate` exits `0` when the schema holds and `2` when it
-does not. Shrink mode exits `0` with a 1-minimal failing subsequence, `1` when
-the original trace passes, and `2` on schema, CLI, unexpected child exit, or
-timeout errors. The Markdown file is the repro for `diagnosing-bugs`, `tdd`,
-and a pull request. It lists steps. It does not state a cause.
+The validate and shrink commands and their exit codes are in step 4 of the skill. The
+Markdown file is the repro for `diagnosing-bugs`, `tdd`, and a pull request. It lists steps.
+It does not state a cause.

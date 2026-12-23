@@ -164,24 +164,13 @@ Use this checklist for Lane 2 changes where no external compatibility guarantee 
 - [ ] Delete the legacy symbols, helper modules, and dead config keys before merging.
 - [ ] Run the repository test suite, typechecker, and linter after the final deletion.
 
-## Red flags and common rationalizations
+## Red flags
 
 Watch for these red flags:
 - Deprecating before a production-proven replacement exists or posting a removal date without migration docs, tooling, or owner support
 - Letting advisory notices sit idle while adding features to the legacy path, or deleting code without verifying zero live usage
 - Renaming/dropping an active column in place, coupling drops to read switches, skipping a tested `down` path, or running unthrottled backfills
 - Keeping pass-through shims for internal-only APIs instead of migrating all callers in one wave
-
-| Rationalization | Reality |
-|---|---|
-| It works, so leave it alone | Unmaintained code builds security, dependency, and onboarding debt. |
-| Keep it just in case | Git keeps history; carrying unused paths costs more than rebuilding. |
-| Callers will migrate on their own | Callers stall without friction removal; own migration under the Churn Rule. |
-| Maintain both versions long-term | Two implementations double bug surface, test load, docs, and patches. |
-| Column rename is a safe one-liner | Rolling deploys overlap old and new code; use expand/contract. |
-| Add new and drop old column together | Drops need their own later deploy after zero code reads or writes the old column. |
-| Write rollback only during an outage | Untested `down` scripts fail under stress; test rollback before merge. |
-| Keep an internal shim for now | Shims split idioms and linger forever; migrate internal callers and delete now. |
 
 ## Verification checklists
 

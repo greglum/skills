@@ -1,6 +1,6 @@
 ---
 name: thumbnail-production
-description: Create, revise, or review post-release tests for YouTube thumbnails, LinkedIn video covers, and social images from a brief, script, or video. Research concepts, use cleared photos or generated art, and check exports. Not video production (motion-film), clip cutting (repurpose-long-video), or campaigns (content-marketing).
+description: Create or revise YouTube thumbnails, LinkedIn video covers, and social images from a brief, script, or video, or review post-release thumbnail tests. Not video production (motion-film), clip cutting (repurpose-long-video), or campaigns (content-marketing).
 compatibility: Needs an available image-generation or composition tool to produce images. Research needs browsing; photo inputs must be supplied or authorized for the task. Without required tools, deliver the brief and state which images or checks remain blocked. scripts/export_aspects.py needs Python 3.10+ and the standard library for dry-run crop plans. A live export needs magick or ffmpeg on PATH.
 ---
 
@@ -8,9 +8,7 @@ compatibility: Needs an available image-generation or composition tool to produc
 
 Use for a standalone thumbnail request, the packaging stage of a film, or post-release
 thumbnail test review. Deliver the requested images and editable composition with a private
-brief and asset record. A thumbnail-only request does not load film-production rules or render
-a video (`motion-film`), cut clips (`repurpose-long-video`), or plan campaigns
-(`content-marketing`). Follow the project's privacy and design rules.
+brief and asset record. Follow the project's privacy and design rules.
 
 Route upfront by request type:
 
@@ -128,8 +126,7 @@ for platform-specific test rules before interpreting verdicts.
 
 Record the tested assets, title, dates, eligibility, sample limits, and the platform's verdict.
 Inconclusive and same-performance outcomes are valid. Feed one supported observation into the
-next brief, or report insufficient evidence. A source review or attractive export does not
-prove growth.
+next brief, or report insufficient evidence.
 
 Read [sources and provenance](references/sources.md) when reviewing source dates or recheck
 triggers.

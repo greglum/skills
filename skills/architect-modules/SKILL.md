@@ -29,7 +29,7 @@ Apply three core checks from [the reference](references/deep-modules.md#deep-vs-
 2. **The interface is the test surface:** Callers and tests should exercise behavior across the same external seam rather than mocking internals or splitting helpers solely for unit tests.
 3. **One adapter is hypothetical, two make a real seam:** Do not add an indirection seam unless at least two real variations exist today (for example two live backends or an external IO boundary needing a test double).
 
-Respect the repository's domain language in `GLOSSARY.md` (when present) and architectural decisions in `docs/adr/` (or the repo's ADR directory). Use domain terms from `GLOSSARY.md` when naming modules and seams.
+Respect decisions in `docs/adr/` (or the repo's ADR directory) and use domain terms from `GLOSSARY.md` when naming modules and seams.
 
 ## Choose the mode
 
@@ -40,7 +40,7 @@ Pick the mode matching the request (or ask one brief question if unclear):
 
 ## Design-before-code mode
 
-Follow these four steps in order before writing product code:
+Follow in order:
 
 1. **Trace existing owners and constraints.**
    Read repository instructions, `GLOSSARY.md`, and relevant ADRs in `docs/adr/`. Trace every module, state store, and caller the change touches. If `graph-engineering` is available, use it to map cross-file callers and blast radius; otherwise inspect imports, call paths, schemas, and tests directly via scoped searches and reads. Confirm what existing module can own the new behavior before creating another module.
@@ -56,7 +56,7 @@ Follow these four steps in order before writing product code:
 
 ## Deepening-audit mode
 
-Follow these five steps in order and make zero repository edits during the audit:
+Follow in order, with zero repository edits:
 
 1. **Bind scope to target or churn hot spots.**
    - If the user named a module, directory, subsystem, or pain point, audit strictly inside that boundary.

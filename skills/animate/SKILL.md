@@ -15,15 +15,12 @@ compatibility: >-
 # Animate
 
 Turn one motion request, or one ledger row from `find-animation-opportunities`, into an
-implementation with checked motion behavior. State each decision in one line and write
-the code. Do not offer a menu of options.
+implementation with checked motion behavior. State each decision in one line and write the code;
+do not offer a menu of options.
 
 For React Native or Expo, read [native motion](references/native-motion.md) now and use its
 procedure instead of the web sequence below. The shared rules and output still apply; browser
 APIs, CSS recipes and web timing defaults do not carry over to native views.
-
-Two failures matter, and the first is worse: animating something that should not move, and
-animating the right thing with the wrong ingredients.
 
 ## Rules
 
@@ -84,7 +81,7 @@ animating the right thing with the wrong ingredients.
    - Name each property; never `transition: all`. Prefer `transform` and `opacity`. Name the
      property a utility class actually writes (check the compiled CSS): a utility can set
      `scale` or `translate` rather than `transform`, and the transition then never runs.
-   - Anchored overlays scale from their trigger; dialogs stay centered.
+   - Anchored overlays scale from their trigger (`transform-origin`); dialogs stay centered.
    - Enter from a slightly reduced scale with opacity, never from `scale(0)`.
    - Use percentage translation for travel relative to the element's own size.
    - An animated transform must not erase a layout transform already on the element.

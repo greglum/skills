@@ -28,12 +28,9 @@ changing where work will be delivered.
 4. Preserve unrelated files and active worktrees; use an isolated checkout for overlapping
    work. Never stash, reset, or overwrite inherited work to make a checkout convenient.
 5. Identify the requested continuation mode: `assessment-only`, `local repair`,
-   `update in place`, or `replacement`; when ambiguous, default to `assessment-only`. Reuse
+   `update in place`, or `replacement`; when ambiguous, default to `assessment-only`. Record the mode and action authority. Reuse
    existing authority for the named target. A replacement PR, changed base, rewrite of a shared
    branch, merge, or closure is a separate decision unless already requested.
-
-Done when: source repository, head/base SHAs, ownership, mode (`assessment-only` vs
-continuation), and action authority are recorded, or a blocking stop is reported.
 
 ## 2. Reassess the goal before the branch
 
@@ -53,9 +50,6 @@ continuation), and action authority are recorded, or a blocking stop is reported
      [Deliver the result](#4-deliver-the-result).
    - Otherwise, proceed to [Continue and verify](#3-continue-and-verify) for the authorized
      `local repair`, `update in place`, or `replacement`.
-
-Done when: the disposition (`Continue`, `Rework`, or `Superseded`) is backed by current-base
-evidence and the stop-vs-continue branch is decided.
 
 ## 3. Continue and verify
 
@@ -80,10 +74,6 @@ evidence and the stop-vs-continue branch is decided.
    and branches, unresolved finding IDs/dispositions, and requested stop condition. If
    `monitor-pr` is unavailable, mark live monitoring as not run and report the open checks and
    threads for follow-up.
-
-Done when: final head/base SHAs match current source with required gates passed and receipts
-recorded (or stopped before pushing/publishing with the pre-edit SHA recorded and isolated
-checkout intact), and publication or `monitor-pr` handoff state is settled.
 
 ## 4. Deliver the result
 

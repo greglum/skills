@@ -1,9 +1,6 @@
 ---
 name: cloud-ops-audit
-description: >-
-  Audit recurring cloud alerts, reconcile live AWS or GCP spend and free-tier cliffs against IaC
-  and docs, and check cross-cloud cost-bound parity. Read-only by default. Not for IaC teardown
-  (iac-teardown), threat modeling (security-audit), or BI metrics (reconcile-metric).
+description: Audit recurring cloud alerts, reconcile live AWS or GCP spend and free-tier cliffs against IaC and docs, and check cross-cloud cost-bound parity. Read-only by default. Not for IaC teardown (iac-teardown), threat modeling (security-audit), or BI metrics (reconcile-metric).
 compatibility: >-
   Works with repository source and read-only cloud CLI access (aws, gcloud). Without cloud CLI
   credentials, audits IaC and docs statically and reports live billing, metrics, and account

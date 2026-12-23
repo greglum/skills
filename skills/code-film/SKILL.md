@@ -1,6 +1,6 @@
 ---
 name: code-film
-description: "Build, seek-verify, and render deterministic HTML, Canvas 2D, and optional WebGL code-driven explainer films (16:9 and 9:16) with CTM safe-zone QA and BT.709 H.264 plus 3-act WebP delivery. Not for timeline audio/clip editing (motion-film), live web Three.js apps (interactive-3d), or Blender assets (blender-scene)."
+description: "Build and render deterministic code-driven explainer films in HTML, Canvas 2D, or WebGL (16:9 and 9:16) to MP4 and WebP, with layout and seek checks. Not for timeline audio/clip editing (motion-film), live web Three.js apps (interactive-3d), or Blender assets (blender-scene)."
 compatibility: "Node.js 18+, Playwright Chromium or chrome-headless-shell via CHROME_PATH (never installed Google Chrome), and local ffmpeg/ffprobe (plus libwebp or img2webp for --webp-preview)."
 metadata:
   owner: "greg"
@@ -11,9 +11,8 @@ metadata:
 
 Build deterministic, code-driven explainer scenes in HTML and Canvas 2D (plus optional dynamic Three.js WebGL), verify safe-zone layout and seek repeatability before capture, and stream frames directly into constant-cadence BT.709 H.264 MP4 and compact animated WebP previews.
 
-## When to use and route elsewhere
+## Route elsewhere
 
-- Use `code-film` when the deliverables are programmatic explainer motion, animated code or architecture walkthroughs, deterministic HTML/Canvas/WebGL scenes driven by `seekTo(t)`, dual-aspect (`16:9` and `9:16`) explainer exports, or deterministic browser-to-FFmpeg MP4/WebP capture.
 - Route to `motion-film` for mixed timeline assembly, audio stem ducking, word retiming, live screen recordings, and post-encode clip verification.
 - Route to `interactive-3d` for real-time interactive Three.js or WebGPU web apps, shaders, and scroll pages without deterministic video capture.
 - Route to `blender-scene` for authored 3D meshes, rigs, UV/PBR look-dev, and GLB/FBX/USDZ exports.

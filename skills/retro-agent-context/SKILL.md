@@ -49,11 +49,9 @@ python3 -B -I scripts/collect_history.py --repo <repo> --days 30 --start-trackin
 ```
 
 Use the first for a tracked run, the second for a requested window, and the third only for the first
-tracked run. Exit 1 from `retro_state.py` or `collect_history.py` (such as a non-git repository,
-invalid `--ref`, or missing Python 3.10+) halts the dependent step; report the failure and unrun
-checks without writing ledger or marker state. Exit 2 means either a CLI usage error (invalid flags
-or bounds, printed to stderr without a JSON `coverage` payload, which halts as a failure) or an
-evidence gap (JSON output with `coverage.gaps` and `limits`, not a failure). Report `coverage.gaps`
+tracked run. Exit 1 from `retro_state.py` or `collect_history.py`, or exit 2 without a JSON `coverage`
+payload (a CLI usage error), halts the dependent step; report the failure and unrun checks without
+writing ledger or marker state. Exit 2 with JSON is an evidence gap. Report `coverage.gaps`
 and `limits`, and say whether you checked that the local ref is fresh. Keep "no
 reviews exist" apart from "reviews were unavailable". If the sandbox blocks `gh`, say so; findings
 then cap at `candidate`. Deliver the git-only report before asking for wider access, because a
@@ -80,16 +78,12 @@ python3 -B -I scripts/context_inventory.py --repo <repo> --ref <coverage.head> -
 ```
 
 The script reads blobs at the ref, never the working tree, and prints counts and paths only.
-Runtime failures (`Exit 1`, such as an invalid `--ref` or `git check-ignore` error) and CLI usage
-errors (`Exit 2` from `argparse`, such as negative `--codex-max-bytes` or out-of-range `--near`)
-both halt this step; report the failure and unrun checks without writing tracking state. Pass
+Exit 1 (a runtime failure) and exit 2 (a CLI usage error, such as an out-of-range `--near`) both halt
+this step; report the failure and unrun checks without writing tracking state. Pass
 `--codex-max-bytes` when the user's Codex configuration sets
 `project_doc_max_bytes`, and `--fallback <name>` for each `project_doc_fallback_filenames` entry;
 otherwise it reads both from the repository's `.codex/config.toml` (unconfirmed until the user
-confirms trust) or uses the documented default. It also reports `missing_commands` (make targets and
-`npm|pnpm|yarn run` scripts that instruction files name but the Makefile or package.json at the ref
-lacks) and `antigravity_rules` (workspace rule files measured after include expansion); both are
-static checks that run nothing. Then look for a
+confirms trust) or uses the documented default. Then look for a
 repository-owned budget: a context or size check among `controls.control_files`, its limits and any
 exemption list. Read it at the head with `git show`; do not run it.
 

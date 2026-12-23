@@ -10,9 +10,6 @@ compatibility: Layer cleanup, alpha inspection, and pixel-contrast checks need N
 
 # Multi-Plane Parallax Storytelling
 
-Plan, source or clean, engineer, and verify scroll-driven multi-plane 2.5D storytelling sites
-where depth planes, transitions, and copy behave like one physical camera move.
-
 - **Missing input:** If no story brief, target directory, or preview URL is supplied, stop and ask
   before creating or editing files.
 - **Verify / audit mode:** Keep the target codebase read-only. Edit zero project files, direct
@@ -48,8 +45,6 @@ Continuity Plan covering acceptance requirements before authoring assets or CSS:
 - **Authentic assets first:** Prefer photography, user-supplied cutouts, `blender-scene` renders,
   or `svg-illustration` planes. Use image generation only when authorized and configured, and see
   [authentic asset and style-anchor rules](references/stage-and-prompts.md#2-authentic-assets-and-copyright-safe-style-anchors).
-
-Done when each scene names `z-scene`, `z-mid`/`z-near`, calm pocket, and transition boundary.
 
 ## 2. Prepare and inspect layers
 
@@ -100,8 +95,6 @@ wipe seam in the render. Use the solid-band report to find candidate spans.
   functions of `p`. Gate opposing pointer parallax to `(hover: hover) and (pointer: fine)` and
   disable motion travel, blur, and pointer drift under `prefers-reduced-motion: reduce`.
 
-Done when `p` drives every plane reversibly and offscreen textures cull cleanly.
-
 ## 4. Verify across viewports and pixel contrast
 
 1. **Expose deterministic QA hooks:** Parse `?p` strictly via `Number.isFinite` clamped to `[0, 1]`,
@@ -146,9 +139,8 @@ glyph coverage. Record browser or sign-off checks that could not run as separate
 
 ## 5. Deliver cleanly
 
-Keep temporary `work/` and QA capture folders outside the shipped static root (cleaning only
-run-created OS temp directories without deleting pre-existing user files or cited `qa_report.json`
-receipts), verify the clean bundle over a local server when build edits were made, and report
+Follow the file and cleanup rules in Build / update mode (cited `qa_report.json` receipts stay).
+Verify the clean bundle over a local server when build edits were made, and report
 artifact paths, asset provenance, and verification receipts separately as `PASS`, `FAIL`,
 `UNAVAILABLE`, or `NOT RUN` with exact commands and exit codes.
 

@@ -8,8 +8,7 @@ compatibility: Uses the current conversation and available repository source. A 
 Reuse the user's explicit authority to publish to the identified tracker; selection or
 invocation by another workflow supplies no publication authority.
 
-This skill takes the current conversation context and codebase understanding and produces a
-spec. Synthesize what you already know; the conversation is the interview. If the
+Synthesize what you already know into a spec; the conversation is the interview. If the
 conversation lacks enough context to state the problem and acceptance conditions without
 inventing requirements, stop and ask for the missing facts. Never narrow requested behavior
 for safety without saying so; record a real conflict in Further Notes as an owner decision.
@@ -22,9 +21,8 @@ particular setup skill or invent tracker settings.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already.
-   Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in
-   the area you're touching.
+1. Check the current state of the code you will change, if you haven't already. Use the
+   project's glossary vocabulary throughout the spec, and respect ADRs in the area.
 
    When drawing on research, keep observed behavior separate from the proposed change. Carry
    exact source pointers, revisions, and unresolved questions into Further Notes (keeping
@@ -105,7 +103,7 @@ A list of implementation decisions that were made. This can include:
 
 Do NOT include specific file paths or code snippets here (place verified source pointers and revisions in Further Notes).
 
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts.
 
 ## Decision Budget
 

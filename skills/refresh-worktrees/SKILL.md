@@ -45,9 +45,6 @@ unmerged recovery, completed-PR checks, and remote branch deletions to `reposito
    Preserve a dirty or divergent base and continue assessing from the available committed
    object, labeling remote evidence as stale.
 
-Done when: the repository, verified base SHA, inventory JSON (with exit code), and target
-worktree list are recorded, or a missing-repo/missing-path stop is reported.
-
 ## 2. Assess each requested worktree
 
 1. From the inventory output and local inspection, record each target's path, branch or
@@ -76,9 +73,6 @@ worktree list are recorded, or a missing-repo/missing-path stop is reported.
 | Dirty, active, locked, or containing unique/uncertain work | Preserve; report the needed decision |
 | Explicitly selected for removal or recreation | Prepare an exact-target preservation and replacement plan |
 
-Done when: every requested worktree is classified with preserved paths, activity status,
-and any `repository-cleanup` handoff or missing-access limits noted.
-
 ## 3. Make the concrete plan
 
 1. Report the selected remote, base ref/SHA, and one planned action per target with its
@@ -99,8 +93,7 @@ and any `repository-cleanup` handoff or missing-access limits noted.
    protected, shared, or active worktrees. Use harness lifecycle tools for managed
    worktrees when available instead of raw removal.
 
-Done when: every target action, backup path, and required authorization is confirmed before
-any write starts.
+Confirm every target action, backup path, and required authorization before any write starts.
 
 ## 4. Execute authorized actions
 
@@ -125,8 +118,6 @@ any write starts.
 4. On any failure, report the error and exit status and preserve remaining resources. Run
    dependency setup only when requested or required by the repository's refresh workflow,
    using that repository's own command; a setup failure leaves only that target incomplete.
-
-Done when: all planned updates/recreations ran or stopped cleanly on changed/failed checks.
 
 ## 5. Verify and finish
 

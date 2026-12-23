@@ -61,13 +61,8 @@ Lay out every scene inside a unified `16:9` coordinate stage before sourcing pla
   hides any loading overlay container, awaits visible images + `document.fonts.ready` + 2 `requestAnimationFrame`
   ticks, then sets `data-screenshot-ready="1"` on `document.documentElement`), and `?reducedMotion=1`
   with browser reduced-motion emulation.
-- **Contrast screening and multi-viewport verification:** Record DOM box coordinates (`x0,y0,x1,y1`
-  in explicit CSS pixels), resolve CSS Color 4 colors (`oklch()`, `lab()`, `display-p3`) via a 1x1
-  `<canvas>` `getImageData` read, capture an 8-bit non-indexed sRGB PNG with text hidden and layout
-  preserved, and run:
-  `python3 -B -I <skill-dir>/scripts/check_pixel_contrast.py contrast screenshot.png --boxes boxes.json --units px --scale 2`
-  (matching `--scale` or per-box `scale`/`cropX`/`cropY` when supplying CSS pixel coordinates over
-  a HiDPI screenshot, and requiring `--strict-min` pass or verification of every `below_required_px`
-  area against actual glyphs rather than relying on `min_ratio_xy` alone; keep `--screen-composite`
-  as screening only). Check `1440x900`, `1366x768`, `390x844`, reduced motion, and wipe seams
+- **Contrast screening and multi-viewport verification:** Screen text over plates
+  with the text-hidden capture, color probe, command, and `--strict-min` sign-off rule in
+  [rendered checks](rendered-checks.md) (Accessibility), recording DOM box coordinates in explicit
+  CSS pixels. Check `1440x900`, `1366x768`, `390x844`, reduced motion, and wipe seams
   (`start - 0.001`, `start`, `25%`, `50%`, `95%`) alongside raw base plates.

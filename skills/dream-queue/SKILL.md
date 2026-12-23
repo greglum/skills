@@ -9,7 +9,7 @@ compatibility: "Requires Python 3.10+ and Git for repository collection; optiona
 
 A shutdown ritual and morning recheck for a code project. At night (interactive or scheduled), gather live repository evidence, close open loops, pick at most three priorities for tomorrow, and write them to `.dreams/YYYY-MM-DD.md`. In the morning, reload that plan and check what moved overnight.
 
-It complements background agent memory consolidation. This skill plans next-day human or session priorities; it never edits memory files, `AGENTS.md`, `CLAUDE.md`, or source code. For single-session agent transfer, suggest that the user invoke `handoff` explicitly (`/handoff`, `$handoff`, or `handoff` by name); route automatic siblings (`continue-pr`, `monitor-pr`, `resolve-merge-conflicts`, `retro`) normally.
+It never edits memory files, `AGENTS.md`, `CLAUDE.md`, or source code. For single-session agent transfer, suggest that the user invoke `handoff` explicitly (`/handoff`, `$handoff`, or `handoff` by name); route automatic siblings (`continue-pr`, `monitor-pr`, `resolve-merge-conflicts`, `retro`) normally.
 
 ## Rules
 
@@ -54,7 +54,7 @@ Assign every finding to one bucket: **Risk tonight** (include the exact fix comm
 
 Select at most 3 priorities (or state an honest open day). For each priority provide **What** (verb + object), **Where** (when in a sibling worktree or branch), **Why now** (one clause with evidence), **First move (<15m)** (exact file, command, or thread), and **Done when**.
 
-Before writing `.dreams/`:
+A fresh session must be able to start Priority 1 from the saved file alone. Before writing `.dreams/`:
 
 1. Verify `dreams_dir_safe: yes` from the collector (stop writing if `.dreams`, `.dreams/.gitignore`, or any dream file is a symlink or non-regular file).
 2. Format the plan with [the dream template](references/dream-template.md), recording `state_fingerprint` under `Fingerprint:`.
@@ -96,13 +96,6 @@ Use when the user opens the day ("good morning", "where was I", "what is first t
 2. Run `python3 -B -I <skill-dir>/scripts/gather.py --repo <repo-path> --since auto` (or pass `--since "<prev_dream_date> 00:00:00"` if quoting an explicit date) and compare `Branch`, `HEAD`, `Fingerprint`, sibling worktrees, PRs, reviews, issues, and CI runs against live state.
 3. Mark each previous priority as **still valid**, **already done** (with commit/PR evidence), or **changed** (state what shifted). Promote any new overnight risk or blocker using the precedence rules, keeping at most 3 items.
 4. Show the updated top 3 and highlight Priority 1's first move. Ask nothing else; let the user start.
-
-## Quality check before saving
-
-- Can a fresh session start Priority 1 from `.dreams/<next_dream_filename>` alone?
-- Does every priority cite checked evidence and a concrete first move under 15 minutes?
-- Are all guesses either marked `(from conversation)` / `(from memory, not rechecked)` or removed?
-- Are zero files changed outside `.dreams/`?
 
 ## Provenance
 

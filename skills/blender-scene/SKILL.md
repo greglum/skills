@@ -16,13 +16,9 @@ compatibility: >-
 
 # Blender scene
 
-Build reproducible 3D assets, character costumes, or staged scenes in Blender with portable
-`bpy` scripts, verified multi-angle renders, and clean exports.
-
 - **Headless first:** prefer `blender -b --factory-startup --python-exit-code 1 -P script.py` for
-  deterministic, reproducible asset and costume generation without UI state drift. Always pass
-  `--python-exit-code 1` before `-P` so unhandled Python errors fail the exit code instead of
-  exiting `0`.
+  deterministic output. Always pass `--python-exit-code 1` before `-P` so unhandled Python errors
+  fail the exit code instead of exiting `0`.
 - **Live MCP mode:** use an existing Blender MCP connection only when interactive scene
   inspection or asset-library integration is already configured and authorized. Read
   [portability and safety](references/portability-and-safety.md) before running arbitrary code
@@ -64,8 +60,7 @@ Done when units, target consumer, version, and safety boundary are recorded.
 
 ## 2. Block out and verify proportions
 
-- Start from real-world primitive blockouts (room, stage, hero bounds, camera) before adding
-  high-poly geometry or downloaded assets.
+- Block out room, stage, hero bounds, and camera with real-size primitives first.
 - Set `scene.camera` early with deliberate focal lengths (for example 24 mm interiors, 35 to
   50 mm natural views, 85 mm product or character close-ups) and real-world ground plane (`z = 0`).
 - Render cheap multi-angle and camera preview stills (front, side, 3/4, camera) to verify
@@ -73,22 +68,17 @@ Done when units, target consumer, version, and safety boundary are recorded.
 - For costumes or props fitted to an existing mascot or rig, enforce explicit numeric clearance
   constraints so parts never clip eyes, limbs, or adjacent surfaces.
 
-Done when blockout proportions and clearances pass multi-angle visual review.
-
 ## 3. Write version-portable bpy scripts and lint them
 
 Read [portability and safety](references/portability-and-safety.md) for Blender 3.x/4.x/5.x
-API differences. Follow these rules in every script:
+API differences: localized node names, renamed Principled BSDF sockets, render engine enums, and
+slotted actions. Follow these rules in every script:
 
 - Prefer `bpy.data` and `bmesh` over `bpy.ops` so scripts work headlessly without UI context.
   When an operator is required, pass `bpy.context.temp_override(...)` and restore `OBJECT` mode
   in `try`/`finally`.
-- Look up shader nodes by `node.type` (for example `BSDF_PRINCIPLED`), never localized display
-  names (`nodes["Principled BSDF"]`).
-- Probe version-sensitive Principled BSDF sockets (`Emission Color` vs `Emission`, `Subsurface
-  Weight` vs `Subsurface`, `Coat Weight` vs `Coat`, `Specular IOR Level` vs `Specular`), render
-  engine enums (`BLENDER_EEVEE` vs `BLENDER_EEVEE_NEXT`), and animation slots (`action.fcurves`
-  removed in Blender 5.0) defensively.
+- Look up shader nodes by `node.type`, and probe version-sensitive sockets, enums, and
+  `action.fcurves` instead of hardcoding them.
 - Organize objects into named collections, apply scale before rigging or export, and share mesh
   data (`obj.copy()`) for repeated props.
 
@@ -98,9 +88,7 @@ Resolve this skill's folder and run the static linter before executing any scrip
 python3 -B -I <skill-dir>/scripts/lint_bpy.py path/to/build_scene.py
 ```
 
-Fix every `FAIL` before running Blender.
-
-Done when `lint_bpy.py` exits `0` on every authored script.
+Fix every `FAIL` until `lint_bpy.py` exits `0` on every authored script before running Blender.
 
 ## 4. Import, ground, and license external assets
 
@@ -112,8 +100,6 @@ Done when `lint_bpy.py` exits `0` on every authored script.
 - Preserve asset provenance and license terms: record asset ID, URL, license (CC0 vs CC-BY),
   and required creator attribution as custom properties or in the project's asset ledger. Paid
   3D generators require explicit user authorization.
-
-Done when imported assets are normalized, grounded, non-intersecting, and license-recorded.
 
 ## 5. Light, render, and inspect at delivery size
 
@@ -151,8 +137,7 @@ blender -b --factory-startup --python-exit-code 1 scene.blend -P <blender-scene>
 python3 -B -I <blender-scene>/scripts/silhouette_holes.py review/alpha/alpha_0001.png --max-holes 1
 ```
 
-Done when rendered views confirm geometry, lighting, contact, and readability at delivery size,
-or missing Blender execution is reported as `unavailable`.
+Report missing Blender execution as `unavailable`.
 
 ## 6. Gate, export, and hand off
 

@@ -45,8 +45,6 @@ repository instructions, record the revision and dirty-file ownership, and respe
 sources, generated projections, and unrelated work. Do not expand a small correction into an
 unrelated rewrite.
 
-Done when mode, scope, revision, and coverage list are recorded.
-
 ## 2. Verify claims, ownership, and navigation
 
 Read each target doc against its stated role (contract, how-to, reference, deferred work, ADR,
@@ -80,7 +78,7 @@ it appears in a README. Label execution unverified when a command was not run.
 For full-tree audits, dated plans, or corpora with repeated claims, read
 [dated plans and claim ledger](references/dated-plans-and-ledger.md).
 
-Done when every in-scope file and claim has source evidence or an explicit unverified/unread note.
+Give every in-scope file and claim source evidence or an explicit unverified/unread note.
 
 ## 3. Correct only supported problems
 
@@ -110,8 +108,6 @@ erase another task's untracked files or rewrite immutable evidence to pass check
 Preserve the writer's register and formatting. Create missing docs only when requested. If no
 target docs exist, report that fact; a missing source is an unresolved claim, not deletion
 evidence.
-
-Done when Audit proposals are listed, or Edit corrections and inbound index updates are applied.
 
 ## 4. Verify and finish
 

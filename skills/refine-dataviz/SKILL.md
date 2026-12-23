@@ -19,10 +19,7 @@ values that read without hovering, and every state (loading, empty, zero, error,
 designed. The app keeps its chart library, data, and design system; the result looks chosen,
 not generated, and every claim rests on a rendered capture, a file and line, or a check's output.
 
-Most dashboards that read as AI slop have real data and a capable library. What they lack is a
-question per chart, a hierarchy, and restraint: twelve equal cards, a rainbow, a donut for close
-values, a number on every point, a gauge. The fix is usually subtraction and re-encoding, not a
-new library or more charts.
+The fix is usually subtraction and re-encoding, not a new library or more charts.
 
 Two modes. **Audit** changes nothing; use it when asked to review or check, and as the first
 pass. **Edit** applies fixes; use it when asked to improve, modernize, or fix charts or a

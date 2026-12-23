@@ -1,6 +1,6 @@
 ---
 name: text-overlay
-description: "Render crisp typography, lower thirds, badges, and UI cards onto visual masters via HTML/CSS templates, PNG export with metadata, ffmpeg compositing, and safe zones. Not for UI layout (web-app-design), thumbnails (thumbnail-production), full films (motion-film), or clip cuts (repurpose-long-video)."
+description: "Render titles, lower thirds, badges, and cards as transparent PNGs from HTML/CSS and composite them onto images or video within safe zones. Not for UI layout (web-app-design), thumbnails (thumbnail-production), full films (motion-film), or clip cuts (repurpose-long-video)."
 compatibility: "Requires Python 3.10+ (stdlib only) for templating, payload validation, and PNG tEXt metadata; Chromium or Playwright chrome-headless-shell for PNG capture (falls back to --html-only when absent); ffmpeg and ffprobe for still/video compositing (when absent, deliver overlay.png and mark compositing unavailable)."
 ---
 
@@ -44,7 +44,7 @@ Before rendering text for a new channel aspect ratio, pick the lowest-effort run
 
 ## Completion
 
-Report delivered artifact paths (`overlay.png`, HTML debug output, or composited media), safe-zone/overflow checks, and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes (`render_overlay.py`, `--inspect`, and `composite_overlay.py`, plus `UNAVAILABLE` notes when Chromium or `ffmpeg`/`ffprobe` was absent).
+Report delivered artifact paths (`overlay.png`, HTML debug output, or composited media), safe-zone/overflow checks, and verification receipts separating `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` with exact commands and exit codes.
 
 ## Provenance
 

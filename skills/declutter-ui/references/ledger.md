@@ -29,8 +29,6 @@ and where it leads. That record is what a Keep or Consolidate verdict cites.
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Orders list | R1 | after/orders-wide.png; OrdersHeader.tsx:42 | P2 | Drop strip total | Consolidate |
 
-Severity: P0 blocks the primary job, P1 slows it, P2 noise, P3 polish.
-
 ## Parity checklist
 
 One row per capability touched by a Consolidate, Remove, or move.

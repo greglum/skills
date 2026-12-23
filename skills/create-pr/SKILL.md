@@ -77,9 +77,8 @@ An incomplete lookup blocks publication.
   reversible or a one-way door, and its blast radius, judging reversibility by what a revert
   cannot undo (data written in a new shape, anything sent or deployed, and deletions).
 
-Present the title, body, base/head repository and branch, recorded SHAs, and complete change
-scope. Routine content generation proceeds under existing authority; it does not add a
-confirmation stop. Write the body to a temporary file outside the repository (such as the OS
+Present the title, body, base/head repository and branch, recorded SHAs, and change scope.
+This adds no confirmation stop under existing authority. Write the body to a temporary file outside the repository (such as the OS
 temp directory) with actual newlines and literal text.
 
 ## 3. Publish the exact selected head
@@ -122,9 +121,8 @@ gh pr create \
 ```
 
 If creation times out or returns an uncertain outcome, query the exact tuple before retrying.
-A failed attachment upload can leave a created PR even when the CLI exits nonzero. Verify
-the returned PR URL and tuple, and account for missing attachments separately.
-Verify the returned PR URL/number, base and head repositories/branches, selected head SHA,
+A failed attachment upload can leave a created PR even when the CLI exits nonzero. Account for
+missing attachments separately. Verify the returned PR URL/number, base and head repositories/branches, selected head SHA,
 draft/state, and any attachments by reading the created body back. Reconcile changed evidence before claiming success. A created PR whose
 verification failed must be reported as created with verification unavailable, not retried
 blindly. Attach the created or selected PR to the current task when the harness provides
@@ -138,7 +136,6 @@ If the user's requested finish includes monitoring, hand off to the repository's
 monitoring workflow (`monitor-pr` when available) with the verified handoff payload:
 repository, PR URL/number, base and head repositories and branches, pinned base and head
 SHAs, and the requested stop condition. PR creation alone does not imply review approval,
-CI success, or merge readiness. No PR is complete without a supported creation or
-existing-PR outcome for the requested tuple.
+CI success, or merge readiness.
 
 Source context for these refinements: [PR writing sources](references/sources.md).

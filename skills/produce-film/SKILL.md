@@ -20,8 +20,8 @@ If selected implicitly, stop without taking action and ask the user to invoke it
 
 Explicit-only orchestrator (`/produce-film` in Claude Code, `$produce-film` in Codex) for
 end-to-end film production. You are the director and integrator: you bind the brief, freeze the
-shared clock (`timing.json` or cue sheet), dispatch isolated asset and film stages, keep the
-blind reviewer separate from the builder, and deliver one reconciled package. This skill owns
+shared clock (`timing.json` or cue sheet), dispatch isolated asset and film stages, and deliver
+one reconciled package. This skill owns
 no render or asset evidence itself; each child skill produces and verifies its own artifacts.
 
 ## Arguments and authority
@@ -80,9 +80,7 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
 
 2. **Prepare custom assets (optional; skipped for `film-only`, `repurpose`, `plan-only`).**
    - **3D props, costumes, or scenes:** when the brief needs custom Blender assets, invoke
-     `blender-scene` (`#1-bind-target-units-and-safety-boundary` through `#6-gate-export-and-hand-off`,
-     including `#3-write-version-portable-bpy-scripts-and-lint-them` and
-     `#4-import-ground-and-license-external-assets`) with units, pivot rules, clearance
+     `blender-scene` with units, pivot rules, clearance
      constraints, and target format (consult a local 3D routing skill if the environment provides
      one for alternate authoring paths or a lightweight local renderer). Keep 3D asset handoffs
      for local film renderers as validated uncompressed core glTF (Y-up metres `.glb`, `0`
@@ -90,10 +88,7 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      `KHR_mesh_quantization`) fail lightweight scene loaders; never overwrite approved
      uncompressed source exports if separate compressed copies are made for another target.
    - **Hand-drawn or animated SVG scenes:** when the brief needs original vector art or living
-     line-art components, invoke `svg-illustration` (`#1-pin-the-look-and-scope` through
-     `#6-hand-off`, including `#3-enforce-the-svg-file-contract`,
-     `#4-add-seekable-motion-animated-components-only`, and
-     `#5-run-static-lint-and-zoomed-inspection`) with `viewBox`, palette, `id` prefix, and
+     line-art components, invoke `svg-illustration` with `viewBox`, palette, `id` prefix, and
      deterministic clock contract.
    - **Custom SFX and UI/motion audio kits:** when the film needs standalone synthesized or
      cleared foley/cue stems (`kit.lock.json` SHA-256 and `onset_ms`/`peak_ms`/`end_ms` metadata),
@@ -116,13 +111,10 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
    - **Audio mixing & timeline mastering (`motion-film`):** run `mix_timeline_audio.py` to place
      verified `kit.lock.json` cues on `peak_ms`, apply `-9` to `-12` dB voice ducking, and execute
      two-pass EBU R128 mastering before muxing and running `check_motion.py` / `probe_export.py`.
-   - Invoke `motion-film` (`#1-resolve-the-brief-and-owner` through
-     `#6-finish-the-requested-delivery`, including `#2-ground-the-story`,
-     `#3-write-the-scene-contract`, `#4-build-seekable-motion`, and
-     `#5-review-the-rendered-film`) passing the brief, frozen clock, cleared assets, and
+   - Invoke `motion-film`, passing the brief, frozen clock, cleared assets, and
      Phase 2 outputs.
    - **Pre-render scene contract JSON gate (3D, GLB, tactile, and cutaway scenes):** separate from
-     `motion-film`'s `#3-write-the-scene-contract` storyboard, after camera staging and blocking
+     `motion-film`'s step 3 storyboard, after camera staging and blocking
      settle on 3D/GLB/cutaway scenes, extract the numeric `schema: 1` contract
      (`dump_scene_contract.py` for `.blend` scenes or the renderer's contract extractor) with
      explicit `hero`/`title` subject roles and explicit `safe_zones` or `limits` ("no declared
@@ -140,15 +132,12 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
 
 4. **Cut short vertical clips (optional; skipped for `assets-and-film`, `film-only`, `plan-only`).**
    - When the brief requests Shorts, Reels, or highlight cutdowns from a finished long cut,
-     invoke `repurpose-long-video` (`#1-bind-the-source-and-rights` through
-     `#9-record-and-hand-off`, including `#5-select`, `#6-check-context-and-claims`,
-     `#7-reframe-to-the-target-aspect`, and `#8-caption-and-export`) with the approved master
+     invoke `repurpose-long-video` with the approved master
      cut, rights record, and target aspect. Verify exported clips through `motion-film` export
      and caption checks before accepting them.
 
 5. **Produce thumbnail or social cover (optional; skipped for `assets-and-film`, `film-only`, `plan-only`).**
    - When the brief requests a thumbnail or cover image, invoke `thumbnail-production`
-     (`#1-research-and-brief`, `#2-select-photos-and-face-references`, `#3-produce-and-inspect`)
      with the approved title/promise, finished cut or script path, opening payoff, cleared
      asset IDs, and target platform sizes. Do not run this before the film's title and opening
      payoff are settled.

@@ -14,8 +14,6 @@ Review a committed range or uncommitted diff against a standards set assembled f
 2. **Repo** (when present): whatever this repository documents about how its
    code should be written.
 
-Make two passes: standards first, then simplicity.
-
 ## Process
 
 ### 1. Pin the fixed point
@@ -83,8 +81,7 @@ written, and do not stop at the first hit. Read whatever exists:
 - a `docs/standards/` or `docs/style/` directory, or any other standards file the
   repo documents
 
-Read only the parts that could bear on this diff. Do not read an entire
-handbook to review a ten line change.
+Read only the parts that could bear on this diff.
 
 ### 4. Resolve precedence
 
@@ -100,16 +97,14 @@ Pass 1: for each hunk, ask whether it breaches a loaded standard. Where a file-s
 or size hook applies, check every touched file, edited tests included: growing a file
 already over the cap is a Violation.
 
-Pass 2: simplicity. Most rules read as "is this line wrong". Simplicity reads
-as "should this exist at all", which is easy to skip. Go through the diff again
+Pass 2: simplicity. Run it even when the standards pass is clean. Go through the diff again
 asking only: what here could be deleted, flattened, or never written? Look for
 abstractions with one caller, layers that only forward, options and flags
 nothing sets, defensive checks between the code's own functions, and comments
 restating the line below them or narrating the change instead of explaining the code.
 Also check as a future agent contributor would: a second way to do an existing task,
 a second writer of the same state, a hand-synced list, internals newly reachable
-past their module. Over-engineering is the finding this review
-most often exists to catch, so do not let a clean standards pass end it.
+past their module.
 
 A one-caller abstraction is not excess when it lands with the lint rule, check,
 or type that bans going around it and migrates the existing callers (a closed

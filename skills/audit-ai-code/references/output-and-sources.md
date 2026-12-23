@@ -15,5 +15,3 @@
 ### Summary
 <per-tendency counts, or "no tendency confirmed">; unresolved: <count or none>; coverage limits: <unverified callers, files, or gates, or none>
 ```
-
-Omit tendencies with no confirmed findings. A clean result on a small diff is normal.

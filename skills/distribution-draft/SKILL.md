@@ -52,17 +52,13 @@ python3 -B -I <skill-dir>/scripts/draft_helper.py ledger-check --ledger <path> -
 Exit `0` means no prior match; exit `1` means a match exists (show the earlier record and
 stop unless the user asks for a new angle); exit `2` means an invalid or unreadable ledger.
 
-Done when there is no match, or the user has chosen a new angle.
-
 ## 3. Build the fact sheet
 
 List every claim a draft may use, each with a locator (file and line, or section). A plan or
 a defined test is not a finished result; keep the source's tense. Flag every name or detail
 that might be private: clients, other people, employers, internal codenames, private
 repositories, account numbers, resource names or IDs, internal URLs, credentials, and
-unpublished plans or numbers. A project rule or the user's answer resolves each flag.
-
-Done when every claim has a locator and every flag is resolved.
+unpublished plans or numbers. Before drafting, resolve every flag by a project rule or the user's answer.
 
 ## 4. Draft
 
@@ -79,9 +75,6 @@ python3 -B -I <skill-dir>/scripts/draft_helper.py count --platform <linkedin|x> 
 
 Over the limit, shorten, or offer a thread on X. When the limit or URL weight cannot be
 confirmed from the platform's own documentation, say so with the count.
-
-Done when each draft has a helper-measured count within its confirmed limit, or the
-unconfirmed rule gap is stated.
 
 ## 5. Clean the prose
 

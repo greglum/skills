@@ -33,21 +33,15 @@ Halt staging, committing, or pushing any cluster containing `credential_or_env_c
 
 For unattended scheduled runs across `--repos-root`, enforce a 3-phase airlock so no single context holds live filesystem access, untrusted diffs, and GitHub push credentials together:
 
-1. **Deterministic Phase 1 gate (`0` tokens):** Run `scan_dirty.py` and OS/session liveness checks (`lsof` + active agent transcripts), check open PRs for matching `<!-- dirty-fingerprint: <fp> -->` markers, write `ledger.jsonl`/`latest.md`, and prepare sanitized `WORK/<cluster>/` clones via `--reference-if-able <live> --dissociate <origin_url>`. Exit at `0` tokens if no actionable clusters remain or load exceeds budget.
+1. **Deterministic Phase 1 gate (`0` tokens):** Outside the agent sandbox, run `scan_dirty.py` and OS/session liveness checks (`lsof` + active agent transcripts), check open PRs for matching `<!-- dirty-fingerprint: <fp> -->` markers, write `ledger.jsonl`/`latest.md`, and prepare sanitized `WORK/<cluster>/` clones via `--reference-if-able <live> --dissociate <origin_url>`. Exit at `0` tokens if no actionable clusters remain or load exceeds budget.
 2. **Isolated Phase 2 author + blind reviewer:** Run one fresh worker per cluster inside `WORK/<cluster>/` with only its own directory writable and only its repository's toolchain granted; verify in a separate read-only review turn without author rationales.
-3. **Deterministic Phase 3 publisher (`0` tokens):** Never run `git` inside agent-writable `WORK/` directories. Fetch branches into a trusted bare clone, enforce protected-path blocklists (`AGENTS.md`, `CLAUDE.md`, `lefthook.yml`, `.lefthook.yml`, `.github/`, `.gitattributes`, `.gitmodules`, `.env*`, `Makefile`, `.husky/`, `.githooks/`, `.mcp.json`), private-path/`Co-Authored-By`/`gitleaks` scans, exact-SHA `APPROVE` verdict check, and `<!-- dirty-fingerprint: <fp> -->` embedding before pushing draft PRs.
+3. **Deterministic Phase 3 publisher (`0` tokens):** Never run `git` inside agent-writable `WORK/` directories. Fetch branches into a trusted bare clone, enforce the protected-path blocklist in `SKILL.md` step 2, run private-path/`Co-Authored-By`/`gitleaks` scans, exact-SHA `APPROVE` verdict check, and `<!-- dirty-fingerprint: <fp> -->` embedding before pushing draft PRs.
 
-Across every sweep:
-1. Always stop first on `SECRET_OR_UNSAFE`, `symlink_candidates`, `merge_conflicts`, `active_git_op`, or scanner exit `2` gaps; disclose them before proposing edits.
-2. Skip worktrees with `recently_modified: true` (`ACTIVE_SESSION_SKIP`, using `.git/index` mtime when dirty paths are missing or deleted) and worktrees with active editors/builds/sessions (`pgrep`/`lsof`/session transcripts).
-3. Check each dirty worktree's `dirty_fingerprint` against `ledger.jsonl` and open PR markers (`<!-- dirty-fingerprint: <fp> -->`) before opening a PR (`ALREADY_OPEN_PR`), and process only the named/default primary copy when `duplicate_of_worktree` is set.
-4. For `heavily_behind: true` feature worktrees (`>= 50` commits behind `<default>`), inspect `git log` / remote PR history before reviving or rebasing.
-5. Verify `likely_scratch_only: true` worktrees (untracked `.log`, `.tmp`, `.orig`, `.rej`, IDE workspace noise) as `SCRATCH_OR_DISPOSABLE` rather than shipping log dumps as code PRs.
-6. Process dirty default branches (`on_default_branch: true`) before feature branches.
+Across every sweep, stop first on `SECRET_OR_UNSAFE`, `symlink_candidates`, `merge_conflicts`, `active_git_op`, or scanner exit `2` gaps and disclose them before proposing edits. Then apply the sweep guards in `SKILL.md` step 1.
 
 ## Concurrency locks and atomic lease hygiene
 
-Prefer OS-level `flock` serialization for scheduled machine runners, paired with an atomic file lease (`os.O_CREAT | os.O_EXCL`) only when coordinating across unlinked harnesses (`run_id` UUID/hex, UTC `started_at`, `ttl_minutes`, replaced atomically with `os.replace` only on expiry, removed only when `run_id` matches).
+Prefer OS-level `flock` serialization for scheduled machine runners, paired with an atomic file lease (`os.O_CREAT | os.O_EXCL`) only when coordinating across unlinked harnesses (`run_id` UUID/hex, UTC `started_at`, `ttl_minutes`, replaced atomically with `os.replace` only on expiry, removed only when `run_id` matches). Never rely on a transient child `os.getpid()` for ownership.
 
 ## Protecting and backing up live checkouts
 

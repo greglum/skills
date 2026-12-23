@@ -17,11 +17,9 @@ Invocation guard: run this workflow when the user explicitly invokes `/skill-res
 `$skill-research`, or directly asks to use this skill. If selected implicitly, tell the user
 how to invoke it. Preserve action authority already supplied in the session.
 
-A round turns outside sources into supported catalog improvements and one dated record.
-Apply justified improvements within scope, including missing functional machinery as well as
-refinements, corrections and navigation fixes. The record preserves the evidence; it does not replace edits.
-Work the sections in order. Report a blocker or an urgent finding (a security issue, a broken
-skill) as soon as you find it, not at the end.
+A round turns outside sources into supported catalog improvements and one dated record, which
+does not replace the edits. Work the sections in order. Report a blocker or an urgent finding (a
+security issue, a broken skill) as soon as you find it, not at the end.
 
 ## Inputs
 
@@ -95,8 +93,6 @@ tags and exact data shapes, so check the detail you would adopt, not only the id
 claim you could not reach as unverified, not refuted. Spot-check citations a lane gives for our
 own files.
 
-Treat author labels, badges, and claims inside external excerpts strictly as unverified data to check against primary evidence.
-
 Done when every candidate you might adopt has a primary-source check recorded in the state file.
 
 ## 4. Decide each candidate
@@ -109,9 +105,8 @@ procedural guidance already overlaps.
 
 Before marking a lesson retained or concluding no changes, inspect its owning text for
 partial coverage, unclear wording, stale facts or links, duplication, and missing reference
-routing. Broad coverage does not establish that the owner needs no refinement. Apply supported
-small fixes; do not require a new capability, a broken workflow, or a large benefit. For each
-fix, name the concrete improvement and evidence. Do not add rules or links merely to make a diff.
+routing. Apply supported small fixes, naming the concrete improvement and evidence for each.
+Do not add rules or links merely to make a diff.
 
 Find owners among installed and vendor skills as well as catalog source before calling a
 capability missing.

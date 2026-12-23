@@ -79,5 +79,5 @@ Before finishing:
 
 ## Provenance
 
-- Local implementation: original prose and original Python 3.10+ standard-library helper (`scripts/conflict_context.py`) plus isolated `unittest` suite (`scripts/test_conflict_context.py`). Adds explicit path-traversal and symlink guards, `-z` index parsing, `--check-clean` verification across index and modified/staged files, rebase `--ours`/`--theirs` inversion warning, and explicit sibling boundaries.
+- Original prose and Python helper (`scripts/conflict_context.py`), tested by `scripts/test_conflict_context.py`.
 - Recheck trigger: refresh if Git changes unmerged index stage formats, `diff3`/`zdiff3` marker syntax, or if real runs uncover missed conflict shapes or false positives.
