@@ -6,6 +6,9 @@ compatibility: Requires the project's Swift toolchain and build environment for 
 
 # Write Swift
 
+Deliver the requested Swift change with its existing owner and build contract. A greenfield
+choice starts with a concrete type and the least shared mutable state needed. An existing
+project's architecture and compatibility constraints decide whether that choice fits.
 For read-only audits of implicit state machines or statechart mapping without editing Swift
 code, use `state-machine-audit`.
 

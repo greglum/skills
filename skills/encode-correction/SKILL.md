@@ -65,7 +65,7 @@ options in order, stopping at the first that preserves the repository's contract
    instruction owner only when an unenforced boundary must remain inline, and report that it
    remains unenforced.
 
-Reuse the existing owner; a second policy table, hook, framework, or CI job needs a concrete gap. Apply coherent caller migrations when architecture
+Explain why higher levels do not fit. Reuse the existing owner; a second policy table, hook, framework, or CI job needs a concrete gap. Apply coherent caller migrations when architecture
 is the fix. Preserve authorization, privacy, concurrency, error handling, and accessibility.
 Follow the applicable test policy. During authorized cleanup, trim redundant checks while
 preserving the regression proof, distinct contracts and required gates. Keep uncertain cases.
