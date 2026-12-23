@@ -29,7 +29,6 @@
         "./skills/contribute-upstream",
         "./skills/converge-architecture",
         "./skills/declutter-ui",
-        "./skills/deep-research",
         "./skills/delete-comment",
         "./skills/delete-first",
         "./skills/deprecation-and-migration",
@@ -209,7 +208,6 @@
       "strict": false,
       "skills": [
         "./skills/compare-experiments",
-        "./skills/deep-research",
         "./skills/extract-documents",
         "./skills/learn-domain",
         "./skills/map-data-source",

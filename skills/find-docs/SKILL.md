@@ -1,6 +1,6 @@
 ---
 name: find-docs
-description: Look up current primary docs, release notes, or exact API, config, migration, and CLI behavior when version-specific external behavior is uncertain. Not for repo doc updates (docs-sync), broad surveys (deep-research), domain primers (learn-domain), catalog source vetting (skill-research), or settled repo concepts.
+description: Look up current primary docs, release notes, or exact API, config, migration, and CLI behavior when version-specific external behavior is uncertain. Not for repo doc updates (docs-sync), broad surveys, domain primers (learn-domain), catalog source vetting (skill-research), or settled repo concepts.
 compatibility: Uses available local versioned sources, Context7 through MCP or an installed CLI, Google Developer Knowledge when connected, and web access. Without a docs integration, read official versioned documentation, release notes, or source via web tools; with none, report the gap. Nothing is installed.
 ---
 

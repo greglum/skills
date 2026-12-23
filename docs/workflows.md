@@ -79,7 +79,6 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Research peer social posts | [social-research](../skills/social-research/SKILL.md) | [content-marketing](../skills/content-marketing/SKILL.md) | Peer lift with raw numbers and quoted questions |
 | Cut short clips from video | [repurpose-long-video](../skills/repurpose-long-video/SKILL.md) | [Local export](../skills/repurpose-long-video/references/clip-export.md), [motion-film](../skills/motion-film/SKILL.md) | Confirmed rights, context, frame check, edit list |
 | Look up exact docs | [find-docs](../skills/find-docs/SKILL.md) | Current repo implementation | Primary docs matching exact version in use |
-| Research a broad topic across primary sources | [deep-research](../skills/deep-research/SKILL.md) | [find-docs](../skills/find-docs/SKILL.md) or [learn-domain](../skills/learn-domain/SKILL.md) if narrower scope fits | 2-sentence summary, cited primary-source report, conflicts and unresolved gaps |
 | Resume or reassess a PR | [continue-pr](../skills/continue-pr/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Intent, architecture fit, credit, verification |
 | Find and ship performance fixes | [performance-prs](../skills/performance-prs/SKILL.md) | [monitor-pr](../skills/monitor-pr/SKILL.md) for follow-up | Measured gains and separate PRs, or reasons to skip |
 | Plan PR stack merge order | [plan-pr-stack](../skills/plan-pr-stack/SKILL.md) | Delivery plus [monitor-pr](../skills/monitor-pr/SKILL.md) | Snapshot waves, open deps, overlap decisions |

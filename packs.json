@@ -18,7 +18,6 @@
       "converge-architecture",
       "create-pr",
       "declutter-ui",
-      "deep-research",
       "delete-comment",
       "delete-first",
       "deprecation-and-migration",
@@ -175,7 +174,6 @@
     ],
     "data": [
       "compare-experiments",
-      "deep-research",
       "extract-documents",
       "learn-domain",
       "map-data-source",

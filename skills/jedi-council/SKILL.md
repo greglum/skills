@@ -1,6 +1,6 @@
 ---
 name: jedi-council
-description: Convene a multi-model frontier council for architecture, tradeoff, or milestone forks, then execute Tier 1 and user-authorized Tier 2 steps instead of stopping at advice. Isolates unapproved One-Way Doors. Not for coding swarms (orchestrate-agents), interviews (design-interview), bug root-causing (diagnosing-bugs), or surveys (deep-research).
+description: Convene a multi-model frontier council for architecture, tradeoff, or milestone forks, then execute Tier 1 and user-authorized Tier 2 steps instead of stopping at advice. Isolates unapproved One-Way Doors. Not for coding swarms (orchestrate-agents), interviews (design-interview), bug root-causing (diagnosing-bugs), or surveys.
 compatibility: Requires Python 3.10+ stdlib (for scripts/council_tally.py) and authorized cross-provider delegation or read-only subagents when available. Without multi-provider delegation, dispatches fresh isolated subagent contexts with distinct lenses (never in-context sequential role-play) and flags single-family echo heterogeneity. Installs no packages or hooks.
 ---
 

@@ -59,7 +59,6 @@ These skills adapt short passages or code from the projects below. Each skill na
 | `blender-scene` mesh checks | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) `6a3a46fe136f` | MIT, Copyright (c) 2026 EL4CTEO |
 | `simplify-code` | [marekkirejczyk/skills](https://github.com/marekkirejczyk/skills) `0d977fe33af3` | MIT, Copyright (c) 2026 Marek Kirejczyk |
 | `web-app-design` canvas rules | [ibelick/skills](https://github.com/ibelick/skills) `aa3806d98178` | MIT, Copyright (c) 2026 Julien Thibeaut |
-| `deep-research` | [google-gemini/demolab](https://github.com/google-gemini/demolab) `6a5e364114af` | Apache-2.0, text under "License: google-gemini/demolab" |
 | `security-audit` secret serialization | [getsentry/skills](https://github.com/getsentry/skills) `a582c51ee29d` | Apache-2.0, same license text |
 
 For the MIT rows, the permission and warranty text under "License: emilkowalski/skills" applies
