@@ -69,7 +69,7 @@ workflow review in `security-audit` from `getsentry/skills`.
 | [garrytan/gstack](https://github.com/garrytan/gstack) | `create-pr`, `web-app-design` |
 | [getsentry/skills](https://github.com/getsentry/skills) | `audit-ai-code`, `security-audit` |
 | [github/lever](https://github.com/github/lever) | `analyze-agent-history`, `compare-experiments`, `loop-engineering`, `plan-pr-stack` |
-| [google-gemini/demolab](https://github.com/google-gemini/demolab) | `deep-research`, `deslop-ui`, `motion-film`, `parallax-story`, `ui-motion`, `web-app-design` |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | `deslop-ui`, `motion-film`, `parallax-story`, `ui-motion`, `web-app-design` |
 | [google/skill-reach](https://github.com/google/skill-reach) | `harden-skill` |
 | [google/skills](https://github.com/google/skills) | `find-docs`, `migrate-to-rust`, `security-audit`, `telemetry-anomalies` |
 | [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin) | `learn-domain`, `map-data-source`, `temporal-validation` |

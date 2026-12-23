@@ -9,6 +9,10 @@ These legacy names have current replacements:
 | `review-react` | `review-source` | Explicit current-source audit with the React reference |
 | `prune-comments` | `simplify-code` | Explicitly requested comment-only audit or cleanup |
 
+`deep-research` was retired without a replacement here. Claude Code has its own
+deep research feature. In other agents, ask for parallel research with primary
+sources and a cited report.
+
 Update any project instructions that require an old name before installing its
 replacement. An unclear comment request stays read-only. Ordinary simplification
 does not automatically start comment cleanup.
