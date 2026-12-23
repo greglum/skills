@@ -235,10 +235,10 @@ class BundleCommentTests(unittest.TestCase):
         shapes = ("<?", "<!A", "<![CDATA[", '<a b="', "<a ", "<!--", "x `\n", "`a` <!--x-->")
         for shape in shapes:
             rows = [(i + 1, row, False) for i, row in enumerate((shape * 50000).split("\n"))]
-            start = time.monotonic()
+            start = time.process_time()
             bundle_hygiene._scan_markdown_comments(rows, Path("x.md"), [])
             bundle_hygiene._strip_inline_code(shape.replace("\n", " ") * 50000)
-            self.assertLess(time.monotonic() - start, 2.0, shape)
+            self.assertLess(time.process_time() - start, 2.0, shape)
 
     def test_keys_without_space_after_colon_are_rejected(self) -> None:
         """Match PyYAML: a plain key must be followed by a space, tab, or line end."""
