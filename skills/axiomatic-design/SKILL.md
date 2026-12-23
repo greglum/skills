@@ -11,6 +11,7 @@ compatibility: >-
   require Python 3.10+ and its standard library; without Python, classify the matrix manually
   and report automated reordering and cycle checks as unavailable. Running target tests or
   applying refactors needs explicit task authority.
+disable-model-invocation: true
 ---
 
 # Axiomatic design

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Observability and Instrumentation"
+  short_description: "Add structured logs, metrics, traces, and alerts"
+policy:
+  allow_implicit_invocation: false

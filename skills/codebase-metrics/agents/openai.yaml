@@ -1,0 +1,5 @@
+interface:
+  display_name: "Codebase Metrics"
+  short_description: "Score a codebase against a frozen quality rubric"
+policy:
+  allow_implicit_invocation: false

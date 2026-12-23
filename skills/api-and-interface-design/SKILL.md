@@ -3,6 +3,7 @@ name: api-and-interface-design
 description: Design REST, GraphQL, RPC, CLI, SDK, or module interfaces with contract-first schemas, uniform errors, boundary validation, and idempotency keys. Not for domain glossaries (domain-modeling), deep-module splits (architect-modules), API deprecation (deprecation-and-migration), or threat modeling (security-audit).
 license: MIT
 compatibility: Needs workspace read access for schemas, routes, and types, and write access to authorized paths for contract edits. Uses the project's validator, typechecker, or tests when available; falls back to static review and reports unverified checks. Does not authorize commits, pushes, or deployments.
+disable-model-invocation: true
 ---
 
 # API and Interface Design

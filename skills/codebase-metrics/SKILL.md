@@ -2,6 +2,7 @@
 name: codebase-metrics
 description: Score codebase or task/harness quality against a frozen eight-dimension rubric for baselines, workshops, or recurring repository audits. Not for read-only defect sweeps (review-source), repo restructuring or instruction fixes (agent-readiness), paired benchmark stats (compare-experiments), or bounded iteration loops (loop-engineering).
 compatibility: Works across Codex, Claude Code, and Antigravity. The optional scorer requires Python 3.10+ and only the standard library. Use existing project tools; unavailable analyzers remain unknown.
+disable-model-invocation: true
 ---
 
 # Codebase metrics

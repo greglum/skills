@@ -2,6 +2,7 @@
 name: half-bounce-launch
 description: "Measure, audit, and optimize macOS desktop app launch time toward a half-bounce target (200 to 300 ms to interactive Frame 1) across Rust, Swift, and hybrid stacks via LaunchServices timing, Mach-O/dyld hygiene, and Frame-1 deferral. Not for UI tests (app-verifier), UI motion (ui-motion), or A/B stats (compare-experiments)."
 compatibility: "Bundled Mach-O/bundle hygiene checker uses Python 3.10+ stdlib. Live binary checks use macOS Xcode CLI tools (file, lipo, otool, size, xcrun dyld_info); LaunchServices timing, external window probes, and Time Profiler traces use open, swiftc, and xcrun xctrace on macOS. Without builds or macOS tools, run the static audit and report live metrics unrun."
+disable-model-invocation: true
 ---
 
 # Half-bounce launch

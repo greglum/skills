@@ -1,0 +1,5 @@
+interface:
+  display_name: "Migrate to Rust"
+  short_description: "Port legacy code to safe Rust with parity checks"
+policy:
+  allow_implicit_invocation: false

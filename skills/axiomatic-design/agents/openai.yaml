@@ -1,0 +1,5 @@
+interface:
+  display_name: "Axiomatic Design"
+  short_description: "Map requirements to design parameters and find coupling"
+policy:
+  allow_implicit_invocation: false
