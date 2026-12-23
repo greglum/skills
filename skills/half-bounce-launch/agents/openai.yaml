@@ -1,0 +1,5 @@
+interface:
+  display_name: "Half-Bounce Launch"
+  short_description: "Measure and cut macOS app launch time"
+policy:
+  allow_implicit_invocation: false

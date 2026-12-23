@@ -3,6 +3,7 @@ name: observability-and-instrumentation
 description: Add structured logging, bounded-cardinality RED/USE metrics, OpenTelemetry tracing, symptom alerts, and runbooks for production services. Not for bug isolation (diagnosing-bugs), sensor contracts (telemetry-contract), sensor anomalies (telemetry-anomalies), or cloud billing alerts (cloud-ops-audit).
 license: MIT
 compatibility: Works with repository source using the project's existing logging, Prometheus or OpenTelemetry metrics, and tracing packages. Installs no telemetry backends and needs no live collector credentials to instrument code; when staging or a collector is unavailable, verify schemas, labels, and redaction locally and mark live telemetry checks unrun.
+disable-model-invocation: true
 ---
 
 # Observability and instrumentation

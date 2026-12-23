@@ -9,8 +9,6 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Turn conversation into work | [to-spec](../skills/to-spec/SKILL.md) | Repo checks and [domain-modeling](../skills/domain-modeling/SKILL.md) | Spec with scope, choices, Further Notes, acceptance checks |
 | Prepare a repo for agents | [agent-readiness](../skills/agent-readiness/SKILL.md) | Project owners and native gates | Evidenced plan, local edits, existing work kept, checks |
 | Build, isolate, or calibrate AI agent evals | [agent-evals](../skills/agent-evals/SKILL.md) | [loop-engineering](../skills/loop-engineering/SKILL.md), [compare-experiments](../skills/compare-experiments/SKILL.md), [jedi-council](../skills/jedi-council/SKILL.md) for pre-lock eval-architecture forks | Binary rubric, clean isolation audit, calibrated judge, pass@k/pass^k, feature map |
-| Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) | Implement selected fix in owner | Fixed profile scores, source evidence, matched measures |
-| Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) | [graph-engineering](../skills/graph-engineering/SKILL.md), explicit [simplify-code](../skills/simplify-code/SKILL.md) | FR/DP tables, filled matrix, shape verdict, above-diagonal coupling ledger, ranked refactors |
 | Understand and review a diff | [guided-review](../skills/guided-review/SKILL.md) | explicit [global-code-review](../skills/global-code-review/SKILL.md), specialized review | Reading order tied to revision and independent findings |
 | Audit security or threats | [security-audit](../skills/security-audit/SKILL.md) | Repo remediation workflow | Source reproduction or proof with open limits stated |
 | Audit cloud alerts or spend | [cloud-ops-audit](../skills/cloud-ops-audit/SKILL.md) | [iac-teardown](../skills/iac-teardown/SKILL.md), [security-audit](../skills/security-audit/SKILL.md), [docs-sync](../skills/docs-sync/SKILL.md) | Traced alerts, reconciled spend/cliffs, parity checked |
@@ -20,11 +18,8 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Review current source | [review-source](../skills/review-source/SKILL.md) | Stack contract refs | Evidenced findings and open limits |
 | Find other instances of a confirmed defect | [find-bug-variants](../skills/find-bug-variants/SKILL.md) | Check each candidate against the original cause | Verified matches and ruled-out cases |
 | Verify domain invariants & mutants | [property-testing](../skills/property-testing/SKILL.md) | [tdd](../skills/tdd/SKILL.md), [tune-tests](../skills/tune-tests/SKILL.md) | Constructive generators, non-vacuous checks, scoped mutants |
-| Port legacy code to Rust | [migrate-to-rust](../skills/migrate-to-rust/SKILL.md) | Cargo, clippy, PGO gates | Safe build, A/B parity, bounded ledger |
 | Shape domain terms and types | [domain-modeling](../skills/domain-modeling/SKILL.md) | [to-spec](../skills/to-spec/SKILL.md) | Updated glossary, type invariants, selective ADRs |
-| Design APIs and idempotency | [api-and-interface-design](../skills/api-and-interface-design/SKILL.md) | [domain-modeling](../skills/domain-modeling/SKILL.md), contract tests | Schema, error envelope, boundary, and retry rules checked |
 | Retire systems or evolve schemas | [deprecation-and-migration](../skills/deprecation-and-migration/SKILL.md) | [reconcile-migration](../skills/reconcile-migration/SKILL.md) or target tests | Consumer exit or expand/backfill/contract checks |
-| Instrument logs, metrics, traces | [observability-and-instrumentation](../skills/observability-and-instrumentation/SKILL.md) | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) on live incidents | On-call questions mapped, bounded labels, runbook tested |
 | Audit or speed up tests | [tune-tests](../skills/tune-tests/SKILL.md) | Target suite and gates | Timings/medians (`timing_budget.py`), coverage kept |
 | Find design/color references | [web-app-design](../skills/web-app-design/SKILL.md), [reference tool](../skills/web-app-design/references/design-reference-tool.md) | Design owners and rendered checks | Source-traced draft, contrast computed, rules kept |
 | Build a portable palette, typeface, or theme | [design-system-craft](../skills/design-system-craft/SKILL.md) | [web-app-design](../skills/web-app-design/SKILL.md) | Measured color roles, font proof, matching public exports |
@@ -38,7 +33,6 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Render model-arranged UI | [bounded-generative-ui](../skills/bounded-generative-ui/SKILL.md) | UI components and fixed view | Validated layout, keyboard, fallback checks |
 | Verify native iOS UI | [ios-ui-check](../skills/ios-ui-check/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md) | Native actions, accessibility, assistive evidence |
 | Establish app verification | [app-verifier](../skills/app-verifier/SKILL.md) | Design or behavior skill | Launch and feature checks rerun from saved record |
-| Speed up macOS cold launch | [half-bounce-launch](../skills/half-bounce-launch/SKILL.md) | [compare-experiments](../skills/compare-experiments/SKILL.md), [write-swift](../skills/write-swift/SKILL.md) | Cold and warm medians, Mach-O/dyld checks, A/B deltas |
 | Choose and build UI motion | [find-animation-opportunities](../skills/find-animation-opportunities/SKILL.md), [animate](../skills/animate/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Real triggers, interruption, reduced motion, cost |
 | Fix existing UI motion | [ui-motion](../skills/ui-motion/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Continuous states ending cleanly in running app |
 | Make thumbnails or covers | [thumbnail-production](../skills/thumbnail-production/SKILL.md) | Image tools or film skill | Checked exports, editable source, private asset record |
@@ -129,6 +123,12 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Prepare social drafts | [distribution-draft](../skills/distribution-draft/SKILL.md) |
 | Review changes, commits, or PR in Codex | [review-pending-changes](../skills/review-pending-changes/SKILL.md), [review-recent-commits](../skills/review-recent-commits/SKILL.md), [review-pr](../skills/review-pr/SKILL.md) |
 | Commit/push or create a PR in Codex | [acp](../skills/acp/SKILL.md), [create-pr](../skills/create-pr/SKILL.md) |
+| Assess codebase quality | [codebase-metrics](../skills/codebase-metrics/SKILL.md) |
+| Check architectural coupling via Axiomatic Design | [axiomatic-design](../skills/axiomatic-design/SKILL.md) |
+| Port legacy code to Rust | [migrate-to-rust](../skills/migrate-to-rust/SKILL.md) |
+| Design APIs and idempotency | [api-and-interface-design](../skills/api-and-interface-design/SKILL.md) |
+| Instrument logs, metrics, traces | [observability-and-instrumentation](../skills/observability-and-instrumentation/SKILL.md) |
+| Speed up macOS cold launch | [half-bounce-launch](../skills/half-bounce-launch/SKILL.md) |
 
 ## Media and 3D routing
 

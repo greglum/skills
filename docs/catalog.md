@@ -13,19 +13,19 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repo for agent work, then plan and apply requested fixes (read-only by default). | Automatic |
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
 | [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
-| [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | Automatic |
+| [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | By name |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
 | [`audit-ai-code`](../skills/audit-ai-code/SKILL.md) | Audit changed code after AI work for AI-authoring defects and apply minimal --fix edits when requested. | By name |
 | [`audit-web-ui`](../skills/audit-web-ui/SKILL.md) | Find defects across web routes, states, themes and viewports, then plan or verify requested repairs. | By name |
-| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | Automatic |
+| [`axiomatic-design`](../skills/axiomatic-design/SKILL.md) | Map FRs to DPs in an Axiomatic Design matrix, diagnose coupling, and suggest refactors. | By name |
 | [`blender-scene`](../skills/blender-scene/SKILL.md) | Build, script, light, check, or export 3D props, mascot costumes, and scenes in Blender with portable bpy linting. | Automatic |
 | [`bounded-generative-ui`](../skills/bounded-generative-ui/SKILL.md) | Design, build, or review model-selected component layouts that preserve app-owned facts and evidence. | Automatic |
 | [`break-ui`](../skills/break-ui/SKILL.md) | Stress-test UI components with schema-backed worst-case data behind a dev-only toggle. | Automatic |
 | [`client-parity`](../skills/client-parity/SKILL.md) | Audit and align dual client surfaces on search ranking, feature gates, shortcuts, async races, and refresh state. | Automatic |
 | [`cloud-ops-audit`](../skills/cloud-ops-audit/SKILL.md) | Audit cloud alerts, reconcile live spend and free-tier cliffs against IaC, and check cost parity. | Automatic |
 | [`code-film`](../skills/code-film/SKILL.md) | Build, seek-verify, and render deterministic HTML/Canvas/WebGL code-driven explainers to BT.709 MP4 and 3-act WebP. | Automatic |
-| [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | Automatic |
+| [`codebase-metrics`](../skills/codebase-metrics/SKILL.md) | Score codebase or task/harness quality against a frozen eight-dimension profile and run recurring repository audits. | By name |
 | [`compare-experiments`](../skills/compare-experiments/SKILL.md) | Compare paired observations with visible missing/failure evidence and selected-candidate confirmation. | Automatic |
 | [`collect-reference`](../skills/collect-reference/SKILL.md) | Deconstruct one inspiration link, clip, or still into a rights-checked reference card with jobs, adopt and avoid notes, and labeled moments. | By name |
 | [`content-marketing`](../skills/content-marketing/SKILL.md) | Plan and review source-backed campaigns (briefs, UTM links, matched-window reviews) for owned web, YouTube, and LinkedIn. | Automatic |
@@ -60,7 +60,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`global-code-review`](../skills/global-code-review/SKILL.md) | Review a diff against user-specified and repository coding standards. | By name |
 | [`graph-engineering`](../skills/graph-engineering/SKILL.md) | Trace source-backed dependencies and blast radius for read-only impact questions or verified edits. | Automatic |
 | [`guided-review`](../skills/guided-review/SKILL.md) | Build a human reading guide for a PR or significant diff. | Automatic |
-| [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | Automatic |
+| [`half-bounce-launch`](../skills/half-bounce-launch/SKILL.md) | Measure, audit, and optimize macOS desktop app cold-launch time toward a half-bounce interactive Frame 1 target. | By name |
 | [`handoff`](../skills/handoff/SKILL.md) | Compact verified receipts, dirty ownership, and next steps into an OS temp handoff document. | By name |
 | [`harden-skill`](../skills/harden-skill/SKILL.md) | Audit, revise, and behavior-test an existing skill or declared portfolio across supported agent clients. | By name |
 | [`harness-health`](../skills/harness-health/SKILL.md) | Audit coding-agent harness git hooks, broken skill links, rule byte caps, MCP counts, and enabled LSP binaries. | Automatic |
@@ -77,11 +77,11 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`loop-engineering`](../skills/loop-engineering/SKILL.md) | Run bounded improve, review, and verify iterations against fixed acceptance conditions. | Automatic |
 | [`map-data-source`](../skills/map-data-source/SKILL.md) | Survey unfamiliar files or a SQLite database, prove grain and keys, score joins, and write an evidence-backed data dictionary. | Automatic |
 | [`match-visual-target`](../skills/match-visual-target/SKILL.md) | Iteratively converge UI, 3D scenes, or keyframes toward a locked target image via blind dual judges and plateau rules. | Automatic |
-| [`migrate-to-rust`](../skills/migrate-to-rust/SKILL.md) | Port legacy code to safe Rust with A/B parity, PGO benchmarks, and ledgers. | Automatic |
+| [`migrate-to-rust`](../skills/migrate-to-rust/SKILL.md) | Port legacy code to safe Rust with A/B parity, PGO benchmarks, and ledgers. | By name |
 | [`monitor-pr`](../skills/monitor-pr/SKILL.md) | Watch PR events and independently assess CI, reviews, and readiness. | Automatic |
 | [`motion-film`](../skills/motion-film/SKILL.md) | Create and check films, with rendered, audio, export, and editable-handoff proof. | Automatic |
 | [`music-production`](../skills/music-production/SKILL.md) | Search, compose, loop, and verify background music and stems using UCS/FLAC cards (`qmd`, `ffmpeg`, local synths/AI). | Automatic |
-| [`observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Instrument services with structured logs, bounded RED/USE metrics, traces, alerts, and runbooks. | Automatic |
+| [`observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Instrument services with structured logs, bounded RED/USE metrics, traces, alerts, and runbooks. | By name |
 | [`onboard-data`](../skills/onboard-data/SKILL.md) | Sequence domain learning and data mapping for a new project, then merge their open questions. | By name |
 | [`orchestrate-agents`](../skills/orchestrate-agents/SKILL.md) | Assign cross-provider workers, independent reviewers and an advisor with clear ownership and checkable evidence. | Automatic |
 | [`parallax-story`](../skills/parallax-story/SKILL.md) | Build and verify scroll-driven multi-plane 2.5D parallax storytelling sites with RGBA cleanup and pixel-contrast QA. | Automatic |

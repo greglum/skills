@@ -1,0 +1,5 @@
+interface:
+  display_name: "API and Interface Design"
+  short_description: "Design contract-first APIs and module interfaces"
+policy:
+  allow_implicit_invocation: false

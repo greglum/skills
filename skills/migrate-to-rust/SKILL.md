@@ -2,6 +2,7 @@
 name: migrate-to-rust
 description: "Port legacy C, C++, Fortran, Python, or Java to safe Rust (#![forbid(unsafe_code)]) with A/B parity checks, PGO benchmarks, and ledger tracking. Not for unchanged source audits (review-source), data or schema migrations (reconcile-migration), or API/schema retirements (deprecation-and-migration)."
 compatibility: "Bundled scanner, parity checker, and ledger CLI (scripts/migration_check.py) uses Python 3.10+ stdlib with no network or external installs. Target builds require Rust/Cargo (optional llvm-profdata for PGO, falling back to -Ctarget-cpu=native) and the legacy toolchain when compiling or running the baseline."
+disable-model-invocation: true
 ---
 
 # Migrate to Rust
