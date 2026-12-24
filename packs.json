@@ -112,6 +112,7 @@
       "loop-engineering",
       "orchestrate-agents",
       "prune-agent-context",
+      "repo-tuneup",
       "retro",
       "retro-agent-context",
       "retro-agent-friction",
@@ -382,6 +383,9 @@
       "state-machine-audit",
       "tune-tests",
       "learn-taste"
+    ],
+    "repo-tuneup": [
+      "orchestrate-agents"
     ],
     "repository-cleanup": [
       "continue-pr",
