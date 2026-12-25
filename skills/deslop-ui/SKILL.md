@@ -8,7 +8,7 @@ description: >-
 license: MIT
 compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and optional companions (fit-surface, deslop, and web-app-design's verify_visual_evidence.py with Python 3.10+) are optional; when absent, fall back to manual source, capture, and hash checks or mark unrun.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Deslop UI
@@ -80,11 +80,17 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    the owner. Never add a dependency, a second token set, or a new visual idea to fix a slop
    finding; the fix is subtraction or specificity. If a tell lives in a primitive, fix the
    primitive once. Edit mode does not authorize commits, pushes, or dependency installs.
+   When the bar passes, make one more pass that only deletes: a welcome line, a tile nobody acts
+   on, filters for a short list, a badge most rows share, details repeated in every row. Render
+   again and keep each deletion unless the user loses a fact or a control they need. Ask the owner
+   before removing a working feature.
 7. **Verify.** Run the repository's own checks (typecheck, lint, tests, its UI gates), rerun
    `scripts/ui-tells.sh` for the after list, and confirm contrast and focus on any element whose
    color or shape changed (the repository's accessibility checks, or measured computed colors).
    - Prove each fix reached the render with a computed-style or pixel difference on the changed
      element. A fix that changed nothing passes every static check.
+   - Reload each changed screen on a throttled connection with an empty cache and record its layout
+     shift. A screenshot of the settled page cannot show a jump or a chain of loaders.
    - When recording receipt bundles, verify source hashes and capture uniqueness with
      `web-app-design/scripts/verify_visual_evidence.py` under `python3 -B -I`. If
      `web-app-design` is not installed, check capture uniqueness and SHA-256 source hashes by

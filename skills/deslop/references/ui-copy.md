@@ -36,6 +36,10 @@ when the request already says to edit.
 - Second person, present tense: "Save your changes", "You have 3 unread messages".
 - A control names its action: "Save", "Delete project", "Send invite". The
   destructive verb appears on the destructive button.
+- Name the thing, not a feeling about it: "Files", not "Your files, finally free";
+  "Upload files", not "Let's go".
+- Delete a helper line that repeats its label, button, or heading. Keep it only for a
+  fact the control cannot carry, such as a limit, a format, or a consequence.
 - One term per concept across the app. Build the glossary from the catalog
   before editing ("project" or "app", "sign in" or "log in", "remove" or
   "delete") and use the term the codebase already prefers.
@@ -44,7 +48,7 @@ when the request already says to edit.
   file is over 25 MB. Choose a smaller file." A generic error names where to
   get help. Use numerals, and state the limit.
 - An empty state says what belongs here and how to add it: "No projects yet.
-  Create one to get started."
+  Create one to get started." Show it only after the load has finished.
 - A confirmation names the object and the consequence: "Delete 'Q3 report'?
   This cannot be undone."
 - Punctuation: a period on a full sentence, none on a label or heading, one

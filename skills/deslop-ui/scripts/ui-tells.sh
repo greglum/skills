@@ -82,7 +82,7 @@ run_all() {
     return 2
   fi
   run "V9 sparkle / magic icons" 'Sparkles?Icon|WandIcon|Wand2|MagicWand|<Sparkle' strong "$@"
-  run "V10 colored left-border accent" 'border-l-(2|4|8) border-(l-)?(red|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-' weak "$@"
+  run "V10 colored left-border accent" 'border-l-(2|4|8)[^"'"'"'`]* border-(l-)?((red|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-|(primary|accent|brand|success|warning|destructive|info)\b)|border-(l-)?((red|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]+|(primary|accent|brand|success|warning|destructive|info))[^"'"'"'`]* border-l-(2|4|8)\b|border-(left|inline-start)(-color)?[[:space:]]*:[^;]*(--(color-)?(primary|accent|brand|success|warning|destructive|info))' weak "$@"
   run "V11 generic status dot" '(size|h)-(1\.5|2|2\.5|3) (w-(1\.5|2|2\.5|3) )?rounded-full bg-(red|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|pink|rose|success|warning|destructive|info)' weak "$@"
   run "V12 decorative motion" 'hover:(scale|-translate-y|rotate)-|animate-(bounce|pulse|ping|spin)\b|group-hover:(scale|translate)' weak "$@"
   run "V13 icon stamp" '(rounded-(lg|xl|2xl)|rounded-full) [^"]*bg-(primary|accent|[a-z]+-(50|100))/?[0-9]*[^"]*(p-2|p-3|size-(8|9|10|12))' weak "$@"

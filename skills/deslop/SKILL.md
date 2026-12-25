@@ -4,7 +4,7 @@ description: Remove AI tells from prose in docs, READMEs, and i18n or UI copy st
 license: MIT
 compatibility: Bundled scanners require POSIX shell and standard text tools (grep, awk, sed, wc, tr). scripts/preserve.py needs Python 3.10+ and the standard library. Vale and network access for Vale style sync are optional; unavailable helpers leave their checks unrun.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Deslop
