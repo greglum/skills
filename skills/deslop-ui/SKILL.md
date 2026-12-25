@@ -76,11 +76,11 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    rewritten string), render the affected cells again, and recheck against the
    [acceptance bar](references/catalog.md#acceptance-bar) and the preserved-wiring inventory.
    Keep the best render, not the latest: revert a fix that makes the render worse rather than
-   patching on top. Repeat until the bar passes or the remaining findings need a decision from
+   patching on top. Repeat until items 1 to 10 pass or the remaining findings need a decision from
    the owner. Never add a dependency, a second token set, or a new visual idea to fix a slop
    finding; the fix is subtraction or specificity. If a tell lives in a primitive, fix the
    primitive once. Edit mode does not authorize commits, pushes, or dependency installs.
-   When the bar passes, make one more pass that only deletes: a welcome line, a tile nobody acts
+   When items 1 to 10 pass, make one more pass that only deletes (item 12): a welcome line, a tile nobody acts
    on, filters for a short list, a badge most rows share, details repeated in every row. Render
    again and keep each deletion unless the user loses a fact or a control they need. Ask the owner
    before removing a working feature.
@@ -90,7 +90,8 @@ Resolve bundled scripts from this skill's directory and targets from the destina
    - Prove each fix reached the render with a computed-style or pixel difference on the changed
      element. A fix that changed nothing passes every static check.
    - Reload each changed screen on a throttled connection with an empty cache and record its layout
-     shift. A screenshot of the settled page cannot show a jump or a chain of loaders.
+     shift; this settles item 11. A screenshot of the settled page cannot show a jump or a chain
+     of loaders.
    - When recording receipt bundles, verify source hashes and capture uniqueness with
      `web-app-design/scripts/verify_visual_evidence.py` under `python3 -B -I`. If
      `web-app-design` is not installed, check capture uniqueness and SHA-256 source hashes by

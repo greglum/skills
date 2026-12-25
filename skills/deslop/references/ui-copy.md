@@ -36,8 +36,8 @@ when the request already says to edit.
 - Second person, present tense: "Save your changes", "You have 3 unread messages".
 - A control names its action: "Save", "Delete project", "Send invite". The
   destructive verb appears on the destructive button.
-- Name the thing, not a feeling about it: "Files", not "Your files, finally free";
-  "Upload files", not "Let's go".
+- Name the thing, not a feeling about it: "Invoices", not "Billing without the
+  headache"; "Export report", not "Make it happen".
 - Delete a helper line that repeats its label, button, or heading. Keep it only for a
   fact the control cannot carry, such as a limit, a format, or a consequence.
 - One term per concept across the app. Build the glossary from the catalog

@@ -143,6 +143,8 @@ class ScannerContractTests(unittest.TestCase):
                 ("F.tsx", '<blockquote className="border-l-2 border-border pl-4">Hi</blockquote>\n', False),
                 ("G.tsx", '<li className="border-l-2 border-input">Hi</li>\n', False),
                 ("h.css", "blockquote { border-left: 1px solid var(--border); }\n", False),
+                ("I.tsx", '<li className="border-l-2 hover:border-primary">Hi</li>\n', True),
+                ("j.css", "a { border-left: 0 } b { color: var(--primary) }\n", False),
             ]:
                 with self.subTest(name=name):
                     source = root / name

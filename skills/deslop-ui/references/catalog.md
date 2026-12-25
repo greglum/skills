@@ -54,7 +54,7 @@ looks generated through decoration.
 | S13 | Hand-rolled chat scroll-follow hooks (`useStickToBottom`, custom `ResizeObserver` `scrollTop` math) when chat primitives ship | Streaming anchor jumps and scroll-away regressions | Reuse the design system's scroll-anchoring chat primitive (such as `MessageScroller`) |
 | S14 | Stacked switching layers (a tab strip under a tab strip, a third view switcher in one toolbar) or the same count repeated in a header, summary strip, and chart headline | Each component generated in isolation, never read as one screen | One switcher per level and each fact once per screen; run `declutter-ui` for the whole-screen pass when it is installed |
 | S15 | A small "View" or name link as the only target in a row that leads to one place | The link was added after the row | Make the row the target: the title stays the link and its `::after` covers the row; other controls sit above it. Two equal destinations keep separate links |
-| S16 | Content jumps while it loads: an image with no size, a late result pushing the page, a web font that rewraps headings (Floor hazard) | Only the loaded state was drawn | Reserve the space (`width`/`height` or `aspect-ratio`), and give web fonts a local fallback resized to match (`size-adjust`). Measure layout shift on a throttled load |
+| S16 | Content jumps while it loads: an image with no size, a late result pushing the page, a web font that rewraps headings | Only the loaded state was drawn | Reserve the space (`width`/`height` or `aspect-ratio`), and give web fonts a local fallback resized to match (`size-adjust`). Measure layout shift on a throttled load |
 
 ## Conceptual
 
@@ -96,6 +96,7 @@ uninspected or source-only cells unverified.
    useful empty, error, and loading states. Use `deslop` if available; otherwise audit directly.
 10. Vocabulary, numbers, and examples fit this product. Shared primitives and familiar
     interaction patterns are valid when they serve the task.
-11. Nothing moves as it loads on a throttled connection, and each wait shows one placeholder.
-12. A second, delete-only pass ran on the finished screen, and removed or justified each badge,
-    helper line, tile, filter, and repeated row detail.
+11. Loaded content does not shift the layout on a throttled connection, and each wait shows one
+    placeholder.
+12. Each badge, helper line, tile, filter, and repeated row detail earns its place: removing it
+    would cost the user a fact or a control they need.
