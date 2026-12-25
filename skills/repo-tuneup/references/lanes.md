@@ -13,12 +13,15 @@ worktree, then ask me before you push".
 
 - Change building, editing, tuning and opening pull requests to proposing.
 - Ask for measured numbers from today, and an estimate, marked as one, of the time or money saved.
-- `evals`: it may build and run cases in a temporary folder outside the checkout. It stops after confirming that
-  they fail, and proposes the fixes. Keep only the rules about synthetic cases, sandboxes and paid calls.
+- `evals`: it may build and run cases in a temporary folder outside the checkout. It stops after checking
+  which ones fail, and proposes fixes for those only. Keep only the rules about synthetic cases, sandboxes, traces
+  and graders, failures that don't reproduce, and paid calls.
 - `tests`: drop the two rules about breaking the code, and the sentence about CI time that didn't drop.
+- `ci`: drop the rule about planting a fault. List a check that looks redundant as unproven, with the fault that
+  would test it.
 - `cost`: build nothing. Keep the step that tries to prove each idea wrong.
-- `runtime`: build nothing and make no worktrees. Drop the rules about building ideas and about timing them after.
-  Stop when the follow-up round finds no new idea with a measured baseline.
+- `runtime`: build nothing and make no worktrees. Drop the rule about building ideas and the sentence about timing
+  the winners. Keep the ranking by counts. Stop after the one follow-up round.
 - End the prompt with "Report only. Don't change repository files or open pull requests. Keep notes and
   temporary files outside the checkout."
 
@@ -67,7 +70,8 @@ Rules:
   or removed a rule on purpose.
 - Check unmerged branches as well as open pull requests for edits to the same files.
 - Don't weaken safety, approval, privacy or cost rules to save words. Raise those as questions.
-- When a rule says I decided something, check it against my own words.
+- When a rule says I decided something, look for my own message in the commits, pull requests or agent history you
+  can read. If you can't find it, or it says less than the rule, leave the rule and ask me.
 - When a rule changes, search the files that link to it for the old version.
 - Get a separate security review for permission rules. Prefer a list of what is allowed to a list of what is banned.
 - Never edit instructions that apply to the whole machine. Propose a diff.
@@ -181,8 +185,8 @@ Rules:
 - Run cases in throwaway sandboxes that can't push, message or deploy. Prove it with a harmless test first.
 - Read the traces before you trust a grader, and have another agent review the graders before you quote a score.
 - Many failures from history won't happen again in a short session. Report those as not reproduced, with no fix.
-- When you change a guard or hook, compare old and new on inputs you didn't write by hand. A full score on your own
-  cases proves little.
+- When you change a guard or hook, compare old and new on randomly generated inputs as well, and look at every
+  difference. A full score on your own cases proves little.
 - Use my subscription only. Paid model calls need my yes.
 - For skills, tools and instructions that apply to the whole machine, test on copies and propose a diff.
 - Keep one account and one model within each comparison.
@@ -251,12 +255,12 @@ Helps: `tune-tests`.
 
 > Find out whether this app has a large performance win, tenfold or more, that nobody has found yet. Finding none
 > is a good result, so report the best smaller wins as well. Look everywhere: startup, rendering, network,
-> database, memory and background work. Question how it is built as well as how it is written. Measure what happens
-> today before you propose anything. Give each promising idea its own agent and worktree to build it. Test bad
-> conditions too: very large accounts, slow networks, old devices and dropped connections. Open pull requests for the wins, with measurements from before
-> and after, and rank them by size and by risk (high, medium or low). Say what those levels mean and which users
-> each win reaches. Make one pass over each area, then one follow-up round on places nobody has measured, such as
-> long sessions and moving between pages. Then stop.
+> database, memory and background work. Question how it is built as well as how it is written. Measure what
+> happens today before you propose anything. Give each promising idea its own agent and worktree to build it. Test
+> bad conditions too: very large accounts, slow networks, old devices and dropped connections. Open pull requests
+> for the wins, with measurements from before and after, and rank them by size and by risk (high, medium or low).
+> Say what those levels mean and which users each win reaches. Make one pass over each area, then one follow-up
+> round on places nobody has measured, such as long sessions and moving between pages. Then stop.
 
 Rules:
 
@@ -273,5 +277,6 @@ Rules:
 Helps: `performance-prs`, `loop-engineering`.
 
 For the coordinator, not the brief: some versions of this prompt invent a friend or an expert who already found
-the win. In one long run, that story showed no sign of helping, and the agent twice suggested asking the user what
-the friend had meant. Its last big finds came after a message that named places it hadn't measured.
+the win. One long run used that story. With no comparison run, we can't say whether it helped. The agent twice
+suggested asking the user about the friend. Its best late find came right after a message that also named places it
+hadn't measured.

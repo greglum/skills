@@ -142,8 +142,8 @@ Rules:
 - Reproduce in your own scratch copy, never in a shared checkout.
 - Report a possible security problem to me only, with a link to the project's private reporting instructions.
   Don't contact anyone about it.
-- For a bug in a release candidate, read the release's vote or test thread first. If it is known, a measured
-  reproduction may still help.
+- For a bug in a release candidate, read the release's vote or test thread first. If it is already
+  raised there, say so and give me your measured reproduction. Don't post it.
 - Drop a lead if an open pull request covers it or maintainers already declined it. Give the link.
 
 Helps: `find-bug-variants`, `performance-prs`.
@@ -156,7 +156,8 @@ Helps: `find-bug-variants`, `performance-prs`.
 
 Rules:
 
-- For approved drafts that haven't been opened, suggest one more review by an agent that hasn't seen the first.
+- If an approved draft is risky and hasn't been opened, consider suggesting one more review by an agent that hasn't
+  seen the first.
 - Check the active threads in this brief first. A branch that another thread is working on isn't stale.
 - Say who can act next: me, a maintainer, a machine or nobody.
 - Don't rebase, push or delete anything.

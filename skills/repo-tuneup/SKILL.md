@@ -124,11 +124,12 @@ repository's files only.
 
    Check the load again when each start is due. Lanes that only read and write notes can start together.
 
-4. Name who merges, and how many of the run's pull requests may be open at once. Each one needs its own checks, and
-   often a refresh when another lands, so extra ones wait in line. Without a rule from the user, the
-   coordinator keeps the list and allows three.
-5. Ask now for any yes that several lanes will need. A common one: agents in a sandbox may not be able to merge
-   the default branch when it changes protected files, such as skills.
+4. Name who merges once the user says yes, and how many of the run's pull requests may be open at once. Each one
+   needs its own checks, and often a refresh when another lands, so extra ones wait in line. Without a rule from
+   the user, the coordinator keeps the list and allows three.
+5. Ask now for any yes that several lanes will need. For example, a sandbox may stop an agent from
+   bringing the default branch into its own branch when protected files, such as skills, have changed. Ask whether
+   that command may run outside the sandbox.
 6. Compare the plan with the usage left. If it probably won't fit, say so and put the lanes in order of
    value. Don't cut the user's list without telling them.
 

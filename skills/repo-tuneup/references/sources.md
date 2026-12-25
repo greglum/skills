@@ -16,7 +16,7 @@ haven't reviewed or endorsed this skill. Read on December 24, 2026.
 prompts, based on one active contributor's review records.
 
 The coordination steps come from running these prompts on one repository, and from an independent trial of this
-skill's plan mode on another, both on December 24, 2026. A second edit the same day added lessons from the
-finished runs, including a trial of upstream mode on open source contributions. Each lesson comes from one or two
+skill's plan mode on another, both on December 24, 2026. A second edit the same day added lessons from those
+runs, including a trial of upstream mode on open source contributions. Each lesson comes from one or two
 runs, not a controlled comparison. The spacing, subagent, pull request and time limits
 are starting points, not measured best values.
