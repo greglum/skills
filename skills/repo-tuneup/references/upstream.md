@@ -22,6 +22,7 @@ Skip the bot, age and file counts, and the services and bills. Add these:
   user set.
 - The user's last 30 to 100 pull requests, or all of them if there are fewer: merged, closed or open, time to
   merge, and why reviewers asked for changes.
+- The user's reviews of other people's pull requests. Many merged and almost none reviewed is worth telling them.
 - **What limits the user now.** Use what you can observe: drafts that are ready but not opened, build time and
   queue, how often a review asks for changes, and time from opening to merge. Mark anything else unknown. Save
   these numbers with a date, so a later run can compare.
@@ -86,6 +87,10 @@ Rules:
 
 Rules:
 
+- Try the new check on past work before you propose it, and be ready to drop it. A check that sounds right may flag
+  good and bad changes alike, or do no better than the current one.
+- Look for defects the reader noticed but filed as a note because older code does the same.
+- Say how many times each case ran. List every path the build needs, so a missing one doesn't void a run.
 - Pin each case to the commit that was reviewed. Hide the review, the fix and later history from the agent
   being tested.
 - Export each case to a throwaway folder with no remote and no sign-ins. Use my subscription only. Paid model
@@ -137,6 +142,8 @@ Rules:
 - Reproduce in your own scratch copy, never in a shared checkout.
 - Report a possible security problem to me only, with a link to the project's private reporting instructions.
   Don't contact anyone about it.
+- For a bug in a release candidate, read the release's vote or test thread first. If it is known, a measured
+  reproduction may still help.
 - Drop a lead if an open pull request covers it or maintainers already declined it. Give the link.
 
 Helps: `find-bug-variants`, `performance-prs`.
@@ -149,6 +156,7 @@ Helps: `find-bug-variants`, `performance-prs`.
 
 Rules:
 
+- For approved drafts that haven't been opened, suggest one more review by an agent that hasn't seen the first.
 - Check the active threads in this brief first. A branch that another thread is working on isn't stale.
 - Say who can act next: me, a maintainer, a machine or nobody.
 - Don't rebase, push or delete anything.

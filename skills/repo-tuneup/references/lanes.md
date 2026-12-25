@@ -15,10 +15,10 @@ worktree, then ask me before you push".
 - Ask for measured numbers from today, and an estimate, marked as one, of the time or money saved.
 - `evals`: it may build and run cases in a temporary folder outside the checkout. It stops after confirming that
   they fail, and proposes the fixes. Keep only the rules about synthetic cases, sandboxes and paid calls.
-- `tests`: drop the rule about breaking the code, and the sentence about CI time that didn't drop.
+- `tests`: drop the two rules about breaking the code, and the sentence about CI time that didn't drop.
 - `cost`: build nothing. Keep the step that tries to prove each idea wrong.
-- `runtime`: build nothing and make no worktrees. Drop the rule about building ideas. Stop when two rounds in a
-  row find no new idea with a measured baseline.
+- `runtime`: build nothing and make no worktrees. Drop the rules about building ideas and about timing them after.
+  Stop when the follow-up round finds no new idea with a measured baseline.
 - End the prompt with "Report only. Don't change repository files or open pull requests. Keep notes and
   temporary files outside the checkout."
 
@@ -67,6 +67,9 @@ Rules:
   or removed a rule on purpose.
 - Check unmerged branches as well as open pull requests for edits to the same files.
 - Don't weaken safety, approval, privacy or cost rules to save words. Raise those as questions.
+- When a rule says I decided something, check it against my own words.
+- When a rule changes, search the files that link to it for the old version.
+- Get a separate security review for permission rules. Prefer a list of what is allowed to a list of what is banned.
 - Never edit instructions that apply to the whole machine. Propose a diff.
 
 Helps: `prune-agent-context`, `agent-readiness`.
@@ -88,6 +91,8 @@ Rules:
 - Check the repository's own records, such as plans, retros and infrastructure notes, for work that was
   cancelled or finished. Issue activity alone misses it.
 - When one pull request replaces several bot updates, close those only after it merges.
+- After closing an item, search the docs for its number. They may still list it as active.
+- Check an old draft against the current product before calling it ready.
 - List items that wait only on an owner's decision separately, as least sure.
 - With fewer than about 50 items, show the full list and work without subagents. Fetch in batches, and check the
   API limit first.
@@ -123,7 +128,9 @@ Helps: `jedi-council`, `find-feature-opportunities`.
 Rules:
 
 - Record which files were read, so a stopped run can continue and the coverage claim is true.
-- Leave out generated, vendored and media files, and list what you left out.
+- Leave out generated, vendored and media files, and list what you left out. Say what counts as a source file.
+- If this brief allows another model family, have it read a sample too. Report what it found that you didn't.
+- Check that no finding deletes the copy another finding relies on.
 - Bulk reading can go to a cheaper model this brief allows. Keep the judgment in this thread.
 
 Helps: `audit-ai-code`, `delete-first`.
@@ -138,6 +145,8 @@ Helps: `audit-ai-code`, `delete-first`.
 Rules:
 
 - Separate waiting for the machine from waiting for a person or a sleeping laptop.
+- Look at disk as well. Virtual machines, such as the one behind Docker on a Mac, can hold space that is already
+  free inside them, so suggest reclaiming that before deleting a cache.
 - Never quote private transcript text in a commit or pull request.
 
 Helps: `analyze-agent-history`, `harness-health`.
@@ -169,7 +178,11 @@ Rules:
 - Keep some cases out of the tuning and run them only at the end. Otherwise the instructions may just learn
   this eval.
 - Write synthetic cases. Transcripts are private and may hold secrets.
-- Run cases in throwaway sandboxes that can't push, message or deploy.
+- Run cases in throwaway sandboxes that can't push, message or deploy. Prove it with a harmless test first.
+- Read the traces before you trust a grader, and have another agent review the graders before you quote a score.
+- Many failures from history won't happen again in a short session. Report those as not reproduced, with no fix.
+- When you change a guard or hook, compare old and new on inputs you didn't write by hand. A full score on your own
+  cases proves little.
 - Use my subscription only. Paid model calls need my yes.
 - For skills, tools and instructions that apply to the whole machine, test on copies and propose a diff.
 - Keep one account and one model within each comparison.
@@ -207,6 +220,8 @@ Rules:
 
 - First find out where checks really run. On a shared machine, the cause may be load and not the checks.
 - Never drop or weaken a required check to get a faster number.
+- Before you call a check redundant, plant a fault that it catches and show that another check catches it too.
+- Look for earlier attempts at the same idea and what they cost.
 - For paid runners, compare published prices and speeds only. Signing up is my decision.
 
 Helps: `diagnose-ci-failures`.
@@ -225,30 +240,38 @@ Rules:
 - Run passes one at a time and record the load with each. Stop after about an hour of passes, and report how
   many ran.
 - Don't set a deletion target. When unsure, keep the test.
+- Before you delete a duplicate, break the code it covers and confirm that another test fails.
+- Find which check sets the total CI time before you promise a drop.
 - Keep tests for security, privacy, data loss, public contracts and past regressions.
-- Break the code on purpose in a few places to prove the remaining tests still catch it.
+- Break the code in a few other places too, to prove the remaining tests still catch it.
 
 Helps: `tune-tests`.
 
 ## runtime
 
-> Find the biggest performance win in this app. Treat a tenfold improvement as a hypothesis to test, not a
-> fact. Look everywhere: startup, rendering, network, database, memory and background work. Question how it
-> is built as well as how it is written. Measure what happens today before you propose anything. Give each
-> promising idea its own agent and worktree to build it. Test bad conditions too: very large accounts, slow
-> networks, old devices and dropped connections. Open pull requests for the wins, with measurements from before
-> and after, and rank them by size and by risk (high, medium or low). When the easy ideas run out, look again
-> from a different starting point. Stop when two rounds in a row find no new measured win.
+> Find out whether this app has a large performance win, tenfold or more, that nobody has found yet. Finding none
+> is a good result, so report the best smaller wins as well. Look everywhere: startup, rendering, network,
+> database, memory and background work. Question how it is built as well as how it is written. Measure what happens
+> today before you propose anything. Give each promising idea its own agent and worktree to build it. Test bad
+> conditions too: very large accounts, slow networks, old devices and dropped connections. Open pull requests for the wins, with measurements from before
+> and after, and rank them by size and by risk (high, medium or low). Say what those levels mean and which users
+> each win reaches. Make one pass over each area, then one follow-up round on places nobody has measured, such as
+> long sessions and moving between pages. Then stop.
 
 Rules:
 
 - Build up to three ideas at once, or fewer if this brief allows fewer subagents. Benchmark one at a time at a
   similar load.
 - Stay within the limit in this brief, even if the last round still found something. List what is left.
-- On a busy machine, prefer measures that load can't distort: bytes, requests, queries and renders.
+- No number, no claim. Rank ideas by counts that load can't distort: bytes, requests, queries and renders. Then
+  time the winners, because time often improves much less than the count.
+- Use a feature as a real user would before you speed it up. It may already be broken.
+- Measure the build you would ship, and test as a first-time visitor too. Test setups often skip intros and consent
+  screens, which can hide that a saving disappears.
+- A big cut in one place isn't a faster app. Say which action got faster.
 
 Helps: `performance-prs`, `loop-engineering`.
 
 For the coordinator, not the brief: some versions of this prompt invent a friend or an expert who already found
-the win. An agent that can read the coordinator's thread can find out, and the invented claim can leak into
-reports. This lane gives the real goal instead.
+the win. In one long run, that story showed no sign of helping, and the agent twice suggested asking the user what
+the friend had meant. Its last big finds came after a message that named places it hadn't measured.

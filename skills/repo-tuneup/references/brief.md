@@ -20,8 +20,12 @@ Context from the coordinator (not part of the prompt)
 - Facts, checked <date and time>: <CI location, backlog size, earlier measurements and where they are>
 - You own: <surfaces>. Others own: <surface: lane or thread>. Read their work and the open pull requests
   before you choose what to do. If someone already covers it, say so instead of repeating it.
-- Machine: load <n> on <cores> cores. Run whole suites through <queue command, or one at a time>.
-  Give the load with every timing.
+- Pull requests: <merge owner> merges. At most <n> from this run may be open at once. Ask <merge owner> before
+  you start a full check run.
+- Already taken or waiting on someone: <items and links>.
+- Machine: load <n> on <cores> cores, <n> GB of disk free. Run whole suites through <queue command, or one at a
+  time>. <Commands that must run outside the sandbox.> Give the load with every timing.
+- Can be tested here: <browsers and devices>. Browser time: <slot, or ask first>. List what you couldn't test.
 - Usage: <account> had <n>% left at <time>, shared with <n> threads. Run at most <n> subagents at a
   time, on <allowed providers and models>. If usage runs out, <use this fallback, from saved results / stop and
   report>.
@@ -35,8 +39,8 @@ Context from the coordinator (not part of the prompt)
 ## Check each brief before sending
 
 - **Rules:** every rule that applies is there. The thread can't look them up.
-- **Report only:** the prompt itself says so, and no rule still asks for editing the repository or an
-  "after" measurement. A context line doesn't cancel a prompt that says to open pull requests.
+- **Report only:** leave out the pull request line. The prompt itself says so, and no rule still
+  asks for editing the repository or an "after" measurement. A context line doesn't cancel a prompt that says to open pull requests.
 - **Limit:** it has real numbers. Without a request from the user, use three rounds or three hours, and leave at
   least 20% of the account. Leave out any part that doesn't fit, such as rounds for a lane with one pass.
 - **Borrowed prompts:** if the user adds a prompt from the web, take out its author's deadlines, account
