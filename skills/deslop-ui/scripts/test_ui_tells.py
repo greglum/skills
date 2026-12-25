@@ -131,6 +131,28 @@ class ScannerContractTests(unittest.TestCase):
                     self.assertIn(group, result.stdout)
                     self.assertEqual(result.stderr, "")
 
+    def test_colored_left_border_covers_tokens_order_and_css(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, content, hit in [
+                ("A.tsx", '<li className="border-l-4 border-red-500">Late</li>\n', True),
+                ("B.tsx", '<blockquote className="mt-6 border-l-2 border-primary pl-5">Hi</blockquote>\n', True),
+                ("C.tsx", '<li className="border-l-2 pl-4 border-accent">Row</li>\n', True),
+                ("D.tsx", '<li className="border-primary border-l-2">Row</li>\n', True),
+                ("e.css", "blockquote { border-left: 2px solid var(--primary); }\n", True),
+                ("F.tsx", '<blockquote className="border-l-2 border-border pl-4">Hi</blockquote>\n', False),
+                ("G.tsx", '<li className="border-l-2 border-input">Hi</li>\n', False),
+                ("h.css", "blockquote { border-left: 1px solid var(--border); }\n", False),
+                ("I.tsx", '<li className="border-l-2 hover:border-primary">Hi</li>\n', True),
+                ("j.css", "a { border-left: 0 } b { color: var(--primary) }\n", False),
+            ]:
+                with self.subTest(name=name):
+                    source = root / name
+                    source.write_text(content, encoding="utf-8")
+                    result = self.scan(root, source)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual("V10" in result.stdout, hit, result.stdout)
+
     def test_inert_controls_are_strong_and_real_controls_pass(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

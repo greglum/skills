@@ -12,6 +12,7 @@ Observed **2026-10-28** (initial capture in `THIRD_PARTY_NOTICES.md`; `blader/hu
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | `000650b156983f5159695b441477f4e63b25dc85` | MIT, Copyright (c) 2026 Peter Yang | Audit vs edit mode split and preservation guardrails; rewritten in original local steps without external file dependencies. |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Revision not recorded at initial capture | MIT, Copyright (c) 2025 Hardik Pandya | Stock phrase patterns in `scripts/tells.sh`; rejects unvalidated self-score thresholds. |
 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | Mutable encyclopedia page | CC BY-SA 4.0 | Origin of humanizer's tell taxonomy; only short keywords and stock phrases appear as search patterns, with zero article prose. |
+| ["How to unslop your UI, part 1"](https://x.com/gkurttech/status/2136014514784989589) by gokhan | Posted 2026-12-24; frames read 2026-12-25, audio not checked | None stated | Informed three rules in `ui-copy.md`: name the thing, delete a helper line that repeats its label, and show an empty state only after loading. Original wording and examples; no film text or images. |
 
 Recheck trigger: recheck pinned commits and licenses before adding new tell lists or changing `scripts/tells.sh` pattern groups.
 
