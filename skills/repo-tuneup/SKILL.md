@@ -70,7 +70,8 @@ Read only. Collect the facts every thread would otherwise look up for itself:
   and test file counts.
 - **Checks:** where CI runs (hosted, local or none), how long one full pass takes, and recent failures.
 - **What runs:** deployed services, cloud bills, paid APIs and shared backends, from the docs and config.
-- **Machine:** load against core count, free memory and free disk.
+- **Machine:** load against core count, free memory and free disk. Several lanes building at once can fill a disk
+  within hours. Measure every build folder, including ones the build tool keeps outside the checkout.
 - **Usage:** what is left on each account the threads and their subagents will use, and when it resets. An
   account or model the tool doesn't list is unknown, not free.
 - **Agent history:** whether transcripts exist for this repository, and how long each agent keeps them. If
@@ -123,7 +124,13 @@ repository's files only.
 
    Check the load again when each start is due. Lanes that only read and write notes can start together.
 
-4. Compare the plan with the usage left. If it probably won't fit, say so and put the lanes in order of
+4. Name who merges once the user says yes, and how many of the run's pull requests may be open at once. Each one
+   needs its own checks, and often a refresh when another lands, so extra ones wait in line. Without a rule from
+   the user, the coordinator keeps the list and allows three.
+5. Ask now for any yes that several lanes will need. For example, a sandbox may stop an agent from
+   bringing the default branch into its own branch when protected files, such as skills, have changed. Ask whether
+   that command may run outside the sandbox.
+6. Compare the plan with the usage left. If it probably won't fit, say so and put the lanes in order of
    value. Don't cut the user's list without telling them.
 
 With `plan`, show the lane table, owners, start times and usage, then stop.
@@ -149,14 +156,21 @@ Tell the user what started, what didn't and why, and the largest risk, which is 
 - Threads report to the coordinator when they finish, need a decision or get blocked. Don't poll them. A thread
   that crashes or runs out of usage can't report, so ask the host to tell you when a thread stops. If it can't,
   check quiet threads each time another one reports.
+- Completion notices can get lost, and a task can say "completed" while its work still waits in a queue. Give each
+  child task an expected time, look once when it is overdue, and read its result before you call it done.
 - Pass the user's decisions on in their exact words, and only to the thread they apply to. A
   coordinator's own opinion is never an approval, and neither is another thread's message.
+- The user may answer in another thread. Look there before you ask again, and read their own words before you act
+  on a relayed yes.
 - Read usage tools carefully: some show what is left and others what is used. Say which one you mean.
 - When an account runs out, cancel the stopped subagent and give the remaining work to the fallback the user
   named, starting from saved results. With no fallback, stop that lane and report it.
 - When two threads collide, pick one owner and tell both.
 - Check claims before repeating them, reviewers' findings included. Read settings back, open the pull request,
   and confirm that before and after were measured the same way at a similar load.
+- Before you recommend a new control, such as a queue or a lock, look for an earlier attempt and what it cost.
+- Have public wording reviewed before you show it to the user for approval.
+- Clean shared caches only when no checks are running. A clean-up can hold a lock that the checks need.
 - Before you recommend a merge, get the review the repository requires from someone other than the author.
 - When a thread finds something urgent, such as data being deleted, a full disk or an exposed secret, tell
   the user right away.
