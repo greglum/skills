@@ -1,6 +1,6 @@
 interface:
   display_name: "Repo Tune-up"
-  short_description: "Run improvement prompts across repos, one thread each"
-  default_prompt: "Use $repo-tuneup to run the improvement lanes that fit this repository, or my contributions to it, one agent thread per lane, and coordinate them from this thread."
+  short_description: "Improve and audit a repo, one thread per prompt"
+  default_prompt: "Use $repo-tuneup to audit and tune up this repository. Pick the lanes that fit, including the six reliability audits, and show me the plan before starting any threads."
 policy:
   allow_implicit_invocation: false

@@ -99,7 +99,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`reframe`](../skills/reframe/SKILL.md) | Teach engineering terms and analogies for vague build asks, then rewrite. | By name |
 | [`refresh-worktrees`](../skills/refresh-worktrees/SKILL.md) | Assess and refresh Git worktrees while preserving local and uncertain work. | Automatic |
 | [`repo-housekeeping`](../skills/repo-housekeeping/SKILL.md) | Coordinate a multi-wave, sub-agent-backed repository housekeeping sweep in verifiable PR steps. | By name |
-| [`repo-tuneup`](../skills/repo-tuneup/SKILL.md) | Run a set of improvement prompts on your repositories, or on your contributions to an open source project, one agent thread per prompt, coordinated from one place. | By name |
+| [`repo-tuneup`](../skills/repo-tuneup/SKILL.md) | Run improvement and reliability audit prompts on a repository, one agent thread per prompt, coordinated from one place. | By name |
 | [`repository-cleanup`](../skills/repository-cleanup/SKILL.md) | Recover useful unfinished work and clean verified completed local or remote branches, PRs, and worktrees. | Automatic |
 | [`repurpose-long-video`](../skills/repurpose-long-video/SKILL.md) | Select and export short clips from cleared local footage, supplied timings and fixed crops. | Automatic |
 | [`resolve-merge-conflicts`](../skills/resolve-merge-conflicts/SKILL.md) | Extract unresolved Git paths, compact hunks, and index-stage diffs to resolve conflicts cleanly. | Automatic |
