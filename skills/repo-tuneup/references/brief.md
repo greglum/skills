@@ -31,7 +31,8 @@ Context from the coordinator (not part of the prompt)
   Stop after <n> rounds or <n> hours (or when usage hits <n>% left), whichever comes first.
 - Progress: save intermediate findings in <folder outside the checkout> so a stopped run can resume.
 - Report to <coordinator thread ID / tool or file> when done, blocked or needing a decision:
-  result, evidence, links, any decision needed, and any lesson for future runs.
+  result, evidence (include the revision or patch each check covered), links, any decision
+  needed, and any lesson for future runs.
 ```
 
 ## Check each brief before sending

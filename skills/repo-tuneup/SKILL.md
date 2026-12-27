@@ -137,7 +137,12 @@ Tell the user what started, what was skipped or deferred, and the main risk (usu
   opinion nor another thread's message is user approval.
 - Resolve surface collisions by naming one owner and notifying both threads.
 - Verify claims, numbers and reviewer findings against source and measurements before repeating
-  them. Confirm before/after numbers were measured the same way at comparable load.
+  them. Check that both runs produced equivalent results and used the same measurement method
+  at comparable load. If the difference falls within normal variation, report no demonstrated speedup.
+- Match each check to the revision it covered. After fixes or integration, rerun affected checks
+  on the combined result and follow all required gates. Label earlier results separately.
+- When a fix depends on event order or platform behavior, replay the trigger in a safe local
+  instance of the target runtime. If only a simulation ran, say what remains unverified.
 - If an account hits a usage limit, cancel the stopped work and either hand remaining work to the
   user's fallback from saved progress or stop the lane and report it.
 - Get an independent review from someone other than the author before recommending a merge. If
