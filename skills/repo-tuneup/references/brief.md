@@ -23,7 +23,8 @@ Context from the coordinator (not part of the prompt)
   neighboring lanes before choosing work; do not repeat covered work.
 - Facts: <CI location, backlog size, relevant baselines or docs, only what this lane needs>.
 - Pull requests: <omit for report-only lanes> <merge owner> merges after <user> approves. At most
-  <n> PRs from this run may be open at once; ask before opening one or running full checks.
+  <n> PRs from this run may be open at once; check with the coordinator before opening one or
+  running full checks (for pacing, not user approval).
 - Machine and testing: <load/cores, free disk, queue command if any; include browser/device info
   only if relevant>. Record machine load with every timing.
 - Usage and limit: <account and remaining usage if relevant; subagent cap and allowed providers>.

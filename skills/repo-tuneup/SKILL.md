@@ -51,8 +51,9 @@ threads, editing in isolated worktrees and opening pull requests.
 
 Read only. Collect shared facts before launching threads so lanes do not duplicate discovery:
 
-- **Rules and revision:** current default branch and commit SHA, agent instruction files,
-  contribution/AI/merge rules and required checks.
+- **Rules and revision:** default branch and pinned commit SHA (from the remote default branch if
+  one exists, otherwise the local default branch), agent instruction files, contribution/AI/merge
+  rules and required checks.
 - **Work in progress:** open pull requests, active branches, worktrees and running agent threads
   across projects on the machine so you do not start a duplicate lane.
 - **Applicability signals:** what exists in this repo (code, tests, CI, migrations/APIs, multi-system
@@ -95,12 +96,15 @@ once per repository.
 
 2. **Order the work:**
    - **Phase 1 (read-only audits first):** run all applicable reliability audits (`states`, `races`,
-     `recovery`, `deploy`, `silent-failures`, `truth`) against the same revision before any lane
-     edits code. Give every finding to an independent second agent whose only job is to prove it
-     cannot happen. One reviewer can challenge findings in batches; the coordinator rereading its
-     own work does not count. Separate confirmed, disproved and unresolved findings.
+     `recovery`, `deploy`, `silent-failures`, `truth`) against the same pinned revision before any
+     lane edits repository files. The coordinator routes and batches every finding to an
+     independent second agent whose only job is to prove it cannot happen (the coordinator
+     rereading its own work does not count). Separate confirmed, disproved and unresolved findings.
    - **Phase 2 (light and non-competing lanes):** `history`, `instructions`, `backlog`, `angles`,
      `slop`, `compute`, `tool-calls`, `evals`, `cost` and any user-approved fixes from Phase 1.
+     Read-only discovery for Phase 2 lanes may overlap with Phase 1 when load and usage allow,
+     using discovery-only briefs until the coordinator confirms Phase 1 challenges are complete and
+     unlocks edits.
    - **Phase 3 (competing benchmarks, one at a time):** `ci`, `tests` and `runtime` run last and
      one at a time so their timings do not distort each other.
 
@@ -114,8 +118,10 @@ With `plan`, show the lane table, owners, order and usage check, then stop.
 
 1. Build each brief from [the brief](references/brief.md): prompt, lane rules, then coordinator
    context. A thread cannot see this skill, so any rule omitted from its brief does not exist.
-2. Give editing lanes their own worktree from the current default branch. Read-only lanes can share
-   a checkout. Use stable request IDs so retries do not create duplicate threads.
+2. Give editing lanes isolated worktrees from the pinned default-branch commit. Read-only lanes may
+   share the main checkout only if it is clean and at that exact commit; otherwise give them one
+   shared clean detached worktree at that SHA. Use stable request IDs so retries do not create
+   duplicate threads.
 3. When overriding provider, model or effort, set them explicitly on launch and verify the first
    thread's settings before launching the rest.
 4. Launch serialized lanes only after the preceding lane and its test runs have finished.
@@ -134,7 +140,9 @@ Tell the user what started, what was skipped or deferred, and the main risk (usu
   them. Confirm before/after numbers were measured the same way at comparable load.
 - If an account hits a usage limit, cancel the stopped work and either hand remaining work to the
   user's fallback from saved progress or stop the lane and report it.
-- Get an independent review from someone other than the author before recommending a merge.
+- Get an independent review from someone other than the author before recommending a merge. If
+  separate pull requests change both sides of a shared contract (schemas, interfaces, rules or
+  fixtures), verify them merged together and state a safe merge order.
 - Escalate urgent findings immediately (data loss, full disk, exposed secret or active breakage).
 
 ## 6. Close the run
