@@ -236,6 +236,8 @@ Rules:
 - Record which files were read so coverage claims are true and a stopped run can resume.
 - Exclude generated, vendored and media files and list what was excluded.
 - Route duplicated business facts to `truth` and allegedly impossible branches to `states`.
+- Look for indirect callers such as file globs and documented manual commands. Before combining
+  similar code, check whether independent verification or separate loading requires both copies.
 - Check that no proposed deletion removes the copy another finding relies on.
 - If another model family is allowed, have it audit a sample and report what it caught that you
   missed.
@@ -370,7 +372,8 @@ Helps: `tune-tests`.
 
 Rules:
 
-- Isolate competing prototypes cleanly and benchmark one at a time at comparable machine load.
+- Isolate competing prototypes and benchmark one at a time at comparable load. Verify equivalent
+  outputs. If timings drift, alternate baseline and candidate runs and report the spread.
 - No number, no claim. Rank candidates by load-independent counts (bytes, requests, queries,
   renders) first, then time the winners.
 - Exercise a feature as a real user before optimizing it; it may already be broken.
