@@ -142,7 +142,8 @@ Tell the user what started, what was skipped or deferred, and the main risk (usu
 - Match each check to the revision it covered. After fixes or integration, rerun affected checks
   on the combined result and follow all required gates. Label earlier results separately.
 - When a fix depends on event order or platform behavior, replay the trigger in a safe local
-  instance of the target runtime. If only a simulation ran, say what remains unverified.
+  instance of the target runtime. If a safe local replay is unavailable, explain why, what you
+  tested instead and what remains unverified.
 - If an account hits a usage limit, cancel the stopped work and either hand remaining work to the
   user's fallback from saved progress or stop the lane and report it.
 - Get an independent review from someone other than the author before recommending a merge. If
