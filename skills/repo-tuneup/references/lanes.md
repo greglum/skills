@@ -41,12 +41,13 @@ remove any contradiction:
 Include these shared rules in every reliability audit brief:
 
 - Report only. Do not change repository files or open pull requests.
-- Audit the pinned revision from the brief before any lane edits code.
-- Give every finding to an independent second agent whose only job is to prove it cannot happen,
-  citing the guard, constraint or execution path that rules it out. An unsuccessful reproduction is
-  not proof; require blocking evidence to mark a finding disproved.
-- Report confirmed findings with `file:line`, the trigger sequence and the harm. List disproved and
-  unresolved items separately.
+- Audit the pinned revision from the brief before any lane edits repository files.
+- Return candidate findings with `file:line`, the trigger sequence and the harm so the coordinator
+  can route them to an independent second agent whose only job is to prove each finding cannot
+  happen (citing the guard, constraint or execution path that rules it out). If running this lane
+  standalone without a coordinator, run that independent challenge pass yourself. An unsuccessful
+  reproduction is not proof; require blocking evidence to mark a finding disproved, and list
+  confirmed, disproved and unresolved items separately.
 - Use disposable local fixtures or explicitly authorized staging for reproduction. Never trigger
   real payments, messages or destructive operations.
 - Distinguish skipped, blocked, unresolved and no findings. Report actual coverage when history or
@@ -280,7 +281,10 @@ Helps: `retro-agent-friction`.
 
 Rules:
 
-- Keep held-out cases out of tuning and run them only at the end to check for overfitting.
+- Split off held-out cases before tuning. Run them once to confirm the failure and grader, then
+  freeze the candidate before the final holdout run to check for overfitting. Do not tune against
+  held-out cases or write case-specific fix prescriptions for them before recording that score; if
+  holdout results drive further changes, use a fresh holdout for the next final score.
 - Write synthetic cases; never copy raw private transcripts or secrets.
 - Run cases in throwaway sandboxes that cannot push, message or deploy; prove isolation with a
   harmless test first.
@@ -347,7 +351,9 @@ Rules:
 - Before deleting a duplicate, break the code it covers and confirm another test fails.
 - Preserve security, privacy, data-loss, public-contract and regression coverage.
 - Break the code in a few other places after cleanup to confirm remaining tests still catch faults.
-- Identify which job sets the critical path in CI before promising a CI time drop.
+- Check whether tests inherit host state (user config, environment variables or global hooks) and
+  isolate unintended inputs in fixtures. Identify which job sets the CI critical path, and do not
+  count a local-only saving as a CI saving.
 
 Helps: `tune-tests`.
 
