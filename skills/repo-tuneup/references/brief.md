@@ -33,7 +33,7 @@ Context from the coordinator (not part of the prompt)
 - Report to <coordinator thread ID / tool or file> when done, blocked or needing a decision:
   result, evidence, links, any decision needed, and any lesson for future runs. Identify the
   revision or patch each check covered. For platform or event-order fixes, distinguish tests
-  in the target runtime from simulations and name any gaps. When replaying an event, say how
+  in the target runtime from simulations and name any gaps. When replaying a trigger, say how
   you verified it occurred, even if the result stayed the same.
 ```
 
