@@ -51,6 +51,25 @@ Bundled CLI helper commands (`contact_sheet.py`, `compare_frames.py`, `pair_even
    costly filters/3D layers under playback conditions, and run real-time checks
    (`references/live-browser.md`) for live browser films.
 
+### Fixed-stop handoff sampling (encoded output)
+
+For each changed transition or handoff, decode and sample the encoded video at seven fixed
+stops: **before** the handoff, **at** start (`0%`), **25%**, **50%**, **75%**, and **95%**
+through the transition, and **after** it settles (for hard cuts, use consecutive boundary
+frames; for short transitions where stops coincide, inspect every available frame). Inspect
+each sampled frame at delivery size and at `360 px` phone width for four failure modes:
+
+- **Competing text:** outgoing titles, labels, or captions clear before incoming copy becomes
+  readable so two text layers never fight during overlap.
+- **Foreground occlusion:** moving subjects, masks, or layered titles never unintentionally
+  cover or clip live labels or focal data; deliberate depth layering behind a foreground element
+  keeps key glyphs legible.
+- **Chart label timing:** sequential callouts, delta tags, and totals appear only as their bars
+  or series reach grounded values and hold long enough to read.
+- **One-to-one counts:** check one mark per stated item before convergence or after expansion.
+  During the handoff, account for each item and check for unintended duplicates,
+  disappearances, or leftover marks.
+
 ## Compare an adopted reference
 
 For a requested reference match, compare the draft against adopted relationships in its

@@ -146,6 +146,10 @@ shapes cannot morph legibly, use a deliberate cut, mask, or occlusion instead of
 unrelated path points to interpolate.
 
 Overlap entry and exit when it preserves continuity, while keeping one readable focal point.
+For layered titles placed behind or between foreground elements, reserve an unobstructed read
+path so foreground motion never clips key letters. Reveal sequential chart or diagram labels in
+step with their settled marks, and when many cards or marks represent stated items before
+resolving into one focal mark, keep the count one-to-one with the underlying facts.
 Lay out progressive text in its final slots so already visible words do not recenter. Preserve
 glyph shaping, reading order, and counters for the actual language; inspect intermediate
 reveals that could clip glyphs or briefly imply another word. Check the largest motion extent
