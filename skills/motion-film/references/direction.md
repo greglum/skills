@@ -117,6 +117,24 @@ then review motion and sound separately. Finish with the editable rebuild, the c
 scope, and an explicit list of remaining approximations. This procedure does not supply an
 automatic reconstruction engine or an all-frame video comparator.
 
+## Product-film transitions and cursor evidence
+
+When a product film uses reference choreography, translate only the visual mechanic into
+original work built from the product's own tokens, real states, and reconciled data, with zero
+copied copy, layouts, brand marks, or footage. Check feed-width legibility (360 px) and click
+visibility in `references/render-review.md`.
+
+- **Type-to-product transitions:** move directly from an opening typographic claim into the
+  real product surface through a shared anchor, mask, scale handoff, or surface continuity
+  rather than cutting from an isolated title card to an unrelated full-screen UI dump.
+- **Spatial camera moves:** push in, pan, or shift depth across the real UI plane to isolate
+  the active region so labels and values stay readable at delivery width; avoid unmotivated
+  whip pans or steep 3D tilts that degrade small text.
+- **Cursor-led evidence:** guide attention along a deliberate pointer path showing the pointer
+  reaching the control, the press, any loading state, and the verified result on real product
+  states instead of floating callout arrows over static screenshots. Use a real capture when
+  proving behavior.
+
 ## Choreograph the handoff
 
 Use the existing scene contract to name the subject, camera, text, and outgoing layer at each

@@ -134,3 +134,18 @@ Original Python standard-library implementations informed by MIT-licensed upstre
 - `Leonxlnx/earshot` (`7a7f7c5c70d4`, MIT, Nov 20, 2026): informed opt-in `--fail-on-silent`,
   `--min-lufs`/`--max-lufs`, `--max-lra`, and `--check-silence` bounds in `scripts/check_motion.py`.
   Recheck when upstream word-alignment schemas or FFmpeg `ebur128`/`ffprobe` frame fields change.
+
+## Product-film choreography and UI-first guidance (December 29, 2026)
+
+Original wording in `references/app-films.md` and `references/direction.md` informed by
+observed references (no source prose, frames, layouts, or assets copied):
+
+- `maxinspo` (post `2136754550472056863`): motivated checking existing design tokens, layout
+  grid, hierarchy, and contrast before filming (`references/app-films.md`).
+- `Monisburst Muse` (post `2136502194124034100`) and `ISOM` (post `2136466870970863755`):
+  motivated type-to-product transitions, spatial camera moves, and cursor-led evidence
+  (`references/direction.md`).
+- Local catalog guidance: authorization-gated UI fixes, data reconciliation, real-capture
+  distinction for behavior proof, and 360 px feed-width legibility checks.
+
+Recheck when product-film capture or choreography guidance changes.

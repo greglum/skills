@@ -2,7 +2,7 @@
 
 ## Hard grounding rule
 
-Never invent taglines, speedup numbers, benchmark scores, user counts, customer quotes, architecture layers, or file paths to fill visual templates in `code-film`.
+Never invent taglines, speedup numbers, benchmark scores, user counts, customer quotes, architecture layers, or file paths to fill visual templates in `code-film`. Show real product states and reconciled data (totals, statuses, and labels verified against inspected source outputs) rather than synthetic mockup panels, and never copy third-party reference copy, layouts, or brand assets into a stage.
 
 Every visual element shown on screen falls into one of three grounded categories:
 

@@ -10,6 +10,10 @@ owner. Reuse the current brief and storyboard rather than making parallel record
   surface, delivery format and runtime budget, design owners, permitted assets/data, audio
   scope, and actual check/capture/export commands. Keep credentials and private voice
   identifiers out of the brief.
+- **Check the interface before filming:** inspect layout grid, existing design tokens,
+  contrast, hierarchy, real product states, and reconciled data first. Fix weak hierarchy or
+  contrast in the product when authorized; otherwise flag the issue and preserve the actual
+  product state rather than disguising it with effects or synthetic mockup panels.
 - Ground journeys in routes, UI labels, permissions, feature flags, and current behavior.
   Keep a consistent fictional cast when examples are permitted. A source-backed feature
   that the intended viewer cannot access does not establish a usable journey for them.
