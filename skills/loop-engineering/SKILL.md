@@ -58,6 +58,8 @@ and every check has an identified collector or explicit unavailable status.
 5. Review the actual artifact against the frozen conditions. Use fresh reviewers when
    required or authorized and useful. Give them original evidence and the current change,
    without the implementer's preferred verdict. Label self-review when that is all available.
+   When multiple independent reviewers run, consensus raises triage priority but never
+   substitutes for source or runtime verification before acting.
 6. Record the diff identity (the tree hash of a temporary index copy that holds HEAD, tracked
    changes and non-ignored untracked files, built without touching the user's index), result, check exit statuses, reviewer findings and next decision
    in the existing task record. Feedback becomes evidence only after source or runtime

@@ -72,7 +72,10 @@ support. Keep unexplained changes visible throughout the guide.
 Group by behavior and dependency, rather than folders or commit order. Put shared
 contracts before their consumers; surface the highest-risk chapter early. Keep related
 tests beside the behavior they exercise. A shared file may span chapters: assign its
-hunks explicitly and cross-link the shared owner instead of explaining it twice.
+hunks explicitly and cross-link the shared owner instead of explaining it twice. When a
+change turns on a guard, ordering constraint, or state transition, trace one concrete
+input through the deciding intermediate step to the observable before and after behavior,
+marking source-derived examples as illustrative unless actually observed.
 
 Add a small flow diagram only when it clarifies a boundary or sequence. In before/after
 diagrams, keep identities and unchanged layout stable; distinguish a rename or move from
@@ -82,8 +85,13 @@ Markdown by default. A requested richer viewer must preserve provenance and cove
 disclose remote assets or sharing before using them.
 
 For a small single-change diff, summarize purpose, before/after behavior, exact anchors,
-one checkpoint question, and evidence limits inline. Load [the guide format](references/guide-format.md)
-only when assembling a multi-chapter guide for a significant diff.
+one checkpoint question, and evidence limits inline. When the user asks for a quick
+executive walkthrough of a medium or large PR instead of a full tour, deliver a compact
+inline brief covering the core idea and what it replaces, one user-visible before/after
+example, architectural ownership and dependency flow, any PR-description mismatches, and
+explicit coverage and evidence limits (still issuing no approval verdict). Load
+[the guide format](references/guide-format.md) when assembling a multi-chapter guide for a
+significant diff.
 
 Complete when a reviewer can follow the change from its trigger to its outcome and
 knows what to verify at each stop.

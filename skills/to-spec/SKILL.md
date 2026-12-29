@@ -57,6 +57,14 @@ particular setup skill or invent tracker settings.
    reader is available, check the same points yourself and report it as author review.
    [Source and limits](SOURCE.md#spec-handoff-review).
 
+   If the user explicitly requests an HTML reading copy of the spec, keep the Markdown spec
+   authoritative and reuse one authorized derivative path instead of creating versioned
+   copies. Keep the HTML self-contained and local by default (no remote font or asset
+   requests, and no external upload without separate explicit sharing authority), render
+   task states with accessible text or semantics and readable contrast, cite the source
+   Markdown with a safe relative path and revision or date, and verify that headings,
+   decisions, open questions, task states, and links match the current source.
+
 4. Publish only with user authority for the identified tracker action. Apply the repository's
    configured ready label when every decision is settled. Use its configured triage label
    for open owner decisions and list them in Further Notes. Verify labels exist before
