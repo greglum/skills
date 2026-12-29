@@ -110,6 +110,7 @@ workflow review in `security-audit` from `getsentry/skills`.
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | `deslop-ui`, `web-app-design` |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | `security-audit` |
 | [obra/superpowers](https://github.com/obra/superpowers) | `diagnosing-bugs`, `tdd` |
+| [okwasniewski/skills](https://github.com/okwasniewski/skills) | `deslop`, `global-code-review`, `graph-engineering`, `guided-review`, `land-pr`, `loop-engineering`, `monitor-pr`, `orchestrate-agents`, `review-pr`, `to-spec` |
 | [openai/plugins](https://github.com/openai/plugins) | `learn-domain`, `map-data-source`, `refine-dataviz`, `security-audit`, `telemetry-contract` |
 | [openai/skills](https://github.com/openai/skills) | `security-audit` |
 | [paulocastellano/kit-video-ia](https://github.com/paulocastellano/kit-video-ia) | `motion-film` |
