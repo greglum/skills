@@ -58,7 +58,10 @@ Vale rule configuration.
    or arrows standing in for sentences. Prose changes only. For
    UI copy, apply [references/ui-copy.md](references/ui-copy.md) alongside.
 4. **Check** with direct prose review: confirm clear language, preserved facts, and accurate
-   meaning.
+   meaning. For consequential instructions, compare original and revised condition, actor,
+   action, and required order directly (placing a prerequisite before the action it gates
+   when clearer), because lexical token matching cannot catch swapped conditions or
+   reassigned actors.
 5. **Re-run step 2.** Give each remaining hit a disposition: fixed, or kept with
    the reason. Reasons that hold: a domain or product word, a quoted example, a
    claim-form heading or label ("Releases are verified"), a state adjective

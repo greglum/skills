@@ -3,6 +3,15 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Code review, PR triage, orchestration, and prose (`okwasniewski/skills`), December 29, 2026
+
+[Assessment](2026-12-29-okwasniewski-skills.md). Original wording only; zero upstream prose,
+scripts, or HTML templates copied.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| `okwasniewski/skills` (Oskar Kwasniewski) | MIT pin `15eb7be9c60a` (pushed 2026-12-25); refined `review-pr`, `land-pr`, `global-code-review`, `loop-engineering`, `monitor-pr`, `guided-review`, `graph-engineering`, `orchestrate-agents`, `deslop`, `to-spec`; `ready-prs` queue triage and standalone `html-plans` recorded as optional gaps | Commits past `15eb7be9c60a` or maintainer queue-triage demand |
+
 ## Motion, Design, Audio, and 3D Suite, December 9, 2026
 
 [Assessment](2026-12-09-motion-design-3d-suite.md). Original wording, Playwright verifier, and Python stdlib helpers only; zero external prose or code bundled.

@@ -78,15 +78,19 @@ Keep a coverage ledger for every changed path and its status:
 - Track renamed/deleted originals, type and executable-mode changes, symlinks, submodules, generated sources, lockfiles, and binary artifacts.
 - Record the inspection depth per path: `diff only`, `complete file and relevant owners`, `artifact consistency`, or `not inspected` (an inventory, matching blob hashes, or clean diff check does not establish semantic review).
 - Where line review does not fit an artifact, inspect its source-of-truth or contract impact and state the limitation.
-- Review very large PRs in disjoint path slices that share no file and together cover every changed file, rather than aborting at a size ceiling or silently sampling.
+- Review very large PRs in disjoint path slices that share no file and together cover every changed file, rather than aborting at a size ceiling or silently sampling. Align slice boundaries to package, layer, or contract-versus-consumer seams rather than arbitrary file groups, and trace cross-slice callers so boundary defects are not missed.
 - Report missing objects, truncated content, or unresolved artifact coverage as explicit gaps blocking unconditional approval while completing independent checks.
 
 ## Step 4: Multi-Perspective Review
 
 Evaluate the PR from each perspective independently: guideline compliance, bugs introduced
 by this PR, over-engineering, and spec conformance. For each finding, assign a confidence
-score (0-100). Load [`references/checklist.md`](references/checklist.md) for the guideline
-and bug questions and the score scale.
+score (0-100). Load [`references/checklist.md`](references/checklist.md) for the guideline,
+bug, and over-engineering questions and the score scale. When independent reviewers or
+subagents assist, check every reported finding against committed source yourself before
+adopting it; multiple reviewers reaching the same conclusion raises review priority but
+never substitutes for source verification. When removing unnecessary complexity eliminates
+the defect outright, recommend that simplification rather than a narrow workaround.
 
 A single-caller abstraction is not over-engineering when it lands with the lint rule, check, or type that bans going around it and migrates existing callers. Repetition that every future change must reproduce correctly is a cost.
 

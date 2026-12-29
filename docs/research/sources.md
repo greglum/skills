@@ -2,6 +2,17 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2026-12-29: Code review, PR triage, orchestration, and technical prose (okwasniewski/skills)
+
+[Assessment](2026-12-29-okwasniewski-skills.md). Assessed all 11 skills in
+`okwasniewski/skills@15eb7be9c6` (MIT) with a four-lane cross-provider read-only swarm
+and primary-source verification. Refined 10 existing owner skills (`review-pr`, `land-pr`,
+`global-code-review`, `loop-engineering`, `monitor-pr`, `guided-review`,
+`graph-engineering`, `orchestrate-agents`, `deslop`, `to-spec`) in original,
+vendor-agnostic prose; recorded maintainer multi-PR queue triage (`ready-prs`) and
+standalone plan-to-HTML rendering (`html-plans`) as optional future gaps. Behavioral evals
+remain unrun.
+
 ## 2026-11-25: Seven UI and motion libraries (neropursue)
 
 [Assessment](2026-11-25-neropursue-ui-libraries.md). Recovered Nero's X post and inspected

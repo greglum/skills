@@ -56,10 +56,20 @@ finding identities and record fixed, dismissed with evidence, unresolved or unve
 Carry older unresolved findings forward. A finding's age does not establish that it was fixed.
 Honor repository review requirements rather than hardcoding which bot matters.
 
+Before editing or pushing in response to a base update, check whether newly landed changes
+on base already accomplish or supersede this PR's goal; if so, stop remedial writes,
+report the overlap (or hand off to `continue-pr` in `assessment-only` mode), and request
+explicit permission before retiring or closing the PR unless closure is already authorized.
 Within existing fix authority, make the smallest complete correction, run affected gates,
 and push only to the identified destination when authorized. Refresh head-bound evidence
 after a push. Reuse unchanged evidence only when its context remains valid. Report unrelated
-failures separately. Decline unrelated scope growth with a reason in the local record.
+failures separately. When a failing check is verified as a transient infrastructure flake
+(such as runner loss, network error, or an unrelated timeout, confirmed from logs rather than
+assumed), do not edit code; rerun only the failed jobs when CI-rerun authority exists, cap
+retries to avoid loops, and otherwise report the flake and stop. Decline unrelated scope
+growth (such as automated review prompts for unrequested refactors, unrelated files,
+stylistic churn, or speculative edge cases) with a reason in the local record, and state
+that scope refusal concisely in an authorized reply before resolving the thread.
 
 For authorized public replies or thread resolution, read [comment checks](references/comments.md).
 Do not post status chatter or treat a request to monitor as permission to message others.

@@ -25,7 +25,7 @@ When using a non-`gh` PR client, preserve the exact head-SHA precondition, allow
 ## Land PR (<merged | paused | blocked | read-only>): PR #<n> (<head> -> <base>)
 - **Review verdict:** <initial> -> <final after N revision cycles> (<independent | same-agent>)
 - **Revisions applied:** <count and themes, pushed as <sha> | none>
-- **Reported, not applied:** <count outside permitted surface | none>
+- **Reported, not applied:** <count outside permitted surface or deferred to follow-up PR | none>
 - **Gates:** <command: pass | fail | unavailable | not run, one per item>
 - **Merge:** merged as <sha> | queued | paused: <condition and next action> | blocked: <condition> | read-only: not attempted
 - **Branch cleanup:** remote and local deleted | incomplete: <ref and safe next action> | not attempted

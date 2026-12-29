@@ -49,10 +49,12 @@ Record a verdict (`APPROVE`, `REVISE`, or `REJECT`) and a findings ledger. Every
 
 - `APPROVE` with no finding at or above `70/100`: skip directly to step 6. Nits alone do not start a revision cycle.
 - `REJECT`: stop and report. Fundamental bugs, security issues, or architectural mismatches require discussion rather than an automated patch loop.
-- `REVISE`: classify every finding against the permitted fix surface (the PR diff plus immediate blast radius: direct callers, sibling implementations of a changed pattern, and directly affected tests/docs):
-  - `APPLY`: confirmed defect inside the permitted surface. Fix in step 4.
-  - `REPORT`: non-blocking observation outside the permitted surface. Report only; do not widen the PR. If an out-of-scope issue blocks safely landing this PR, classify it as `REJECT` (stop and report) instead of `REPORT`.
+- `REVISE`: verify each candidate defect in source and state its concrete trigger before accepting it. Agreement among multiple reviewers raises triage priority, not proof. Drop speculative items with no reachable trigger, noting a brief reason; if a proposed patch is more complex than warranted, reject that overbuilt fix design and keep any confirmed defect open for a simpler repair. Classify every remaining finding against the permitted fix surface (the PR diff plus immediate blast radius: direct callers, sibling implementations of a changed pattern, and directly affected tests/docs):
+  - `APPLY`: any confirmed defect or high-impact simplification inside the permitted surface. Fix in step 4; when removing tangled code eliminates the defect cleanly, prefer deletion over a local workaround.
+  - `REPORT`: non-blocking observation outside the permitted surface, or a deeper refactor inside the diff that is safe to defer to a separate follow-up PR. State why the current code is safe and name the follow-up scope; do not widen this PR. If an out-of-scope issue blocks safely landing this PR, classify it as `REJECT` (stop and report) instead of `REPORT`.
   - `NEEDS_INPUT`: requires a product or design decision the repository cannot settle. Stop and ask.
+
+If every `REVISE` item settles as dismissed or non-blocking `REPORT` (zero `APPLY`, `REJECT`, or `NEEDS_INPUT` items remaining), record the reconciled verdict as `APPROVE` with the reported follow-up items noted, and skip directly to step 6.
 
 If revisions would grow the PR past roughly twice its reviewed size, stop and report instead of expanding the change.
 
@@ -66,9 +68,9 @@ Push with a plain `git push`. Never force-push (`--force` or `--force-with-lease
 
 ## 5. Independent re-review
 
-Skip if step 4 made no edits. Otherwise review the revised `<base>...HEAD` diff fresh against the same standards and spec rubric, without carrying over step 4's rationales or framing. Use an independent read-only subagent when the harness supports one.
+Skip if step 4 made no edits. Otherwise review the revised `<base>...HEAD` diff fresh against the same standards and spec rubric, without carrying over step 4's rationales or framing. Use an independent read-only subagent when the harness supports one, supplying the original brief, the revised diff, and the complete prior findings ledger so every `APPLY` item is verified as resolved while dismissed and deferred items reopen only on new evidence. Agreement across reviewers never replaces checking the source directly.
 
-If new findings appear, return to step 3. Cap the loop at **two** revision cycles; a third cycle stops and hands back to the user.
+If new or still-unresolved findings remain, return to step 3. Cap the loop at **two** revision cycles; a third cycle stops and hands back to the user.
 
 ## 6. Run required repository gates
 

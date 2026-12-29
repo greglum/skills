@@ -102,6 +102,10 @@ asking only: what here could be deleted, flattened, or never written? Look for
 abstractions with one caller, layers that only forward, options and flags
 nothing sets, defensive checks between the code's own functions, and comments
 restating the line below them or narrating the change instead of explaining the code.
+Also check weak type boundaries that still compile (unneeded optional fields, escape-hatch
+types such as `any` or `unknown`, avoidable type casts, untyped record shapes, or silent
+default fallbacks that obscure an unclear contract) and independent operations executed in
+sequence when nothing couples them.
 Also check as a future agent contributor would: a second way to do an existing task,
 a second writer of the same state, a hand-synced list, internals newly reachable
 past their module.

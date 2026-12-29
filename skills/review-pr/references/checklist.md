@@ -1,6 +1,6 @@
 # Review checklist
 
-Load from [Multi-Perspective Review](../SKILL.md#step-4-multi-perspective-review) for the guideline and bug questions and the confidence scale.
+Load from [Multi-Perspective Review](../SKILL.md#step-4-multi-perspective-review) for the guideline, bug, and over-engineering questions and the confidence scale.
 
 ## Guideline compliance
 
@@ -16,9 +16,12 @@ If no committed instructions apply, skip guideline compliance and note it.
 
 Attribute a regression only when the PR introduced it. Separately report an incomplete repair
 of a requirement the PR promises to satisfy, even if the underlying defect predates it. Keep
-unrelated pre-existing issues outside the PR verdict. Flag missing error handling only when
-the failure has a real cost where the code runs: a crash, a caller acting on a wrong result,
-or partial work a rerun will not repair.
+unrelated pre-existing issues outside the PR verdict. Before reporting a suspected defect,
+inspect unchanged callers, types, and neighboring code to check whether the triggering state
+can occur in the affected workflow or supported environment; discard unreachable or contrived
+scenarios. Flag missing error handling only when the failure has a real cost where the code
+runs: a crash, a caller acting on a wrong result, or partial work a rerun will not repair.
+Check multi-step state updates for partial or torn writes when an intermediate step fails.
 
 For conflict markers in committed content, verify whether they are intentional text or an introduced defect; unresolved code conflicts block approval.
 
@@ -29,9 +32,26 @@ For a planner or evaluator that mirrors production, trace the same boundary inpu
 owners. Compare acceptance and size limits with the payload actually emitted; a conservative
 estimate or a matching happy path alone does not prove equivalence.
 
-Treat scanner output as a candidate. Check the pinned dependency contract and reproduce the
-user impact before changing semantics. Verify that the proposed repair improves that behavior
-rather than merely changing the warning.
+Treat scanner output as a candidate. Inspect the pinned dependency source and any local
+patches whenever a diff relies on non-obvious library behavior, not only during scanner
+triage; trace the user-visible impact in source by default, and treat live reproduction as
+separately authorized evidence outside this read-only review. Verify that the proposed repair
+improves that behavior rather than merely changing the warning.
+
+Check that new or updated tests actually exercise the changed production paths rather than
+stubbing out the modified logic or asserting only internal wiring.
+
+## Over-engineering and architecture fit
+
+- Check layer placement: flag feature-specific logic pushed into core or shared modules, or
+  unneeded additions to public interfaces.
+- Prefer structural simplification over workarounds: note when using the existing design
+  would let whole branches, wrapper helpers, flags, or extra state be removed.
+- Flag conditional decisions scattered across shared modules when a single owning module or
+  state model should hold that behavior instead.
+- Call out speculative guards, single-caller wrappers that lack a closed-door enforcement
+  check, unused configuration knobs, and synthetic tests that pad coverage without checking
+  real behavior. Base findings on real maintenance cost, never on arbitrary file line counts.
 
 ## Confidence scale
 
