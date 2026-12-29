@@ -28,7 +28,10 @@ a template to impose on every dashboard.
 
 Say exactly what the reference teaches. "Dense rows separate identity from metadata through
 type weight and alignment" is actionable. "Make it premium like that site" leaves the
-agent to invent all the consequential choices.
+agent to invent all the consequential choices. Name the existing tokens, layout grid, reading
+order, and checks for contrast, keyboard focus, and reduced motion instead. (Prompt specificity
+informed by observed reference `maxinspo` post `2136754550472056863`, observed 2026-12-29;
+original wording, no source text or assets copied.)
 
 Before building, ask whether the same brief for another product would yield the same
 direction. If it would, the direction is generic; revise that part.

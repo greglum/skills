@@ -28,7 +28,7 @@ python3 -B -I <skill-dir>/scripts/wildcard.py --list
 2. **Ban two reflexes explicitly:**
    - **First reflex:** the literal category cliché everyone ships first (e.g., glossy isometric gradient islands for a game map; glowing purple-blue orb for an AI tool).
    - **Second reflex:** the "tasteful" inverse cliché people reach for when avoiding the first (e.g., muted pastel "cozy" minimalism with sans-serif uppercase captions).
-3. **Define the hit line:** write one objective test that any winning direction must pass (for example: "regions still separate cleanly at 200px grayscale" or "logo reads cleanly at 24px single-color").
+3. **Define the hit line:** write one objective test that any winning direction must pass (for example: "regions still separate cleanly at 200px grayscale", "logo reads cleanly at 24px single-color", or "product labels stay legible at 360px feed width").
 
 ## Phase 2: Widen with operator wildcards
 
@@ -49,7 +49,7 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 ## Phase 4: Lock moodboard and brand spec
 
 - **Trim the board to 3-6 references total.**
-- **Keep moodboard intake clean and rights-safe:** inspect third-party references to summarize their layout, lighting, texture, and palette in one written Style Anchor sentence, and feed image files into generation tools only for your own rendered base plates or project-owned assets.
+- **Keep moodboard intake clean and rights-safe:** inspect third-party references to summarize their layout, lighting, texture, and palette in one written Style Anchor sentence, and feed image files into generation tools only for your own rendered base plates or project-owned assets. Turn each adopted trait into a testable structural rule for this project (such as aligning the headline with the product's primary action) rather than vague "premium" adjectives or copied layouts.
 - **Give every surviving item a single job:** `light`, `palette`, `material`, `silhouette`, `typography`, or `composition`, plus one explicit anti-reference ("use this metal texture; do not adopt its studio glare").
 - Search the reference library for each decision when available. Inspect previews, cite the cards used and record what to adopt or avoid.
 - **Enforce one lighting world** per board (never mix soft overcast sky with hard on-camera strobe in one direction).

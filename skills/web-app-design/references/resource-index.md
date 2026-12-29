@@ -127,10 +127,14 @@ Check free vs. Pro boundaries, token secrets, and hosted endpoints before adopti
 Choose the format from what the viewer needs to learn. Use a focused still for a feature
 they can understand in one frame. Use a staged sequence when the change itself explains
 the feature. Use a real capture when showing the exact interface or proving a working flow.
-Ground depicted controls and results in the current product. Label concepts and sample data
-when viewers could mistake them for shipped behavior or real records.
+Check the underlying UI first (existing tokens, layout grid, hierarchy, real product states,
+and reconciled data) and fix weak hierarchy or contrast when authorized before capturing stills
+or staging a demo; presentation polish cannot rescue a cluttered interface. Ground depicted
+controls and results in the current product. Label concepts and sample data when viewers could
+mistake them for shipped behavior or real records.
 
-Frame one action or result at the final placement size. Keep enough product chrome to orient
+Frame one action or result at the final placement size, checking legibility at feed size (for
+example 360 px mobile feed width) as well as desktop width. Keep enough product chrome to orient
 the viewer, keep the labels and values that explain the action, and simplify surrounding
 content. Review the narrow placement separately. Recompose the crop if the focal content
 would shrink or disappear. For motion, watch the full sequence and check that the settled

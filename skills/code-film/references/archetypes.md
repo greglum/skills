@@ -31,3 +31,7 @@ Never weaken `9:16` bottom clearance below `max(round(height * 0.35), 220)` pixe
 - Enforce minimum body font size `14 px` in automated layout checks and target `>= 20 px` at `720p`/`1080p` exports.
 - Keep captions to `1` or `2` balanced lines (`minLineChars >= floor(0.45 * maxLineChars)`). Long 3-line walls fail pre-encode layout QA.
 - Use crisp dark scrim pills (`rgba(8, 12, 24, 0.86)`) behind light captions so legibility never depends on background gradient luminance.
+
+## Product-evidence choreography
+
+When a code film showcases a software surface (type-to-product transition, spatial camera move, or cursor-led step), derive the title anchor, camera transform, pointer position, any loading state, and verified UI state from the same timeline time `t` using the product's own tokens and reconciled data. Check the press and settled result after seeking backward and forward, keep active labels legible at feed size, and use a real capture via `motion-film` when proving live behavior.
