@@ -149,3 +149,24 @@ observed references (no source prose, frames, layouts, or assets copied):
   distinction for behavior proof, and 360 px feed-width legibility checks.
 
 Recheck when product-film capture or choreography guidance changes.
+
+## Fixed-stop handoff sampling and converging-mark choreography (December 29, 2026)
+
+Original wording in `references/render-review.md` and `references/direction.md` informed by
+observed references (no source prose, code, frames, or assets copied):
+
+- Google Gemini DemoLab
+  [`nano-banana-parallax`](https://github.com/google-gemini/demolab/tree/19edd061dae1c4d792928177b7b8a16f0de8e7b6/skills/nano-banana-parallax)
+  (`19edd061dae1c4d792928177b7b8a16f0de8e7b6`, Apache-2.0): informed the five fixed capture
+  stops (`before`, `start`, `25%`, `50%`, `95%` in `scripts/qa_capture.mjs`) and layered-title
+  depth guidance (`references/render-review.md`, `references/direction.md`).
+- Phil Schmid [post `2135721025132519514`](https://x.com/_philschmid/status/2135721025132519514)
+  (contact sheet observed December 29, 2026; audio not checked, no reuse license stated):
+  informed sequential chart/diagram labels and many marks resolving into one
+  (`references/direction.md`, `references/render-review.md`).
+- Local catalog additions: adding the `75%` and post-settle (`after`) stops, sampling the
+  encoded video output at delivery size and `360 px` phone width (with consecutive-frame
+  fallbacks for hard cuts and short transitions), competing-text separation,
+  foreground-occlusion checks, and one-to-one count reconciliation.
+
+Recheck when handoff sampling stops, transition checks, or upstream DemoLab capture scripts change.
