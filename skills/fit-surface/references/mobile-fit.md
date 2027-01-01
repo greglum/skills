@@ -18,7 +18,8 @@ existing fit matrix only with applicable mobile conditions; preserve audit mode 
    keyboard resizing as a separate browser-dependent behavior (`interactive-widget=resizes-content`
    where supported on Android Chrome). For edge-to-edge layouts, inspect `viewport-fit=cover` in
    the viewport meta tag and verify computed `env(safe-area-inset-*)` padding (with `0px`
-   fallbacks inside `calc()`) in each orientation while preserving content spacing. Match `<meta
+   fallbacks inside `calc()`) in each orientation while preserving content spacing. The inset adds
+   to a bar's own height, so count it once and reserve that same total at the page end. Match `<meta
    name="theme-color" media="(prefers-color-scheme: ...)">` (or update it on manual theme
    toggle) to the top chrome background in each color scheme.
 4. **Check input behavior.** Tap controls, then scroll and tap elsewhere to expose sticky

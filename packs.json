@@ -134,7 +134,6 @@
       "design-system-craft",
       "deslop",
       "deslop-ui",
-      "find-animation-opportunities",
       "fit-surface",
       "interactive-3d",
       "learn-taste",
@@ -142,10 +141,8 @@
       "motion-film",
       "music-production",
       "parallax-story",
-      "polish-animations",
       "prototype",
       "refine-dataviz",
-      "review-animations",
       "sound-design",
       "svg-illustration",
       "text-overlay",
@@ -204,7 +201,6 @@
       "loop-engineering"
     ],
     "animate": [
-      "review-animations",
       "ui-motion"
     ],
     "api-and-interface-design": [
@@ -339,12 +335,6 @@
     "plan-pr-stack": [
       "monitor-pr"
     ],
-    "polish-animations": [
-      "find-animation-opportunities",
-      "animate",
-      "review-animations",
-      "ui-motion"
-    ],
     "produce-film": [
       "creative-direction",
       "code-film",
@@ -402,10 +392,6 @@
       "retro-verification",
       "retro-agent-context",
       "retro-agent-friction"
-    ],
-    "review-animations": [
-      "ui-motion",
-      "animate"
     ],
     "system-anatomy": [
       "deslop",

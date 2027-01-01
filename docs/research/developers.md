@@ -3,6 +3,15 @@
 Record reviewed maintainers, adopted ideas, and recheck triggers. Update the relevant entry
 when new evidence changes its disposition.
 
+## Emil Kowalski's skills v2, January 1, 2027
+
+[Assessment](2027-01-01-emil-skills-v2.md). Fallback values and short passages are adapted under
+MIT and credited in `THIRD_PARTY_NOTICES.md`.
+
+| Author or maintainer | Drawn on and rights boundary | Recheck trigger |
+| --- | --- | --- |
+| `emilkowalski/skills` (Emil Kowalski) | MIT pin `68bb9f8d35d9` (v2.1.0); modes table, shared rules, interruption and removal procedures, and eval fixes in `ui-motion` and `animate`; safe-area rule in `fit-surface` | PR 86 merges, or a release after v2.1.0 |
+
 ## Code review, PR triage, orchestration, and prose (`okwasniewski/skills`), December 29, 2026
 
 [Assessment](2026-12-29-okwasniewski-skills.md). Original wording only; zero upstream prose,

@@ -6,7 +6,7 @@ Guidance for combining skills from the [workflow map](workflows.md), feeding les
 
 ## Combine only the steps needed
 
-Pass task inputs, source revisions, decisions, and open findings across stages without inferring extra authority ([portfolio example](examples/portfolio-improvement.md), [verification](verification.md)). Pair `web-app-design`, `fit-surface`, and `review-animations` for web work; keep `motion-film` and `thumbnail-production` separately verified for film and covers.
+Pass task inputs, source revisions, decisions, and open findings across stages without inferring extra authority ([portfolio example](examples/portfolio-improvement.md), [verification](verification.md)). Pair `web-app-design`, `fit-surface`, and `ui-motion` for web work; keep `motion-film` and `thumbnail-production` separately verified for film and covers.
 
 ## Self-improving skill loop
 

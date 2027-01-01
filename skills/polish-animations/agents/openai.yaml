@@ -1,6 +1,0 @@
-interface:
-  display_name: "Polish Animations"
-  short_description: "Find, build, and review app motion in bounded subagent rounds"
-  default_prompt: "Use $polish-animations on this app's interactive UI."
-policy:
-  allow_implicit_invocation: false

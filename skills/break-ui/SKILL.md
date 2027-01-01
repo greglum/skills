@@ -4,7 +4,7 @@ description: >-
   Stress-test UI components and screens with schema-backed worst-case data fixtures behind a
   dev-only toggle to find overflow, truncation, pluralization, missing-field, and scale bugs.
   Not for viewport fit (fit-surface), AI UI polish (deslop-ui), structural redesign
-  (prototype), or motion (review-animations).
+  (prototype), or motion (ui-motion).
 license: MIT
 compatibility: >-
   Requires source access for components, schemas, and fixtures. Uses browser automation or a

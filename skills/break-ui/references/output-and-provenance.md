@@ -54,4 +54,4 @@ Close with the toggle URL or file path, its available states, and:
 ## Provenance
 
 - **Source**: adapted in part from `break-ui` in [emilkowalski/skills](https://github.com/emilkowalski/skills) (commit `64eb3deb9a5f`, MIT, observed 2026-11-27).
-- **Local departures**: `untrusted-data` rule, schema vs UI `maxLength` drift audit, explicit exclusions for `fit-surface` / `deslop-ui` / `review-animations`, nested grid/overlay interaction stress, and suggesting `prototype` to the user rather than calling it.
+- **Local departures**: `untrusted-data` rule, schema vs UI `maxLength` drift audit, explicit exclusions for `fit-surface` / `deslop-ui` / `ui-motion`, nested grid/overlay interaction stress, and suggesting `prototype` to the user rather than calling it.

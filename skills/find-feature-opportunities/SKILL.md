@@ -4,7 +4,7 @@ description: >-
   Find high-value product features hidden in an existing codebase: dormant data, half-built
   workflows, unused charts, unsurfaced backend or AI capabilities, and role gaps. Explicit-only
   (/find-feature-opportunities or $find-feature-opportunities); read-only. Not for defects
-  (review-source), motion (find-animation-opportunities), premise audits (first-principles-audit),
+  (review-source), motion (ui-motion), premise audits (first-principles-audit),
   or writing specs (to-spec).
 disable-model-invocation: true
 compatibility: >-

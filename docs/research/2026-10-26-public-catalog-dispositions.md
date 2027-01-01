@@ -28,7 +28,7 @@ capable harness. All ten retirement proposals appear above; the other 35 entries
 | [docs-sync](../../skills/docs-sync/SKILL.md) | Keep | Checks claims against code, commands, loading, and history; does not rewrite policy merely to match implementation. |
 | [encode-correction](../../skills/encode-correction/SKILL.md) | Keep | Turns recurring evidence into an owning constraint with bad/good proof. Different from one-off repair or adding instructions. |
 | [extract-documents](../../skills/extract-documents/SKILL.md) | Keep | Corpus manifest, verified locators, unsupported inputs, and content-loss accounting complement individual document readers. |
-| [find-animation-opportunities](../../skills/find-animation-opportunities/SKILL.md) | Conditional merge | Retain a read-only motion planning path and rejection evidence inside ui-motion. |
+| [find-animation-opportunities](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/find-animation-opportunities/SKILL.md) | Conditional merge | Retain a read-only motion planning path and rejection evidence inside ui-motion. |
 | [find-bug-variants](../../skills/find-bug-variants/SKILL.md) | Keep | Calibrates against a confirmed seed and adjudicates lookalikes. Different from initial diagnosis and broad security audit. |
 | [find-docs](../../skills/find-docs/SKILL.md) | Reframe | Retain exact-version uncertainty resolution. Remove preference for a particular local docs service; discover available tools and stop when evidence is sufficient. |
 | [fit-surface](../../skills/fit-surface/SKILL.md) | Keep | DOM measurements, container/chrome budgets, and data-state coverage provide a specific acceptance method. |
@@ -37,13 +37,13 @@ capable harness. All ten retirement proposals appear above; the other 35 entries
 | [harden-skill](../../skills/harden-skill/SKILL.md) | Keep maintainer | Isolation, bundle manifests, control comparison, and guarded application support catalog maintenance. Present as advanced author tooling. |
 | [monitor-pr](../../skills/monitor-pr/SKILL.md) | Keep | Bundled resumable watcher supplies machinery plus readiness reconciliation. Prefer native events where equivalent and stoppable. |
 | [motion-film](../../skills/motion-film/SKILL.md) | Reframe | Seekability, source/export agreement, listening, and probe tools justify specialization. Thin the dense entry point into brief, production, and proof routing. |
-| [polish-animations](../../skills/polish-animations/SKILL.md) | Merge | Keep orchestration as an optional recipe owned by the motion workflow. |
+| [polish-animations](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/polish-animations/SKILL.md) | Merge | Keep orchestration as an optional recipe owned by the motion workflow. |
 | [postgres-investigate](../../skills/postgres-investigate/SKILL.md) | Reframe | Shared relational investigation with an intact PostgreSQL reference and honest engine coverage. |
 | `prune-comments` (retired) | Merge | Comment-only simplification mode, preserving semantic and tool-consumed comments. |
 | [reconcile-metric](../../skills/reconcile-metric/SKILL.md) | Keep | Independent recalculation, grain/denominator/time contracts, and residual accounting offer a clear method. |
 | [refresh-worktrees](../../skills/refresh-worktrees/SKILL.md) | Keep | Preserves dirty/ignored/active work, handles squash uncertainty, and distinguishes update from disposal. Native worktree commands alone do not supply these decisions. |
 | [repurpose-long-video](../../skills/repurpose-long-video/SKILL.md) | Keep | Transcript-windowing, sentence snapping, overlap selection, context, crop, and edit-list rules form a distinct editing task. Preserve it alongside film production. |
-| [review-animations](../../skills/review-animations/SKILL.md) | Keep | Distinct read-only craft assessment. Consolidate defaults carefully while keeping its installed bundle usable alone. |
+| [review-animations](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/review-animations/SKILL.md) | Keep | Distinct read-only craft assessment. Consolidate defaults carefully while keeping its installed bundle usable alone. |
 | [review-integration](../../skills/review-integration/SKILL.md) | Reframe | Retain as contract auditing across producers/consumers, with the existing client/API path intact. Add event/file/job contracts only with verified cases. |
 | `review-java` (retired) | Merge | Conditional language/runtime reference; correct the engine assumption in transaction guidance. |
 | [review-pending-changes](../../skills/review-pending-changes/SKILL.md) | Merge | Working-change input adapter of the consolidated reviewer. |

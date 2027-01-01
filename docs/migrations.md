@@ -7,6 +7,9 @@ These legacy names have current replacements:
 | --- | --- | --- |
 | `review-java` | `review-source` | Explicit current-source audit with the Java reference |
 | `review-react` | `review-source` | Explicit current-source audit with the React reference |
+| `review-animations` | `ui-motion review` | Read-only motion grading with a Block or Approve verdict |
+| `find-animation-opportunities` | `ui-motion find` | Read-only ledger of motion worth adding, with rejections |
+| `polish-animations` | `ui-motion` whole-app pass | Ordered remove, fix, find, build, and review pass; run state, resume manifests, and mandatory workers retired |
 | `prune-comments` | `simplify-code` | Explicitly requested comment-only audit or cleanup |
 
 `deep-research` was retired without a replacement here. Claude Code has its own

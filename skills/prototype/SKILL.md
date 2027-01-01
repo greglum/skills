@@ -6,7 +6,7 @@ description: >-
   a neutral instant picker, or a zero-build HTML state-model sandbox. Not for
   full web app design (web-app-design), requirements Q&A (design-interview), UI
   stress-testing (break-ui), motion builds (animate), or motion audits
-  (review-animations).
+  (ui-motion).
 disable-model-invocation: true
 license: MIT
 compatibility: >-
@@ -15,7 +15,7 @@ compatibility: >-
   browser tooling when available to verify interactions and zero console errors,
   falling back to standalone HTML; without browser tooling, report live runtime
   and console checks as unverified. Branch B (logic sandbox) needs only a browser.
-  Optional handoffs: break-ui, review-animations.
+  Optional handoffs: break-ui, ui-motion.
 ---
 
 # Prototype
@@ -116,7 +116,7 @@ prototype URL or file path and the flip keys.
 
 When promoting, confirm project checks pass and nothing in production imports from the
 prototype. For later edge-case stress-testing point to `break-ui`; for a strict motion audit,
-`review-animations`.
+`ui-motion`.
 
 ## Branch B: Logic and state-model sandbox
 

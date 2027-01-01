@@ -2,6 +2,13 @@
 
 Dated sections, newest first. Each links its round report.
 
+## 2027-01-01: Emil Kowalski's skills v2 and the motion merge
+
+[Assessment](2027-01-01-emil-skills-v2.md). Compared `emilkowalski/skills@68bb9f8d35d9` (v2.1.0,
+MIT) with our motion skills. Merged `review-animations`, `find-animation-opportunities`, and
+`polish-animations` into `ui-motion` as modes, with one rule file shared with `animate`. Routing
+and planted-defect checks found no loss and no proven gain.
+
 ## 2026-12-29: Code review, PR triage, orchestration, and technical prose (okwasniewski/skills)
 
 [Assessment](2026-12-29-okwasniewski-skills.md). Assessed all 11 skills in

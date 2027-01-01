@@ -12,7 +12,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`agent-evals`](../skills/agent-evals/SKILL.md) | Build, isolate, calibrate, and score AI agent evals with binary rubrics, pass@k/pass^k, judges, and feature maps. | Automatic |
 | [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Assess a repo for agent work, then plan and apply requested fixes (read-only by default). | Automatic |
 | [`analyze-agent-history`](../skills/analyze-agent-history/SKILL.md) | Analyze this repository's agent sessions, or supplied exports, into text-free correction candidates and coverage counts. | Automatic |
-| [`animate`](../skills/animate/SKILL.md) | Build interface motion with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
+| [`animate`](../skills/animate/SKILL.md) | Build or change one interface animation with purposeful timing, interruption, and reduced-motion behavior. | Automatic |
 | [`api-and-interface-design`](../skills/api-and-interface-design/SKILL.md) | Design stable APIs, module contracts, error formats, boundary validation, and idempotency keys. | By name |
 | [`app-verifier`](../skills/app-verifier/SKILL.md) | Record and prove how to launch an app, reach its features, and check their results. | Automatic |
 | [`architect-modules`](../skills/architect-modules/SKILL.md) | Design deep modules or audit shallow seams before coding or refactoring. | By name |
@@ -51,7 +51,6 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`dream-queue`](../skills/dream-queue/SKILL.md) | Turn live Git, worktree, and GitHub state into up to three priorities in .dreams/ for tomorrow. | Automatic |
 | [`encode-correction`](../skills/encode-correction/SKILL.md) | Turn repeated mistakes into constraints at the source of the problem. | Automatic |
 | [`extract-documents`](../skills/extract-documents/SKILL.md) | Extract document collections and reconcile input coverage, provenance and content-loss records. | Automatic |
-| [`find-animation-opportunities`](../skills/find-animation-opportunities/SKILL.md) | Identify useful interface motion and explain where motion would not help. | Automatic |
 | [`find-bug-variants`](../skills/find-bug-variants/SKILL.md) | Find and verify other instances of an already confirmed defect. | Automatic |
 | [`find-docs`](../skills/find-docs/SKILL.md) | Resolve uncertain technical behavior against exact-version primary documentation. | Automatic |
 | [`find-feature-opportunities`](../skills/find-feature-opportunities/SKILL.md) | Find evidence-backed feature gaps in existing code: dormant data, half-built workflows, unused charts, backend/AI gaps, and role gaps. | By name |
@@ -87,7 +86,6 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`parallax-story`](../skills/parallax-story/SKILL.md) | Build and verify scroll-driven multi-plane 2.5D parallax storytelling sites with RGBA cleanup and pixel-contrast QA. | Automatic |
 | [`performance-prs`](../skills/performance-prs/SKILL.md) | Measure user-visible bottlenecks and deliver verified fixes in separate PRs. | Automatic |
 | [`plan-pr-stack`](../skills/plan-pr-stack/SKILL.md) | Plan candidate dependency waves from a supplied PR snapshot, without claiming merge readiness. | Automatic |
-| [`polish-animations`](../skills/polish-animations/SKILL.md) | Coordinate the full interface-motion assessment, build, review, and verification loop. | By name |
 | [`postgres-investigate`](../skills/postgres-investigate/SKILL.md) | Investigate PostgreSQL query, lock, connection, and row-security behavior. | Automatic |
 | [`produce-film`](../skills/produce-film/SKILL.md) | Coordinate end-to-end film production across optional 3D/SVG assets, motion-film QA, short clips, and covers. | By name |
 | [`property-testing`](../skills/property-testing/SKILL.md) | Design property-based invariant tests and scoped mutation checks to catch weak assertions. | Automatic |
@@ -108,7 +106,6 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`retro-agent-friction`](../skills/retro-agent-friction/SKILL.md) | Count recurring agent friction in this repository's sessions and report the durable fix for each. | Automatic |
 | [`retro-guardrails`](../skills/retro-guardrails/SKILL.md) | Find recurring mistakes in recent commits and reviews, check controls, and report needed guardrails. | Automatic |
 | [`retro-verification`](../skills/retro-verification/SKILL.md) | Trace defects that escaped tests or review, and route the missing layer to the suite or encode-correction. | Automatic |
-| [`review-animations`](../skills/review-animations/SKILL.md) | Audit existing motion for purpose, timing, interruption, cost, and reduced motion. | Automatic |
 | [`review-integration`](../skills/review-integration/SKILL.md) | Review client/API contracts, transformations, validation, and error handling. | By name |
 | [`review-pending-changes`](../skills/review-pending-changes/SKILL.md) | Review staged, unstaged, untracked, renamed, and deleted work before committing. | By name, Codex only |
 | [`review-pr`](../skills/review-pr/SKILL.md) | Review an open PR or branch diff for defects, spec fit, and standards (read-only by default). | By name, Codex only |
@@ -131,7 +128,7 @@ Modes ("Automatic" or "By name") are defined in [invocation modes](invocation-mo
 | [`to-spec`](../skills/to-spec/SKILL.md) | Turn the current conversation into a spec with scope, decisions, and acceptance conditions. | Automatic |
 | [`to-tickets`](../skills/to-tickets/SKILL.md) | Break a spec or plan into vertical-slice tickets with blocking dependencies. | By name |
 | [`tune-tests`](../skills/tune-tests/SKILL.md) | Audit, speed up, or prune tests while preserving live failure detection and required gates. | Automatic |
-| [`ui-motion`](../skills/ui-motion/SKILL.md) | Diagnose and fix existing loading continuity, transitions, overlays, gestures, and stutter in a running app. | Automatic |
+| [`ui-motion`](../skills/ui-motion/SKILL.md) | Review, find, remove, or fix motion in an existing app, one mode per question, with one shared rule file. | Automatic |
 | [`ui-property-fuzz`](../skills/ui-property-fuzz/SKILL.md) | Explore browser UI action sequences against temporal/state properties and shrink violations to minimal repro steps. | Automatic |
 | [`video-color-grade`](../skills/video-color-grade/SKILL.md) | Build stdlib Rec.709 color looks and .cube LUTs, match CIE Lab reference frames, and render showreels. | Automatic |
 | [`web-app-design`](../skills/web-app-design/SKILL.md) | Design, build, redesign, or audit a web app from references, or derive/apply DESIGN.md. | Automatic |
