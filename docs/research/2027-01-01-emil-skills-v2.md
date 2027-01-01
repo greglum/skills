@@ -98,12 +98,33 @@ nothing. Routing was not rerun, because no description changed. Real touch input
 Proposals only. Usage counts cannot settle them: they see Claude `Skill` calls, not skills Codex
 reads from disk, and some names collide.
 
-1. The five `retro` skills: one report-only job with four focuses, already sharing scripts.
+1. The five `retro` skills: decided, keep all five. Each has its own evidence source, and making
+   them explicit-only would stop Claude from starting them through `retro`. Their descriptions
+   were trimmed instead (next section).
 2. `review-pr`, `review-pending-changes`, and `review-recent-commits`: one verdict on three diff
    sources. All are explicit-only, so a merge saves files, not session context.
 3. `deslop-ui` and `declutter-ui`: both audit or fix an existing screen.
 
 Compare routing and outcomes before each merge, as here.
+
+## Description trim
+
+Long "Not for" lists cost context in every session, and some named skills that only a person can
+start. We shortened fifteen descriptions, from 5,041 to 2,943 characters, and kept the exclusions
+that separate close neighbors. No skill body changed.
+
+Routing was compared on 40 requests written before the run, twice each, on Claude Sonnet, with the
+whole catalog installed in both arms.
+
+| Requests | Old descriptions | Trimmed |
+| --- | --- | --- |
+| Plain request for a trimmed skill (13) | 22 of 26 | 25 of 26 |
+| Request near a boundary between skills (25) | 34 of 50 | 36 of 50 |
+| Request that needs no skill (2) | 4 of 4 | 4 of 4 |
+
+Every miss in both arms loaded no skill. Neither arm loaded a wrong one. The differences are small
+enough to be noise, so this supports "no loss seen", not "routes better". We wrote the requests and
+the expected answers. Codex and Antigravity routing were not tested.
 
 ## Recheck triggers
 

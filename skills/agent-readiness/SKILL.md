@@ -1,6 +1,9 @@
 ---
 name: agent-readiness
-description: "Prepare a repo for agents: plan or implement instruction-cost, module-boundary, and architecture-check fixes (assessment-only skips edits). Not for doc drift (docs-sync), dependency tracing (graph-engineering), baselines (codebase-metrics), app recipes (app-verifier), context retros (retro-agent-context), or recurring fixes (encode-correction)."
+description: >-
+  Prepare a repo for agents: plan or implement instruction-cost, module-boundary, and
+  architecture-check fixes (assessment-only skips edits). Not for stale docs (docs-sync) or app
+  launch recipes (app-verifier).
 compatibility: Needs repository read access and a shell for its native checks; scripts/check_package_docs.py uses Python 3.10+. Native subagents enable parallel discovery, disjoint implementation, and independent review; without them, work sequentially and mark independent review unavailable. Use the current harness, model, and settings. Installs no agent framework or external service.
 ---
 

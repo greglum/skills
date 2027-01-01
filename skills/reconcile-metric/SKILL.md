@@ -1,6 +1,9 @@
 ---
 name: reconcile-metric
-description: Trace a disputed KPI or total to its definition and source rows, then recalculate independently (joins, denominators, windows). Not for experiment comparisons (compare-experiments), data profiling (map-data-source), migrations (reconcile-migration), backtest splits (temporal-validation), DB locks (postgres-investigate), or cloud bills (cloud-ops-audit).
+description: >-
+  Trace a disputed KPI or total to its definition and source rows, then recalculate
+  independently (joins, denominators, windows). Not for A/B results (compare-experiments) or
+  checking a migration (reconcile-migration).
 compatibility: Uses authorized source records, metric definitions and an existing read-only query or calculation tool. Supplied exports can replace live access when their completeness and snapshot are known. Missing definitions or source rows limit the reconciliation; no database or connector setup is included.
 ---
 
