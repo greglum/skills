@@ -7,6 +7,9 @@ you change and why in the storyboard or manifest.
 
 ## Interval modes
 
+In the storyboard, give each passage its mode and time range. Render review checks the encoded
+film against them.
+
 - **Travel:** purposeful displacement, with velocity carried through moving cuts and no stalls.
 - **Action:** the target holds steady while the cursor or product state changes.
 - **Read:** text at full opacity; it and its relevant UI are stationary, with no synthetic float.

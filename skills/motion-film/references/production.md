@@ -63,7 +63,7 @@ only processes this run started by PID.
 
 Identify the hardest recurring object or transition. Build a style frame and short moving
 section (2 to 4 s, or enough to expose the risk) for it at delivery size and fps. Inspect
-picture and sound before scaling across the film. Keep lower-res drafts at final timing and
+picture, and sound when it is in scope, before scaling across the film. Keep lower-res drafts at final timing and
 fps; when changing fps, preserve intended seconds, recalculate frame indices, and recheck
 durations. Estimate final time/disk use from a representative section, naming hardware,
 settings, and uncertainty.

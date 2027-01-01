@@ -12,15 +12,17 @@ copied. Recheck if a video or a timing default changes.
 - Nick Saraev, [AI video editing course](https://www.youtube.com/watch?v=5C_l4yBFeq8): picks four graphics that cover the range
   (19:30), fits labels by rendered width and compares by wipe (19:58 to 20:15), and applies taste
   after copying a style (14:17). Not adopted: opening on an unrelated viral clip (43:18).
-- Sanji Chien, [three commercials](https://www.youtube.com/watch?v=YnTFCbDFQ5Y): takes one idea from each reference (09:33),
+- Sanji Nai-Chien, [three commercials](https://www.youtube.com/watch?v=YnTFCbDFQ5Y): takes one idea from each reference (09:33),
   exports UI as SVG for close-ups (12:05), and treats UI parts as depth objects (22:05).
-- Sanji Chien, [launch video from code](https://www.youtube.com/watch?v=D5qpBbEWTxo) and [24-hour version](https://www.youtube.com/watch?v=-wuREoa4inE): the
+- Sanji Nai-Chien, [launch video from code](https://www.youtube.com/watch?v=D5qpBbEWTxo) and [24-hour version](https://www.youtube.com/watch?v=-wuREoa4inE): the
   storyboard comes first and states holds and camera moves (11:02; 12:53).
-- Sanji Chien, [design-system method](https://www.youtube.com/watch?v=9XvKyoz6Nmo): one shared system keeps scenes consistent
+- Sanji Nai-Chien, [design-system method](https://www.youtube.com/watch?v=9XvKyoz6Nmo): one shared system keeps scenes consistent
   (04:20).
 - Not adopted from those videos: overshoot on text and camera (`YnTFCbDFQ5Y`, 10:23 to 10:40),
   constant camera drift, which would move held text (`-wuREoa4inE`, 14:20), and never coming to
   rest (`D5qpBbEWTxo`, 09:10).
+- Our own additions, not from the videos: no flat uniform holds and no center-square vertical
+  crops.
 - Kaye, [exDMmwHpd7Q](https://www.youtube.com/watch?v=exDMmwHpd7Q): sketches the motion before prompting (08:02 to 08:14).
 - AI LABS, [0ewTWJtsKiE](https://www.youtube.com/watch?v=0ewTWJtsKiE): covers the logo to test product specificity (11:04 to
   11:15).
