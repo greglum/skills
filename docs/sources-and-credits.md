@@ -63,7 +63,7 @@ workflow review in `security-audit` from `getsentry/skills`.
 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | `blender-scene` |
 | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | `motion-film` |
 | [elvarofficial/teardown](https://github.com/elvarofficial/teardown) | `system-anatomy` |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animate`, `break-ui`, `fit-surface`, `learn-taste`, `prototype`, `review-animations`, `ui-motion`, `web-app-design`, `write-swift` |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animate`, `break-ui`, `fit-surface`, `learn-taste`, `prototype`, `ui-motion`, `web-app-design`, `write-swift` |
 | [flyl1u/fly-remotion](https://github.com/flyl1u/fly-remotion) | `motion-film` |
 | [Forward-Future/scarlet](https://github.com/Forward-Future/scarlet) | `motion-film` |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | `create-pr`, `web-app-design` |

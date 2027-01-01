@@ -34,14 +34,17 @@ prose is included.
 `skills/deslop/vale/.vale.ini` names the write-good, proselint, and Readability Vale styles.
 `vale sync` downloads them at run time; they are not bundled.
 
-## skills/animate, skills/review-animations, skills/find-animation-opportunities
+## skills/animate, skills/ui-motion
 
-The workflow and standards are original text informed by the `find-animation-opportunities`,
-`animate`, and `review-animations` skills in
+The workflows and standards are original text informed by the `animate`, `improve-animations`,
+`emil-design-eng`, `gestures`, and former `find-animation-opportunities`, `review-animations`,
+`remove-animations`, and `interrupt-ui` skills in
 [emilkowalski/skills](https://github.com/emilkowalski/skills), revision
-`2d228630ba1446365f614a108cb8252f1feda202`, with later reference notes citing revision
-`c8a79627b59d72d764d6ab6f2c87c09a48169833`, which carries the same license file. The fallback easing curves, duration bands, and
-spring forms in `skills/animate/references/defaults.md` reuse that project's published values.
+`2d228630ba1446365f614a108cb8252f1feda202`, with later notes citing revisions
+`c8a79627b59d72d764d6ab6f2c87c09a48169833` and
+`68bb9f8d35d914dc699e2e2e0540ab88d80f3717` (v2.1.0), which carry the same license.
+The fallback easing curves, duration bands, and spring forms in `references/motion-rules.md`,
+carried by both skills, reuse that project's published values.
 MIT License, Copyright (c) 2026 Emil Kowalski; the license text follows under
 "License: emilkowalski/skills".
 

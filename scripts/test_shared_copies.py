@@ -30,6 +30,7 @@ SHARED = {
         "scripts/inventory.py",
         "scripts/test_inventory.py",
     ),
+    ("animate", "ui-motion"): ("references/motion-rules.md",),
 }
 
 PER_BUNDLE = {"SKILL.md", "agents/openai.yaml", "references/sources.md", "LICENSE", "SOURCE.md"}

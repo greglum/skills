@@ -1,28 +1,31 @@
-# Ten standards
+# Review
 
-Each standard states what is judged, how to recognize a miss, and whether that miss is
-**Block** or **Fix**. **Polish** covers non-blocking cohesion, crossfade masking, stagger
-tuning, and token consolidation.
+Read-only. Grade motion against a strict bar: default to flagging; approval is earned. Values
+come from the project's tokens, then from motion rules (`references/motion-rules.md`, linked
+from `SKILL.md`).
 
-The project's own motion system outranks every value here. Where a project has no tokens,
-grade against these self-contained fallback bands:
+## Procedure
 
-- **Duration bands:** press feedback 100 to 160 ms; tooltip or small popover 125 to 200 ms;
-  menu, select, or dropdown 150 to 250 ms (under ~300 ms); dialog, sheet, drawer, or toast
-  200 to 400 ms (up to ~500 ms for large travel).
-- **Curve bands:** entrance, exit, or input response uses strong decelerate
-  (`cubic-bezier(0.23, 1, 0.32, 1)`); on-screen move or morph uses strong symmetric
-  (`cubic-bezier(0.77, 0, 0.175, 1)`); sheet or drawer travel (`cubic-bezier(0.32, 0.72, 0, 1)`);
-  color or hover (`ease`); constant motion (`linear`). Never use `ease-in` on an entrance or
-  response.
-- **Stagger:** 30 to 80 ms per item, capped so total duration does not delay content or block
-  input.
+1. **Bind scope.** A diff (stated base to head, or the working tree), named files or surfaces,
+   or rejected candidates handed over by `find`. With nothing named, use the current branch's
+   diff. If it holds no motion code, report `no motion in scope` with the searched paths and
+   **Approve**. For a film driven by one timeline, review only its controls, focus, reduced
+   motion, and cost; durations and holds belong to `motion-film`.
+2. **Inventory every motion in scope:** CSS transitions, animations, and keyframes; inline
+   styles, CSS-in-JS, and utility classes (`duration-[...]`); runtime props; Web Animations
+   calls; view transitions; frame loops; gesture handlers. Give each a trigger, properties,
+   timing, and frequency tier.
+3. **Judge each one** against the standards below.
+4. **Check the render when you can** through `references/rendered-review.md`.
+5. **Decide** by the severity mapping, never by overall impression.
 
-## Standards and miss severity
+## Ten standards
 
-1. **Justified.** Every motion names one purpose: feedback, spatial continuity, state
-   legibility, bridging a jarring change, explanation, or delight on a rare moment. **Block**
-   miss: motion with no valid purpose whose only effect is looking busy.
+Each miss is **Block** or **Fix**. **Polish** covers non-blocking cohesion, crossfade masking,
+stagger tuning, and token consolidation.
+
+1. **Justified.** Every motion names one purpose from the gate. **Block** miss:
+   motion with no valid purpose whose only effect is looking busy.
 2. **Frequency-appropriate.** Constant-tier actions and keyboard shortcuts do not animate;
    frequent actions get near-instant feedback or nothing. **Block** miss: motion on a
    keyboard-shortcut or constant-tier action, or a frequent transition that delays repeated
@@ -37,18 +40,20 @@ grade against these self-contained fallback bands:
    overlay scaling from the wrong origin. **Fix** miss: an unjustified pre-scale below about
    `0.9` on UI chrome that reads as a zoom instead of a surface arrival.
 6. **Interruptible.** Rapidly triggered and gesture-driven motion retargets from the value on
-   screen. **Block** miss: rapid-trigger motion that restarts (such as keyframes on toasts or
-   toggles) or cannot be interrupted, a release violating its declared snap or inertia policy,
-   or a canceled drag that commits an action. A position-only snap can deliberately ignore
-   release velocity.
+   screen. **Block** miss: an element that changes target mid-motion and restarts or cannot be
+   interrupted, a release violating its declared snap or inertia policy, or a canceled drag that
+   commits an action. Name what interrupts it: a new toast arriving does not restart the others,
+   and a one-shot keyframe entrance is fine. A position-only snap can deliberately ignore release
+   velocity.
 7. **Cheap to render.** Prefer `transform` and `opacity` (eligible for compositing, though the
    actual driver and browser decide). Layout animation is a measured exception, never replaced
    by scaling because scale does not move siblings. **Block** miss: `transition: all`;
    animating `top`, `left`, `width`, or `margin` with a simple transform equivalent and no
    measured need; updating an inherited custom property per frame to move many children; or a
-   runtime shorthand whose installed version runs every frame on the main thread while busy
-   (verify the version before claiming it). **Fix** miss: an animated transform that
-   overwrites a layout transform.
+   runtime shorthand whose installed version runs every frame on the main thread while busy.
+   Check the version first: Motion accelerates independent transforms (`x`, `y`, `scaleX`) from
+   14.2.0, while `layout` and `layoutId` still need the main thread. **Fix** miss: an animated
+   transform that overwrites a layout transform.
 8. **Accessible.** Reduced motion follows the project's contract; absent one, travel and
    scale go while short opacity or color changes carrying meaning stay. Hover motion is gated
    to `(hover: hover) and (pointer: fine)`. Focus stays visible and correct; opacity alone
@@ -79,22 +84,29 @@ grade against these self-contained fallback bands:
     crossfade masking, stagger tuning, or token consolidation.
 
 When unsure whether motion feels right, the strongest recommendation is often to delete it.
-When feel cannot be judged from source, say so and name the check: slow playback, frame
-stepping, or a real device.
 
-## Provenance
+## Propose fixes that work as written
 
-The standards adapt the review bar in Emil Kowalski's `review-animations`
-([emilkowalski/skills](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/SKILL.md),
-MIT License, Copyright 2026 Emil Kowalski; observed October 11, 2026, verified against the
-catalog notice on November 20, 2026) in original prose, with fallback bands aligned to the
-same revision. Local departures: acceleration is conditional on driver and browser; scale
-cannot replace layout; opacity cannot replace hiding semantics; the project's motion system
-outranks fixed values; lifecycle ownership is a standard of its own. Recheck when the
-project's motion standards or upstream skill revisions change.
+People paste the **Change** column. Prefer the earliest move that resolves the finding: delete
+the motion, reduce it, fix the curve, fix the origin, make it interruptible, use cheaper
+properties, make timing asymmetric, then polish. Then check that the change:
 
-The gesture distinction was checked against [Motion's drag guide](https://motion.dev/docs/react-drag),
-observed October 23, 2026. No outside code, thresholds or article prose copied. Publication dates
-and article redistribution rights were not established. Review the product's gesture contract
-rather than imposing that example's physics. Recheck when the gesture primitive or the drag
-guide changes.
+- uses the project's token, or the literal curve when there is none. An undefined `var()` makes
+  the whole `transition` invalid;
+- does not leave a hidden element taking clicks or focus. Replacing `scale(0)` with
+  `scale(0.96)` needs the closed-state rule in the same change, not in a note below it;
+- does not leave an element stuck at `opacity: 0` after its animation is deleted.
+
+Claim only what the code shows. When a finding depends on how something is mounted or triggered,
+state the assumption.
+
+## Report
+
+**Findings**, one row each, most severe first:
+
+| ID | Severity | Location | Current | Change | Why |
+| --- | --- | --- | --- | --- | --- |
+| R1 | Block | `Menu.css:12` | `transition: all 300ms ease-in` | `transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out)` | `all` animates unintended properties; a slow start delays the response |
+
+**Verdict:** **Block** if any Block finding remains; otherwise **Approve**, listing open Fix and
+Polish rows. Then give leads, unverified behavior, and the feel checks only a person can settle.

@@ -1,20 +1,20 @@
 ---
 name: animate
 description: >-
-  Implement or animate UI transitions, enter/exit, toasts, trees, drag gestures, or
-  find-animation-opportunities rows in web or React Native/Expo. Not for audits/systems
-  (review-animations, ui-motion, polish-animations), 3D/parallax (interactive-3d,
-  parallax-story), audio kits (sound-design), or video (motion-film).
+  Build or change one UI animation: transitions, enter/exit, press feedback, toasts, trees, drag
+  gestures, in web or React Native/Expo. Not for reviewing, finding, removing, or repairing
+  motion an app already has (ui-motion), 3D/parallax (interactive-3d, parallax-story), audio
+  kits (sound-design), or video (motion-film).
 compatibility: >-
   Requires source access, project gates, and a target web browser or React Native/Expo
-  runtime for verification. Motion-reference catalogs, ui-motion, and review-animations are
-  optional; if a companion is absent, fall back to the local verification workflow and
-  self-review against steps 1-7 while recording unverified dimensions.
+  runtime for verification. Motion-reference catalogs and ui-motion are optional; without them,
+  use the local verification workflow and self-review against steps 1-7 while recording
+  unverified dimensions.
 ---
 
 # Animate
 
-Turn one motion request, or one ledger row from `find-animation-opportunities`, into an
+Turn one motion request, or one ledger row from the `find` mode of `ui-motion`, into an
 implementation with checked motion behavior. State each decision in one line and write the code;
 do not offer a menu of options.
 
@@ -26,8 +26,8 @@ APIs, CSS recipes and web timing defaults do not carry over to native views.
 
 - **The project owns the system.** Use its tokens, primitives, motion runtime, and
   reduced-motion policy. Extend a token set; never add a parallel one. The values in
-  [web defaults](references/defaults.md) apply only to web projects with none, and each default
-  you use is reported as a choice.
+  [motion rules](references/motion-rules.md) apply only to web projects with none, and each
+  default you use is reported as a choice.
 - **Use relevant motion references.** When the motion direction is open and an available
   project motion-reference catalog or MCP exists, check confirmed project preferences, open a
   relevant interaction-motion card, and cite its ID. Use the live example or a trace for timing
@@ -49,14 +49,7 @@ APIs, CSS recipes and web timing defaults do not carry over to native views.
    files (route timeline films to `motion-film` and web 2.5D scroll stories to `parallax-story`). From
    a ledger row, purpose and tier are settled; confirm the cited code
    still matches, and stop with a report on drift. From a direct request, name the purpose and
-   the frequency tier first:
-   - **Valid purposes:** `feedback`, `spatial continuity`, `state legibility`,
-     `bridging a jarring change`, `explanation` (onboarding or marketing only), or `delight`
-     (`rare` tier only).
-   - **Frequency tiers:** `constant` (100+ triggers a day or keyboard shortcuts: no motion),
-     `frequent` (tens a day: near-instant feedback or none), `occasional` (menus, dialogs,
-     sheets, toasts: standard motion), `rare` (first run, empty states, completion: eligible
-     for delight).
+   the frequency tier from the gate in [motion rules](references/motion-rules.md) first.
    Keyboard-shortcut or constant-tier actions, and motion with no valid purpose, get no
    animation: say so, offer the non-motion alternative, and finish. Done when purpose and tier
    are stated, or the rejection/stop reason is written.
@@ -87,24 +80,26 @@ APIs, CSS recipes and web timing defaults do not carry over to native views.
    - An animated transform must not erase a layout transform already on the element.
    - Where siblings must move (a disclosure), animate the layout deliberately (grid rows or
      an interpolated height) and measure it. Scale cannot stand in for layout.
-   - Opacity does not hide. Keep the primitive's hidden, inert, and focus lifecycle.
+   - Opacity does not hide. Keep the primitive's hidden, inert, and focus lifecycle, and apply
+     the closed-state rule to anything that stays mounted.
    - Do not drive many children per frame through an inherited custom property.
 5. **Set timing.** When several elements move on one event, first read
    [group choreography](references/choreography.md) to choose their relationship and total time.
-   Use project tokens first; when the project has none, follow [defaults](references/defaults.md)
+   Use project tokens first; when the project has none, follow [motion rules](references/motion-rules.md)
    for duration bands, curve selection, and spring behavior. Make deliberate user phases slow
    and system responses fast (hold to confirm fills slowly; release snaps back).
    For a draggable surface, use [fluid gesture physics](references/fluid-gestures.md) and the
    [drag recipe](references/recipes.md#drag-release) to keep pointer-down responsiveness, grab
    offsets, velocity handoff, momentum projection, and linked effects aligned from tracking
    through release and reversal.
-6. **Handle interruption, exit, and lifecycle.** Rapid triggers retarget from the displayed
-   value: transitions or springs, not keyframes that restart. Exit along the entry path. The
+6. **Handle interruption, exit, and lifecycle.** An element that can change target mid-motion
+   retargets from the displayed value: transitions or springs, not keyframes that restart. Exit along the entry path. The
    semantic action commits immediately and never waits for an animation. Cancel animations,
    listeners, and observers when their owner unmounts; a stale completion must not overwrite
    newer state.
 7. **Ship access with it.** Follow the project's reduced-motion contract. Absent one, remove
-   travel and scale and keep a short opacity or color change where it carries meaning. Gate
+   travel and scale and keep a short opacity or color change where it carries meaning. Make
+   sure the reduced rule wins over the start and end states, not just the resting one. Gate
    hover motion to `(hover: hover) and (pointer: fine)`. Keep focus visible throughout.
    When WCAG 2.2.2 applies, provide and exercise a pause, stop or hide control for
    nonessential motion that starts automatically, lasts over five seconds and runs
@@ -116,8 +111,8 @@ APIs, CSS recipes and web timing defaults do not carry over to native views.
    reduced motion, and by keyboard. If the target browser or native runtime cannot launch in this
    environment, report rendered behavior as `unavailable` / unverified and treat the
    implementation as incomplete until exercised.
-   If `review-animations` is available, review the diff and fix every Block finding. Otherwise
-   inspect the diff against steps 1-7, label that self-review, and record `review-animations`
+   If `ui-motion` is available, run its `review` mode on the diff and fix every Block finding.
+   Otherwise inspect the diff against steps 1-7, label that self-review, and record `ui-motion`
    as `unavailable`. Done when required gates and rendered checks pass and no verified blocker
    remains, or the blocker and the evidence needed to settle it are stated explicitly.
 

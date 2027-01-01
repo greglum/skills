@@ -11,12 +11,14 @@ below are placeholders for whatever the project calls them.
 .pressable:active { transform: scale(0.97); }
 ```
 
-Keep the scale subtle (0.95 to 0.98). Skip it on constant-tier controls.
+Keep the scale subtle (0.95 to 0.98). Cards, tiles, tabs, and choices are pressable too, not
+only buttons. Skip it on constant-tier controls.
 
 ## Anchored overlay: menu, popover, select
 
 ```css
 .menu {
+  /* in the base rule, so the layout survives the exit: gap, flex-direction, padding */
   transform-origin: var(--transform-origin); /* the primitive's trigger-side origin */
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out),
     display 180ms allow-discrete, overlay 180ms allow-discrete;
@@ -26,7 +28,8 @@ Keep the scale subtle (0.95 to 0.98). Skip it on constant-tier controls.
 ```
 
 Use the primitive's open attribute and origin variable. Dismissal, focus return, and inert
-state stay with the primitive.
+state stay with the primitive. If it keeps the closed menu mounted without hiding it, add
+`visibility: hidden` to the closed rule and `visibility 180ms` to the transition.
 
 ## Tooltip
 
@@ -50,8 +53,8 @@ Percentage travel follows the sheet's own height. Leave along the same edge it e
 
 ## Toast
 
-Transitions, not keyframes, so a burst of toasts retargets instead of restarting. Enter
-and leave from the stack's edge with translate and opacity. Swiping out follows the pointer,
+Use transitions, because a toast can be dismissed or swiped before it settles and older toasts
+retarget to make room. (A new toast is a new element; it restarts nothing.) Enter and leave from the stack's edge with translate and opacity. Swiping out follows the pointer,
 then finishes from the displayed position using the component's dismissal and inertia policy.
 
 ## Disclosure (accordion, collapsible)
@@ -99,8 +102,12 @@ active label avoids a muddy crossfade.
 .hold:active .fill { clip-path: inset(0 0 0 0); transition: clip-path 2s linear; }
 ```
 
-The slow fill is the user's deliberate phase; release snaps back fast. Commit the action
-from the timer that matches the fill, and give keyboard users an equivalent path.
+The slow fill is the user's deliberate phase; release snaps back fast. Commit the action from a
+timer started on press and cleared on release, never from `transitionend`: pressing again while
+the fill drains reverses the transition, browsers shorten a reversed transition, and the action
+fires early. Restart the fill from empty on each press so it shows the time left. Sliding off
+cancels, and on touch the browser captures the pointer, so check its position on `pointermove`
+rather than waiting for `pointerleave`. Give keyboard users an equivalent path.
 
 ## Drag release
 

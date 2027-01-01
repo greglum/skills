@@ -36,10 +36,17 @@ A dragged surface should stay anchored to the exact point the user grabbed.
 - **Capture the pointer.** Call `el.setPointerCapture(e.pointerId)` on `pointerdown` and release
   on `pointerup` or `pointercancel` so tracking holds even when the cursor or finger leaves the
   element bounds. Ignore secondary touch IDs once an active pointer owns the drag.
-- **Keep a short velocity buffer and small hysteresis.** Commit to a drag only after passing a
-  small threshold (around `8px` to `10px`), cancel pending tap state, and retain the last few
-  `(position, timestamp)` samples inside a short recent window (`~80ms` to `100ms`) so release
-  velocity stays smooth and current.
+- **Keep a short sample buffer and small hysteresis.** Commit to a drag only after passing a
+  small threshold (around `8px` to `10px`), cancel pending tap state, and keep the last few
+  `(position, timestamp)` samples.
+- **Decide from the last move, not an average.** Averaging over `~100ms` hides a quick change of
+  direction, so a flick back to cancel still reads as forward. Use the speed of the latest move
+  for the commit decision, and zero if it came more than about `50ms` before release: a resting
+  finger sends no moves. Motion's `info.velocity` is such an average.
+- **A flick must point the way out.** A flick back cancels, even past the distance threshold.
+- **A cancelled gesture is not a release.** `pointercancel` means the browser took over, usually
+  to scroll. Return to rest and skip the distance and velocity tests. Motion calls `onDragEnd`
+  for it too, so check the event type.
 
 ```js
 let activeId = null;
@@ -62,13 +69,22 @@ el.addEventListener("pointermove", (e) => {
   setTransformY(e.clientY - startOffsetY);
 });
 
-const resetPointer = (e) => {
+// px/ms of the last move; 0 when the pointer rested before lifting.
+function lastMoveVelocity(now) {
+  const [a, b] = samples.slice(-2);
+  if (!b || now - b.t > 50) return 0;
+  return (b.y - a.y) / Math.max(b.t - a.t, 1);
+}
+
+const endDrag = (e) => {
   if (e.pointerId !== activeId) return;
-  if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
   activeId = null;
+  if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+  if (e.type === "pointercancel") return settle(restY, 0); // not a release
+  release(lastMoveVelocity(e.timeStamp)); // distance and direction policy lives here
 };
-el.addEventListener("pointerup", resetPointer);
-el.addEventListener("pointercancel", resetPointer);
+el.addEventListener("pointerup", endDrag);
+el.addEventListener("pointercancel", endDrag);
 ```
 
 ## 3. Interruptibility and 2D axis separation
@@ -112,8 +128,7 @@ animate(el, { y: targetY }, { type: "spring", bounce: 0.2, duration: 0.4, veloci
 
 ## 5. Velocity handoff, momentum projection, and rubber-banding
 
-- **Hand off release velocity.** Compute velocity (`px/s`) from the recent sample window and pass
-  it as the spring's initial velocity. Libraries expecting **normalized relative velocity**
+- **Hand off release velocity.** Convert the last-move velocity to `px/s` and pass it as the spring's initial velocity. Libraries expecting **normalized relative velocity**
   (instead of raw `px/s`) divide by remaining travel:
 
 ```js

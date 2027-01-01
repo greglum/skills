@@ -1,5 +1,21 @@
 # Sources and adaptation
 
+## January 1, 2027 consolidation
+
+`ui-motion` absorbed `review-animations`, `find-animation-opportunities`, and
+`polish-animations`. The mode table, and the idea of one rule file behind every mode, follow
+`improve-animations` in [emilkowalski/skills](https://github.com/emilkowalski/skills) at
+`68bb9f8` (v2.1.0, MIT License, Copyright 2026 Emil Kowalski). `remove.md`, the interruption
+checks and symptom table in `fix.md`, and the "work as written" checks in `review.md` adapt its
+`REMOVE.md`, `INTERRUPT.md`, and `REVIEW.md`. The `[open]` note restates an idea from its open
+pull request 86.
+
+Local departures: project tokens outrank fixed values, `fix` covers loading continuity and
+performance in one mode, no plan files, and the whole-app pass edits only when the request asked
+for changes. The [Motion changelog](https://github.com/motiondivision/motion/blob/main/CHANGELOG.md)
+confirms accelerated independent transforms in 14.2.0 (October 13, 2026). Recheck when those
+upstream files or Motion's accelerated properties change.
+
 ## October 27 visibility timing correction
 
 [MDN Page Visibility API](https://github.com/mdn/content/blob/21ed9a1338b207e8a39064583c19d9f720235235/files/en-us/web/api/page_visibility_api/index.md)
@@ -61,3 +77,20 @@ observed November 4, 2026, explain missing completion events after removal or ca
 Departure: preserve necessary callback work in its semantic owner, rather than moving every exit
 callback blindly to close time. No upstream code copied. Living-page publication dates and reuse
 rights were not established. Recheck when lifecycle ownership or driver changes.
+
+## Review standards
+
+The standards adapt the review bar in Emil Kowalski's `review-animations`
+([emilkowalski/skills](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/SKILL.md),
+MIT License, Copyright 2026 Emil Kowalski; observed October 11, 2026, verified against the
+catalog notice on November 20, 2026) in original prose, with fallback bands aligned to the
+same revision. Local departures: acceleration is conditional on driver and browser; scale
+cannot replace layout; opacity cannot replace hiding semantics; the project's motion system
+outranks fixed values; lifecycle ownership is a standard of its own. Recheck when the
+project's motion standards or upstream skill revisions change.
+
+The gesture distinction was checked against [Motion's drag guide](https://motion.dev/docs/react-drag),
+observed October 23, 2026. No outside code, thresholds or article prose copied. Publication dates
+and article redistribution rights were not established. Review the product's gesture contract
+rather than imposing that example's physics. Recheck when the gesture primitive or the drag
+guide changes.

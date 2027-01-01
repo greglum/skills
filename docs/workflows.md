@@ -33,8 +33,8 @@ Find your outcome below. The map suggests a shortest path; it does not invoke sk
 | Render model-arranged UI | [bounded-generative-ui](../skills/bounded-generative-ui/SKILL.md) | UI components and fixed view | Validated layout, keyboard, fallback checks |
 | Verify native iOS UI | [ios-ui-check](../skills/ios-ui-check/SKILL.md) | [write-swift](../skills/write-swift/SKILL.md) | Native actions, accessibility, assistive evidence |
 | Establish app verification | [app-verifier](../skills/app-verifier/SKILL.md) | Design or behavior skill | Launch and feature checks rerun from saved record |
-| Choose and build UI motion | [find-animation-opportunities](../skills/find-animation-opportunities/SKILL.md), [animate](../skills/animate/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Real triggers, interruption, reduced motion, cost |
-| Fix existing UI motion | [ui-motion](../skills/ui-motion/SKILL.md) | [review-animations](../skills/review-animations/SKILL.md) | Continuous states ending cleanly in running app |
+| Build one UI animation | [animate](../skills/animate/SKILL.md) | [ui-motion](../skills/ui-motion/SKILL.md) `review` | Real triggers, interruption, reduced motion, cost |
+| Review, find, remove, or fix motion across an app | [ui-motion](../skills/ui-motion/SKILL.md) | [animate](../skills/animate/SKILL.md) for accepted new motion | Ranked ledger or verdict; continuous states ending cleanly in the running app |
 | Make thumbnails or covers | [thumbnail-production](../skills/thumbnail-production/SKILL.md) | Image tools or film skill | Checked exports, editable source, private asset record |
 | Set creative direction | [creative-direction](../skills/creative-direction/SKILL.md) | [svg-illustration](../skills/svg-illustration/SKILL.md), [web-app-design](../skills/web-app-design/SKILL.md) | Ranked concepts, tagged references, hex/type spec |
 | Grade video and LUTs | [video-color-grade](../skills/video-color-grade/SKILL.md) | [motion-film](../skills/motion-film/SKILL.md) | Baked .cube LUTs, 3x3 grid, Rec.709 wipe showreel |
@@ -111,7 +111,6 @@ or naming the skill in Antigravity) and respect harness restrictions.
 | Clean comments, ADRs, ratchets | [delete-comment](../skills/delete-comment/SKILL.md) |
 | Audit repo for dead code or overbuilt layers | [delete-first](../skills/delete-first/SKILL.md) |
 | Simplify code while preserving behavior (or comment-only cleanup) | [simplify-code](../skills/simplify-code/SKILL.md) |
-| Run full delegated animation loop | [polish-animations](../skills/polish-animations/SKILL.md) |
 | Coordinate film production end to end | [produce-film](../skills/produce-film/SKILL.md) |
 | Contribute to a repository you do not maintain | [contribute-upstream](../skills/contribute-upstream/SKILL.md) |
 | Take branch work or dirty paths to merged | [land-pr](../skills/land-pr/SKILL.md) |

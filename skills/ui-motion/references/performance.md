@@ -26,7 +26,8 @@ or implementation mode.
 
    CSS and WAAPI can use the compositor for eligible animations; they do not guarantee it.
    Check installed-version behavior before replacing library shorthands with a transform
-   string. Preserve every existing transform and percentage-based geometry.
+   string: Motion accelerates `x`, `y`, and `scaleX` itself from 14.2.0, while layout
+   animations, drag values, and `onUpdate` stay on the main thread. Preserve every existing transform and percentage-based geometry.
 
    - **`will-change` discipline:** Add `will-change` with the exact animated properties (such as
      `will-change: transform, opacity` or `will-change: scale`) only after capturing first-frame
