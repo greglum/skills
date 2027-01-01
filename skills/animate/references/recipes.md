@@ -107,6 +107,8 @@ active label avoids a muddy crossfade.
 ```js
 function holdToConfirm(button, fill, confirmAction) {
   let timer = null;
+  const listeners = new AbortController();
+  const on = (type, handler) => button.addEventListener(type, handler, { signal: listeners.signal });
 
   function cancelHold() {
     clearTimeout(timer);
@@ -114,7 +116,7 @@ function holdToConfirm(button, fill, confirmAction) {
     delete button.dataset.holding;
   }
 
-  button.addEventListener("pointerdown", (e) => {
+  on("pointerdown", (e) => {
     if (timer !== null || !e.isPrimary || e.button !== 0) return;
     button.setPointerCapture(e.pointerId);
     fill.style.transition = "none"; // drop a draining fill back to empty
@@ -126,15 +128,19 @@ function holdToConfirm(button, fill, confirmAction) {
       if (button.isConnected) confirmAction(); // never act for a button that is gone
     }, 2000);
   });
-  button.addEventListener("pointermove", (e) => {
+  on("pointermove", (e) => {
     const r = button.getBoundingClientRect();
     const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     if (timer !== null && !inside) cancelHold();
   });
   for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) {
-    button.addEventListener(type, cancelHold);
+    on(type, cancelHold);
   }
-  return cancelHold; // the owner's unmount cleanup; in React, return it from the effect
+  // The owner runs this on unmount; in React, return it from the effect.
+  return () => {
+    cancelHold();
+    listeners.abort();
+  };
 }
 ```
 
