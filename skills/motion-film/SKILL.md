@@ -2,9 +2,8 @@
 name: motion-film
 description: >-
   Build, edit, audit, or render timeline films (live action, shorts, CLI demos, explainers) with
-  word retiming and encode QA. Not for code stages (code-film), UI motion (animate, ui-motion,
-  parallax-story), 3D (interactive-3d), cutaways (system-anatomy), audio (sound-design,
-  music-production), or clips/covers (repurpose-long-video, thumbnail-production).
+  word retiming and encode QA. Not for UI motion (animate, ui-motion) or cutting long recordings
+  into clips (repurpose-long-video).
 compatibility: "Needs the project's renderer/capture surface plus Python 3.10+ and ffmpeg/ffprobe for media, motion, mix, and export checks (Node/Playwright for loops; optional vhs/ttyd for CLI tapes; optional deslop, sound-design, music-production, code-film). Else source-only audit."
 ---
 

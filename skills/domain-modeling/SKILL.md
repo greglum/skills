@@ -1,10 +1,9 @@
 ---
 name: domain-modeling
 description: >-
-  Define codebase ubiquitous language, domain types, and ADRs across bounded contexts,
-  enforcing GLOSSARY.md and illegal-state-preventing types. Not for learning an outside
-  industry from external docs (learn-domain), framing vague build asks (reframe),
-  designing HTTP/CLI contracts (api-and-interface-design), or comment cleanup (delete-comment).
+  Define codebase ubiquitous language, domain types, and ADRs across bounded contexts, enforcing
+  GLOSSARY.md and illegal-state-preventing types. Not for learning an outside industry
+  (learn-domain).
 compatibility: >-
   Needs workspace read access for code inspection and read/write access to authorized paths
   for GLOSSARY.md, GLOSSARY-MAP.md, docs/adr/, and domain type edits. Uses the project's

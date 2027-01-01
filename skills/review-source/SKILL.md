@@ -1,6 +1,9 @@
 ---
 name: review-source
-description: Audit existing source files or a feature for defects and contract bugs, read-only, even with no diff. Not for diffs or PRs (review-pr, global-code-review, guided-review), AI tells (audit-ai-code), clones (find-bug-variants), API integration (review-integration), security-audit, state-machine-audit, delete-first, or codebase-metrics.
+description: >-
+  Audit existing source files or a feature for defects and contract bugs, read-only, when there
+  is no diff. Not for diffs or PRs, copies of a known bug (find-bug-variants), or exploitable
+  vulnerabilities (security-audit).
 compatibility: Requires source access and native read-only file or Git tools. Exact-version framework documentation is needed for claims that depend on it; missing contracts remain unverified. No package, server, credentials, or model provider is required.
 ---
 

@@ -1,6 +1,8 @@
 ---
 name: retro
-description: "Run a general repo retro when no focus is named: weekly retro, lessons learned, or what to improve next. Triages retro-guardrails, retro-verification, retro-agent-context, and retro-agent-friction, runs the top two. Report-only; raw feedback: analyze-agent-history, rules: learn-taste, code fixes: encode-correction."
+description: >-
+  Run a general repo retro when no focus is named: weekly retro, lessons learned, or what to
+  improve next. Picks and runs the two focused retros that matter most. Report-only.
 compatibility: Needs git. Works best with the retro-guardrails, retro-verification, retro-agent-context and retro-agent-friction skills installed; without them it gives a git-only triage and names what to install. Subagents are optional. Installs nothing.
 ---
 

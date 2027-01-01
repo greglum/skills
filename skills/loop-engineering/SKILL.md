@@ -2,10 +2,8 @@
 name: loop-engineering
 description: >-
   Run a bounded improve-review-verify loop for code, benchmark, or prompt/tool harness
-  optimization with fixed metrics and stop rules. Not for advisor-led swarm waves
-  (improvement-waves), target-image loops (match-visual-target), architecture/stats
-  (converge-architecture, compare-experiments), or baselines/evals (codebase-metrics,
-  agent-evals).
+  optimization with fixed metrics and stop rules. Not for matching a target image
+  (match-visual-target) or building the eval itself (agent-evals).
 compatibility: Uses the repository's existing measurement and check tools. Independent reviewers are optional unless the repository requires them. Without execution access, return the loop contract and mark iterations and measured acceptance unrun. Installs no scheduler, framework or service.
 ---
 

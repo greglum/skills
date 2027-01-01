@@ -2,9 +2,8 @@
 name: web-app-design
 description: >-
   Design, build, redesign, or audit a web app UI from references or a DESIGN.md. Audits edit
-  nothing. Not for tokens or model-chosen UI (design-system-craft, bounded-generative-ui),
-  AI-look or width audits (deslop-ui, fit-surface), 3D (interactive-3d), target images
-  (match-visual-target), diagrams (diagram-design, system-anatomy), motion (animate, ui-motion).
+  nothing. Not for design tokens (design-system-craft), AI-look cleanup (deslop-ui), or width
+  and overflow checks (fit-surface).
 compatibility: Reference search, draft briefs, variant-board HTML, verify_visual_evidence.py, and check_pixel_contrast.py use Python 3.10+ with no network dependency; scripts/check-variant-browser.mjs requires Node.js 18+ plus existing Playwright and axe-core. App verification uses the destination browser rig; without it, report visual acceptance unverified. Optional companions fit-surface, deslop-ui, and ui-motion can be skipped when absent.
 ---
 

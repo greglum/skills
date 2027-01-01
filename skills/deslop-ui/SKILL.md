@@ -1,10 +1,9 @@
 ---
 name: deslop-ui
 description: >-
-  Audit or fix AI-looking web UI (de-AI, modernize, sharpen): visual, structural, and copy
-  tells inside the design system. Audits edit nothing. Not for prose/i18n alone (deslop),
-  new direction (web-app-design), width fit (fit-surface), motion (ui-motion),
-  model-chosen UI (bounded-generative-ui), or launch harnesses (app-verifier).
+  Audit or fix AI-looking web UI (de-AI, modernize, sharpen): visual, structural, and copy tells
+  inside the design system. Audits edit nothing. Not for prose alone (deslop) or a new design
+  direction (web-app-design).
 license: MIT
 compatibility: Source review needs file access. Bundled scanner needs Bash, grep, find, sed, and Perl. Browser tooling and optional companions (fit-surface, deslop, and web-app-design's verify_visual_evidence.py with Python 3.10+) are optional; when absent, fall back to manual source, capture, and hash checks or mark unrun.
 metadata:
