@@ -37,7 +37,8 @@ Bundled CLI helper commands (`contact_sheet.py`, `compare_frames.py`, `pair_even
      scene transitions whose combined opacity dips below 1, paint an opaque stage ground on
      the master root so the default white page cannot flash through dark seams. Check each
      aspect variant at its own size (`references/direction.md`, Choreograph the handoff).
-   - For demonstrated clicks, inspect target visibility through approach, press, and result;
+   - For demonstrated clicks, inspect target visibility through approach, press, and result,
+     and verify that the pointer hotspot stays on target throughout press compression;
      for typing, inspect focus, character progression, blur, and populated field.
 5. Measure motion and watch normal playback end to end for a new film (or the changed sequence
    and neighbors for an update). Run `check_motion.py` (or `ffmpeg -vf freezedetect`) on the
@@ -50,6 +51,12 @@ Bundled CLI helper commands (`contact_sheet.py`, `compare_frames.py`, `pair_even
    motion. Check muted playback and, for narrated films, audio-only comprehension. Profile
    costly filters/3D layers under playback conditions, and run real-time checks
    (`references/live-browser.md`) for live browser films.
+6. Check the encoded result against the timeline's declared intervals (`references/timing.md`,
+   Interval modes): opening hook, reading windows, moving-cut velocity, and intentional holds.
+   At a moving cut, track the visible subject through the boundary itself and compare its
+   projected position, signed velocity, and scale with the intended path.
+   Align each effect's measured peak, not its file start, with the measured transient. Confirm
+   that dated claims and captured surfaces still match their sources.
 
 ### Fixed-stop handoff sampling (encoded output)
 

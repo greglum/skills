@@ -3,6 +3,35 @@
 Original synthesis and local helpers. Pinned sources below establish upstream ideas, licenses,
 and recheck triggers; they do not establish local render quality or behavioral skill lift.
 
+## December 31, 2026 creator-tutorial review
+
+Read from auto-generated captions, not frame measurements; timestamps rechecked against those
+captions January 1, 2027. No reuse license established for the videos; no prose, prompts, or media
+copied. Recheck if a video or a timing default changes.
+
+- Nick Saraev, [AI video editing course](https://www.youtube.com/watch?v=5C_l4yBFeq8): picks four graphics that cover the range
+  (19:30), fits labels by rendered width and compares by wipe (19:58 to 20:15), and applies taste
+  after copying a style (14:17). Not adopted: opening on an unrelated viral clip (43:18).
+- Sanji Chien, [three commercials](https://www.youtube.com/watch?v=YnTFCbDFQ5Y): takes one idea from each reference (09:33),
+  exports UI as SVG for close-ups (12:05), and treats UI parts as depth objects (22:05).
+- Sanji Chien, [launch video from code](https://www.youtube.com/watch?v=D5qpBbEWTxo) and [24-hour version](https://www.youtube.com/watch?v=-wuREoa4inE): the
+  storyboard comes first and states holds and camera moves (11:02; 12:53).
+- Sanji Chien, [design-system method](https://www.youtube.com/watch?v=9XvKyoz6Nmo): one shared system keeps scenes consistent
+  (04:20).
+- Not adopted from those videos: overshoot on text and camera (`YnTFCbDFQ5Y`, 10:23 to 10:40),
+  constant camera drift, which would move held text (`-wuREoa4inE`, 14:20), and never coming to
+  rest (`D5qpBbEWTxo`, 09:10).
+- Kaye, [exDMmwHpd7Q](https://www.youtube.com/watch?v=exDMmwHpd7Q): sketches the motion before prompting (08:02 to 08:14).
+- AI LABS, [0ewTWJtsKiE](https://www.youtube.com/watch?v=0ewTWJtsKiE): covers the logo to test product specificity (11:04 to
+  11:15).
+- Riley Brown, [r-36rTcO_h4](https://www.youtube.com/watch?v=r-36rTcO_h4): storyboards over actual source frames (36:13 to
+  36:32).
+- HeyGen HyperFrames (Apache-2.0; ideas only, no code copied):
+  [seam-gate.mjs](https://github.com/heygen-com/hyperframes/blob/39d059e7f760e7961edc8ec75cfaae4243a4a1e8/.agents/skills/motion-doctrine/scripts/seam-gate.mjs)
+  at `39d059e` checks projected subjects across cuts, and
+  [oversized-cursor](https://github.com/heygen-com/hyperframes/blob/afdc85d3a71e3b830ed5c36e92a751ca7d552920/.agents/skills/oversized-cursor/SKILL.md)
+  at `afdc85d` anchors pointer presses at the tip.
+
 ## November 11, 2026 rubric review
 
 The frozen-rubric section in `references/production.md` is original guidance from scored

@@ -61,11 +61,16 @@ only processes this run started by PID.
 
 ## Prove the difficult shot first
 
-Build a style frame and short moving section (2 to 4 s, or enough to expose the risk) for the
-hardest mechanism at delivery size and fps. Inspect picture and sound before scaling across
-the film. Keep lower-res drafts at final timing and fps; when changing fps, preserve intended
-seconds, recalculate frame indices, and recheck durations. Estimate final time/disk use from
-a representative section, naming hardware, settings, and uncertainty.
+Identify the hardest recurring object or transition. Build a style frame and short moving
+section (2 to 4 s, or enough to expose the risk) for it at delivery size and fps. Inspect
+picture and sound before scaling across the film. Keep lower-res drafts at final timing and
+fps; when changing fps, preserve intended seconds, recalculate frame indices, and recheck
+durations. Estimate final time/disk use from a representative section, naming hardware,
+settings, and uncertainty.
+
+Once the assets it needs exist, and before parallel scene production, render one complete
+representative passage, usually the first chapter, with final timing, and with sound when the film
+has any. If it fails, fix the path, framing, or timing there first. After any edit, run a continuity pass for contradictions in object identity, state, and numbers.
 
 Done when the difficult mechanism works in motion within delivery constraints.
 

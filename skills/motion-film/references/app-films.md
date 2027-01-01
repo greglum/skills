@@ -28,6 +28,11 @@ owner. Reuse the current brief and storyboard rather than making parallel record
   scene, previous claim, current behavior, evidence, and the required change. Respect pending
   product changes that the final film depends on; regenerate against the completed source.
   Preserve opening, replay, and per-film version policy when working on an existing series.
+- Bind each demonstrated surface to a source revision and a representative state. For web UI,
+  prefer live DOM or SVG over screenshots in close-ups and where layers separate in depth. For a
+  native app, or to prove behavior, use a real capture at enough resolution for the crop.
+- Keep product UI distinct from editorial data graphics: a chart the app does not ship must not
+  look like an app screen. Date volatile results on screen and recheck them before export.
 
 ## Environment data and editing previews
 
