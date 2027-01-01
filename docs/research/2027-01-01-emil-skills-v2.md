@@ -98,9 +98,9 @@ nothing. Routing was not rerun, because no description changed. Real touch input
 Proposals only. Usage counts cannot settle them: they see Claude `Skill` calls, not skills Codex
 reads from disk, and some names collide.
 
-1. The five `retro` skills: decided, keep all five. Each has its own evidence source, and making
-   them explicit-only would stop Claude from starting them through `retro`. Their descriptions
-   were trimmed instead (next section).
+1. The five `retro` skills: decided, keep all five. Each has a distinct focus (three share one
+   history collector), and making them explicit-only would stop Claude from starting
+   them through `retro`. Their descriptions were trimmed instead (next section).
 2. `review-pr`, `review-pending-changes`, and `review-recent-commits`: one verdict on three diff
    sources. All are explicit-only, so a merge saves files, not session context.
 3. `deslop-ui` and `declutter-ui`: both audit or fix an existing screen.
@@ -114,7 +114,8 @@ start. We shortened fifteen descriptions, from 5,041 to 2,943 characters, and ke
 that separate close neighbors. No skill body changed.
 
 Routing was compared on 40 requests written before the run, twice each, on Claude Sonnet, with the
-whole catalog installed in both arms.
+whole catalog installed in both arms. Each run recorded the first skill the model asked for, and
+stopped there or at the eighth assistant message. The table counts expected first choices.
 
 | Requests | Old descriptions | Trimmed |
 | --- | --- | --- |
@@ -122,9 +123,12 @@ whole catalog installed in both arms.
 | Request near a boundary between skills (25) | 34 of 50 | 36 of 50 |
 | Request that needs no skill (2) | 4 of 4 | 4 of 4 |
 
-Every miss in both arms loaded no skill. Neither arm loaded a wrong one. The differences are small
-enough to be noise, so this supports "no loss seen", not "routes better". We wrote the requests and
-the expected answers. Codex and Antigravity routing were not tested.
+Every miss in both arms was a run with no skill request in that window; no first request named a
+wrong skill. Totals did not fall, but three boundary requests (`compare-experiments`,
+`map-data-source`, and `find-docs`) each went from two correct to one, while seven others rose.
+With two runs per request, neither direction is reliable. The probe did not check that a skill
+finished loading, or what a longer run would have done. We wrote the requests and the expected
+answers. Codex and Antigravity routing were not tested.
 
 ## Recheck triggers
 
