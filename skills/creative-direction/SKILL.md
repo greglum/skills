@@ -1,17 +1,20 @@
 ---
 name: creative-direction
 description: >-
-  Run structured creative direction with seeded wildcard cards, mutually exclusive concept
-  directions, role-tagged moodboards, and a brand identity spec. Not for UI/tokens
-  (design-system-craft, web-app-design), target-image iteration (match-visual-target), film
-  builds (motion-film), or SVG coding (svg-illustration).
-compatibility: "Requires Python 3.10+ for scripts/wildcard.py (standard library only, no network or external dependencies)."
+  Run structured creative direction (seeded wildcard cards, concept directions, role-tagged
+  moodboards, brand identity spec), or redesign a standalone chart, social image, or slide. Not
+  for UI/tokens (design-system-craft, web-app-design), target-image iteration
+  (match-visual-target), film builds (motion-film), or SVG coding (svg-illustration).
+compatibility: "The full workflow needs Python 3.10+ for scripts/wildcard.py (standard library only, no network). Standalone graphics do not."
 ---
 
 # Creative Direction
 
-Work through four phases in order: prime, widen, choose, then lock the board and spec. Do not
-brainstorm from the prompt's noun phrases before Phase 1 and `wildcard.py`.
+For a chart, social image, or slide redesign, go straight to
+[standalone graphics](#standalone-graphics-and-social-images).
+
+Otherwise work through four phases in order: prime, widen, choose, then lock the board and spec.
+Do not brainstorm from the prompt's noun phrases before Phase 1 and `wildcard.py`.
 
 Run the wildcard sampler from this skill directory or by full path:
 
@@ -55,9 +58,45 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 - **Enforce one lighting world** per board (never mix soft overcast sky with hard on-camera strobe in one direction).
 - When establishing a visual identity, complete [the brand identity spec](references/brand-spec.md) before drafting SVG logos (`svg-illustration`), web surfaces (`web-app-design`), 3D lookdev (`blender-scene`), graded film plates (`video-color-grade`), or composited type (`text-overlay`). Use the motion and diagram sections when the identity needs them.
 
+## Standalone graphics and social images
+
+Use this section alone for a chart, social image, or slide redesign. The wildcard sampler, mood
+board, and brand identity spec are not required, and neither is their part of Completion. When the
+request is only about color, change only color and run only the color and export checks below.
+For a video thumbnail or cover, use `thumbnail-production` instead.
+
+Before choosing colors, write the one comparison or claim the reader should remember. When the
+composition is open, try two small ones with the same content and pick the one that answers the
+question at feed width. For example, a ranked list lets readers find one project, while a calendar
+shows when activity changed. A recolor alone leaves a weak comparison intact.
+
+- Start with the project's actual font files and palette. When typography is open, render the
+  same title, numerals, punctuation and local names in two treatments. Inspect the painted face,
+  including diacritics. Check display spacing apart from small labels. Use tabular
+  digits for aligned quantities. Never squeeze a typeface to make a line fit.
+- Make one aspect of the subject do the visual work. A time series can show the
+  pauses between events. A scale can explain a rounding error. If the same picture
+  works unchanged for an unrelated topic, rethink it. When layout is open, remove
+  repeating mastheads, rules and decorative panels before reducing type. Give the next image a new job.
+- Give color a job and check that the relationship survives grayscale. When labels are open,
+  label values beside the marks. Start magnitude bars at zero. Mark incomplete periods in place.
+- Use the subject's own evidence as a focal point. In a screenshot, retain the relevant
+  words at readable size and omit identifying details that do not support the claim.
+- Render the actual exports together and individually at the intended viewing width
+  (try 360 px for a phone feed). Check the smallest label, overlaps, crops and font
+  loading. Keep an audit note of inferred design choices and rejected options. Fix the
+  weakest image and render again.
+- When the graphic shows data, give every nonzero value a visible mark. Check end labels, and
+  time zones and partial days where they apply. When it shows totals, recompute one
+  independently and reconcile them against the source.
+- Keep a requested style or established brand. Save a new palette as a preference
+  only after the user approves it.
+
 ## Completion
 
-Deliver the Phase 1 hit line, the `wildcard.py` command with its `--seed` and exit code, the chosen direction (with eliminated candidates and why they were cut), the 3-6 role-tagged board items in one lighting world, and the completed brand identity spec path (or provisional selection when unattended). Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` checks explicitly; if Python 3.10+ is absent, mark `wildcard.py` `UNAVAILABLE` and note manual domain sampling.
+For standalone graphics, deliver the exports, the claim or comparison each one shows, the
+audit note, and the reconciled totals when the graphic shows any. A color-only request needs no
+reconciled totals: confirm the numbers, labels and layout did not change. For full creative direction, deliver the Phase 1 hit line, the `wildcard.py` command with its `--seed` and exit code, the chosen direction (with eliminated candidates and why they were cut), the 3-6 role-tagged board items in one lighting world, and the completed brand identity spec path (or provisional selection when unattended). Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` checks explicitly; if Python 3.10+ is absent, mark `wildcard.py` `UNAVAILABLE` and note manual domain sampling.
 
 ## Provenance
 
