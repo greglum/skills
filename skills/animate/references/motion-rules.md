@@ -68,8 +68,8 @@ inventing control points.
   drawers.
 - Reserve `bounce` of `0.1` to `0.3` for drag releases, flicks, and playful rare moments.
 - Springs can keep velocity through an interruption, which is why gestures use them. In Motion,
-  use `visualDuration` or physics values for that: a spring given `duration` starts from rest and
-  ignores `velocity` (checked in 14.12.0). Color-only and opacity-only changes use a curve.
+  use `visualDuration` or physics values for that: a spring resolved from `duration` starts from rest
+  and ignores `velocity` (checked in 14.12.0). Color-only and opacity-only changes use a curve.
 
 ## Groups and gestures
 

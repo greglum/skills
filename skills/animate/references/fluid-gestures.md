@@ -53,8 +53,8 @@ let activeId = null;
 let dragging = false;
 let startY = 0;
 let grabOffset = 0;
-let prev = null;
-let last = null;
+let last = null; // position and time of the last real move
+let velocity = 0; // px/ms of that move
 
 el.addEventListener("pointerdown", (e) => {
   if (activeId !== null || !e.isPrimary || e.button !== 0) return;
@@ -65,17 +65,19 @@ el.addEventListener("pointerdown", (e) => {
   stopSettle(y); // cancel the running animation and hold what is on screen
   startY = e.clientY;
   grabOffset = e.clientY - y;
-  prev = null;
+  velocity = 0;
   last = { y: e.clientY, t: e.timeStamp };
 });
 
 el.addEventListener("pointermove", (e) => {
   if (e.pointerId !== activeId) return;
-  if (e.timeStamp > last.t) {
-    prev = last;
+  const dy = e.clientY - last.y;
+  const dt = e.timeStamp - last.t;
+  if (dy !== 0) {
+    // Moves sharing a timestamp have no measurable speed, but a reversal still has to count.
+    // The 8ms floor keeps bunched events from reading as a flick.
+    if (dt > 0 || dy * velocity < 0) velocity = dy / Math.max(dt, 8);
     last = { y: e.clientY, t: e.timeStamp };
-  } else {
-    last.y = e.clientY; // same timestamp: update the sample, never divide by zero
   }
   if (!dragging) {
     if (Math.abs(e.clientY - startY) < SLOP) return;
@@ -85,18 +87,13 @@ el.addEventListener("pointermove", (e) => {
   setTransformY(e.clientY - grabOffset);
 });
 
-// px/ms of the last move; 0 when the pointer rested before lifting.
-function lastMoveVelocity(now) {
-  if (!prev || now - last.t > 50) return 0;
-  return (last.y - prev.y) / Math.max(last.t - prev.t, 8); // bunched events are not a flick
-}
-
 const endDrag = (e) => {
   if (e.pointerId !== activeId) return;
   activeId = null;
   // A tap, a browser takeover, or lost capture goes back to rest.
   if (!dragging || e.type !== "pointerup") return settle(restY, 0);
-  release(lastMoveVelocity(e.timeStamp)); // distance and direction policy lives here
+  const rested = e.timeStamp - last.t > 50;
+  release(rested ? 0 : velocity); // distance and direction policy lives here
 };
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
   el.addEventListener(type, endDrag);
@@ -146,7 +143,7 @@ animate(el, { y: targetY }, { type: "spring", bounce: 0.2, visualDuration: 0.4, 
 ```
 
 Use `visualDuration`, or `stiffness`, `damping`, and `mass`, wherever velocity has to carry. In
-Motion 14.12.0 a spring given `duration` always starts from rest and ignores `velocity`.
+Motion 14.12.0 a spring resolved from `duration` starts from rest and ignores `velocity`.
 
 ## 5. Velocity handoff, momentum projection, and rubber-banding
 

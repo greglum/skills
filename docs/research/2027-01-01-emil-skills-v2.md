@@ -37,8 +37,8 @@ shows it.
 - Our motion skills had the shape v2 removed: five skills, three copies of the duration bands,
   and three copies of the purpose and frequency gate.
 - Before the merge, 42% of automatic description text (11,107 of 26,587 characters, 84 skills) was
-  exclusions. After it, 43% is (11,032 of 25,936, 82 skills). This counts from the first "Not for"
-  to the end of each description, so the merge did not fix the problem. One Claude Code session on
+  exclusions. After it, 43% is (11,032 of 25,936, 82 skills). This counts from the first "not for",
+  in any case, to the end of each description, so the merge did not fix the problem. One Claude Code session on
   January 1, 2027 listed dozens of these skills by name only, with no description.
 - We still taught one rule upstream retracted: that a burst of toasts restarts keyframes. A new
   toast is a new element. Only an element that changes target mid-motion restarts.
@@ -85,11 +85,13 @@ run made a cancelled swipe return to rest.
 reviews: both arms found every defect, so the fixture was too easy to separate them. We graded
 our own runs, knew which arm was which, and had no run without a skill. Nothing was rendered.
 
-**After the trial.** An independent review of the merge found what the trial could not: an
+**After the trial.** Two rounds of independent review found what the trial could not: an
 assessment request could reach the editing modes, the drag and hold examples could commit by
-accident, and a Motion spring given `duration` ignores release velocity. Those are fixed. The two
-examples were then run against simulated pointer events for taps, cancels, lost capture, rests,
-reversals, and re-grabs. Routing and review were not rerun on the fixed text.
+accident, and a Motion spring resolved from `duration` ignores release velocity. We then ran both
+examples against simulated pointer events: taps, cancels, lost capture, rests, reversals,
+re-grabs, and unmounting. On the fixed text, two assessment requests left the code unedited, one
+whole-app request fixed the planted defects and reported its unrun checks, and one review edited
+nothing. Routing was not rerun, because no description changed. Real touch input is untested.
 
 ## Next candidates
 

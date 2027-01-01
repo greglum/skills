@@ -105,30 +105,36 @@ active label avoids a muddy crossfade.
 ```
 
 ```js
-let timer = null;
+function holdToConfirm(button, fill, confirmAction) {
+  let timer = null;
 
-function cancelHold() {
-  clearTimeout(timer);
-  timer = null;
-  delete button.dataset.holding;
-}
+  function cancelHold() {
+    clearTimeout(timer);
+    timer = null;
+    delete button.dataset.holding;
+  }
 
-button.addEventListener("pointerdown", (e) => {
-  if (timer !== null || !e.isPrimary || e.button !== 0) return;
-  button.setPointerCapture(e.pointerId);
-  fill.style.transition = "none"; // drop a draining fill back to empty
-  getComputedStyle(fill).clipPath; // flush, so the next line starts from empty
-  fill.style.transition = "";
-  button.dataset.holding = "";
-  timer = setTimeout(() => { cancelHold(); confirmAction(); }, 2000);
-});
-button.addEventListener("pointermove", (e) => {
-  const r = button.getBoundingClientRect();
-  const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-  if (timer !== null && !inside) cancelHold();
-});
-for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) {
-  button.addEventListener(type, cancelHold);
+  button.addEventListener("pointerdown", (e) => {
+    if (timer !== null || !e.isPrimary || e.button !== 0) return;
+    button.setPointerCapture(e.pointerId);
+    fill.style.transition = "none"; // drop a draining fill back to empty
+    getComputedStyle(fill).clipPath; // flush, so the next line starts from empty
+    fill.style.transition = "";
+    button.dataset.holding = "";
+    timer = setTimeout(() => {
+      cancelHold();
+      if (button.isConnected) confirmAction(); // never act for a button that is gone
+    }, 2000);
+  });
+  button.addEventListener("pointermove", (e) => {
+    const r = button.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (timer !== null && !inside) cancelHold();
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) {
+    button.addEventListener(type, cancelHold);
+  }
+  return cancelHold; // the owner's unmount cleanup; in React, return it from the effect
 }
 ```
 
