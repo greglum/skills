@@ -17,7 +17,8 @@ interpolation remain valid when their intermediate states truthfully convey the 
 
 For an open creative brief, compare a few materially different concepts before coding. A
 narrow update can use its established concept. Choose by product specificity and comprehension,
-not by the number of effects. Carry a subject, shape, direction, or meaningful color across
+not by the number of effects. Cover the branding and check that the action still identifies
+the product. Carry a subject, shape, direction, or meaningful color across
 shots when it helps orientation; give a cut a reason when continuity would obscure the story.
 
 Done when the chosen concept can be stated plainly and each scene visibly advances it.
@@ -41,7 +42,8 @@ into the library.
 
 1. Sample the clip at 2 frames a second for an overview sheet. Then extract every frame
    around the key event, from a few frames before it starts until it settles. The overview
-   finds the event; the consecutive frames show how it moves.
+   finds the event; the consecutive frames show how it moves. For a film-wide style, also pick
+   3 to 4 frames that span the actual range of compositions, not four versions of one layout.
 2. Write a reference spec beside the storyboard. For the key event, record timestamps and
    frame numbers, subject bounds, direction of travel, duration, scale and opacity change,
    any overshoot, entry order of the parts, readable hold, the handoff, and any sound cue.
@@ -113,9 +115,10 @@ visible glyph bounds at native size, including numerals and weight, rather than 
 size or layout box alone. Record a substitute font as an approximation.
 
 Compare fixed source/draft times with the paired-frame helper (`references/review-helpers.md`),
-then review motion and sound separately. Finish with the editable rebuild, the comparison
-scope, and an explicit list of remaining approximations. This procedure does not supply an
-automatic reconstruction engine or an all-frame video comparator.
+then review motion and sound separately. Fit labels by measured rendered width. Compare matched
+frames with a wipe or overlay before deliberately diverging. Finish with the editable rebuild,
+the comparison scope, and an explicit list of remaining approximations. This procedure does not
+supply an automatic reconstruction engine or an all-frame video comparator.
 
 ## Product-film transitions and cursor evidence
 
@@ -138,8 +141,9 @@ visibility in `references/render-review.md`.
 ## Choreograph the handoff
 
 Use the existing scene contract to name the subject, camera, text, and outgoing layer at each
-handoff. Set eases, exits, stagger, and moving cuts from `references/timing.md` unless
-the owner's motion tokens or a measured reference set them. A shared object needs identity,
+handoff. For a complicated handoff, sketch the subject's path, depth order, and destination
+over the actual start and end frames before coding. Set eases, exits, stagger, and moving cuts
+from `references/timing.md` unless the owner's motion tokens or a measured reference set them. A shared object needs identity,
 mapped bounds, transform origin, and compatible silhouette.
 Match the camera's coordinate space and motion direction on both sides. Where
 shapes cannot morph legibly, use a deliberate cut, mask, or occlusion instead of forcing

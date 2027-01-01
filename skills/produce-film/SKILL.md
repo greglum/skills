@@ -101,6 +101,9 @@ Pass and check stage artifacts using [the handoff contract](references/handoff.m
      in the state file before Phase 3.
 
 3. **Build, verify motion, grade/overlay, and blind-critique the film (skipped for `repurpose`, `plan-only`).**
+   - **Style freeze:** before parallel scene production, freeze approved style frames, shared
+     tokens, and camera conventions. Pass one representative proof with final timing, and sound
+     when in scope (`motion-film`, `references/production.md`).
    - When deterministic 33x33 `.cube` LUT grading (`video-color-grade`) or HTML/CSS
      lower-third/badge PNGs (`text-overlay`) are requested, prepare or validate those optional
      artifacts and pass them alongside cleared assets.

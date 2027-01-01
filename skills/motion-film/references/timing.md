@@ -5,6 +5,16 @@ numbers are defaults taken from public motion skills, not measurements made here
 motion tokens, a measured reference, and the actual voice take outrank them. Record any value
 you change and why in the storyboard or manifest.
 
+## Interval modes
+
+In the storyboard, give each passage its mode and time range. Render review checks the encoded
+film against them.
+
+- **Travel:** purposeful displacement, with velocity carried through moving cuts and no stalls.
+- **Action:** the target holds steady while the cursor or product state changes.
+- **Read:** text at full opacity; it and its relevant UI are stationary, with no synthetic float.
+- **Lock:** every rendered frame in the interval is identical.
+
 ## Holds and reading windows
 
 - A reading window runs from the frame the last word reaches full opacity to the frame the

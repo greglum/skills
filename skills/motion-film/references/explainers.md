@@ -60,7 +60,9 @@ single focal action, narration anchoring, and reading holds; add only these expl
 - Run a **two-second text-hidden comprehension check** on key beats: hide all text for 2 s and
   confirm lighting, scale, and physical motion still show the tension before keeping the shot.
 - Transform persistent objects into their next role across scenes (for example, dot to node or
-  label to axis) rather than replacing them, and track each transform in the storyboard.
+  label to axis) rather than replacing them, and track each transform in the storyboard. Carry
+  one recognizable object across a change of representation, and show the relationship before
+  adding labels or decoration.
 - Reframe between ideas, not during reading. Settle without bounce unless the owner's motion
   language says otherwise.
 - Prefer real UI, real data, and plain diagrams to decoration. Drop visual effects that do not
