@@ -63,6 +63,7 @@ Randomize the **operator** (strategy, constraint, light, palette, material, tech
 Use this section alone for a chart, social image, or slide redesign. The wildcard sampler, mood
 board, and brand identity spec are not required, and neither is their part of Completion. When the
 request is only about color, change only color and run only the color and export checks below.
+For a video thumbnail or cover, use `thumbnail-production` instead.
 
 Before choosing colors, write the one comparison or claim the reader should remember. When the
 composition is open, try two small ones with the same content and pick the one that answers the
@@ -94,7 +95,8 @@ shows when activity changed. A recolor alone leaves a weak comparison intact.
 ## Completion
 
 For standalone graphics, deliver the exports, the claim or comparison each one shows, the
-audit note, and the reconciled totals when the graphic shows any. For full creative direction, deliver the Phase 1 hit line, the `wildcard.py` command with its `--seed` and exit code, the chosen direction (with eliminated candidates and why they were cut), the 3-6 role-tagged board items in one lighting world, and the completed brand identity spec path (or provisional selection when unattended). Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` checks explicitly; if Python 3.10+ is absent, mark `wildcard.py` `UNAVAILABLE` and note manual domain sampling.
+audit note, and the reconciled totals when the graphic shows any. A color-only request needs no
+reconciled totals: confirm the numbers, labels and layout did not change. For full creative direction, deliver the Phase 1 hit line, the `wildcard.py` command with its `--seed` and exit code, the chosen direction (with eliminated candidates and why they were cut), the 3-6 role-tagged board items in one lighting world, and the completed brand identity spec path (or provisional selection when unattended). Separate `PASS`, `FAIL`, `UNAVAILABLE`, and `NOT RUN` checks explicitly; if Python 3.10+ is absent, mark `wildcard.py` `UNAVAILABLE` and note manual domain sampling.
 
 ## Provenance
 
