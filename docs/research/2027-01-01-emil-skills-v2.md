@@ -36,9 +36,10 @@ shows it.
 
 - Our motion skills had the shape v2 removed: five skills, three copies of the duration bands,
   and three copies of the purpose and frequency gate.
-- 41% of all automatic description text in this catalog (11,032 of 26,627 characters) is
-  "Not for" exclusions. One Claude Code session on January 1, 2027 listed dozens of these skills
-  by name only, with no description.
+- Before the merge, 42% of automatic description text (11,107 of 26,587 characters, 84 skills) was
+  exclusions. After it, 43% is (11,032 of 25,936, 82 skills). This counts from the first "Not for"
+  to the end of each description, so the merge did not fix the problem. One Claude Code session on
+  January 1, 2027 listed dozens of these skills by name only, with no description.
 - We still taught one rule upstream retracted: that a burst of toasts restarts keyframes. A new
   toast is a new element. Only an element that changes target mid-motion restarts.
 
@@ -76,7 +77,6 @@ with planted defects, named explicitly and run on Claude Sonnet without a browse
 | Trap: one-shot toast keyframes that are correct | Not flagged in 3 runs | Not flagged in 3 runs |
 | Left the code unedited | 3 of 3 | 3 of 3 |
 | Gave replacement code for the closed menu and its reduced-motion rule together | 1 of 3 | 3 of 3 |
-| Noticed that the swipe ignores a fast flick | 0 of 3 | 0 of 3 |
 
 One `remove` run only subtracted, and listed the closed-menu defect for a later `fix`. One `fix`
 run made a cancelled swipe return to rest.
@@ -84,6 +84,12 @@ run made a cancelled swipe return to rest.
 **What this supports.** The merge lost nothing that these checks can see. It does not show better
 reviews: both arms found every defect, so the fixture was too easy to separate them. We graded
 our own runs, knew which arm was which, and had no run without a skill. Nothing was rendered.
+
+**After the trial.** An independent review of the merge found what the trial could not: an
+assessment request could reach the editing modes, the drag and hold examples could commit by
+accident, and a Motion spring given `duration` ignores release velocity. Those are fixed. The two
+examples were then run against simulated pointer events for taps, cancels, lost capture, rests,
+reversals, and re-grabs. Routing and review were not rerun on the fixed text.
 
 ## Next candidates
 

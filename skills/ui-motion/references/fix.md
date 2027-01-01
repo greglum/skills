@@ -44,9 +44,9 @@ People close a menu while it is still opening; agents click once and wait. Inter
 | Restarts from zero on each click | A changing `key`, or initial values applied again | Keep the element mounted and change its state |
 | Clicks ignored until it ends | An `isAnimating` guard or disabled trigger | Commit state on input; delete the guard |
 | New content waits for the old to leave | A sequential exit mode | Overlap them, unless the order explains something |
-| Page blocked after closing | The fading overlay still takes clicks | `pointer-events: none` as the close starts |
+| Page blocked after closing | The fading overlay still takes clicks | Make it `inert` and return focus as the close starts |
 | Vanishes or sticks after quick toggles | A stale timer or completion event | Cancel it on every change; check current state before unmounting |
-| Drawer stops dead on release or re-grab | A fixed duration starting at zero speed | A spring from the displayed position and velocity |
+| Drawer stops dead on release or re-grab | A curve, or a Motion spring given `duration`, starting at zero speed | A spring from the displayed position and velocity (motion rules, Springs) |
 | Menu content collapses on the way out | Layout styles on `[open]` or `:popover-open` | Move them to the base rule |
 | Theme change smears colors | Every color transition fires at once | Suppress transitions, flush styles, restore on the next frame |
 

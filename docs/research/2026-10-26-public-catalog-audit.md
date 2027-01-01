@@ -65,7 +65,7 @@ It does not mean discarding the useful procedure or deleting installed copies im
 | [review-recent-commits](../../skills/review-recent-commits/SKILL.md) | Same core review with commit-series attribution. Its special cases belong in a history input mode. | Root/merge commits, per-commit and net effects, resolved later fixes, current-state reconciliation, and history quality. |
 | [global-code-review](../../skills/global-code-review/SKILL.md) | Repeats diff resolution and compliance already in review-pr, then excludes correctness and spec review. Users must combine reviews for a complete assessment. | User/repo standards resolution, explicit overrides, simplicity pass, and distinct violations versus judgment calls. Offer a standards-only scope. |
 | `prune-comments` (retired) | Comment cleanup is a bounded code simplification task. Most of the procedure duplicates scope, owner tracing, and preservation work. | A comment-only mode of simplify-code, including directives, licenses, tool consumers, unresolved rationale, and token/AST preservation. |
-| [polish-animations](../../skills/polish-animations/SKILL.md) | A separate orchestrator fixes a specific find/build/review sequence and worker policy around skills that can compose directly. It adds three required sibling installs. | Bounded rounds, resumable row state, non-overlapping ownership, shared tokens, independent review when available, and integrated rendering. Keep as an optional motion workflow recipe. |
+| [polish-animations](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/polish-animations/SKILL.md) | A separate orchestrator fixes a specific find/build/review sequence and worker policy around skills that can compose directly. It adds three required sibling installs. | Bounded rounds, resumable row state, non-overlapping ownership, shared tokens, independent review when available, and integrated rendering. Keep as an optional motion workflow recipe. |
 
 The review replacement should extend `review-pr` before considering a new public name.
 Use an explicit scope selector: working changes, selected history, committed range/PR, or
@@ -100,7 +100,7 @@ correction whether the Java entry point is retained or merged.
 | Entry point | Proposed owner | Condition before retirement |
 | --- | --- | --- |
 | [animate](../../skills/animate/SKILL.md) | ui-motion | Generalize ui-motion to create and repair interaction motion. Preserve animate's native-tool ladder, recipes, timing defaults, interruption, exit, and checks. |
-| [find-animation-opportunities](../../skills/find-animation-opportunities/SKILL.md) | ui-motion | Add an audit/planning path that returns opportunities and justified rejections without editing. Keep this separate from implementation authority. |
+| [find-animation-opportunities](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/find-animation-opportunities/SKILL.md) | ui-motion | Add an audit/planning path that returns opportunities and justified rejections without editing. Keep this separate from implementation authority. |
 | [distribution-draft](../../skills/distribution-draft/SKILL.md) | content-marketing | Support a small source-to-draft request without requiring a whole campaign. Preserve factual trace, private details, repeat-use detection, counting, and requested human decisions. |
 
 For motion, two public owners are sufficient in principle: `ui-motion` builds, repairs, or

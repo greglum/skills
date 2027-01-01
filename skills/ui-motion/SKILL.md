@@ -50,16 +50,24 @@ one question.
 
 ## Whole-app pass
 
-When the user asks to improve motion across an app, work in this order so nothing is repaired
-and then deleted: `remove`, `fix`, `find`, build the accepted `find` rows with `animate`, then
-one `review` of the whole diff. Show the ranked ledger before editing. If the request was only
-for an assessment, stop there.
+Use this only when the user asks to improve motion across an app. If they asked for an audit,
+plan, or assessment, or it is not clear they want edits, run `review` and `find`, show one ranked
+ledger, and stop. That path edits nothing.
+
+To make the changes, show the ranked ledger first, then work in this order so nothing is
+repaired and then deleted: `remove`, `fix`, `find`, build the accepted `find` rows with
+`animate`, then one `review` of the whole diff.
 
 Keep at most five new animations unless the user sets another number. Settle any new token and
 its owner once, before building. Record files that were already dirty and never revert them.
 Fix Block findings; if one survives the fix, revert only this pass's edits for that row and
 report it. A reviewer that did not write the change gives the stronger final review when one is
-available; otherwise label it self-review. Leave the work uncommitted unless told otherwise.
+available; otherwise label it self-review.
+
+Finish on the combined result, after any revert: run the project's required gates and the
+rendered review on every surface touched, including ones that share a changed token. A failure
+reopens that row. If a required check fails or cannot run, report the pass as incomplete and name
+the check. Leave the work uncommitted unless told otherwise.
 
 ## Other references
 

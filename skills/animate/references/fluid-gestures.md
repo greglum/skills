@@ -33,59 +33,78 @@ A dragged surface should stay anchored to the exact point the user grabbed.
 - **Preserve the initial grab offset.** Measure pointer position relative to the element's live
   origin on `pointerdown` so grabbing near an edge never snaps the element's center under the
   finger.
-- **Capture the pointer.** Call `el.setPointerCapture(e.pointerId)` on `pointerdown` and release
-  on `pointerup` or `pointercancel` so tracking holds even when the cursor or finger leaves the
-  element bounds. Ignore secondary touch IDs once an active pointer owns the drag.
-- **Keep a short sample buffer and small hysteresis.** Commit to a drag only after passing a
-  small threshold (around `8px` to `10px`), cancel pending tap state, and keep the last few
-  `(position, timestamp)` samples.
+- **Capture the pointer.** Call `el.setPointerCapture(e.pointerId)` on `pointerdown` so tracking
+  holds when the finger leaves the element. The browser releases it on `pointerup` and
+  `pointercancel`. Ignore other pointers while one owns the drag.
+- **Use a small threshold.** Commit to a drag only after about `8px` to `10px`, then cancel the
+  pending tap. A press that never passes it is a tap, whatever its speed.
 - **Decide from the last move, not an average.** Averaging over `~100ms` hides a quick change of
   direction, so a flick back to cancel still reads as forward. Use the speed of the latest move
   for the commit decision, and zero if it came more than about `50ms` before release: a resting
   finger sends no moves. Motion's `info.velocity` is such an average.
 - **A flick must point the way out.** A flick back cancels, even past the distance threshold.
 - **A cancelled gesture is not a release.** `pointercancel` means the browser took over, usually
-  to scroll. Return to rest and skip the distance and velocity tests. Motion calls `onDragEnd`
-  for it too, so check the event type.
+  to scroll, and capture can also be lost on its own. Return to rest and skip the distance and
+  velocity tests. Motion calls `onDragEnd` for a cancel too, so check the event type.
 
 ```js
+const SLOP = 8;
 let activeId = null;
-let startOffsetY = 0;
-const samples = [];
+let dragging = false;
+let startY = 0;
+let grabOffset = 0;
+let prev = null;
+let last = null;
 
 el.addEventListener("pointerdown", (e) => {
-  if (activeId !== null) return;
+  if (activeId !== null || !e.isPrimary || e.button !== 0) return;
   activeId = e.pointerId;
+  dragging = false;
   el.setPointerCapture(activeId);
-  startOffsetY = e.clientY - currentLiveY();
-  samples.length = 0;
-  samples.push({ y: e.clientY, t: e.timeStamp });
+  const y = currentLiveY();
+  stopSettle(y); // cancel the running animation and hold what is on screen
+  startY = e.clientY;
+  grabOffset = e.clientY - y;
+  prev = null;
+  last = { y: e.clientY, t: e.timeStamp };
 });
 
 el.addEventListener("pointermove", (e) => {
   if (e.pointerId !== activeId) return;
-  samples.push({ y: e.clientY, t: e.timeStamp });
-  if (samples.length > 5) samples.shift();
-  setTransformY(e.clientY - startOffsetY);
+  if (e.timeStamp > last.t) {
+    prev = last;
+    last = { y: e.clientY, t: e.timeStamp };
+  } else {
+    last.y = e.clientY; // same timestamp: update the sample, never divide by zero
+  }
+  if (!dragging) {
+    if (Math.abs(e.clientY - startY) < SLOP) return;
+    dragging = true;
+    grabOffset += e.clientY - startY; // start from here, so the surface does not jump
+  }
+  setTransformY(e.clientY - grabOffset);
 });
 
 // px/ms of the last move; 0 when the pointer rested before lifting.
 function lastMoveVelocity(now) {
-  const [a, b] = samples.slice(-2);
-  if (!b || now - b.t > 50) return 0;
-  return (b.y - a.y) / Math.max(b.t - a.t, 1);
+  if (!prev || now - last.t > 50) return 0;
+  return (last.y - prev.y) / Math.max(last.t - prev.t, 8); // bunched events are not a flick
 }
 
 const endDrag = (e) => {
   if (e.pointerId !== activeId) return;
   activeId = null;
-  if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
-  if (e.type === "pointercancel") return settle(restY, 0); // not a release
+  // A tap, a browser takeover, or lost capture goes back to rest.
+  if (!dragging || e.type !== "pointerup") return settle(restY, 0);
   release(lastMoveVelocity(e.timeStamp)); // distance and direction policy lives here
 };
-el.addEventListener("pointerup", endDrag);
-el.addEventListener("pointercancel", endDrag);
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  el.addEventListener(type, endDrag);
+}
 ```
+
+On touch, set `touch-action` to leave the other axis to the browser (`pan-x` for this vertical
+drag), or it takes the gesture over. Stop the settle and drop the listeners on unmount.
 
 ## 3. Interruptibility and 2D axis separation
 
@@ -110,8 +129,8 @@ Think of springs through two perceptual controls rather than raw physics coeffic
 - **Damping ratio (overshoot):** `1.0` (`bounce: 0` in Motion) settles cleanly with zero
   overshoot. Values below `1.0` (`~0.8` damping ratio, or `bounce` around `0.1` to `0.2`)
   overshoot and oscillate before settling.
-- **Response (settle speed):** Typical UI settle response is `0.3s` to `0.4s`. A spring has no
-  fixed duration; settle time follows distance, initial velocity, and response.
+- **Response (settle speed):** Typical UI settle response is `0.3s` to `0.4s`. A spring that
+  carries velocity has no fixed end; settle time follows distance, velocity, and response.
 
 Default to critically damped for normal UI transitions, repositioned surfaces, and non-flick
 swaps. Reserve overshoot for momentum releases, physical flicks, or explicit playful moments.
@@ -120,16 +139,20 @@ swaps. Reserve overshoot for momentum releases, physical flicks, or explicit pla
 import { animate } from "motion";
 
 // Default UI settle: critically damped, no overshoot
-animate(el, { y: 0 }, { type: "spring", bounce: 0, duration: 0.35 });
+animate(el, { y: 0 }, { type: "spring", bounce: 0, visualDuration: 0.35 });
 
 // Flick or throw release: slight bounce only after momentum input
-animate(el, { y: targetY }, { type: "spring", bounce: 0.2, duration: 0.4, velocity: releaseVy });
+animate(el, { y: targetY }, { type: "spring", bounce: 0.2, visualDuration: 0.4, velocity: releaseVy });
 ```
+
+Use `visualDuration`, or `stiffness`, `damping`, and `mass`, wherever velocity has to carry. In
+Motion 14.12.0 a spring given `duration` always starts from rest and ignores `velocity`.
 
 ## 5. Velocity handoff, momentum projection, and rubber-banding
 
-- **Hand off release velocity.** Convert the last-move velocity to `px/s` and pass it as the spring's initial velocity. Libraries expecting **normalized relative velocity**
-  (instead of raw `px/s`) divide by remaining travel:
+- **Hand off release velocity.** Convert the last-move velocity to `px/s` and pass it as the
+  spring's initial velocity. Libraries expecting **normalized relative velocity** (instead of raw
+  `px/s`) divide by remaining travel:
 
 ```js
 // Normalized initial velocity (guard remaining === 0 before dividing)

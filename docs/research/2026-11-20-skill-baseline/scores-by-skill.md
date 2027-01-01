@@ -34,7 +34,7 @@ Trig trigger precision, Bound boundary clarity, Value unique value, Simp simplic
 | [`animate`](../../../skills/animate/SKILL.md) | 9 | 7 | 10 | 10 | 9 | 10 | 8 | 10 | 9.5 | 9.5 | 10 | 10 | 9 | 9 | 6.5 | 9.5 | 9.12 | 7 |
 | [`deslop-ui`](../../../skills/deslop-ui/SKILL.md) | 9.5 | 5.5 | 10 | 9.5 | 9.5 | 10 | 9 | 10 | 10 | 9.5 | 9.5 | 9.5 | 8.5 | 9 | 7.5 | 9.5 | 9.12 | 5 |
 | [`docs-sync`](../../../skills/docs-sync/SKILL.md) | 9.5 | 5 | 9.5 | 10 | 9 | 10 | 9 | 10 | 9.5 | 9 | 10 | 10 | 10 | 9 | 7 | 9.5 | 9.12 | 6 |
-| [`polish-animations`](../../../skills/polish-animations/SKILL.md) | 9.5 | 7.5 | 9.5 | 8.5 | 8.5 | 10 | 8.5 | 10 | 10 | 9.5 | 9.5 | 10 | 10 | 10 | 6 | 9 | 9.12 | 6 |
+| [`polish-animations`](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/polish-animations/SKILL.md) | 9.5 | 7.5 | 9.5 | 8.5 | 8.5 | 10 | 8.5 | 10 | 10 | 9.5 | 9.5 | 10 | 10 | 10 | 6 | 9 | 9.12 | 6 |
 | [`temporal-validation`](../../../skills/temporal-validation/SKILL.md) (scored at b59c6a0) | 9.5 | 7 | 10 | 9.5 | 9.5 | 10 | 7 | 10 | 9.5 | 8.5 | 9.5 | 9.5 | 9.5 | 9 | 8.5 | 9.5 | 9.12 | 5 |
 | [`ui-motion`](../../../skills/ui-motion/SKILL.md) | 9.5 | 6 | 10 | 9.5 | 8.5 | 10 | 9 | 10 | 10 | 10 | 10 | 10 | 9 | 9 | 6.5 | 9 | 9.12 | 7 |
 | [`analyze-agent-history`](../../../skills/analyze-agent-history/SKILL.md) | 9.5 | 6.5 | 9.5 | 9.5 | 9 | 9.5 | 8.5 | 10 | 9.5 | 9 | 10 | 10 | 9.5 | 9.5 | 8 | 9 | 9.16 | 6 |
@@ -59,10 +59,10 @@ Trig trigger precision, Bound boundary clarity, Value unique value, Simp simplic
 | [`retro-verification`](../../../skills/retro-verification/SKILL.md) | 10 | 5.5 | 10 | 10 | 9.5 | 10 | 9 | 10 | 10 | 8.5 | 10 | 8.5 | 9.5 | 10 | 8 | 9.5 | 9.25 | 5 |
 | [`acp`](../../../skills/acp/SKILL.md) | 9.5 | 8.5 | 10 | 9.5 | 9.5 | 9.5 | 9 | 8.5 | 10 | 9.5 | 10 | 10 | 10 | 9.5 | 6 | 9.5 | 9.28 | 4 |
 | [`find-docs`](../../../skills/find-docs/SKILL.md) | 9.5 | 8.5 | 8.5 | 9.5 | 9 | 10 | 9 | 10 | 9.5 | 10 | 9.5 | 10 | 10 | 9.5 | 6.5 | 9.5 | 9.28 | 5 |
-| [`review-animations`](../../../skills/review-animations/SKILL.md) | 9.5 | 8 | 10 | 10 | 9 | 10 | 9 | 10 | 9.5 | 9.5 | 9.5 | 10 | 8.5 | 9.5 | 7 | 9.5 | 9.28 | 5 |
+| [`review-animations`](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/review-animations/SKILL.md) | 9.5 | 8 | 10 | 10 | 9 | 10 | 9 | 10 | 9.5 | 9.5 | 9.5 | 10 | 8.5 | 9.5 | 7 | 9.5 | 9.28 | 5 |
 | [`review-pending-changes`](../../../skills/review-pending-changes/SKILL.md) | 9.5 | 8 | 10 | 10 | 9.5 | 10 | 9 | 9 | 9 | 9.5 | 10 | 10 | 9.5 | 9.5 | 7 | 9 | 9.28 | 6 |
 | [`distribution-draft`](../../../skills/distribution-draft/SKILL.md) | 10 | 8.5 | 10 | 10 | 9.5 | 10 | 9 | 8.5 | 9.5 | 8.5 | 10 | 10 | 9.5 | 9.5 | 6.5 | 10 | 9.31 | 5 |
-| [`find-animation-opportunities`](../../../skills/find-animation-opportunities/SKILL.md) | 10 | 7 | 10 | 10 | 10 | 10 | 10 | 10 | 9.5 | 8 | 10 | 10 | 9 | 9 | 6.5 | 10 | 9.31 | 5 |
+| [`find-animation-opportunities`](https://github.com/greglum/skills/blob/e29c4f96dca6db9900a2a2d7f69f285e2205b05b/skills/find-animation-opportunities/SKILL.md) | 10 | 7 | 10 | 10 | 10 | 10 | 10 | 10 | 9.5 | 8 | 10 | 10 | 9 | 9 | 6.5 | 10 | 9.31 | 5 |
 | [`retro`](../../../skills/retro/SKILL.md) | 10 | 7 | 10 | 10 | 10 | 10 | 8 | 10 | 9.5 | 9.5 | 9.5 | 10 | 10 | 10 | 6 | 9.5 | 9.31 | 3 |
 | [`review-recent-commits`](../../../skills/review-recent-commits/SKILL.md) | 10 | 7.5 | 9.5 | 10 | 9.5 | 9.5 | 8 | 10 | 9.5 | 9.5 | 10 | 10 | 10 | 9.5 | 7 | 9.5 | 9.31 | 3 |
 | [`learn-domain`](../../../skills/learn-domain/SKILL.md) (scored at b59c6a0) | 9.5 | 6 | 10 | 9.5 | 9.5 | 9.5 | 9 | 10 | 9.5 | 8.5 | 10 | 10 | 10 | 10 | 8.5 | 10 | 9.34 | 4 |

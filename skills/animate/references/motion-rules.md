@@ -64,11 +64,12 @@ inventing control points.
 ## Springs
 
 - Default to critically damped (`bounce: 0`) for UI swaps, indicators, and layout moves: for
-  example `{ type: "spring", duration: 0.3, bounce: 0 }`, `0.4` for indicators, `0.45` for
+  example `{ type: "spring", visualDuration: 0.3, bounce: 0 }`, `0.4` for indicators, `0.45` for
   drawers.
 - Reserve `bounce` of `0.1` to `0.3` for drag releases, flicks, and playful rare moments.
-- Springs keep velocity through an interruption, which is why gestures use them. Color-only and
-  opacity-only changes use a curve instead.
+- Springs can keep velocity through an interruption, which is why gestures use them. In Motion,
+  use `visualDuration` or physics values for that: a spring given `duration` starts from rest and
+  ignores `velocity` (checked in 14.12.0). Color-only and opacity-only changes use a curve.
 
 ## Groups and gestures
 
@@ -92,8 +93,10 @@ are fine.
 - **Closed but mounted.** `opacity: 0` hides an element from the eye only. A panel resting at
   `scale(0.96)` still covers the page, takes clicks, and stays in the tab order. Add
   `visibility: hidden` to the closed state and `visibility` to the transition, so it flips after
-  the exit; or keep the primitive's own hidden or inert state. `pointer-events: none` alone
-  leaves it tabbable.
+  the exit; or keep the primitive's own hidden state. `pointer-events: none` alone leaves it
+  tabbable.
+- **Closing.** Until that flip, a fading panel still takes clicks and focus. Return focus and make
+  it inert as the close starts, through the primitive or the `inert` attribute.
 - **Native open state.** `[open]` and `:popover-open` stop matching as soon as the element
   closes, while its exit still plays. Keep only `display` and the motion endpoints there; layout
   such as `gap` or `flex-direction` placed there collapses on the way out.

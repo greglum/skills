@@ -28,7 +28,8 @@ only buttons. Skip it on constant-tier controls.
 ```
 
 Use the primitive's open attribute and origin variable. Dismissal, focus return, and inert
-state stay with the primitive. If it keeps the closed menu mounted without hiding it, add
+state stay with the primitive. Without one, return focus and set `inert` the moment the menu
+closes, or its items take clicks and focus during the fade. If the closed menu stays mounted, add
 `visibility: hidden` to the closed rule and `visibility 180ms` to the transition.
 
 ## Tooltip
@@ -54,7 +55,8 @@ Percentage travel follows the sheet's own height. Leave along the same edge it e
 ## Toast
 
 Use transitions, because a toast can be dismissed or swiped before it settles and older toasts
-retarget to make room. (A new toast is a new element; it restarts nothing.) Enter and leave from the stack's edge with translate and opacity. Swiping out follows the pointer,
+retarget to make room. (A new toast is a new element; it restarts nothing.) Enter and leave from
+the stack's edge with translate and opacity. Swiping out follows the pointer,
 then finishes from the displayed position using the component's dismissal and inertia policy.
 
 ## Disclosure (accordion, collapsible)
@@ -99,15 +101,42 @@ active label avoids a muddy crossfade.
 
 ```css
 .hold .fill { clip-path: inset(0 100% 0 0); transition: clip-path 200ms var(--ease-out); }
-.hold:active .fill { clip-path: inset(0 0 0 0); transition: clip-path 2s linear; }
+.hold[data-holding] .fill { clip-path: inset(0 0 0 0); transition: clip-path 2s linear; }
 ```
 
-The slow fill is the user's deliberate phase; release snaps back fast. Commit the action from a
-timer started on press and cleared on release, never from `transitionend`: pressing again while
-the fill drains reverses the transition, browsers shorten a reversed transition, and the action
-fires early. Restart the fill from empty on each press so it shows the time left. Sliding off
-cancels, and on touch the browser captures the pointer, so check its position on `pointermove`
-rather than waiting for `pointerleave`. Give keyboard users an equivalent path.
+```js
+let timer = null;
+
+function cancelHold() {
+  clearTimeout(timer);
+  timer = null;
+  delete button.dataset.holding;
+}
+
+button.addEventListener("pointerdown", (e) => {
+  if (timer !== null || !e.isPrimary || e.button !== 0) return;
+  button.setPointerCapture(e.pointerId);
+  fill.style.transition = "none"; // drop a draining fill back to empty
+  getComputedStyle(fill).clipPath; // flush, so the next line starts from empty
+  fill.style.transition = "";
+  button.dataset.holding = "";
+  timer = setTimeout(() => { cancelHold(); confirmAction(); }, 2000);
+});
+button.addEventListener("pointermove", (e) => {
+  const r = button.getBoundingClientRect();
+  const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  if (timer !== null && !inside) cancelHold();
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) {
+  button.addEventListener(type, cancelHold);
+}
+```
+
+The slow fill is the user's deliberate phase; release snaps back fast. Every way out runs
+`cancelHold`: release, a browser takeover, lost capture, sliding off, lost focus, and unmount. A
+missed one leaves a destructive timer running. Commit from the timer, never from `transitionend`:
+browsers shorten a reversed transition, so it can fire early. Check the position on
+`pointermove`, because capture stops `pointerleave`. Give keyboard users an equivalent path.
 
 ## Drag release
 
