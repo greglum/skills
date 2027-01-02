@@ -1,7 +1,8 @@
 # Lanes
 
-Each lane is one prompt for one thread, paired with rules that go into the same brief. Copy both.
-Skills listed under "Helps" are optional; mention only the ones installed.
+Each lane is one prompt for one thread, paired with rules that go into the same brief. Copy both,
+plus the shared audit rules below or the shared edit rules in [brief](brief.md). Skills listed under
+"Helps" are optional; mention only the ones installed.
 
 Adapt the prompt and rules before sending when needed, then read the result once as the thread and
 remove any contradiction:
@@ -9,45 +10,44 @@ remove any contradiction:
 - **Pull requests need approval first:** keep editing, and change "open a pull request" to "commit
   in your worktree, then ask before pushing".
 - **`report-only`:** change editing, tuning and opening pull requests to proposing; ask for
-  measured baselines from today plus labeled estimates; drop rules that require mutating the repo,
-  planting faults or building candidate fixes; end with "Report only. Do not change repository
-  files or open pull requests. Keep notes and temporary files outside the checkout."
+  measured baselines from today plus labeled estimates; drop shared edit rules and any rule that
+  mutates the repo, plants faults or builds candidate fixes; end with "Report only. Do not change
+  repository files or open pull requests. Keep notes and temporary files outside the checkout."
 
-| Lane | Group | Output | Order | Skip when |
-| --- | --- | --- | --- | --- |
-| [states](#states) | Reliability | Report | Phase 1 (read-only) | No meaningful state or lifecycle |
-| [races](#races) | Reliability | Report | Phase 1 (read-only) | No mutable state or repeatable side effects |
-| [recovery](#recovery) | Reliability | Report | Phase 1 (read-only) | No operation crosses independently committed effects |
-| [deploy](#deploy) | Reliability | Report | Phase 1 (read-only) | No versioned data, APIs or independently released consumers |
-| [silent-failures](#silent-failures) | Reliability | Report | Phase 1 (read-only) | No executable user or operator flows |
-| [truth](#truth) | Reliability | Report | Phase 1 (read-only) | No duplicated or independently derived facts |
-| [history](#history) | Improvement | Report + command | Phase 2 | Retention is already confirmed across accessible agents |
-| [instructions](#instructions) | Improvement | PR + diff | Phase 2 | No agent instruction files |
-| [backlog](#backlog) | Improvement | List + recommendations | Phase 2 | Fewer than about five items older than a week |
-| [angles](#angles) | Improvement | Report | Phase 2 | Never |
-| [slop](#slop) | Improvement | Report | Phase 2 | No source or test files |
-| [compute](#compute) | Improvement | PRs | Phase 2 | Neither agent history nor check logs exist for this repo |
-| [tool-calls](#tool-calls) | Improvement | PRs | Phase 2 | No agent history for this repo |
-| [evals](#evals) | Improvement | Eval set + PRs | Phase 2 | Neither agent history nor written failure records exist |
-| [cost](#cost) | Improvement | PRs | Phase 2 | No deployed service, cloud bill, paid API or shared backend |
-| [ci](#ci) | Benchmark | PRs | Phase 3 (one at a time) | No automated checks |
-| [tests](#tests) | Benchmark | One PR | Phase 3 (one at a time) | No tests |
-| [runtime](#runtime) | Benchmark | PRs | Phase 3 (one at a time) | Nothing executable (such as a docs-only repo) |
+| Lane | Output | Skip when |
+| --- | --- | --- |
+| [states](#states) | Report | No meaningful state or lifecycle |
+| [races](#races) | Report | No mutable state or repeatable side effects |
+| [recovery](#recovery) | Report | No operation crosses independently committed effects |
+| [deploy](#deploy) | Report | No versioned data, APIs or independently released consumers |
+| [silent-failures](#silent-failures) | Report | No executable user or operator flows |
+| [truth](#truth) | Report | No duplicated or independently derived facts |
+| [history](#history) | Report + command | Retention is already confirmed across accessible agents |
+| [instructions](#instructions) | PR + diff | No agent instruction files |
+| [backlog](#backlog) | List + recommendations | Fewer than about five items older than a week |
+| [angles](#angles) | Report | Never |
+| [slop](#slop) | Report | No source or test files |
+| [compute](#compute) | PRs | Neither agent history nor check logs exist for this repo |
+| [tool-calls](#tool-calls) | PRs | No agent history for this repo |
+| [evals](#evals) | Eval set + PRs | Neither agent history nor written failure records exist |
+| [cost](#cost) | PRs | No deployed service, cloud bill, paid API or shared backend |
+| [ci](#ci) | PRs | No automated checks |
+| [tests](#tests) | One PR | No tests |
+| [runtime](#runtime) | PRs | Nothing executable (such as a docs-only repo) |
 
 ---
 
-## Reliability audits (Phase 1, read-only)
+## Reliability audits (read-only)
 
 Include these shared rules in every reliability audit brief:
 
 - Report only. Do not change repository files or open pull requests.
-- Audit the pinned revision from the brief before any lane edits repository files.
-- Return candidate findings with `file:line`, the trigger sequence and the harm so the coordinator
-  can route them to an independent second agent whose only job is to prove each finding cannot
-  happen (citing the guard, constraint or execution path that rules it out). If running this lane
-  standalone without a coordinator, run that independent challenge pass yourself. An unsuccessful
-  reproduction is not proof; require blocking evidence to mark a finding disproved, and list
-  confirmed, disproved and unresolved items separately.
+- Audit the pinned revision from the brief.
+- Return each candidate finding with `file:line`, the trigger sequence, the harm and the guard you
+  checked, so the coordinator can route it to an independent challenger. When running standalone,
+  arrange an independent challenge if authorized; never challenge your own findings. An unsuccessful
+  reproduction alone cannot disprove a finding; require blocking evidence to mark one disproved. If
+  no independent challenger is available, mark findings unresolved and report the review as blocked.
 - Use disposable local fixtures or explicitly authorized staging for reproduction. Never trigger
   real payments, messages or destructive operations.
 - Distinguish skipped, blocked, unresolved and no findings. Report actual coverage when history or
@@ -147,14 +147,14 @@ Helps: `domain-modeling`, `reconcile-metric`.
 
 ---
 
-## Improvement and benchmark lanes (Phases 2 and 3)
+## Improvement and benchmark lanes
 
 ### history
 
 > Check the history retention settings for every accessible coding agent I use. Report what each one
 > keeps today, how fast it grows and whether disk space supports keeping six months (or the target
-> I specify). Give the exact change for each setting and wait for my approval before editing any
-> settings file.
+> specified in the brief). Give the exact change for each setting and wait for user approval before
+> editing any settings file.
 
 Rules:
 
@@ -171,7 +171,7 @@ Rules:
 > link to. Find rules that contradict each other, are out of date, are repeated or cannot be
 > followed. For each, quote the lines, explain what an agent would get wrong and say which line
 > should win. Fix what is clearly out of date. Where two rules truly conflict, leave both and ask
-> me. Then make the files shorter and clearer without changing what the rules mean.
+> the user. Then make the files shorter and clearer without changing what the rules mean.
 
 Rules:
 
@@ -191,7 +191,7 @@ Helps: `prune-agent-context`, `agent-readiness`.
 > Review open issues and pull requests against the current code, recent commits and closed items.
 > Recommend closing anything that is fixed, a duplicate, stale, out of scope or too small to matter.
 > Leave alone anything touched by a maintainer in the last seven days. Show totals, least-sure
-> items and sample comments before closing anything. After approval, recheck each item for new
+> items and sample comments before closing anything. After user approval, recheck each item for new
 > activity, close with a short reason and note that it can be reopened. Finish with the open items
 > to look at first.
 
@@ -208,11 +208,11 @@ Helps: `repository-cleanup`.
 
 ### angles
 
-> Tell me what I may not be seeing. Which high-value directions for this project have I not
-> considered? Form your own view first, then challenge it with strong models from other providers
-> if this brief allows any. Rank the ideas. For each, give the evidence, what would prove it wrong
-> and the smallest test. Note where models disagreed. Report only. Do not change repository files
-> or open pull requests.
+> Tell the user what they may not be seeing. Which high-value directions for this project have not
+> been considered? Form your own view first, then challenge it with strong models from other
+> providers if this brief allows any. Rank the ideas. For each, give the evidence, what would prove
+> it wrong and the smallest test. Note where models disagreed. Report only. Do not change repository
+> files or open pull requests.
 
 Rules:
 
@@ -239,8 +239,8 @@ Rules:
 - Look for indirect callers such as file globs and documented manual commands. Before combining
   similar code, check whether independent verification or separate loading requires both copies.
 - Check that no proposed deletion removes the copy another finding relies on.
-- If another model family is allowed, have it audit a sample and report what it caught that you
-  missed.
+- If another model family is allowed and budget permits, have it audit a sample and report what it
+  caught that you missed.
 
 Helps: `audit-ai-code`, `delete-first`.
 
@@ -279,7 +279,7 @@ Helps: `retro-agent-friction`.
 > Turn the clearest ones into a lightweight, editable eval that recreates each failure with real
 > skills, tools and instructions. Confirm each case still fails as it did in real use. Then improve
 > this repository's instructions, skills and tools until the score stops rising for two rounds or the
-> limit in this brief is reached.
+> brief limit is reached.
 
 Rules:
 
@@ -301,30 +301,31 @@ Helps: `agent-evals`.
 
 ### cost
 
-> Find what costs money or wastes resources: repeated database trips, over-fetching queries,
-> missing caches, large payloads, noisy logs and unneeded scheduled jobs. Check real bills where
-> authorized, and ask early if you cannot see them. Before building anything, have a separate agent
-> try to prove each idea wrong. Build only what survives. Open one small pull request per win with
-> before/after numbers, then do one fresh check for remaining wins and stop when two rounds find
-> nothing worth shipping.
+> Find what costs money or wastes resources: work or payloads whose output nobody consumes, repeated
+> database trips, over-fetching queries, noisy logs and unneeded scheduled jobs. Check real bills
+> where authorized, and ask early if you cannot see them. Before building anything, have a separate
+> agent try to prove each idea wrong. Build only what survives. Open one small pull request per win
+> with before/after numbers, then do one fresh check for remaining wins and stop when two rounds
+> find nothing worth shipping.
 
 Rules:
 
 - Changes to billing, auth, migrations or data deletion wait for user approval before building.
 - Read bills only through documented access; ask before calling paid billing APIs. Keep account
   numbers and raw exports out of commits and PRs.
+- Remove unused or repeated work and fix slow queries first; add caching only when measurements show
+  reuse pays after misses, refreshes and invalidation with correct results.
 - Check for active migrations before optimizing code that is about to be replaced.
 - Route correctness risks involving caches, jobs or writes to the matching reliability audit.
-- Respect the round/time limit in this brief and list what remains.
 
 Helps: `cloud-ops-audit`, `postgres-investigate`.
 
 ### ci
 
-> Measure where CI time goes and look for the biggest safe speedups: work to split, run in
-> parallel, cache, reuse or skip safely. Open a pull request for each win with time before and
-> after, estimated 30-day savings and risk (high, medium or low), ranked with large, low-risk wins
-> first.
+> Measure where CI time goes on the critical path. First cut jobs, steps and artifacts nobody
+> consumes and hoist setup repeated across jobs; then look for work to skip safely, split, run in
+> parallel or cache. Open a pull request for each win with time before and after, estimated 30-day
+> savings and risk (high, medium or low), ranked with large, low-risk wins first.
 
 Rules:
 
@@ -361,24 +362,31 @@ Helps: `tune-tests`.
 
 ### runtime
 
-> Test whether this application has a major performance win (up to tenfold) that nobody has found
-> yet. Finding none is a valid result, so report the strongest smaller wins too. Check startup,
-> rendering, network, database, memory and background work, questioning architecture as well as
-> implementation. Measure today's baseline before proposing changes. Test harsh conditions: large
-> datasets, slow networks, constrained devices and dropped connections. Open pull requests for
-> proven wins with before/after measurements, ranked by impact, risk (high, medium or low) and user
-> reach. Do one pass per area plus one follow-up round on unmeasured paths (long sessions, page
-> transitions), then stop.
+> Measure today's baseline across startup, rendering, network, database, memory and background work
+> under real user flows and harsh conditions (large datasets, slow networks, constrained devices and
+> dropped connections), testing whether a major speedup (up to tenfold) exists while also reporting
+> strong smaller wins. Finding none is a valid result. Do a quick coverage scan, then focus deep
+> work on the largest bottlenecks: trace all work on the hot path and who consumes each result
+> (including side effects, metrics and external readers). In order: remove work nobody consumes,
+> hoist once-only work out of loops, defer work nobody is waiting on, then optimize what remains.
+> Question architecture as well as code. Open pull requests for proven wins with before/after
+> measurements, ranked by impact, risk (high, medium or low) and user reach.
 
 Rules:
 
 - Isolate competing prototypes and benchmark one at a time at comparable load. Verify equivalent
   outputs. If timings drift, alternate baseline and candidate runs and report the spread.
 - No number, no claim. Rank candidates by load-independent counts (bytes, requests, queries,
-  renders) first, then time the winners.
+  renders) first, then time the winners. Treat one optimization round as one hypothesis checked.
+- For the top hot paths, estimate a defensible hardware or protocol floor (bandwidth, round trips,
+  cores or cycles) or target frame budget, label assumptions clearly, and report before and after
+  measurements against the estimate or target. A frame budget is a target, not a physical limit. If
+  no defensible estimate exists, say why. Iterate past the first working speedup while gains exceed
+  run-to-run variation; stop after two flat rounds, on reaching the practical bound, or at the brief
+  limit.
+- Send any deferred write to `recovery` for a crash and durability check before shipping.
 - Exercise a feature as a real user before optimizing it; it may already be broken.
 - Measure production-like builds and first-time user flows, not just warm test fixtures.
 - Name the specific user action that got faster; a micro-saving in isolation is not an app win.
-- Respect the round/time limit in this brief and list what remains.
 
 Helps: `performance-prs`, `loop-engineering`.
